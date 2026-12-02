@@ -69,6 +69,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/with_query_sources.py", row_fields, "Sqlite"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/value_relation_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/table_alias_hint_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/sample_declarations.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/insert_degrees.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/join_model_sources.py", row_fields / "join-models"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/select_filter_sources.py", row_fields / "select-filters", "Sqlite"], check=True)
