@@ -32,7 +32,8 @@ internal static class StructuralQueryCompiler
             if (binding.OperationId == "select.having" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
                 valueInputs = true;
             if (rule == "atom.typed-field") structuralField = true;
-            if (rule == "field.alias" && call.Arguments.Any(a => a.Parameter is { Ordinal: 1, Type.SpecialType: SpecialType.System_String } &&
+            if (binding.ResultRuleId != "projection.dto" && rule == "field.alias" &&
+                call.Arguments.Any(a => a.Parameter is { Ordinal: 1, Type.SpecialType: SpecialType.System_String } &&
                 !a.Value.ConstantValue.HasValue)) structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
             if (rule is "routine.closed" or "aggregate.filter" || nested?.OperationId == "query.qualify") valueInputs = true;

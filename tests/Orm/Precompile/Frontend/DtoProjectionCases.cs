@@ -43,13 +43,18 @@ internal static class DtoProjectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 8 || sites[2].Diagnostic?.Code != "ORMPC004" || sites.Skip(3).Where((_, i) => i != 2).Any(s => s is not { Plan: null, Diagnostic.Code: "ORMPC014" }))
-            throw new InvalidOperationException("Dynamic aliases and mismatched DTO members must remain uncompiled.");
+        if (sites.Length != 8) throw new InvalidOperationException($"Expected eight DTO source sites, found {sites.Length}.");
         var auto = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, profiles, catalog.Bindings, catalog.Matches, default);
-        if (auto[2].Diagnostic?.Severity != Korda.Orm.Precompile.Protocol.ProtocolSeverity.Info ||
-            auto.Skip(3).Where((_, i) => i != 2).Any(s => s.Diagnostic?.Severity != Korda.Orm.Precompile.Protocol.ProtocolSeverity.Error))
-            throw new InvalidOperationException("A dynamic alias can fall back in Auto, while a provably incorrect mapping must fail.");
+        foreach (var (index, name) in new[] { (2, "Dynamic"), (3, "Mismatched"), (4, "Misspelled"), (6, "Duplicate"), (7, "WrongWidth") })
+        {
+            string code = index == 2 ? "ORMPC004" : "ORMPC014";
+            var severity = index == 2 ? Korda.Orm.Precompile.Protocol.ProtocolSeverity.Info : Korda.Orm.Precompile.Protocol.ProtocolSeverity.Error;
+            if (sites[index].Plan != null || sites[index].Diagnostic?.Code != code ||
+                auto[index].Plan != null || auto[index].Diagnostic?.Code != code || auto[index].Diagnostic?.Severity != severity)
+                throw new InvalidOperationException($"{name} expected {code} in Require and {severity} in Auto; " +
+                    $"observed {sites[index].Diagnostic} / {auto[index].Diagnostic}.");
+        }
         var mixed = sites[5].Plan ?? throw new InvalidOperationException(sites[5].Diagnostic?.Message);
         var mixedQuery = Sql.Select(Sql.Project<MixedOracle>(Sql.Literal(uint.MaxValue).As("Wide"),
             Sql.Value((byte)128).As("Octet"), Sql.Literal((ushort?)null).As("Missing")));
