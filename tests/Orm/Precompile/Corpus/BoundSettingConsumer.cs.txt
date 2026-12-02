@@ -1,0 +1,83 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class BoundSettingConsumer
+{
+    internal static void Verify(DbConnection db, SqlProfile profile, ProviderServices services,
+        Action<Action<string, bool, Func<OrmSession, int>, Func<OrmSession, int>>> run)
+    {
+        string? readSetting = profile.Family switch
+        {
+            DatabaseFamily.PostgreSql => "SELECT current_setting('application_name')",
+            DatabaseFamily.MySql or DatabaseFamily.MariaDb => "SELECT @@session.sql_safe_updates",
+            _ => null
+        };
+        if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            CheckPreparedSetting(db);
+
+        run((member, isField, compiled, ordinary) =>
+        {
+            foreach (var invoke in new[] { compiled, ordinary })
+            {
+                using var tx = db.BeginTransaction();
+                var before = readSetting is null ? null : Read(db, tx, readSetting);
+                var session = OrmSession.Borrow(db, profile, services, tx);
+                var expected = profile.Family switch
+                {
+                    DatabaseFamily.PostgreSql when isField => ("", ""),
+                    DatabaseFamily.PostgreSql => ("KORM-DIALECT-004", "postgresql.set.parameter-grammar"),
+                    DatabaseFamily.Sqlite => ("KORM-DIALECT-004", "session.set"),
+                    _ => ("KORM-EXEC-001", "Execute")
+                };
+                try
+                {
+                    int result = invoke(session);
+                    if (result != 1 || expected.Item1.Length != 0)
+                        throw new InvalidDataException($"{member} expected {expected}, observed {result}.");
+                }
+                catch (KordaOrmException error) when (error.Code == expected.Item1 && error.Operation == expected.Item2) { }
+                finally
+                {
+                    session.DisposeAsync().AsTask().GetAwaiter().GetResult();
+                }
+                if (readSetting is not null && Read(db, tx, readSetting) != (expected.Item1.Length == 0 ? "applied" : before))
+                    throw new InvalidDataException($"{member} changed the wrong session setting.");
+                tx.Rollback();
+            }
+        });
+    }
+
+    private static string? Read(DbConnection db, DbTransaction? tx, string sql)
+    {
+        using var query = db.CreateCommand();
+        query.Transaction = tx;
+        query.CommandText = sql;
+        return Convert.ToString(query.ExecuteScalar(), System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    private static void CheckPreparedSetting(DbConnection db)
+    {
+        const string read = "SELECT @@session.sql_safe_updates";
+        var original = Convert.ToInt32(Read(db, null, read));
+        using var command = db.CreateCommand();
+        command.CommandText = "SET SESSION sql_safe_updates = @setting";
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = "@setting";
+        parameter.DbType = System.Data.DbType.Int32;
+        command.Parameters.Add(parameter);
+        command.Prepare();
+        try
+        {
+            parameter.Value = 1 - original;
+            command.ExecuteNonQuery();
+            if (Convert.ToInt32(Read(db, null, read)) != 1 - original)
+                throw new InvalidDataException("Prepared SET ignored its bound value.");
+        }
+        finally
+        {
+            parameter.Value = original;
+            command.ExecuteNonQuery();
+        }
+    }
+}

@@ -31,6 +31,7 @@ import with_mutations
 import with_queries
 import value_relations
 import routine_controls
+import explicit_settings
 import alias_hints
 import profile_dispositions
 import query_work
@@ -248,6 +249,7 @@ def verify(root):
     with_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_controls.verify(root, app / "NuGet.Config", VERSION, env, run)
+    explicit_settings.verify(root, app / "NuGet.Config", VERSION, env, run)
     alias_hints.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
     table_ddl_wire.verify(root, app / "NuGet.Config", VERSION, env, run)

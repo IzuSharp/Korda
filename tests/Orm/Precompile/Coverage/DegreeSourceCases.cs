@@ -55,11 +55,24 @@ internal static class DegreeSourceCases
             if (boundQueries != 0)
             {
                 var helpers = sites.Where(IsExplicitBindingHelper).ToArray();
+                // A refused, explicitly selected setting profile leaves the two original helper
+                // calls outside an executable replacement. Neither may publish its own plan.
+                if (manifest == "explicit-setting-sources.json")
+                {
+                    var refused = group.Where(row => row.ExpectedDiagnostic == "ORMPC009")
+                        .Select(row => declarations[row.Method].Span).ToArray();
+                    var retained = helpers.Where(h => h.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off).ToArray();
+                    if (retained.Any(h => h.Plan is not null || h.Diagnostic?.Code != "ORMPC012") ||
+                        refused.Any(span => retained.Count(h => span.Contains(h.Site.SourceSpan)) != 2) ||
+                        retained.Length != 2 * refused.Length)
+                        throw new InvalidDataException("The refused setting lost its original render or bind boundary.");
+                    helpers = [.. helpers.Except(retained)];
+                }
                 int combined = group.Count(row => row.RenderAndBind);
                 int singleCall = helpers.Count(item => item.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.RenderAndBind``", StringComparison.Ordinal));
                 if (singleCall != combined || helpers.Length != 2 * boundQueries - combined ||
                     helpers.Any(item => item.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off))
-                    throw new InvalidDataException("The ordinary bound query lost its original render and bind operations.");
+                    throw new InvalidDataException($"The original render/bind operations of {group.Key} changed. Expected {boundQueries} bound declarations, observed " + string.Join(", ", helpers.GroupBy(h => (h.Site.TerminalSymbolId, h.Site.Policy, h.Diagnostic?.Code)).Select(g => $"{g.Key} x{g.Count()}")));
                 sites = [.. sites.Where(site => !IsExplicitBindingHelper(site))];
             }
             if (sites.Length != 2 * group.Count() || sites.Count(s => s.Site.Policy == Korda.Orm.SqlPrecompilePolicy.Off) != group.Count())
@@ -114,6 +127,8 @@ internal static class DegreeSourceCases
     }
 
     private static bool IsExplicitBindingHelper(FrontendSite site) =>
+        site.Site.TerminalSymbolId is "M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)"
+            or "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)" ||
         site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.TemplateBindingExtensions.Bind``", StringComparison.Ordinal) ||
         site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.Render``", StringComparison.Ordinal) ||
         site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.RenderAndBind``", StringComparison.Ordinal);
