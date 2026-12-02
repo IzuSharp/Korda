@@ -35,6 +35,8 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
+        if case == "serialized-default":
+            arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
                   values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
@@ -55,6 +57,10 @@ def verify(client, family, directory, env=None):
                 value = json.loads(text)
                 assert type(value) is type(expected) and value == expected, (case, document, text, expected)
 
+    for fallback in ("raw æ text", "null", '"quoted"', None):
+        for document, expected in (({}, fallback), (None, None), ({"n": None}, "null"), ({"n": "real"}, '"real"')):
+            value = execute("serialized-default", document, fallbacks=(fallback, None))
+            assert value.returncode == 0 and value.stdout.rstrip("\n") == ("NULL" if expected is None else expected), (document, expected, value)
     text_meta = execute("serialized", {"n": "é"}, metadata=True)
     assert text_meta.returncode == 0 and any(kind in text_meta.stdout.lower() for kind in ("char", "text")), text_meta
     error_empty = execute("serialized-error-empty", {})
@@ -311,7 +317,9 @@ def verify_packet(client, family, directory, env=None):
             for form in forms:
                 selected = (original if form == "direct" else "SELECT result FROM (" + original + ") AS d"
                             if form == "derived" else "CREATE TEMPORARY TABLE path_check AS " + original)
-                script = ("SET NAMES utf8mb4; SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
+                if case == "serialized-default":
+            arguments = "@e,@doc"
+        script = ("SET NAMES utf8mb4; SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
                           "SET @p=CONCAT('{\"n\":[', REPEAT('1000,'," + str(n-1) + "),'1000]}'); "
                           "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); PREPARE p FROM @s; EXECUTE p USING @p;")
                 if form == "ctas":
