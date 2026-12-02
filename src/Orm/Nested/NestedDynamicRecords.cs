@@ -89,11 +89,11 @@ public static class NestedDynamicRecords
     {
         if (type.RuntimeClrType == typeof(T) && type.Nullability == SqlNullability.NonNull)
         {
-            var declaration = SqlTypes.Define<T>(type);
+            var declaration = SqlTypes.Define(type, Sql.GetDataType<T>());
             return (ref Utf8JsonReader r, NestedReadContext c) => DynamicCells.Create(declaration, read(ref r, c) ?? throw NestedDiagnostics.Payload(c));
         }
         if (type.RuntimeClrType != typeof(T?) || type.Nullability != SqlNullability.Nullable) throw Mismatch();
-        var nullable = SqlTypes.Define<T?>(type);
+        var nullable = SqlTypes.Define(type, Sql.GetDataType<T?>());
         return (ref Utf8JsonReader r, NestedReadContext c) => DynamicCells.Create(nullable, read(ref r, c));
     }
 

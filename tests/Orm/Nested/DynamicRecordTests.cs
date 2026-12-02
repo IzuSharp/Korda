@@ -27,6 +27,11 @@ internal static class DynamicRecordTests
             "SQL NULL and JSON null must remain different cells with their original descriptors.");
         Program.Check(records[0].Get("payload", binary).SequenceEqual(new byte[] { 0xa2, 0xff }) &&
             records[1].Get("payload", binary).Length == 0, "Binary cells must own the decoded bytes.");
+        var documentToken = ((DynamicCell<JsonText?>)records[0].Cells[1]).CaptureToken();
+        Program.Check(documentToken.Value!.Value.ToString() == "null", "A decoded JSON cell must retain its parameter snapshot policy.");
+        var binaryToken = ((DynamicCell<byte[]>)records[0].Cells[2]).CaptureToken();
+        records[0].Get("payload", binary)[0] = 0;
+        Program.Check(binaryToken.Value[0] == 0xa2, "Binding a dynamic binary cell must copy its bytes.");
         var renamed = shape with { RowColumns = shape.RowColumns.SetItem(0, shape.RowColumns[0] with { Alias = "physical_count" }) };
         var named = Decode(renamed, """[[7,[0,null],""]]""").Single();
         Program.Check(named.Get("physical_count", integer) == 7 && named.GetMember("count", integer) == 7,
