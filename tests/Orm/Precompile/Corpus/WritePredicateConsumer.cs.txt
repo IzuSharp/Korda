@@ -1,0 +1,48 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class WritePredicateConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS write_predicate_target (id INTEGER PRIMARY KEY, v INTEGER)";
+        command.ExecuteNonQuery();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS write_predicate_input (n INTEGER)";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string declaration,
+        string initial, string outcome, string form, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        bool insert = initial.StartsWith("Insert", StringComparison.Ordinal);
+        bool foreignFragment = form == "Sql.Fragment" && family != DatabaseFamily.PostgreSql;
+        bool unsupportedConflict = insert && family is DatabaseFamily.MariaDb or DatabaseFamily.MySql;
+        using var command = db.CreateCommand();
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        foreach (var apply in new[] { ordinary, compiled })
+        {
+            Execute("DELETE FROM write_predicate_target");
+            Execute("INSERT INTO write_predicate_target VALUES (201,41),(999,811)");
+            Execute("DELETE FROM write_predicate_input");
+            if (initial.EndsWith("Rows", StringComparison.Ordinal)) Execute("INSERT INTO write_predicate_input VALUES (3)");
+            if (foreignFragment || unsupportedConflict)
+            {
+                string reason = unsupportedConflict ? "AnyUniqueKeyUpdate" : "Sql.Fragment";
+                string code = unsupportedConflict ? "KORM-DIALECT-004" : "KORM-DIALECT-001";
+                try { apply(session); throw new InvalidDataException(declaration + " accepted an unsupported write."); }
+                catch (KordaOrmException e) when (e.Code == code && e.Operation == reason) { }
+            }
+            else if (apply(session) != (outcome == "Unchanged" ? 0 : 1))
+                throw new InvalidDataException(declaration + " returned a different affected-row count.");
+            string actual = foreignFragment || unsupportedConflict ? "Unchanged" : outcome;
+            command.CommandText = "SELECT id,v FROM write_predicate_target ORDER BY id";
+            using var rows = command.ExecuteReader();
+            if (actual != "Deleted" && (!rows.Read() || rows.GetInt32(0) != 201 || rows.GetInt32(1) != (actual == "Updated" ? 707 : 41)))
+                throw new InvalidDataException(declaration + " changed the wrong mutation value.");
+            if (!rows.Read() || rows.GetInt32(0) != 999 || rows.GetInt32(1) != 811 || rows.Read())
+                throw new InvalidDataException(declaration + " changed an unrelated row.");
+        }
+    }
+}

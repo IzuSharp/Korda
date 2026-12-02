@@ -26,6 +26,7 @@ import schema_profile_selection
 import physical_parameters
 import seek_writers
 import foreign_keys
+import write_sources
 import profile_dispositions
 import query_work
 import rejected_outputs
@@ -235,6 +236,7 @@ def verify(root):
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
+    write_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
     table_ddl_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_cast_wire.verify(root, app / "NuGet.Config", VERSION, env, run)

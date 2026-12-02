@@ -262,6 +262,9 @@ internal static class FluentFrontend
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             var returning = SchemaReturningCompiler.Prove(model, select, projection, matcher, schemas, out var reason);
+            if (returning is null && projection.ResultRuleId == "mutation.returning.fixed" &&
+                StructuralQueryCompiler.Prove(select, matcher, out _) is { } closedReturning)
+                return LowerStructural(select, closedReturning);
             return returning is null ? Reject(site, select, reason, "Cannot prove the RETURNING mutation and its physical column.") :
                 Lower(rejected => SchemaReturningCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
                     returning, matcher, profiles, rejected, token), select);
@@ -368,7 +371,7 @@ internal static class FluentFrontend
             return new(dto.ProjectBinding, dto.Project, null, null, operands.MoveToImmutable(), []);
         }
 
-        FrontendSite LowerStructural(IOperation source)
+        FrontendSite LowerStructural(IOperation source, StructuralQuery? proved = null)
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
@@ -387,7 +390,8 @@ internal static class FluentFrontend
                         retained, matcher, profiles, rejected, token), source);
                 }
             }
-            var structural = StructuralQueryCompiler.Prove(source, matcher, out var failure);
+            ScalarProblem? failure = null;
+            var structural = proved ?? StructuralQueryCompiler.Prove(source, matcher, out failure);
             if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
             if (!MatchesResult(structural.Statement.DeclaredResult))
                 return Reject(site, source, "ORMPC012", "The positional row requires matching flat members and CLR carriers.");

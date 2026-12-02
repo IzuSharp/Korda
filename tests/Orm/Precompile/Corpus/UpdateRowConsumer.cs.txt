@@ -1,0 +1,39 @@
+using System.Data.Common;
+using Korda.Orm.Execution;
+
+internal static class UpdateRowConsumer
+{
+    private static readonly string Columns = string.Join(',', Enumerable.Range(1,22).Select(i => "c" + i));
+
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS update_row_target (id INTEGER PRIMARY KEY,marker INTEGER DEFAULT 31," +
+            string.Join(',', Enumerable.Range(1,22).Select(i => "c" + i + " INTEGER DEFAULT 17")) + ")";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, string source, string degree, string stage,
+        Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        int width = int.Parse(degree, System.Globalization.CultureInfo.InvariantCulture);
+        using var command = db.CreateCommand();
+        foreach (var apply in new[] { ordinary, compiled })
+        {
+            command.CommandText = "DELETE FROM update_row_target"; command.ExecuteNonQuery();
+            command.CommandText = "INSERT INTO update_row_target(id) VALUES (201),(999)"; command.ExecuteNonQuery();
+            if (apply(session) != 1) throw new InvalidDataException(source + " returned the wrong affected-row count.");
+            command.CommandText = "SELECT id,marker," + Columns + " FROM update_row_target ORDER BY id";
+            using var rows = command.ExecuteReader();
+            foreach (bool target in new[] { true, false })
+            {
+                if (!rows.Read() || rows.GetInt32(0) != (target ? 201 : 999) || rows.GetInt32(1) != (target && stage == "Previous" ? 71 : 31))
+                    throw new InvalidDataException(source + " lost a previous assignment or changed an unrelated row.");
+                for (int i=1; i<=22; i++)
+                    if (rows.GetInt32(i+1) != (target && i<=width ? 200+i : 17))
+                        throw new InvalidDataException(source + " changed the value or ordinal of target column " + i);
+            }
+            if (rows.Read()) throw new InvalidDataException(source + " produced an extra target row.");
+        }
+    }
+}
