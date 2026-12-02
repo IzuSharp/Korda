@@ -15,6 +15,7 @@ import routine_profiles
 import failed_host
 import generated_input
 import schema_projection
+import schema_profile_selection
 import query_work
 import reference_inputs
 import runtime_closure
@@ -200,6 +201,7 @@ def verify(root):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
+    schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
