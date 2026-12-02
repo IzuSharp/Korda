@@ -98,6 +98,13 @@ if (args is [_, _, "relational-metadata", var relationalMetadata])
     DegreeSourceCases.Verify(relationalMetadata, "relational-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "index-view-ddl-sources", var indexViews])
+{
+    foreach (string family in new[] { "d04", "d05" })
+        DegreeSourceCases.Verify(indexViews, family + "-index-view-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+
 if (args is [_, _, "object-ddl-sources", var objectDdl])
 {
     foreach (string family in new[] { "d02", "d03" })
@@ -182,6 +189,8 @@ DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAl
 DegreeSourceCases.Verify(args[3], "table-ddl-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (string family in new[] { "d02", "d03" })
     DegreeSourceCases.Verify(args[3], family + "-object-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+foreach (string family in new[] { "d04", "d05" })
+    DegreeSourceCases.Verify(args[3], family + "-index-view-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "case-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "value-cast-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);

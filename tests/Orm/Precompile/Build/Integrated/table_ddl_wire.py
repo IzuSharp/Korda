@@ -14,6 +14,8 @@ def verify(root, config, version, env, run):
         from table_ddl_consumer import prepare
         from namespace_type_sources import write as write_objects
         from object_ddl_consumer import prepare as prepare_objects
+        from index_view_sources import write as write_index_views
+        from index_view_consumer import prepare as prepare_index_views
     finally:
         sys.path.remove(str(directory))
     app = root / "table-ddl"
@@ -49,6 +51,18 @@ def verify(root, config, version, env, run):
     assert len(object_rows) == 2
     prepare_objects(sources, app, sorted({r["group"] for r in object_rows}))
     rows += object_rows
+    index_view_rows = []
+    for family, operation in [
+        ("D04", "model.d04.createindex.WithInclude"),
+        ("D05", "model.d05.createview.WithQuery"),
+    ]:
+        document = json.loads((catalog.parent / (family + ".json")).read_bytes())
+        selected = {r["Id"] for r in document["Signatures"] if r["OperationId"] == operation}
+        assert len(selected) == 1
+        write_index_views(sources, family, selected)
+        index_view_rows += json.loads((sources / (family.lower() + "-index-view-sources.json")).read_bytes())
+    prepare_index_views(sources, app, sorted({r["group"] for r in index_view_rows}))
+    rows += index_view_rows
     shutil.copyfile(config, app / "NuGet.Config")
     (
         app / "Consumer.csproj"
@@ -66,6 +80,7 @@ foreach (var limit in new[]{32766,41}) {
     await using var session=OrmSession.Borrow(connection,profile,new SqliteServices(profile,SqliteServices.DefaultCodecs));
     TableDdlConsumer.Run(session,connection,profile.Family,_=>0);
     ObjectDdlConsumer.Run(session,connection,profile.Family);
+    IndexViewConsumer.Run(session,connection,profile.Family,e=>e is SqliteException l?l.SqliteErrorCode:0);
 }
 """)
     run(
