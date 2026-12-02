@@ -24,7 +24,7 @@ internal static class PostgresDeclarationFactory
             args["facets"].ConstantValue is { HasValue: true, Value: null })
         {
             proof = names.Add(factory);
-            return PostgresDeclarationRecipe.Enum(name, call.TargetMethod.TypeArguments[0], compilation);
+            return PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: false);
         }
         if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "domain.base" &&
             args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Domain } &&
@@ -32,7 +32,8 @@ internal static class PostgresDeclarationFactory
         {
             proof = names.Add(factory);
             var store = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
-            if (store is null) return null;
+            if (store is null) return nullability == (int)SqlNullability.NonNull
+                ? PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: true) : null;
             var descriptor = nullability == (int)SqlNullability.Nullable ? store.InferredDescriptor : store.Descriptor;
             if ((int)descriptor.Nullability != nullability) return null;
             // PostgresType uses empty facets when the caller omits them, even for a TIME store with precision six.
@@ -66,12 +67,12 @@ internal static class PostgresDeclarationFactory
         return recipe;
     }
 
-    internal static ScalarValueType? EnumProjection(IOperation field, ITypeSymbol row, KnownMethodMatcher matcher,
+    internal static ScalarValueType? PortableProjection(IOperation field, ITypeSymbol row, KnownMethodMatcher matcher,
         Microsoft.CodeAnalysis.Compilation compilation) =>
-        row.TypeKind == TypeKind.Enum && field is IInvocationOperation call &&
+        field is IInvocationOperation call &&
         matcher.Match(call.TargetMethod).Binding is { ReceiverRole: ReceiverRole.Descriptor, ResultRuleId: "declaration.descriptor" } &&
         call.Type is INamedTypeSymbol { TypeArguments: [var projected] } && SymbolEqualityComparer.Default.Equals(projected, row) &&
-        Resolve(call.Instance, matcher, compilation, out _) is { EnumName: not null } declaration ? declaration.ValueType : null;
+        Resolve(call.Instance, matcher, compilation, out _) is { UsesPortableCarrier: true } declaration ? declaration.ValueType : null;
 
     private static PostgresDeclarationRecipe? DeclaredDomain(IInvocationOperation call, KnownMethodMatcher matcher,
         MethodBinding factory, out ImmutableArray<MethodBinding> proof)
