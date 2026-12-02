@@ -1,0 +1,190 @@
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using Korda.Orm;
+
+internal sealed class ObjectDdlState(DbConnection database, DatabaseFamily family)
+{
+    private const string Domain = "ddl_d03_domain";
+    private const string EnumType = "ddl_d03_enum";
+    private const string Other = "ddl_d03_other";
+    private const string Renamed = "ddl_d03_renamed";
+    private const string Schema = "ddl_d02_namespace";
+    private const string Catalog = "ddl_d02_database";
+    private const string Inspector = "ddl_d02_inspection";
+
+    private static string Effective(string scenario) => scenario.EndsWith("Unguarded",StringComparison.Ordinal)?scenario[..^9]:scenario;
+    private bool Pg => family == DatabaseFamily.PostgreSql;
+    private bool Lite => family == DatabaseFamily.Sqlite;
+    private static bool Namespace(string scenario) => scenario.Contains("Schema", StringComparison.Ordinal) && scenario != "EnumSetSchema" ||
+        scenario.Contains("Database", StringComparison.Ordinal);
+    private static bool IsSchema(string scenario) => scenario.Contains("Schema", StringComparison.Ordinal);
+    private static string Target(bool schema) => schema ? Schema : Catalog;
+
+    private bool fresh;
+    private string? active;
+    private void AssertFresh()
+    {
+        if (fresh) return;
+        const string names="'ddl_d02_namespace','ddl_d02_namespace_new','ddl_d02_database','ddl_d02_database_new'";
+        const string types="'ddl_d03_domain','ddl_d03_enum','ddl_d03_other','ddl_d03_renamed','ddl_d03_evidence','ddl_d02_inspection'";
+        string sql = Pg ? $"SELECT (SELECT count(*) FROM pg_database WHERE datname IN ({names})) + (SELECT count(*) FROM pg_namespace WHERE nspname IN ({names})) + (SELECT count(*) FROM pg_type WHERE typnamespace=current_schema()::regnamespace AND typname IN ({types}))"
+            : Lite ? $"SELECT count(*) FROM sqlite_schema WHERE name IN ({types})"
+            : $"SELECT (SELECT count(*) FROM information_schema.schemata WHERE schema_name IN ({names})) + (SELECT count(*) FROM information_schema.tables WHERE table_schema=database() AND table_name IN ({types}))";
+        Equal("0",Convert.ToString(Scalar(sql)));
+        fresh=true;
+    }
+    private void CleanTypes()
+    {
+        Execute("DROP TABLE IF EXISTS ddl_d03_evidence");
+        Execute($"DROP SCHEMA IF EXISTS {Schema} CASCADE");
+        foreach(string type in new[]{Domain,EnumType,Other,Renamed})
+        {
+            string? kind=Convert.ToString(Scalar($"SELECT typtype::text FROM pg_type WHERE oid=to_regtype('{type}')"));
+            if(kind is "d" or "e" or "c")Execute($"DROP {(kind=="d"?"DOMAIN":"TYPE")} {type} CASCADE");
+        }
+    }
+    private void CleanNamespace(bool schema)
+    {
+        string kind=schema?"SCHEMA":"DATABASE",target=Target(schema);
+        foreach (string value in new[]{target,target+"_new"})
+            Execute($"DROP {kind} IF EXISTS {value}"+(Pg&&schema?" CASCADE":""));
+    }
+
+    internal void Prepare(string scenario)
+    {
+        scenario=Effective(scenario);
+        AssertFresh();
+        active=scenario;
+        if (scenario == "Inspect")
+        {
+            Execute($"DROP TABLE IF EXISTS {Inspector}");
+            Execute($"CREATE TABLE {Inspector}(id INTEGER)");
+            Execute($"INSERT INTO {Inspector} VALUES(71)");
+            return;
+        }
+        if (Namespace(scenario))
+        {
+            bool schema = IsSchema(scenario);
+            string kind = schema ? "SCHEMA" : "DATABASE";
+            string target = Target(schema);
+            if (Lite) return;
+            CleanNamespace(schema);
+            if (!scenario.StartsWith("Create",StringComparison.Ordinal)) Execute($"CREATE {kind} {target}");
+            if (scenario == "DropSchemaCascade") Execute($"CREATE TABLE {target}.probe(id INTEGER)");
+            return;
+        }
+        if (!Pg) return;
+        CleanTypes();
+        if (scenario.StartsWith("Create",StringComparison.Ordinal) || scenario is "DomainDefault" or "DomainCheck") return;
+        if (scenario.Contains("Domain",StringComparison.Ordinal))
+        {
+            string options = scenario switch
+            {
+                "DomainDropCheck" or "DomainRenameCheck" or "DomainRenameCheckIfExists" => " CONSTRAINT ddl_d03_ck CHECK (VALUE > 0)",
+                "DropDomainDefault" => " DEFAULT 37",
+                "DropDomainNotNull" => " NOT NULL",
+                _ => ""
+            };
+            Execute($"CREATE DOMAIN {Domain} AS INTEGER"+options);
+            if(scenario=="DropDomainCascade")Execute($"CREATE TABLE ddl_d03_evidence(v {Domain})");
+        }
+        else
+        {
+            Execute($"CREATE TYPE {EnumType} AS ENUM ('hot','cold')");
+            if (scenario=="DropTypes") Execute($"CREATE TYPE {Other} AS ENUM ('other')");
+            if (scenario=="EnumSetSchema") Execute($"CREATE SCHEMA {Schema}");
+            if (scenario=="DropTypeCascade") Execute($"CREATE TABLE ddl_d03_evidence(v {EnumType})");
+        }
+    }
+
+    internal void Finish()
+    {
+        string? scenario=active;
+        active=null;
+        if (scenario=="Inspect") { Execute($"DROP TABLE IF EXISTS {Inspector}"); return; }
+        if (scenario==null || Lite) return;
+        if (Namespace(scenario)) CleanNamespace(IsSchema(scenario));
+        else if (Pg) CleanTypes();
+    }
+
+    internal string Snapshot(string scenario)
+    {
+        scenario=Effective(scenario);
+        if (scenario=="Inspect") return Convert.ToString(Scalar($"SELECT id FROM {Inspector}")) ?? "";
+        if (Namespace(scenario))
+        {
+            if(Lite) return Rows("SELECT name,sql FROM sqlite_schema ORDER BY name");
+            bool schema=IsSchema(scenario);
+            string target=Target(schema);
+            string table=Pg?(schema?"pg_namespace":"pg_database"):"information_schema.schemata";
+            string column=Pg?(schema?"nspname":"datname"):"schema_name";
+            return Rows($"SELECT {column} FROM {table} WHERE {column} IN ('{target}','{target}_new') ORDER BY 1");
+        }
+        if (Lite) return Rows("SELECT name,sql FROM sqlite_schema ORDER BY name");
+        if (!Pg)return Rows("SELECT table_name,column_name,column_type FROM information_schema.columns WHERE table_schema=database() ORDER BY 1,2");
+        return Rows($"SELECT n.nspname,t.typname,t.typtype::text,t.typnotnull::text,coalesce(t.typdefault,'') FROM pg_type t JOIN pg_namespace n ON t.typnamespace=n.oid WHERE t.typname IN ('{Domain}','{EnumType}','{Other}','{Renamed}') ORDER BY 1,2")
+            +"|"+Rows($"SELECT typname,conname FROM pg_constraint JOIN pg_type ON contypid=pg_type.oid WHERE typname='{Domain}' ORDER BY 1,2")
+            +"|"+Rows($"SELECT typname,enumlabel FROM pg_enum JOIN pg_type ON enumtypid=pg_type.oid WHERE typname IN ('{EnumType}','{Other}','{Renamed}') ORDER BY typname,enumsortorder");
+    }
+
+    internal void Check(string scenario)
+    {
+        scenario=Effective(scenario);
+        if(scenario=="Inspect"){Equal("71",Snapshot(scenario));return;}
+        if(Namespace(scenario))
+        {
+            string target=Target(IsSchema(scenario));
+            Equal(scenario.StartsWith("Drop",StringComparison.Ordinal)?"":scenario.StartsWith("Alter",StringComparison.Ordinal)?target+"_new":target,Snapshot(scenario));
+            return;
+        }
+        if(!Pg)throw new InvalidDataException("Type operation unexpectedly executed on "+family);
+        switch(scenario)
+        {
+            case "CreateDomain":case "CreateDomainIfAbsent":
+                Equal("integer",Convert.ToString(Scalar($"SELECT typbasetype::regtype::text FROM pg_type WHERE oid='{Domain}'::regtype AND typtype='d'"))); break;
+            case "DomainDefault":case "SetDomainDefault":case "DropDomainDefault":
+                Execute($"CREATE TABLE ddl_d03_evidence(v {Domain})");Execute("INSERT INTO ddl_d03_evidence DEFAULT VALUES");
+                object? value=Scalar("SELECT v FROM ddl_d03_evidence");if(scenario=="DropDomainDefault"){if(value is not DBNull)throw new InvalidDataException("Domain retained a default.");}
+                else Equal("41",Convert.ToString(value));break;
+            case "SetDomainNotNull":Deny($"SELECT CAST(NULL AS {Domain})","23502");break;
+            case "DropDomainNotNull":if(Scalar($"SELECT CAST(NULL AS {Domain})") is not DBNull)throw new InvalidDataException("Expected a nullable domain.");break;
+            case "DomainCheck":case "DomainAddCheck":
+                Equal("7",Convert.ToString(Scalar($"SELECT (7::{Domain})::integer")));
+                Deny($"SELECT (-2)::{Domain}","23514");break;
+            case "DomainDropCheck":Equal("-2",Convert.ToString(Scalar($"SELECT ((-2)::{Domain})::integer")));break;
+            case "DomainRenameCheck":case "DomainRenameCheckIfExists":
+                Equal("ddl_d03_revised_ck",Rows($"SELECT conname FROM pg_constraint WHERE contypid='{Domain}'::regtype"));
+                Deny($"SELECT (-2)::{Domain}","23514");break;
+            case "CreateEnum":case "CreateEnumIfAbsent":case "CreateEnumSingle":case "EnumRenameValue":case "EnumAddValue":
+                string labels=scenario switch {"CreateEnumSingle"=>"hot","EnumRenameValue"=>"hot;cool","EnumAddValue"=>"hot;cold;warm",_=>"hot;cold"};
+                Equal(labels,Rows($"SELECT enumlabel FROM pg_enum WHERE enumtypid='{EnumType}'::regtype ORDER BY enumsortorder"));break;
+            case "CreateComposite":
+                Equal("23",Convert.ToString(Scalar($"SELECT (ROW(23)::{EnumType}).value")));break;
+            case "EnumSetSchema":Equal("1",Convert.ToString(Scalar($"SELECT count(*) FROM pg_type JOIN pg_namespace ON pg_type.typnamespace=pg_namespace.oid WHERE typname='{EnumType}' AND nspname='{Schema}'")));break;
+            case "RenameEnum":case "RenameDomain":
+                string original=scenario=="RenameEnum"?EnumType:Domain;
+                if(Scalar($"SELECT to_regtype('{original}')::text") is not DBNull)throw new InvalidDataException("Renamed type still has its old name.");
+                Equal(Renamed,Convert.ToString(Scalar($"SELECT to_regtype('{Renamed}')::text")));break;
+            case "DropTypes":case "DropType":case "DropDomain":case "DropDomainCascade":case "DropDomainRestrict":case "DropTypeCascade":case "DropTypeRestrict":
+                string target=scenario.Contains("Domain",StringComparison.Ordinal)?Domain:EnumType;
+                if(Scalar($"SELECT to_regtype('{target}')::text") is not DBNull)throw new InvalidDataException("DROP retained a type.");
+                if(scenario=="DropTypes" && Scalar($"SELECT to_regtype('{Other}')::text") is not DBNull)throw new InvalidDataException("DROP omitted its second type.");
+                if(scenario.EndsWith("Cascade",StringComparison.Ordinal))Equal("0",Convert.ToString(Scalar("SELECT count(*) FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='ddl_d03_evidence' AND column_name='v'")));
+                break;
+            default:throw new InvalidDataException("Unexpected scenario "+scenario);
+        }
+    }
+    private static void Equal(string expected,string? actual){if(actual!=expected)throw new InvalidDataException($"Expected {expected}, got {actual}.");}
+    private void Deny(string sql,string expected){try {Scalar(sql);}catch(DbException e) when(e.SqlState==expected){return;}throw new InvalidDataException($"Expected SQLSTATE {expected}.");}
+    private void Execute(string sql){using var c=database.CreateCommand();c.CommandText=sql;c.ExecuteNonQuery();}
+    private object? Scalar(string sql){using var c=database.CreateCommand();c.CommandText=sql;return c.ExecuteScalar();}
+    private string Rows(string sql){
+        using var c=database.CreateCommand();c.CommandText=sql;using var reader=c.ExecuteReader();
+        var values=new List<string>();while(reader.Read())values.Add(string.Join(",",Enumerable.Range(0,reader.FieldCount).Select(i=>Convert.ToString(reader.GetValue(i),CultureInfo.InvariantCulture))));
+        return string.Join(";",values);
+    }
+}

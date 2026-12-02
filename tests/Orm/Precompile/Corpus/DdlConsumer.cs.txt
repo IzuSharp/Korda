@@ -1,0 +1,49 @@
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.IO;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SUITEConsumer
+{
+    internal static void Run(OrmSession session, DbConnection connection, DatabaseFamily familyERROR_PARAMETER)
+    {
+        int index=family switch {DatabaseFamily.PostgreSql=>0, DatabaseFamily.Sqlite=>1,
+            DatabaseFamily.MySql=>2, DatabaseFamily.MariaDb=>3, _=>throw new ArgumentOutOfRangeException(nameof(family))};
+        var state=new SUITEState(connection,familyERROR_ARGUMENT);
+        static (string Scenario,string?[] Reasons) Expected(string site) => site switch
+        {
+CASES
+            _=>throw new ArgumentOutOfRangeException(nameof(site))
+        };
+        void Check(string site,int expected,bool unused,Func<OrmSession,int> compiled,Func<OrmSession,int> ordinary)
+        {
+            var (scenario,reasons)=Expected(site);
+            void Execute(Func<OrmSession,int> command)
+            {
+                state.Prepare(scenario);
+                try
+                {
+                    string? rejection=reasons[index];
+                    string? snapshot=rejection==null?null:state.Snapshot(scenario);
+                    try
+                    {
+                        int result=command(session);
+                        if(result!=expected || rejection!=null)throw new InvalidDataException($"Expected {rejection ?? expected.ToString()}, got {result}.");
+                    }
+                    catch(KordaOrmException error) when(rejection!=null && error.Code==(rejection=="Sql.Fragment"?"KORM-DIALECT-001":"KORM-DIALECT-004") && error.Operation==rejection)
+                    {
+                        if(state.Snapshot(scenario)!=snapshot)throw new InvalidDataException("Rejected DDL modified the database.");
+                        return;
+                    }
+                    state.Check(scenario);
+                }
+                finally {state.Finish();}
+            }
+            try {Execute(ordinary);Execute(compiled);}
+            catch(Exception error){throw new InvalidDataException($"{site} ({scenario}) on {family}",error);}
+        }
+CALLS
+    }
+}

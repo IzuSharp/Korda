@@ -12,6 +12,8 @@ def verify(root, config, version, env, run):
     try:
         from table_ddl_sources import write
         from table_ddl_consumer import prepare
+        from namespace_type_sources import write as write_objects
+        from object_ddl_consumer import prepare as prepare_objects
     finally:
         sys.path.remove(str(directory))
     app = root / "table-ddl"
@@ -30,6 +32,23 @@ def verify(root, config, version, env, run):
     write(sources, only)
     rows = json.loads((sources / "table-ddl-sources.json").read_bytes())
     prepare(sources, app, sorted({r["group"] for r in rows}))
+    object_rows = []
+    for family, operation in [
+        ("D02", "model.d02.createschema.GetIfNotExists"),
+        ("D03", "model.d03.createdomain.GetDefault"),
+    ]:
+        document = json.loads((catalog.parent / (family + ".json")).read_bytes())
+        selected = {
+            r["Id"] for r in document["Signatures"] if r["OperationId"] == operation
+        }
+        assert len(selected) == 1
+        write_objects(sources, family, selected)
+        object_rows += json.loads(
+            (sources / (family.lower() + "-object-sources.json")).read_bytes()
+        )
+    assert len(object_rows) == 2
+    prepare_objects(sources, app, sorted({r["group"] for r in object_rows}))
+    rows += object_rows
     shutil.copyfile(config, app / "NuGet.Config")
     (
         app / "Consumer.csproj"
@@ -46,6 +65,7 @@ foreach (var limit in new[]{32766,41}) {
     var profile=SqliteProfile.Create(limit);
     await using var session=OrmSession.Borrow(connection,profile,new SqliteServices(profile,SqliteServices.DefaultCodecs));
     TableDdlConsumer.Run(session,connection,profile.Family,_=>0);
+    ObjectDdlConsumer.Run(session,connection,profile.Family);
 }
 """)
     run(
