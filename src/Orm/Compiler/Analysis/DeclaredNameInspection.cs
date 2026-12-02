@@ -122,6 +122,8 @@ internal static partial class NameInspectionLiteral
             return PredicateStage(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "mutation.condition" && call is not null)
             return PredicateStage(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "mutation.captured-set" && call is not null)
+            return CapturedAssignment(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "mutation.assignment-stage" && call is not null)
             return AssignmentStage(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "ddl.constraint-model")

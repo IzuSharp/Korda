@@ -87,7 +87,7 @@ internal static class CompiledSiteEmitter
         }
         else if (plan.ClosedMutationCommand is { } keyed)
         {
-            if (keyed.Call.Syntax != query || plan.Captures.Length != (keyed.Values?.SlotCount ?? 0) || plan.ResultShape is not null ||
+            if (keyed.Call.Syntax != query || plan.Captures.Length != (keyed.Values?.SlotCount ?? 0) + keyed.AssignmentGroups.Sum(g => g.Cells.Length) || plan.ResultShape is not null ||
                 !replay.ReplayRecipeIds.SequenceEqual(keyed.Recipes)) return false;
         }
         else if (command is not null)

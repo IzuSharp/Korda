@@ -28,7 +28,7 @@ internal static partial class NameInspectionLiteral
                 SpecialType.System_Int64 => SqlTypes.Int64.Descriptor,
                 _ => throw new UnprovenOperand()
             };
-            var operand = Field(type, new SlotId(1));
+            var operand = Field(type, new SlotId(1L + (matcher.WriteInputs?.SlotCount ?? 0)));
             Mutation limited = (target, operand) switch
             {
                 (UpdateBuilder update, Field<int> i) => update.Limit(i),
@@ -97,7 +97,7 @@ internal static partial class NameInspectionLiteral
         bindings.Add(binding);
         return (mutation, valuePlan, receiver);
 
-        IField[] Fields(int rowIndex) => [.. types.Select((t, i) => Field(t, new SlotId(rowIndex * types.Length + i + 1L)))];
+        IField[] Fields(int rowIndex) => [.. types.Select((t, i) => Field(t, new SlotId((matcher.WriteInputs?.SlotCount ?? 0) + rowIndex * types.Length + i + 1L)))];
 
         static IField Field(SqlTypeDescriptor type, SlotId slot)
         {

@@ -43,12 +43,40 @@ internal static class ClosedMutationCommandEmitter
         declarations.Add(replayType + " replay");
         members.Add($"        internal readonly {replayType} Replay = replay;");
         var valueArguments = new List<(int Position, string Source)>();
+        var groupTypes = new List<string>();
+        int slotIndex = 0;
+        for (int groupIndex = 0; groupIndex < command.AssignmentGroups.Length; groupIndex++)
+        {
+            var group = command.AssignmentGroups[groupIndex];
+            string typeName = "SetInputs" + groupIndex, parameter = "set" + groupIndex;
+            declarations.Add(typeName + " " + parameter);
+            var parameters = new List<string>();
+            var arguments = new List<string>();
+            var tokens = new List<string>();
+            foreach (var cell in group.Cells)
+            {
+                var capture = captures[slotIndex++];
+                string carrier = ScalarValueType.CaptureKeyword(capture), name = "v" + capture.Ordinal;
+                var sqlType = ScalarValueType.Of(cell.Descriptor).DescriptorMember(cell.Descriptor);
+                parameters.Add(carrier + " " + name);
+                arguments.Add(source.ToString(cell.Expression.Syntax.Span));
+                string token = "global::Korda.Orm.CapturedParameter<" + carrier + ">";
+                tokens.Add($"        internal readonly {token} C{capture.Ordinal} = global::Korda.Orm.ParameterCapture.Capture(global::Korda.Orm.SqlTypes.{sqlType}, {name});");
+                members.Add($"        internal readonly {token} C{capture.Ordinal} = {parameter}.C{capture.Ordinal};");
+                Replace(cell.Expression.Syntax.Span, $"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({snapshot}.C{capture.Ordinal})");
+            }
+            groupTypes.Add($"    internal readonly struct {typeName}({string.Join(", ", parameters)})\n    {{\n" +
+                string.Join("\n", tokens) + "\n    }");
+            // Inner receivers finish before later fluent calls, including their argument getters.
+            valueArguments.Add((group.Call.Syntax.Span.End, parameter + ": new " + qualified + "." + typeName +
+                "(" + string.Join(", ", arguments) + ")"));
+        }
         if (command.Values is { } values)
         {
             foreach (var argument in values.Arguments)
             {
                 string name = "raw" + argument.Parameter!.Ordinal;
-                var relevant = captures.Where(c => c.ParameterOrdinal == argument.Parameter.Ordinal).ToArray();
+                var relevant = captures.Where(c => c.ParameterOrdinal == argument.Parameter.Ordinal && c.Operation.SourceSpan == command.Call.Syntax.Span).ToArray();
                 var span = RuntimeValuePlanner.SourceExpression(argument).Span;
                 string parameterType = argument.Parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
                     .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions |
@@ -110,6 +138,7 @@ internal static class ClosedMutationCommandEmitter
         string args = "new " + qualified + ".Args(" + string.Join(", ", inputs) + ")";
         string helpers = $"    internal readonly struct Args({string.Join(", ", declarations)})\n    {{\n" +
             string.Join("\n", members) + "\n    }";
+        if (groupTypes.Count != 0) helpers += "\n" + string.Join("\n", groupTypes);
         return ([new(command.Call.Syntax.Span, args)], helpers, "field.Replay(field)");
 
         void Replace(TextSpan range, string sourceValue) =>
