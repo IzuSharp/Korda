@@ -555,6 +555,40 @@ internal static class CompiledRows
         var table = Table.Define(Sql.Name("orm_aggregate_set"));
         return Sql.Select(Sql.PercentileCont(Sql.Literal(0.25)).WithAggregatePercentile(Sql.Literal(0.75))
             .WithinGroupOrderBy(table.Column("n", SqlTypes.Int32).Asc())).From(table).Single(session);
+    internal static byte[]? BinaryConstant(OrmSession session) =>
+        Sql.Select(Sql.Literal(new byte[] { 0, 127, 255 })).FirstOrDefault(session);
+
+    internal static byte[]? EmptyBinaryConstant(OrmSession session) =>
+        Sql.Select(Sql.Literal(new byte[] { 0 })).Where(Sql.False()).FirstOrDefault(session);
+
+    internal static byte[]? BinaryAggregateDelimiter(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.BinaryListAgg(Sql.Literal("x"), Sql.Literal(new byte[] { 0, 255 }))).From(table).Single(session);
+    }
+
+    internal static byte[]? DistinctBinaryAggregate(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.BinaryListAggDistinct(Sql.Literal(new byte[] { 222, 173 }))).From(table).Single(session);
+    }
+
+    internal static string? TextAggregateDelimiter(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.GroupConcat(Sql.Literal("q")).Separator(Sql.Literal("::"))).From(table).Single(session);
+    }
+
+    internal static bool? IsArrayAggregateNull(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Field(Sql.ArrayAgg(table.Column("n", SqlTypes.Int32)).IsNull())).From(table).Single(session);
+    }
+
+    internal static bool? IsEmptyDistinctArrayNull(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Field(Sql.ArrayAggDistinct(table.Column("n", SqlTypes.Int32)).IsNull())).From(table).Where(Sql.False()).Single(session);
     }
 #endif
 

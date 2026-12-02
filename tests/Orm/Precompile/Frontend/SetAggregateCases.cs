@@ -31,6 +31,8 @@ internal static partial class ArrayQueryCases
             [Case(() => Sql.Select(Sql.Literal(Sql.ListAggDistinct(Sql.Literal("a")).GetAggregateDistinct())))] = ["model.e09.getAggregateDistinct"],
         };
         VerifyCases(compilation, profiles, models.Keys, ["aggregate.closed-model"], "AggregateOperands", receiverRoutes: models);
+        VerifyCases(compilation, profiles, [Case(() => Sql.Select(Sql.Literal(new byte[] { 0, 127, 255 })))],
+            ["literal.closed-binary"], "ClosedBinaryLiteral");
         AggregateBoundaries(compilation, profiles);
         var table = Table.Define(Sql.Name("orm_aggregate_set"));
         VerifyCases(compilation, profiles,
@@ -56,6 +58,7 @@ internal static partial class ArrayQueryCases
             class InvalidAggregate
             {
                 string Unmapped(OrmSession s) => Sql.Select(Sql.GroupConcat(Sql.Literal("x")).WithAggregateField(Sql.Literal("y")).GetAggregateField()!.AsField(SqlTypes.Text)).First(s);
+                byte[]? Bytes(OrmSession s, System.Func<byte[]> value) => Sql.Select(Sql.Literal(value())).FirstOrDefault(s);
                 int WrongAxis(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).GetAggregateX()!.AsField(SqlTypes.Int32)).Single(s);
                 double Fraction(OrmSession s) => Sql.Select(Sql.PercentileCont(Sql.Literal(0.5)).WithAggregatePercentile(Sql.Literal(1.1)).GetAggregatePercentile()!.AsField(SqlTypes.Float64)).Single(s);
                 long Star(OrmSession s) => Sql.Select(Sql.CountDistinct(Sql.Asterisk())).First(s);
@@ -77,8 +80,8 @@ internal static partial class ArrayQueryCases
         {
             var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
                 Convert.ToHexStringLower(text.GetChecksum().AsSpan()), policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != ordinary.Length + 1 || sites.Any(s => s.Plan is not null) || sites[0].Diagnostic?.Code != "ORMPC004" ||
-                !sites.Skip(1).All(s => s.Diagnostic?.Code == "ORMPC008") || !sites.Skip(1).Select(s => s.Diagnostic!.Message).SequenceEqual(ordinary))
+            if (sites.Length != ordinary.Length + 2 || sites.Any(s => s.Plan is not null) || sites.Take(2).Any(s => s.Diagnostic?.Code != "ORMPC004") ||
+                !sites.Skip(2).All(s => s.Diagnostic?.Code == "ORMPC008") || !sites.Skip(2).Select(s => s.Diagnostic!.Message).SequenceEqual(ordinary))
                 throw new InvalidDataException("Aggregate input diagnostics: " + string.Join(", ", sites.Select(s =>
                     s.Diagnostic?.ToString() ?? "routes: " + string.Join("/", s.Plan!.StructuralQuery?.ReceiverOperations.Values ?? []) + "; templates: " + string.Join(", ", s.Plan!.Variants.SelectMany(v => v.Templates.Values).Select(t => t.Sql)))));
         }
@@ -93,6 +96,13 @@ internal static partial class ArrayQueryCases
 
     private static IEnumerable<ArrayCase> SetAggregateExamples() =>
     [
+        Case(() => Sql.Select(Sql.Field(Sql.ArrayAgg(Sql.One()).IsNull()))),
+        Case(() => Sql.Select(Sql.Field(Sql.ArrayAggDistinct(Sql.Literal((int?)null)).IsNotNull()))),
+        Case(() => Sql.Select(Sql.BinaryListAgg(Sql.Literal("a")))),
+        Case(() => Sql.Select(Sql.BinaryListAggDistinct(Sql.Literal("b")))),
+        Case(() => Sql.Select(Sql.BinaryListAgg(Sql.Literal("a"), Sql.Literal(new byte[] { 44 })))),
+        Case(() => Sql.Select(Sql.BinaryListAggDistinct(Sql.Literal("b"), Sql.Literal(new byte[] { 47 })))),
+        Case(() => Sql.Select(Sql.GroupConcat(Sql.Literal("a")).Separator(Sql.Literal(";")))),
         Case(() => Sql.Select(Sql.AnyValue(Sql.Two()))),
         Case(() => Sql.Select(Sql.AnyValue(Sql.Literal((int?)3)))),
         Case(() => Sql.Select(Sql.AnyValueReference(Sql.Literal("cedar")))),

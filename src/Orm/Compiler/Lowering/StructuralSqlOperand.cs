@@ -303,6 +303,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             return Materialize<RowExpressionN>();
         return element.ToDisplayString() switch
         {
+            "byte" => Materialize<byte>(),
             "string" => Materialize<string>(),
             "Korda.Orm.NamedWindow" => Materialize<NamedWindow>(),
             "Korda.Orm.SqlCompositeAttribute" => Materialize<SqlCompositeAttribute>(),
