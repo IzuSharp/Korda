@@ -14,6 +14,7 @@ def verify(client, family, directory, env=None):
     if int(limit.stdout.strip()) == 4096:
         return verify_packet(client, family, directory, env)
     executed = verify_column_filters(client, directory, prefix, env)
+    executed += verify_constructed_wire(client, directory, prefix, env)
 
     # Rebind a single prepared statement to different paths. Its JSON_TABLE
     # declarations remain constant even as member names, indices and mode change.
@@ -631,6 +632,39 @@ def verify(client, family, directory, env=None):
     else:
         assert proof.stdout.rstrip("\n") == "NULL", proof.stdout
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
+
+
+def constructed_wire_expected():
+    texts = ["", "é", "Ａ", "🙂", "a ", "  ", "ab  ", "ab c", "x/y", 'q"e', "a\tb", "a\\b"]
+    cases = [(label + str(i), value, width) for label, width in (("text", 2), ("long", 16))
+             for i, value in enumerate(texts)]
+    cases += [("text-bytes" + str(i), value, None) for i, value in enumerate(texts[:9])]
+    cases += [("integer", -12, 2), ("integer-bytes", -(1 << 63), None), ("true", True, 4),
+              ("false", False, 4), ("boolean-bytes", False, None), ("null", None, 3)]
+    for label, value, width in cases:
+        for operation in ("value", "query", "conditional", "wrapped"):
+            if operation == "value":
+                result = (value if value is None or isinstance(value, str) else
+                          ("t" if value else "f") if isinstance(value, bool) else str(value))
+            else:
+                result = json.dumps([value] if operation == "wrapped" else value, ensure_ascii=False)
+            if result is not None and width is not None:
+                result = None if len(result.rstrip(" ")) > width else result[:width]
+            yield label, operation, value, width, result
+
+
+def verify_constructed_wire(client, directory, prefix, env):
+    cases = list(constructed_wire_expected())
+    queries = [(directory / (prefix + "-wire-" + label + "-" + op + ".sql")).read_text()
+               for label, op, value, width, expected in cases]
+    control = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                             input="SET SESSION sql_mode='NO_BACKSLASH_ESCAPES';\n"+";\n".join(queries)+";\n",
+                             text=True, capture_output=True, env=env, check=True)
+    observed = control.stdout.splitlines()
+    assert len(observed) == len(cases), (len(observed), len(cases))
+    for actual, (label, operation, _, _, expected) in zip(observed, cases):
+        assert actual == ("NULL" if expected is None else expected.encode().hex().upper()), (prefix,label,operation,actual,expected)
+    return len(cases)
 
 
 def verify_column_filters(client, directory, prefix, env):
