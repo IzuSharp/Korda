@@ -35,6 +35,7 @@ internal static partial class StructuralJoinCases
                 throw new InvalidDataException("An open scalar-subquery name lost its callback or dynamic proof boundary.");
         }
         VerifyCases(basis, profiles, [
+            Case((left, right) => Sql.Select(Sql.One()).Where(QueryFieldMetadata.AsField(Sql.Select(Sql.One())).IsNotNull())),
             Case((left, right) => Sql.Select(Sql.One()).Where(QueryFieldMetadata.AsField(Sql.Select(left.Column("v", SqlTypes.Int32)).From(left)).IsNotNull())),
             Case((left, right) => Sql.Select(Sql.One()).Where(QueryFieldMetadata.AsField(Sql.Select(left.Column("v", SqlTypes.Int32)).From(left), "fixed_name").IsNotNull())),
             Case((left, right) => Sql.Select(Sql.One()).Where(QueryFieldMetadata.AsField(Sql.Select(left.Column("v", SqlTypes.Int32)).From(left), f => "computed_name").IsNotNull())),
