@@ -213,9 +213,7 @@ internal static class SqliteJsonPathWriter
         LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
         AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
             NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
-        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length or
-            FunctionId.Trim or FunctionId.Replace or FunctionId.CharLength } call =>
-            call.Arguments.All(Scalar),
+        FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar && call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         ScalarSubqueryNode { Query: SelectNode { From: null or TableNode, Projection.Length: 1,
             Joins.IsEmpty: true, GroupBy.IsEmpty: true, Having: null, Qualify: null, Windows.IsEmpty: true,

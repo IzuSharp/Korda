@@ -11,6 +11,8 @@ def verify(db, directory):
     for name in ("doc", "empty", "error", "first", "next", "inner"):
         def tick(value, label=name):
             calls.append(label)
+            if label in ("empty", "error") and value == "raise in selected fallback":
+                raise ValueError("The selected SQL function raised")
             return value
         db.create_function("tick_" + name, 1, tick)
 
@@ -50,6 +52,26 @@ def verify(db, directory):
     check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
     check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")
     check("word-fallbacks", ('{"n":null}', "  empty ", "xx!"), None)
+    for document, left, right, expected, visited in (
+        ('{}', "é😀a", "other", "😀a", ("doc", "empty")),
+        ('{}', None, "other", None, ("doc", "empty")),
+        ('invalid', "other", "é😀a", "😀", ("doc", "error")),
+        ('{"n":[]}', "other", "", "", ("doc", "error")),
+        ('{"n":"actual"}', "unused", "unused", "actual", ("doc",)),
+        ('{"n":null}', "unused", "unused", None, ("doc",)),
+        (None, "unused", "unused", None, ("doc",)),
+    ):
+        check("slice-fallbacks", (document, left, right), expected, visited)
+    failing_word = "raise in selected fallback"
+    check("slice-fallbacks", ('{"n":"actual"}', failing_word, failing_word), "actual")
+    for document, label in (('{}', 'empty'), ('invalid', 'error')):
+        calls.clear()
+        try:
+            db.execute(sql("slice-fallbacks"), (document, failing_word, failing_word)).fetchone()
+        except sqlite3.OperationalError as error:
+            assert "user-defined function raised exception" in str(error) and calls == ["doc", label], (error, calls)
+        else:
+            raise AssertionError((document, "expected the selected SQL function to raise"))
     check("length-fallbacks", ('{}', "é😀", None), 2, ("doc", "empty"))
     check("length-fallbacks", ('{}', "", None), 0, ("doc", "empty"))
     check("length-fallbacks", ('{"n":[]}', "é😀", None), None, ("doc", "error"))
