@@ -1199,6 +1199,16 @@ internal static partial class Program
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+        CompiledDispatchMetrics.RecordHit();
+        CompiledDispatchMetrics.RecordProfileMiss();
+        long allocated = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 1024; i++)
+        {
+            CompiledDispatchMetrics.RecordHit();
+            CompiledDispatchMetrics.RecordProfileMiss();
+        }
+        if (GC.GetAllocatedBytesForCurrentThread() != allocated)
+            throw new InvalidOperationException("Unobserved dispatch metrics allocated managed memory.");
         CheckStreamLifetime();
         CheckFactoryFaults();
         using var connection = new SqliteConnection("Data Source=:memory:");
@@ -1207,6 +1217,7 @@ internal static partial class Program
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             if (limit == 32766) CheckCorruptDispatch(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            CheckExplicitDispatch(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBoundEntries(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckExplicitValidation(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckSnapshotPolicies(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
@@ -1498,6 +1509,31 @@ internal static partial class Program
         }
         if (BoundDefaultText(session, limit) != "hello" || BoundDefaultTextAsync(session, limit).GetAwaiter().GetResult() != "optional")
             throw new Exception("Nullable reference result or optional cancellation token changed.");
+    }
+
+    private static void CheckExplicitDispatch(OrmSession session, int limit)
+    {
+        var dispositions = new List<string>();
+        using var listener = new System.Diagnostics.Metrics.MeterListener();
+        listener.InstrumentPublished = (instrument, observer) =>
+        {
+            if (instrument.Meter.Name == "Korda.Orm" && instrument.Name == "korda.orm.precompile.dispatches")
+                observer.EnableMeasurementEvents(instrument);
+        };
+        listener.SetMeasurementEventCallback<long>((_, amount, tags, _) =>
+        {
+            foreach (var tag in tags)
+                if (tag.Key == "korda.orm.precompile.disposition" && tag.Value is string disposition && amount == 1)
+                    dispositions.Add(disposition);
+        });
+        listener.Start();
+        string expected = limit == 32766 ? "CompiledHit" : "RuntimeProfileMiss";
+        if (ExplicitInt64(session, limit, 37) != 37 || dispositions.Count != 1 || dispositions[0] != expected)
+            throw new Exception("Explicit scalar dispatch changed its value or decision count: " + string.Join(",", dispositions));
+        dispositions.Clear();
+        if (FrozenExplicitList(session, limit, x => x, list => ParameterValues.Empty.WithList(list, new[] { 1, 7 })) != true ||
+            dispositions.Count != 1 || dispositions[0] != expected)
+            throw new Exception("Explicit list dispatch changed its membership result or decision count: " + string.Join(",", dispositions));
     }
 
     private static void CheckExplicitTypes(OrmSession session, int limit)

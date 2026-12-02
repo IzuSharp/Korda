@@ -37,17 +37,18 @@ internal static class RoutineDispatchCases
         }
         else
         {
-            Execute("SET @korda_dispatch_calls = 0");
+            Execute("CREATE TEMPORARY TABLE korda_dispatch_calls (calls BIGINT NOT NULL) ENGINE=MEMORY");
+            Execute("INSERT INTO korda_dispatch_calls VALUES (0)");
             Execute("DROP FUNCTION IF EXISTS korda_fixture_pair");
             Execute("""
-                CREATE FUNCTION korda_fixture_pair(a INT, b INT) RETURNS INT DETERMINISTIC NO SQL
+                CREATE FUNCTION korda_fixture_pair(a INT, b INT) RETURNS INT DETERMINISTIC MODIFIES SQL DATA
                 BEGIN
-                  SET @korda_dispatch_calls = @korda_dispatch_calls + 1;
+                  UPDATE korda_dispatch_calls SET calls = calls + 1;
                   IF a = -91 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'dispatch probe'; END IF;
                   RETURN 10 * a + b;
                 END
                 """);
-            read = "SELECT @korda_dispatch_calls";
+            read = "SELECT calls FROM korda_dispatch_calls";
         }
         return () =>
         {
