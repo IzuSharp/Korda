@@ -12,7 +12,7 @@ internal static class JsonFunctionWriter
         _ => throw new KordaOrmException("KORM-DIALECT-001", "json.returning.type", "The SQL/JSON RETURNING type has no implemented profile spelling.")
     };
 
-    private static string ValueReturningType(SqlTypeDescriptor type)
+    internal static string ValueReturningType(SqlTypeDescriptor type)
     {
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "date";

@@ -23,6 +23,30 @@ internal static class PostgresJsonValueCases
             SaveQueries("json-jsonb-" + i, jsonQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
             SaveQueries("jsonb-json-" + i, jsonbQuery.Returning(Sql.NullableJsonType), Sql.NullableJsonType);
             SaveQueries("jsonb-jsonb-" + i, jsonbQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
+            SaveTyped("bool", SqlTypes.NullableBoolean);
+            SaveTyped("i16", SqlTypes.NullableInt16);
+            SaveTyped("i32", SqlTypes.NullableInt32);
+            SaveTyped("i64", SqlTypes.NullableInt64);
+            SaveTyped("f32", SqlTypes.NullableFloat32);
+            SaveTyped("f64", SqlTypes.NullableFloat64);
+            SaveTyped("uuid", SqlTypes.NullableUuid);
+            SaveTyped("date", SqlTypes.NullableDate);
+            for (int p = 0; p <= 6; p++)
+            {
+                SaveTyped("time" + p, SqlTypes.NullableTime.Precision(p));
+                SaveTyped("timetz" + p, SqlTypes.NullableOffsetTime.Precision(p));
+                SaveTyped("stamp" + p, SqlTypes.NullableTimestamp.Precision(p));
+                SaveTyped("stamptz" + p, SqlTypes.NullableTimestampTz.Precision(p));
+            }
+            void SaveTyped<T>(string name, SqlType<T> type)
+            {
+                var e = rows.Column("e", type);
+                var r = rows.Column("r", type);
+                Save("typed-json-" + name + "-" + i, Sql.JsonValue(rows.Column("d", Sql.NullableJsonType), path)
+                    .Returning(type).DefaultOnEmpty(e).DefaultOnError(r));
+                Save("typed-jsonb-" + name + "-" + i, Sql.JsonbValue(rows.Column("d", Sql.NullableJsonbType), path)
+                    .Returning(type).DefaultOnEmpty(e).DefaultOnError(r));
+            }
             if (i == 0)
             {
                 Save("calls", text.DefaultOnEmpty(Observe("empty_tick", empty)).DefaultOnError(Observe("error_tick", error)));
