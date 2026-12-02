@@ -2202,7 +2202,7 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -2282,7 +2282,7 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -2845,7 +2845,8 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Corpus/merge_key_only.py#write",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -5049,7 +5050,7 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -9421,7 +9422,7 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -9627,7 +9628,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -9833,7 +9834,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -9936,7 +9937,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -10027,7 +10028,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -10129,7 +10130,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -12347,7 +12348,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -16718,7 +16719,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -16924,7 +16925,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -16974,7 +16975,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17024,7 +17025,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17069,7 +17070,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17114,7 +17118,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17159,7 +17166,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17204,7 +17214,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17249,7 +17262,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17294,7 +17310,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17339,7 +17358,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17376,7 +17398,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17413,7 +17438,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17450,7 +17478,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17495,7 +17526,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17540,7 +17574,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17585,7 +17622,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17622,7 +17662,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17659,7 +17702,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17696,7 +17742,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17741,7 +17790,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17786,7 +17838,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17831,7 +17886,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17868,7 +17926,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17905,7 +17966,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17942,7 +18006,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17987,7 +18054,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18032,7 +18102,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18077,7 +18150,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18129,7 +18205,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18181,7 +18260,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18233,7 +18315,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18285,7 +18370,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18337,7 +18425,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18389,7 +18480,10 @@
       ],
       "Fixtures": [
         "verify_merge.py",
-        "Insert/verify.py"
+        "Insert/verify.py",
+        "tests/Orm/Precompile/Corpus/merge_models.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -20608,7 +20702,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -20892,7 +20986,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21099,7 +21193,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21156,7 +21250,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21259,7 +21353,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21316,7 +21410,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21523,7 +21617,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21580,7 +21674,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21683,7 +21777,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21740,7 +21834,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22479,7 +22573,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_assignments.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeAssignmentConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22559,7 +22653,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_assignments.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeAssignmentConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22699,7 +22793,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22771,7 +22865,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22836,7 +22930,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22886,7 +22980,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -43386,7 +43480,8 @@
           "ReturnType": "Korda.Orm.KeyedMerge"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "required-planned",
+      "DispositionReason": "The reviewed deprecated keyed MERGE SELECT requires at least one key and one non-key assignment. With a single target field the matched update is empty, which the four-profile contract rejects before SQL emission (KORM-QUERY-002/KeyedMerge). The public CLR method is bound; degrees 2–22 have positive PostgreSQL executions."
     },
     {
       "Id": "org.jooq.MergeValuesStep1.values.62da93717011e18ca7bc3c02",
@@ -52109,7 +52204,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52143,7 +52238,7 @@
           "ReturnType": "Korda.Orm.MergeBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52177,7 +52272,7 @@
           "ReturnType": "Korda.Orm.MergeBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52204,7 +52299,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52238,7 +52333,7 @@
           "ReturnType": "Korda.Orm.MergeBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52265,7 +52360,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52299,7 +52394,7 @@
           "ReturnType": "Korda.Orm.MergeBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52326,7 +52421,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52360,7 +52455,7 @@
           "ReturnType": "Korda.Orm.MergeBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52387,7 +52482,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52421,7 +52516,7 @@
           "ReturnType": "Korda.Orm.MergeBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52448,7 +52543,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MergeModelAction>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52475,7 +52570,7 @@
           "ReturnType": "Korda.Orm.WithClause"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52502,7 +52597,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52521,7 +52616,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52548,7 +52643,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52567,7 +52662,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52586,7 +52681,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52613,7 +52708,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52632,7 +52727,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52659,7 +52754,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52678,7 +52773,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationRow>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52705,7 +52800,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52732,7 +52827,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52751,7 +52846,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52778,7 +52873,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52797,7 +52892,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52824,7 +52919,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52843,7 +52938,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52862,7 +52957,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -52889,7 +52984,7 @@
           "ReturnType": "Korda.Orm.MergeModelAction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

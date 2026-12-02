@@ -25,7 +25,7 @@ public static partial class DdlOperations
     /// <summary>Applies Alter to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Alter, D.Table> Alter(this DdlBuilder<D.Alter, D.Table> b, SqlConstraint name) =>
-        b.Alter(DdlOperations.NamedConstraint(name));
+        b.AlterConstraint(DdlOperations.NamedConstraint(name));
 
     /// <summary>Applies Alter to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -95,7 +95,7 @@ public static partial class DdlOperations
     /// <summary>Applies Drop to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Alter, D.Table> Drop(this DdlBuilder<D.Alter, D.Table> b, SqlConstraint name) =>
-        b.Drop(DdlOperations.NamedConstraint(name));
+        b.DropConstraint(DdlOperations.NamedConstraint(name));
 
     /// <summary>Applies Drop to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -180,7 +180,7 @@ public static partial class DdlOperations
     /// <summary>Applies DropIfExists to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
     public static DdlBuilder<D.Alter, D.Table> DropIfExists(this DdlBuilder<D.Alter, D.Table> b, SqlConstraint name) =>
-        b.DropIfExists(DdlOperations.NamedConstraint(name));
+        b.DropConstraintIfExists(DdlOperations.NamedConstraint(name));
 
     /// <summary>Applies DropIfExists to the supplied identifier.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]

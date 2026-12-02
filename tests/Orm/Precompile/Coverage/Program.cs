@@ -72,6 +72,16 @@ if (args is [_, _, "write-predicates", var writePredicates])
     DegreeSourceCases.Verify(writePredicates, "write-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "merge-key-only", var mergeKeyOnly])
+{
+    DegreeSourceCases.Verify(mergeKeyOnly, "merge-key-only.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "merge-models", var mergeModels])
+{
+    DegreeSourceCases.Verify(mergeModels, "merge-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "merge-assignments", var mergeAssignments])
 {
     DegreeSourceCases.Verify(mergeAssignments, "merge-assignments.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -107,6 +117,12 @@ if (args is [_, _, "qualified-joins", var joins])
     DegreeSourceCases.Verify(joins, "qualified-joins.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "aggregate-sources", var aggregates])
+{
+    DegreeSourceCases.Verify(aggregates, "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+
 if (args is [_, _, "field-predicates", var predicates])
 {
     DegreeSourceCases.Verify(predicates, "field-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -139,6 +155,12 @@ if (args is [_, _, "array-xml-declarations", var arrayXml])
     DegreeSourceCases.Verify(arrayXml, "xml-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "table-ddl-sources", var tableDdl])
+{
+    DegreeSourceCases.Verify(tableDdl, "table-ddl-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+
 if (args is [_, _, "condition-sources", var conditionSources])
 {
     DegreeSourceCases.Verify(conditionSources, "condition-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -197,6 +219,7 @@ NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalo
 TableLikeSourceCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 SelectRecordBoundCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "unique-constraints.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "scalar-select.json", compilation.RemoveAllSyntaxTrees(), catalog);
 SerializedSourceCases.Verify(Path.Combine(args[3], "serialized"), compilation.RemoveAllSyntaxTrees(), catalog);
@@ -205,15 +228,18 @@ DegreeSourceCases.Verify(args[3], "insert-degrees.json", compilation.RemoveAllSy
 DegreeSourceCases.Verify(args[3], "merge-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-assignments.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "merge-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "write-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "update-row-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "returning-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "merge-key-only.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-prefix-queries.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "relational-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "pattern-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "array-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "xml-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "table-ddl-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "case-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "value-cast-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
