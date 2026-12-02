@@ -80,16 +80,24 @@ internal static class PostgresDeclarationFactory
                 return range.Bind(name, (SqlNullability)nullability, driverCarrier, elementCarrier, compilation, registered);
             }
         }
-        if (nullability == (int)SqlNullability.Nullable)
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && args["family"].ConstantValue is { HasValue: true, Value: int network } &&
+            (PostgresTypeFamily)network is PostgresTypeFamily.Inet or PostgresTypeFamily.Cidr &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null })
         {
-            if (call.TargetMethod.Name != nameof(Sql.PostgresType) || args["family"].ConstantValue is not { HasValue: true, Value: int network } ||
-                (PostgresTypeFamily)network is not (PostgresTypeFamily.Inet or PostgresTypeFamily.Cidr) ||
-                args["facets"].ConstantValue is not { HasValue: true, Value: null }) return null;
             var networkType = PostgresDeclarationRecipe.Closed.Single(item => item.Member == ((PostgresTypeFamily)network).ToString());
-            if (codec != networkType.CodecId || !name.Segments.SequenceEqual(networkType.AvailabilityId.Split('.'), StringComparer.Ordinal)) return null;
-            proof = names.Add(factory);
-            return networkType.OptionalNetwork(name, call.TargetMethod.TypeArguments[0], compilation);
+            if (!name.Segments.SequenceEqual(networkType.AvailabilityId.Split('.'), StringComparer.Ordinal)) return null;
+            if (codec == "postgresql." + name.Segments[1] + ".registered-carrier.v1")
+            {
+                proof = names.Add(factory);
+                return networkType.NetworkCarrier(name, call.TargetMethod.TypeArguments[0], (SqlNullability)nullability, compilation);
+            }
+            if (codec == networkType.CodecId && nullability == (int)SqlNullability.Nullable)
+            {
+                proof = names.Add(factory);
+                return networkType.OptionalNetwork(name, call.TargetMethod.TypeArguments[0], compilation);
+            }
         }
+        if (nullability == (int)SqlNullability.Nullable) return null;
         var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
             name.Segments.SequenceEqual(item.AvailabilityId.Split('.'), StringComparer.Ordinal));
         var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");

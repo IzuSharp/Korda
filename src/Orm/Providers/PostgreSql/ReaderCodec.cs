@@ -76,7 +76,7 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         if (target.Parameters is not NpgsqlParameterCollection) throw OrmSession.Incompatible();
         parameter.ParameterName = occurrence.Name;
         parameter.Direction = direction;
-        if (wireSchema == "pg_catalog" && !nativeEnum && !qualifiedExtension)
+        if (wireSchema == "pg_catalog" && !nativeEnum && !qualifiedExtension && rangeSubtype is null)
             parameter.NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType;
         else
             parameter.DataTypeName = wireSchema + "." + storageNames[0];

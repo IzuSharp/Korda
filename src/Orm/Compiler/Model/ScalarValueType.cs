@@ -87,10 +87,16 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     {
         if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var value] })
             type = value;
-        if (descriptor.Id == AdvancedTypeCatalog.Inet.Type.Descriptor.Id)
-            return type.Name == nameof(SqlInet) && type.ContainingAssembly.Name == "Korda.Orm.Contracts";
-        if (descriptor.Id == AdvancedTypeCatalog.Cidr.Type.Descriptor.Id)
-            return type.ToDisplayString() == "System.Net.IPNetwork";
+        if (descriptor.Id == AdvancedTypeCatalog.Inet.Type.Descriptor.Id || descriptor.Id == AdvancedTypeCatalog.Cidr.Type.Descriptor.Id)
+        {
+            // A registered application carrier has Roslyn-only metadata. The emitter also compares
+            // the complete assembly-qualified CLR identity of the bound terminal before rewriting.
+            if (descriptor.RuntimeClrType is null && type is INamedTypeSymbol
+                { TypeKind: TypeKind.Struct, SpecialType: SpecialType.None, IsGenericType: false, IsRefLikeType: false }) return true;
+            return descriptor.Id == AdvancedTypeCatalog.Inet.Type.Descriptor.Id
+                ? type.Name == nameof(SqlInet) && type.ContainingAssembly.Name == "Korda.Orm.Contracts"
+                : type.ToDisplayString() == "System.Net.IPNetwork";
+        }
         if (descriptor.Id.Value.StartsWith("pg.range|", StringComparison.Ordinal)) return PostgresDriverRange.IsDriverCarrier(type);
         if (descriptor.Id.Value.StartsWith("pg.citext|", StringComparison.Ordinal) || descriptor.Id.Value.StartsWith("pg.ltree|", StringComparison.Ordinal))
             return type.SpecialType == SpecialType.System_String;

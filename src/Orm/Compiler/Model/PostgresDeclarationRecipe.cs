@@ -8,7 +8,11 @@ namespace Korda.Orm.Compiler.Model;
 internal sealed record PostgresDeclarationRecipe(string Member, string OperationId, string AvailabilityId,
     string CodecId, ScalarValueType ValueType)
 {
-    internal string ReceiverKind => ExtensionName is null ? Member : "Qualified" + Member;
+    internal string ReceiverKind => RegisteredNetwork ? "Registered" + Member : ExtensionName is null ? Member : "Qualified" + Member;
+    internal bool RegisteredNetwork { get; init; }
+    internal static IEnumerable<ReceiverOperation> RegisteredNetworks => Closed
+        .Where(recipe => recipe.Member is nameof(AdvancedTypeCatalog.Cidr) or nameof(AdvancedTypeCatalog.Inet))
+        .Select(recipe => new ReceiverOperation("Registered" + recipe.Member, recipe.OperationId, "default"));
     internal static IEnumerable<ReceiverOperation> QualifiedExtensions => Closed
         .Where(recipe => recipe.Member is nameof(AdvancedTypeCatalog.Citext) or nameof(AdvancedTypeCatalog.Hstore) or nameof(AdvancedTypeCatalog.Ltree))
         .Select(recipe => new ReceiverOperation("Qualified" + recipe.Member, recipe.OperationId, "default"));
@@ -75,6 +79,22 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         var type = ValueType.Descriptor with { Id = SqlSemanticBuilder.QualifiedTypeId("pg." + wire, name), Nullability = nullability };
         return this with { CodecId = "postgresql.qualified." + wire + ".v1", AvailabilityId = "default", ExtensionName = name,
             UsesPortableCarrier = true, ValueType = ValueType with { Descriptor = type } };
+    }
+
+    internal PostgresDeclarationRecipe? NetworkCarrier(SqlName name, ITypeSymbol carrier, SqlNullability nullable,
+        Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        bool lifted = carrier is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T };
+        var bare = lifted ? ((INamedTypeSymbol)carrier).TypeArguments[0] : carrier;
+        if (lifted != (nullable == SqlNullability.Nullable) || bare is not INamedTypeSymbol
+            { TypeKind: TypeKind.Struct, SpecialType: SpecialType.None, IsGenericType: false, IsRefLikeType: false, IsFileLocal: false } type ||
+            !compilation.IsSymbolAccessibleWithin(type, compilation.Assembly)) return null;
+        for (var owner = type.ContainingType; owner is not null; owner = owner.ContainingType)
+            if (owner.IsGenericType || owner.IsFileLocal) return null;
+        var descriptor = SqlTypeDescriptor.FromMetadata(ValueType.Descriptor.Id, ClrIdentityBuilder.FromSymbol(carrier, compilation), nullable, new());
+        return this with { AvailabilityId = "default", CodecId = "postgresql." + name.Segments[1] + ".registered-carrier.v1",
+            NetworkName = name, RegisteredNetwork = true, UsesPortableCarrier = true, ValueType = new(SpecialType.None,
+            carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), Member, descriptor) };
     }
 
     internal PostgresDeclarationRecipe? OptionalNetwork(SqlName name, ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation)

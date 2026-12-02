@@ -31,6 +31,16 @@ internal static class NamedRangeChecks
         using var connection = source.OpenConnection();
         await using var transaction = await connection.BeginTransactionAsync();
         using var command = connection.CreateCommand();
+        // An explicitly named range must retain its DataTypeName, even in the system schema.
+        var qualified = Sql.PostgresRange<NpgsqlRange<int>,int>(Sql.Name("pg_catalog", "korda_test_range"),
+            SqlTypes.Int32, Codec, value => value);
+        var qualifiedCatalog = PostgreSqlRangeMapping.Create(qualified).Register(
+            new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs)).Build();
+        var qualifiedServices = new PostgreSqlServices(PostgreSqlProfile.Create(), qualifiedCatalog);
+        var namedParameter = qualifiedServices.Parameters.Create(command, qualified.Type, NpgsqlRange<int>.Empty,
+            new(default, -1, 0, "", qualified.Type.Descriptor));
+        if (namedParameter is not NpgsqlParameter { DataTypeName: "pg_catalog.korda_test_range" })
+            throw new InvalidDataException("The registered range name was replaced by an inferred driver type.");
         command.Transaction = transaction;
         command.CommandText = """
             CREATE SCHEMA korda_range_fixture;

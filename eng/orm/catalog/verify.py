@@ -220,6 +220,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     declared_receivers.append({"ReceiverKind": "ReferenceDomain", "OperationId": "pg-type.domain", "AvailabilityId": "default"})
     declared_receivers.append({"ReceiverKind": "TextEnum", "OperationId": "pg-type.enum", "AvailabilityId": "default"})
     declared_receivers.append({"ReceiverKind": "RegisteredRange", "OperationId": "pg-type.range", "AvailabilityId": "default"})
+    declared_receivers.extend({"ReceiverKind": "Registered" + name, "OperationId": "pg-type." + name.lower(), "AvailabilityId": "default"}
+                              for name in ("Cidr", "Inet"))
     partial = {}
     builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
