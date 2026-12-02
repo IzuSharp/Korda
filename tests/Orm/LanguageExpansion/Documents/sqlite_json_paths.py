@@ -25,6 +25,13 @@ def verify(db, directory):
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
+    try:
+        db.execute((directory / "sqlite-constructor-on-empty.sql").read_text()).fetchone()
+    except sqlite3.OperationalError as error:
+        assert "malformed JSON" in str(error), error
+    else:
+        raise AssertionError("A missing member of a fixed constructor must select ERROR ON EMPTY.")
+
     for receiver in ("value", "query"):
         for state in ("present", "missing", "error"):
             for policy in ("null-empty", "error-empty", "null-error", "error-error"):
