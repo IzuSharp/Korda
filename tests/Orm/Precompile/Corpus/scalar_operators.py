@@ -1,6 +1,7 @@
 """Build typed query and ordinary controls for the portable bit, numeric and character source operations."""
 import argparse
 from dataclasses import dataclass
+from uuid import UUID
 import json
 from pathlib import Path
 import re
@@ -27,7 +28,7 @@ class Case:
     symbol: str
     operation: str
     expression: str
-    expected: int | str
+    expected: int | str | UUID
     nullable_expression: str | None = None
 
 
@@ -113,14 +114,51 @@ def bit_model(method, operation, roles):
     return Case(documentation_id(method), operation, expression, expected)
 
 
+CALENDAR = {"Year": 2000, "Month": 1, "Day": 1, "DayOfWeek": 7, "IsoDayOfWeek": 6,
+            "DayOfYear": 1, "Week": 52, "Quarter": 1, "Century": 20, "Decade": 200, "Millennium": 2}
+
+
+def calendar_or_uuid(method, operation):
+    name = method["MethodName"]
+    function = name.removesuffix("Nullable")
+    if method["DeclaringType"] != "Korda.Orm.Sql" or len(method["Parameters"]) != 1:
+        return None
+    source = method["Parameters"][0]["Type"]
+    field = source.startswith("Korda.Orm.Field`1<")
+    nullable = name.endswith("Nullable")
+    if function in CALENDAR:
+        if "System.DateOnly" not in source:
+            return None
+        # January 1 is still in the previous ISO week-year, and the year is on a century boundary.
+        carrier = "DateOnly?" if nullable else "DateOnly"
+        value = f"({carrier})new DateOnly(2000, 1, 1)"
+        absent = f"({carrier})null"
+        descriptor = "SqlTypes.NullableDate" if nullable else "SqlTypes.Date"
+        if field:
+            value = f"Sql.Literal({value}, {descriptor})"
+            absent = f"Sql.Literal({absent}, {descriptor})"
+        expected = CALENDAR[function]
+    elif function == "BinToUuid" and "System.Byte[]" in source:
+        expected = UUID("00112233-4455-6677-8899-aabbccddeeff")
+        value = "new byte[] { " + ", ".join(map(str, expected.bytes)) + " }"
+        absent = "(byte[]?)null"
+        if field:
+            value = f"Sql.Value<byte[]?>({value})" if nullable else f"Sql.Value({value}, SqlTypes.Binary)"
+            absent = f"Sql.Value<byte[]?>({absent})"
+    else:
+        return None
+    return Case(documentation_id(method), operation, f"Sql.{name}({value})", expected,
+                f"Sql.{name}({absent})" if nullable else None)
+
+
 def corpus():
     roles = json.loads((ROOT / "tests/Orm/LanguageExpansion/Scalar/qom_roles.json").read_bytes())["E02"]
     by_symbol = {}
-    for family in ["E01", "E02", "E03"]:
+    for family in ["E01", "E02", "E03", "E05", "E06"]:
         data = json.loads((ROOT / f"src/Orm/Language/Catalog/operations/{family}.json").read_bytes())
         for operation in data["Operations"]:
             for method in operation["CSharpMethods"]:
-                candidate = direct(method, operation["OperationId"])
+                candidate = direct(method, operation["OperationId"]) or calendar_or_uuid(method, operation["OperationId"])
                 if candidate is None and family == "E02":
                     candidate = bit_model(method, operation["OperationId"], roles)
                 if candidate is not None:
@@ -150,7 +188,8 @@ def write(directory):
                 for label, expr, expected in forms:
                     source.append(f"    internal static object? {label}(OrmSession session) => Sql.Select({expr}).Single(session);")
                     if not control:
-                        rows.append(dict(group=class_name, method=label, symbol=case.symbol, operation=case.operation, expected=expected))
+                        rows.append(dict(group=class_name, method=label, symbol=case.symbol, operation=case.operation,
+                                         expected=str(expected) if isinstance(expected, UUID) else expected))
             source.append("}")
         source.extend([f"internal static class {class_name}Checks", "{", "    internal static void Verify(OrmSession session)", "    {"])
         for item in [r for r in rows if r["group"] == class_name]:
@@ -160,6 +199,8 @@ def write(directory):
                 call = f"{class_name}{suffix}.{label}(session)"
                 if expected is None:
                     guard = f"{call} is not null"
+                elif item["operation"] == "scalar.binToUuid":
+                    guard = f'!Equals({call}, new Guid("{expected}"))'
                 elif isinstance(expected, str):
                     guard = f"!Equals({call}, {json.dumps(expected)})"
                 else:

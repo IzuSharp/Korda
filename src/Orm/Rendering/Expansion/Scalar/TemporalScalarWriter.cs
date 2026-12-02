@@ -200,7 +200,11 @@ internal static class TemporalScalarWriter
                     string format = node.Function == FunctionId.Quarter ? "%m" : "%Y";
                     Wrap("((CAST(STRFTIME('" + format + "', ", ") AS INTEGER) " + start + ") / " + divisor + " " + delta + ")");
                 }
-                else if (mysql) Wrap("((YEAR(", ") " + start + ") DIV " + divisor + " " + delta + ")");
+                else if (mysql)
+                {
+                    // YEAR is unsigned on MySQL. Expose signed integer metadata for the checked Int32 projection.
+                    Wrap("((CAST(YEAR(", ") AS SIGNED) " + start + ") DIV " + divisor + " " + delta + ")");
+                }
                 else return false;
                 return true;
             default:

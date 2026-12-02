@@ -65,6 +65,8 @@ internal static class ExtendedLiteralCases
         Add(Sql.Literal((Guid?)Guid.Empty));
         Add(Sql.Literal((Guid?)null));
         Add(Sql.Literal(new DateOnly(day: 29, month: 2, year: 2024)));
+        Add(Sql.Literal((DateOnly)new DateOnly(2024, 2, 29), SqlTypes.Date));
+        Reject("Sql.Literal((DateOnly)new DateOnly(opaque.Length, 2, 29), SqlTypes.Date)", "ORMPC004");
         Add(Sql.Literal((DateOnly?)new DateOnly(2024, 2, 29)));
         Add(Sql.Literal((DateOnly?)null));
         Add(Sql.Literal(new TimeOnly(8, 7, 6, 543, 210)));

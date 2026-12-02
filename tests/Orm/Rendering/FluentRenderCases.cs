@@ -31,6 +31,14 @@ internal static class FluentRenderCases
 
     internal static void Run()
     {
+        var sqliteReal = RenderProfiles.For(DatabaseFamily.Sqlite);
+        foreach (var (value, token) in new[] { (-8.0, "-8.0"), (-0.0, "-0.0"), (1.25, "1.25"), (1e20, "1E+20") })
+        {
+            var real = SqlRenderer.Render(Sql.Select(Sql.Literal(value).As("n")), sqliteReal);
+            Require(real.Sql == $"SELECT {token} AS \"n\"", real.Sql);
+        }
+        var real32 = SqlRenderer.Render(Sql.Select(Sql.Literal(8f).As("n")), sqliteReal);
+        Require(real32.Sql == "SELECT 8.0 AS \"n\"", real32.Sql);
         MySqlOrderAndCast();
         var rules = new RenderProfiles.Rules();
         var pg = RenderProfiles.For(DatabaseFamily.PostgreSql, rules);

@@ -72,7 +72,7 @@ internal static class PortableScalarWriter
             FunctionId.BitSet => field.Arguments.Length == 2 ? Signed("(a | (1 << b))") :
                 "CASE c WHEN 1 THEN " + Signed("(a | (1 << b))") + " WHEN 0 THEN " + Signed("(a & ~(1 << b))") + " END",
             FunctionId.BinToUuid when writer.Profile.Family == DatabaseFamily.MariaDb =>
-                "CASE WHEN OCTET_LENGTH(a)=16 THEN CAST(a AS UUID) END",
+                "CAST(CASE WHEN OCTET_LENGTH(a)=16 THEN CAST(a AS UUID) END AS CHAR(36))",
             _ => null
         };
         if (formula is null) return false;
