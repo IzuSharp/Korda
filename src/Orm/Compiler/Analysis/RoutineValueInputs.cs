@@ -71,7 +71,7 @@ internal static class RoutineValueInputs
                 problem = new(root, "ORMPC014", "The ordered projection is incompatible with its generated DTO mapping.");
                 return null;
             }
-            QueryValidator.Validate(body.Node);
+            QueryValidator.Validate(body.StatementNode);
             problem = null;
             return new(root, ordered[0], matcher.Match(ordered[0].TargetMethod).Binding!, [], slots.ToImmutable(), body, recipes.ToImmutable())
                 {
