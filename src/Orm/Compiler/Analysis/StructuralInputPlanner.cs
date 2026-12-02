@@ -160,20 +160,20 @@ internal sealed partial class ScalarExpressionPlanner
             var closedCapture = source.NavigationCells.IsDefault ? captureMethod.Construct(carrier) :
                 captureMethod.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
             int ordinal = slot.Argument.Parameter!.Ordinal;
-            IOperation expression = slot.Argument.Value;
+            IOperation capturedExpression = slot.Argument.Value;
             if (source.RetainedValuesTable is { } retained)
             {
-                expression = retained;
+                capturedExpression = retained;
                 ordinal = source.Arguments.Single().Parameter!.Ordinal;
             }
             else if (source.Method.ResultRuleId == "relation.record-column")
             {
-                expression = source.Call.Instance!;
+                capturedExpression = source.Call.Instance!;
                 ordinal = -1;
             }
             else if (slot.Argument is { ArgumentKind: ArgumentKind.ParamCollection, Value: ICollectionExpressionOperation collection } && slot.ElementIndex is int element)
-                expression = collection.Elements[element];
-            Captures.Add(new(index, carrier, descriptor, expression, operation, ordinal, closedCapture, null, step, result.Count));
+                capturedExpression = collection.Elements[element];
+            Captures.Add(new(index, carrier, descriptor, capturedExpression, operation, ordinal, closedCapture, null, step, result.Count));
             result.Add(new(result.Count, index, carrier, descriptor));
             steps.Add(step);
         }
