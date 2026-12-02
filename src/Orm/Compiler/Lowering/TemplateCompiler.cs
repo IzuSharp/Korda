@@ -83,7 +83,7 @@ internal static class TemplateCompiler
                 int ordinal = (int)source;
                 occurrences.Add(new(occurrence.Ordinal, ordinal, -1, TokenSourceKind.CaptureSlot, ordinal, captures[ordinal].ResultOrdinal));
             }
-            layouts.Add(new(0, profile.Name), new([], occurrences.ToImmutable()));
+            layouts.Add(new(0, profile.Name), new(template.TemplateId, [], occurrences.ToImmutable()));
         }
     }
 

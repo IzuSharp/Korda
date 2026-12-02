@@ -1,11 +1,19 @@
 using System.Text;
 using Korda.Orm.Compiler.Model;
-using Korda.Orm.Compiler.Rewrite;
+using Korda.Orm.Precompile.Protocol;
 
 namespace Korda.Orm.Compiler.Emission;
 
 internal static class ParameterFactoryEmitter
 {
+    internal static string IdentityGuard(int index, RenderedPlan template, BoundaryLayout layout)
+    {
+        if (template.TemplateId != layout.TemplateId)
+            throw new ProtocolException("ORMPC022", "The physical parameter factory and the dispatched template have different identities.");
+        string expected = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(layout.TemplateId.Value, quote: true);
+        return $"Template{index}.Id.Value != {expected} ? throw new global::Korda.Orm.KordaOrmException(\"ORMPC022\", \"CompiledDispatch\", \"The template does not match its compiled factory.\") : ";
+    }
+
     internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, System.Collections.Immutable.ImmutableArray<CaptureSlot> captures,
         System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default)
     {
@@ -17,7 +25,7 @@ internal static class ParameterFactoryEmitter
         var add = new StringBuilder();
         if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || layout.ListShapeInputIds.Any(id =>
                 explicitInputs.IsDefault || (uint)id >= (uint)explicitInputs.Length || explicitInputs[id].SourceKind != ExplicitInputKind.ListShape))
-            throw RewriteVerifier.Invalid("Inconsistent direct capture layout.");
+            throw new ProtocolException("ORMPC022", "The generated factory has an inconsistent capture layout.");
         foreach (var occurrence in plan.Parameters)
         {
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
@@ -36,7 +44,7 @@ internal static class ParameterFactoryEmitter
             if (listElement && token.SourceKind == TokenSourceKind.CaptureSlot) logical = checked((int)(occurrence.Slot.Value - 1));
             if (descriptor != occurrence.Type || token.LogicalSlot != logical ||
                 occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != resultOrdinal || token.ElementIndex != occurrence.ElementIndex || occurrence.ElementIndex != -1 && !listElement)
-                throw RewriteVerifier.Invalid("The physical parameter does not identify the typed capture.");
+                throw new ProtocolException("ORMPC022", "The physical parameter does not identify the factory's typed capture.");
             string keyword = token.SourceKind == TokenSourceKind.CaptureSlot
                 ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.IsNamedEnum(explicitInputs[token.SourceId].ValueType, occurrence.Type)
                     ? explicitInputs[token.SourceId].ValueType.ToDisplayString(Microsoft.CodeAnalysis.SymbolDisplayFormat.FullyQualifiedFormat)

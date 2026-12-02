@@ -24,7 +24,7 @@ internal static class ExplicitListCompiler
                 t.Parameters.Any(p => p.Slot != logical.Slot || p.Type != logical.ElementType || (uint)p.ElementIndex >= (uint)list.Count))
                 throw new InvalidOperationException("The rendered list and its fixed element bindings disagree.");
             templates.Add(candidate.Name, new(t.Id, t.Sql, candidate.Profile, t.Parameters, t.Lists, t.Result) { AppliedRuleIds = t.AppliedRules });
-            layouts.Add(new(0, candidate.Name), new([0], [.. t.Parameters.Select(p => new OccurrenceTokenBinding(p.Ordinal, 0, p.ElementIndex,
+            layouts.Add(new(0, candidate.Name), new(t.Id, [0], [.. t.Parameters.Select(p => new OccurrenceTokenBinding(p.Ordinal, 0, p.ElementIndex,
                 TokenSourceKind.ExplicitParameterInput, p.ElementIndex + 1, p.ElementIndex))]));
         }
 
