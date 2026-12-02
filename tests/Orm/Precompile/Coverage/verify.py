@@ -42,6 +42,9 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_ranges.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_subqueries.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_operators.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_membership.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/variable_row_ranges.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/variable_row_comparisons.py", row_fields], check=True)
         subprocess.run([sys.executable, ROOT / "eng/orm/catalog/verify.py", "--package-output", catalog], check=True)
         # Build the normal Language project with one additional public overload.
         # The product checkout and its SDK outputs stay untouched.

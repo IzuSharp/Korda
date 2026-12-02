@@ -49,7 +49,7 @@ internal static class FixedRowComparison
         { Name: "RowExpressionN", Arity: 0, ContainingAssembly.Name: "Korda.Orm.Contracts", ContainingNamespace.Name: "Orm" };
 
     internal static INamedTypeSymbol? SqlRowSequence(ITypeSymbol type) =>
-        SequenceElement(type) is { } row && (ScalarCarriers(row) || IsVariableRow(row)) && row.ContainingAssembly.Name == "Korda.Orm.Contracts" ? row : null;
+        SequenceElement(type) is { } row && (ScalarCarriers(row, allowNullable: true) || IsVariableRow(row)) && row.ContainingAssembly.Name == "Korda.Orm.Contracts" ? row : null;
 
     internal static INamedTypeSymbol? FieldSequence(ITypeSymbol type) => SequenceElement(type) is
         { Name: nameof(IField), ContainingAssembly.Name: "Korda.Orm.Contracts" } field ? field : null;
@@ -175,7 +175,7 @@ internal static class FixedRowComparison
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
             method.TypeArguments.Any(t => ScalarValueType.Find(t) is null)) return false;
         bool fixedField = IsComponent(binding.OperationId) || binding.OperationId == "row.record";
-        bool nullableOperands = binding.OperationId is "row.compare" or "row.range" or "row.subquery-compare" or "row.quantified";
+        bool nullableOperands = binding.OperationId is "row.compare" or "row.range" or "row.subquery-compare" or "row.quantified" or "row.membership";
         if (!fixedField && method.TypeArguments.Any(t => t.SpecialType == SpecialType.None &&
             !(nullableOperands && NullableScalar(t))))
             return false;
