@@ -29,4 +29,12 @@ internal static class CarrierQueries
 
     internal static Credit ProjectBalance(int amount, OrmSession session) =>
         Sql.Select(Sql.Project<Credit>(Sql.Value(amount).As("Amount"))).Single(session);
+
+    internal static State? OptionalStatus(State? value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<State?>(PostgresTypeFamily.Enum, Sql.Name("ledger", "state"), "enum.labels",
+            x => x, SqlNullability.Nullable).Value(value)).Single(session);
+
+    internal static Credit? OptionalCredit(Credit? value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<Credit?>(PostgresTypeFamily.Domain, Sql.Name("ledger", "credit"), "domain.base",
+            x => x, SqlNullability.Nullable).Value(value)).Single(session);
 }

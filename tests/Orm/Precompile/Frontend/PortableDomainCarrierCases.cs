@@ -33,6 +33,12 @@ internal static class PortableDomainCarrierCases
                     public static Report Row(int? count, byte[] data, OrmSession session) =>
                         Sql.Select(Sql.Project<Report>(Sql.Value(count, SqlTypes.NullableInt32).As("Count"),
                             Sql.Value(data, SqlTypes.Binary).As("Data"))).Single(session);
+                    public static State? OptionalState(State? value, OrmSession session) =>
+                        Sql.Select(Sql.PostgresType<State?>(PostgresTypeFamily.Enum, Sql.Name("ledger", "state"), "enum.labels",
+                            x => x, SqlNullability.Nullable).Value(value)).Single(session);
+                    public static Credit? OptionalCredit(Credit? value, OrmSession session) =>
+                        Sql.Select(Sql.PostgresType<Credit?>(PostgresTypeFamily.Domain, Sql.Name("ledger", "credit"), "domain.base",
+                            x => x, SqlNullability.Nullable).Value(value)).Single(session);
                 }
             }
             """;
@@ -58,24 +64,25 @@ internal static class PortableDomainCarrierCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 3) throw new InvalidDataException("Expected one application enum, domain and DTO.");
+            if (sites.Length != 5) throw new InvalidDataException("Expected the required and optional application values and the DTO.");
             var edits = new List<SiteReplacement>();
-            foreach (var (index, typeName) in new[] { "State", "Credit", "Report" }.Index())
+            foreach (var (index, typeName) in new[] { "State", "Credit", "Report", "State", "Credit" }.Index())
             {
                 var plan = sites[index].Plan ?? throw new Exception(typeName + ": " + sites[index].Diagnostic);
-                var symbol = compilation.GetTypeByMetadataName("Ledger." + typeName)!;
+                var nominal = compilation.GetTypeByMetadataName("Ledger." + typeName)!;
+                var symbol = index < 3 ? nominal : compilation.GetSpecialType(Microsoft.CodeAnalysis.SpecialType.System_Nullable_T).Construct(nominal);
                 var identity = ClrIdentityBuilder.FromSymbol(symbol, compilation);
                 if (plan.ResultMappingId != identity.CanonicalName || !plan.ResultMappingId.Contains(assembly, StringComparison.Ordinal))
                     throw new InvalidDataException("The consumer's CLR result identity was lost.");
-                if (index < 2)
+                if (index != 2)
                 {
                     var template = plan.Variants.Single().Templates.Single().Value;
                     var descriptor = plan.Captures.Single().Descriptor;
                     try { _ = descriptor.ClrType; throw new InvalidDataException("A source-only carrier acquired a runtime type."); }
                     catch (InvalidOperationException) { }
-                    if (descriptor.ClrIdentity != identity ||
+                    if (descriptor.ClrIdentity != identity || descriptor.Nullability != (index < 3 ? SqlNullability.NonNull : SqlNullability.Nullable) ||
                         template.Parameters.Single().Type != descriptor || template.Result!.Columns.Single().Type != descriptor ||
-                        template.Result.Columns[0].ConversionId != (index == 0 ? "enum.labels" : "domain.base") ||
+                        template.Result.Columns[0].ConversionId != (typeName == "State" ? "enum.labels" : "domain.base") ||
                         template.Profile.Family != DatabaseFamily.PostgreSql || sites[index].RejectedProfiles.Length != 3)
                         throw new InvalidDataException("The declared PostgreSQL carrier used a host CLR substitute or a different descriptor.");
                 }
@@ -106,6 +113,10 @@ internal static class PortableDomainCarrierCases
             var credit = app.GetType("Ledger.Credit", throwOnError: true)!;
             var report = app.GetType("Ledger.Report", throwOnError: true)!;
             var expected = new Dictionary<Type, Type[]> { [state] = [state], [credit] = [credit], [report] = [typeof(int?), typeof(byte[])] };
+            var optionalState = typeof(Nullable<>).MakeGenericType(state);
+            var optionalCredit = typeof(Nullable<>).MakeGenericType(credit);
+            expected[optionalState] = [optionalState];
+            expected[optionalCredit] = [optionalCredit];
             var counts = new Dictionary<Type, int>();
             foreach (var helper in app.GetTypes().Where(t => t.Namespace == "Korda.Orm.Generated"))
             foreach (var field in helper.GetFields(BindingFlags.NonPublic | BindingFlags.Static))
@@ -123,7 +134,8 @@ internal static class PortableDomainCarrierCases
                     throw new InvalidDataException($"Generated parameters or row columns lost the runtime carrier on {row}.");
                 counts[row] = counts.GetValueOrDefault(row) + 1;
             }
-            if (counts.GetValueOrDefault(state) != 1 || counts.GetValueOrDefault(credit) != 1 || counts.GetValueOrDefault(report) != 4)
+            if (counts.GetValueOrDefault(state) != 1 || counts.GetValueOrDefault(credit) != 1 || counts.GetValueOrDefault(report) != 4 ||
+                counts.GetValueOrDefault(optionalState) != 1 || counts.GetValueOrDefault(optionalCredit) != 1)
                 throw new InvalidDataException("The runtime did not initialize every generated profile template.");
         }
         finally { runtime.Unload(); }

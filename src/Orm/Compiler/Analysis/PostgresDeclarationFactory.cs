@@ -18,13 +18,14 @@ internal static class PostgresDeclarationFactory
         var args = call.Arguments.ToDictionary(argument => argument.Parameter!.Name, argument => argument.Value);
         if (args["codecId"].ConstantValue is not { HasValue: true, Value: string codec } ||
             args["nullability"].ConstantValue is not { HasValue: true, Value: int nullability } ||
+            nullability is not ((int)SqlNullability.NonNull or (int)SqlNullability.Nullable) ||
             NameInspectionLiteral.TryReadName(args["name"], matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
         if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "enum.labels" &&
-            nullability == (int)SqlNullability.NonNull && args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
+            args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
             args["facets"].ConstantValue is { HasValue: true, Value: null })
         {
             proof = names.Add(factory);
-            return PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: false);
+            return PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: false, (SqlNullability)nullability);
         }
         if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "domain.base" &&
             args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Domain } &&
@@ -32,8 +33,7 @@ internal static class PostgresDeclarationFactory
         {
             proof = names.Add(factory);
             var store = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
-            if (store is null) return nullability == (int)SqlNullability.NonNull
-                ? PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: true) : null;
+            if (store is null) return PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: true, (SqlNullability)nullability);
             var descriptor = nullability == (int)SqlNullability.Nullable ? store.InferredDescriptor : store.Descriptor;
             if ((int)descriptor.Nullability != nullability) return null;
             // PostgresType uses empty facets when the caller omits them, even for a TIME store with precision six.

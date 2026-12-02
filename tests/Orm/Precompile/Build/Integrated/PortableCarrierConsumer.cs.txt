@@ -23,7 +23,7 @@ internal static class CarrierConsumer
             var parameter = (NpgsqlParameter)target.CreateParameter();
             parameter.ParameterName = occurrence.Name;
             parameter.NpgsqlDbType = NpgsqlDbType.Integer;
-            parameter.Value = encode(value);
+            parameter.Value = value is null ? DBNull.Value : encode(value);
             return parameter;
         }
         public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
@@ -34,13 +34,14 @@ internal static class CarrierConsumer
         public Func<DbDataReader, int, T> Bind(SqlTypeDescriptor sourceType)
         {
             ValidateType(sourceType);
-            return (reader, index) => decode(reader.GetInt32(index));
+            return (reader, index) => reader.IsDBNull(index) && default(T) is null ? default! : decode(reader.GetInt32(index));
         }
     }
 
     private static void AddDomain<T>(ProviderCodecCatalogBuilder registry, string name, Func<T, bool> valid, Func<int, T> decode, Func<T, int> encode)
     {
-        var type = SqlTypes.Define<T>(new SqlTypeDescriptor(SqlTypes.Int32.Descriptor.Id, typeof(T), SqlNullability.NonNull, new()), static value => value);
+        var nullability = default(T) is null ? SqlNullability.Nullable : SqlNullability.NonNull;
+        var type = SqlTypes.Define<T>(new SqlTypeDescriptor(SqlTypes.Int32.Descriptor.Id, typeof(T), nullability, new()), static value => value);
         var domain = DomainType<T>.Create(Sql.Name("ledger", name), type, valid);
         var codec = new IntegerStore<T>(decode, encode);
         var stores = new ProviderCodecCatalogBuilder().AddWrite<T>(type.Descriptor.Id, codec).AddRead<T>(type.Descriptor.Id, null, codec).Build();
@@ -54,7 +55,7 @@ internal static class CarrierConsumer
         using var db = data.OpenConnection();
         using (var ddl = db.CreateCommand())
         {
-            ddl.CommandText = "CREATE SCHEMA ledger; CREATE TYPE ledger.state AS ENUM ('open','closed'); CREATE DOMAIN ledger.rank AS int CHECK (VALUE >= 0); CREATE DOMAIN ledger.credit AS int CHECK (VALUE >= 0)";
+            ddl.CommandText = "CREATE SCHEMA ledger; CREATE TYPE ledger.state AS ENUM ('open','closed'); CREATE DOMAIN ledger.rank AS int CHECK (VALUE >= 0); CREATE DOMAIN ledger.credit AS int CHECK (VALUE >= 0); CREATE DOMAIN ledger.inet AS pg_catalog.inet; CREATE DOMAIN ledger.cidr AS pg_catalog.cidr";
             ddl.ExecuteNonQuery();
         }
         db.ReloadTypes();
@@ -62,6 +63,7 @@ internal static class CarrierConsumer
         var codecs = new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs).AddPostgreSqlEnum(states);
         AddDomain<Rank>(codecs, "rank", value => value is Rank.Low or Rank.High, value => (Rank)value, value => (int)value);
         AddDomain<Credit>(codecs, "credit", value => value.Amount >= 0, value => new(value), value => value.Amount);
+        AddDomain<Credit?>(codecs, "credit", value => value is not { Amount: < 0 }, value => new Credit(value), value => value!.Value.Amount);
         var registry = codecs.Build();
         var pg = PostgreSqlProfile.Create();
         await using var session = OrmSession.Borrow(db, pg, new PostgreSqlServices(pg, registry));
@@ -75,11 +77,53 @@ internal static class CarrierConsumer
             var summary = ordinary ? OriginalCarrierQueries.Row(Read, session) : CarrierQueries.Row(Read, session);
             var credit = ordinary ? OriginalCarrierQueries.Balance(new(73), session) : CarrierQueries.Balance(new(73), session);
             var projected = ordinary ? OriginalCarrierQueries.ProjectBalance(19, session) : CarrierQueries.ProjectBalance(19, session);
+            foreach (State? input in new State?[] { null, State.Closed })
+            {
+                var actualState = ordinary ? OriginalCarrierQueries.OptionalStatus(input, session) : CarrierQueries.OptionalStatus(input, session);
+                if (actualState != input) throw new InvalidDataException("The nullable enum label changed.");
+            }
+            foreach (Credit? input in new Credit?[] { null, new Credit(97) })
+            {
+                var actualCredit = ordinary ? OriginalCarrierQueries.OptionalCredit(input, session) : CarrierQueries.OptionalCredit(input, session);
+                if (actualCredit != input) throw new InvalidDataException("The nullable domain changed.");
+            }
             if (credit.Amount != 73 || projected.Amount != 19) throw new InvalidDataException("The domain record lost its value.");
             if (actual != Rank.High || status != State.Closed || summary.Count != 37 || snapshots != 1 || values != 1)
                 throw new InvalidDataException("The application carrier, copy callback, enum label or DTO mapping changed.");
         }
         VerifyWide(session);
+        VerifyNetworkIdentities(db, session);
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Check the original identity and provider error for undeclared network codecs.")]
+    private static void VerifyNetworkIdentities(NpgsqlConnection db, OrmSession session)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = """
+            SELECT pg_typeof('192.0.2.19/24'::ledger.inet)::oid <> 'pg_catalog.inet'::regtype::oid,
+                   pg_typeof('192.0.2.0/24'::ledger.cidr)::oid <> 'pg_catalog.cidr'::regtype::oid
+            """;
+        using (var reader = command.ExecuteReader())
+        {
+            if (!reader.Read() || !reader.GetBoolean(0) || !reader.GetBoolean(1))
+                throw new InvalidDataException("The shadow domains did not get independent PostgreSQL identities.");
+        }
+        var inet = Sql.PostgresType<SqlInet>(PostgresTypeFamily.Inet, Sql.Name("ledger", "inet"), AdvancedTypeCatalog.Inet.CodecId, value => value);
+        var cidr = Sql.PostgresType<System.Net.IPNetwork>(PostgresTypeFamily.Cidr, Sql.Name("ledger", "cidr"), AdvancedTypeCatalog.Cidr.CodecId, value => value);
+        var host = new SqlInet(System.Net.IPAddress.Parse("192.0.2.19"), 24);
+        var network = System.Net.IPNetwork.Parse("192.0.2.0/24");
+        RejectUnregistered(() => Sql.Select(inet.Value(host)).Single(session));
+        RejectUnregistered(() => Sql.Select(cidr.Value(network)).Single(session));
+        if (Sql.Select(AdvancedTypeCatalog.Inet.Value(host)).Single(session) != host ||
+            Sql.Select(AdvancedTypeCatalog.Cidr.Value(network)).Single(session) != network)
+            throw new InvalidDataException("Shadow declarations changed the built-in PostgreSQL network codec.");
+    }
+
+    private static void RejectUnregistered<T>(Func<T> read)
+    {
+        try { _ = read(); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-005") { return; }
+        throw new InvalidDataException("A differently qualified type used a built-in network codec.");
     }
 
     internal static void VerifyWide(OrmSession session)

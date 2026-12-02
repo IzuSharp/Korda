@@ -26,7 +26,7 @@ internal static class CompiledSiteEmitter
     {
         if ((plan.ExplicitScalar?.Declaration ?? plan.ScalarExpression?.Declaration) is { UsesPortableCarrier: true } portable &&
             (plan.Site.Root is not IInvocationOperation { TargetMethod.TypeArguments: [var row] } ||
-             (portable.EnumName is not null && row.TypeKind != TypeKind.Enum) ||
+             !ScalarValueType.IsNamedCarrier(row, portable.ValueType.Descriptor) ||
              portable.ValueType.Descriptor.ClrIdentity != ClrIdentityBuilder.FromSymbol(row, compilation)))
             throw RewriteVerifier.Invalid("The terminal no longer returns the declared PostgreSQL carrier.");
         if (plan.ExplicitScalar is { } explicitBinding)

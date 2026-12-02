@@ -27,9 +27,13 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
             "domain.base", store with { Descriptor = descriptor }) { DomainName = name };
     }
 
-    internal static PostgresDeclarationRecipe? Portable(SqlName name, ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, bool domain)
+    internal static PostgresDeclarationRecipe? Portable(SqlName name, ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, bool domain, SqlNullability nullability)
     {
-        if (carrier is not INamedTypeSymbol { IsFileLocal: false, IsRefLikeType: false } type ||
+        var named = carrier as INamedTypeSymbol;
+        bool lifted = named?.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
+        if (lifted != (nullability == SqlNullability.Nullable)) return null;
+        var nominal = lifted ? named!.TypeArguments[0] : carrier;
+        if (nominal is not INamedTypeSymbol { IsFileLocal: false, IsRefLikeType: false } type ||
             (domain ? type.TypeKind is not (TypeKind.Struct or TypeKind.Enum) || type.SpecialType != SpecialType.None || type.IsGenericType :
                 type.TypeKind != TypeKind.Enum) || !compilation.IsSymbolAccessibleWithin(type, compilation.Assembly)) return null;
         for (var owner = type.ContainingType; owner is not null; owner = owner.ContainingType)
@@ -37,8 +41,8 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         SqlTypeId id;
         try { id = SqlSemanticBuilder.QualifiedTypeId(domain ? "pg.domain" : "pg.enum", name); }
         catch (KordaOrmException error) when (error.Code == "KORM-TYPE-001") { return null; }
-        var descriptor = SqlTypeDescriptor.FromMetadata(id, ClrIdentityBuilder.FromSymbol(type, compilation), SqlNullability.NonNull, new());
-        var scalar = new ScalarValueType(SpecialType.None, type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
+        var descriptor = SqlTypeDescriptor.FromMetadata(id, ClrIdentityBuilder.FromSymbol(carrier, compilation), nullability, new());
+        var scalar = new ScalarValueType(SpecialType.None, carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
             domain ? "Domain" : "Enum", descriptor);
         var route = domain ? RegisteredDomain : RegisteredEnum;
         return new(route.ReceiverKind, route.OperationId, route.AvailabilityId, domain ? "domain.base" : "enum.labels", scalar)
