@@ -47,11 +47,11 @@
     },
     {
       "Path": "operations/D02.json",
-      "Sha256": "f986ba3638a647e72315d062df5d9f377afd979a2c201e2e0b60121910f2f90b"
+      "Sha256": "55ea771354cc697016adddf237319c5e9381ed4a16a25ef8874562802b6a8780"
     },
     {
       "Path": "operations/D03.json",
-      "Sha256": "908321e71b1d8617e4793efba06055841ccd9b77489554e172964c7ddf575ef8"
+      "Sha256": "f5420881b03bfd11c824c9f2ef53270463d1b312da4046725aaf3ed8cea55473"
     },
     {
       "Path": "operations/D04.json",

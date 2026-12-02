@@ -75,7 +75,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -151,7 +154,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -197,7 +203,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -243,7 +252,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -305,7 +317,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -367,7 +382,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -429,7 +447,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -491,7 +512,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -553,7 +577,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -615,7 +642,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -677,7 +707,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -739,7 +772,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -801,7 +837,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -863,7 +902,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -925,7 +967,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -987,7 +1032,10 @@
       "Fixtures": [
         "LANGX-11",
         "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
-        "tests/Orm/LanguageExpansion/table_profile_checks.py"
+        "tests/Orm/LanguageExpansion/table_profile_checks.py",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1033,7 +1081,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1079,7 +1130,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1125,7 +1179,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1178,7 +1235,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1231,7 +1291,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1284,7 +1347,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1330,7 +1396,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1376,7 +1445,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1422,7 +1494,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1475,7 +1550,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1528,7 +1606,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1581,7 +1662,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1627,7 +1711,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1673,7 +1760,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1726,7 +1816,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1779,7 +1872,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1825,7 +1921,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1871,7 +1970,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1924,7 +2026,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -1977,7 +2082,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2023,7 +2131,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2069,7 +2180,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2122,7 +2236,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2175,7 +2292,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2221,7 +2341,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2267,7 +2390,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2313,7 +2439,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2366,7 +2495,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2419,7 +2551,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2472,7 +2607,10 @@
       ],
       "Fixtures": [
         "DDL-IMMUTABLE-OPERANDS",
-        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs",
+        "tests/Orm/Precompile/Corpus/namespace_type_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/object_ddl_consumer.py#prepare"
       ]
     },
     {
@@ -2560,7 +2698,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.AlterDatabaseStep.renameTo.aac97e51fd25414b9c55511e",
@@ -2593,7 +2731,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.AlterDatabaseStep.renameTo.ae12b99709e76584b16f3baa",
@@ -2626,7 +2764,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.AlterSchemaStep.renameTo.bf0f033bc8e0b203a6b0f8e4",
@@ -2659,7 +2797,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.AlterSchemaStep.renameTo.cfcb21a6de06c8033a9c58cd",
@@ -2692,7 +2830,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.AlterSchemaStep.renameTo.d652c6995f304f2802d71f82",
@@ -2725,7 +2863,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterDatabase.a3d288a97c7bed6e77c0115b",
@@ -2751,7 +2889,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterDatabase.c6e152b975a432903e932834",
@@ -2777,7 +2915,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterDatabase.e0470f1e8f2ca5152b31c5d3",
@@ -2803,7 +2941,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterDatabaseIfExists.2708c3b48c2f087018ac1c37",
@@ -2829,7 +2967,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterDatabaseIfExists.a89ed3b0e1ff8370481d821e",
@@ -2855,7 +2993,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterDatabaseIfExists.db5d11c9fec0dc4e4292d333",
@@ -2881,7 +3019,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterSchema.4b69fcf651d083b3b0ce9a6e",
@@ -2907,7 +3045,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterSchema.d06f12c5f65c4f55a3be6e2c",
@@ -2933,7 +3071,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterSchema.db739b2ebf74ead1d882dd31",
@@ -2959,7 +3097,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterSchemaIfExists.2de9e4d97e9ba76ac3cb1b6e",
@@ -2985,7 +3123,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterSchemaIfExists.41345eef56821c52dd414c80",
@@ -3011,7 +3149,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.alterSchemaIfExists.91bd71b76e5e34ddda006ff8",
@@ -3037,7 +3175,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createDatabase.27e55266003373d79dd2be29",
@@ -3063,7 +3201,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createDatabase.5aeaef0f5e9eb728eb74519b",
@@ -3089,7 +3227,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createDatabase.8e5c1da4e64f3ce7bb6516a6",
@@ -3115,7 +3253,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createDatabaseIfNotExists.8ad557ecb85ee3108bd5b0b2",
@@ -3141,7 +3279,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createDatabaseIfNotExists.92a48e7f4cd6c5cc7b8973b4",
@@ -3167,7 +3305,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createDatabaseIfNotExists.b0ebceafdbace1b487dce976",
@@ -3193,7 +3331,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createSchema.81df10458f290382ac114efb",
@@ -3219,7 +3357,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createSchema.9e002908ef2431fc2169eb21",
@@ -3245,7 +3383,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createSchema.bba5f3ac17491252bee50635",
@@ -3271,7 +3409,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createSchemaIfNotExists.0c54cbe3f571876a8c9eb457",
@@ -3297,7 +3435,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createSchemaIfNotExists.5223e8f1514962633f35495e",
@@ -3323,7 +3461,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.createSchemaIfNotExists.f30672df2ce36410c1e98012",
@@ -3349,7 +3487,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropDatabase.39131a0838394d3e9a7aea7a",
@@ -3375,7 +3513,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropDatabase.75e173702d759b54f0aa935f",
@@ -3401,7 +3539,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropDatabase.e5d4068a5bec17f4f8f95c59",
@@ -3427,7 +3565,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropDatabaseIfExists.2932e7eea2d6736bc4cbd608",
@@ -3453,7 +3591,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropDatabaseIfExists.b5a5beb58bab8f4dd64d88ca",
@@ -3479,7 +3617,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropDatabaseIfExists.d2780b8176b2a2e6adcd52d6",
@@ -3505,7 +3643,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropSchema.2706a4b2259e85a34bde93a4",
@@ -3531,7 +3669,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropSchema.6ea02b10f2c49f4f798c063a",
@@ -3557,7 +3695,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropSchema.ffa1349dd31fc35ea480ecf0",
@@ -3583,7 +3721,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropSchemaIfExists.1a4e29f71c8bdfd955105598",
@@ -3609,7 +3747,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropSchemaIfExists.24b470d7988edb022c46568c",
@@ -3635,7 +3773,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.dropSchemaIfExists.c864000403433b1d7900546c",
@@ -3661,7 +3799,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DropSchemaStep.cascade.7c316838e0ba9e425a36f661",
@@ -3687,7 +3825,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DropSchemaStep.restrict.24c9c0b5a58850771427c335",
@@ -3713,7 +3851,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterDatabase.b2c70118bd034b20ba5460d6",
@@ -3739,7 +3877,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterDatabase.bbfa9d560df82ab75a8e54ad",
@@ -3765,7 +3903,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterDatabase.cc6a42ec11dcb46832c57c95",
@@ -3791,7 +3929,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterDatabaseIfExists.028120a2a85e135ca25af9b5",
@@ -3817,7 +3955,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterDatabaseIfExists.5de720c0bfb78b1ad3a6a343",
@@ -3843,7 +3981,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterDatabaseIfExists.d3d7d322f10f430f8f4e20f8",
@@ -3869,7 +4007,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterSchema.678cf40f7911ffb8a88e7569",
@@ -3895,7 +4033,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterSchema.7c71370a440b2d29d10009ca",
@@ -3921,7 +4059,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterSchema.b6680c748f0ed7a3acc54ded",
@@ -3947,7 +4085,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterSchemaIfExists.269a623dcc407d10a5f4d50a",
@@ -3973,7 +4111,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterSchemaIfExists.35d3fc7a45ec1c4fd5f82a34",
@@ -3999,7 +4137,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.alterSchemaIfExists.df56689702b3bce9b75e2c7b",
@@ -4025,7 +4163,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createDatabase.0f282f9170eed536cefd8e4d",
@@ -4051,7 +4189,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createDatabase.a8280a1a585f40823b86627c",
@@ -4077,7 +4215,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createDatabase.e576f7728a9b01bc5dbf3872",
@@ -4103,7 +4241,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createDatabaseIfNotExists.32664eeb0debc7cce81c6f09",
@@ -4129,7 +4267,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createDatabaseIfNotExists.8e71833afa94865e86951c21",
@@ -4155,7 +4293,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createDatabaseIfNotExists.9f54121110144be6725be49b",
@@ -4181,7 +4319,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createSchema.57a8dfe560b878e29b76fafa",
@@ -4207,7 +4345,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createSchema.ef52307dd0d517c72a18e86b",
@@ -4233,7 +4371,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createSchema.f3f7174295558d705e4e16f2",
@@ -4259,7 +4397,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createSchemaIfNotExists.40bc6f87cda7601539329055",
@@ -4285,7 +4423,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createSchemaIfNotExists.d59dba2e5f6cb65d766c5985",
@@ -4311,7 +4449,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.createSchemaIfNotExists.da04cc6fcf775cb47a00c55a",
@@ -4337,7 +4475,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropDatabase.176098c991a85af4af95ce30",
@@ -4363,7 +4501,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropDatabase.a7ed88ac51b6b201f49d6db8",
@@ -4389,7 +4527,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropDatabase.afee0494aef9f3262caf4570",
@@ -4415,7 +4553,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropDatabaseIfExists.3d935a6d7a3f3bcbeec78236",
@@ -4441,7 +4579,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropDatabaseIfExists.dc5c053695128b2453702f27",
@@ -4467,7 +4605,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropDatabaseIfExists.e5f69e90f3c53d9c21ec8ab3",
@@ -4493,7 +4631,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropSchema.2068fb6fa6eac0fe8448ecff",
@@ -4519,7 +4657,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropSchema.27c652431c8ccba46355608e",
@@ -4545,7 +4683,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropSchema.b5d3831400355cd61a18d480",
@@ -4571,7 +4709,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropSchemaIfExists.384ad182d11589e763959dc2",
@@ -4597,7 +4735,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropSchemaIfExists.d5731e5401ee667a7388d7ce",
@@ -4623,7 +4761,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dropSchemaIfExists.f8635d72cac80efdb13e0964",
@@ -4649,7 +4787,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.AlterDatabase.$database.7375913c10fbc1186831f6e3",
@@ -4675,7 +4813,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4709,7 +4847,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4743,7 +4881,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4770,7 +4908,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4804,7 +4942,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4831,7 +4969,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4865,7 +5003,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4892,7 +5030,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4919,7 +5057,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4953,7 +5091,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4987,7 +5125,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5014,7 +5152,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5048,7 +5186,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5075,7 +5213,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5102,7 +5240,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5136,7 +5274,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5163,7 +5301,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5197,7 +5335,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5224,7 +5362,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5258,7 +5396,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5292,7 +5430,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Database>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5319,7 +5457,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5346,7 +5484,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5380,7 +5518,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5414,7 +5552,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5441,7 +5579,7 @@
           "ReturnType": "Korda.Orm.SqlDependencyMode"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5475,7 +5613,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5502,7 +5640,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5529,7 +5667,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5563,7 +5701,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Schema>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

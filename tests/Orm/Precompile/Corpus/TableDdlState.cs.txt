@@ -105,7 +105,9 @@ internal sealed class TableDdlState(DbConnection connection, DatabaseFamily fami
         else Execute($"CREATE TABLE {Table}(id INTEGER)");
     }
 
-    internal string Snapshot()
+    internal string Snapshot(string _) => Snapshot();
+
+    private string Snapshot()
     {
         string Describe(string table)
         {
