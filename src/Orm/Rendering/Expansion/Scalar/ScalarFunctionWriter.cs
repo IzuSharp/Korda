@@ -40,17 +40,7 @@ internal static class ScalarFunctionWriter
         bool sqlite = family == DatabaseFamily.Sqlite;
         bool mysql = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         void Sql(string token) => writer.Write(token);
-        void Arg(int index)
-        {
-            // The server infers binary output for a NULL source of these character operations.
-            // Supply the character set at the untyped input, preserving column collations and binary overloads.
-            bool textInput = index == 0 && args[index] is (ParameterNode or LiteralNode { Value: TypedLiteral.NullValue }) &&
-                (mysql && node.Function is (FunctionId.Replace or FunctionId.Substring or FunctionId.Mid) ||
-                 family == DatabaseFamily.MySql && node.Function == FunctionId.Overlay);
-            if (textInput) Sql("CONVERT(");
-            writer.Visit(args[index], 0);
-            if (textInput) Sql(" USING utf8mb4)");
-        }
+        void Arg(int index) => WriteArgument(node, writer, index);
         void Call(string name)
         {
             Sql(name); Sql("(");
@@ -147,6 +137,9 @@ internal static class ScalarFunctionWriter
             case FunctionId.E: Sql(family == DatabaseFamily.PostgreSql ? "EXP(CAST(1 AS double precision))" : "EXP(1.0)"); break;
             case FunctionId.Tau: Sql("(2.0 * PI())"); break;
             case FunctionId.Rand: Sql(postgres ? "RANDOM()" : "RAND()"); break;
+            case FunctionId.Sign when postgres:
+                // PostgreSQL SIGN returns double precision for a double operand. The Fluent result is Int32.
+                Sql("CAST("); Call("SIGN"); Sql(" AS INTEGER)"); break;
             case FunctionId.Sign: Call("SIGN"); break;
             case FunctionId.Deg: Call("DEGREES"); break;
             case FunctionId.Rad: Call("RADIANS"); break;
@@ -205,6 +198,9 @@ internal static class ScalarFunctionWriter
             case FunctionId.Ascii when !sqlite: Call("ASCII"); break;
             case FunctionId.BitLength when sqlite: Sql("("); Call("OCTET_LENGTH"); Sql(" * 8)"); break;
             case FunctionId.BitLength: Call("BIT_LENGTH"); break;
+            case FunctionId.Chr when mysql:
+                // Without a character set CHAR has a binary wire type on both MySQL-family drivers.
+                Sql("CHAR("); Arg(0); Sql(" USING utf8mb4)"); break;
             case FunctionId.Chr: Call(postgres ? "CHR" : "CHAR"); break;
             case FunctionId.Space when mysql: Call("SPACE"); break;
             case FunctionId.Space when postgres: Sql("REPEAT(' ', "); Arg(0); Sql(")"); break;
@@ -446,4 +442,21 @@ internal static class ScalarFunctionWriter
         void UuidText() =>
             Sql("SUBSTR(v, 1, 8) || '-' || SUBSTR(v, 9, 4) || '-' || SUBSTR(v, 13, 4) || '-' || SUBSTR(v, 17, 4) || '-' || SUBSTR(v, 21, 12)");
     }
+    internal static void WriteArgument(FunctionNode node, ISqlWriter writer, int index)
+    {
+        var argument = node.Arguments[index];
+        // An untyped NULL (including a NULL driver parameter) can make MySQL return
+        // binary metadata for a character expression. Leave actual column collations intact.
+        bool characterInput = index == 0 && argument is (ParameterNode or LiteralNode { Value: TypedLiteral.NullValue }) &&
+            writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+            (node.Function is FunctionId.Replace or FunctionId.Substring or FunctionId.Mid or
+                FunctionId.Left or FunctionId.Right or FunctionId.Lower or FunctionId.Upper or
+                FunctionId.Trim or FunctionId.Ltrim or FunctionId.Rtrim or FunctionId.Repeat or FunctionId.Reverse ||
+             writer.Profile.Family == DatabaseFamily.MySql && node.Function is
+                (FunctionId.Overlay or FunctionId.Lpad or FunctionId.Rpad or FunctionId.SplitPart or FunctionId.SubstringIndex));
+        if (characterInput) writer.Write("CONVERT(");
+        writer.Visit(argument, 0);
+        if (characterInput) writer.Write(" USING utf8mb4)");
+    }
+
 }

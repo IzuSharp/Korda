@@ -72,7 +72,7 @@ internal static class PortableScalarWriter
             FunctionId.BitSet => field.Arguments.Length == 2 ? Signed("(a | (1 << b))") :
                 "CASE c WHEN 1 THEN " + Signed("(a | (1 << b))") + " WHEN 0 THEN " + Signed("(a & ~(1 << b))") + " END",
             FunctionId.BinToUuid when writer.Profile.Family == DatabaseFamily.MariaDb =>
-                "CASE WHEN OCTET_LENGTH(a)=16 THEN CAST(a AS UUID) END",
+                "CAST(CASE WHEN OCTET_LENGTH(a)=16 THEN CAST(a AS UUID) END AS CHAR(36))",
             _ => null
         };
         if (formula is null) return false;
@@ -126,7 +126,7 @@ internal static class PortableScalarWriter
             if (c < 'a' || c > 'd' || i>0 && char.IsAsciiLetterOrDigit(expression[i-1]) ||
                 i+1<expression.Length && char.IsAsciiLetterOrDigit(expression[i+1])) continue;
             writer.Write(expression[start..i]);
-            writer.Write("("); writer.Visit(field.Arguments[c-'a'], 0); writer.Write(")");
+            writer.Write("("); ScalarFunctionWriter.WriteArgument(field, writer, c-'a'); writer.Write(")");
             start = i + 1;
         }
         writer.Write(expression[start..]);
@@ -143,7 +143,7 @@ internal static class PortableScalarWriter
             bool binary = writer.Profile.Family == DatabaseFamily.MySql &&
                 SqlSemanticBuilder.RelationalFieldType(argument)?.Id.Value == "binary";
             if (binary) writer.Write("CAST(");
-            writer.Visit(argument, 0);
+            ScalarFunctionWriter.WriteArgument(field, writer, i);
             if (binary) writer.Write(" AS BINARY)");
         }
     }

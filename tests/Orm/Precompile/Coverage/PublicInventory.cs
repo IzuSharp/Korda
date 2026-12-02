@@ -44,6 +44,32 @@ internal static class PublicInventory
                 resolved.Add(matches[0]);
             }
         }
+        // Check both directions. Resolving every catalogue row still permits an
+        // unclassified new public overload on an otherwise registered SQL name.
+        var unknown = new SortedSet<string>(StringComparer.Ordinal);
+        var equality = compilation.GetTypeByMetadataName("System.IEquatable`1");
+        foreach (var ((assembly, type, name), _) in metadata)
+        {
+            foreach (var method in types[(assembly, type)].GetMembers(name).OfType<IMethodSymbol>())
+            {
+                if (method.DeclaredAccessibility != Accessibility.Public || resolved.Contains(method)) continue;
+                string id = method.GetDocumentationCommentId() ?? method.ToDisplayString();
+                // SqlXml's typed IEquatable implementation is also used by the
+                // CLR. Its SQL lexical equality source is the object override.
+                if (type == "Korda.Orm.SqlXml" && id == "M:Korda.Orm.SqlXml.Equals(Korda.Orm.SqlXml)" &&
+                    method.ContainingType.AllInterfaces.Any(iface => SymbolEqualityComparer.Default.Equals(iface.OriginalDefinition, equality) &&
+                        iface.GetMembers("Equals").Any(member => SymbolEqualityComparer.Default.Equals(
+                            method.ContainingType.FindImplementationForInterfaceMember(member), method)))) continue;
+                // SqlName is a record whose typed equality participates in A01.
+                // The C# compiler also emits the required Object.Equals override.
+                if (id == "M:Korda.Orm.SqlName.Equals(System.Object)" &&
+                    method.ContainingType.IsRecord && method.OverriddenMethod?.ContainingType.SpecialType == SpecialType.System_Object) continue;
+                unknown.Add(assembly + " / " + id);
+            }
+        }
+        if (unknown.Count > 0)
+            throw new InvalidDataException("Unclassified public overloads in source-catalogue method groups: " + string.Join(", ", unknown));
+        ExtensionSpellingCases.Verify(resolved);
         Console.WriteLine($"Resolved {resolved.Count} distinct source-catalogue method identities in actual CLR metadata.");
     }
 }

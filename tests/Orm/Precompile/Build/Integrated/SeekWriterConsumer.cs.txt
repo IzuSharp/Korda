@@ -1,0 +1,75 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SeekWriterConsumer
+{
+    internal static int Compiled(Func<int> key, Func<int> cursor, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).OrderBy(key1: Sql.Value(key())).SeekAfter(Sql.Value(cursor())).FirstOrDefault(session());
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the original cursor captures and driver parameters.")]
+    internal static int Ordinary(Func<int> key, Func<int> cursor, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).OrderBy(key1: Sql.Value(key())).SeekAfter(Sql.Value(cursor())).FirstOrDefault(session());
+
+    private sealed class Writer(ProviderServices ordinary, List<(int Ordinal, int Value)> output) : IProviderWriteCodec<int>
+    {
+        public void ValidateType(SqlTypeDescriptor type) => ordinary.ValidateParameter(type);
+        public void ValidateValue(SqlType<int> type, int value, ParameterOccurrence item) => ordinary.ValidateValue(type, value, item);
+        public DbParameter Create(in ParameterTarget target, SqlType<int> type, int value, ParameterOccurrence item)
+        {
+            var parameter = ordinary.Parameters.Create(target, type, value, item);
+            output.Add((item.Ordinal, Convert.ToInt32(parameter.Value)));
+            return parameter;
+        }
+    }
+
+    private sealed class Reader(ProviderServices ordinary, string? conversion) : IProviderReadCodec<int>
+    {
+        public void ValidateType(SqlTypeDescriptor type) => _ = ordinary.BindReader<int>(type, conversion);
+        public Func<DbDataReader, int, int> Bind(SqlTypeDescriptor type) => ordinary.BindReader<int>(type, conversion);
+        public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member) =>
+            ordinary.ValidateReaderColumn(reader, ordinal, expected, member);
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Render the physical SQL layout used as the independent driver control.")]
+    internal static void Verify(DbConnection db, ProviderServices ordinary, Func<ProviderCodecCatalog, ProviderServices>? create, Func<string>? readExecutedSql = null)
+    {
+        var key = Sql.Param("key", SqlTypes.Int32);
+        var cursor = Sql.Param("cursor", SqlTypes.Int32);
+        var template = SqlRenderer.Render(Sql.Select(Sql.One()).OrderBy(key1: Sql.Value(key)).SeekAfter(Sql.Value(cursor)), ordinary.Profile);
+        if (template.Parameters.Count(p => p.Slot == key.Id) < 2 || template.Parameters.Count(p => p.Slot == cursor.Id) < 2)
+            throw new Exception("The actual keyset lowering did not repeat both logical sources.");
+        var column = template.Result.Columns.Single();
+        if (create is null && readExecutedSql is null) throw new ArgumentException("A driver observation is required.");
+        var physical = new List<(int Ordinal, int Value)>();
+        var codecs = new ProviderCodecCatalogBuilder()
+            .AddWrite(SqlTypes.Int32.Descriptor.Id, new Writer(ordinary, physical))
+            .AddRead(column.Type.Id, column.ConversionId, new Reader(ordinary, column.ConversionId)).Build();
+        var session = OrmSession.Borrow(db, ordinary.Profile, create is null ? ordinary : create(codecs));
+        foreach (bool compiled in new[] { false, true })
+        foreach (int lower in new[] { 4, 16 })
+        {
+            physical.Clear();
+            var trace = new List<string>();
+            int Key() { trace.Add("key"); return 9; }
+            int Cursor() { trace.Add("cursor"); return lower; }
+            OrmSession Open() { trace.Add("session"); return session; }
+            int row = compiled ? Compiled(Key, Cursor, Open) : Ordinary(Key, Cursor, Open);
+            var expected = template.Parameters.Select(p => (p.Ordinal, p.Slot == key.Id ? 9 :
+                p.Slot == cursor.Id ? lower : throw new Exception("Unexpected cursor parameter.")));
+            if (readExecutedSql is not null)
+            {
+                int[] occurrences = expected.Select(p => p.Item2).ToArray();
+                string sql = System.Text.RegularExpressions.Regex.Replace(template.Sql, "@p([0-9]+)", match =>
+                    occurrences[int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture)].ToString(System.Globalization.CultureInfo.InvariantCulture));
+                string actual = readExecutedSql();
+                if (sql != actual) throw new Exception("The server received different physical SQL: " + actual + " / " + sql);
+            }
+            if (row != (lower < 9 ? 1 : 0) || !trace.SequenceEqual(["key", "cursor", "session"]) ||
+                create is not null && !physical.SequenceEqual(expected))
+                throw new Exception("The lowered keyset changed a capture or physical writer order: " +
+                    string.Join(",", trace) + " / " + string.Join(",", physical));
+        }
+        session.DisposeAsync().GetAwaiter().GetResult();
+    }
+}

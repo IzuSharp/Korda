@@ -137,8 +137,19 @@ internal sealed partial class ScalarExpressionEmitter
         return Orm + "Sql.Literal(" + operand + ")";
     }
 
+    private static string ReplayNullableReferenceLiteral(object? value, ScalarValueType type)
+    {
+        string operand = value is null ? "null" : LiteralOperand(value);
+        return Orm + "Sql.Literal<" + type.Keyword + "?>(" + operand + ", " + Orm + "SqlTypes." +
+            type.DescriptorMember(type.InferredDescriptor) + ")";
+    }
+
+    private static bool SameLiteral(object? current, object? planned) => current is byte[] bytes && planned is byte[] previous
+        ? bytes.AsSpan().SequenceEqual(previous) : Equals(current, planned);
+
     private static string LiteralOperand(object value) => value switch
     {
+        byte[] bytes => "global::System.Convert.FromBase64String(\"" + Convert.ToBase64String(bytes) + "\")",
         sbyte integer => "(sbyte)" + integer.ToString(CultureInfo.InvariantCulture),
         byte integer => "(byte)" + integer.ToString(CultureInfo.InvariantCulture),
         short integer => "(short)" + integer.ToString(CultureInfo.InvariantCulture),
@@ -465,7 +476,8 @@ internal sealed partial class ScalarExpressionEmitter
                         node.ConstantValue is ScalarCaseStage && slot.Descriptor == SqlTypes.NullableText.Descriptor;
                     var referenceType = ScalarFunctionRecipes.ReferenceCapture(node.Binding, method, parameter) ??
                         (inferredText ? SqlTypes.NullableText.Descriptor : null);
-                    var expectedDescriptor = node.AtomWitness?.Descriptor ?? node.NamedParameter?.Type ?? referenceType ?? scalar.Descriptor;
+                    var expectedDescriptor = node.AtomWitness?.Descriptor ?? node.NamedParameter?.Type ?? referenceType ??
+                        (node.ExplicitNullableReference ? scalar.InferredDescriptor : scalar.Descriptor);
                     if (slot.CaptureGuard is not null ||
                         slot.ParameterOrdinal != i || (declaration is null ? (ScalarValueType.Find(slot.ValueType) ?? ScalarValueType.DocumentAtom(slot.ValueType)) != scalar :
                             !SymbolEqualityComparer.Default.Equals(slot.ValueType, parameter.Type)) ||
@@ -629,7 +641,14 @@ internal sealed partial class ScalarExpressionEmitter
                 TypeArguments: [var carrier] } && (ScalarValueType.Find(carrier) ?? (witness ? DocumentScalar.Find(carrier) : null)) is { } declared)
             {
                 parameters.Add(Orm + "SqlType<" + declared.SourceKeyword(carrier) + "> " + name);
-                if (node.ConstantValue is ScalarConversion conversion)
+                if (node.ExplicitNullableReference)
+                {
+                    var input = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
+                    if (call.SemanticModel is not { } model ||
+                        !ScalarExpressionPlanner.KnownDescriptor(model, input.Value, declared.DescriptorMember(declared.InferredDescriptor)))
+                        throw RewriteVerifier.Invalid("The nullable reference descriptor changed.");
+                }
+                else if (node.ConstantValue is ScalarConversion conversion)
                 {
                     if (parameter.Name != "source") replayOperands.Add(Orm + "SqlTypes." + conversion.TargetMember);
                 }
@@ -716,7 +735,7 @@ internal sealed partial class ScalarExpressionEmitter
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             if (keywordLiteral is null && (ScalarLiteralConstant.Read(argument.Value, site.Site.MaxSqlBytes, out _) is not { HasValue: true } literal ||
-                !Equals(literal.Value, node.ConstantValue))) throw RewriteVerifier.Invalid("The witnessed literal changed.");
+                !SameLiteral(literal.Value, node.ConstantValue))) throw RewriteVerifier.Invalid("The witnessed literal changed.");
             string carrier = method.TypeArguments[0].ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
             string value = node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue);
             keywordLiteral = Orm + "Sql.Literal(" + value + ", " + Orm + "SqlTypes.Define(" +
@@ -741,8 +760,10 @@ internal sealed partial class ScalarExpressionEmitter
                 Orm + "Sql.Literal(" + Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(character, quote: true) + ")",
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" &&
                 ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
-                Equals(constant.Value, node.ConstantValue) =>
-                ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
+                SameLiteral(constant.Value, node.ConstantValue) =>
+                node.ExplicitNullableReference || ScalarValueType.UsesInferredReference(node.Binding, method)
+                    ? ReplayNullableReferenceLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!)
+                    : ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a04.noCondition" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
             "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",

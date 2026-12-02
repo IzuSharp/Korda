@@ -94,6 +94,7 @@ internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IO
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
+    internal bool ExplicitNullableReference { get; init; }
     internal AtomTypeWitness? AtomWitness { get; init; }
     internal (string Name, SqlTypeDescriptor Type)? NamedParameter { get; init; }
     internal Korda.Orm.Compiler.Analysis.ParameterInspectionLiteral? ParameterInspection { get; init; }

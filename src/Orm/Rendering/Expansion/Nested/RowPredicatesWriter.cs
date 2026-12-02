@@ -23,9 +23,15 @@ internal static class RowPredicatesWriter
                 Compare(left, subquery.Comparison, right);
                 return true;
             case RowInNode membership:
-                writer.Write("("); writer.Visit(membership.Row,0);
-                writer.Write(membership.Negated ? " NOT IN (" : " IN (");
-                writer.Visit(membership.Query, 0); writer.Write("))");
+                // MySQL 8.4 may simplify NOT IN over a table-free SELECT to positive IN
+                // in the text protocol. XOR TRUE negates all three SQL truth values.
+                bool negateResult = membership.Negated && membership.Query is SelectNode { From: null } &&
+                    writer.Profile.Family == DatabaseFamily.MySql;
+                writer.Write("(");
+                writer.Visit(membership.Row, 0);
+                writer.Write(membership.Negated && !negateResult ? " NOT IN (" : " IN (");
+                writer.Visit(membership.Query, 0);
+                writer.Write(negateResult ? ") XOR TRUE)" : "))");
                 return true;
             case RowNullTestNode nulls:
                 writer.Write("(");

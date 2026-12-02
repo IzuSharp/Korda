@@ -47,7 +47,25 @@ internal static class CompilerHost
             return Empty(request, CompilerOutcome.Rejected, diagnostics: [.. schema.Diagnostics.Select(d => new CompilerDiagnostic(d.Id, ProtocolSeverity.Error,
                     d.GetMessage(), Range(d.Location.SourceSpan, d.Location.GetLineSpan().Span, d.Location.GetLineSpan().Path), null, null))]);
 
-        var schemas = CompiledSchemaReader.Read(schema.Compilation, request.References, request.Generators.Schemas, token);
+        var orderedSources = request.Sources.Zip(original.SyntaxTrees)
+            .OrderBy(pair => pair.First.File.LogicalPath, StringComparer.Ordinal)
+            .ThenBy(pair => pair.First.File.FullPath, StringComparer.Ordinal).ToArray();
+        ImmutableArray<CompiledSchemaModel> schemas;
+        try { schemas = CompiledSchemaReader.Read(schema.Compilation, request.References, request.Generators.Schemas, token); }
+        catch (InvalidDataException error) when (error.Message.StartsWith("ORMPC007:", StringComparison.Ordinal))
+        {
+            var failure = SchemaDiagnosticSource.Describe(error, schema.Compilation,
+                orderedSources.Select(pair => (pair.First.File.LogicalPath, pair.Second)), token);
+            return Empty(request, CompilerOutcome.Rejected, diagnostics: [failure]);
+        }
+        var missingInputs = orderedSources.ToDictionary(pair => pair.Second, pair =>
+            FluentFrontend.MissingSymbols(schema.Compilation.GetSemanticModel(pair.Second), token));
+        foreach (var (source, tree) in orderedSources)
+        {
+            var failure = SchemaDiagnosticSource.UnknownMember(schema.Compilation.GetSemanticModel(tree),
+                source.File.LogicalPath, missingInputs[tree], schemas, token);
+            if (failure is not null) return Empty(request, CompilerOutcome.Rejected, diagnostics: [failure]);
+        }
         var profiles = declared?.Profiles ?? (!requested.IsEmpty ? requested :
             schemas.IsEmpty ? installed : ProfileResolver.FromSchemas(schemas));
         var sites = ImmutableArray.CreateBuilder<SiteEvidence>();
@@ -57,12 +75,10 @@ internal static class CompilerHost
         var policy = Enum.Parse<SqlPrecompilePolicy>(request.Mode);
         var matcher = new KnownMethodMatcher(catalog.Bindings, catalog.Matches);
         // Keep Csc's compilation order intact. Only the reporting/analysis traversal is canonical.
-        foreach (var (source, tree) in request.Sources.Zip(original.SyntaxTrees)
-            .OrderBy(pair => pair.First.File.LogicalPath, StringComparer.Ordinal)
-            .ThenBy(pair => pair.First.File.FullPath, StringComparer.Ordinal))
+        foreach (var (source, tree) in orderedSources)
         {
             token.ThrowIfCancellationRequested();
-            var missing = FluentFrontend.MissingSymbols(schema.Compilation.GetSemanticModel(tree), token);
+            var missing = missingInputs[tree];
             deferredInputs.AddRange(missing);
             var found = FluentFrontend.Analyze(schema.Compilation, tree, source.File.LogicalPath, source.File.Sha256,
                 policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles, missing, schemas, request.MaxVariants, request.MaxSqlBytes);

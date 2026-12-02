@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
@@ -120,13 +121,29 @@ internal sealed partial class StructuralSqlOperand
         if (matcher.Match(method).Binding is { OperationId: "atom.a02.literal", DocumentationId:
                 "M:Korda.Orm.Sql.Literal``1(``0,Korda.Orm.SqlType{``0})", ReplayRecipeId: "Korda.Orm.Sql.Literal" } typedLiteral)
         {
+            // The comparison emitters retain the original receiver (and its copy policy).
+            // Only its literal and immutable descriptor are needed for the static SQL template.
+            if (call.Parent is IArgumentOperation { Parameter.Ordinal: 0, Parent: IInvocationOperation consumer } &&
+                ReferenceEquals(consumer, CapturedCall) &&
+                matcher.Match(consumer.TargetMethod).Binding?.ResultRuleId is "comparison.captured" or "comparison.fixed-values" &&
+                RecordSourceModel is { } model && method.TypeArguments is [{ } literalCarrier] && ScalarValueType.Find(literalCarrier) is { } scalar &&
+                call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is { ConstantValue.HasValue: true } constant &&
+                ScalarExpressionPlanner.UsesFixedDescriptor(model, call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, scalar.Member))
+            {
+                var retained = StructuralDocumentConstructor.WithType(scalar.Descriptor, new DeclaredLiteral(constant.ConstantValue.Value, call), call);
+                recipes.Add(typedLiteral.ReplayRecipeId);
+                return (IField)retained;
+            }
             object? raw = null;
             SqlTypeDescriptor? descriptor = null;
             foreach (var argument in call.Arguments)
             {
-                var part = Read(argument.Value, argument.Parameter!.Type);
-                if (argument.Parameter.Ordinal == 0) raw = part;
-                else descriptor = part as SqlTypeDescriptor;
+                if (argument.Parameter!.Ordinal == 0)
+                {
+                    var closed = TemporalLiteralConstant.Read(argument.Value, QuerySite.DefaultMaxSqlBytes, out _);
+                    raw = closed.HasValue ? closed.Value : Read(argument.Value, argument.Parameter.Type);
+                }
+                else descriptor = Read(argument.Value, argument.Parameter.Type) as SqlTypeDescriptor;
             }
             if (descriptor is null) throw UnknownTypedLiteral(call);
             var typed = StructuralDocumentConstructor.WithType(descriptor, new DeclaredLiteral(raw, call), call);

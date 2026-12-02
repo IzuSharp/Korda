@@ -16,11 +16,15 @@ import failed_host
 import generated_input
 import missing_binding_modes
 import schema_projection
+import schema_diagnostic_sites
 import schema_profile_selection
+import seek_writers
 import query_work
 import reference_inputs
 import runtime_closure
 import source_edits
+import textual_membership
+import variadic_predicates
 import source_order
 import finite_queries
 import nested_domain_site
@@ -204,8 +208,12 @@ def verify(root):
     check_pdb()
     missing_binding_modes.verify(root, app / "NuGet.Config", VERSION, run)
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
+    schema_diagnostic_sites.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
+    seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
+    variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
+    textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
     finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
     nested_domain_site.verify(root, app / "NuGet.Config", VERSION, env, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)

@@ -146,7 +146,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         expression.ConditionalResult is { } conditional ? new(conditional) :
         expression.ConstantValue is ScalarFieldModel or DocumentOption { TargetMember: null } || DocumentScalar.ModelReplace(expression.Binding.OperationId) || ScalarModelSlot.Replacement(expression.Binding) is not null ? TextType(expression.Operands[0]) :
         expression.ConstantValue is DocumentOption { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } or ScalarCaseStage { Result.Nullability: SqlNullability.Nullable } ||
-        expression.Binding.ResultRuleId == "scalar.nullable-text" ||
+        expression.ExplicitNullableReference || expression.Binding.ResultRuleId == "scalar.nullable-text" ||
         ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
     internal Field<string> Text(ScalarExpressionPlan expression) => ConditionalFieldRecipe.Matches(expression.Binding) ? ConditionalFields<string>(expression) :
@@ -154,7 +154,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         ? Component<string>(expression) : new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     internal Field<byte[]> Binary(ScalarExpressionPlan expression) => Leaf(expression,
-        expression.Binding.ResultRuleId == "scalar.nullable-binary" || ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod)
+        expression.ExplicitNullableReference || expression.Binding.ResultRuleId == "scalar.nullable-binary" || ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod)
             ? Sql.GetDataType<byte[]>() : SqlTypes.Binary);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)

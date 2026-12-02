@@ -15,6 +15,7 @@ internal static class ProfileLowering
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token, string knownSource = "session")
     {
         var accepted = ImmutableArray.CreateBuilder<(ProfileCandidate, TTemplate)>();
+        string? requiredFailure = null;
         foreach (var candidate in profiles)
         {
             token.ThrowIfCancellationRequested();
@@ -22,8 +23,7 @@ internal static class ProfileLowering
             catch (KordaOrmException error) when (Unavailable(error))
             {
                 rejected.Add(new(candidate, error.Operation));
-                if (!candidate.Opportunistic || candidate.Profile == known)
-                    throw new ProfileLoweringException("ORMPC009", error.Message);
+                if (!candidate.Opportunistic || candidate.Profile == known) requiredFailure ??= error.Message;
             }
         }
         if (known is not null && !profiles.Any(p => p.Profile == known))
@@ -37,6 +37,7 @@ internal static class ProfileLowering
                 throw new ProfileLoweringException("ORMPC009", error.Message);
             }
         }
+        if (requiredFailure is not null) throw new ProfileLoweringException("ORMPC009", requiredFailure);
         if (accepted.Count == 0)
             throw new ProfileLoweringException("ORMPC027", "No discovered profile can render the query.");
         return accepted.ToImmutable();

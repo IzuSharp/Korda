@@ -45,11 +45,16 @@ internal static class SemanticValidation
                 case ParameterNode p:
                     Check(p.Slot, p.Type, false);
                     break;
-                case InNode list when Check(list.ListSlot, list.ElementType, true):
-                    var declared = shape.GetList(list.ListSlot);
-                    if (declared.ElementType != list.ElementType) throw Diagnostics.Conflict();
-                    Lists.Add(declared);
-                    break;
+                case InNode list:
+                    // The left operand precedes the list handle, even when an empty list erases its SQL.
+                    var visited = Children(list);
+                    if (Check(list.ListSlot, list.ElementType, true))
+                    {
+                        var declared = shape.GetList(list.ListSlot);
+                        if (declared.ElementType != list.ElementType) throw Diagnostics.Conflict();
+                        Lists.Add(declared);
+                    }
+                    return visited;
             }
             return Children(node);
         }

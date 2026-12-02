@@ -4450,7 +4450,9 @@
       ],
       "Fixtures": [
         "SCALAR-NUMERIC",
-        "EXPRESSIONS-ARITHMETIC"
+        "EXPRESSIONS-ARITHMETIC",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8131,7 +8133,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Abs-value-read"
+        "SCALAR-QOM-Abs-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8176,7 +8180,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Acos-value-read"
+        "SCALAR-QOM-Acos-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8221,7 +8227,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Acosh-value-read"
+        "SCALAR-QOM-Acosh-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8266,7 +8274,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Acot-value-read"
+        "SCALAR-QOM-Acot-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8311,7 +8321,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Acoth-value-read"
+        "SCALAR-QOM-Acoth-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8356,7 +8368,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Asin-value-read"
+        "SCALAR-QOM-Asin-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8401,7 +8415,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Asinh-value-read"
+        "SCALAR-QOM-Asinh-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8446,7 +8462,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Atan2-x-read"
+        "SCALAR-QOM-Atan2-x-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8491,7 +8509,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Atan2-y-read"
+        "SCALAR-QOM-Atan2-y-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8536,7 +8556,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Atan-value-read"
+        "SCALAR-QOM-Atan-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8581,7 +8603,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Atanh-value-read"
+        "SCALAR-QOM-Atanh-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8626,7 +8650,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Cbrt-value-read"
+        "SCALAR-QOM-Cbrt-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8671,7 +8697,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Ceil-value-read"
+        "SCALAR-QOM-Ceil-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8716,7 +8744,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Cos-value-read"
+        "SCALAR-QOM-Cos-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8761,7 +8791,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Cosh-value-read"
+        "SCALAR-QOM-Cosh-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8806,7 +8838,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Cot-value-read"
+        "SCALAR-QOM-Cot-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8851,7 +8885,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Coth-value-read"
+        "SCALAR-QOM-Coth-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8896,7 +8932,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Degrees-radians-read"
+        "SCALAR-QOM-Degrees-radians-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8941,7 +8979,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Exp-value-read"
+        "SCALAR-QOM-Exp-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8986,7 +9026,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Floor-value-read"
+        "SCALAR-QOM-Floor-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9031,7 +9073,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Ln-value-read"
+        "SCALAR-QOM-Ln-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9076,7 +9120,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Log10-value-read"
+        "SCALAR-QOM-Log10-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9121,7 +9167,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Log-base-read"
+        "SCALAR-QOM-Log-base-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9166,7 +9214,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Log-value-read"
+        "SCALAR-QOM-Log-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9211,7 +9261,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Mod-dividend-read"
+        "SCALAR-QOM-Mod-dividend-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9256,7 +9308,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Mod-divisor-read"
+        "SCALAR-QOM-Mod-divisor-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9301,7 +9355,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Power-base-read"
+        "SCALAR-QOM-Power-base-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9346,7 +9402,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Power-exponent-read"
+        "SCALAR-QOM-Power-exponent-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9391,7 +9449,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Radians-degrees-read"
+        "SCALAR-QOM-Radians-degrees-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9436,7 +9496,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Root-degree-read"
+        "SCALAR-QOM-Root-degree-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9481,7 +9543,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Root-value-read"
+        "SCALAR-QOM-Root-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9526,7 +9590,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Round-decimals-read"
+        "SCALAR-QOM-Round-decimals-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9571,7 +9637,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Round-value-read"
+        "SCALAR-QOM-Round-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9616,7 +9684,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Sign-value-read"
+        "SCALAR-QOM-Sign-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9661,7 +9731,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Sin-value-read"
+        "SCALAR-QOM-Sin-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9706,7 +9778,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Sinh-value-read"
+        "SCALAR-QOM-Sinh-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9751,7 +9825,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Sqrt-value-read"
+        "SCALAR-QOM-Sqrt-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9796,7 +9872,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Square-value-read"
+        "SCALAR-QOM-Square-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9841,7 +9919,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Tan-value-read"
+        "SCALAR-QOM-Tan-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9886,7 +9966,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Tanh-value-read"
+        "SCALAR-QOM-Tanh-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9931,7 +10013,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Trunc-decimals-read"
+        "SCALAR-QOM-Trunc-decimals-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9976,7 +10060,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Trunc-value-read"
+        "SCALAR-QOM-Trunc-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10021,7 +10107,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-WidthBucket-buckets-read"
+        "SCALAR-QOM-WidthBucket-buckets-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10066,7 +10154,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-WidthBucket-field-read"
+        "SCALAR-QOM-WidthBucket-field-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10111,7 +10201,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-WidthBucket-high-read"
+        "SCALAR-QOM-WidthBucket-high-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10156,7 +10248,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-WidthBucket-low-read"
+        "SCALAR-QOM-WidthBucket-low-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10209,7 +10303,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Abs-value-replace"
+        "SCALAR-QOM-Abs-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10262,7 +10358,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Acos-value-replace"
+        "SCALAR-QOM-Acos-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10315,7 +10413,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Acosh-value-replace"
+        "SCALAR-QOM-Acosh-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10368,7 +10468,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Acot-value-replace"
+        "SCALAR-QOM-Acot-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10421,7 +10523,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Acoth-value-replace"
+        "SCALAR-QOM-Acoth-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10474,7 +10578,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Asin-value-replace"
+        "SCALAR-QOM-Asin-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10527,7 +10633,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Asinh-value-replace"
+        "SCALAR-QOM-Asinh-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10580,7 +10688,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Atan2-x-replace"
+        "SCALAR-QOM-Atan2-x-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10633,7 +10743,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Atan2-y-replace"
+        "SCALAR-QOM-Atan2-y-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10686,7 +10798,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Atan-value-replace"
+        "SCALAR-QOM-Atan-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10739,7 +10853,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Atanh-value-replace"
+        "SCALAR-QOM-Atanh-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10792,7 +10908,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Cbrt-value-replace"
+        "SCALAR-QOM-Cbrt-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10845,7 +10963,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Ceil-value-replace"
+        "SCALAR-QOM-Ceil-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10898,7 +11018,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Cos-value-replace"
+        "SCALAR-QOM-Cos-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10951,7 +11073,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Cosh-value-replace"
+        "SCALAR-QOM-Cosh-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11004,7 +11128,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Cot-value-replace"
+        "SCALAR-QOM-Cot-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11057,7 +11183,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Coth-value-replace"
+        "SCALAR-QOM-Coth-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11110,7 +11238,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Degrees-radians-replace"
+        "SCALAR-QOM-Degrees-radians-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11163,7 +11293,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Exp-value-replace"
+        "SCALAR-QOM-Exp-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11216,7 +11348,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Floor-value-replace"
+        "SCALAR-QOM-Floor-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11269,7 +11403,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Ln-value-replace"
+        "SCALAR-QOM-Ln-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11322,7 +11458,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Log10-value-replace"
+        "SCALAR-QOM-Log10-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11375,7 +11513,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Log-base-replace"
+        "SCALAR-QOM-Log-base-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11428,7 +11568,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Log-value-replace"
+        "SCALAR-QOM-Log-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11481,7 +11623,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Mod-dividend-replace"
+        "SCALAR-QOM-Mod-dividend-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11534,7 +11678,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Mod-divisor-replace"
+        "SCALAR-QOM-Mod-divisor-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11587,7 +11733,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Power-base-replace"
+        "SCALAR-QOM-Power-base-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11640,7 +11788,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Power-exponent-replace"
+        "SCALAR-QOM-Power-exponent-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11693,7 +11843,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Radians-degrees-replace"
+        "SCALAR-QOM-Radians-degrees-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11746,7 +11898,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Root-degree-replace"
+        "SCALAR-QOM-Root-degree-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11799,7 +11953,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Root-value-replace"
+        "SCALAR-QOM-Root-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11852,7 +12008,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Round-decimals-replace"
+        "SCALAR-QOM-Round-decimals-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11905,7 +12063,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Round-value-replace"
+        "SCALAR-QOM-Round-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11958,7 +12118,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Sign-value-replace"
+        "SCALAR-QOM-Sign-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12011,7 +12173,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Sin-value-replace"
+        "SCALAR-QOM-Sin-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12064,7 +12228,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Sinh-value-replace"
+        "SCALAR-QOM-Sinh-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12117,7 +12283,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Sqrt-value-replace"
+        "SCALAR-QOM-Sqrt-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12170,7 +12338,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Square-value-replace"
+        "SCALAR-QOM-Square-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12223,7 +12393,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Tan-value-replace"
+        "SCALAR-QOM-Tan-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12276,7 +12448,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Tanh-value-replace"
+        "SCALAR-QOM-Tanh-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12329,7 +12503,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Trunc-decimals-replace"
+        "SCALAR-QOM-Trunc-decimals-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12382,7 +12558,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Trunc-value-replace"
+        "SCALAR-QOM-Trunc-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12435,7 +12613,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-WidthBucket-buckets-replace"
+        "SCALAR-QOM-WidthBucket-buckets-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12488,7 +12668,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-WidthBucket-field-replace"
+        "SCALAR-QOM-WidthBucket-field-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12541,7 +12723,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-WidthBucket-high-replace"
+        "SCALAR-QOM-WidthBucket-high-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12594,7 +12778,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-WidthBucket-low-replace"
+        "SCALAR-QOM-WidthBucket-low-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12688,7 +12874,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -13843,7 +14031,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -14663,7 +14853,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -15160,7 +15352,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -15254,7 +15448,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -16404,7 +16600,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -16780,7 +16978,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -18758,7 +18958,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.acos.42e6fd76774260f20da10ee4",
@@ -20162,7 +20362,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.cos.65debb859354146bd37f8328",
@@ -22704,7 +22904,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.ln.e2af075ceec4211730a8d66a",
@@ -24212,7 +24412,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.mod.64ab2adc05a54e702e790158",
@@ -24498,7 +24698,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.modulo.b75a1c9568141673195b0025",
@@ -24784,7 +24984,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField forwards the unchanged divisor to org.jooq.Field.mod.64ab2adc05a54e702e790158."
     },
     {
       "Id": "org.jooq.Field.modulo.b77c698b4e92fce8f0c9b5c5",
@@ -25070,7 +25271,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField forwards the unchanged divisor to org.jooq.Field.mod.03780ea22485be0e5fe91504."
     },
     {
       "Id": "org.jooq.Field.mul.0c49ff9622a5b0bc73d80698",
@@ -27360,7 +27562,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.plus.3f78caa3202068e1054bf95e",
@@ -29036,7 +29238,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField forwards the unchanged divisor to org.jooq.Field.mod.03780ea22485be0e5fe91504."
     },
     {
       "Id": "org.jooq.Field.rem.7af5ec37e65ce2933d9b8d9d",
@@ -29322,7 +29525,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField forwards the unchanged divisor to org.jooq.Field.mod.64ab2adc05a54e702e790158."
     },
     {
       "Id": "org.jooq.Field.round.498f58fcf9c2603a7330582a",
@@ -29462,7 +29666,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sin.b87dd67f75217b52fe93a72e",
@@ -33314,7 +33518,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.abs.8ebb1638bf52d3bf84de8c00",
@@ -33356,7 +33560,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.acos.15afb33312f801fb1d32d5af",
@@ -34378,7 +34582,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.ceil.8e1ce6cd775a3fe124733b94",
@@ -34420,7 +34624,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.cos.42e808163a91544d106220ab",
@@ -34984,7 +35188,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.floor.58beaa65d05e6b44bad5c407",
@@ -35026,7 +35230,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.ln.123a7c2b0dd193a3755200b1",
@@ -35460,7 +35664,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.minus and DSL.neg both delegate to Field.neg. The target operation is scalar.neg and this spelling retains its own CLR binding and result fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.neg.25f408e9bc917518daed1e10",
@@ -35502,7 +35707,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.pi.7831c6fdcc9d82e51c22f961",
@@ -36420,7 +36625,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.sign.9941b0c5016bde8cc82e12e9",
@@ -36462,7 +36667,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.sin.66f77f1f769a10b41bd97d00",
@@ -36756,7 +36961,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.square.ae711c317d07a387d584b86f",
@@ -36798,7 +37003,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.tan.4e91aef6f1976fca2f5cf5c0",
@@ -37987,7 +38192,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Abs value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38014,7 +38219,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Abs value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38041,7 +38246,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Acos value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38075,7 +38280,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Acos value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38102,7 +38307,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Acosh value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38136,7 +38341,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Acosh value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38163,7 +38368,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Acot value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38197,7 +38402,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Acot value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38231,7 +38436,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Acoth value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38258,7 +38463,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Acoth value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38292,7 +38497,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Asin value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38319,7 +38524,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Asin value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38353,7 +38558,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Asinh value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38380,7 +38585,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Asinh value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38407,7 +38612,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Atan value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38441,7 +38646,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Atan value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38475,7 +38680,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Atan2 x replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38502,7 +38707,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Atan2 x accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38536,7 +38741,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Atan2 y replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38563,7 +38768,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Atan2 y accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38590,7 +38795,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Atanh value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38624,7 +38829,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Atanh value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38651,7 +38856,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Cbrt value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38685,7 +38890,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Cbrt value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38719,7 +38924,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Ceil value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38746,7 +38951,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Ceil value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38773,7 +38978,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Cos value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38807,7 +39012,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Cos value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38834,7 +39039,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Cosh value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38868,7 +39073,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Cosh value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38902,7 +39107,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Cot value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38929,7 +39134,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Cot value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38963,7 +39168,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Coth value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -38990,7 +39195,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Coth value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39017,7 +39222,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Degrees radians accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39051,7 +39256,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Degrees radians replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39078,7 +39283,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Exp value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39112,7 +39317,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Exp value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39139,7 +39344,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Floor value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39173,7 +39378,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Floor value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39207,7 +39412,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Ln value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39234,7 +39439,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Ln value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39261,7 +39466,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Log base accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39295,7 +39500,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Log base replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39322,7 +39527,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Log value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39356,7 +39561,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Log value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39383,7 +39588,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Log10 value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39417,7 +39622,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Log10 value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39444,7 +39649,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Mod dividend accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39478,7 +39683,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Mod dividend replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39505,7 +39710,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Mod divisor accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39539,7 +39744,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Mod divisor replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39573,7 +39778,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Power base replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39600,7 +39805,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Power base accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39627,7 +39832,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Power exponent accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39661,7 +39866,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Power exponent replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39688,7 +39893,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Radians degrees accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39722,7 +39927,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Radians degrees replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39749,7 +39954,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Root degree accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39783,7 +39988,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Root degree replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39810,7 +40015,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Root value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39844,7 +40049,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Root value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39878,7 +40083,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Round decimals replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39905,7 +40110,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Round decimals accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39939,7 +40144,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Round value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39966,7 +40171,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Round value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -39993,7 +40198,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Sign value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40027,7 +40232,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Sign value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40054,7 +40259,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Sin value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40088,7 +40293,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Sin value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40122,7 +40327,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Sinh value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40149,7 +40354,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Sinh value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40176,7 +40381,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Sqrt value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40210,7 +40415,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Sqrt value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40244,7 +40449,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Square value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40271,7 +40476,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Square value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40305,7 +40510,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Tan value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40332,7 +40537,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Tan value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40359,7 +40564,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Tanh value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40393,7 +40598,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Tanh value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40420,7 +40625,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Trunc decimals accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40454,7 +40659,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Trunc decimals replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40481,7 +40686,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Trunc value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40515,7 +40720,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Trunc value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40542,7 +40747,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named WidthBucket buckets accessor, QOM ordinal 4. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40576,7 +40781,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named WidthBucket buckets replacement, QOM ordinal 4. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40603,7 +40808,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named WidthBucket field accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40637,7 +40842,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named WidthBucket field replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40671,7 +40876,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named WidthBucket high replacement, QOM ordinal 3. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40698,7 +40903,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named WidthBucket high accessor, QOM ordinal 3. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40725,7 +40930,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named WidthBucket low accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -40759,7 +40964,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named WidthBucket low replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {

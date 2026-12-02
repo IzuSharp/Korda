@@ -10,12 +10,38 @@ internal static class ScalarLiteralConstant
     internal static Optional<object?> Read(IOperation input, int maxBytes, out bool exceedsLimit)
     {
         exceedsLimit = false;
+        while (input is IConversionOperation { OperatorMethod: null, Conversion.IsIdentity: true } identity)
+            input = identity.Operand;
         if (input.ConstantValue.HasValue) return input.ConstantValue;
         if (input is IConversionOperation { OperatorMethod: null, Type: INamedTypeSymbol target } conversion &&
             target.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T &&
             (conversion.Operand.ConstantValue is { HasValue: true, Value: null } ||
              SymbolEqualityComparer.Default.Equals(conversion.Operand.Type, target.TypeArguments[0])))
             return Read(conversion.Operand, maxBytes, out exceedsLimit);
+
+        if (input is IArrayCreationOperation
+            {
+                Type: IArrayTypeSymbol { IsSZArray: true, ElementType.SpecialType: SpecialType.System_Byte },
+                DimensionSizes: [{ ConstantValue: { HasValue: true, Value: int length } }]
+            } array)
+        {
+            if (length < 0) return default;
+            if (length > maxBytes)
+            {
+                exceedsLimit = true;
+                return default;
+            }
+            if (array.Initializer is null) return new Optional<object?>(new byte[length]);
+            var elements = array.Initializer.ElementValues;
+            if (elements.Length != length) return default;
+            var bytes = new byte[length];
+            for (int i = 0; i < bytes.Length; i++)
+            {
+                if (elements[i].ConstantValue is not { HasValue: true, Value: byte element }) return default;
+                bytes[i] = element;
+            }
+            return new Optional<object?>(bytes);
+        }
 
         if (!PlatformType(input.Type, "System.Numerics.BigInteger")) return TemporalLiteralConstant.Read(input, maxBytes, out exceedsLimit);
         if (input is IObjectCreationOperation { Constructor.Parameters: [var parameter], Arguments: [var arg] } &&

@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture" or "CustomCapture" or "RequiredPolicy" or "MissingTimePolicy" or "OwnedBinary" or "EmptyMembership" or "ExplicitPrecedence" or "FrozenExplicitScalar" or "FrozenExplicitList" or "ReplayFrozenChoice" or "ReplayFrozenItem")
+    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture" or "CustomCapture" or "RequiredPolicy" or "MissingTimePolicy" or "OwnedBinary" or "EmptyMembership" or "ExplicitPrecedence" or "FrozenExplicitScalar" or "FrozenExplicitList" or "ReplayFrozenChoice" or "ReplayFrozenItem" or "DistinctExplicitScalars")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -115,7 +115,7 @@ foreach (var replacement in replacements)
     if (site.Plan!.ExplicitScalar is { } explicitBinding)
     {
         var layout = site.Plan.BindingBoundaries.Single().Layouts[new(0, "sqlite")];
-        if (explicitBinding.Membership is { Count: var length })
+        if (explicitBinding.Membership is { Lists: [{ Shape.Count: var length }] })
         {
             if (layout.OccurrenceTokenMap.Length != length || layout.ListShapeInputIds.Length != 1 ||
                 methods.Count(method => method.Name == "GetCapturedElement") != length || methods.Count(method => method.Name == "ValidateCapturedList") != 1)
@@ -123,12 +123,14 @@ foreach (var replacement in replacements)
             continue;
         }
         int expectedOccurrences = explicitBinding.Handles.Length == 2 ? 4 : 1;
-        if (layout.OccurrenceTokenMap.Length != expectedOccurrences || layout.OccurrenceTokenMap.Any(t =>
-            t.SourceKind != Korda.Orm.Compiler.Model.TokenSourceKind.ExplicitParameterInput || t.SourceId != 0) ||
-            methods.Count(method => method.Name == "GetCaptured") != 1 ||
+        bool distinctHandles = explicitBinding.Window is { Parameters.Length: 2 };
+        int[] sources = distinctHandles ? [0, 1, 0, 1] : Enumerable.Repeat(0, expectedOccurrences).ToArray();
+        if (!layout.OccurrenceTokenMap.Select(t => t.SourceId).SequenceEqual(sources) ||
+            layout.OccurrenceTokenMap.Any(t => t.SourceKind != Korda.Orm.Compiler.Model.TokenSourceKind.ExplicitParameterInput) ||
+            methods.Count(method => method.Name == "GetCaptured") != (distinctHandles ? 2 : 1) ||
             methods.Count(method => method.Name == expected.Name && method.ContainingType.Name == (command ? "CompiledCommand" : "CompiledQuery")) != 1 ||
             !methods.Any(method => method.Name == expected.Name && method.OriginalDefinition.GetDocumentationCommentId() == expected.GetDocumentationCommentId()))
-            throw new Exception("Explicit binding did not use its single frozen token, compiled terminal and original bound replay.");
+            throw new Exception("Explicit binding lost a token identity, physical occurrence, compiled terminal or ordinary replay.");
         continue;
     }
     string compiledType = command ? "T:Korda.Orm.Execution.CompiledCommand`1" : "T:Korda.Orm.Execution.CompiledQuery`2";
