@@ -38,8 +38,14 @@ internal sealed class LocatorSourceConsumer(OrmSession session, DatabaseFamily f
         {
             if (required != "all" && required != family.ToString())
             {
+                string expectedOperation = (form, family) switch
+                {
+                    ("tid", DatabaseFamily.MySql) => "mysql.type",
+                    ("tid", DatabaseFamily.MariaDb) => "mariadb.type",
+                    _ => refusal
+                };
                 try { read(session); }
-                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == refusal) { continue; }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == expectedOperation) { continue; }
                 throw new InvalidDataException($"{source} accepted {form} on {family}.");
             }
             object expected = form switch { "tid" => physicalTid, "row" => 8765432109L, "oid" => 4294967295L, "parent" or "count" => 1L, _ => throw new ArgumentException(form) };
