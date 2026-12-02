@@ -2337,7 +2337,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2552,7 +2554,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2646,7 +2650,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2861,7 +2867,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3049,7 +3057,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -4746,7 +4756,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -5442,7 +5454,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -5657,7 +5671,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -6353,7 +6369,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -6568,7 +6586,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -9043,7 +9063,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryBitLength.9ff3cf3afc55afc2773110c3",
@@ -9085,7 +9105,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryConcat.078ef21001f9d3c794fd5ee8",
@@ -9141,7 +9161,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryConcat.5b04177e90ce9bf8421b0da4",
@@ -9197,7 +9217,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryConcat.62e0956c8ac95c3555cc7527",
@@ -9253,7 +9273,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryConcat.65d1b506505c69bc77dfaba4",
@@ -9309,7 +9329,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryLength.91f7b80a558048ae37db4072",
@@ -9351,7 +9371,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryLength.a033f69e2f3fe9f35fd87d2d",
@@ -9393,7 +9413,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryLtrim.446d7a0e0f59b4b5c2a932e9",
@@ -9449,7 +9469,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryLtrim.65c609f7fbd76a3fbc75df9b",
@@ -9505,7 +9525,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryLtrim.89d8627422d56ea6a5e4f5d5",
@@ -9561,7 +9581,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryLtrim.8f859b8d26c7479682fa6614",
@@ -9617,7 +9637,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryMd5.2a555bb8619f87c05ae6e2b2",
@@ -9743,7 +9763,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryOctetLength.99633775c6cd6aa7e33d3291",
@@ -9785,7 +9805,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryOverlay.4ec0b356ae64b119c216936e",
@@ -9869,7 +9889,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryOverlay.b698bb6d72ff031b8c05ede7",
@@ -9953,7 +9973,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryOverlay.cd660d8c79471433a4b3f62c",
@@ -10023,7 +10043,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryOverlay.f3adb2044024b0145df2ce7d",
@@ -10093,7 +10113,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.0b4dffb9ce25e23f31ddf0d6",
@@ -10163,7 +10183,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.44d65709b4b077c1086adbab",
@@ -10233,7 +10253,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.5ac529e2ab0ed68329127ae3",
@@ -10303,7 +10323,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.5d6b20599e65ff09e88c9740",
@@ -10373,7 +10393,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.769374bdb3bfd7cd99a63a91",
@@ -10443,7 +10463,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.8584224e8c53788f068b5b36",
@@ -10499,7 +10519,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.a2b7d118a994786ede8532a4",
@@ -10569,7 +10589,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.a714f962b4cb1490e0c18fa5",
@@ -10625,7 +10645,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.ab40cd8403818974f5138ed7",
@@ -10695,7 +10715,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.ae6567e7b4b2f56f2514afb3",
@@ -10765,7 +10785,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.c1ea8bcd0c11fa2ac91011ad",
@@ -10821,7 +10841,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryPosition.cf94ba9d311b3a4466e6943c",
@@ -10877,7 +10897,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryRtrim.0bc6f042b01d17867dfdde66",
@@ -10933,7 +10953,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryRtrim.29ba2380550b60314112548c",
@@ -10989,7 +11009,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryRtrim.47562f2d399bfea60e95c0ed",
@@ -11045,7 +11065,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryRtrim.e915973aa399c26a6c58ceca",
@@ -11101,7 +11121,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binarySubstring.03fd981c4a8ed69be2777e1b",
@@ -11171,7 +11191,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binarySubstring.10e82819260c9ed86b89fc42",
@@ -11227,7 +11247,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binarySubstring.529245c6d859e17e0c2e6f55",
@@ -11297,7 +11317,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binarySubstring.6893b7d30a32a38d6f56fbf2",
@@ -11353,7 +11373,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binarySubstring.758ef65a6af8a3904068a23f",
@@ -11423,7 +11443,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binarySubstring.a854064c0660a9bff2952565",
@@ -11493,7 +11513,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryTrim.ba99f2d2f72b44493b157540",
@@ -11549,7 +11569,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryTrim.d83c5c399d1e297fdfe546e2",
@@ -11605,7 +11625,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryTrim.f9b5c61896a544e6cadd5199",
@@ -11661,7 +11681,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryTrim.ffc5d910c5f970334f23e180",
@@ -11717,7 +11737,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.BinaryBitLength.$bytes.413959c1bf60a347f26dabed",
