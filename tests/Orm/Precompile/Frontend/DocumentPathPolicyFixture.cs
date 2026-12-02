@@ -51,6 +51,8 @@ internal static class DocumentPathPolicyFixture
                 }
                 catch (KordaOrmException error) when (error.Code is "KORM-DIALECT-001" or "KORM-DIALECT-002")
                 {
+                    if (literal is not null && profile.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+                        throw new InvalidOperationException($"{name}: supported fixed SQL/JSON path rejected by {profile.Name}.", error);
                     if (templates.ContainsKey(profile.Name) ||
                         !site.RejectedProfiles.Any(p => p.Candidate.Name == profile.Name && p.Reason == error.Operation))
                         throw new InvalidOperationException($"{name} lost the ordinary {error.Operation} rejection on {profile.Name}.");
