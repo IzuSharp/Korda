@@ -63,7 +63,10 @@ internal sealed partial class StructuralSqlOperand
     {
         var method = call.TargetMethod;
         if (windowHandles is not null && method.ContainingType.Name == nameof(NumericFields) &&
-            matcher.Match(method).Binding is { ResultRuleId: "arithmetic.parameter", ReplayRecipeId: { } recipe } bindingRow &&
+            matcher.Match(method).Binding is { ReplayRecipeId: { } recipe } bindingRow &&
+            (bindingRow.ResultRuleId == "arithmetic.parameter" ||
+             bindingRow.ResultRuleId?.StartsWith("arithmetic.promote.", StringComparison.Ordinal) == true &&
+             method.Parameters is [{ Type.Name: nameof(Field<int>) }, { Type.Name: nameof(Field<int>) }]) &&
             recipe == bindingRow.SemanticRecipeId && recipe == $"Korda.Orm.NumericFields.{method.Name}" &&
             ArithmeticRecipe.Kind(bindingRow) is { } kind && method.ReturnType is INamedTypeSymbol { TypeArguments: [var carrier] } &&
             ScalarValueType.Find(carrier) is { } output)
