@@ -104,8 +104,7 @@ def operator(source, method):
         return checked(f'Sql.Select(Sql.Literal({view}.GetArguments().Length))', degree)[0]
     if name == 'GetConstructor':
         if degree == 0:
-            return ('{ var value=Sql.Select(' + view + '.GetConstructor()(default)).First(session); '
-                    'return System.Math.Abs(value-System.Math.PI)<1e-12 ? 1 : 0; }')
+            return checked(f'Sql.Select(Sql.Field({view}.GetConstructor()(default).Eq(Sql.Pi())))', 'true')[0]
         items = [s[2] for s in SLOTS[degree]]
         args = ('System.ValueTuple.Create(' + items[0] + ')') if degree == 1 else '(' + ','.join(items) + ')'
         rebuilt = f'{view}.GetConstructor()({args}).{RECOVER[degree]}'

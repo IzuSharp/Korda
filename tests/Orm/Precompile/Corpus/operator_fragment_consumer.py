@@ -12,12 +12,6 @@ def prepare(corpus, app, groups=None):
         assert set(selected) == set(groups)
     for group in selected:
         source = (corpus/(group+'.cs')).read_text()
-        if any(row.get('expectedDiagnostic') for row in rows if row['group']==group):
-            section, sep, rest = source.partition('[SqlPrecompile(SqlPrecompilePolicy.Off')
-            assert sep and all(row.get('expectedDiagnostic') for row in rows if row['group']==group)
-            section = section.replace('internal static class '+group+'\n',
-                                      '[SqlPrecompile(SqlPrecompilePolicy.Auto)]\ninternal static class '+group+'\n', 1)
-            source = section+sep+rest
         (app/(group+'.cs')).write_text(source)
     fragments = [row for row in rows if 'provider' in row]
     by_case = '\n'.join(f'                "{row["method"]}" => ("{row["provider"]}","{row["scenario"]}"),'
