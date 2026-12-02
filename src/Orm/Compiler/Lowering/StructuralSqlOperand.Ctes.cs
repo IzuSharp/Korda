@@ -23,8 +23,34 @@ internal sealed partial class StructuralSqlOperand
             IncludesStructuralQuery = true;
             return true;
         }
+        if (input is IInvocationOperation producer && matcher.Match(producer.TargetMethod).Binding is { } declaration &&
+            declaration.ReplayRecipeId == declaration.SemanticRecipeId)
+        {
+            if (declaration.ReplayRecipeId == "Korda.Orm.NameOperations.Fields" && producer.TargetMethod.ReturnType.Name == nameof(DerivedColumnList1))
+            {
+                var operands = new object?[producer.TargetMethod.Parameters.Length];
+                foreach (var arg in producer.Arguments) operands[arg.Parameter!.Ordinal] = Read(arg.Value, arg.Parameter.Type);
+                value = operands switch
+                {
+                    [SqlName table, string name] => table.Fields(name),
+                    [SqlName table, SqlName name] => table.Fields(name),
+                    _ => null
+                };
+            }
+            else if (declaration.ReplayRecipeId == "Korda.Orm.Sql.Project" && producer.Arguments is [var fields] &&
+                Read(fields.Value, fields.Parameter!.Type) is IField[] members)
+                value = Sql.Project<object>(members);
+            else if (declaration.ReplayRecipeId == "Korda.Orm.Sql.Select" && producer.Arguments is [var layout] &&
+                layout.Parameter?.Type is INamedTypeSymbol { Name: nameof(Projection<object>) } && Read(layout.Value, layout.Parameter.Type) is Projection<object> projection)
+                value = Sql.Select(projection);
+            if (value is not null)
+            {
+                recipes.Add(declaration.ReplayRecipeId!);
+                return true;
+            }
+        }
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
-            binding.ResultRuleId is not ("cte.query-model" or "metadata.cte-prefix" or "metadata.cte-list" or "cte.closed-select" or "metadata.cte-select"))
+            binding.ResultRuleId is not ("cte.query-model" or "cte.row-body" or "metadata.cte-prefix" or "metadata.cte-list" or "cte.closed-select" or "metadata.cte-select"))
             return false;
         var method = call.TargetMethod;
         string type = method.ContainingType.Name;
@@ -42,6 +68,7 @@ internal sealed partial class StructuralSqlOperand
                 (nameof(Sql.With) or nameof(Sql.WithRecursive), [Cte[] list]) => recursive ? Sql.WithRecursive(list) : Sql.With(list),
                 (nameof(Sql.With) or nameof(Sql.WithRecursive), [IReadOnlyCollection<Cte> list]) => recursive ? Sql.WithRecursive(list) : Sql.With(list),
                 (nameof(Sql.With) or nameof(Sql.WithRecursive), [string name]) => recursive ? Sql.WithRecursive(name) : Sql.With(name),
+                (nameof(Sql.With) or nameof(Sql.WithRecursive), [string name, string alias]) => recursive ? Sql.WithRecursive(name, alias) : Sql.With(name, alias),
                 (nameof(Sql.With) or nameof(Sql.WithRecursive), [string name, string[] aliases]) => recursive ? Sql.WithRecursive(name, aliases) : Sql.With(name, aliases),
                 (nameof(Sql.With) or nameof(Sql.WithRecursive), [string name, Func<IField, string> map]) => recursive ? Sql.WithRecursive(name, map) : Sql.With(name, map),
                 (nameof(Sql.With) or nameof(Sql.WithRecursive), [string name, Func<IField, int, string> map]) => recursive ? Sql.WithRecursive(name, map) : Sql.With(name, map),
@@ -72,6 +99,33 @@ internal sealed partial class StructuralSqlOperand
                 _ => null
             };
         }
+        else if (binding.ResultRuleId == "cte.row-body" && args is [Query<object> term])
+        {
+            // The one-column row overload accepts the original projection and its frozen inputs.
+            var body = new Query<Row<object>>(new(term.Projection.Shape, term.Projection.Fields), term.Node, term.Captured);
+            if (receiver is DerivedColumnList1 columns)
+            {
+                var definition = method.Name switch
+                {
+                    nameof(DerivedColumnList1.As) => columns.As(body),
+                    nameof(DerivedColumnList1.AsMaterialized) => columns.AsMaterialized(body),
+                    nameof(DerivedColumnList1.AsNotMaterialized) => columns.AsNotMaterialized(body),
+                    _ => null
+                };
+                if (definition is not null) value = Retype(definition);
+            }
+            else if (receiver is WithAsStep1 typed)
+            {
+                var complete = method.Name switch
+                {
+                    nameof(WithAsStep1.As) => typed.As(body),
+                    nameof(WithAsStep1.AsMaterialized) => typed.AsMaterialized(body),
+                    nameof(WithAsStep1.AsNotMaterialized) => typed.AsNotMaterialized(body),
+                    _ => null
+                };
+                if (complete is not null) value = new WithClause<object>(complete, Retype(complete.Definition));
+            }
+        }
         else if (receiver is WithAsStep pending && args is [Query<object> body])
             value = method.Name switch
             {
@@ -90,4 +144,8 @@ internal sealed partial class StructuralSqlOperand
         IncludesStructuralQuery = true;
         return true;
     }
+
+    private static Cte<object> Retype<T>(Cte<T> cte) =>
+        new(cte.Node, new(cte.Projection.Shape, cte.Projection.Fields), cte.Captured,
+            new(cte.BodyProjection.Shape, cte.BodyProjection.Fields));
 }

@@ -32,6 +32,15 @@ internal static partial class StructuralJoinCases
             Case((left, right) => Sql.Select(Sql.Literal(41)).Where(Sql.Exists(Sql.With("seed", static field => "v").As(Sql.Select(Sql.Literal(2))).SelectFrom(PostgreSqlProfile.Create(), "(SELECT {0} AS v)", "derived", Sql.Select(Sql.Literal(2).As("v")).Projection, Sql.One(), new IField[] { })))),
         ], "cte.query-model");
 
+        VerifyCases(basis, profiles, [
+            Case((left, right) => Sql.Select(Sql.One()).Where(Sql.Exists(Sql.With(new Cte[] { Sql.Name("seed").Fields("x").As(Sql.Select(Sql.Project<Row<int>>(Sql.Literal(8).As("v")))) }).SelectCount()))),
+            Case((left, right) => Sql.Select(Sql.One()).Where(Sql.Exists(Sql.With("seed", "x").As(Sql.Select(Sql.Project<Row<int>>(Sql.Literal(8).As("v")))).SelectOne()))),
+            Case((left, right) => Sql.Select(Sql.One()).Where(Sql.Exists(Sql.With(new Cte[] { Sql.Name("seed").Fields("x").AsMaterialized(Sql.Select(Sql.Project<Row<int>>(Sql.Literal(8).As("v")))) }).SelectCount()))),
+            Case((left, right) => Sql.Select(Sql.One()).Where(Sql.Exists(Sql.With("seed", "x").AsMaterialized(Sql.Select(Sql.Project<Row<int>>(Sql.Literal(8).As("v")))).SelectOne()))),
+            Case((left, right) => Sql.Select(Sql.One()).Where(Sql.Exists(Sql.With(new Cte[] { Sql.Name("seed").Fields("x").AsNotMaterialized(Sql.Select(Sql.Project<Row<int>>(Sql.Literal(8).As("v")))) }).SelectCount()))),
+            Case((left, right) => Sql.Select(Sql.One()).Where(Sql.Exists(Sql.With("seed", "x").AsNotMaterialized(Sql.Select(Sql.Project<Row<int>>(Sql.Literal(8).As("v")))).SelectOne()))),
+        ], "cte.row-body");
+
         const string source = """
             using System;
             using Korda.Orm;
