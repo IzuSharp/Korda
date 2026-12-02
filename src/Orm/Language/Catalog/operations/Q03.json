@@ -123,7 +123,10 @@
       ],
       "Fixtures": [
         "TABLE-OPERANDS",
-        "TABLE-SCOPE"
+        "TABLE-SCOPE",
+        "tests/Orm/Precompile/Corpus/filtered_table_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/filtered_tables.py#verify"
       ]
     },
     {
@@ -159,7 +162,10 @@
       ],
       "Fixtures": [
         "TABLE-OPERANDS",
-        "TABLE-SCOPE"
+        "TABLE-SCOPE",
+        "tests/Orm/Precompile/Corpus/filtered_table_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/filtered_tables.py#verify"
       ]
     },
     {
@@ -990,7 +996,10 @@
       ],
       "Fixtures": [
         "TABLE-OPERANDS",
-        "TABLE-SCOPE"
+        "TABLE-SCOPE",
+        "tests/Orm/Precompile/Corpus/filtered_table_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/filtered_tables.py#verify"
       ]
     },
     {
@@ -1362,7 +1371,10 @@
       ],
       "Fixtures": [
         "TABLE-OPERANDS",
-        "TABLE-SCOPE"
+        "TABLE-SCOPE",
+        "tests/Orm/Precompile/Corpus/filtered_table_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/filtered_tables.py#verify"
       ]
     },
     {
@@ -3509,7 +3521,10 @@
       "Fixtures": [
         "Joins.where-null-extension",
         "Joins.where-empty",
-        "Joins.where-nullable"
+        "Joins.where-nullable",
+        "tests/Orm/Precompile/Corpus/filtered_table_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/filtered_tables.py#verify"
       ]
     },
     {
@@ -3631,7 +3646,10 @@
       ],
       "Fixtures": [
         "Joins.where-exists",
-        "Joins.where-not-exists"
+        "Joins.where-not-exists",
+        "tests/Orm/Precompile/Corpus/filtered_table_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/filtered_tables.py#verify"
       ]
     },
     {
@@ -3765,7 +3783,10 @@
         }
       ],
       "Fixtures": [
-        "Joins.where-fragment"
+        "Joins.where-fragment",
+        "tests/Orm/Precompile/Corpus/filtered_table_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/filtered_tables.py#verify"
       ]
     },
     {
@@ -3809,7 +3830,10 @@
         }
       ],
       "Fixtures": [
-        "Joins.alias-reset"
+        "Joins.alias-reset",
+        "tests/Orm/Precompile/Corpus/filtered_table_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/filtered_tables.py#verify"
       ]
     },
     {
@@ -5927,7 +5951,8 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable passes the ordered AND conditions to the same collection form as org.jooq.Table.where.ec99f96ba96d940e9b6fa053 through DSL.condition and asList."
     },
     {
       "Id": "org.jooq.Table.where.56a0c1fe280a24a35d08d130",
@@ -5981,7 +6006,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.where.77df6c75402b1076757e491d",
@@ -6037,7 +6062,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.where.82b89c5de40dafad0b8f7542",
@@ -6084,7 +6109,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.where.98bcb6fa45a7adedad8962b6",
@@ -6131,7 +6156,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.where.c7d6377366a60703416226c9",
@@ -6164,7 +6189,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.where.ec99f96ba96d940e9b6fa053",
@@ -6197,7 +6222,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.where.f38021396d8891c62852b693",
@@ -6230,7 +6255,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.whereExists.ddb24eff019a4ca4a7cdc283",
@@ -6286,7 +6311,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.whereNotExists.a60f2c2ef5fa9675045aad12",
@@ -6342,7 +6367,7 @@
           "ReturnType": "Korda.Orm.TableView"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.withOrdinality.3b4a0edf1bb9b080fe19f7f9",
@@ -6620,7 +6645,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableLike.asTable.9e8df1e3eae01dcf59bac6f2",
@@ -6919,7 +6944,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.036e94b05def9f2befac8f97",
@@ -7415,7 +7440,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowsFrom.793b8c11c17f7a809bc05285",
@@ -7507,7 +7532,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.table.38365870d24431203f48a8bf",
@@ -7599,7 +7624,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.table.6414255fa7e8b17b0665daa6",
@@ -7684,7 +7709,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.table.e9288e293f6d2475ca3b92ef",
