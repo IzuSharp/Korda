@@ -65,12 +65,6 @@ def verify(root, config, version, env, run):
     auto_attribute = "    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n"
     unavailable = [r for r in controls if rejection_key(r) == "Similar"]
     assert len(unavailable) == 2
-    for row in unavailable:
-        path = app / (row["group"] + ".cs")
-        text = path.read_text()
-        signature = f'    internal static int {row["method"]}('
-        assert text.count(signature) == 2
-        path.write_text(text.replace(signature, auto_attribute + signature, 1))
     # The installed archive supplies only the SQLite dialect and its profile factory.
     write_conditions(sources, profiles={"Sqlite"}, only={
         "org.jooq.impl.DSL.condition.583ca371a3adfd43c866f9d9",
@@ -150,6 +144,14 @@ def verify(root, config, version, env, run):
     expected_rejections = {row["method"]: text_reasons[row["operation"]] for row in text_functions
                            if row["operation"] in text_reasons}
     expected_rejections.update({row["method"]: "pattern.similar" for row in unavailable})
+    for row in controls + text_functions:
+        if row["method"] not in expected_rejections:
+            continue
+        path = app / (row["group"] + ".cs")
+        text = path.read_text()
+        signature = f'    internal static int {row["method"]}('
+        assert text.count(signature) == 2
+        path.write_text(text.replace(signature, auto_attribute + signature, 1))
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
