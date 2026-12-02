@@ -469,7 +469,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-DURATION"
+        "SCALAR-TEMPORAL-DURATION",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -775,7 +777,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-DURATION"
+        "SCALAR-TEMPORAL-DURATION",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2541,7 +2545,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2756,7 +2762,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2971,7 +2979,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3186,7 +3196,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3750,7 +3762,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3844,7 +3858,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3938,7 +3954,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -4254,7 +4272,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -4469,7 +4489,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -4684,7 +4706,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -4899,7 +4923,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -5009,7 +5035,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -5119,7 +5147,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -5497,7 +5527,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -6056,7 +6088,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -6166,7 +6200,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -6276,7 +6312,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8162,7 +8200,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-SHIFT"
+        "SCALAR-TEMPORAL-SHIFT",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8432,7 +8472,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-DIFFERENCE"
+        "SCALAR-TEMPORAL-DIFFERENCE",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -8702,7 +8744,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-SHIFT"
+        "SCALAR-TEMPORAL-SHIFT",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10552,7 +10596,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-SHIFT"
+        "SCALAR-TEMPORAL-SHIFT",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -10822,7 +10868,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-DIFFERENCE"
+        "SCALAR-TEMPORAL-DIFFERENCE",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11092,7 +11140,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-SHIFT"
+        "SCALAR-TEMPORAL-SHIFT",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11546,7 +11596,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-SHIFT"
+        "SCALAR-TEMPORAL-SHIFT",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -11816,7 +11868,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-DIFFERENCE"
+        "SCALAR-TEMPORAL-DIFFERENCE",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12270,7 +12324,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-SHIFT"
+        "SCALAR-TEMPORAL-SHIFT",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12724,7 +12780,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-SHIFT"
+        "SCALAR-TEMPORAL-SHIFT",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12994,7 +13052,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-DIFFERENCE"
+        "SCALAR-TEMPORAL-DIFFERENCE",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -13448,7 +13508,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-SHIFT"
+        "SCALAR-TEMPORAL-SHIFT",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     }
   ],
@@ -14206,7 +14268,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.date.11f50a4bcca203b27da3985f",
@@ -14232,7 +14294,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.date.1bee73eb48cf299753bac657",
@@ -14274,7 +14336,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateAdd.0fae4c6469263a599fcd7d7f",
@@ -14330,7 +14392,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateAdd.167bd08a0409caa74e60b291",
@@ -14386,7 +14448,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateAdd.250feee7882f8c9c13ad67d5",
@@ -14456,7 +14518,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateAdd.35898dbb26130950b8cd1ef1",
@@ -14526,7 +14588,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateAdd.3829368df3aa3d5f954d6636",
@@ -14596,7 +14658,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateAdd.b100c65b569bdee97e547f60",
@@ -14652,7 +14714,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateAdd.bbdd79c1fa364435bc6a5e15",
@@ -14708,7 +14770,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateAdd.e89c05743af19345fa6e7000",
@@ -14778,7 +14840,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateDiff.1984e144c3360f849906d29a",
@@ -14834,7 +14896,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateDiff.1d4bec7014d126b27f3ef7e8",
@@ -14890,7 +14952,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateDiff.300839db2f0efbd0a73fc0c8",
@@ -14946,7 +15008,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateDiff.7ae17a607ad6018061158a77",
@@ -15016,7 +15078,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateDiff.ac31f275956a2adf6f7c4017",
@@ -15086,7 +15148,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateDiff.b01bd111bfb7a18b59e787d7",
@@ -15156,7 +15218,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateDiff.bb93f36b2b361b45d2cce64a",
@@ -15226,7 +15288,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateDiff.bf07bc26d7b42bac027a4ba6",
@@ -15282,7 +15344,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateSub.24c6fc9ca2d8e2fcf27431a5",
@@ -15338,7 +15400,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateSub.2b0d6bee4081907524c9fa4d",
@@ -15408,7 +15470,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateSub.62ce0be0c79a72c1c584d1da",
@@ -15464,7 +15526,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateSub.b1c9c5714bd63fcc1073dbfb",
@@ -15534,7 +15596,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateSub.db08a1aaa8b2b7735275d9fb",
@@ -15604,7 +15666,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateSub.eee1c384516962e23839f2e3",
@@ -15660,7 +15722,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateSub.f6900696b433f98971c28511",
@@ -15716,7 +15778,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dateSub.f6f833689e1337dfb1753dad",
@@ -15786,7 +15848,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.day.921cf6491af1c3cfa45b5f9a",
@@ -16332,7 +16394,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.epoch.384d6995602477f02d34a6d7",
@@ -16374,7 +16436,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.epoch.663c967fb34878f857f0397e",
@@ -16416,7 +16478,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.epochLarge.ad4909184aa99a529f671f74",
@@ -16458,7 +16520,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.epochLarge.e57a022106088f561d6f9e7a",
@@ -16500,7 +16562,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.epochLarge.f3b75aaaea57496805a5fb43",
@@ -16542,7 +16604,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.extract.506907e47451ecb0acc11223",
@@ -18802,7 +18864,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.hour.e621798e2cc0a1aa1fcbce05",
@@ -18844,7 +18906,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.hour.e72a160d6e6bcec377f5a3db",
@@ -18886,7 +18948,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.instant.5759dbd7f085d5aecb9f7221",
@@ -19164,7 +19226,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDate.0ff2e31284b78bcc298d24f8",
@@ -19206,7 +19268,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDate.c5bd1eef1c66930077d15c8d",
@@ -19232,7 +19294,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateAdd.0a5a8abbf6d7f076c1bf7f44",
@@ -19288,7 +19350,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateAdd.163a83eb266f168fa035cd30",
@@ -19344,7 +19406,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateAdd.32da25145f86235b98c869e4",
@@ -19400,7 +19462,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateAdd.5a4809403d3824d80353a3af",
@@ -19470,7 +19532,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateAdd.6ce14bda8d553ebb535acf93",
@@ -19540,7 +19602,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateAdd.a6e6f950d9a826f7bf1e3086",
@@ -19610,7 +19672,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateAdd.bbc14b03f59212e1d986e87b",
@@ -19680,7 +19742,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateAdd.d50fc12cf42340e5106eae3a",
@@ -19736,7 +19798,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateDiff.11c3688eac5bde80e1767451",
@@ -19792,7 +19854,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateDiff.4569820f7af42e0faa144f7c",
@@ -19862,7 +19924,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateDiff.50f4326d337485d6b2c73d5d",
@@ -19918,7 +19980,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateDiff.525ee2bb8fa0f06ddacc70e4",
@@ -19988,7 +20050,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateDiff.68b0e03e4afb7749bddfb7a8",
@@ -20058,7 +20120,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateDiff.9fcf6897191cbdbcb78328ce",
@@ -20128,7 +20190,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateDiff.b6da29fd9410cd4009ad364d",
@@ -20184,7 +20246,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateDiff.bf58b9f9fdae6fe856c5d947",
@@ -20240,7 +20302,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateSub.0a543c0c98b72d9f68efb163",
@@ -20310,7 +20372,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateSub.104fbdfeaef6390e37676c3d",
@@ -20380,7 +20442,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateSub.53f169b62155fa5ed99d86cf",
@@ -20450,7 +20512,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateSub.73e095892d13024fd02ff8c1",
@@ -20520,7 +20582,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateSub.95697dcf007b5eb858eee99d",
@@ -20576,7 +20638,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateSub.a25b55ccd4f74d6fc8d8a74a",
@@ -20632,7 +20694,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTime.0650a24d425510da03a01f08",
@@ -20674,7 +20736,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTime.35a17767f6e70d7656c9c34d",
@@ -20700,7 +20762,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTime.6db2b6a940bbf3ae5c50f8f9",
@@ -20742,7 +20804,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeAdd.11659196bad01a1166c52c3c",
@@ -20812,7 +20874,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeAdd.24e120d96adf2e311ab15f5e",
@@ -20868,7 +20930,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeAdd.4fba1d142a6f6bf88501cdc7",
@@ -20924,7 +20986,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeAdd.795b339c8df8a57a0ab5583e",
@@ -20980,7 +21042,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeAdd.80e46044447968f8630eaecf",
@@ -21036,7 +21098,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeAdd.88f6e56462e4933a7e7dff6f",
@@ -21106,7 +21168,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeAdd.a6f473af80d5308764d5a4d5",
@@ -21176,7 +21238,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeAdd.cf27857c46dbf604b2be2b36",
@@ -21246,7 +21308,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeDiff.0b53aa58fac14fb820b655d5",
@@ -21316,7 +21378,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeDiff.4f7f405e5ba2c412466be2f8",
@@ -21386,7 +21448,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeDiff.62214379a4fb97a253752d4c",
@@ -21465,7 +21527,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeDiff.6b6057f15ef5296b44f3b662",
@@ -21535,7 +21597,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeDiff.b0d59a3ac92e7a00fa7a6d1c",
@@ -21637,7 +21699,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeDiff.d0e6330ae88c9abd7e135aa0",
@@ -21693,7 +21755,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeDiff.f7b409ac75411e5ddbd47aa3",
@@ -21772,7 +21834,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeDiff.faaa85701869717e278e593b",
@@ -21842,7 +21904,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeSub.1bb21fd2d14a133e137ee175",
@@ -21898,7 +21960,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeSub.332a745790ef3b37b5799690",
@@ -21968,7 +22030,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeSub.9becc4643a942c8e5b500c88",
@@ -22038,7 +22100,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeSub.a0fea179f9b49841cf993630",
@@ -22108,7 +22170,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeSub.dde4f467f345e7bd757b128c",
@@ -22164,7 +22226,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localDateTimeSub.e1359c50d702a34962aef371",
@@ -22234,7 +22296,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localTime.188421a53a801a414faf9115",
@@ -22260,7 +22322,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localTime.4f7b0c6e1d9797e90d56a32b",
@@ -22302,7 +22364,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.localTime.62fc1b5b92469ccb7c9f89e2",
@@ -22344,7 +22406,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.microsecond.3473e62eb3b170ccad028ff2",
@@ -22764,7 +22826,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.minute.b3137e1b5f4cd31a1a01b9b5",
@@ -22806,7 +22868,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.minute.d47017c06bb7cba8ab0c662d",
@@ -22848,7 +22910,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.month.0daeb72a1516c2eeda52bcb6",
@@ -23422,7 +23484,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.second.46ec3e852c35fd51416a39ef",
@@ -23464,7 +23526,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.second.ca588b08c6111837bdb5f942",
@@ -23506,7 +23568,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.time.2a0d4bd6d31d610ee1895820",
@@ -23548,7 +23610,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.time.61beb8948eb029cb46f00d64",
@@ -23574,7 +23636,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.time.f0cc20bff7ef756fd1f21d20",
@@ -23616,7 +23678,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestamp.88ea9932500b97ca546c895c",
@@ -23658,7 +23720,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestamp.aa0e7edcbb43fa9135ad6cfa",
@@ -23684,7 +23746,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestamp.b6f7b93613885832738d7785",
@@ -23726,7 +23788,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampAdd.316c184864a481e868047b3a",
@@ -23782,7 +23844,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampAdd.619eb101778385c62031f9a8",
@@ -23838,7 +23900,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampAdd.6aee85c77a1a4b4e20577490",
@@ -23908,7 +23970,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampAdd.82c9ea3e33f6efa139524d45",
@@ -23978,7 +24040,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampAdd.c673410974608860f5bc1747",
@@ -24034,7 +24096,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampAdd.c6c4f4eee9cd325112e2db7c",
@@ -24090,7 +24152,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampAdd.c791fbf8909761f1f87b49c6",
@@ -24160,7 +24222,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampAdd.cc3da313d85831e54b36c7ae",
@@ -24230,7 +24292,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampDiff.3025293efc1409329da34090",
@@ -24300,7 +24362,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampDiff.46476f47efeb53c038069b3f",
@@ -24379,7 +24441,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampDiff.4f158cc51db316c1b95b07c3",
@@ -24449,7 +24511,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampDiff.58e6021fb91e49b8e867d70f",
@@ -24551,7 +24613,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampDiff.5905f8cbe3dfdc29c652f323",
@@ -24607,7 +24669,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampDiff.a2808e3b78bcb050b57b4933",
@@ -24677,7 +24739,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampDiff.c17ed5f295f42352023544d0",
@@ -24747,7 +24809,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampDiff.cbb42b01de67bfbf5d25b306",
@@ -24826,7 +24888,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampSub.373e6522509259cc01362d64",
@@ -24896,7 +24958,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampSub.45ffa8578008f3ab7c8d5576",
@@ -24966,7 +25028,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampSub.5c9aaf01f346ceb077289045",
@@ -25036,7 +25098,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampSub.b290ed81c8aad2d2af416e57",
@@ -25092,7 +25154,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampSub.df5f0dc1ea527030ccc80de1",
@@ -25162,7 +25224,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timestampSub.e1c4a3a8bfc8b4f3abf44b89",
@@ -25218,7 +25280,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.timezone.0504f4e7c93229ca174f57ba",
