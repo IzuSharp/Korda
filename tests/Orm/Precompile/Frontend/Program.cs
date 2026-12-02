@@ -185,6 +185,8 @@ if (suite is "all" or "semantics" or "returning-models")
     ReturningModelCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "mutation-limits")
     MutationLimitCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "mutation-identity")
+    MutationIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "locators")
     PhysicalLocatorCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "percentiles")

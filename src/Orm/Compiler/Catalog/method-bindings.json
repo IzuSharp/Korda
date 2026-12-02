@@ -558534,6 +558534,179 @@
       "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured",
       "AvailabilityId": "atom.a02.param"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Returning``1(Korda.Orm.Mutation,Korda.Orm.TableIdentity{``0})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Returning",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation",
+        "Korda.Orm.TableIdentity`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "returning.insert.identity",
+          "AvailabilityId": "returning.insert.identity"
+        },
+        {
+          "ReceiverKind": "store",
+          "OperationId": "returning.store.identity",
+          "AvailabilityId": "returning.store.identity"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "returning.update.identity",
+          "AvailabilityId": "returning.update.identity"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Select``1(Korda.Orm.KeyedMergeColumns{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Select",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.KeyedMergeColumns`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMerge",
+      "OperationId": "keyed-merge.select",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Select",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Select",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.OverridingSystemValue``1(Korda.Orm.MergeNewRow,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "OverridingSystemValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeNewRow",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeNewRow",
+      "OperationId": "merge.override-system",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.OverridingSystemValue",
+      "ResultRuleId": "merge.declaration",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.OverridingSystemValue",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.OverridingUserValue``1(Korda.Orm.MergeNewRow,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "OverridingUserValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeNewRow",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeNewRow",
+      "OperationId": "merge.override-user",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.OverridingUserValue",
+      "ResultRuleId": "merge.declaration",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.OverridingUserValue",
+      "AvailabilityId": "merge.pg18"
     }
   ]
 }

@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Lowering;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -27,6 +28,8 @@ internal static partial class NameInspectionLiteral
             (MergeExistingRow row, nameof(MergeOperations.ThenUpdate)) when args.Length == i => row.ThenUpdate(),
             (MergeExistingRow row, nameof(MergeOperations.ThenUpdate)) => row.ThenUpdate(Assignments(args[i])),
             (MergeNewRow row, nameof(MergeOperations.ThenInsert)) when args.Length == i => row.ThenInsert(),
+            (MergeNewRow row, nameof(MergeOperations.OverridingSystemValue) or nameof(MergeOperations.OverridingUserValue)) =>
+                StructuralFieldDispatch.Visit(ClosedField(args[i], matcher, bindings), new MergeIdentityOverride(row, method.Name), call)!,
             (MergeTarget target, nameof(MergeOperations.UsingDual)) => target.UsingDual(),
             (MergeTarget target, nameof(MergeTarget.Using)) => target.Using(Relation(args[i])),
             (WithMergeTarget target, nameof(WithMergeTarget.Using)) => target.Using(Relation(args[i])),
@@ -70,6 +73,12 @@ internal static partial class NameInspectionLiteral
                 return [.. Elements(args[i], "Korda.Orm.IField").Select(value => ClosedField(value, matcher, bindings))];
             return [.. args.Skip(i).Select(value => ClosedField(value, matcher, bindings))];
         }
+    }
+
+    private sealed record MergeIdentityOverride(MergeNewRow Row, string Method) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> column) => Method == nameof(MergeOperations.OverridingUserValue)
+            ? Row.OverridingUserValue(column) : Row.OverridingSystemValue(column);
     }
 
     private static Condition ClosedCondition(IOperation value, KnownMethodMatcher matcher,

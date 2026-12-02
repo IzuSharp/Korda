@@ -8,6 +8,12 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
+    internal static ITableIdentity? ReadTableIdentity(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        try { return Declaration(operand, matcher, bindings) as ITableIdentity; }
+        catch (UnprovenOperand) { return null; }
+    }
+
     private sealed class DeclareTableIdentity(Table table) : IStructuralFieldOperation
     {
         public object Run<T>(Field<T> column) => table.Identity(column);
