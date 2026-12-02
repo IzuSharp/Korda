@@ -12,7 +12,7 @@ internal static class StructuralQueryCompiler
         out ImmutableArray<IInvocationOperation> capturedCalls)
     {
         bool structuralField = source.Descendants().OfType<IPropertyReferenceOperation>().Any(p =>
-            p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "model.collection" or "mutation.delta-table");
+            p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "model.collection" or "mutation.delta-table" or "composite.record-origin");
         bool capturedWindow = false, routine = false, operatorModel = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
@@ -55,7 +55,7 @@ internal static class StructuralQueryCompiler
             {
                 ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "DataChangeDeltaTable", ContainingAssembly.Name: "Korda.Orm.Language" } } => true,
                 IInvocationOperation relation => matcher.Match(relation.TargetMethod).Binding?.ResultRuleId is "mutation.delta-table" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "relation.physical-locator" or "relation.closed-join" or "relation.closed-source" or "document.table",
-                IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "relation.closed-join" or "relation.closed-source" or "document.table",
+                IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "composite.record-origin" or "relation.closed-join" or "relation.closed-source" or "document.table",
                 _ => false
             });
     }

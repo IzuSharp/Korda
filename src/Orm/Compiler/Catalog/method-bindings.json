@@ -554980,6 +554980,48 @@
       "EvaluationRecipeId": "structural.select-operands",
       "ReplayRecipeId": "Korda.Orm.ResultCoercions.Coerce",
       "AvailabilityId": "model.a03.resultcoercions.coerce"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeConstructor`1.get_Declaration",
+      "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+      "MethodName": "get_Declaration",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlComposite`1<!0>",
+      "OperationId": "model.n04.udtconstructor.read-udt",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeConstructor.get_Declaration",
+      "ResultRuleId": "composite.record-origin",
+      "EvaluationRecipeId": "structural.record-origin",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeConstructor.get_Declaration",
+      "AvailabilityId": "model.n04.udtconstructor.read-udt",
+      "SourceAliases": [
+        "model.n04.udtrecord.read-udt"
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableRecord`1.get_Table",
+      "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+      "MethodName": "get_Table",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.TableLike",
+      "OperationId": "model.n04.tablerecord.read-gettable",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableRecord.get_Table",
+      "ResultRuleId": "composite.record-origin",
+      "EvaluationRecipeId": "structural.record-origin",
+      "ReplayRecipeId": "Korda.Orm.SqlTableRecord.get_Table",
+      "AvailabilityId": "model.n04.tablerecord.read-gettable",
+      "SourceAliases": [
+        "model.n04.qualifiedrecord.read-getqualifier"
+      ]
     }
   ]
 }

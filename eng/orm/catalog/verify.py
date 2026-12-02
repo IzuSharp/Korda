@@ -171,7 +171,19 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
             declared_variants[operation].add(variant)
     common_cells = set.intersection(*profile_cells.values())
     single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
+    record_origins = {
+        "M:Korda.Orm.SqlCompositeConstructor`1.get_Declaration": ("model.n04.udtconstructor.read-udt", "model.n04.udtrecord.read-udt"),
+        "M:Korda.Orm.SqlTableRecord`1.get_Table": ("model.n04.tablerecord.read-gettable", "model.n04.qualifiedrecord.read-getqualifier"),
+    }
     for key, row in registered.items():
+        source_names = record_origins.get(row["DocumentationId"])
+        if source_names or "SourceAliases" in row or row["ResultRuleId"] == "composite.record-origin":
+            if (source_names is None or row["ResultRuleId"] != "composite.record-origin" or
+                    row["OperationId"] != source_names[0] or row["AvailabilityId"] != source_names[0] or
+                    row.get("SourceAliases") != [source_names[1]] or operations.get(key) != set(source_names) or
+                    any((name, name) not in cells for cells in profile_cells.values() for name in source_names)):
+                raise ValueError("ORMPC026 invalid qualified record source aliases")
+            continue
         if row["ResultRuleId"] == "query.closed-lock":
             operation = row["OperationId"]
             lock_variants = {"ForKeyShare": "key-share", "ForNoKeyUpdate": "no-key-update", "ForUpdate": "update",
