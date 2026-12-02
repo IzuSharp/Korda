@@ -1,10 +1,13 @@
 """Build the SQL/JSON policy sites against one explicitly selected MySQL or MariaDB profile."""
 import argparse
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import xml.etree.ElementTree as ET
 
 from document_path_policies import AVAILABLE, PATHS, POLICIES, RECEIVERS, write
 
@@ -27,6 +30,7 @@ def prepare(directory, fixture, catalog, family):
 def build(directory, mode):
     return subprocess.run(["dotnet", "build", "Consumer.csproj", "-c", "Release", "-m:1",
                            "-p:KordaOrmPrecompileMode=" + mode], cwd=directory,
+                          env=dict(os.environ, NUGET_PACKAGES=str((directory.parent / "packages").resolve())),
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
@@ -57,6 +61,16 @@ def verify(directory):
     result = build(directory, "Require")
     (directory / "Accepted.log").write_text(result.stdout)
     assert result.returncode == 0, result.stdout
+    # Every local candidate has the same fixture version. A developer's existing
+    # cache can otherwise supply another archive with different path support.
+    config = ET.parse(directory / "NuGet.Config")
+    source = config.find("./packageSources/add[@key='candidate']")
+    assert source is not None
+    feed = Path(source.attrib["value"]).resolve()
+    archive, = feed.glob("*.nupkg")
+    restored, = (directory.parent / "packages/korda.orm").glob("*/*.nupkg")
+    assert Path(json.loads((restored.parent / ".nupkg.metadata").read_bytes())["source"]).resolve() == feed
+    assert hashlib.sha256(archive.read_bytes()).digest() == hashlib.sha256(restored.read_bytes()).digest()
     pointer, = (directory / "obj").rglob("KordaOrm/current.json")
     manifest = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"] / "manifest.json"
     data = json.loads(manifest.read_bytes())
