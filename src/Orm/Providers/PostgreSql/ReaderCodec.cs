@@ -13,7 +13,7 @@ namespace Korda.Orm.PostgreSql;
 internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[] storageNames,
     Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null,
     Func<DbDataReader,int,TStore>? read = null, Func<NpgsqlParameter>? createOutput = null, string wireSchema = "pg_catalog",
-    bool nativeEnum = false, bool qualifiedExtension = false)
+    bool nativeEnum = false, bool qualifiedExtension = false, Action<T>? validateInput = null)
     : IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
 {
     public void ValidateType(SqlTypeDescriptor type)
@@ -39,6 +39,7 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (type.Descriptor != occurrence.Type) throw Diagnostics.Conflict();
         ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (value is not null) validateInput?.Invoke(value);
         if (nativeEnum && value is not null) _ = encode(value);
         if (value is ImmutableDictionary<string,string?> entries)
         {

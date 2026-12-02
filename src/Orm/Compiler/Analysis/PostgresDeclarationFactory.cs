@@ -55,7 +55,26 @@ internal static class PostgresDeclarationFactory
                 return extension.QualifiedExtension(name, (SqlNullability)nullability);
             }
         }
-        if (nullability != (int)SqlNullability.NonNull) return null;
+        if (call.TargetMethod.Name == nameof(Sql.PostgresRange) && name.Segments[0] == "pg_catalog" &&
+            PostgresDriverRange.All.FirstOrDefault(range => range.Wire == name.Segments[1]) is { } range &&
+            codec == "pg." + range.Wire && call.TargetMethod.TypeArguments is [var driverCarrier, var elementCarrier])
+        {
+            var rangeMethods = names.ToBuilder();
+            if (TypeInspectionLiteral.Descriptor(args["element"], matcher, rangeMethods, out _) != range.Element) return null;
+            rangeMethods.Add(factory);
+            proof = rangeMethods.ToImmutable();
+            return range.Bind(name, (SqlNullability)nullability, driverCarrier, elementCarrier, compilation);
+        }
+        if (nullability == (int)SqlNullability.Nullable)
+        {
+            if (call.TargetMethod.Name != nameof(Sql.PostgresType) || args["family"].ConstantValue is not { HasValue: true, Value: int network } ||
+                (PostgresTypeFamily)network is not (PostgresTypeFamily.Inet or PostgresTypeFamily.Cidr) ||
+                args["facets"].ConstantValue is not { HasValue: true, Value: null }) return null;
+            var networkType = PostgresDeclarationRecipe.Closed.Single(item => item.Member == ((PostgresTypeFamily)network).ToString());
+            if (codec != networkType.CodecId || !name.Segments.SequenceEqual(networkType.AvailabilityId.Split('.'), StringComparer.Ordinal)) return null;
+            proof = names.Add(factory);
+            return networkType.OptionalNetwork(name, call.TargetMethod.TypeArguments[0], compilation);
+        }
         var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
             name.Segments.SequenceEqual(item.AvailabilityId.Split('.'), StringComparer.Ordinal));
         var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");

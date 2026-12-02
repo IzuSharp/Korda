@@ -178,6 +178,9 @@ internal static class ResultUsageDiscovery
             or SpecialType.System_Decimal or SpecialType.System_String or SpecialType.System_DateTime
             || type.ToDisplayString() is "System.Guid" or "System.DateOnly" or "System.TimeOnly" or "System.TimeSpan" or "System.DateTimeOffset"
             || (type.ToDisplayString() == "System.Numerics.BigInteger" && type.ContainingAssembly.Name == "System.Runtime.Numerics")
+            || (type.MetadataName == "NpgsqlRange`1" && type.ContainingNamespace.ToDisplayString() == "NpgsqlTypes" &&
+                type.ContainingAssembly.Name == "Npgsql" && type.TypeArguments[0].ToDisplayString() is
+                    "decimal" or "System.DateOnly" or "System.DateTime" or "System.DateTimeOffset")
             || (type.Name is "IPNetwork" && Platform(type, "System.Net.IPNetwork"))
             || (type.Name == "ImmutableDictionary" && type.TypeArguments.Length == 2 &&
                 type.TypeArguments[0].SpecialType == SpecialType.System_String && type.TypeArguments[1].SpecialType == SpecialType.System_String

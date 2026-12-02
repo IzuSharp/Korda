@@ -35610,6 +35610,21 @@
     },
     {
       "OperationId": "pg-type.range",
+      "AvailabilityId": "pg_catalog.daterange",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.daterange"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.range",
       "AvailabilityId": "pg_catalog.int4range",
       "State": "Native",
       "ValidatorIds": [
@@ -35635,6 +35650,51 @@
       "ReasonId": null,
       "RequiredCodecIds": [
         "pg.int8range"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.range",
+      "AvailabilityId": "pg_catalog.numrange",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.numrange"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.range",
+      "AvailabilityId": "pg_catalog.tsrange",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.tsrange"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.range",
+      "AvailabilityId": "pg_catalog.tstzrange",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.tstzrange"
       ],
       "Transport": "Any"
     },

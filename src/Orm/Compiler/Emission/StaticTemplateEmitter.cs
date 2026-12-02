@@ -34,14 +34,21 @@ internal static partial class StaticTemplateEmitter
 
     internal static string DeclarationReference(PostgresDeclarationRecipe declaration)
     {
-        var name = declaration.DomainName ?? declaration.EnumName ?? declaration.ExtensionName;
+        if (declaration.DriverRange is { } range)
+        {
+            var element = range.ElementMember;
+            var value = declaration.ValueType;
+            return $"{Orm}Sql.PostgresRange({Orm}Sql.Name(\"pg_catalog\", {Literal(range.Wire)}), {Orm}SqlTypes.{element}, " +
+                $"{Literal(declaration.CodecId)}, static ({value.Keyword} input) => input, {Orm}SqlNullability.{value.Descriptor.Nullability})";
+        }
+        var name = declaration.DomainName ?? declaration.EnumName ?? declaration.ExtensionName ?? declaration.NetworkName;
         if (name is null) return Orm + "AdvancedTypeCatalog." + declaration.Member;
         var type = declaration.ValueType;
         var descriptor = type.Descriptor;
         string carrier = type.Keyword;
         if (descriptor.Nullability == SqlNullability.Nullable && (descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity ||
             descriptor.ClrIdentity == SqlTypes.Binary.Descriptor.ClrIdentity || declaration.ExtensionName is not null)) carrier += "?";
-        string family = declaration.ExtensionName is not null ? declaration.Member : declaration.DomainName is not null ? "Domain" : "Enum";
+        string family = declaration.ExtensionName is not null || declaration.NetworkName is not null ? declaration.Member : declaration.DomainName is not null ? "Domain" : "Enum";
         string identifier = $"{Orm}Sql.Name({Literal(name.Segments[0])}, {Literal(name.Segments[1])})";
         return $"{Orm}Sql.PostgresType<{carrier}>({Orm}PostgresTypeFamily.{family}, {identifier}, {Literal(declaration.CodecId)}, " +
             $"static value => value, {Orm}SqlNullability.{descriptor.Nullability}, {WriteFacets(descriptor.Facets)})";
@@ -57,7 +64,7 @@ internal static partial class StaticTemplateEmitter
     };
 
     private static string RuntimeType(SqlTypeDescriptor descriptor) =>
-        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : ArrayCaptureCarrier.Keyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
+        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : PostgresDriverRange.Keyword(descriptor) ?? ArrayCaptureCarrier.Keyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
 
     internal static string FieldType(SqlTypeDescriptor descriptor) =>
         descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && descriptor.Nullability == SqlNullability.Nullable
