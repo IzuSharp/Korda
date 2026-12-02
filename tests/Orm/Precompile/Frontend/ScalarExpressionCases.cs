@@ -94,11 +94,11 @@ internal static class ScalarExpressionCases
         var functions = operations.Select(op => $"int {op.Name}(OrmSession s) => Sql.Select(Sql.{op.Name}(" +
             (op.Arity == 1 ? "Sql.Literal(13)" : "Sql.Literal(13), Sql.Two()") + ")).First(s);");
         string[] invalidOffsets = ["Sql.Shl(Sql.One(), Sql.Literal(32))", "Sql.Shr(Sql.One(), Sql.Literal(-1))",
-            "Sql.BitGet(Sql.One(), Sql.Literal(32))"];
+            "Sql.BitGet(Sql.One(), Sql.Literal(32))", "Sql.BitSet(Sql.One(), Sql.Literal(32))"];
         var source = "using Korda.Orm; using Korda.Orm.Execution; class Functions {" + string.Join("\n", functions)
             + "int Vendor(OrmSession s) => Sql.Select(Sql.BitNot(Sql.CubridIncr(Sql.One()))).First(s);"
             + "int OtherVendor(OrmSession s) => Sql.Select(Sql.CubridDecr(Sql.One())).First(s);"
-            + string.Concat(invalidOffsets.Select((call, i) => $"int InvalidOffset{i}(OrmSession s) => Sql.Select({call}).First(s);")) + "}";
+            + string.Concat(invalidOffsets.Select((call, i) => $"int? InvalidOffset{i}(OrmSession s) => Sql.Select({call}).First(s);")) + "}";
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: "Functions.cs");
         var compilation = basis.AddSyntaxTrees(tree);
