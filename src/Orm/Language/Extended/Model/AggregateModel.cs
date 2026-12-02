@@ -53,11 +53,27 @@ public static partial class AggregateModel
     public static ImmutableArray<SqlFieldOperand> GetAggregateFields<T>(this Field<T> value) =>
         [.. SqlSemanticBuilder.AsAggregate(value.Node).Arguments.Select(n => new SqlFieldOperand(n,value.Captured))];
 
-    /// <summary>Replaces the complete argument list of COUNT or a hypothetical-set aggregate.</summary>
+    /// <summary>Replaces the complete argument list of COUNT, a hypothetical-set aggregate or a multiset aggregate.</summary>
     public static Field<T> WithAggregateFields<T>(this Field<T> value, IEnumerable<IField> fields)
     {
         ArgumentNullException.ThrowIfNull(fields);
         var node = SqlSemanticBuilder.AsAggregate(value.Node);
+        if (node.Operation is AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct)
+        {
+            var original = SqlSemanticBuilder.RequireCollectionShape(node);
+            bool dynamic = value.Type.Descriptor.ClrIdentity == ClrTypeIdentity.FromRuntime(typeof(ImmutableArray<DynamicRecord>));
+            var replacements = fields.ToArray();
+            var projection = dynamic ? Sql.SelectDynamic(replacements).Projection :
+                QueryProjection.Create<DynamicRecord>(replacements, ordinalAliases: true);
+            var items = QueryProjection.Items(projection);
+            var shape = SqlSemanticBuilder.CollectionShape(items, original.MappingId, original.Budget);
+            if (!dynamic && !shape.JsonMembers.Select(member => (member.Kind, member.LogicalType, member.Nested?.Id))
+                    .SequenceEqual(original.JsonMembers.Select(member => (member.Kind, member.LogicalType, member.Nested?.Id))))
+                throw new KordaOrmException("KORM-TYPE-003", "MultisetAgg.Fields", "Replacement fields must preserve the typed collection element layout.");
+            var freshCollection = node with { Arguments = [.. items.Select(item => item.Expression)], CollectionShape = shape };
+            var retained = ModelCaptures.From(value.Captured, Extras(node));
+            return new(value.Type, freshCollection, ParameterValues.MergeCaptured(retained, projection.Captured));
+        }
         if (node.Operation is not (AggregateId.Count or AggregateId.CountLarge) && !SqlSemanticBuilder.Hypothetical(node.Operation))
             throw SqlSemanticBuilder.InvalidAggregate("This aggregate has no variable-degree argument list.");
         var inputs = fields.Select(QueryProjection.Payload).ToImmutableArray();
