@@ -268,7 +268,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-13"
+        "LANGX-13",
+        "tests/Orm/Precompile/Frontend/StructuralJoinCases.Locks.cs#VerifyLocks"
       ]
     },
     {
@@ -476,7 +477,8 @@
       ],
       "Fixtures": [
         "LOCK-REPLACE",
-        "LOCK-DISABLE"
+        "LOCK-DISABLE",
+        "tests/Orm/Precompile/Frontend/StructuralJoinCases.Locks.cs#VerifyLocks"
       ]
     },
     {
@@ -523,7 +525,8 @@
       "Fixtures": [
         "VIEW-READONLY",
         "VIEW-CHECK-OPTION",
-        "VIEW-DISTINCT"
+        "VIEW-DISTINCT",
+        "tests/Orm/Precompile/Frontend/StructuralJoinCases.Locks.cs#VerifyLocks"
       ]
     },
     {
@@ -570,7 +573,8 @@
       "Fixtures": [
         "VIEW-READONLY",
         "VIEW-CHECK-OPTION",
-        "VIEW-DISTINCT"
+        "VIEW-DISTINCT",
+        "tests/Orm/Precompile/Frontend/StructuralJoinCases.Locks.cs#VerifyLocks"
       ]
     }
   ],
@@ -606,7 +610,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl.of forwards these ordered targets to org.jooq.SelectQuery.setForLockModeOf.1b9f064f249487edf0f2d181. The checked CLR overload preserves the selected strength and wait policy."
     },
     {
       "Id": "org.jooq.SelectForUpdateOfStep.of.32636cd82680fd47fb5fc438",
@@ -639,7 +644,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl.of forwards these ordered targets to org.jooq.SelectQuery.setForLockModeOf.35c03b0078e6bad91857c132. The checked CLR overload preserves the selected strength and wait policy."
     },
     {
       "Id": "org.jooq.SelectForUpdateOfStep.of.c1e905fe537234fab1413bdc",
@@ -672,7 +678,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl.of forwards these ordered targets to org.jooq.SelectQuery.setForLockModeOf.64c1473c77e7e1e01ebd3977. The checked CLR overload preserves the selected strength and wait policy."
     },
     {
       "Id": "org.jooq.SelectForUpdateStep.forKeyShare.20081ecb7e625bf07a3abd97",
@@ -705,7 +712,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectForUpdateStep.forNoKeyUpdate.5651e677b8e3e9ef73f669ec",
@@ -738,7 +745,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectForUpdateStep.forShare.c32b30451078c8621b7fbb77",
@@ -771,7 +778,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectForUpdateStep.forUpdate.f01bb3d8d1100a30cbbac3d8",
@@ -804,7 +811,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectForUpdateStep.withCheckOption.64a40d435eeeec7cc26a2d13",
@@ -830,7 +837,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectForUpdateStep.withReadOnly.ec62764709dec413ffd4fea8",
@@ -856,7 +863,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectForUpdateWaitStep.noWait.11515e0b178685ff147a81f1",
@@ -882,7 +889,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectForUpdateWaitStep.skipLocked.c80f34695949f9be8de7e572",
@@ -908,7 +915,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectForUpdateWaitStep.wait.ab5cb364ad8dee7eb53e4eae",
@@ -941,7 +948,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForKeyShare.60a2b3cd53028d2631f37eb0",
@@ -974,7 +981,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForLockModeNoWait.bfee739c87a02e7e557cbc8e",
@@ -1033,7 +1040,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForLockModeOf.35c03b0078e6bad91857c132",
@@ -1066,7 +1073,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForLockModeOf.64c1473c77e7e1e01ebd3977",
@@ -1099,7 +1106,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForLockModeSkipLocked.b7e8c0fba9afc2695360586a",
@@ -1191,7 +1198,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForShare.e14a4f03e7e82a026677063b",
@@ -1224,7 +1231,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdate.787ed315a324e8e24ce9a9dd",
@@ -1257,7 +1264,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdateNoWait.a5cbf4c4327cfddc0907c083",
@@ -1316,7 +1323,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateOf forwards these ordered targets to org.jooq.SelectQuery.setForLockModeOf.1b9f064f249487edf0f2d181. The checked CLR overload preserves the selected strength and wait policy."
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdateOf.c4b6f837b4742fc7dd7646b6",
@@ -1349,7 +1357,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateOf forwards these ordered targets to org.jooq.SelectQuery.setForLockModeOf.64c1473c77e7e1e01ebd3977. The checked CLR overload preserves the selected strength and wait policy."
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdateOf.d15adcf51ac9b3ac6048eada",
@@ -1382,7 +1391,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateOf forwards these ordered targets to org.jooq.SelectQuery.setForLockModeOf.35c03b0078e6bad91857c132. The checked CLR overload preserves the selected strength and wait policy."
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdateSkipLocked.511272b151bdc37d0af3a125",
