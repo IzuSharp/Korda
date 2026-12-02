@@ -57,8 +57,29 @@ internal static class SeekLowering
 
         SqlNode Predicate(ImmutableArray<SortNode> sort, ImmutableArray<SqlNode> values)
         {
-            SqlNode tail = new TruthNode(seek.Inclusive);
+            var equalResult = new TruthNode(seek.Inclusive);
+            if (profile.Family == DatabaseFamily.Sqlite && sort.Length > 1)
+            {
+                // Nested lexicographic predicates overflow SQLite's parser stack at ordinary fixed degrees.
+                // A searched CASE visits the same comparisons in key order and stops at the first difference.
+                var branches = ImmutableArray.CreateBuilder<CaseBranchNode>(2 * sort.Length);
+                for (int i = 0; i < sort.Length; i++)
+                {
+                    var (ahead, equal) = CompareKey(i);
+                    branches.Add(new(ahead, new TruthNode(true)));
+                    branches.Add(new(new NotNode(equal), new TruthNode(false)));
+                }
+                return new CaseNode(CaseKind.Searched, null, branches.MoveToImmutable(), equalResult, SqlTypes.Boolean.Descriptor, null);
+            }
+            SqlNode tail = equalResult;
             for (int i = sort.Length - 1; i >= 0; i--)
+            {
+                var (ahead, equal) = CompareKey(i);
+                tail = new JunctionNode(BooleanKind.Or, ahead, new JunctionNode(BooleanKind.And, equal, tail));
+            }
+            return tail;
+
+            (SqlNode Ahead, SqlNode Equal) CompareKey(int i)
             {
                 var field = sort[i].Expression;
                 var cursor = values[i];
@@ -74,11 +95,9 @@ internal static class SeekLowering
                 var comparison = new CompareNode(asc == after ? ComparisonKind.Gt : ComparisonKind.Lt, field, cursor);
                 var crossNull = new JunctionNode(BooleanKind.And, new NullTestNode(field, first == after),
                     new NullTestNode(cursor, first != after));
-                var step = new JunctionNode(BooleanKind.Or, crossNull, comparison);
-                tail = new JunctionNode(BooleanKind.Or, step,
-                    new JunctionNode(BooleanKind.And, new CompareNode(ComparisonKind.IsNotDistinctFrom, field, cursor), tail));
+                return (new JunctionNode(BooleanKind.Or, crossNull, comparison),
+                    new CompareNode(ComparisonKind.IsNotDistinctFrom, field, cursor));
             }
-            return tail;
         }
     }
 
