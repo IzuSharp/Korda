@@ -79,7 +79,7 @@ internal static class VariadicConsumer
                     _ => ["upper"]
                 });
             }
-            foreach (int failure in new[] { 0, 1, 2 })
+            foreach (int failure in new[] { 0, 1, 2, 3 })
             {
                 trace.Clear();
                 ConvertibleInput ReadUser()
@@ -88,7 +88,12 @@ internal static class VariadicConsumer
                     return new(() => { trace.Add("convert"); return failure == 1 ? throw error : 4; });
                 }
                 long ReadLong() { trace.Add("long"); return failure == 2 ? long.MaxValue : 7; }
-                int Copy(int n) { trace.Add("copy" + n); return n + 1; }
+                int Copy(int n)
+                {
+                    trace.Add("copy" + n);
+                    if (failure == 3 && n == 4) throw error;
+                    return n + 1;
+                }
                 try
                 {
                     int row = ordinary ? OrdinaryVariadicQueries.Converted(ReadUser, ReadLong, Copy, Open)
@@ -97,11 +102,14 @@ internal static class VariadicConsumer
                 }
                 catch (InvalidOperationException e) when (failure == 1 && ReferenceEquals(e, error)) { }
                 catch (OverflowException) when (failure == 2) { }
+                catch (KordaOrmException e) when (failure == 3 && e.Code == "KORM-BIND-005" &&
+                    e.Operation == "Capture" && ReferenceEquals(e.InnerException, error)) { }
                 Check(failure switch
                 {
                     0 => ["user", "convert", "long", "copy4", "copy7", "session"],
                     1 => ["user", "convert"],
-                    _ => ["user", "convert", "long"]
+                    2 => ["user", "convert", "long"],
+                    _ => ["user", "convert", "long", "copy4"]
                 });
             }
             trace.Clear();
