@@ -183,6 +183,12 @@ if (args is [_, _, "aggregate-factories", var factories])
     return;
 }
 
+if (args is [_, _, "document-models", var documentModels])
+{
+    DegreeSourceCases.Verify(documentModels, "document-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+
 if (args is [_, _, "document-functions", var documentFunctions])
 {
     DegreeSourceCases.Verify(documentFunctions, "document-functions.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -324,6 +330,7 @@ SelectRecordBoundCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catal
 DegreeSourceCases.Verify(args[3], "field-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "document-operands.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "document-functions.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "document-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "aggregate-factories.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "unique-constraints.json", compilation.RemoveAllSyntaxTrees(), catalog);

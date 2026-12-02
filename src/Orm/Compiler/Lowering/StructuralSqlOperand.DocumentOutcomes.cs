@@ -20,7 +20,9 @@ internal sealed partial class StructuralSqlOperand
         var method = call.TargetMethod;
         bool closeStep = DocumentOption.DefaultStep(method);
         bool model = binding.ResultRuleId == "document.closed-outcome";
-        if (!model && !DocumentOption.Matches(binding.OperationId) && !DocumentOption.StartsDefault(method)) return false;
+        bool fallbackOperand = DocumentScalar.OptionalDefault(binding.OperationId) ||
+            binding.OperationId is "model.e13.jsonvalue.read-onemptydefault" or "model.e13.jsonvalue.read-onerrordefault";
+        if (!model && !fallbackOperand && !DocumentOption.Matches(binding.OperationId) && !DocumentOption.StartsDefault(method)) return false;
         string owner = closeStep ? "JsonValueDefaultStep" : method.ContainingType.Name;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
         if (closeStep)

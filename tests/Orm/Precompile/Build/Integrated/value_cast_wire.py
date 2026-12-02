@@ -17,6 +17,7 @@ def verify(root, config, version, env, run):
         from pattern_sources import write as write_patterns
         from document_operand_sources import write as write_document_operands
         from document_function_sources import write as write_document_functions
+        from document_model_sources import write as write_document_models
         from document_operand_consumer import prepare as prepare_document_operands
         from array_declarations import write as write_arrays
         from xml_declarations import write as write_xml
@@ -102,6 +103,16 @@ def verify(root, config, version, env, run):
     })
     functions = json.loads((sources / "document-functions.json").read_bytes())
     prepare_document_operands(sources, app, sorted({r["group"] for r in functions}), "document-functions.json", "DocumentFunctionChecks")
+    write_document_models(sources, only={
+        "org.jooq.impl.QOM.JSONValue.$onEmptyDefault.a1d469cde0a4420064e809e3",
+        "org.jooq.impl.QOM.JSONArray.$fields.9a9ff0689ea7b15e251c54bf",
+        "org.jooq.impl.QOM.JSONObjectAgg.$entry.6de92570328da44ab559c1e4",
+        "org.jooq.impl.DSL.jsonEntry.4eca8664ef97f6d201399bc3",
+        "org.jooq.impl.QOM.IsNotJson.$field.82a443b4a0aa10349a8be634",
+    })
+    models = json.loads((sources / "document-models.json").read_bytes())
+    assert len({item["source"] for item in models}) == 5
+    prepare_document_operands(sources, app, sorted({item["group"] for item in models}), "document-models.json", "DocumentModelChecks")
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -126,6 +137,7 @@ foreach (int limit in new[] {32766, 41})
     AggregateFactoryConsumer.Verify(session, profile.Family);
     DocumentOperandChecks.Verify(session, profile.Family);
     DocumentFunctionChecks.Verify(session, profile.Family);
+    DocumentModelChecks.Verify(session, profile.Family);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Auto", env=env)
@@ -135,7 +147,7 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + 1
+    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + len(models) + 1
     rejected = [site for site in declarations if site["classification"] == "RuntimeProfileUnknown"]
     rejected_names = set()
     for site in rejected:
