@@ -11,7 +11,9 @@ internal static class RoutineValueInputs
 {
     internal static bool IsInput(IInvocationOperation call, KnownMethodMatcher matcher)
     {
-        var binding = matcher.Match(call.TargetMethod).Binding;
+        // A field recovered from a predicate model evaluates its receiver before the raw argument.
+        // Its comparison.captured recipe already preserves that order in StructuralInputPlanner.
+        var binding = StructuralQueryCompiler.InputBinding(call, matcher);
         return binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs",
             SemanticRecipeId: "Korda.Orm.Sql.Value", ReplayRecipeId: "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured" } ||
             IsRawComparison(call, binding, matcher);
