@@ -13,7 +13,7 @@ internal sealed partial class StructuralSqlOperand
         diagnostic = "ORMPC004";
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
-        var reader = new StructuralSqlOperand(matcher, recipes);
+        var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = ContainsWriteSource(call, matcher) };
         try
         {
             if (reader.Read(call, call.Type!) is not Mutation body || !ReferenceEquals(body.Captured, ParameterValues.Empty)) return null;

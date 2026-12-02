@@ -81,6 +81,12 @@ internal static class WriteSourceCases
                     return Sql.DeleteFrom(t).AllRows().Using(PostgreSqlProfile.Create(), raw, "src",
                         Sql.Select(Sql.One().As("v")).Projection.Shape, Sql.One()).Execute(session);
                 }
+                int ChangedColumn(OrmSession session) {
+                    var t = Table.Define(Sql.Name("writes"));
+                    var key = t.Column("id", SqlTypes.Int32);
+                    key = t.Column("changed", SqlTypes.Int32);
+                    return Sql.DeleteFrom(t).Where(key.Eq(Sql.One())).Using(Sql.Name("write_source")).Execute(session);
+                }
                 int ForeignColumn(OrmSession session) {
                     var t = Table.Define(Sql.Name("writes"));
                     var other = Table.Define(Sql.Name("read_only"));
@@ -92,7 +98,7 @@ internal static class WriteSourceCases
         var invalidTree = CSharpSyntaxTree.ParseText(invalidText, path: Path.GetFullPath("RejectedWrites.cs"));
         var failures = FluentFrontend.Analyze(basis.AddSyntaxTrees(invalidTree), invalidTree, invalidTree.FilePath,
             Convert.ToHexStringLower(invalidText.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!failures.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008"]))
+        if (!failures.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC008"]))
             throw new InvalidDataException("Incorrect write-source refusals: " + string.Join(", ", failures.Select(site => site.Diagnostic?.Code)));
     }
 }
