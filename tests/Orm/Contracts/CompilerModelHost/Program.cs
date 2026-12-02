@@ -35,9 +35,9 @@ Reject(() => Input(ExplicitInputKind.Scalar, -1, 0, 0));
 
 var first = new OccurrenceTokenBinding(0, 2, -1, TokenSourceKind.CaptureSlot, 3, 3);
 var repeated = first with { OccurrenceOrdinal = 1 };
-var layout = new BoundaryLayout([], [first, repeated]);
+var layout = new BoundaryLayout(new TemplateId(new string('a', 64)), [], [first, repeated]);
 Check(layout.OccurrenceTokenMap[1].ResultTokenOrdinal == 3, "Repeated occurrences lost their shared token.");
-Reject(() => new BoundaryLayout([], [repeated, first]));
+Reject(() => new BoundaryLayout(new TemplateId(new string('a', 64)), [], [repeated, first]));
 
 string[] aliases = ["inventory"];
 var reference = new ReferenceInput(new ContentFile("/local/model.dll", "model.dll", "ref-hash"),

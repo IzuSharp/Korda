@@ -49,7 +49,7 @@ internal static class SchemaProjectionCompiler
         foreach (var (profile, t) in accepted)
         {
             templates.Add(profile.Name, new(t.Id, t.Sql, profile.Profile, t.Parameters, t.Lists, t.Result) { AppliedRuleIds = t.AppliedRules });
-            layouts.Add(new(0, profile.Name), new([], []));
+            layouts.Add(new(0, profile.Name), new(t.Id, [], []));
         }
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
         void Add(EvaluationStepKind kind, IOperation value) => steps.Add(new(steps.Count, kind, value.Syntax.Span,

@@ -34,7 +34,7 @@ internal sealed record OccurrenceTokenBinding(int OccurrenceOrdinal, int Logical
 
 internal readonly record struct VariantProfile(int VariantIndex, string ProfileName);
 
-internal sealed record BoundaryLayout(ImmutableArray<int> ListShapeInputIds,
+internal sealed record BoundaryLayout(TemplateId TemplateId, ImmutableArray<int> ListShapeInputIds,
     ImmutableArray<OccurrenceTokenBinding> OccurrenceTokenMap)
 {
     public ImmutableArray<int> ListShapeInputIds { get; } = [.. ListShapeInputIds];
