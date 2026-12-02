@@ -162,6 +162,11 @@ if (args is [_, _, "with-query-sources", var withQueries])
     DegreeSourceCases.Verify(withQueries, "with-query-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "routine-control-sources", var routineControls])
+{
+    DegreeSourceCases.Verify(routineControls, "routine-control-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "value-relation-sources", var valueRelations])
 {
     DegreeSourceCases.Verify(valueRelations, "value-relation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -380,6 +385,7 @@ DegreeSourceCases.Verify(args[3], "order-metadata.json", compilation.RemoveAllSy
 DegreeSourceCases.Verify(args[3], "sort-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "with-mutation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "with-query-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "routine-control-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "value-relation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "table-alias-hint-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
