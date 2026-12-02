@@ -166,6 +166,14 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
     rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
     for key, row in registered.items():
+        if row["ResultRuleId"] == "query.closed-lock":
+            operation = row["OperationId"]
+            lock_variants = {"ForKeyShare": "key-share", "ForNoKeyUpdate": "no-key-update", "ForUpdate": "update",
+                             "ForShare": "share", "NoWait": "wait.nowait", "SkipLocked": "wait.skip-locked", "WaitFor": "wait.seconds"}
+            variant = lock_variants.get(row["MethodName"].removesuffix("OfFields")) if operation == "query.lock" else "default"
+            if (operations.get(key) != {operation} or row["AvailabilityId"] != variant or
+                    any((operation, variant) not in cells for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 invalid lock or view-access profile cell for {row['DocumentationId']}")
         if row["ResultRuleId"] == "document.table" and len(operations.get(key, set())) == 2:
             ids = sorted(operations[key])
             arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": "default" if op == "nested." + kind else op}
