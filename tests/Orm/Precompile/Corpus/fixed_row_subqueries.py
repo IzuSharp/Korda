@@ -8,7 +8,9 @@ from fixed_row_comparisons import ALIASES, METHODS, FAMILY
 
 
 def declarations(upstream=None):
-    for row in json.loads(FAMILY.read_bytes())["Signatures"]:
+    inventory = json.loads(FAMILY.read_bytes())["Signatures"]
+    by_signature = {(r["DeclaringType"], r["Signature"]): r for r in inventory}
+    for row in inventory:
         owner = re.fullmatch(r"org\.jooq\.Row(\d+)", row["DeclaringType"])
         operation = row["OperationId"]
         if not owner or operation not in {"row.subquery-compare", "row.quantified"}:
@@ -30,6 +32,14 @@ def declarations(upstream=None):
                 or mapped["GenericArity"] != n or mapped["ReturnType"] != "Korda.Orm.Condition" or
                 [(p["Name"], p["Type"]) for p in mapped["Parameters"]] != operands):
             raise ValueError("Wrong fixed subquery endpoint for " + row["Id"])
+        if name in ALIASES:
+            canonical = row["Signature"].replace("Condition " + name + "(", "Condition " + ALIASES[name] + "(", 1)
+            target = by_signature[row["DeclaringType"], canonical]
+            if (row["Disposition"] != "alias" or target["Disposition"] != "accepted" or
+                    target["CSharpMethods"] != row["CSharpMethods"] or target["Id"] not in row["DispositionReason"]):
+                raise ValueError("Wrong fixed subquery alias for " + row["Id"])
+        elif row["Disposition"] != "accepted":
+            raise ValueError("Missing primary fixed subquery declaration " + row["Id"])
         if name in ALIASES and upstream:
             file = upstream / f"jOOQ/src/main/java/org/jooq/impl/RowImpl{n}.java"
             pattern = rf"public final Condition {name}\({select} select\)\s*\{{\s*return {ALIASES[name]}\(select\);\s*\}}"

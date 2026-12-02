@@ -11,16 +11,28 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class FixedRowPredicateCases
 {
-    internal static void Verify(string directory, CSharpCompilation basis, MethodBindingCatalog catalog, bool range)
+    internal enum Kind { Comparison, Range, Subquery }
+
+    internal static void Verify(string directory, CSharpCompilation basis, MethodBindingCatalog catalog, Kind kind)
     {
-        var rows = catalog.Bindings.Where(row => row.OperationId == (range ? "row.range" : "row.compare"))
+        var (prefix, cases, identities) = kind switch
+        {
+            Kind.Comparison => ("RowComparisons", 36, 792),
+            Kind.Range => ("RowRanges", 24, 595),
+            Kind.Subquery => ("Subqueries", 23, 352),
+            _ => throw new ArgumentOutOfRangeException(nameof(kind))
+        };
+        var rows = catalog.Bindings.Where(row => kind switch
+            {
+                Kind.Comparison => row.OperationId == "row.compare",
+                Kind.Range => row.OperationId == "row.range",
+                _ => row.OperationId is "row.quantified" or "row.subquery-compare"
+            })
             .ToDictionary(row => row.DocumentationId, StringComparer.Ordinal);
         ImmutableArray<ProfileCandidate> profiles = [new("pg", PostgreSqlProfile.Create(), "corpus"),
             new("sqlite", SqliteProfile.Create(), "corpus"), new("mysql", MySqlProfile.Create(0), "corpus"),
             new("maria", MariaDbProfile.Create(0), "corpus")];
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        string prefix = range ? "RowRanges" : "RowComparisons";
-        int cases = range ? 24 : 36;
         for (int degree = 1; degree <= 22; degree++)
         {
             string path = Path.Combine(directory, $"{prefix}{degree:D2}.cs");
@@ -39,30 +51,31 @@ internal static class FixedRowPredicateCases
                 var plan = site.Plan ?? throw new InvalidDataException($"Row{degree}: {site.Diagnostic}");
                 var syntax = tree.GetRoot().FindNode(site.Site.SourceSpan);
                 var method = syntax.AncestorsAndSelf().OfType<MethodDeclarationSyntax>().First();
-                var invocations = method.DescendantNodes().OfType<InvocationExpressionSyntax>().Where(invocation =>
-                    invocation.Expression is MemberAccessExpressionSyntax access &&
-                    (method.Identifier.ValueText.StartsWith(access.Name.Identifier.ValueText, StringComparison.Ordinal) ||
-                        range && access.Name.Identifier.ValueText == "And")).ToArray();
-                int endpoints = range && method.Identifier.ValueText.Contains("Then", StringComparison.Ordinal) ? 2 : 1;
-                if (invocations.Length != endpoints) throw new InvalidDataException($"Missing an endpoint in {method.Identifier}.");
-                foreach (var invocation in invocations)
+                int matched = 0;
+                foreach (var invocation in method.DescendantNodes().OfType<InvocationExpressionSyntax>())
                 {
-                    var invoked = (IMethodSymbol)model.GetSymbolInfo(invocation).Symbol!;
+                    if (model.GetSymbolInfo(invocation).Symbol is not IMethodSymbol invoked) continue;
                     var symbol = (invoked.ReducedFrom ?? invoked).OriginalDefinition;
                     string id = symbol.GetDocumentationCommentId()!;
-                    if (!rows.TryGetValue(id, out var row) || !catalog.Matches(symbol, row) ||
-                        symbol.Arity != degree && !(range && symbol.Name == "And" && symbol.ContainingType.Name == "RowBetweenAnd"))
+                    if (!rows.TryGetValue(id, out var row)) continue;
+                    if (!catalog.Matches(symbol, row) || symbol.Arity != degree &&
+                        !(kind == Kind.Range && symbol.Name == "And" && symbol.ContainingType.Name == "RowBetweenAnd"))
                         throw new InvalidDataException($"Wrong binding in {method.Identifier}: {id}");
                     seen.Add(id);
+                    matched++;
                 }
+                int endpoints = kind == Kind.Range && method.Identifier.ValueText.Contains("Then", StringComparison.Ordinal) ? 2 : 1;
+                if (matched != endpoints) throw new InvalidDataException($"Missing an endpoint in {method.Identifier}.");
                 var templates = plan.Variants.Single().Templates;
                 if (templates.Count != profiles.Length || profiles.Any(profile =>
-                    !templates.TryGetValue(profile.Name, out var template) || (!range && !template.Sql.Contains(" WHERE ", StringComparison.Ordinal)) ||
-                    template.Parameters.IsEmpty || template.Parameters.Any(parameter => parameter.Type != SqlTypes.NullableInt32.Descriptor) ||
-                    template.Result?.Columns.Single().Type != (range ? SqlTypes.NullableBoolean.Descriptor : SqlTypes.Int32.Descriptor)))
+                    !templates.TryGetValue(profile.Name, out var template) || (kind != Kind.Range && !template.Sql.Contains(" WHERE ", StringComparison.Ordinal)) ||
+                    template.Parameters.IsEmpty || !template.Parameters.Any(parameter => parameter.Type == SqlTypes.NullableInt32.Descriptor) ||
+                    template.Parameters.Any(parameter => parameter.Type != SqlTypes.NullableInt32.Descriptor &&
+                        !(kind == Kind.Subquery && parameter.Type == SqlTypes.Boolean.Descriptor)) ||
+                    template.Result?.Columns.Single().Type != (kind == Kind.Comparison ? SqlTypes.Int32.Descriptor : SqlTypes.NullableBoolean.Descriptor)))
                     throw new InvalidDataException($"Wrong profile, physical operand or result for {method.Identifier}");
             }
         }
-        if (seen.Count != (range ? 595 : 792)) throw new InvalidDataException($"Found {seen.Count} distinct {prefix} bindings.");
+        if (seen.Count != identities) throw new InvalidDataException($"Found {seen.Count} distinct {prefix} bindings.");
     }
 }
