@@ -29,8 +29,8 @@ internal static class WritePredicateConsumer
             if (initial.EndsWith("Rows", StringComparison.Ordinal)) Execute("INSERT INTO write_predicate_input VALUES (3)");
             if (foreignFragment || unsupportedConflict)
             {
-                string reason = foreignFragment ? "Sql.Fragment" : "AnyUniqueKeyUpdate";
-                string code = foreignFragment ? "KORM-DIALECT-001" : "KORM-DIALECT-004";
+                string reason = unsupportedConflict ? "AnyUniqueKeyUpdate" : "Sql.Fragment";
+                string code = unsupportedConflict ? "KORM-DIALECT-004" : "KORM-DIALECT-001";
                 try { apply(session); throw new InvalidDataException(declaration + " accepted an unsupported write."); }
                 catch (KordaOrmException e) when (e.Code == code && e.Operation == reason) { }
             }
