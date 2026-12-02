@@ -119,7 +119,7 @@ def write(destination):
     write_groups(destination, cases, manifest, "merge-predicates.json")
 
 
-def write_groups(destination, cases, manifest, filename):
+def write_groups(destination, cases, manifest, filename, reason="Compare ordered MERGE actions and null predicates."):
     destination.mkdir(parents=True, exist_ok=True)
     for group, entries in cases.items():
         methods = "\n".join(f"    internal static int {name}(OrmSession session) {{ {body} }}" for name, body, _, _, _ in entries)
@@ -127,7 +127,7 @@ def write_groups(destination, cases, manifest, filename):
         controls = "\n".join(f'        check("{name}","{initial}","{effect}","{refusal}",{group}.{name},Ordinary{group}.{name});'
                              for name, _, initial, effect, refusal in entries)
         (destination/(group+".cs")).write_text("using Korda.Orm;\nusing Korda.Orm.Execution;\n" +
-            "internal static class " + group + body + '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare ordered MERGE actions and null predicates.")]\n' +
+            "internal static class " + group + body + f'[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="{reason}")]\n' +
             "internal static class Ordinary" + group + body + "internal static class " + group + "Controls\n{\n" +
             "    internal static void Run(System.Action<string,string,string,string,System.Func<OrmSession,int>,System.Func<OrmSession,int>> check)\n    {\n" +
             controls + "\n    }\n}\n")
