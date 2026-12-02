@@ -83,27 +83,45 @@ def verify_source_boundaries(family):
             raise ValueError(f"Incorrect absent-in-pin sources: {sorted(classified_absent ^ absent)}")
 
 
+def admission_gaps(signature, registered, profile_states):
+    operation = signature["OperationId"]
+    if not signature["CSharpMethods"]:
+        yield "no mapped public CLR method"
+    for method in signature["CSharpMethods"]:
+        binding = registered.get(source_catalog.public_method_key(method))
+        if binding is None:
+            yield f"no binding for {method['MethodName']} on {method['DeclaringType']}"
+            continue
+        cells = {arm["AvailabilityId"] for arm in binding.get("ReceiverOperations", []) if arm["OperationId"] == operation}
+        if binding["OperationId"] == operation:
+            cells.add(binding["AvailabilityId"])
+        if operation in binding.get("SourceAliases", []):
+            cells.add(operation)
+        if not cells:
+            yield f"no route to {operation} on {binding['DocumentationId']}"
+        for profile, states in profile_states.items():
+            for cell in sorted(cells):
+                state = states.get((operation, cell))
+                if state in {None, "Unimplemented"}:
+                    yield f"no completed {profile} cell for {operation}/{cell} ({state or 'absent'}) on {binding['DocumentationId']}"
+
+
 def verify_admitted_signatures(signatures, registered, profile_states):
     for signature in signatures:
-        operation = signature["OperationId"]
-        for method in signature["CSharpMethods"]:
-            binding = registered.get(source_catalog.public_method_key(method))
-            if binding is None:
-                raise ValueError(f"ORMPC026 admitted source {signature['Id']} has no binding for {method['MethodName']}")
-            cells = {arm["AvailabilityId"] for arm in binding.get("ReceiverOperations", []) if arm["OperationId"] == operation}
-            if binding["OperationId"] == operation:
-                cells.add(binding["AvailabilityId"])
-            if operation in binding.get("SourceAliases", []):
-                cells.add(operation)
-            if not cells:
-                raise ValueError(f"ORMPC026 admitted source {signature['Id']} has no route to {operation}")
-            for profile, states in profile_states.items():
-                for cell in cells:
-                    if states.get((operation, cell)) in {None, "Unimplemented"}:
-                        raise ValueError(f"ORMPC026 admitted source {signature['Id']} has no completed {profile} cell for {operation}/{cell}")
+        problem = next(admission_gaps(signature, registered, profile_states), None)
+        if problem is not None:
+            raise ValueError(f"ORMPC026 admitted source {signature['Id']} has {problem}")
 
 
-def inspect(root, binding_path=BINDINGS, *, missing_report=None):
+def write_report(path, report):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+        file = Path(directory) / "report.json"
+        file.write_bytes(source_catalog.canonical(report))
+        file.replace(path)
+
+
+def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources=None):
     dispositions = source_catalog.verify(root)
     source, source_hash = source_catalog.read(root / "catalog.json")
     bindings, binding_hash = source_catalog.read(binding_path)
@@ -124,6 +142,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     profile_cells = {}
     profile_states = {}
     admitted = []
+    planned = []
     operation_families = defaultdict(set)
     method_metadata = {}
     core_names = set()
@@ -153,6 +172,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         for signature in data["Signatures"]:
             if signature["Disposition"] in {"accepted", "alias"}:
                 admitted.append(signature)
+            elif pending_sources is not None and signature["Disposition"] == "required-planned":
+                planned.append((path.stem, signature))
             owner = signature["DeclaringType"]
             method = signature["Id"][len(owner) + 1:].rsplit(".", 1)[0]
             if owner == "org.jooq.impl.DSL":
@@ -464,11 +485,16 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
             signatures.append({**method_metadata[key], "Operations": owners})
         report = {"SourceCatalogHash": source_hash, "MethodBindingsHash": binding_hash,
                   "PublicSqlSignatures": len(operations), "MissingBindings": signatures}
-        missing_report.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=missing_report.parent) as directory:
-            file = Path(directory) / "report.json"
-            file.write_bytes(source_catalog.canonical(report))
-            file.replace(missing_report)
+        write_report(missing_report, report)
+    if pending_sources is not None:
+        entries = []
+        for family, signature in planned:
+            rows = [registered.get(source_catalog.public_method_key(method)) for method in signature["CSharpMethods"]]
+            entries.append({"Family": family, "Id": signature["Id"], "File": signature["File"], "Signature": signature["Signature"],
+                            "OperationId": signature["OperationId"], "Bindings": [row["DocumentationId"] if row else None for row in rows],
+                            "RouteGaps": list(admission_gaps(signature, registered, profile_states))})
+        write_report(pending_sources, {"SourceCatalogHash": source_hash, "MethodBindingsHash": binding_hash,
+                                      "Declarations": entries})
     return source, source_hash, {"FormatVersion": 1, "Families": families}, {
         "PinnedSurface": denominator,
         "PublicSqlSignatures": len(operations),
@@ -511,6 +537,7 @@ def stage(root, destination, source, source_hash, coverage, binding_path=BINDING
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=source_catalog.ROOT)
+    parser.add_argument("--pending-sources", type=Path, metavar="FILE", help="list remaining source declarations, exact binding IDs and unresolved profile routes")
     parser.add_argument("--missing-bindings", type=Path, metavar="FILE", help="write the exact missing CLR signatures and their SQL operations, including on strict failure")
     parser.add_argument("--bindings", type=Path, default=BINDINGS, help="inspect or stage this exact compiler binding catalogue")
     parser.add_argument("--require-all-bindings", action="store_true", help="require every public SQL method to have all its operation bindings")
@@ -520,7 +547,7 @@ def main():
     args = parser.parse_args()
     if args.upstream:
         audit_upstream(args.upstream.resolve())
-    source, digest, coverage, summary = inspect(args.catalog, args.bindings, missing_report=args.missing_bindings)
+    source, digest, coverage, summary = inspect(args.catalog, args.bindings, missing_report=args.missing_bindings, pending_sources=args.pending_sources)
     print(json.dumps(summary, indent=2))
     if args.require_all_bindings and summary["MissingBindings"]:
         raise SystemExit("Public SQL method binding coverage is incomplete.")

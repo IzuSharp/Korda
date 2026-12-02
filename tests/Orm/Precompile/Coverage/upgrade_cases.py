@@ -76,7 +76,17 @@ def verify():
         selected = Path(folder) / "bindings.json"
         selected.write_bytes(source_catalog.canonical(bindings))
         report_file = Path(folder) / "missing" / "bindings.json"
-        summary = inspect(root, selected, missing_report=report_file)[3]
+        planned_file = Path(folder) / "source" / "pending.json"
+        summary = inspect(root, selected, missing_report=report_file, pending_sources=planned_file)[3]
+        pending, _ = source_catalog.read(planned_file)
+        declarations = pending["Declarations"]
+        assert len(declarations) == len({entry["Id"] for entry in declarations}) == summary["SignatureDispositions"]["required-planned"]
+        fixed = source_catalog.read(root / "operations/N01.json")[0]["Signatures"]
+        admitted_id = next(row["Id"] for row in fixed if row["Disposition"] == "accepted")
+        assert all(row["Id"] != admitted_id for row in declarations)
+        assert any(row["OperationId"] == "atom.a02.value" and None in row["Bindings"] and
+                   any("no binding for Value" in gap for gap in row["RouteGaps"]) for row in declarations)
+        assert any(row["Bindings"] and not row["RouteGaps"] for row in declarations)
         gaps, _ = source_catalog.read(report_file)
         rows = gaps["MissingBindings"]
         def identity(row):
