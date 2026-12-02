@@ -10,6 +10,18 @@ internal static class SqliteJsonIntegerWriter
         return null;
     }
 
+    internal const string DecimalParts = """
+        number(mantissa,exponent) AS (
+          SELECT CASE WHEN marker = 0 THEN j ELSE substr(j,1,marker-1) END,
+                 CASE WHEN marker = 0 THEN 0 ELSE CAST(substr(j,marker+1) AS INTEGER) END
+          FROM (SELECT instr(lower(j),'e') AS marker) WHERE json_type(j) IN ('integer','real')
+        ),
+        decimal_parts(negative,coefficient,exponent,fraction) AS (
+          SELECT substr(mantissa,1,1) = '-',ltrim(replace(ltrim(mantissa,'-'),'.',''),'0'),exponent,
+                 CASE WHEN instr(mantissa,'.') = 0 THEN 0 ELSE length(mantissa)-instr(mantissa,'.') END FROM number
+        )
+        """;
+
     // A JSON number must have no remaining fractional scale. SQL integer input also
     // permits signed strings, digit separators and explicit binary, octal or hex prefixes.
     // Accumulating negatively admits the signed minimum without overflowing a SQLite INTEGER.
@@ -24,15 +36,7 @@ internal static class SqliteJsonIntegerWriter
           sign(kind,negative,word) AS (
             SELECT kind, substr(word,1,1) = '-', CASE WHEN substr(word,1,1) IN ('+','-') THEN substr(word,2) ELSE word END FROM atom
           ),
-          number(negative,mantissa,exponent) AS (
-            SELECT negative, CASE WHEN instr(word,'e') = 0 THEN word ELSE substr(word,1,instr(word,'e')-1) END,
-                   CASE WHEN instr(word,'e') = 0 THEN 0 ELSE CAST(substr(word,instr(word,'e')+1) AS INTEGER) END
-            FROM sign WHERE kind <> 'text'
-          ),
-          decimal_parts(negative,coefficient,exponent,fraction) AS (
-            SELECT negative,ltrim(replace(mantissa,'.',''),'0'),exponent,
-                   CASE WHEN instr(mantissa,'.') = 0 THEN 0 ELSE length(mantissa)-instr(mantissa,'.') END FROM number
-          ),
+          {{DecimalParts}},
           string(negative,radix,word) AS (
             SELECT negative, CASE substr(word,1,2) WHEN '0x' THEN 16 WHEN '0b' THEN 2 WHEN '0o' THEN 8 ELSE 10 END,
                    CASE WHEN substr(word,1,2) IN ('0x','0b','0o') THEN substr(word,3) ELSE word END FROM sign WHERE kind = 'text'

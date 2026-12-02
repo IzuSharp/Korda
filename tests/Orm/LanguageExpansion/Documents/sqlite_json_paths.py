@@ -71,6 +71,29 @@ def verify(db, directory):
             check(case + "-defaults", ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
             check(case + "-defaults", ('{"n":[null,null]}', None, uuid), uuid, ("doc", "error"))
 
+        # A 32-digit integral JSON number is valid UUID input even near a binary-float
+        # rounding boundary. JSON_QUERY serializes quoted UUID strings with their quotes.
+        numeric = (("12345678901234567890123456789012", "12345678-9012-3456-7890-123456789012"),
+                   ("1.23e31", "12300000-0000-0000-0000-000000000000"),
+                   ("0.001e34", "10000000-0000-0000-0000-000000000000"),
+                   ("90071992547409939999999999999999", "90071992-5474-0993-9999-999999999999"))
+        for token, expected in numeric:
+            check(case + "-defaults", (document(token), uuid, None), expected)
+            for wrapper in ("plain", "conditional"):
+                check("query-" + case + "-" + wrapper, (document(token), uuid, None), expected)
+            check("query-" + case + "-unconditional", (document(token), uuid, None), None, ("doc", "error"))
+        for token in ("-1e31", "1e32", "10000000000000000000000000000000.0", "0e2500"):
+            check(case + "-defaults", (document(token), None, uuid), uuid, ("doc", "error"))
+        for wrapper in ("plain", "conditional", "unconditional"):
+            q = "query-" + case + "-" + wrapper
+            check(q, (document(json.dumps(uuid)), uuid, None), None, ("doc", "error"))
+            check(q, (document("null"), None, uuid), uuid, ("doc", "error"))
+            check(q, ('{}', uuid, None), uuid, ("doc", "empty"))
+            check(q, (None, uuid, uuid), None)
+            if sequence:
+                check(q, ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
+                check(q, ('{"n":[0,1]}', None, uuid), uuid, ("doc", "error"))
+
     for width in (16, 32, 64):
         lower, upper = -(1 << (width - 1)), (1 << (width - 1)) - 1
         for sequence in (False, True):
@@ -100,6 +123,35 @@ def verify(db, directory):
                 assert str(error) == "malformed JSON" and calls == ["doc"], (case, error, calls)
             else:
                 raise AssertionError((case, upper + 1))
+
+    for kind in ("boolean", "int16", "int32", "int64"):
+        boolean = kind == "boolean"
+        for sequence in (False, True):
+            base = "query-" + kind + ("-sequence" if sequence else "")
+            def document(token):
+                return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+            for wrapper in ("plain", "conditional", "unconditional"):
+                case = base + "-" + wrapper
+                for token, value in (("1", 1), ("0", 0), ("0.01e2", 1), ("true", 1 if boolean else None),
+                                     ("false", 0 if boolean else None), ("10.0e1", None if boolean else 100),
+                                     ("null", None), ('"1"', None), ('"true"', None), ("1.0", None), ("{}", None), ("[]", None)):
+                    error = wrapper == "unconditional" or value is None
+                    check(case, (document(token), 0, 1), 1 if error else value, ("doc", "error") if error else ("doc",))
+                check(case, ('{}', 0, 1), 0, ("doc", "empty"))
+                check(case, (None, 0, 1), None)
+                if sequence:
+                    check(case, ('{"n":[]}', 0, 1), 0, ("doc", "empty"))
+                    check(case, ('{"n":[0,1]}', 0, 1), 1, ("doc", "error"))
+            check(base + "-containers", (document("1"),), 1)
+            for invalid in ("{}", document("null")):
+                calls.clear()
+                try:
+                    db.execute(sql(base + "-containers"), (invalid,)).fetchone()
+                except sqlite3.OperationalError as error:
+                    assert str(error) == "malformed JSON" and calls == ["doc"], (base, error, calls)
+                else:
+                    raise AssertionError((base, invalid, "selected incompatible container outcome"))
 
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
