@@ -4,12 +4,35 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sys
 import xml.etree.ElementTree as XML
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[5]
 DOC = "M:Korda.Orm.Sql.Shl(System.Int32,System.Int32)"
 CALL = "Sql.Shl(value, 2)"
+UPSTREAM = "org.jooq.impl.DSL.shl.4340fe72f03628566f2783ab"
+
+sys.path.insert(0, str(ROOT / "tests/Orm/LanguageExpansion"))
+from generate_capabilities import emit
+from source_catalog import canonical
+
+
+def development_catalog(work):
+    # Simulate the stage before this exact declaration was accepted. Its public
+    # method still exists and the neighbouring field overload remains admitted.
+    catalog = work / "Language/Catalog"
+    shutil.copytree(ROOT / "src/Orm/Language/Catalog", catalog)
+    path = catalog / "operations/E02.json"
+    family = json.loads(path.read_bytes())
+    declaration, = [row for row in family["Signatures"] if row["Id"] == UPSTREAM]
+    assert declaration["Disposition"] == "accepted"
+    declaration["Disposition"] = "required-planned"
+    path.write_bytes(canonical(family))
+    for file, payload in emit(catalog).items():
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(payload)
+    return catalog
 
 
 def partial_package(root, work, run):
@@ -22,7 +45,10 @@ def partial_package(root, work, run):
     replacement.write_text(json.dumps(source, indent=2, ensure_ascii=False) + "\n")
     inventory = ROOT / "eng/orm/catalog/verify.py"
     report = work / "missing.json"
-    run("python3", inventory, "--bindings", replacement, "--require-all-bindings", "--missing-bindings", report,
+    run("python3", inventory, "--bindings", replacement, "--require-all-bindings",
+        failure=f"ORMPC026 admitted source {UPSTREAM} has no binding for Shl on Korda.Orm.Sql")
+    development = development_catalog(work)
+    run("python3", inventory, "--catalog", development, "--bindings", replacement, "--require-all-bindings", "--missing-bindings", report,
         failure="Public SQL method binding coverage is incomplete.")
     missing, = json.loads(report.read_bytes())["MissingBindings"]
     assert (missing["DeclaringType"], missing["MethodName"], [p["Type"] for p in missing["Parameters"]]) == (
@@ -35,6 +61,11 @@ def partial_package(root, work, run):
     group = XML.SubElement(target, "ItemGroup", Condition="'$(MSBuildProjectName)' == 'Korda.Orm.Compiler'")
     XML.SubElement(group, "EmbeddedResource", Remove="Catalog/method-bindings.json")
     XML.SubElement(group, "EmbeddedResource", Include=str(replacement), LogicalName="Korda.Orm.Compiler.MethodBindings")
+    XML.SubElement(group, "EmbeddedResource", Remove="../Language/Catalog/catalog.json")
+    XML.SubElement(group, "EmbeddedResource", Include=str(development / "catalog.json"), LogicalName="Korda.Orm.Compiler.SourceCatalog")
+    language = XML.SubElement(target, "ItemGroup", Condition="'$(MSBuildProjectName)' == 'Korda.Orm.Language'")
+    XML.SubElement(language, "Compile", Remove="Extended/ExpansionCatalog.cs")
+    XML.SubElement(language, "Compile", Include=str(development.parent / "Extended/ExpansionCatalog.cs"))
     targets = work / "partial-catalogue.targets"
     XML.ElementTree(target).write(targets, encoding="utf-8")
     artifacts = work / "artifacts"
@@ -43,8 +74,11 @@ def partial_package(root, work, run):
     compiled, = (artifacts / "bin").glob("*/release/Korda.Orm.Compiler.dll")
     host = work / "payload/tools/net11.0/any"
     shutil.copytree(root / "payload", work / "payload", ignore=lambda path, _: ["catalog"] if Path(path).name == "any" else [])
-    shutil.copy2(compiled, host)
-    run("python3", inventory, "--bindings", replacement, "--package-output", host / "catalog")
+    for destination in (host, work / "payload/lib/net11.0"):
+        for built in compiled.parent.glob("Korda.Orm.*.dll"):
+            if (destination / built.name).is_file():
+                shutil.copy2(built, destination)
+    run("python3", inventory, "--catalog", development, "--bindings", replacement, "--package-output", host / "catalog")
     pack = work / "pack"
     pack.mkdir()
     for name in ("Pack.csproj", "Korda.Orm.nuspec"):
