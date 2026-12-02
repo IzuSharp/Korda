@@ -553,8 +553,12 @@ internal static class RowComparisonConsumer
             if (!delimiterSteps.SequenceEqual(["value"])) throw new Exception("The session ran after the failing separator.");
             if (sqliteSet)
             {
-                string bound = original ? OriginalRows.SqliteBoundDelimiter("outer", session) : CompiledRows.SqliteBoundDelimiter("outer", session);
-                if (bound != "outer") throw new Exception("The declared separator lost its supplied text.");
+                try
+                {
+                    string bound = original ? OriginalRows.SqliteBoundDelimiter("outer", session) : CompiledRows.SqliteBoundDelimiter("outer", session);
+                    if (!hit || bound != "outer") throw new Exception("The declared separator lost its supplied text or profile constraint.");
+                }
+                catch (KordaOrmException error) when (!hit && error.Code == "KORM-EXEC-001") { }
             }
             foreach (bool binary in new[] { false, true })
             {
