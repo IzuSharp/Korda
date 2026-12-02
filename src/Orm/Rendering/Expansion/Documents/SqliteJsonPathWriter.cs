@@ -283,7 +283,11 @@ internal static class SqliteJsonPathWriter
     {
         LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
         AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
-            NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
+            NotNode or JunctionNode or ArithmeticNode or BetweenNode or LikeNode or PredicateNode =>
+            QueryExpressions.Children(node).All(Scalar),
+        // EXISTS has a query-local result even if the subquery yields many rows.
+        // The enclosing CASE evaluates the whole subquery only in its selected arm.
+        ExistsNode => true,
         FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar && call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         ScalarSubqueryNode { Query: SelectNode { From: null or TableNode, Projection.Length: 1,
