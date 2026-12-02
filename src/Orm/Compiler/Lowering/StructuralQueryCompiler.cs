@@ -114,6 +114,7 @@ internal static class StructuralQueryCompiler
                 ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "DataChangeDeltaTable", ContainingAssembly.Name: "Korda.Orm.Language" } } => true,
                 IInvocationOperation table when matcher.Match(table.TargetMethod).Binding?.ReplayRecipeId is "Korda.Orm.AggregateModel.GetCountTable" or "Korda.Orm.Sql.NamedTable" => true,
                 IInvocationOperation relation => matcher.Match(relation.TargetMethod).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.record-values" or "relation.named-columns" or "relation.array-field" or "relation.array-values" or "mutation.delta-table" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "relation.physical-locator" or "relation.closed-join" or "relation.closed-source" or "document.table",
+                IPropertyReferenceOperation item when StructuralSqlOperand.IsRowsFromItem(item, matcher) => true,
                 IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "composite.record-origin" or "relation.closed-join" or "relation.closed-source" or "document.table",
                 _ => false
             });
