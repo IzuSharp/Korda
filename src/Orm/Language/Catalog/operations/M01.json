@@ -131,7 +131,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -237,7 +240,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2549,7 +2555,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2641,7 +2650,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2687,7 +2699,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2829,7 +2844,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2982,7 +3000,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -3028,7 +3049,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -3081,7 +3105,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -8344,7 +8371,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -8564,7 +8594,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -8603,7 +8636,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -8642,7 +8678,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -8681,7 +8720,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/insert_arbiters.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -19465,7 +19507,7 @@
           "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictDoUpdateStep.doUpdate.c453a93f6a67c2641781e237",
@@ -19491,7 +19533,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereIndexPredicateStep.where.1031d610ecb9330a70365ab6",
@@ -19524,7 +19566,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereIndexPredicateStep.where.274360f83dd4acbc5456e161",
@@ -19578,7 +19620,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereIndexPredicateStep.where.72a8f78d8593e8febada3603",
@@ -19625,7 +19667,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereIndexPredicateStep.where.7c7d1f7211068c0305fb7ea0",
@@ -19681,7 +19723,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereIndexPredicateStep.where.85fad313c8eb28afc54ef48d",
@@ -19714,7 +19756,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereIndexPredicateStep.where.92fdeb4248eba933f87d9dde",
@@ -19747,7 +19789,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereIndexPredicateStep.where.a48b51b56f4d79a97c93a6bd",
@@ -19794,7 +19836,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereIndexPredicateStep.where.b0360bd745fd59b8d833bdb1",
@@ -19850,7 +19892,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnConflictWhereStep.where.31a976b7614faa49d3cbd969",
@@ -20594,7 +20636,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.setNonConflictingKeyToExcluded.4a8286519986d8196bb953e8",
@@ -20612,7 +20654,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.setNonKeyToExcluded.800b140545274f5faa13a8e7",
@@ -20630,7 +20672,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.setNonPrimaryKeyToExcluded.204c64290ae363ab0080aed3",
@@ -20648,7 +20690,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.setNull.b9398c1af8aa34b209fb96eb",
@@ -20714,7 +20756,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateStep.onConflict.789c7eb4dd52854de48ca053",
@@ -20779,7 +20821,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateStep.onConflictDoNothing.de6d2ed6a3d5d25bfca1f896",
@@ -20805,7 +20847,8 @@
           "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned InsertImpl implements onConflictDoNothing() through the empty conflict target and doNothing(), which forwards to org.jooq.InsertOnDuplicateStep.onDuplicateKeyIgnore.0f97f5dca2849a7ec68580af. Both public CLR methods select the same any-key conflict action."
     },
     {
       "Id": "org.jooq.InsertOnDuplicateStep.onConflictOnConstraint.22bd1f2784aefa84a859d2cf",
@@ -20838,7 +20881,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateStep.onConflictOnConstraint.7cf6075203703c12303686ca",
@@ -20887,7 +20930,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateStep.onConflictOnConstraint.a46ab85353bcaeca0b4c014d",
@@ -20920,7 +20963,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateStep.onDuplicateKeyIgnore.0f97f5dca2849a7ec68580af",
@@ -20946,7 +20989,7 @@
           "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateStep.onDuplicateKeyUpdate.64af94a23c65cee574ae2854",
@@ -20972,7 +21015,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.addConditions.260b26a6173db86fe1b25628",
@@ -21481,7 +21524,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.onConflict.c3e986ff8fddc9374b8a7bc0",
@@ -21514,7 +21557,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.onConflictOnConstraint.78d7d1c3b53c1cdcdc9c6e5f",
@@ -21547,7 +21590,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.onConflictOnConstraint.7a8e677d11ccfb2ed0049cb4",
@@ -21580,7 +21623,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.onConflictOnConstraint.adf322ab12616fa9108324a7",
@@ -21613,7 +21656,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.onConflictWhere.7988ab850ce312f3eea0e061",
@@ -21646,7 +21689,7 @@
           "ReturnType": "Korda.Orm.ConflictBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.onDuplicateKeyIgnore.0451954691d841a7c0b97eae",
@@ -36608,7 +36651,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.insert.3b1695239941322ce5588227",
@@ -37649,7 +37692,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -37683,7 +37726,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -38441,7 +38484,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     }
   ],
   "SourceEntries": [
