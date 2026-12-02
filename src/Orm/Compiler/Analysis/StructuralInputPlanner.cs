@@ -118,6 +118,20 @@ internal sealed partial class ScalarExpressionPlanner
         {
             var kind = !raw.Contains(argument.Parameter!.Ordinal) ? EvaluationInputKind.Barrier :
                 source.Method.ResultRuleId is "atom.frozen-value" or "relation.record-values" or "comparison.fixed-tokens" ? EvaluationInputKind.ExistingCapture : EvaluationInputKind.RawValue;
+            if (argument is { ArgumentKind: ArgumentKind.ParamCollection, Value: ICollectionExpressionOperation expanded } &&
+                source.Method.ResultRuleId == "comparison.fixed-values" && argument.Parameter!.Type is INamedTypeSymbol { TypeArguments: [var item] })
+            {
+                for (int i = 0; i < expanded.Elements.Length; i++)
+                {
+                    var element = expanded.Elements[i];
+                    var elementSyntax = RuntimeValuePlanner.ExpandedExpression(argument, element);
+                    int step = Steps.Count;
+                    Steps.Add(new(step, EvaluationStepKind.Value, elementSyntax.Span, [], item));
+                    inputs.Add(new(inputs.Count, step, kind, item, element, elementSyntax.Span, model.GetConversion(elementSyntax, token),
+                        argument.Parameter.Ordinal, i, null, null));
+                }
+                continue;
+            }
             inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
         }
         // Each fresh sequence is a single C# operand. Its elements are snapshotted
@@ -139,7 +153,10 @@ internal sealed partial class ScalarExpressionPlanner
                 : capture;
             var closedCapture = source.NavigationCells.IsDefault ? captureMethod.Construct(carrier) :
                 captureMethod.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
-            Captures.Add(new(index, carrier, descriptor, source.Method.ResultRuleId == "relation.record-column" ? source.Call.Instance! : slot.Argument.Value, operation,
+            var capturedExpression = source.Method.ResultRuleId == "relation.record-column" ? source.Call.Instance! :
+                slot.Argument is { ArgumentKind: ArgumentKind.ParamCollection, Value: ICollectionExpressionOperation elements } && slot.ElementIndex is int elementIndex
+                    ? elements.Elements[elementIndex] : slot.Argument.Value;
+            Captures.Add(new(index, carrier, descriptor, capturedExpression, operation,
                 source.Method.ResultRuleId == "relation.record-column" ? -1 : slot.Argument.Parameter!.Ordinal,
                 closedCapture, null, step, result.Count));
             result.Add(new(result.Count, index, carrier, descriptor));

@@ -1,0 +1,23 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class VariadicQueries
+{
+    internal static int Range(Func<int> lower, Func<int> upper, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))
+            .Between(lower(), upper())).FirstOrDefault(open());
+
+    internal static int List(Func<int> a, Func<int> b, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))
+            .In(a(), b())).FirstOrDefault(open());
+
+    internal static int Converted(Func<ConvertibleInput> a, Func<long> b, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))
+            .In<int>(a(), checked((int)b()))).FirstOrDefault(open());
+
+    internal static int Empty(Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.One().In()).FirstOrDefault(open());
+
+    internal static int EmptyValues(Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.One().In((IEnumerable<int>)[])).FirstOrDefault(open());
+}

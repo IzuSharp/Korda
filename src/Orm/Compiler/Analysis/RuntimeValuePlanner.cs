@@ -22,6 +22,12 @@ internal static class RuntimeValuePlanner
             throw new InvalidOperationException("An invocation input has no C# source expression.");
     }
 
+    // Roslyn gives the implicit params collection the span of the entire invocation.
+    // Recover each original argument, including checked contexts that surround its operation.
+    internal static ExpressionSyntax ExpandedExpression(IArgumentOperation argument, IOperation element) =>
+        ((InvocationExpressionSyntax)argument.Parent!.Syntax).ArgumentList.Arguments
+            .Single(item => item.Expression.Span.Contains(element.Syntax.Span)).Expression;
+
     internal static BoundOperation Describe(IInvocationOperation operation, MethodBinding binding,
         SemanticModel model, CancellationToken token)
     {

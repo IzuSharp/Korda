@@ -5,7 +5,9 @@ namespace Korda.Orm;
 public static partial class FieldOperations
 {
     /// <summary>Captures a list once in enumeration order for this membership test.</summary>
-    public static Condition In<T>(this Field<T> value, IEnumerable<T> values)
+    // Keep the existing Field<T>[] overload for In() and other field-only calls.
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public static Condition In<T>(this Field<T> value, params IEnumerable<T> values)
     {
         var slot = new ListParam<T>("list", value.Type);
         return List(value, slot, ParameterValues.Empty.WithList(slot, values), false);
