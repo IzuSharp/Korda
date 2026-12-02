@@ -140,6 +140,42 @@ internal sealed class QualifiedJoinConsumer(DbConnection connection, OrmSession 
         }
     }
 
+    internal void PrepareIndex() => Execute("CREATE INDEX by_id ON left_rows(id)");
+
+    internal void CheckModel(string source, string rule, Func<OrmSession, int, List<int>> compiled,
+        Func<OrmSession, int, List<int>> ordinary)
+    {
+        foreach (var execute in new[] { ordinary, compiled })
+        {
+            string? rejection = rule switch
+            {
+                "RejectedHint" => "join.requested-algorithm",
+                "Index" when family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite => "table.index-hint",
+                _ => null
+            };
+            if (rejection is not null)
+            {
+                try { execute(session, 0); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == rejection) { continue; }
+                throw new InvalidDataException($"{source} accepted {rejection} on {family}.");
+            }
+            int count = rule switch
+            {
+                "Left" or "ZeroLeft" or "Index" => left.Length, "Right" => right.Length,
+                "Empty" or "DistinctRight" => 0, "Cross" => left.Length * right.Length,
+                "LeftKey" => left.Sum(l => Math.Max(1, right.Count(r => r == l))),
+                "Equal" => left.Sum(l => right.Count(r => r == l)),
+                "WitnessRight" => hasWitness ? right.Length : 0, "LeftWitness" => hasWitness ? left.Length : 0,
+                _ => throw new InvalidDataException(rule)
+            };
+            var expected = rule == "DistinctRight" ? right.Distinct().Order().ToArray() :
+                Enumerable.Repeat(rule == "ZeroLeft" ? 0 : 1, count).ToArray();
+            var actual = execute(session, 0).Order();
+            if (!actual.SequenceEqual(expected))
+                throw new InvalidDataException($"{source} ({rule}) on {family} expected [{string.Join(", ", expected)}], read [{string.Join(", ", actual)}].");
+        }
+    }
+
     private void Execute(string sql)
     {
         using var command = connection.CreateCommand();

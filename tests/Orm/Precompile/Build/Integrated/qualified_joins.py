@@ -29,7 +29,17 @@ def prepare(app, root):
     division_counts = Counter(row["group"] + ".cs" for row in json.loads((divisions / "join-division.json").read_bytes()))
     for filename in division_counts:
         shutil.copyfile(divisions / filename, app / filename)
+    models = root / "join-models"
+    subprocess.run([sys.executable, corpus / "join_model_sources.py", models], check=True)
+    model_rows = json.loads((models / "join-models.json").read_bytes())
+    model_counts = Counter(row["group"] + ".cs" for row in model_rows if row["group"] in {
+        "ModelGetForeignKey", "ModelGetForeignKeyFields", "ModelGetForeignKeyFieldsArray", "ModelToKeyword",
+        "ModelQualified", "ModelGetPartitionBy1", "ModelDistinctOn", "ModelWithTable1"
+    })
+    for filename in model_counts:
+        shutil.copyfile(models / filename, app / filename)
     return {
+        **model_counts,
         **division_counts,
         **key_counts,
         "QualifiedJoinInner.cs": sum(r["group"] == "QualifiedJoinInner" for r in json.loads((cases / "qualified-joins.json").read_bytes())),

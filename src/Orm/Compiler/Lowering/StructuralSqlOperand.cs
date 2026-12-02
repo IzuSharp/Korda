@@ -60,6 +60,29 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
             type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T or SpecialType.System_Collections_Generic_IReadOnlyCollection_T })
             input = reference.Operand;
+        if (input is IInvocationOperation keyCall && matcher.Match(keyCall.TargetMethod).Binding is { ReplayRecipeId: { } keyRecipe } keyMethod)
+        {
+            if (keyMethod.OperationId == "metadata.foreignkey.getinversekey" && keyCall.TargetMethod.ContainingType.Name == nameof(JoinOperations) &&
+                keyCall.TargetMethod.Name == nameof(JoinOperations.Inverse) && keyCall.Arguments is [var keyArg] &&
+                Read(keyArg.Value, keyArg.Parameter!.Type) is SqlConstraint foreignKey)
+            {
+                IncludesStructuralQuery = true;
+                recipes.Add(keyRecipe);
+                return foreignKey.Inverse();
+            }
+            if (keyMethod.OperationId is "join.inverse-key" or "join.inverse-key.ordered-fields" or "join.inverse-key.copied-fields" &&
+                keyCall.Instance is { } keyReceiver && Read(keyReceiver, keyReceiver.Type!) is InverseForeignKey key)
+            {
+                IncludesStructuralQuery = true;
+                recipes.Add(keyRecipe);
+                return keyMethod.OperationId switch
+                {
+                    "join.inverse-key" => key.GetForeignKey(),
+                    "join.inverse-key.ordered-fields" => key.GetForeignKeyFields(),
+                    _ => key.GetForeignKeyFieldsArray()
+                };
+            }
+        }
         if (input is IInvocationOperation tokenCall && TryReadFrozenValue(tokenCall, out var retainedToken)) return retainedToken;
         if (routineValues is not null && input is IInvocationOperation valueCall && routineValues.TryGetValue(input.Syntax.Span, out var capturedRoutineValue) &&
             input.Syntax.SyntaxTree == capturedRoutineValue.Call.Syntax.SyntaxTree && SymbolEqualityComparer.Default.Equals(valueCall.TargetMethod, capturedRoutineValue.Call.TargetMethod))
@@ -313,6 +336,19 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                     return sql.TargetMethod.Name == nameof(Sql.SelectDistinct) ? query.Distinct() : query;
                 }
             }
+        }
+        if (input is IInvocationOperation boolCondition && boolCondition.Arguments is [var boolOperand] &&
+            matcher.Match(boolCondition.TargetMethod).Binding is { OperationId: "atom.a04.condition", ReplayRecipeId: "Korda.Orm.Sql.Condition" } &&
+            boolOperand.Parameter!.Type is INamedTypeSymbol { Name: "Field", ContainingAssembly.Name: "Korda.Orm.Contracts" })
+        {
+            var predicateField = Read(boolOperand.Value, boolOperand.Parameter.Type);
+            recipes.Add("Korda.Orm.Sql.Condition");
+            return predicateField switch
+            {
+                Field<bool> requiredTruth => Sql.Condition(requiredTruth),
+                Field<bool?> nullableTruth => Sql.Condition(nullableTruth),
+                _ => throw UnprovedInput(boolOperand)
+            };
         }
         if (input is IInvocationOperation condition && condition.Arguments.IsEmpty &&
             matcher.Match(condition.TargetMethod).Binding is { } truth && truth.ReplayRecipeId == "Korda.Orm.Sql." + condition.TargetMethod.Name &&

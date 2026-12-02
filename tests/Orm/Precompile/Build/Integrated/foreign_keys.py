@@ -35,6 +35,7 @@ def verify(root, config, version, env, run):
     calls = "\n".join(f"{group}Controls.Run(Check);" for group in groups)
     key_calls = "\n".join(f"    {Path(name).stem}Controls.Run(joins.Check);" for name in joins if name.startswith("RelationshipJoin"))
     division_calls = "\n".join(f"        {Path(name).stem}Controls.Run(joins.CheckDivision);" for name in joins if name.startswith("Divide"))
+    model_calls = "\n".join(f"        {Path(name).stem}Controls.Run(joins.CheckModel);" for name in joins if name.startswith("Model"))
     (app / "Program.cs").write_text('''using Korda.Orm;
 using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
@@ -65,7 +66,7 @@ foreach (bool right in new[] { false, true })
     {
         joins.SetWitness(witness);
         PredicateExtendPredicateControls.Run(joins.CheckPredicate);
-''' + division_calls + '''
+''' + division_calls + "\n" + model_calls + '''
     }
 }
 JoinCaptureOrder.Verify(session);
