@@ -48,7 +48,12 @@ internal sealed partial class StructuralSqlOperand
             return true;
         }
 
-        if (binding.ResultRuleId == "subquery.field-metadata" && owner == nameof(QueryFieldMetadata))
+        if (binding.OperationId == "row.quantified" && owner == nameof(ExtendedRowOperations))
+        {
+            result = ReadQuantifiedRow(call);
+            IncludesStructuralQuery = true;
+        }
+        else if (binding.ResultRuleId == "subquery.field-metadata" && owner == nameof(QueryFieldMetadata))
         {
             var arguments = call.Arguments.OrderBy(arg => arg.Parameter!.Ordinal).ToArray();
             var query = arguments[0];

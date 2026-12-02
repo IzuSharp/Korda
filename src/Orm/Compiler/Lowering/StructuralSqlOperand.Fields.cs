@@ -52,6 +52,7 @@ internal sealed partial class StructuralSqlOperand
         null => PreserveShape(Sql.Select(first)),
         Field<byte[]> f => PreserveShape(Sql.Select(first, f)),
         Field<int> f => PreserveShape(Sql.Select(first, f)),
+        Field<int?> f => PreserveShape(Sql.Select(first, f)),
         Field<short> f => PreserveShape(Sql.Select(first, f)),
         Field<long> f => PreserveShape(Sql.Select(first, f)),
         Field<bool> f => PreserveShape(Sql.Select(first, f)),

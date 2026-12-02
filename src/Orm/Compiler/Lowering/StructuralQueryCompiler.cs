@@ -19,6 +19,9 @@ internal static class StructuralQueryCompiler
         {
             var nested = matcher.Match(call.TargetMethod).Binding;
             var rule = nested?.ResultRuleId;
+            if (nested?.OperationId == "row.quantified" && call.Descendants().OfType<ILocalReferenceOperation>()
+                .Any(read => read.Type?.ToDisplayString() == "Korda.Orm.Table"))
+                structuralField = true;
             if (rule is "query.select-model" or "query.table-coercion") structuralField = true;
             if (rule is "metadata.scope-field" or "metadata.star-projection" &&
                 !InsideMetadataLiteral(call, matcher))
