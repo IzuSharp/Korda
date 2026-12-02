@@ -49,6 +49,11 @@ internal static class StructuralInputEmitter
             fields.Add("internal readonly " + type + " Sample;");
             assignments.Add("Sample = sample;");
         }
+        if (input.Method.ResultRuleId == "array.captured-value" && input.Call.Instance is { Type: { } arrayType } arrayReceiver)
+        {
+            declarations.Add(arrayType.ToDisplayString(TypeName) + " declaration");
+            callArguments.Add("declaration: " + arrayReceiver.Syntax);
+        }
         foreach (var argument in input.Arguments)
         {
             int ordinal = argument.Parameter!.Ordinal;
@@ -220,7 +225,8 @@ internal static class StructuralInputEmitter
         }
         if (input.Method.ResultRuleId == "relation.captured-seed" && original.Expression is MemberAccessExpressionSyntax seed)
             replayCall = replayCall.WithExpression(seed.WithExpression(SyntaxFactory.ParseExpression(state + ".Sample")));
-        var body = ReplayBody(input, original, query, replayCall, state, callArguments, declarations, fields, assignments);
+        ExpressionSyntax replay = input.Method.ResultRuleId == "array.captured-value" ? SyntaxFactory.ParseExpression(names[0]) : replayCall;
+        var body = ReplayBody(input, original, query, replay, state, callArguments, declarations, fields, assignments);
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         declarations.Add(callback + " replay");
         callArguments.Add($"replay: static {state} => {body}");

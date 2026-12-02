@@ -40,7 +40,7 @@ internal static class ParameterFactoryEmitter
             string keyword = token.SourceKind == TokenSourceKind.CaptureSlot
                 ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.IsNamedEnum(explicitInputs[token.SourceId].ValueType, occurrence.Type)
                     ? explicitInputs[token.SourceId].ValueType.ToDisplayString(Microsoft.CodeAnalysis.SymbolDisplayFormat.FullyQualifiedFormat)
-                    : ScalarValueType.Of(occurrence.Type).SourceKeyword(explicitInputs[token.SourceId].ValueType);
+                    : ArrayCaptureCarrier.Keyword(occurrence.Type) ?? ScalarValueType.Of(occurrence.Type).SourceKeyword(explicitInputs[token.SourceId].ValueType);
             int field = token.SourceKind == TokenSourceKind.CaptureSlot ? token.SourceId :
                 explicitInputs[token.SourceId].SourceKind == ExplicitInputKind.ListElement ? token.ResultTokenOrdinal : token.LogicalSlot;
             int i = occurrence.Ordinal;
