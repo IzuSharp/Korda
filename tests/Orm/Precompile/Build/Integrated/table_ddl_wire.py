@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import sys
+import xml.etree.ElementTree as XML
 
 
 def verify(root, config, version, env, run):
@@ -63,6 +64,13 @@ def verify(root, config, version, env, run):
         index_view_rows += json.loads((sources / (family.lower() + "-index-view-sources.json")).read_bytes())
     prepare_index_views(sources, app, sorted({r["group"] for r in index_view_rows}))
     rows += index_view_rows
+    materialized, = [r for r in index_view_rows if r["scenario"] == "MatViewSingle"]
+    file = app / (materialized["group"] + ".cs")
+    method = "    internal static int " + materialized["method"] + "("
+    generated = file.read_text()
+    assert generated.count(method) == 2
+    # A SQLite-only consumer must use the ordinary capability error for this one site.
+    file.write_text(generated.replace(method, "    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n" + method, 1))
     shutil.copyfile(config, app / "NuGet.Config")
     (
         app / "Consumer.csproj"
@@ -73,6 +81,7 @@ def verify(root, config, version, env, run):
 using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
 using Microsoft.Data.Sqlite;
+[assembly: SqlPrecompile(SqlPrecompilePolicy.Require)]
 using var connection=new SqliteConnection("Data Source=:memory:");
 connection.Open();
 foreach (var limit in new[]{32766,41}) {
@@ -90,7 +99,7 @@ foreach (var limit in new[]{32766,41}) {
         "Release",
         "--project",
         app / "Consumer.csproj",
-        "-p:KordaOrmPrecompileMode=Require",
+        "-p:KordaOrmPrecompileMode=Auto",
         env=env,
     )
     (pointer,) = (app / "obj").rglob("KordaOrm/current.json")
@@ -102,5 +111,17 @@ foreach (var limit in new[]{32766,41}) {
     )
     sites = json.loads(manifest.read_bytes())["sites"]
     assert len(sites) == 2 * len(rows)
-    assert sum(s["classification"] == "Compiled" for s in sites) == len(rows)
+    props = Path(env["NUGET_PACKAGES"]) / "korda.orm" / version / "buildTransitive/Korda.Orm.props"
+    families = {item.get("KordaOrmProviderFamily") for item in XML.parse(props).iter("KordaOrmProviderCatalog")}
+    assert "Sqlite" in families
+    unsupported = [s for s in sites if s["classification"] == "RuntimeProfileUnknown"]
+    if "PostgreSql" in families:
+        assert not unsupported
+    else:
+        site, = unsupported
+        source = site["source"]
+        assert Path(source["logicalPath"]).name == file.name
+        assert method in file.read_text().splitlines()[source["startLine"] - 1]
+        assert not site["templates"] and any(d["code"] == "ORMPC027" for d in site["diagnostics"])
+    assert sum(s["classification"] == "Compiled" for s in sites) == len(rows) - len(unsupported)
     assert sum(s["classification"] == "RuntimeExplicit" for s in sites) == len(rows)
