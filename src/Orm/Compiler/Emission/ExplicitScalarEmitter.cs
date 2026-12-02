@@ -33,7 +33,8 @@ internal static partial class ExplicitScalarEmitter
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
 
-        string row = binding.ValueType.Keyword;
+        string row = binding.Window is not null && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
+            ? binding.ValueType.SourceKeyword(resultCarrier) : binding.ValueType.Keyword;
         string templateType = setting ? Orm + "RenderedMutationTemplate" : $"{Orm}RenderedTemplate<{row}>";
         string planType = setting ? Exec + "CompiledCommand<Args>" : $"{Exec}CompiledQuery<Args,{row}>";
         string boundType = setting ? Orm + "BoundMutation" : $"{Orm}BoundCommand<{row}>";
@@ -109,7 +110,7 @@ internal static partial class ExplicitScalarEmitter
                 profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
-            string construction = setting ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, row,
+            string construction = setting ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, binding.ValueType.Keyword,
                 binding.Declaration is { EnumName: not null } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
