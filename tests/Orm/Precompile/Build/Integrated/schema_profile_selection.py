@@ -48,6 +48,21 @@ public static class Reader {
     public static int Read(DbConnection c, ProviderServices services) =>
         Sql.Select(Sql.One()).Single(OrmSession.Borrow(c, ApplicationProfile(), services));
 }''')
+    # An application-selected SQLite limit of 41 is valid, but the installed
+    # catalog advertises its default. Observe the actual protocol identities.
+    baseline_site, = build()["sites"]
+    assert baseline_site["classification"] == "Compiled" and not baseline_site["missReasons"]
+    row = {"name": "named", "family": "Sqlite", "minimumVersion": "3.45", "maximumExclusive": "4.0",
+           "placeholders": "Named", "settings": settings}
+    observed = {**row, "settings": {**settings, "max_parameters": "41"}}
+    policy.write_text(json.dumps({"formatVersion": 1, "defaultProfiles": ["named"], "profiles": [observed]}))
+    calibrated, = build()["sites"]
+    configured, = calibrated["candidates"]
+    assert configured["provenance"] == policy.name and calibrated["classification"] == "Compiled"
+    assert all(c["provenance"].startswith("catalog:") and c["profileIdentity"] != configured["profileIdentity"]
+               for c in baseline_site["candidates"])
+    assert all(t["profileIdentity"] != configured["profileIdentity"] for t in baseline_site["templates"])
+    policy.unlink()
     schema("First", 73)
     single = build()
     site, = single["sites"]
@@ -67,8 +82,6 @@ public static class Reader {
     assert not unknown["candidates"] and not unknown["templates"] and unknown["missReasons"] == ["ORMPC027"]
     build("-p:KordaOrmPrecompileMode=Require", failure="ORMPC027")
 
-    row = {"name": "named", "family": "Sqlite", "minimumVersion": "3.45", "maximumExclusive": "4.0",
-           "placeholders": "Named", "settings": settings}
     for names, rows in ((["absent"], [row]), ([""], [row]), (["named", "named"], [row]),
                         (["named"], [row, row]), (["named"], [{**row, "minimumVersion": "4.0"}]),
                         (["named"], [{**row, "settings": {**settings, "unsupported": "1"}}])):
