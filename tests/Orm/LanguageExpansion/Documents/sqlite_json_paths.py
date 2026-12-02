@@ -162,6 +162,28 @@ def verify(db, directory):
                 else:
                     raise AssertionError((base, invalid, "selected incompatible container outcome"))
 
+    for label, document, serialized, scalar in (
+        ("members", '[{"n":4},{"n":3}]', "[4,3]", 19),
+        ("members", '[{},{"n":null}]', "null", None),
+        ("members", '[[{"n":7}]]', None, 17),
+        ("members", '{"n":1,"\\u006e":3.200e1}', "3.200e1", 19),
+        ("members", '{"n":1,"n":2,"n":null}', "null", None),
+        ("wildcard-members", '[{"n":1.200e+2},{"n":9007199254740993001}]', "[1.200e+2,9007199254740993001]", 19),
+        ("nested-member", '[{"n":[{"v":5}]},{"n":{"v":7}}]', "[5,7]", 19),
+        ("first", '{"n":"37"}', '"37"', 37),
+        ("last", '{"n":null}', 'null', None),
+        ("prior", '{"n":1}', None, 17),
+        ("mixed", '{"n":[{"v":7},{"v":1},{"z":0}]}', "[7,1]", 19),
+        ("nested-arrays", '{"n":[[{"v":2},{"v":1}],[{"v":3}]]}', "[2,1,3]", 19),
+    ):
+        check("lax-" + label, (document,), serialized)
+        check("lax-scalar-" + label, (document,), scalar)
+
+    many = list(range(12, -1, -1))
+    grouped = json.dumps([{"n": value} for value in many])
+    check("lax-wildcard-members", (grouped,), json.dumps(many, separators=(",", ":")))
+    check("lax-scalar-wildcard-members", (grouped,), 19)
+
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
         ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),

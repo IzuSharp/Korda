@@ -21,9 +21,8 @@ internal static class SqliteJsonPathWriter
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor)
             throw Reject("path", "A literal SQL/JSON path is required.");
-        bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
-        if (SingleTargetJsonPath.Normalize(sequence ? path.Value[..^3] : path.Value, writer.Profile.Family) is not { } sqlitePath)
-            throw Reject("path", "The path requires fixed members and array indices, optionally ending in [*].");
+        if (SqliteJsonSequenceWriter.Parse(path.Value) is not { } steps)
+            throw Reject("path", "The path requires fixed member names, array indices or array wildcards.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
@@ -47,12 +46,8 @@ internal static class SqliteJsonPathWriter
         if (integral) writer.Write("CAST(");
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
             "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
-        if (sequence)
-        {
-            // Many matches require a wrapper for JSON_QUERY. JSON_VALUE accepts at most one.
-            bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
-            writer.Write(wrapsMany ? "CASE WHEN many IS NOT NULL THEN many ELSE " : "CASE WHEN many IS NOT NULL THEN 1 ELSE ");
-        }
+        bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
+        writer.Write(wrapsMany ? "CASE WHEN many IS NOT NULL THEN many ELSE " : "CASE WHEN many IS NOT NULL THEN 1 ELSE ");
         if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
@@ -75,17 +70,9 @@ internal static class SqliteJsonPathWriter
         }
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
-        if (sequence)
-        {
-            // In lax mode a non-array is a singleton. Preserve the JSON lexemes, including
-            // strings, JSON null and numbers larger than SQLite's numeric representations.
-            writer.Write(" END FROM (SELECT CASE WHEN json_type(items) = 'array' THEN items -> 0 ELSE items END AS j, " +
-                "CASE WHEN json_type(items) = 'array' AND json_array_length(items) > 1 THEN items END AS many FROM (SELECT d -> ");
-        }
-        else writer.Write(" FROM (SELECT d -> ");
-        writer.Visit(pathNode with { Value = new TypedLiteral.TextValue(sqlitePath) }, 0);
-        writer.Write(sequence ? " AS items LIMIT 1 OFFSET 0) LIMIT 1 OFFSET 0)) END FROM (SELECT " :
-            " AS j LIMIT 1 OFFSET 0)) END FROM (SELECT ");
+        writer.Write(" END FROM (");
+        SqliteJsonSequenceWriter.Write(steps, pathNode, wrapsMany, writer);
+        writer.Write(")) END FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
         Outcome(node.OnEmpty, "empty");

@@ -128,7 +128,18 @@ internal static class SqliteJsonPathCases
         Emit("correlated-nested", Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", d)), path)
             .Returning(SqlTypes.NullableText).DefaultOnEmpty(Tick("tick_empty", outer.Column("j", SqlTypes.NullableText))));
 
-        foreach (var invalid in new[] { "$.items[*].x", "$[*][*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
+        foreach (var (label, expression) in new[] {
+            ("members", "$.n"), ("nested-member", "$.n.v"), ("wildcard-members", "$[*].n"),
+            ("mixed", "$.n[*].v"), ("nested-arrays", "$.n[*][*].v"),
+            ("first", "$.n[0]"), ("last", "$.n[last]"), ("prior", "$.n[last-1]") })
+        {
+            var source = Sql.Literal(expression, SqlTypes.Text);
+            Emit("lax-" + label, Sql.JsonQuery(input, source).WithConditionalWrapper().Returning(type), doc);
+            Emit("lax-scalar-" + label, Sql.JsonValue(input, source).Returning(SqlTypes.NullableInt32)
+                .DefaultOnEmpty(Sql.Literal((int?)17, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)19, SqlTypes.NullableInt32)), doc);
+        }
+        foreach (var invalid in new[] { "$.*", "$[*].*", "$[**]", "$.n[*].", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
@@ -147,7 +158,7 @@ internal static class SqliteJsonPathCases
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
-            foreach (string pathScope in new[] { "single-target", "terminal-array" })
+            foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps" })
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
                     id != "document.json-value" && new[] { "text", "boolean", "int16", "int32", "int64", "uuid" }.Any(typeId =>
