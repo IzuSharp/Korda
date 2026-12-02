@@ -36,6 +36,23 @@ var hypothetical=Sql.DenseRank(id).WithinGroupOrderBy(id.Asc());
 Check(hypothetical.WithAggregateFields([other]).GetAggregateFields().Length==1,"Hypothetical row operands");
 Fail("KORM-QUERY-004",()=>hypothetical.WithAggregateFields([id,score]));
 Fail("KORM-TYPE-003",()=>Sql.Min(id).GetAggregateField()!.AsField(SqlTypes.Int64));
+var rows = Sql.MultisetAggDistinct(captured, id).FilterWhere(id.Gt(replacement));
+var updatedRows = rows.WithAggregateFields([score, id]);
+Check(updatedRows.GetAggregateFields() is [var updatedFirst, var updatedSecond] &&
+    Same(updatedFirst.AsField(SqlTypes.Int32), score) && Same(updatedSecond.AsField(SqlTypes.Int32), id) &&
+    Same(rows.GetAggregateFields()[0].AsField(SqlTypes.Int32), captured), "Replace the nested aggregate row without modifying its original");
+Check(updatedRows.Node is AggregateCallNode { Operation: AggregateId.MultisetAggDistinct, Filter: not null } &&
+    ReferenceEquals(updatedRows.Captured.SelectCaptured([((ParameterNode)captured.Node).Slot]), ParameterValues.Empty) &&
+    !ReferenceEquals(updatedRows.Captured.SelectCaptured([((ParameterNode)replacement.Node).Slot]), ParameterValues.Empty),
+    "Discard captures of replaced fields and retain captures required by the original aggregate filter");
+Fail("KORM-TYPE-003", () => rows.WithAggregateFields([score]));
+Fail("KORM-TYPE-003", () => rows.WithAggregateFields([name, id]));
+var dynamicRows = Sql.MultisetAgg(new IField[] { id.As("original") });
+var resized = dynamicRows.WithAggregateFields([replacement.As("v"), name.As("label")]);
+var layout = SqlSemanticBuilder.RequireCollectionShape((AggregateCallNode)resized.Node);
+Check(layout.JsonMembers.Select(member => member.Name).SequenceEqual(["v", "label"]) &&
+    dynamicRows.GetAggregateFields().Length == 1 && resized.GetAggregateFields().Length == 2,
+    "A dynamic collection takes its field count and member names from the replacement");
 var win=Sql.Window().OrderBy(id.Asc());
 var named=win.As("w");
 var lag=Sql.Lag(id,captured,id);
