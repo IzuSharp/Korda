@@ -56,6 +56,7 @@ internal static class Program
         using var db = new SqliteConnection("Data Source=:memory:");
         db.Open();
         MembershipConsumer.Prepare(db);
+        OrderedDtoConsumer.Prepare(db);
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
@@ -75,6 +76,10 @@ internal static class Program
             OperatorPositionConsumer.Verify(session, DatabaseFamily.Sqlite);
             ConditionalConsumer.Verify(session, DatabaseFamily.Sqlite, limit == 32766);
             RecordNavigationConsumer.Verify(db, session);
+            FrontendCaptureConsumer.Verify(session, SqliteProfile.Create(limit));
+            OrderedDtoConsumer.Verify(session);
+            ReboundConsumer.Verify(session);
+            FiniteConsumer.Verify(session);
             SchemaMemberConsumer.Verify(db, session, DatabaseFamily.Sqlite, limit == 32766);
             TextPatternConsumer.Verify(session, DatabaseFamily.Sqlite, limit == 32766);
             MixedIntegerProjection.Check(session, limit == 32766);

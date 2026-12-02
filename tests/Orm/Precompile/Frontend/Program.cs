@@ -86,6 +86,10 @@ if (suite is "all" or "binding")
 {
     Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
     MethodIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    ScopedPolicyCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    OrderedDtoCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    ReboundQueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    FiniteQueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     var emptyDefaults = Analyze(rows, SqlPrecompilePolicy.Auto, []);
     Check(emptyDefaults[0].Plan?.ProfileCandidates is [{ Name: "lite" }] &&
         emptyDefaults[1].Diagnostic is { Code: "ORMPC027", Severity: ProtocolSeverity.Info },
@@ -195,6 +199,8 @@ if (suite is "all" or "semantics" or "mutation-collections")
     MutationCollectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "assignment-inputs")
     MutationAssignmentInputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "command-entries")
+    BoundCommandEntryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "explicit-mutations")
     ExplicitMutationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "mutation-limits")

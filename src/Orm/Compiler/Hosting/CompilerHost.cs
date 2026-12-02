@@ -99,7 +99,13 @@ internal static class CompilerHost
                     }
                 }
                 string classification = plan is not null ? "Compiled" : site.Policy == SqlPrecompilePolicy.Off ? "RuntimeExplicit" :
-                    diagnostic?.Code switch { "ORMPC027" => "RuntimeProfileUnknown", "ORMPC003" => "RuntimeDynamic", _ => "RuntimeOptimizationMiss" };
+                    diagnostic?.Code switch
+                    {
+                        "ORMPC002" => "RuntimeMissingBinding",
+                        "ORMPC003" => "RuntimeDynamic",
+                        "ORMPC027" => "RuntimeProfileUnknown",
+                        _ => "RuntimeOptimizationMiss"
+                    };
                 var profileEvidence = (candidate.Plan?.ProfileCandidates ?? []).Select(p => new CandidateEvidence(Identity(p.Profile), p.Provenance, null))
                     .Concat(candidate.RejectedProfiles.Select(r => new CandidateEvidence(Identity(r.Candidate.Profile), r.Candidate.Provenance, r.Reason)));
                 var templateEvidence = plan?.Variants.SelectMany(v => v.Templates.OrderBy(p => p.Key, StringComparer.Ordinal)
@@ -108,7 +114,8 @@ internal static class CompilerHost
                 var sourceOperations = site.Root.DescendantsAndSelf();
                 if (plan?.FixedCte is { } prefix)
                     sourceOperations = new[] { prefix.Definition, prefix.Reference }.SelectMany(s => schema.Compilation.GetSemanticModel(s.SyntaxTree).GetOperation(s)!.DescendantsAndSelf()).Concat(sourceOperations);
-                if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
+                if (plan?.FiniteQuery is { } finite) sourceOperations = finite.Region.Definitions.SelectMany(d => d.DescendantsAndSelf()).Concat(sourceOperations);
+                else if (site.QueryLocal is { } local) sourceOperations = local.DiscardedDefinitions.Append(local.Initializer).SelectMany(d => d.DescendantsAndSelf()).Concat(sourceOperations);
                 var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations ??
                     candidate.Plan?.ClosedMutationCommand?.ReceiverOperations ?? candidate.Plan?.Ddl?.ReceiverOperations;
                 var bindingIds = new List<string>();

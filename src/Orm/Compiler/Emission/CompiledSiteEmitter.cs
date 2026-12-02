@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Collections.Immutable;
 using System.Text;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Lowering;
@@ -51,7 +52,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (!plan.IsNonQuery)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !(terminal.IsDynamicRecord && plan.StructuralQuery is not null) && plan.ScalarExpression?.Declaration?.EnumName is null && plan.DtoProjection is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow) && plan.StructuralQuery is not null) && plan.ScalarExpression?.Declaration?.EnumName is null && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!(plan.DeclaredCommand is not null ? DeclaredCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) :
@@ -69,14 +70,19 @@ internal static class CompiledSiteEmitter
         var sourceMethod = queryCall?.TargetMethod ?? (querySource as IPropertyReferenceOperation)?.Property.GetMethod;
         if (querySource.Syntax is not ExpressionSyntax query || sourceMethod?.ContainingAssembly.Name != "Korda.Orm.Language" ||
             (queryCall is null && plan.StructuralQuery?.Source.Syntax != query) ||
-            plan.Conditional is null && plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])
+            plan.FiniteQuery is null && plan.Conditional is null && plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = plan.StructuralInputQuery is not null || plan.StructuralQuery is not null || plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
+        bool wholeQuery = plan.FiniteQuery is not null || plan.StructuralInputQuery is not null || plan.StructuralQuery is not null || plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
         if (plan.FixedCte is { } cte)
         {
             if (cte.With.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(cte.Recipes)) return false;
+        }
+        else if (plan.FiniteQuery is { } branches)
+        {
+            if (local != branches.Region.Local || branches.SelectedDefinition.Length != plan.Variants.Length ||
+                plan.Variants.Any(v => v.SelectorPath.Length != branches.Region.Branches.Length)) return false;
         }
         else if (plan.StructuralInputQuery is { } array)
         {
@@ -179,12 +185,18 @@ internal static class CompiledSiteEmitter
         }
         var rowFormat = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
-        string resultType = terminal?.IsDynamicRecord is true || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
+        string resultType = terminal is { IsDynamicRecord: true } or { IsTypedRow: true } || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
-            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
+            : plan.DtoProjection?.ResultTypeName ?? plan.StructuralInputQuery?.DtoResultType ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
-        if (plan.FixedCte is { } fixedCte)
+        ImmutableArray<(InvocationExpressionSyntax, ExpressionSyntax)> branchAssignments = [];
+        if (plan.FiniteQuery is { } finite)
+        {
+            (edits, branchAssignments, helpers) = FiniteQueryEmitter.Build(finite, plan, qualified);
+            replayQuery = "field.Replay()";
+        }
+        else if (plan.FixedCte is { } fixedCte)
         {
             edits = [new(query.Span, "new " + qualified + ".Args()")];
             helpers = FixedCteEmitter.Helpers(fixedCte);
@@ -232,14 +244,33 @@ internal static class CompiledSiteEmitter
         else
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
                 operand.Rewrite, staticCall, wholeQuery);
-        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
+        if (!branchAssignments.IsEmpty) localReplacement = localReplacement! with { OtherDefinitions = branchAssignments };
+        if (local is { DiscardedDefinitions.IsEmpty: false } rebound)
+        {
+            var discarded = ImmutableArray.CreateBuilder<(InvocationExpressionSyntax, ExpressionSyntax)>();
+            for (int i = 0; i < rebound.DiscardedDefinitions.Length; i++)
+            {
+                var definition = rebound.DiscardedDefinitions[i];
+                var capture = plan.Captures[i];
+                if (definition.Arguments is not [{ Value: IInvocationOperation value }] || value.Syntax.Span != capture.Operation.SourceSpan ||
+                    value.Arguments.Single(a => a.Parameter?.Ordinal == capture.ParameterOrdinal) is not { } raw ||
+                    !ReferenceEquals(raw.Value, capture.Expression) || ScalarValueType.Find(capture.ValueType) is not { } type)
+                    throw RewriteVerifier.Invalid("The discarded definition lost its original value capture.");
+                string construction = $"{qualified}.Discard({Orm}ParameterCapture.Capture({Orm}SqlTypes.{type.DescriptorMember(capture.Descriptor)}, {RuntimeValuePlanner.SourceExpression(raw)}))";
+                var originalDefinition = (InvocationExpressionSyntax)definition.Syntax;
+                discarded.Add((originalDefinition, QueryExpressionRewriter.ReplaceWhole(originalDefinition, construction)));
+            }
+            localReplacement = localReplacement! with { OtherDefinitions = discarded.ToImmutable() };
+            helpers += $"\n    internal static Args Discard<T>({Orm}CapturedParameter<T> value) => default;\n";
+        }
+        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync", terminal?.IsTypedRow == true);
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan,
-        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync)
+        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync, bool positionalRow)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
@@ -268,7 +299,7 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null
+                    string? columnType = positionalRow || resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null || plan.StructuralInputQuery?.DtoResultType is not null
                         ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
                     string initializer = plan.DtoProjection is { } dto && dto.OutputFields.Any(field => field.Member.Nested is not null)
                         ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType,
@@ -278,8 +309,10 @@ internal static class CompiledSiteEmitter
                     string relations = template.RenderRelationCount == 0 ? "" : ", " + template.RenderRelationCount.ToString(System.Globalization.CultureInfo.InvariantCulture);
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = {checkedFactory}{create}(Template{index}, Validate{index}, static s => new Factory{index}(s){relations});");
                 }
-                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
+                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures, sharedBranchToken: plan.FiniteQuery is not null));
                 string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
+                if (plan.FiniteQuery is { } branch)
+                    matches = $"field.Path == {variant.VariantIndex} && field.Definition == {branch.SelectedDefinition[variant.VariantIndex]} && " + matches;
                 if (plan.Conditional != null) matches = (variant.VariantIndex == 0 ? "field.First" : "!field.First") + " && " + matches;
                 dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
                 index++;

@@ -1,0 +1,43 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class FiniteQueries
+{
+    internal static int Either(Func<bool> choose, Func<int> yes, Func<int> no, Func<OrmSession> session)
+    {
+        Query<int> query;
+        if (choose()) query = Sql.Select(Sql.Value(yes()));
+        else query = Sql.Select(Sql.Value(no()));
+        return query.Single(session());
+    }
+
+    internal static int Switch(Func<int> choose, Func<int> yes, Func<int> no, Func<OrmSession> session)
+    {
+        Query<int> query;
+        switch (choose())
+        {
+            case 7: query = Sql.Select(Sql.Value(yes())); break;
+            default: query = Sql.Select(Sql.Value(no())); break;
+            case 4: query = Sql.Select(Sql.Literal(-31)); break;
+        }
+        return query.Single(session());
+    }
+
+    internal static int Sequential(Func<int> initial, Func<bool> first, Func<int> yes, Func<bool> second, Func<int> no, Func<OrmSession> session)
+    {
+        var query = Sql.Select(Sql.Value(initial()));
+        if (first()) query = Sql.Select(Sql.Value(yes()));
+        if (second()) query = Sql.Select(Sql.Value(no()));
+        return query.Single(session());
+    }
+
+    internal static int Optional(Func<bool> enabled, Func<int> value, Func<OrmSession> session)
+    {
+        var query = Sql.Select(Sql.One());
+        if (enabled()) query = query.Where(Sql.One().Eq(value()));
+        return query.FirstOrDefault(session());
+    }
+
+    internal static int Overwritten(Func<int> prior, Func<int> next, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.One().Eq(prior())).Where(Sql.Two().Eq(next())).FirstOrDefault(session());
+}

@@ -169,11 +169,17 @@ internal static class FixedRowComparison
             return method.Parameters.Length == method.Arity && method.TypeArguments.All(t => ScalarValueType.Find(t) is not null) &&
                 method.Parameters.All(p => p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
-            method.TypeArguments.Any(t => t.SpecialType == SpecialType.None || ScalarValueType.Find(t) is null)) return false;
+            method.TypeArguments.Any(t => ScalarValueType.Find(t) is null)) return false;
+        bool fixedField = IsComponent(binding.OperationId) || binding.OperationId == "row.record";
+        bool compare = binding.OperationId == "row.compare";
+        if (!fixedField && method.TypeArguments.Any(t => t.SpecialType == SpecialType.None &&
+            !(compare && t is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T })))
+            return false;
         if (binding.OperationId == "model.n01.record.read-field")
             return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters is [var source] &&
                 source.Type is INamedTypeSymbol { Name: "SqlRowRecord", TypeArguments: [INamedTypeSymbol fields] } &&
-                ScalarCarriers(fields) && Enumerable.SequenceEqual<ITypeSymbol>(fields.TypeArguments, method.TypeArguments, SymbolEqualityComparer.Default) &&
+                fields.Name == "RowExpression" && fields.Arity == method.Arity &&
+                Enumerable.SequenceEqual<ITypeSymbol>(fields.TypeArguments, method.TypeArguments, SymbolEqualityComparer.Default) &&
                 ComponentOrdinal(method) is int ordinal && method.Name == $"Field{ordinal + 1}";
         if (binding.OperationId == "row.constructor" && method.Name == nameof(Sql.RowValues))
             return method.Parameters.Length == method.Arity && method.Parameters.Select(p => p.Type)

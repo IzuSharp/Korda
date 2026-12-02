@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Generation.Model;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
@@ -9,12 +10,12 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static class RoutineValueInputs
 {
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
-        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem)
+        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null)
     {
         problem = new(root, "ORMPC004", "The routine requires independently reached, ordered SQL value captures and a closed declaration.");
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
         var recipes = ImmutableArray.CreateBuilder<string>();
-        var reader = new StructuralSqlOperand(matcher, recipes);
+        var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = mapping is not null };
         var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();
         var ordered = values.OrderBy(v => v.Syntax.SpanStart).ToImmutableArray();
         using var ids = new RelationId.AllocationScope();
@@ -53,20 +54,30 @@ internal static class RoutineValueInputs
                     descriptor, call));
                 slots.Add(new(slots.Count, raw, descriptor, StructuralInputType.RoutineValue));
             }
-            if (reader.Read(root, root.Type!) is not Query<object> body || !reader.ReadAllRoutineValues || !reader.IncludesStructuralQuery)
+            if (reader.Read(root, root.Type!) is not Query<object> body || !reader.ReadAllRoutineValues || mapping is null && !reader.IncludesStructuralQuery)
             {
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
             }
-            if (reader.IncludesArrayLambda || reader.TableReads.Count != 0 || ids.Used != 0 ||
+            if (reader.IncludesArrayLambda || ids.Used != 0 ||
                 !ReferenceEquals(body.Captured, ParameterValues.Empty))
             {
-                problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without retained relations or other captures.");
+                problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without inline relation allocation or other captures.");
+                return null;
+            }
+            if (mapping is not null && !OrderedDtoQuery.Matches(mapping, body.Projection.Shape))
+            {
+                problem = new(root, "ORMPC014", "The ordered projection is incompatible with its generated DTO mapping.");
                 return null;
             }
             problem = null;
             return new(root, ordered[0], matcher.Match(ordered[0].TargetMethod).Binding!, [], slots.ToImmutable(), body, recipes.ToImmutable())
-                { RoutineValues = ordered, ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
+                {
+                    RoutineValues = ordered,
+                    ReceiverOperations = reader.ReceiverOperations.ToImmutable(),
+                    SurroundingTables = [.. reader.TableReads],
+                    DtoResultType = mapping?.TypeName
+                };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }
         catch (Exception error) when (error is KordaOrmException or ArgumentException) { problem = new(root, "ORMPC008", error.Message); }

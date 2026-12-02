@@ -798,7 +798,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         bool character = binding.ResultRuleId == "literal.char-text" && value?.Parameter?.Type.SpecialType == SpecialType.System_Char && type.Descriptor == SqlTypes.Text.Descriptor;
         if (arguments.Length is not (1 or 2) || value?.Parameter is null || !character && (ScalarValueType.Find(value.Parameter.Type) ?? ScalarValueType.DocumentAtom(value.Parameter.Type)) != type ||
             arguments.Any(a => a.Parameter?.RefKind != RefKind.None) ||
-            arguments.Length == 2 && witness is null && !KnownDescriptor(model, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
+            arguments.Length == 2 && witness is null &&
+                !KnownDescriptor(model, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member) &&
+                !(binding.OperationId == "atom.a02.value" && FixedProjectionCapture(call, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member)))
             return Reject(call, "ORMPC012", "The built-in scalar descriptor and capture policy must be proved.");
 
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
@@ -1377,6 +1379,35 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             steps.ToImmutable(), new(group, GroupName(group), result.ToImmutable())));
         return raw.ToImmutable();
     }
+
+    // The SQL layout depends on the immutable descriptor. Its copy policy still belongs
+    // to the actual SqlType argument and must run at the original call boundary.
+    private bool FixedProjectionCapture(IInvocationOperation value, IOperation input, string member)
+    {
+        if (!UsesFixedDescriptor(model, input, member)) return false;
+        if (value.Parent is not IArgumentOperation { Parent: IInvocationOperation projection } ||
+            matcher.Match(projection.TargetMethod).Binding?.OperationId != "select.projection") return false;
+        // A later raw field operation could inherit this policy. This route only consumes the
+        // already frozen projection and independent pagination arguments.
+        for (var parent = projection.Parent; parent is not null; parent = parent.Parent)
+        {
+            if (parent is not IInvocationOperation call) continue;
+            if (call.Syntax == site.Root.Syntax) return true;
+            if (matcher.Match(call.TargetMethod).Binding?.OperationId is not ("query.limit" or "query.offset")) return false;
+        }
+        return false;
+    }
+
+    // This only proves the descriptor. A caller can use this proof when it keeps the
+    // actual runtime SqlType and its snapshot policy at the source binding boundary.
+    internal static bool UsesFixedDescriptor(SemanticModel model, IOperation input, string member) =>
+        KnownDescriptor(model, input, member) ||
+        input is IInvocationOperation { TargetMethod: { Name: nameof(SqlTypes.Define), Arity: 1 } factory } define &&
+        SymbolEqualityComparer.Default.Equals(factory.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlTypes")) &&
+        define.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is IPropertyReferenceOperation
+            { Instance: { } source, Property.Name: nameof(SqlType<int>.Descriptor) } descriptor &&
+        SymbolEqualityComparer.Default.Equals(descriptor.Property.ContainingType.OriginalDefinition,
+            model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlType`1")) && KnownDescriptor(model, source, member);
 
     internal static bool KnownDescriptor(SemanticModel model, IOperation input, string member) =>
         input is IPropertyReferenceOperation { Instance: null } property && property.Property.Name == member &&

@@ -15,7 +15,7 @@ internal static class ParameterFactoryEmitter
     }
 
     internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, System.Collections.Immutable.ImmutableArray<CaptureSlot> captures,
-        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default)
+        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default, bool sharedBranchToken = false)
     {
         string exec = "global::Korda.Orm.Execution.";
         string name = "Factory" + index;
@@ -26,6 +26,9 @@ internal static class ParameterFactoryEmitter
         if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || layout.ListShapeInputIds.Any(id =>
                 explicitInputs.IsDefault || (uint)id >= (uint)explicitInputs.Length || explicitInputs[id].SourceKind != ExplicitInputKind.ListShape))
             throw new ProtocolException("ORMPC022", "The generated factory has an inconsistent capture layout.");
+        // An explicit empty binding still has a shape obligation even though it has no writer tokens.
+        if (!layout.ListShapeInputIds.IsEmpty && explicitInputs.All(input => input.SourceKind == ExplicitInputKind.ListShape))
+            pure.AppendLine("        args.ValidateBinding();");
         foreach (var occurrence in plan.Parameters)
         {
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
@@ -54,9 +57,10 @@ internal static class ParameterFactoryEmitter
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
             fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");
-            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.C{field}, {parameter});");
-            validate.AppendLine($"            Writer{i}.Validate(in args.C{field}, {parameter});");
-            add.AppendLine($"            Writer{i}.Add(in target, in args.C{field}, {parameter});");
+            string sourceMember = sharedBranchToken ? "Token" : "C" + field;
+            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.{sourceMember}, {parameter});");
+            validate.AppendLine($"            Writer{i}.Validate(in args.{sourceMember}, {parameter});");
+            add.AppendLine($"            Writer{i}.Add(in target, in args.{sourceMember}, {parameter});");
         }
         return $$"""
                 private sealed class {{name}}({{exec}}ProviderServices services) : {{exec}}CompiledArgumentFactory<Args>(services)

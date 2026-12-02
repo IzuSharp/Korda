@@ -8,6 +8,19 @@ internal static class ScalarComparisonRecipe
     internal static bool Matches(string? operation) => operation is
         "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge" or
         "atom.a05.isDistinctFrom" or "atom.a05.isNotDistinctFrom";
+
+    internal static Condition Apply<T>(string? operation, Field<T> left, Field<T> right) => operation switch
+    {
+        "atom.a05.eq" => left.Eq(right),
+        "atom.a05.ne" => left.Ne(right),
+        "atom.a05.lt" => left.Lt(right),
+        "atom.a05.le" => left.Le(right),
+        "atom.a05.gt" => left.Gt(right),
+        "atom.a05.ge" => left.Ge(right),
+        "atom.a05.isDistinctFrom" => left.IsDistinctFrom(right),
+        "atom.a05.isNotDistinctFrom" => left.IsNotDistinctFrom(right),
+        _ => throw new InvalidOperationException("Unknown scalar comparison recipe.")
+    };
 }
 
 internal sealed partial class ScalarFieldCompiler
@@ -36,18 +49,7 @@ internal sealed partial class ScalarFieldCompiler
             : field(expression.Operands[1]);
         try
         {
-            return expression.Binding.OperationId switch
-            {
-                "atom.a05.eq" => left.Eq(right),
-                "atom.a05.ne" => left.Ne(right),
-                "atom.a05.lt" => left.Lt(right),
-                "atom.a05.le" => left.Le(right),
-                "atom.a05.gt" => left.Gt(right),
-                "atom.a05.ge" => left.Ge(right),
-                "atom.a05.isDistinctFrom" => left.IsDistinctFrom(right),
-                "atom.a05.isNotDistinctFrom" => left.IsNotDistinctFrom(right),
-                _ => throw new InvalidOperationException("Unknown scalar comparison recipe.")
-            };
+            return ScalarComparisonRecipe.Apply(expression.Binding.OperationId, left, right);
         }
         catch (KordaOrmException error) when (error.Code is "KORM-TYPE-003" or "KORM-TYPE-004")
         {

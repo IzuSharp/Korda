@@ -17,27 +17,24 @@ internal static partial class ExplicitBindingProof
         var membership = RecognizeMembership(terminal, model, matcher, token, out var listProblem);
         if (membership is not null || listProblem is not null) { problem = listProblem; return membership; }
         ScalarProblem? missing = null;
-        var binding = terminal.TargetMethod.ContainingType.Name == "MutationExecutionExtensions"
+        var binding = (terminal.TargetMethod.ContainingType.Name == "MutationExecutionExtensions" ||
+            terminal.TargetMethod.Name == "AsCommand" && terminal.TargetMethod.Parameters[0].Type.Name == nameof(BoundMutation))
             ? RecognizeMutation(terminal, model, matcher, token) ?? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
         problem = binding is null ? missing : null;
         return binding;
 
         ExplicitScalarBinding? Find()
         {
-            if (ScalarTerminal.TryResolve(terminal, model.Compilation, out var combinedEndpoint) &&
-                combinedEndpoint.ValueType is { } combinedResult && Receiver(terminal, out var combined) &&
-                Match(combined, "execution.render-and-bind", out var combinedMethod) && Positional(terminal) &&
-                combined.Arguments is [{ Value: IInvocationOperation mixedQuery }, { Value: IInvocationOperation selected }, { }] &&
-                Positional(combined) && ProviderProfileFactory.IsTrusted(selected) &&
-                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "text.parameter" or "conditional.parameter" or "conditional.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter" or "array.parameter"))
-                return ExplicitQueryProof.Read(terminal, combined, combined, mixedQuery, selected, combinedMethod!, combinedMethod!, combinedResult, model, matcher, token);
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
-                !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
-                !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
-                render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },
-                    { ArgumentKind: ArgumentKind.DefaultValue }] ||
-                !ProviderProfileFactory.IsTrusted(profile) || !Positional(render) || !Positional(query) ||
-                !Positional(terminal) || !Positional(bind)) return null;
+                !Receiver(terminal, out var bind) || !TerminalOrder(terminal) || !Positional(bind)) return null;
+            bool combined = Match(bind, "execution.render-and-bind", out var bindMethod);
+            var render = bind;
+            var renderMethod = bindMethod;
+            if (!combined && (!Match(bind, "execution.bind", out bindMethod) ||
+                !Receiver(bind, out render) || !Match(render, "execution.render", out renderMethod))) return null;
+            if (render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile }, var third] ||
+                (!combined && third.ArgumentKind != ArgumentKind.DefaultValue) ||
+                !ProviderProfileFactory.IsTrusted(profile) || !Positional(render) || !Positional(query)) return null;
             var completeQuery = query;
             MethodBinding? page = null;
             ILocalReferenceOperation? pageHandle = null;
@@ -52,7 +49,7 @@ internal static partial class ExplicitBindingProof
                 query = select;
             }
             if (page is null && endpoint.ValueType is { } expressionType && query.Descendants().OfType<IInvocationOperation>().Any(call =>
-                matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "text.parameter" or "conditional.parameter" or "conditional.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter" or "array.parameter"))
+                matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "window.parameter" or "text.parameter" or "conditional.parameter" or "conditional.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter" or "array.parameter"))
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, expressionType, model, matcher, token);
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
                 query.Arguments is not [{ Value: IInvocationOperation field }]) return null;
@@ -101,9 +98,9 @@ internal static partial class ExplicitBindingProof
                 handles.Add(pageHandle);
                 recipes.Add(page.ReplayRecipeId!);
             }
-            recipes.Add(renderMethod!.ReplayRecipeId!);
+            if (!combined) recipes.Add(renderMethod!.ReplayRecipeId!);
             recipes.Add(bindMethod!.ReplayRecipeId!);
-            return new(render, bind, completeQuery, handles.ToImmutable(), profile, bind.Arguments[1].Value,
+            return new(render, bind, completeQuery, handles.ToImmutable(), profile, (combined ? third : bind.Arguments[1]).Value,
                 bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance, Page = page };
         }
 
@@ -116,6 +113,8 @@ internal static partial class ExplicitBindingProof
             return binding?.OperationId == id;
         }
     }
+
+    private static bool TerminalOrder(IInvocationOperation call) => call.TargetMethod.Name == "AsCommand" || Positional(call);
 
     private static bool Positional(IInvocationOperation call) => call.Syntax is InvocationExpressionSyntax invocation &&
         invocation.ArgumentList.Arguments.All(a => a.NameColon is null);

@@ -11,6 +11,9 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
 {
     internal ScalarValueType? ValueType { get; private init; }
     internal bool HasSupportedRow => ValueType is not null;
+    internal bool IsTypedRow => RowType is INamedTypeSymbol { Name: "Row", Arity: >= 1 and <= 22 } row &&
+        row.ContainingNamespace.ToDisplayString() == "Korda.Orm" &&
+        row.ContainingAssembly.Identity.GetDisplayName() == typeof(Row<,>).Assembly.FullName;
     internal bool IsDynamicRecord => RowType.ToDisplayString() == typeof(DynamicRecord).FullName &&
         RowType.ContainingAssembly.Identity.GetDisplayName() == typeof(DynamicRecord).Assembly.FullName;
 
@@ -19,6 +22,14 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
     {
         terminal = null;
         var method = call.TargetMethod;
+        if (method.Name == "AsCommand" && method.TypeArguments is [var entryRow] &&
+            method.ContainingAssembly.Name == "Korda.Orm.Execution" &&
+            SymbolEqualityComparer.Default.Equals(method.ContainingType, compilation.GetTypeByMetadataName("Korda.Orm.Execution.ExecutionCommandExtensions")) &&
+            SymbolEqualityComparer.Default.Equals(method.ReturnType, compilation.GetTypeByMetadataName("Korda.Orm.Execution.ExecutionCommand")))
+        {
+            terminal = new("execution.as-command", entryRow, false) { ValueType = ResultType(entryRow, compilation) };
+            return true;
+        }
         if (method.ContainingAssembly.Name != "Korda.Orm.Execution" ||
             !SymbolEqualityComparer.Default.Equals(method.ContainingType,
                 method.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.Execution.QueryExecutionExtensions")) ||
@@ -28,6 +39,7 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         {
             "First" or "FirstAsync" => "execution.first",
             "FirstOrDefault" or "FirstOrDefaultAsync" => "execution.first-or-default",
+            "StreamAsync" => "execution.stream",
             "ToList" or "ToListAsync" => "execution.to-list",
             "Single" or "SingleAsync" => "execution.single",
             "SingleOrDefault" or "SingleOrDefaultAsync" => "execution.single-or-default",
@@ -40,8 +52,10 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         ITypeSymbol? result = call.Type;
         if (isAsync)
         {
-            if (result is not INamedTypeSymbol { TypeArguments: [var element] } task ||
-                !SymbolEqualityComparer.Default.Equals(task.OriginalDefinition, compilation.GetTypeByMetadataName("System.Threading.Tasks.Task`1")) ||
+            var wrapper = compilation.GetTypeByMetadataName(method.Name == "StreamAsync"
+                ? "System.Collections.Generic.IAsyncEnumerable`1" : "System.Threading.Tasks.Task`1");
+            if (result is not INamedTypeSymbol { TypeArguments: [var element] } asynchronous ||
+                !SymbolEqualityComparer.Default.Equals(asynchronous.OriginalDefinition, wrapper) ||
                 !SymbolEqualityComparer.Default.Equals(method.Parameters[2].Type, compilation.GetTypeByMetadataName("System.Threading.CancellationToken")))
                 return false;
             operation += "-async";

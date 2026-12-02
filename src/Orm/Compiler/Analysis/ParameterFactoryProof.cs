@@ -22,6 +22,6 @@ internal static class ParameterFactoryProof
         if (witness is null) return value.InferredDescriptor == value.Descriptor;
         return witness.Parameter!.Type.Name == "Field"
             ? NameInspectionLiteral.ReadAtomWitness(witness.Value, value, matcher)?.Descriptor == value.Descriptor
-            : ScalarExpressionPlanner.KnownDescriptor(model, witness.Value, value.Member);
+            : ScalarExpressionPlanner.UsesFixedDescriptor(model, witness.Value, value.Member);
     }
 }

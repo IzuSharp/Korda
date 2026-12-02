@@ -33,6 +33,18 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
+        if (binding is { OperationId: "aggregate.sum", ResultRuleId: "aggregate.sum.result",
+                ReplayRecipeId: "Korda.Orm.Sql.Sum", SemanticRecipeId: "Korda.Orm.Sql.Sum" } &&
+            call.Arguments is [var summand] && Read(summand.Value, summand.Parameter!.Type) is IField term)
+        {
+            var inputId = term.TypeDescriptor.Id.Value;
+            result = inputId is "float32" or "float64"
+                ? (IField)Sql.NumericAggregate(term, SqlTypes.NullableFloat64, FunctionId.Sum, inputId)
+                : Sql.NumericAggregate(term, SqlTypes.NullableDecimal, FunctionId.Sum, inputId);
+            recipes.Add(binding.ReplayRecipeId);
+            IncludesStructuralQuery = true;
+            return true;
+        }
         if (binding.ResultRuleId == binding.OperationId + ".result" && method.Arity == 2 && call.Arguments.Length == 2 &&
             AggregateFieldRecipes.Function(binding) is { } statistic &&
             statistic is AggregateId.Corr or AggregateId.CovarPop or AggregateId.CovarSamp or AggregateId.RegrAvgX or

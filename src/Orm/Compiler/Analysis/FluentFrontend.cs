@@ -165,10 +165,36 @@ internal static class FluentFrontend
         var query = terminal.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value ?? terminal.Instance;
         if (query is ILocalReferenceOperation read && LocalQueryProof.Resolve(model, read, terminal, token) is { } region)
         {
+            if (!region.DiscardedDefinitions.IsEmpty && region.DiscardedDefinitions.Append(region.Initializer).Any(d =>
+                d.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != "M:Korda.Orm.Sql.Select``1(Korda.Orm.Field{``0})" ||
+                matcher.Match(d.TargetMethod).Binding?.OperationId != "select.projection" || d.Arguments is not [{ Value: IInvocationOperation value }] ||
+                matcher.Match(value.TargetMethod).Binding is not { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" }))
+                return Reject(site, read, "ORMPC003", "A reassigned query requires independent scalar value definitions.");
             site = site with { QueryLocal = region };
             query = region.Initializer;
-            var missing = missingInputs.FirstOrDefault(d => region.Initializer.Syntax.Span.Contains(d.Location.SourceSpan));
+            var missing = missingInputs.FirstOrDefault(d => region.Initializer.Syntax.Span.Contains(d.Location.SourceSpan) ||
+                region.DiscardedDefinitions.Any(old => old.Syntax.Span.Contains(d.Location.SourceSpan)));
             if (missing is not null) return Reject(site, query, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan);
+        }
+        if (query is ILocalReferenceOperation branched && scalarTerminal.RowType.SpecialType == SpecialType.System_Int32 &&
+            FiniteQueryRegion.Resolve(model, branched, terminal, token) is { } finite)
+        {
+            site = site with { QueryLocal = finite.Local };
+            var missing = missingInputs.FirstOrDefault(d => finite.Local.Span.Contains(d.Location.SourceSpan));
+            if (missing is not null) return Reject(site, branched, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan);
+            if (!ContextEligibility.Allows(model, terminal.Syntax, token)) return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            int product = 1;
+            foreach (var branch in finite.Branches)
+            {
+                if (product > maxVariants / branch.Definitions.Length)
+                    return Reject(site, branch.Selector, "ORMPC010", $"The finite selectors exceed KordaOrmMaxVariants={maxVariants}.");
+                product *= branch.Definitions.Length;
+            }
+            ScalarProblem? problem = null;
+            var outcome = Lower(rejected => FiniteQueryCompiler.Compile(model, site, finite, terminal, endpoint, scalarTerminal,
+                matcher, profiles, rejected, token, out problem), branched);
+            return problem is null ? outcome : Reject(site, problem.Origin, problem.Code, problem.Reason);
         }
         if (query is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
             matcher.Match(getter).Binding is { OperationId: "cte.model.select-body", ResultRuleId: "cte.query-model" } or
@@ -181,6 +207,21 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
+        if (OrderedDtoQuery.Mapping(select, scalarTerminal.RowType, model, matcher) is { } orderedDto)
+        {
+            if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var values = select.Descendants().OfType<IInvocationOperation>().Where(c => matcher.Match(c.TargetMethod).Binding is
+                { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" }).ToImmutableArray();
+            if (!values.IsEmpty)
+            {
+                var ordered = RoutineValueInputs.Prove(select, values, matcher, model, site, token, out var problem, orderedDto);
+                if (ordered is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
+                return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                    ordered, matcher, profiles, rejected, token), select);
+            }
+        }
         bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var capturedCalls);
         if (capturedCalls.Length != 0)
         {
@@ -270,6 +311,21 @@ internal static class FluentFrontend
             arm.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && arm.Invocation.Arguments.IsEmpty;
 
         var planner = new ScalarExpressionPlanner(model, site, matcher, token, dto);
+        if (site.QueryLocal is { DiscardedDefinitions.IsEmpty: false } rebinding)
+        {
+            foreach (var discarded in rebinding.DiscardedDefinitions)
+            {
+                var value = (IInvocationOperation)discarded.Arguments[0].Value;
+                int index = planner.Captures.Count;
+                var previous = planner.Build(value);
+                if (previous is null) return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
+                if (previous.CaptureOrdinal != index || planner.Captures.Count != index + 1 || previous.Declaration is not null ||
+                    ScalarValueType.Find(planner.Captures[index].ValueType) is not { } carrier ||
+                    planner.Captures[index].Descriptor != carrier.Descriptor && !(carrier.Member == nameof(SqlTypes.Text) &&
+                        planner.Captures[index].Descriptor == SqlTypes.NullableText.Descriptor))
+                    return Reject(site, value, "ORMPC004", "The discarded query requires one scalar snapshot with a known descriptor.");
+            }
+        }
         ScalarExpressionPlan? expression = null;
         if (site.QueryLocal is not null && (expression = PlanProjection()) is null)
             return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
@@ -307,10 +363,20 @@ internal static class FluentFrontend
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-            if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord)
+            if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord && !scalarTerminal.IsTypedRow)
                 return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar or dynamic-record result.");
             var structural = StructuralQueryCompiler.Prove(source, matcher, out var failure);
             if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
+            if (scalarTerminal.IsTypedRow)
+            {
+                var types = ((INamedTypeSymbol)scalarTerminal.RowType).TypeArguments;
+                var shape = structural.Statement.DeclaredResult;
+                if (shape is null || shape.Columns.Length != types.Length || shape.Members.Length != types.Length ||
+                    shape.Members.Where((m, i) => m.Kind != ResultMemberKind.Scalar || m.FirstOrdinal != i || m.Width != 1 ||
+                        m.Name != "Value" + (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) ||
+                        m.LogicalType.ClrIdentity != ClrIdentityBuilder.FromSymbol(types[i], model.Compilation)).Any())
+                    return Reject(site, source, "ORMPC012", "The positional row requires matching flat members and CLR carriers.");
+            }
             return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Statement,
                 structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, source);
         }

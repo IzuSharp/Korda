@@ -20,7 +20,7 @@ internal static partial class ExplicitBindingProof
         if (!combined && (binder.OperationId != "execution.bind" || !Receiver(bind, out render))) return null;
         var renderer = matcher.Match(render.TargetMethod).Binding;
         if (renderer?.OperationId != (combined ? "execution.render-and-bind" : "execution.render") ||
-            !Positional(terminal) || !Positional(render) || !Positional(bind) || render.Arguments is not
+            !TerminalOrder(terminal) || !Positional(render) || !Positional(bind) || render.Arguments is not
                 [{ Value: IInvocationOperation query }, var profile, var shape]) return null;
         var calls = query.Descendants().OfType<IInvocationOperation>().Where(c => matcher.Match(c.TargetMethod).Binding?.ResultRuleId == "comparison.declared-list").ToArray();
         if (calls.Length == 0) return null;
@@ -35,8 +35,8 @@ internal static partial class ExplicitBindingProof
             factory.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } scalar ||
             variable.FirstAncestorOrSelf<BlockSyntax>() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
             HasWrite(block, handle.Local, model, token)) return null;
-        bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, type.Value, nameof(SqlTypes.NullableText));
-        if (!optionalText && !ScalarExpressionPlanner.KnownDescriptor(model, type.Value, scalar.Member)) return null;
+        bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.UsesFixedDescriptor(model, type.Value, nameof(SqlTypes.NullableText));
+        if (!optionalText && !ScalarExpressionPlanner.UsesFixedDescriptor(model, type.Value, scalar.Member)) return null;
         var descriptor = optionalText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
 
         if (shape.Value is not IInvocationOperation evidence || evidence.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray() is not

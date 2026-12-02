@@ -14,12 +14,16 @@ import dto_projection
 import routine_profiles
 import failed_host
 import generated_input
+import missing_binding_modes
 import schema_projection
+import schema_profile_selection
 import query_work
 import reference_inputs
 import runtime_closure
 import source_edits
 import source_order
+import finite_queries
+import nested_domain_site
 import transitive
 
 HERE = Path(__file__).resolve().parent
@@ -198,8 +202,12 @@ def verify(root):
     def check_pdb(algorithm="sha256"):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
+    missing_binding_modes.verify(root, app / "NuGet.Config", VERSION, run)
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
+    schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
+    finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
+    nested_domain_site.verify(root, app / "NuGet.Config", VERSION, env, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_profiles.verify(root, app / "NuGet.Config", VERSION, env, run)
     query_work.verify(root, app / "NuGet.Config", VERSION, env, run)

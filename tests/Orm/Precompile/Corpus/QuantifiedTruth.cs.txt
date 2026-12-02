@@ -1,0 +1,249 @@
+using System.Collections.Generic;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class QuantifiedTruth
+{
+
+    internal static List<bool?> ScalarAnyProjected(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right)))))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> ScalarAnyNegated(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right))).Not()))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> ScalarAnyFiltered(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(left.Column("k", SqlTypes.Int32))
+            .From(left)
+            .Where(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right))))
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> ScalarAnyCased(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Iif(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right))), Sql.One(),
+                Sql.Iif(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right))).Not(), Sql.Literal(-1), Sql.Zero())))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> ScalarAllProjected(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right)))))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> ScalarAllNegated(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right))).Not()))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> ScalarAllFiltered(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(left.Column("k", SqlTypes.Int32))
+            .From(left)
+            .Where(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right))))
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> ScalarAllCased(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Iif(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right))), Sql.One(),
+                Sql.Iif(left.Column("a", SqlTypes.NullableInt32)
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32))
+                    .From(right))).Not(), Sql.Literal(-1), Sql.Zero())))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> RowAnyProjected(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right)))))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> RowAnyNegated(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right))).Not()))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> RowAnyFiltered(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(left.Column("k", SqlTypes.Int32))
+            .From(left)
+            .Where(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right))))
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> RowAnyCased(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Iif(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right))), Sql.One(),
+                Sql.Iif(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right))).Not(), Sql.Literal(-1), Sql.Zero())))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> RowAnyCorrelated(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right)
+                    .Where(right.Column("g", SqlTypes.Int32).Eq(left.Column("g", SqlTypes.Int32)))))))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> RowAnyComplex(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.Any(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right)
+                    .Where(right.Column("g", SqlTypes.Int32).Eq(left.Column("g", SqlTypes.Int32)))
+                    .LimitLiteral(8)))))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> RowAllProjected(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right)))))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> RowAllNegated(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right))).Not()))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> RowAllFiltered(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(left.Column("k", SqlTypes.Int32))
+            .From(left)
+            .Where(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right))))
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> RowAllCased(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Iif(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right))), Sql.One(),
+                Sql.Iif(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right))).Not(), Sql.Literal(-1), Sql.Zero())))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> RowAllCorrelated(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right)
+                    .Where(right.Column("g", SqlTypes.Int32).Eq(left.Column("g", SqlTypes.Int32)))))))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<bool?> RowAllComplex(OrmSession session)
+    {
+        var left = Table.Define(Sql.Name("pcov_quant_l"));
+        var right = Table.Define(Sql.Name("pcov_quant_r"));
+        return Sql.Select(Sql.Field(Sql.Row(left.Column("a", SqlTypes.NullableInt32), left.Column("b", SqlTypes.NullableInt32))
+                .Lt(Sql.All(Sql.Select(right.Column("a", SqlTypes.NullableInt32), right.Column("b", SqlTypes.NullableInt32))
+                    .From(right)
+                    .Where(right.Column("g", SqlTypes.Int32).Eq(left.Column("g", SqlTypes.Int32)))
+                    .LimitLiteral(8)))))
+            .From(left)
+            .OrderBy(left.Column("k", SqlTypes.Int32).Asc()).ToList(session);
+    }
+}

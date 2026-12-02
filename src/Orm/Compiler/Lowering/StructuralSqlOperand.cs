@@ -9,6 +9,7 @@ namespace Korda.Orm.Compiler.Lowering;
 internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes,
     IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null, (IOperation Source, IField Field)? windowInput = null)
 {
+    internal bool ReadProjectedColumns { get; init; }
     internal bool CaptureDdlParameters { get; init; }
     internal List<IInvocationOperation> InlineParameters { get; } = [];
     internal IInvocationOperation? CapturedCall { get; init; }
@@ -242,6 +243,15 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
             return descriptor;
         }
+        if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "Field" } } column)
+        {
+            var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+            var projectedField = NameInspectionLiteral.ReadRetainedPhysicalColumn(column, matcher, bindings)
+                ?? throw new Unproved(column, "ORMPC004", "The projected field requires an unchanged physical column declaration.");
+            recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
+            TableReads.Add(column);
+            return projectedField;
+        }
         if (input is ILocalReferenceOperation { Type: { } localType } local && localType.ToDisplayString() == "Korda.Orm.Table")
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
@@ -266,7 +276,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 recipes.Add(operation.ReplayRecipeId);
                 return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
-            if (sql.TargetMethod.Name == nameof(Sql.Select) && sql.Arguments.Length is 1 or 2)
+            if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is 1 or 2)
             {
                 var fields = sql.Arguments.OrderBy(a => a.Parameter!.Ordinal)
                     .Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
@@ -279,7 +289,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 if (query is not null)
                 {
                     recipes.Add(operation.ReplayRecipeId);
-                    return query;
+                    return sql.TargetMethod.Name == nameof(Sql.SelectDistinct) ? query.Distinct() : query;
                 }
             }
         }

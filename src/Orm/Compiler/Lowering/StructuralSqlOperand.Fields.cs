@@ -52,6 +52,7 @@ internal sealed partial class StructuralSqlOperand
         null => PreserveShape(Sql.Select(first)),
         Field<byte[]> f => PreserveShape(Sql.Select(first, f)),
         Field<int> f => PreserveShape(Sql.Select(first, f)),
+        Field<int?> f => PreserveShape(Sql.Select(first, f)),
         Field<short> f => PreserveShape(Sql.Select(first, f)),
         Field<long> f => PreserveShape(Sql.Select(first, f)),
         Field<bool> f => PreserveShape(Sql.Select(first, f)),
@@ -62,8 +63,17 @@ internal sealed partial class StructuralSqlOperand
     private IField? ReadField(IInvocationOperation call)
     {
         var method = call.TargetMethod;
+        if (method.Name == nameof(Sql.Rand) && call.Arguments.IsEmpty && matcher.Match(method).Binding is
+            { OperationId: "scalar.rand", SemanticRecipeId: "Korda.Orm.Sql.Rand", ReplayRecipeId: "Korda.Orm.Sql.Rand" } random)
+        {
+            recipes.Add(random.ReplayRecipeId);
+            return Sql.Rand();
+        }
         if (windowHandles is not null && method.ContainingType.Name == nameof(NumericFields) &&
-            matcher.Match(method).Binding is { ResultRuleId: "arithmetic.parameter", ReplayRecipeId: { } recipe } bindingRow &&
+            matcher.Match(method).Binding is { ReplayRecipeId: { } recipe } bindingRow &&
+            (bindingRow.ResultRuleId == "arithmetic.parameter" ||
+             bindingRow.ResultRuleId?.StartsWith("arithmetic.promote.", StringComparison.Ordinal) == true &&
+             method.Parameters is [{ Type.Name: nameof(Field<int>) }, { Type.Name: nameof(Field<int>) }]) &&
             recipe == bindingRow.SemanticRecipeId && recipe == $"Korda.Orm.NumericFields.{method.Name}" &&
             ArithmeticRecipe.Kind(bindingRow) is { } kind && method.ReturnType is INamedTypeSymbol { TypeArguments: [var carrier] } &&
             ScalarValueType.Find(carrier) is { } output)

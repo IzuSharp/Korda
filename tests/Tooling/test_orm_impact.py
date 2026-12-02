@@ -382,11 +382,13 @@ class OrmImpactTests(unittest.TestCase):
         p = self.plan("tests/Orm/Precompile/Coverage/Names.cs")
         self.assertEqual(actions(p), {"orm.precompile.coverage"})
         self.assertEqual(p["resources"]["orm.precompile.coverage"], ["dotnet"])
-        p = self.plan("tests/Orm/Precompile/Corpus/IntegerCaptures.json")
-        self.assertEqual(p["reasons"]["orm-precompile-coverage"], ["tests/Orm/Precompile/Corpus/IntegerCaptures.json"])
-        self.assertIn("orm.precompile.coverage", actions(p))
-        self.assertEqual(p["module_packages"], [])
-        self.no_legacy(p)
+        for name in ("IntegerCaptures.json", "fixed_row_fields.py", "fixed_row_comparisons.py"):
+            path = "tests/Orm/Precompile/Corpus/" + name
+            p = self.plan(path)
+            self.assertEqual(p["reasons"]["orm-precompile-coverage"], [path])
+            self.assertIn("orm.precompile.coverage", actions(p))
+            self.assertEqual(p["module_packages"], [])
+            self.no_legacy(p)
         p = self.plan("tests/Orm/Precompile/Corpus/case.json")
         self.assertNotIn("orm-precompile-coverage", p["reasons"])
         self.assertIn("orm.precompile.coverage", actions(p))

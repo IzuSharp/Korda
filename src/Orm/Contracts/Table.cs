@@ -60,9 +60,10 @@ public sealed class Table : TableLike
     public static Table Define(SqlName name, ImmutableArray<TableKeyDefinition> keys) =>
         new(RelationId.Allocate(), name, null, keys);
     /// <summary>Creates an alias with fresh relation identity and the same declared keys.</summary>
-    public Table As(string alias)
+    public Table As(string alias) => WithAlias(alias, RelationId.Allocate());
+
+    internal Table WithAlias(string alias, RelationId relation)
     {
-        var relation = RelationId.Allocate();
         return new(Node with { DeclarationRelation = Node.DeclarationRelation ?? Node.Relation, Relation = relation, Alias = SqlName.Segment(alias),
             DeclaredColumns = [.. Node.DeclaredColumns.Select(column => column with { Relation = relation })] }) { AliasSource = AliasSource ?? this };
     }

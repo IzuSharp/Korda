@@ -15,13 +15,13 @@ internal static class RoutineValueEmitter
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
         var query = (ExpressionSyntax)input.Root.Syntax;
-        var tokens = query.DescendantTokens().Where(t => t.IsKind(SyntaxKind.IdentifierToken)).Select(t => t.ValueText).ToHashSet(StringComparer.Ordinal);
+        var tokens = query.SyntaxTree.GetRoot().DescendantTokens().Where(t => t.IsKind(SyntaxKind.IdentifierToken)).Select(t => t.ValueText).ToHashSet(StringComparer.Ordinal);
         string state = "__kordaRoutine";
         while (tokens.Contains(state)) state += "_";
         var fields = new List<string>();
         var parameters = new List<string>();
         var assignments = new List<string>();
-        var arguments = new List<string>();
+        var arguments = new List<(int Position, string Text)>();
         var replacements = new Dictionary<ExpressionSyntax, ExpressionSyntax>();
         foreach (var slot in input.Slots)
         {
@@ -37,19 +37,31 @@ internal static class RoutineValueEmitter
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> {field};");
             parameters.Add($"{Orm}CapturedParameter<{carrier}> {parameter}");
             assignments.Add($"{field} = {parameter};");
-            arguments.Add($"{Orm}ParameterCapture.Capture({Orm}SqlTypes.{member}, {raw})");
+            arguments.Add((operation.Syntax.SpanStart, $"{parameter}: {Orm}ParameterCapture.Capture({Orm}SqlTypes.{member}, {raw})"));
             replacements.Add((ExpressionSyntax)operation.Syntax,
                 SyntaxFactory.ParseExpression($"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.{field})"));
+        }
+        foreach (var group in input.SurroundingTables.GroupBy(read => read.Local, SymbolEqualityComparer.Default))
+        {
+            var first = group.MinBy(read => read.Syntax.SpanStart)!;
+            string field = "Source" + fields.Count;
+            string type = first.Type!.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            fields.Add($"internal readonly {type} {field};");
+            parameters.Add($"{type} {field}");
+            assignments.Add($"this.{field} = {field};");
+            arguments.Add((first.Syntax.SpanStart, $"{field}: {first.Syntax}"));
+            foreach (var read in group)
+                replacements.Add((ExpressionSyntax)read.Syntax, SyntaxFactory.ParseExpression($"{state}.{field}"));
         }
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         var replay = query.ReplaceNodes(replacements.Keys, (original, _) => replacements[original]);
         parameters.Add(callback + " replay");
-        arguments.Add($"static {state} => {replay}");
+        arguments.Add((int.MaxValue, $"replay: static {state} => {replay}"));
         fields.Add($"private readonly {callback} replay;");
         fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
         assignments.Add("this.replay = replay;");
         string helpers = "internal readonly struct Args {\n" + string.Join("\n", fields) + "\ninternal Args(" +
             string.Join(", ", parameters) + ") {\n" + string.Join("\n", assignments) + "\n}\n}";
-        return ([new(query.Span, $"new {owner}.Args({string.Join(", ", arguments)})")], helpers, "field.Replay()");
+        return ([new(query.Span, $"new {owner}.Args({string.Join(", ", arguments.OrderBy(a => a.Position).Select(a => a.Text))})")], helpers, "field.Replay()");
     }
 }

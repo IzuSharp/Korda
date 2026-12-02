@@ -1,6 +1,7 @@
 """Exercise semantic and ABI changes that leave the family and function names unchanged."""
 
 from pathlib import Path
+from source_boundaries import verify_file_families
 import shutil
 import sys
 import tempfile
@@ -8,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "eng/orm/catalog"))
 from changes import report
-from verify import BINDINGS, binding_key, inspect, source_catalog
+from verify import BINDINGS, binding_key, inspect, source_catalog, verify_admitted_signatures
 
 
 def verify_source_boundaries(root, head):
@@ -40,6 +41,7 @@ def verify_source_boundaries(root, head):
 
 
 def verify():
+    verify_file_families(source_catalog.ROOT)
     with tempfile.TemporaryDirectory() as folder:
         head = Path(folder) / "head"
         root = source_catalog.ROOT
@@ -76,7 +78,17 @@ def verify():
         selected = Path(folder) / "bindings.json"
         selected.write_bytes(source_catalog.canonical(bindings))
         report_file = Path(folder) / "missing" / "bindings.json"
-        summary = inspect(root, selected, missing_report=report_file)[3]
+        planned_file = Path(folder) / "source" / "pending.json"
+        summary = inspect(root, selected, missing_report=report_file, pending_sources=planned_file)[3]
+        pending, _ = source_catalog.read(planned_file)
+        declarations = pending["Declarations"]
+        assert len(declarations) == len({entry["Id"] for entry in declarations}) == summary["SignatureDispositions"]["required-planned"]
+        fixed = source_catalog.read(root / "operations/N01.json")[0]["Signatures"]
+        admitted_id = next(row["Id"] for row in fixed if row["Disposition"] == "accepted")
+        assert all(row["Id"] != admitted_id for row in declarations)
+        assert any(row["OperationId"] == "atom.a02.value" and None in row["Bindings"] and
+                   any("no binding for Value" in gap for gap in row["RouteGaps"]) for row in declarations)
+        assert any(row["Bindings"] and not row["RouteGaps"] for row in declarations)
         gaps, _ = source_catalog.read(report_file)
         rows = gaps["MissingBindings"]
         def identity(row):
@@ -85,6 +97,30 @@ def verify():
         assert keys == sorted(set(keys)) and len(keys) == summary["MissingBindings"]
         assert gaps["SourceCatalogHash"] == source_catalog.read(root / "catalog.json")[1]
         assert gaps["MethodBindingsHash"] == source_catalog.read(selected)[1]
+        # Keep the public field method in the source and actual assembly. Removing just its
+        # compiler binding must invalidate the admitted upstream overload.
+        field = next(row for row in bindings["Bindings"] if row["OperationId"] == "row.components" and
+                     row["MethodName"] == "Field1" and row["GenericArity"] == 1)
+        field_source = next(row for row in source_catalog.read(root / "operations/N01.json")[0]["Signatures"]
+                            if row["DeclaringType"] == "org.jooq.Row1" and row["Signature"] == "Field<T1> field1()")
+        field_path = Path(folder) / "missing-field.json"
+        field_path.write_bytes(source_catalog.canonical({**bindings, "Bindings": [b for b in bindings["Bindings"] if b is not field]}))
+        assert field_source["Disposition"] == "accepted"
+        try:
+            inspect(root, field_path)
+        except ValueError as error:
+            assert field_source["Id"] in str(error) and "no binding for Field1" in str(error)
+        else:
+            raise AssertionError("Admitted a row field whose exact overload had no compiler binding")
+        cell_key = (field["OperationId"], field["AvailabilityId"])
+        profile_states = {profile: {cell_key: "Native"} for profile in source_catalog.RULE_SETS}
+        profile_states["sqlite-3.45"][cell_key] = "Unimplemented"
+        try:
+            verify_admitted_signatures([field_source], {binding_key(field): field}, profile_states)
+        except ValueError as error:
+            assert field_source["Id"] in str(error) and "sqlite-3.45" in str(error)
+        else:
+            raise AssertionError("Admitted a row field with an unimplemented SQLite cell")
         cell = next(row for row in bindings["Bindings"] if row["OperationId"] == "query.asterisk")
         declared = cell["AvailabilityId"]
         cell["AvailabilityId"] = "missing-profile-cell"

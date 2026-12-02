@@ -61,6 +61,7 @@ internal static class SchemaProjectionCases
         var schemas = CompiledSchemaReader.Read(compilation, references, inputs, default);
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default, schemas: schemas);
+        VerifyEffectfulGetters(basis, schemas, profiles);
         int originalCount = inputs.IsEmpty ? 6 : 5;
         if (sites.Length != originalCount + queries.Length + 2 || sites.Skip(2).Take(2).Any(s => s.Diagnostic?.Code != "ORMPC003") ||
             sites[4].Diagnostic?.Code != "ORMPC004" || inputs.IsEmpty && sites[5].Diagnostic?.Code != "ORMPC003" ||
@@ -166,5 +167,34 @@ internal static class SchemaProjectionCases
             RewriteVerifier.Apply(compilation, [replacement]);
         }
     }
+    private static void VerifyEffectfulGetters(CSharpCompilation basis, ImmutableArray<CompiledSchemaModel> schemas,
+        ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string source = """
+            using Korda.Orm; using Korda.Orm.Execution; using Example.Archive;
+            class Getters {
+                static Table Archive { get { throw new System.Exception("host accessed user table"); } }
+                static Field<long> Id { get { throw new System.Exception("host accessed user field"); } }
+                static long ReadTable(OrmSession s) => Sql.Select(Tables.Archive.Id).From(Archive).First(s);
+                static long ReadField(OrmSession s) => Sql.Select(Id).From(Tables.Archive.Table).First(s);
+            }
+            """;
+        var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: "UserSchemaGetters.cs");
+        var compilation = basis.AddSyntaxTrees(tree);
+        if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
+            throw new InvalidOperationException(error.ToString());
+        var catalog = MethodBindingCatalog.Core;
+        foreach (var policy in new[] { SqlPrecompilePolicy.Auto, SqlPrecompilePolicy.Require })
+        {
+            var entries = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                policy, profiles, catalog.Bindings, catalog.Matches, default, schemas: schemas);
+            var level = policy == SqlPrecompilePolicy.Require ? ProtocolSeverity.Error : ProtocolSeverity.Info;
+            if (entries.Length != 2 || entries.Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC003" || site.Diagnostic.Severity != level))
+                throw new InvalidOperationException("User table and field accessors require ordinary source evaluation: " +
+                    string.Join(", ", entries.Select(site => site.Diagnostic?.ToString())));
+        }
+    }
+
 
 }

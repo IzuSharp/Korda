@@ -71,6 +71,9 @@ internal static class QueryExpressionRewriter
         edits.Add(new(select.ArgumentList.CloseParenToken.Span, ""));
     }
 
+    internal static ExpressionSyntax ReplaceWhole(InvocationExpressionSyntax original, string expression) =>
+        Parse(original, [new(original.Span, expression)]);
+
     private static InvocationExpressionSyntax Invocation(InvocationExpressionSyntax original, List<TextChange> edits) =>
         Parse(original, edits) as InvocationExpressionSyntax ?? throw RewriteVerifier.Invalid("Invalid terminal replacement.");
 

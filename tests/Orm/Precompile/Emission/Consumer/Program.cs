@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
+using Korda.Orm.Compilation;
 using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -1098,6 +1100,71 @@ internal static partial class Program
     private static int? EmptyChoices(OrmSession session, long index) =>
         Sql.Select(Sql.Choose<int, int?>(Sql.Value(checked((int)Read(index, "index"))), SqlTypes.NullableInt32)).First(Read(session, "session"));
 
+    private static IAsyncEnumerable<int> StreamRows(OrmSession session, int value, CancellationToken token) =>
+        Sql.Select(Sql.Value(Read(value, "value"), SqlTypes.Int32))
+            .StreamAsync(Read(session, "session"), Read(token, "token"));
+
+    private static IAsyncEnumerable<int> BoundStreamRows(OrmSession session, int limit, int value, CancellationToken token)
+    {
+        var n = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(n)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(EntryValues(n, value, false)).StreamAsync(Read(session, "session"), Read(token, "token"));
+    }
+
+    private static ExecutionCommand BoundEntryRow(int limit, int value, bool missing, CommandOptions options, CompiledMapping<int> mapping)
+    {
+        var n = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(n)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(EntryValues(n, value, missing)).AsCommand(mapping: Read(mapping, "mapping"), options: Read(options, "options"));
+    }
+
+    private static ExecutionCommand CombinedEntryRow(int limit, int value, bool missing, CommandOptions options, CompiledMapping<int> mapping)
+    {
+        var n = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Value(n)), SqliteProfile.Create(Read(limit, "profile")),
+            EntryValues(n, value, missing)).AsCommand(mapping: Read(mapping, "mapping"), options: Read(options, "options"));
+    }
+
+    private static ExecutionCommand BoundEntryMutation(int limit, int value, bool missing, CommandOptions options)
+    {
+        var table = Table.Define(Sql.Name("entry_transfer"));
+        var field = table.Column("v", SqlTypes.Int32);
+        var n = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Update(table).Set(field, n).AllRows(), SqliteProfile.Create(Read(limit, "profile")),
+            EntryValues(n, value, missing)).AsCommand(Read(options, "options"));
+    }
+
+    private static async Task<int> AwaitCapture(OrmSession session, Task<int> gate) =>
+        Sql.Select(Sql.Value(await SuspendedValue(gate), SqlTypes.Int32)).Single(Read(session, "session"));
+
+    private static int CustomCapture(OrmSession session, Func<int, int> copy) =>
+        Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy)))
+            .Limit(Read(1, "limit")).Single(Read(session, "session"));
+
+    private static string RequiredPolicy(OrmSession session, string value, Func<string, string> copy) =>
+        Sql.Select(Sql.Value(Read(value, "value"), SqlTypes.Define<string>(SqlTypes.Text.Descriptor, copy)))
+            .Single(Read(session, "session"));
+
+    private static TimeSpan MissingTimePolicy(OrmSession session) =>
+        Sql.Select(Sql.Value(Read(TimeSpan.FromSeconds(1), "value"), SqlTypes.Define<TimeSpan>(SqlTypes.DayToSecond.Descriptor)))
+            .Single(Read(session, "session"));
+
+    private static byte[] OwnedBinary(OrmSession session, byte[] input, Func<byte[], byte[]> copy) =>
+        Sql.Select(Sql.Value(Read(input, "value"), SqlTypes.Define<byte[]>(SqlTypes.Binary.Descriptor, copy)))
+            .Single(AfterBinary(input, session));
+
+    private static int DefaultToken(OrmSession session) =>
+        Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
+
+    private static int CrossedToken(OrmSession session) =>
+        Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
+
+    private static int WriterFault(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("writer_fault"));
+        return Sql.InsertInto(table).Columns(table.Column("v", SqlTypes.Int32)).Values(Read(7, "value")).Execute(Read(session, "session"));
+    }
+
     private static int IntegrityQuery(OrmSession session) =>
         Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
 
@@ -1132,12 +1199,17 @@ internal static partial class Program
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+        CheckStreamLifetime();
+        CheckFactoryFaults();
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             if (limit == 32766) CheckCorruptDispatch(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            CheckBoundEntries(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckExplicitValidation(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckSnapshotPolicies(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             CheckFrozenWrites(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), connection, limit == 32766);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckConditionalFieldList(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
@@ -1442,6 +1514,48 @@ internal static partial class Program
         Check(() => ExplicitBoolean(session, limit, true), true);
         Check(() => ExplicitDecimal(session, limit, 19.625m), 19.625m);
         Check(() => ExplicitFloat64(session, limit, -19.625d), -19.625d);
+    }
+
+    private static bool? ReplayFrozenChoice(OrmSession session, bool missing) =>
+        Sql.Select(Sql.Field(CompiledSqlValues.NotIn(Sql.One(), Read(missing, "choice")
+            ? default(ImmutableArray<CapturedParameter<int>>) : ImmutableArray<CapturedParameter<int>>.Empty))).Single(Read(session, "session"));
+
+    private static bool? ReplayFrozenItem(OrmSession session, bool missing, Func<CapturedParameter<int>> token) =>
+        Sql.Select(Sql.Field(CompiledSqlValues.In(Sql.One(), Read(!missing, "choice")
+            ? [token()] : default(ImmutableArray<CapturedParameter<int>>)))).Single(Read(session, "session"));
+
+    private static int FrozenExplicitScalar(OrmSession session, int limit, Func<int, int> copy, Func<Param<int>, ParameterValues> values)
+    {
+        var slot = Sql.Param("explicit_scalar", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy));
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(limit)).Bind(values(slot)).First(Read(session, "session"));
+    }
+
+    private static bool? FrozenExplicitList(OrmSession session, int limit, Func<int, int> copy, Func<ListParam<int>, ParameterValues> values)
+    {
+        var list = Sql.ListParam("explicit_list", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy));
+        return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.One().In(list))), SqliteProfile.Create(limit), RenderShape.Empty.WithList(list, 2))
+            .Bind(values(list)).First(Read(session, "session"));
+    }
+
+    private static bool? EmptyMembership(OrmSession session, int limit, Func<ListParam<int>, ParameterValues> values)
+    {
+        var list = Sql.ListParam("items", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.One().NotIn(list))), SqliteProfile.Create(limit), RenderShape.Empty.WithList(list, 0))
+            .Bind(values(list)).First(Read(session, "session"));
+    }
+
+    private static bool? InvalidEmptyMembership(OrmSession session)
+    {
+        var list = Sql.ListParam("items", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.One().NotIn(list))), SqliteProfile.Create(), RenderShape.Empty.WithList(list, 0))
+            .Bind(ParameterValues.Empty.WithList(list, Array.Empty<int>())).First(Read(session, "session"));
+    }
+
+    private static Task<int> ExplicitPrecedence(OrmSession session, int limit, Func<Param<int>, ParameterValues> values, CancellationToken token)
+    {
+        var slot = Sql.Param("precedence", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(limit))
+            .Bind(values(slot)).FirstAsync(Read(session, "session"), Read(token, "token"));
     }
 
     private static int ExplicitParameter(OrmSession session, int limit, int mode, bool repeated)

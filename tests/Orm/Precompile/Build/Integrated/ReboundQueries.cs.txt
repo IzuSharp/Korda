@@ -1,0 +1,20 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class ReboundQueries
+{
+    internal static int Last(Func<int> first, Func<int> second, Func<int> third, Func<OrmSession> open)
+    {
+        Query<int> query = Sql.Select(Sql.Value(first()));
+        query = Sql.Select(Sql.Value(second()));
+        query = Sql.Select(Sql.Value(third()));
+        return query.Single(open());
+    }
+
+    internal static string Required(Func<string> first, Func<string> last, Func<OrmSession> open)
+    {
+        var query = Sql.Select(Sql.Value(first(), SqlTypes.Text));
+        query = Sql.Select(Sql.Value(last(), SqlTypes.Text));
+        return query.Single(open());
+    }
+}

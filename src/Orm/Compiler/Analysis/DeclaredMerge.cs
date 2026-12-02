@@ -107,12 +107,13 @@ internal static partial class NameInspectionLiteral
             "atom.a04.and" => ClosedCondition(children[0], matcher, bindings).And(ClosedCondition(children[1], matcher, bindings)),
             "atom.a04.or" => ClosedCondition(children[0], matcher, bindings).Or(ClosedCondition(children[1], matcher, bindings)),
             "atom.a04.not" => ClosedCondition(children[0], matcher, bindings).Not(),
-            "atom.a05.eq" when children.Length == 2 && test.TargetMethod.Parameters[1].Type.Name == "Field" =>
+            var operation when ScalarComparisonRecipe.Matches(operation) && children.Length == 2 &&
+                test.TargetMethod.Parameters[1].Type.Name == "Field" =>
                 (ClosedField(children[0], matcher, bindings), ClosedField(children[1], matcher, bindings)) switch
                 {
-                    (Field<int> left, Field<int> right) => left.Eq(right),
-                    (Field<long> left, Field<long> right) => left.Eq(right),
-                    (Field<string> left, Field<string> right) => left.Eq(right),
+                    (Field<int> left, Field<int> right) => ScalarComparisonRecipe.Apply(operation, left, right),
+                    (Field<long> left, Field<long> right) => ScalarComparisonRecipe.Apply(operation, left, right),
+                    (Field<string> left, Field<string> right) => ScalarComparisonRecipe.Apply(operation, left, right),
                     _ => throw new UnprovenOperand()
                 },
             _ => throw new UnprovenOperand()

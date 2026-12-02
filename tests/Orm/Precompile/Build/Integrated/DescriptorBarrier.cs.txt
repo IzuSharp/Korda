@@ -1,0 +1,34 @@
+using System.Runtime.CompilerServices;
+using Example.Archive;
+using Korda.Orm;
+using Barrier = Fixture.Barrier;
+using Site = Korda.Orm.Generated.$SITE$;
+
+internal static class DescriptorProbe
+{
+    public static void Main(string[] args)
+    {
+        if (args[0] == "native" && RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Expected Native AOT.");
+        Barrier.Enabled = true;
+        if (Barrier.Events.Count != 0) throw new Exception("Schema metadata initialized before its first access.");
+        var expected = Tables.Archive.Id;
+        var table = Tables.Archive.Table;
+        if (string.Join(",", Barrier.Events) != "schema" || !Observe(expected, table))
+            throw new Exception("Cold schema access or the generated descriptor changed.");
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 100_000; i++)
+            if (!Observe(expected, table)) throw new Exception("The direct descriptor lost its original field or table.");
+        long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+        if (bytes != 0 || Barrier.Events.Count != 1)
+            throw new Exception($"100,000 generated descriptor reads allocated {bytes} bytes or reran the initializer.");
+        Console.WriteLine("100,000 generated descriptor barriers allocated zero bytes after one cold initialization.");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool Observe(Field<long> expected, TableLike table)
+    {
+        var fields = Site.Project(Tables.Archive.Id);
+        var args = Site.From(fields, Tables.Archive.Table);
+        return ReferenceEquals(args.Fields.C0, expected) && ReferenceEquals(args.Table, table);
+    }
+}

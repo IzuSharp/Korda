@@ -16,6 +16,14 @@ internal static partial class NameInspectionLiteral
         catch (UnprovenOperand) { return null; }
     }
 
+    internal static IField? ReadRetainedPhysicalColumn(ILocalReferenceOperation local, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        if (UnchangedLocalInitializer(local) is not IInvocationOperation column) return null;
+        try { return PhysicalColumn(column, matcher, bindings); }
+        catch (UnprovenOperand) { return null; }
+    }
+
     internal static IOperation? UnchangedLocalInitializer(ILocalReferenceOperation local, IMethodSymbol? readOnlyMethod = null)
     {
         if (local.SemanticModel is not { } model || local.Local.RefKind != RefKind.None ||
@@ -66,6 +74,14 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             var table = new Table(new RelationId(-1L - reference.Span.Start), name, null, []);
             return new Table(table.Node with { DeclaredComment = (string?)comment.Value });
+        }
+        if (value is IInvocationOperation { Instance: ILocalReferenceOperation source,
+                Arguments: [{ Value.ConstantValue: { HasValue: true, Value: string alias } }] } aliasCall &&
+            matcher.Match(aliasCall.TargetMethod).Binding is { ReplayRecipeId: "Korda.Orm.Table.As" } aliasBinding &&
+            RetainedLocal(source, matcher, bindings, physicalDefinitionOnly: true) is Table underlying)
+        {
+            bindings.Add(aliasBinding);
+            return underlying.WithAlias(alias, new RelationId(-1L - reference.Span.Start));
         }
         if (value is IInvocationOperation { Instance: ILocalReferenceOperation original } declaration &&
             declaration.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(Table).Assembly.FullName &&

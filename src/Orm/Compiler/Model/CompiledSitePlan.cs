@@ -56,6 +56,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null || DeclaredCommand is not null || ClosedMutationCommand is not null || ExplicitScalar?.IsCommand == true;
     internal SchemaCommand? SchemaCommand { get; init; }
     internal ExplicitScalarBinding? ExplicitScalar { get; init; }
+    internal Korda.Orm.Compiler.Lowering.FiniteQueryPlan? FiniteQuery { get; init; }
     internal ConditionalProjection? Conditional { get; init; }
     internal DtoProjection? DtoProjection { get; init; }
     internal SchemaProjection? SchemaProjection { get; init; }

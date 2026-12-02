@@ -62,9 +62,14 @@ static class LoweringTests
             NestedPresencePolicy.Required, new(1024, 4, 2), "row.mapping");
         var logicalRow = new NestedRowNode([], child);
         var wrapped = (CaseNode)legal.Arguments[0];
-        var reintroduced = wrapped with { Branches = [wrapped.Branches[0] with { Result = logicalRow }] };
-        Reject(() => ExpansionLowering.ValidateAfterFilter(aggregate,
-            legal with { Arguments = [reintroduced] }, profile), "KORM-DIALECT-001");
+        var logicalBag = new NestedMultisetNode(Sql.Select(Sql.One()).Node, [], false, child);
+        foreach (SqlNode lateNode in new SqlNode[] { logicalRow, logicalBag })
+        {
+            var reintroduced = wrapped with { Branches = [wrapped.Branches[0] with { Result = lateNode }] };
+            try { ExpansionLowering.ValidateAfterFilter(aggregate, legal with { Arguments = [reintroduced] }, profile); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "aggregate.filter.after-closure") { continue; }
+            throw new Exception($"The post-dialect FILTER pass accepted a new {lateNode.Kind}.");
+        }
     }
 
     static void LockModel()
@@ -196,6 +201,14 @@ static class LoweringTests
         var nativeDistinct = (SelectNode)ExpansionLowering.BeforeDialect(query.Node, Pg, ExpansionCatalog.Describe(Pg), trace.Add);
         Expect(trace.SequenceEqual(["qualify.window-filter"]), "Native DISTINCT ON must not report a rewrite");
         Expect(nativeDistinct.Distinct.Kind == SelectDistinctKind.On, "Native PostgreSQL DISTINCT ON was lost.");
+        var repeatedColumn = Sql.SelectDistinct(Book.Column("AuthorId", SqlTypes.Int32)).From(Book)
+            .Qualify(rank.Le(Sql.Literal(1L))).OrderBy(Book.Column("AuthorId", SqlTypes.Int32).Desc()).LimitLiteral(1);
+        foreach (var profile in new[] { Pg, Sqlite, ExpansionFixtureProfiles.For(DatabaseFamily.MySql), Maria })
+        {
+            var lowered = (SelectNode)Before(repeatedColumn.Node, profile);
+            Expect(QueryExpressions.Equivalent(lowered.Projection.Single().Expression, lowered.OrderBy.Single().Expression),
+                "DISTINCT after QUALIFY must order by the same visible column when separately constructed.");
+        }
         var locked = ((SelectNode)query.Node) with { LockClause = new(LockStrength.Share, [], LockWait.Wait) };
         Reject(() => Before(locked, Sqlite), "KORM-DIALECT-001");
     }
@@ -561,6 +574,9 @@ static class LoweringTests
             row with { State = SqlCapabilityState.Native, Phase = ExpansionPhase.None, LoweringRuleId = null } : row).ToImmutableArray();
         var wrong = new DialectCapabilitySet(caps.CatalogHash, caps.RulesVersion, Sqlite, changed);
         Reject(() => ExpansionLowering.BeforeDialect(new TruthNode(true), Sqlite, wrong), "KORM-DIALECT-001");
+        var frame = ExpansionCatalog.Describe(Maria).Require("window.frame", "direct-offset");
+        Expect(frame.State == SqlCapabilityState.Native && frame.Transport == CommandTransportRequirement.MySqlConnectorText,
+            "The MariaDB direct frame offset requires the fixed MySqlConnector text protocol.");
         Reject(() => ExpansionCatalog.Describe(Maria with { Settings = Maria.Settings.Remove("command_transport") }), "KORM-DIALECT-001");
         var filtered = new AggregateCallNode(AggregateId.Count, [], false, new TruthNode(false), [], SqlTypes.Int64.Descriptor, null);
         var lower = ExpansionLowering.BeforeDialect(filtered, Maria, ExpansionCatalog.Describe(Maria));
