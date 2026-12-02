@@ -37,7 +37,7 @@ var source = $$"""
         System.Threading.Tasks.Task<System.Collections.Generic.List<int>> ReadListAsync(OrmSession s, Query<int> q) => q.ToListAsync(s, default);
         System.Collections.Generic.List<int> BoundList(OrmSession s, BoundCommand<int> command) => command.ToList(s);
         System.Threading.Tasks.Task<System.Collections.Generic.List<int>> BoundListAsync(OrmSession s, BoundCommand<int> command) => command.ToListAsync(s);
-        int Mapped(OrmSession session, BoundCommand<int> command, CompiledMapping<int> mapping) => command.Single(session, mapping);
+        int BoundMappedSingle(OrmSession session, BoundCommand<int> command, CompiledMapping<int> mapping) => command.Single(session, mapping);
         int Foreign() => One();
         int One() => 2;
     }
@@ -106,8 +106,8 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
     {
         var symbol = (IMethodSymbol)model.GetSymbolInfo(call).Symbol!;
         var binding = catalog.Bindings.SingleOrDefault(b => catalog.Matches(symbol, b));
-        if (method.Identifier.ValueText is "Foreign" or "Mapped")
-            Check(binding is null, "A foreign method or a different receiver overload was accepted");
+        if (method.Identifier.ValueText == "Foreign")
+            Check(binding is null, "A foreign method was accepted");
         else
         {
             seen.Add(binding?.OperationId ?? throw new Exception("Unbound public operation " + symbol));
@@ -126,7 +126,7 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
         Check(seen.SetEquals(expected), "Static, reduced or named operation mismatch");
     string? endpoint = method.Identifier.ValueText switch
     {
-        "BoundFirstOrDefault" or "ReadFirstOrDefault" => "execution.first-or-default", "BoundSingle" or "ReadSingle" => "execution.single",
+        "BoundFirstOrDefault" or "ReadFirstOrDefault" => "execution.first-or-default", "BoundSingle" or "BoundMappedSingle" or "ReadSingle" => "execution.single",
         "BoundSingleOrDefault" or "ReadSingleOrDefault" => "execution.single-or-default",
         "ReadList" or "BoundList" => "execution.to-list", "ReadListAsync" or "BoundListAsync" => "execution.to-list-async",
         "FirstAsync" => "execution.first-async", "FirstOrDefaultAsync" => "execution.first-or-default-async",
