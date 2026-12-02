@@ -10,12 +10,12 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static class RoutineValueInputs
 {
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
-        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null)
+        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null)
     {
         problem = new(root, "ORMPC004", "The routine requires independently reached, ordered SQL value captures and a closed declaration.");
         var planner = new ScalarExpressionPlanner(model, site, matcher, token) { RetainsCaptureTypeAtSource = true };
         var recipes = ImmutableArray.CreateBuilder<string>();
-        var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = mapping is not null };
+        var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = mapping is not null || multiset is not null };
         var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();
         var ordered = values.OrderBy(v => v.Syntax.SpanStart).ToImmutableArray();
         using var ids = new RelationId.AllocationScope();
@@ -54,18 +54,19 @@ internal static class RoutineValueInputs
                     descriptor, call));
                 slots.Add(new(slots.Count, raw, descriptor, StructuralInputType.RoutineValue));
             }
-            if (reader.Read(root, root.Type!) is not Query<object> body || !reader.ReadAllRoutineValues || mapping is null && !reader.IncludesStructuralQuery)
+            IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as Query<object> : multiset.Read(reader, matcher, recipes);
+            if (body is null || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
             {
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
             }
             if (reader.IncludesArrayLambda || ids.Used != 0 ||
-                !ReferenceEquals(body.Captured, ParameterValues.Empty))
+                !ReferenceEquals(body.StatementCaptures, ParameterValues.Empty))
             {
                 problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without inline relation allocation or other captures.");
                 return null;
             }
-            if (mapping is not null && !OrderedDtoQuery.Matches(mapping, body.Projection.Shape))
+            if (mapping is not null && !OrderedDtoQuery.Matches(mapping, body.DeclaredResult!))
             {
                 problem = new(root, "ORMPC014", "The ordered projection is incompatible with its generated DTO mapping.");
                 return null;
@@ -76,7 +77,8 @@ internal static class RoutineValueInputs
                     RoutineValues = ordered,
                     ReceiverOperations = reader.ReceiverOperations.ToImmutable(),
                     SurroundingTables = [.. reader.TableReads],
-                    DtoResultType = mapping?.TypeName
+                    DtoResultType = multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,
+                    NestedMapping = multiset?.Mapping
                 };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }

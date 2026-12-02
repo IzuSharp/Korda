@@ -63,8 +63,8 @@ internal static class StructuralInputQueryCompiler
             [], listShape is null ? [] : [new(0, 0, null, listShape.Count)], [boundary], [.. dependencies, bind], [], row);
         var used = layouts.Values.SelectMany(l => l.OccurrenceTokenMap).Select(mapping => mapping.SourceId).Distinct().Order();
         return new(site, slots, steps.ToImmutable(), planner.Groups, [], [boundary],
-            [new([], 0, source.Query.Node, [.. used], templates.ToImmutable())], "Args_" + site.SiteId,
-            source.Query.Projection.Shape, row, [], [.. accepted.Select(item => item.Candidate)], replay, "Entry_" + site.SiteId)
+            [new([], 0, source.Query.StatementNode, [.. used], templates.ToImmutable())], "Args_" + site.SiteId,
+            source.Query.DeclaredResult!, row, [], [.. accepted.Select(item => item.Candidate)], replay, "Entry_" + site.SiteId)
             { StructuralInputQuery = source };
     }
 }

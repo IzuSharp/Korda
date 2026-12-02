@@ -302,7 +302,8 @@ internal static class CompiledSiteEmitter
                 {
                     string? columnType = positionalRow || resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null || plan.StructuralInputQuery?.DtoResultType is not null
                         ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
-                    string initializer = plan.DtoProjection is { } dto && dto.OutputFields.Any(field => field.Member.Nested is not null)
+                    var dto = plan.DtoProjection ?? plan.StructuralInputQuery?.NestedMapping;
+                    string initializer = dto is not null && dto.OutputFields.Any(field => field.Member.Nested is not null)
                         ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType,
                             plan.ScalarExpression?.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
