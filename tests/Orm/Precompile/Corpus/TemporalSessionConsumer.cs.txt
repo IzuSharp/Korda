@@ -1,0 +1,140 @@
+using System.Data.Common;
+using System.Globalization;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class TemporalSessionInputs(bool missing)
+{
+    internal DateOnly Day => new(2024, 2, 29);
+    internal TimeOnly Clock => new TimeOnly(13, 4, 3).Add(TimeSpan.FromTicks(4_567_890));
+    internal DateTime Stamp => new(2024, 2, 29, 13, 4, 3);
+    internal DateTimeOffset Instant => new(2024, 2, 29, 13, 4, 3, TimeSpan.Zero);
+    internal SqlOffsetTime Offset => new(47_043_456_789_000, 19_800);
+    internal Guid Key => new("00112233-4455-6677-8899-aabbccddeeff");
+    internal string DateText => "20240229";
+    internal string TimestampText => "20240229 130403";
+    internal string DateMask => "YYYYMMDD";
+    internal string TimestampMask => "YYYYMMDD HH24MISS";
+    internal DateOnly? NullableDay => missing ? null : Day;
+    internal DateTimeOffset? NullableInstant => missing ? null : Instant;
+    internal TimeOnly? NullableClock => missing ? null : Clock;
+    internal SqlOffsetTime? NullableOffset => missing ? null : Offset;
+    internal Guid? NullableKey => missing ? null : Key;
+    internal string? NullableDateText => missing ? null : DateText;
+    internal string? NullableTimestampText => missing ? null : TimestampText;
+}
+
+internal sealed class TemporalSessionConsumer(DbConnection db, OrmSession session, SqlProfile profile)
+{
+    private DatabaseFamily Family => profile.Family;
+    private bool VerifiedUtc => Family == DatabaseFamily.PostgreSql && profile.Settings.GetValueOrDefault("TimeZone") == "UTC";
+    private bool checkedChangedTimeZone;
+    private readonly List<string> failures = [];
+    private readonly Dictionary<string,string> identity = [];
+    private readonly HashSet<Guid> identifiers = [];
+
+    internal void Run()
+    {
+        bool pg = Family == DatabaseFamily.PostgreSql;
+        if (pg) Read("SET TIME ZONE 'UTC'");
+        identity["CurrentCatalog"] = Family == DatabaseFamily.Sqlite ? "" : Read(pg ? "SELECT current_database()" : "SELECT database()");
+        identity["CurrentSchema"] = Family == DatabaseFamily.Sqlite ? "" : Read(pg ? "SELECT current_schema" : "SELECT database()");
+        identity["CurrentUser"] = Family == DatabaseFamily.Sqlite ? "" : Read(pg ? "SELECT current_user" : "SELECT current_user()");
+        TemporalSessionCases.Run(Check);
+        if (failures.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, failures));
+    }
+
+    private string Read(string sql)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = sql;
+        return Convert.ToString(command.ExecuteScalar(), CultureInfo.InvariantCulture) ?? "";
+    }
+
+    private string? Refusal(string shape) => (Family, shape) switch
+    {
+        (DatabaseFamily.PostgreSql, "ExtractDateTimeOffset") when !VerifiedUtc => "Extract",
+        (DatabaseFamily.PostgreSql, _) => null,
+        (_, "ExtractDateTimeOffset" or "ExtractSqlOffsetTime") => "Extract",
+        (DatabaseFamily.MariaDb, "OffsetTime" or "CurrentOffsetTime") => "mariadb.type",
+        (_, "OffsetTime" or "CurrentOffsetTime" or "Timezone" or "TimezoneHour" or "TimezoneMinute") => "OffsetTime",
+        (_, "ToCharMask") => "ToChar",
+        (_, "ToDate" or "ToLocalDate" or "ToTimestamp" or "ToLocalDateTime" or "Millisecond") => shape,
+        (DatabaseFamily.Sqlite, "Microsecond") => shape,
+        _ => null
+    };
+
+    private void Check(string id, string shape, bool nullable,
+        Func<TemporalSessionInputs,OrmSession,object?> compiled, Func<TemporalSessionInputs,OrmSession,object?> ordinary)
+    {
+        if (VerifiedUtc && shape != "ExtractDateTimeOffset") return;
+        if (VerifiedUtc && !checkedChangedTimeZone)
+        {
+            checkedChangedTimeZone = true;
+            Read("SET TIME ZONE 'Europe/Paris'");
+            try
+            {
+                var input = new TemporalSessionInputs(false);
+                foreach (var run in new[] { compiled, ordinary })
+                {
+                    try { run(input, session); }
+                    catch (KordaOrmException error) when (error.Code == "KORM-EXEC-001" && error.Operation == "Execute") { continue; }
+                    throw new InvalidDataException("A session declared UTC accepted a changed PostgreSQL time zone.");
+                }
+            }
+            finally { Read("SET TIME ZONE 'UTC'"); }
+        }
+        foreach (bool missing in nullable ? new[] { false, true } : [false])
+        {
+            var v = new TemporalSessionInputs(missing);
+            foreach (var (route, run) in new[] { ("Off", ordinary), ("Auto", compiled) })
+            {
+                string? refusal = Refusal(shape);
+                try
+                {
+                    var before = DateTime.UtcNow.AddSeconds(-2);
+                    object? value = run(v, session);
+                    var after = DateTime.UtcNow.AddSeconds(2);
+                    if (refusal is not null || (missing ? value is not null : !Expected(shape, value, v, before, after)))
+                        throw new InvalidDataException($"Expected {refusal ?? (missing ? "SQL NULL" : shape)}, observed {value} ({value?.GetType().Name}).");
+                }
+                catch (KordaOrmException error) when (refusal is not null && error.Code == "KORM-DIALECT-001" && error.Operation == refusal) { }
+                catch (Exception error)
+                {
+                    string detail = error is KordaOrmException orm ? $"{orm.Code} / {orm.Operation}" : error.GetType().Name;
+                    failures.Add($"{id} {shape} {Family} {route} missing={missing}: {detail}, {error.Message}");
+                }
+            }
+        }
+    }
+
+    private bool Expected(string shape, object? value, TemporalSessionInputs v, DateTime before, DateTime after)
+    {
+        if (identity.TryGetValue(shape, out string? text)) return value is string sessionValue && sessionValue == text;
+        bool SameTime(TimeOnly time) => new[]{before.Date, after.Date}.Any(day => day + time.ToTimeSpan() >= before && day + time.ToTimeSpan() <= after);
+        return shape switch
+        {
+            "DatePart" => Equals(value, "iso_day_of_week"),
+            "ExtractDateTimeOffset" => Numeric(29),
+            "ExtractSqlOffsetTime" => Numeric(13),
+            "Microsecond" => Numeric(Family == DatabaseFamily.PostgreSql ? 3_456_789 : 456_789),
+            "Millisecond" => Numeric(3456),
+            "Timezone" => Numeric(19_800), "TimezoneHour" => Numeric(5), "TimezoneMinute" => Numeric(30),
+            "Instant" or "OffsetDateTime" => value is DateTimeOffset instant && instant == v.Instant,
+            "OffsetTime" => Equals(value, v.Offset),
+            "ToCharMask" => Equals(value, v.DateText), "ToCharPlain" => Equals(value, "2024-02-29"),
+            "ToDate" or "ToLocalDate" => Equals(value, v.Day),
+            "ToTimestamp" or "ToLocalDateTime" => Equals(value, v.Stamp),
+            "CurrentDate" or "CurrentLocalDate" => value is DateOnly d && (d == DateOnly.FromDateTime(before) || d == DateOnly.FromDateTime(after)),
+            "CurrentTime" or "CurrentLocalTime" => value is TimeOnly t && SameTime(t),
+            "CurrentOffsetTime" => value is SqlOffsetTime t && t.OffsetSeconds == 0 && SameTime(new TimeOnly(t.NanosecondsOfDay / 100)),
+            "CurrentInstant" or "CurrentOffsetDateTime" => value is DateTimeOffset z && z.UtcDateTime >= before && z.UtcDateTime <= after,
+            "LocalClock" or "LocalClockSeconds" => value is DateTime stamp && stamp >= before && stamp <= after &&
+                (shape != "LocalClockSeconds" || stamp.Ticks % TimeSpan.TicksPerSecond == 0),
+            "Uuid" => value is Guid g && g != Guid.Empty && identifiers.Add(g),
+            "UuidToBin" => value is byte[] bytes && Convert.ToHexString(bytes) == v.Key.ToString("N").ToUpperInvariant(),
+            _ => throw new ArgumentOutOfRangeException(nameof(shape), shape, null)
+        };
+        bool Numeric(long expected) => value is int i && i == expected || value is long l && l == expected;
+    }
+}

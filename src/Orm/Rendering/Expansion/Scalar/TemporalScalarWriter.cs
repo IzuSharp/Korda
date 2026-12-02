@@ -34,10 +34,16 @@ internal static class TemporalScalarWriter
                 Text("CURRENT_DATE");
                 return true;
             case FunctionId.CurrentLocalTime or FunctionId.CurrentTime:
-                Text(postgres ? "LOCALTIME" : "CURRENT_TIME");
+                Text(postgres ? "LOCALTIME" : sqlite ? "STRFTIME('%H:%M:%S.000000','now')" : "CURRENT_TIME");
                 return true;
             case FunctionId.Now or FunctionId.CurrentTimestamp or FunctionId.CurrentLocalDateTime:
-                Text(postgres ? "LOCALTIMESTAMP" : "CURRENT_TIMESTAMP");
+                Text(family switch
+                {
+                    DatabaseFamily.PostgreSql => "LOCALTIMESTAMP",
+                    DatabaseFamily.Sqlite => "STRFTIME('%Y-%m-%dT%H:%M:%S.000000','now')",
+                    DatabaseFamily.MariaDb => "CAST(CURRENT_TIMESTAMP AS DATETIME)",
+                    _ => "CURRENT_TIMESTAMP"
+                });
                 return true;
             case FunctionId.OffsetTime or FunctionId.CurrentOffsetTime:
                 if (!postgres || writer.Profile.MinimumVersion.Major != 18 || node.ResultType.Facets.Precision > 6)
@@ -56,7 +62,8 @@ internal static class TemporalScalarWriter
                 Text("CAST(TO_TIMESTAMP("); Argument(); Text(", "); Argument(1); Text(") AS TIMESTAMP)");
                 return true;
             case FunctionId.ToChar when node.Arguments.Length == 1:
-                Wrap("CAST(", mysql ? " AS CHAR)" : " AS TEXT)");
+                if (mysql) Wrap("CAST(CAST(", " AS DATE) AS CHAR)");
+                else Wrap("CAST(", " AS TEXT)");
                 return true;
             case FunctionId.ToChar when postgres:
                 Text("TO_CHAR("); Argument(); Text(", "); Argument(1); Text(")");
