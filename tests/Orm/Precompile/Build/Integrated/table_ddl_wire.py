@@ -14,6 +14,8 @@ def verify(root, config, version, env, run):
         from table_ddl_consumer import prepare
         from namespace_type_sources import write as write_objects
         from object_ddl_consumer import prepare as prepare_objects
+        from comment_grant_sources import write as write_comment_grants
+        from comment_grant_consumer import prepare as prepare_comment_grants
         from sequence_sources import write as write_sequences
         from constraint_sources import write as write_constraints
         from implicit_key_sources import write as write_implicit_keys
@@ -53,6 +55,15 @@ def verify(root, config, version, env, run):
     assert len(object_rows) == 2
     prepare_objects(sources, app, sorted({r["group"] for r in object_rows}))
     rows += object_rows
+    grant_rows = []
+    for family, operation in [("D08","model.d08.commenton.GetIsView"),("D09","model.d09.grant.GetWithGrantOption")]:
+        document = json.loads((catalog.parent / (family + ".json")).read_bytes())
+        selected = {r["Id"] for r in document["Signatures"] if r["OperationId"] == operation}
+        assert len(selected) == 1
+        write_comment_grants(sources,family,selected)
+        grant_rows += json.loads((sources / (family.lower() + "-comment-grant-sources.json")).read_bytes())
+    prepare_comment_grants(sources, app, sorted({r["group"] for r in grant_rows}))
+    rows += grant_rows
     for family, operation, arg_type, writer, prepare_suite, manifest in [
         ("D06", "model.d06.createsequence.GetNoCache", None, write_sequences, prepare_sequences, "sequence-sources.json"),
         ("D07", "model.d07.primarykey.GetFields", None, write_constraints, prepare_constraints, "constraint-sources.json"),
@@ -83,6 +94,7 @@ foreach (var limit in new[]{32766,41}) {
     await using var session=OrmSession.Borrow(connection,profile,new SqliteServices(profile,SqliteServices.DefaultCodecs));
     TableDdlConsumer.Run(session,connection,profile.Family,_=>0);
     ObjectDdlConsumer.Run(session,connection,profile.Family);
+    CommentGrantConsumer.Run(session,connection,profile.Family);
     SequenceConsumer.Run(session,connection,profile.Family);
     ConstraintConsumer.Run(session,connection,profile.Family,e=>e is SqliteException l?l.SqliteErrorCode:0);
     ImplicitKeyConsumer.Run(session,connection,profile.Family,e=>e is SqliteException l?l.SqliteErrorCode:0);

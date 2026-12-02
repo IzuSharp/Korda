@@ -10,6 +10,14 @@ internal sealed partial class StructuralSqlOperand
     private bool TryReadDdlDeclaration(IOperation input, out object? value)
     {
         value = null;
+        if (input is IPropertyReferenceOperation { Instance: { } commentSource, Property.GetMethod: { } readText } &&
+            matcher.Match(readText).Binding is { OperationId: "model.d08.comment.text", ReplayRecipeId: "Korda.Orm.SqlComment.get_Text" } textBinding &&
+            Read(commentSource, commentSource.Type!) is SqlComment comment)
+        {
+            recipes.Add(textBinding.ReplayRecipeId!);
+            value = comment.Text;
+            return true;
+        }
         if (input is IPropertyReferenceOperation { Instance: { } owner, Property.GetMethod: { } getter } property &&
             matcher.Match(getter).Binding is { ResultRuleId: "ddl.declaration-member" } member &&
             member.ReplayRecipeId == member.SemanticRecipeId)
@@ -76,6 +84,7 @@ internal sealed partial class StructuralSqlOperand
             "M:Korda.Orm.SqlViewField.#ctor(Korda.Orm.IField)" or "M:Korda.Orm.SqlTableOutput.#ctor(Korda.Orm.SqlName)" or
             "M:Korda.Orm.SqlConstraintReference.#ctor(Korda.Orm.SqlName)" or "M:Korda.Orm.SqlConstraintReference.#ctor(Korda.Orm.SqlConstraint)" or
             "M:Korda.Orm.SqlInlineIndex.#ctor(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index})" or
+            "M:Korda.Orm.RoutineParameterMetadata.#ctor(Korda.Orm.SqlName,Korda.Orm.SqlTypeDescriptor,Korda.Orm.RoutineParameterMode,System.Boolean,System.Boolean)" or
             "M:Korda.Orm.SqlDomainDeclaration.#ctor(Korda.Orm.SqlName,Korda.Orm.SqlTypeDescriptor,Korda.Orm.SqlConstraint[])"))
             return false;
         var arguments = new object?[ctor.Parameters.Length];
@@ -89,6 +98,8 @@ internal sealed partial class StructuralSqlOperand
             (nameof(SqlConstraintReference), [SqlName name]) => new SqlConstraintReference(name),
             (nameof(SqlConstraintReference), [SqlConstraint constraint]) => new SqlConstraintReference(constraint),
             (nameof(SqlInlineIndex), [DdlBuilder<D.Create, D.Index> index]) => new SqlInlineIndex(index),
+            (nameof(RoutineParameterMetadata), [null or SqlName, SqlTypeDescriptor descriptor, RoutineParameterMode mode, bool optional, bool unnamed]) =>
+                new RoutineParameterMetadata((SqlName?)arguments[0], descriptor, mode, optional, unnamed),
             (nameof(SqlDomainDeclaration), [SqlName name, SqlTypeDescriptor or null, SqlConstraint[] checks]) =>
                 new SqlDomainDeclaration(name, (SqlTypeDescriptor?)arguments[1], checks),
             _ => throw new Unproved(creation, "ORMPC004", "A DDL declaration requires closed constructor arguments.")

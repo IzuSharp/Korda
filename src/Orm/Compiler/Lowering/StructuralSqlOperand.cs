@@ -105,6 +105,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             {
                 return type.ToDisplayString() switch
                 {
+                    "Korda.Orm.RoutineParameterMode" when Enum.IsDefined((RoutineParameterMode)number) => (RoutineParameterMode)number,
                     "Korda.Orm.RoutineVolatility" => (RoutineVolatility)number,
                     "Korda.Orm.SqlDatePart" when SameDatePart(type, input) => (SqlDatePart)number,
                     "Korda.Orm.XmlPassingMode" => (XmlPassingMode)number,

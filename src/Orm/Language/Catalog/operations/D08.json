@@ -90,7 +90,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -188,7 +191,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -233,7 +239,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -310,7 +319,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -387,7 +399,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -464,7 +479,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -541,7 +559,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -578,7 +599,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -623,7 +647,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -668,7 +695,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -713,7 +743,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -758,7 +791,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -803,7 +839,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -848,7 +887,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -893,7 +935,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -938,7 +983,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -983,7 +1031,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1035,7 +1086,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1087,7 +1141,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1139,7 +1196,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1191,7 +1251,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1243,7 +1306,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1295,7 +1361,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1347,7 +1416,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1399,7 +1471,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1451,7 +1526,10 @@
         }
       ],
       "Fixtures": [
-        "D08-COMMENT-MODEL"
+        "D08-COMMENT-MODEL",
+        "tests/Orm/Precompile/Corpus/comment_grant_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/comment_grant_consumer.py#prepare"
       ]
     },
     {
@@ -1953,8 +2031,8 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "SQL comment value and structural text."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned CommentImpl exposes the same immutable comment text through $comment() and getComment()."
     },
     {
       "Id": "org.jooq.Comment.getComment.87323399b7ef63222c34380c",
@@ -1972,7 +2050,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "SQL comment value and structural text."
     },
     {
@@ -2006,7 +2084,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.CommentOnIsStep.is.c998985d9b5a8e47d0d57f48",
@@ -2039,7 +2117,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.CommentOnRoutineParametersStep.parameters.54a286b99f52794a25efea38",
@@ -2072,7 +2150,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.CommentOnRoutineParametersStep.parameters.f26525467deda32769228c4a",
@@ -2105,7 +2183,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnColumn.262c44382d0ca5e51bd4a4ca",
@@ -2131,7 +2209,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnColumn.7dca0083e7b30cc5431fe20f",
@@ -2157,7 +2235,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnColumn.95559dcedff9931625d493a5",
@@ -2183,7 +2261,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnMaterializedView.5ee4f70a2f71434c875ac1d1",
@@ -2209,7 +2287,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnMaterializedView.897e87e9f6ac0b2dfd053e23",
@@ -2235,7 +2313,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnMaterializedView.98cf4c2afbb5beb33ade19c9",
@@ -2261,7 +2339,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnTable.5b469ed0b60e4e677d2e36c4",
@@ -2287,7 +2365,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnTable.6d75512feba06dabebc16174",
@@ -2313,7 +2391,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnTable.c4825671b38c272c37f396cb",
@@ -2339,7 +2417,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnView.054b7e5f77c5e2e82864274e",
@@ -2365,7 +2443,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnView.5ba7302019cebcfd2f57f79f",
@@ -2391,7 +2469,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.commentOnView.eefa695decc75ff7ac27cc22",
@@ -2417,7 +2495,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.comment.e581f53d5dc4a649d5adca3f",
@@ -2443,7 +2521,7 @@
           "ReturnType": "Korda.Orm.SqlComment"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnColumn.308485838d2ef80a17d9a217",
@@ -2469,7 +2547,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnColumn.432ab9964124a9175461ea0f",
@@ -2495,7 +2573,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnColumn.920e8821889ce59f4706d3b4",
@@ -2521,7 +2599,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnMaterializedView.295589dd57891e4b54726a01",
@@ -2547,7 +2625,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnMaterializedView.45cb0abeaea18f658dfba48e",
@@ -2573,7 +2651,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnMaterializedView.f45bc69b6ad17a2d993d411d",
@@ -2599,7 +2677,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnTable.26481e3aa00ed9ba0a156f03",
@@ -2625,7 +2703,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnTable.9fbb69035737c5a578db0af3",
@@ -2651,7 +2729,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnTable.a6e598a9aba48f0fb4089eb0",
@@ -2677,7 +2755,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnView.2ad1c70bde6db2f8122c720c",
@@ -2703,7 +2781,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnView.5b62b19f3f834a07ce40226f",
@@ -2729,7 +2807,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.commentOnView.8a75e9a9457e2a223490a957",
@@ -2755,7 +2833,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.CommentOn.$comment.2723f56a01e3a1fdecd28e1f",
@@ -2788,7 +2866,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2815,7 +2893,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SqlComment>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2842,7 +2920,7 @@
           "ReturnType": "Korda.Orm.SqlCommentColumn"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2876,7 +2954,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2903,7 +2981,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2937,7 +3015,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2964,7 +3042,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2998,7 +3076,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3025,7 +3103,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3059,7 +3137,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3086,7 +3164,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SqlCommentObjectType>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3120,7 +3198,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3147,7 +3225,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3181,7 +3259,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3208,7 +3286,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3242,7 +3320,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3269,7 +3347,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -3303,7 +3381,7 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

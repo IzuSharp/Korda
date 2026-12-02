@@ -46,6 +46,8 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/array_declarations.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/xml_declarations.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/table_ddl_sources.py", row_fields], check=True)
+        for family in ("D08", "D09"):
+            subprocess.run([sys.executable, HERE.parent / "Corpus/comment_grant_sources.py", row_fields, family], check=True)
         for script in ("sequence_sources.py", "constraint_sources.py", "implicit_key_sources.py"):
             subprocess.run([sys.executable, HERE.parent / "Corpus" / script, row_fields], check=True)
         for family in ("D02","D03"):
