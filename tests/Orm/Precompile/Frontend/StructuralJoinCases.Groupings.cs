@@ -34,6 +34,8 @@ internal static partial class StructuralJoinCases
                 throw new InvalidDataException("A caller-owned grouping collection lost its dynamic proof boundary under " + policy);
         }
         VerifyCases(compilation, profiles, [
+            Case((left, right) => Sql.Select(Sql.One()).Where(Sql.Exists(GroupingOperations.GroupBy(
+                Sql.Select(Sql.Count()).From(left), new IGroupField[] { left.Column("id", SqlTypes.Int32) })))),
             Case((left, right) => GroupingOperations.GroupBy(Sql.Select(Sql.One()).From(left), new IGroupField[] { left.Column("id", SqlTypes.Int32) })),
             Case((left, right) => GroupingOperations.AddGroupBy(Sql.Select(Sql.One()).From(left), new IGroupField[] { left.Column("id", SqlTypes.Int32) })),
             Case((left, right) => GroupingOperations.GroupByDistinct(Sql.Select(Sql.One()).From(left), new IGroupField[] { left.Column("id", SqlTypes.Int32) })),
