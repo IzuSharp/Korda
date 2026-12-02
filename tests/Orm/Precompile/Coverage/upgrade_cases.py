@@ -39,6 +39,38 @@ def verify_source_boundaries(root, head):
         shutil.copyfile(root / "catalog.json", head / "catalog.json")
 
 
+def verify_unrelated_corpus(root, head, current_operation):
+    # Reset the first comparison and modify a single real SQLite capability.
+    path = Path("profiles/sqlite-3.45.json")
+    shutil.copyfile(root / "operations/A02.json", head / "operations/A02.json")
+    data, _ = source_catalog.read(root / path)
+    capability = next(row for row in data["Entries"] if row["OperationId"] == current_operation["OperationId"])
+    capability["State"] = "Unsupported"
+    capability["ReasonId"] = "fixture-rejection"
+    manifest, _ = source_catalog.read(root / "catalog.json")
+
+    def update(name, payload):
+        (head / name).write_bytes(source_catalog.canonical(payload))
+        name = str(name)
+        next(row for row in manifest["Files"] if row["Path"] == name)["Sha256"] = source_catalog.read(head / name)[1]
+        (head / "catalog.json").write_bytes(source_catalog.canonical(manifest))
+
+    update(path, data)
+    selected = report(root, head)["AffectedCorpus"]
+    assert selected == {"SourceFamilies": ["A02"], "Operations": [{
+        "OperationId": current_operation["OperationId"], "Fixtures": sorted(current_operation["Fixtures"]),
+        "Profiles": ["sqlite-3.45"],
+    }]}
+    shutil.copyfile(root / path, head / path)
+    manifest, _ = source_catalog.read(root / "catalog.json")
+    path = Path("operations/A02.json")
+    data, _ = source_catalog.read(root / path)
+    provenance = next(op for op in data["Operations"] if op["OperationId"] == current_operation["OperationId"])
+    provenance["Upstream"] += " (source attribution only)"
+    update(path, data)
+    assert report(root, head)["AffectedCorpus"] == {"SourceFamilies": ["A02"], "Operations": []}
+
+
 def verify():
     with tempfile.TemporaryDirectory() as folder:
         head = Path(folder) / "head"
@@ -66,6 +98,12 @@ def verify():
             raise ValueError("Upgrade report lost a changed full signature mapping")
         if delta["Changes"]["Capabilities"] or delta["UpstreamFiles"] is not None:
             raise ValueError("Unexpected profile or unaudited upstream change")
+        selected = delta["AffectedCorpus"]
+        assert selected == {"SourceFamilies": ["A02"], "Operations": [{
+            "OperationId": operation["OperationId"], "Fixtures": sorted(operation["Fixtures"]),
+            "Profiles": sorted(source_catalog.RULE_SETS),
+        }]}
+        verify_unrelated_corpus(root, head, operation)
         bindings, _ = source_catalog.read(BINDINGS)
         original = inspect(root)[3]
         value = next(row for row in bindings["Bindings"] if row["OperationId"] == "atom.a02.value")
