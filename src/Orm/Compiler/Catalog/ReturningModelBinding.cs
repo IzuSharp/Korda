@@ -14,6 +14,7 @@ internal static class ReturningModelBinding
             method.RefKinds.Any(kind => kind != "none")) return null;
         return (method.DeclaringType, method.MethodName, method.GenericArity, method.ParameterTypes) switch
         {
+            ("Korda.Orm.DmlOperations", "Returning", 1, ["Korda.Orm.Mutation", "Korda.Orm.TableIdentity`1<!!0>"]) => "identity",
             ("Korda.Orm.DmlOperations", "Returning", 0, ["Korda.Orm.Mutation"]) => "all",
             ("Korda.Orm.DmlOperations", "Returning" or "ReturningResult", 0, ["Korda.Orm.Mutation",
                 "Korda.Orm.IFieldOrAsterisk[]" or "System.Collections.Generic.IEnumerable`1<Korda.Orm.IFieldOrAsterisk>"]) => "fields",
@@ -30,14 +31,14 @@ internal static class ReturningModelBinding
             row.GetProperty("AvailabilityId").ValueKind != JsonValueKind.Null || row.GetProperty("ReceiverRole").GetString() != "Mutation" ||
             row.GetProperty("ResultRuleId").GetString() != "mutation.returning-model")
             throw CatalogValidator.Invalid("Invalid returning model receiver declaration.");
-        string[] kinds = signature.MethodName == "Returning" ? ["delete", "insert", "store", "update"] : ["delete", "insert", "update"];
+        string[] kinds = model == "identity" ? ["insert", "store", "update"] : signature.MethodName == "Returning" ? ["delete", "insert", "store", "update"] : ["delete", "insert", "update"];
         var entries = row.GetProperty("ReceiverOperations").EnumerateArray().ToArray();
         if (entries.Length != kinds.Length) throw CatalogValidator.Invalid("Incomplete returning model receiver declaration.");
         var result = ImmutableArray.CreateBuilder<ReceiverOperation>(kinds.Length);
         foreach (var (entry, kind) in entries.Zip(kinds))
         {
             CatalogValidator.Keys(entry, "ReceiverKind", "OperationId", "AvailabilityId");
-            var operation = model is "all" or "fields" ? $"returning.{kind}.{model}" : $"{kind}.model-{kind}-returning-{model}";
+            var operation = model is "all" or "fields" or "identity" ? $"returning.{kind}.{model}" : $"{kind}.model-{kind}-returning-{model}";
             if (entry.GetProperty("ReceiverKind").GetString() != kind || entry.GetProperty("OperationId").GetString() != operation ||
                 entry.GetProperty("AvailabilityId").GetString() != operation) throw CatalogValidator.Invalid("Incorrect returning model operation or profile cell.");
             result.Add(new(kind, operation, operation));

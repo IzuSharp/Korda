@@ -1,4 +1,6 @@
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -31,7 +33,16 @@ internal sealed partial class StructuralSqlOperand
                 store = true;
                 input = cast.Operand;
             }
-            args[argument.Parameter.Ordinal] = Read(input, argument.Parameter.Type);
+            if (argument.Parameter.Type is INamedTypeSymbol { Name: nameof(TableIdentity<int>), ContainingAssembly.Name: "Korda.Orm.Language" })
+            {
+                var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+                var identity = NameInspectionLiteral.ReadTableIdentity(input, matcher, bindings)
+                    ?? throw new Unproved(input, "ORMPC004", "The identity must be declared by an unchanged physical table.");
+                TableReads.AddRange(input.DescendantsAndSelf().OfType<ILocalReferenceOperation>());
+                recipes.AddRange(bindings.Select(entry => entry.ReplayRecipeId!));
+                args[argument.Parameter.Ordinal] = identity;
+            }
+            else args[argument.Parameter.Ordinal] = Read(input, argument.Parameter.Type);
         }
         object? root = staged ?? args.FirstOrDefault();
         if (!binding.ReceiverOperations.IsEmpty)
@@ -49,6 +60,8 @@ internal sealed partial class StructuralSqlOperand
         {
             (nameof(DmlOperations.Returning), InsertBuilder insert, [Projection<object> p]) => insert.Returning(p),
             (nameof(DmlOperations.Returning), null, [MergeBuilder merge, Projection<object> p]) => merge.Returning(p),
+            (nameof(DmlOperations.Returning), null, [Mutation m, ITableIdentity identity]) =>
+                StructuralFieldDispatch.Visit(identity.Field, new ReturningIdentity(m, identity), call),
             (nameof(DmlOperations.Returning), null, [Mutation m]) => Erase(m.Returning()),
             (nameof(DmlOperations.Returning), null, [Mutation m, IEnumerable<IFieldOrAsterisk> fields]) => Erase(m.Returning(fields)),
             (nameof(DmlOperations.ReturningResult), null, [Mutation m, IEnumerable<IFieldOrAsterisk> fields]) => Erase(m.ReturningResult(fields)),
@@ -62,6 +75,11 @@ internal sealed partial class StructuralSqlOperand
         recipes.Add(binding.ReplayRecipeId!);
         IncludesStructuralQuery = true;
         return true;
+    }
+
+    private sealed record ReturningIdentity(Mutation Command, ITableIdentity Identity) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => Erase(Command.Returning((TableIdentity<T>)Identity));
     }
 
     private static ReturningMutation<object> Erase<T>(ReturningMutation<T> command) =>
