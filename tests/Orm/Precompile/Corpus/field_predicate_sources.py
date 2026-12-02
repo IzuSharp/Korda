@@ -88,6 +88,14 @@ def checked(name, method):
             if target in ("Exists","NotExists") and not duplicate:inner+=".Where(Sql.False())"
             if target in ("Unique","NotUnique") and duplicate:inner+=".UnionAll(Sql.Select(Sql.One()))"
             yield [],f"Sql.{target}({inner})",int(duplicate == (target in ("Exists","NotUnique"))),False
+        if target in ("Exists", "NotExists"):
+            # The original TableLike receiver can also denote a physical table.
+            for present in (True, False):
+                setup = ['var table = Table.Define(Sql.Name("record_bounds"));']
+                inner = "Sql.Select(Sql.One()).From(table)"
+                if not present:
+                    inner += ".Where(Sql.False())"
+                yield setup, f"Sql.{target}({inner})", int(present == (target == "Exists")), False
         return
     if target in ("Any","All"):
         if "Query" in selector: inner=query(2);array=False
