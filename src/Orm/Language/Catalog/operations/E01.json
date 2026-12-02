@@ -14500,7 +14500,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -14563,7 +14566,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -14657,7 +14663,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -14693,7 +14702,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -15703,7 +15715,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -16014,7 +16029,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -16050,7 +16068,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -16546,7 +16567,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -17254,7 +17278,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -17533,7 +17560,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -18750,7 +18780,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     },
     {
@@ -18963,7 +18996,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-TRUNC"
+        "SCALAR-TEMPORAL-TRUNC",
+        "tests/Orm/Precompile/Corpus/numeric_scalar_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_scalars.py#verify"
       ]
     }
   ],
@@ -20622,7 +20658,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.deg.97ed014aad4f2ff668b08a10. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.div.c97c2642ec8ecd599fa712bf",
@@ -29002,7 +29039,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.rad.9960fbeefb461446ef59e145. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.rem.4bc171c587e5f30f546c90bf",
@@ -29618,7 +29656,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.round.92b87253a6d9f75f741862e5. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.round.cc04f4e51126bef5c66dc2d6",
@@ -29674,7 +29713,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.round.6bce832486084858d0d01424. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.sign.79d72550d71effe9eab3b5d1",
@@ -35052,7 +35092,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.deg.97ed014aad4f2ff668b08a10",
@@ -35094,7 +35134,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.e.f5472352e17d8103217d9e32",
@@ -35112,7 +35152,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.exp.18a542ba1c577f4b06b6ce6a",
@@ -35775,7 +35815,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.power.04ed2d7acdeac07635697ce0",
@@ -36041,7 +36081,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rad.9960fbeefb461446ef59e145",
@@ -36083,7 +36123,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rand.ea5e1faafd00cae15208d15d",
@@ -36101,7 +36141,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.root.5cfafa51a3c912dc68c47c46",
@@ -36381,7 +36421,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.round.1c46f5f9dc09f29a4650b5d8",
@@ -36423,7 +36463,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.round.41509fe12525eb848070147a",
@@ -36479,7 +36519,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.round.6bce832486084858d0d01424",
@@ -36535,7 +36575,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.round.92b87253a6d9f75f741862e5",
@@ -36577,7 +36617,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.round.ad4dc881d64c91c9432b6d24",
@@ -36633,7 +36673,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.sign.9774af1ee0df12d7de56148d",
@@ -37239,7 +37279,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.13284d9bd2e1d4b4025547c8",
@@ -37341,7 +37381,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.1555f22d758fd5e382445a96",
@@ -37397,7 +37437,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.15bf1f7f5459e45e2507f392",
@@ -37453,7 +37493,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.f2d0390d910b6837ad646e69. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.5e59b81e4f8a2ab3d6d8d0e4",
@@ -37509,7 +37550,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.c0c300f943bc0da6e7baf22c. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.6e3aef64f64c5c5c6586aabd",
@@ -37551,7 +37593,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.9067c690ba755bcbb8263acb. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.8a39a4dcd3d034bb23f76fc5",
@@ -37607,7 +37650,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.13284d9bd2e1d4b4025547c8. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.8c836ce91ad0c190c7fd1a60",
@@ -37663,7 +37707,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.8f030f83e8a8532fdb6786b3",
@@ -37719,7 +37763,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.9067c690ba755bcbb8263acb",
@@ -37775,7 +37819,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.bd00949e28c9049a05379fb3",
@@ -37831,7 +37875,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.8a39a4dcd3d034bb23f76fc5. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.c0c300f943bc0da6e7baf22c",
@@ -37887,7 +37932,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.13284d9bd2e1d4b4025547c8. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.c6c1e89a58ceae8ab9b14344",
@@ -37943,7 +37989,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.13284d9bd2e1d4b4025547c8. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.eb7561de8a7cad0636d4e217",
@@ -37999,7 +38046,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.c6c1e89a58ceae8ab9b14344. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.f2d0390d910b6837ad646e69",
@@ -38055,7 +38103,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.13284d9bd2e1d4b4025547c8. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.trunc.f3b2235c8f5ad8403dfca8a9",
@@ -38157,7 +38206,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.impl.DSL.trunc.13284d9bd2e1d4b4025547c8. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.impl.DSL.widthBucket.bfb1018877308c0568de5ba9",
@@ -38241,7 +38291,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.widthBucket.f4f4d6cbd323dea348112cfa",
@@ -38325,7 +38375,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.Abs.$value.2ccc0e61c3255b37a69e4165",
@@ -41173,7 +41223,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned CUBRID column modifier has no implementation on the four required database profiles. Both the static site and ordinary query retain the specific capability rejection."
     },
     {
       "Id": "org.jooq.util.cubrid.CUBRIDDSL.incr.076d1d4cf0f4780b829b36b8",
@@ -41215,7 +41266,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned CUBRID column modifier has no implementation on the four required database profiles. Both the static site and ordinary query retain the specific capability rejection."
     }
   ],
   "SourceEntries": [
