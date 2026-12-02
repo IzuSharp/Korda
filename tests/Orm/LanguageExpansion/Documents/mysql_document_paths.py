@@ -2,6 +2,8 @@
 
 import json
 import subprocess
+import tempfile
+from pathlib import Path
 
 
 def verify(client, family, directory, env=None):
@@ -18,7 +20,7 @@ def verify(client, family, directory, env=None):
         "query": ["NULL", "8", "NULL", "NULL"],
         "signed": ["-97", "8", "-91", "NULL"],
     }
-    statements["wrapped"] = ["[1, 3]" if mysql else "[1,3]", "8", "NULL", "NULL"]
+    statements["wrapped"] = ["[1, 3]", "8", "NULL", "NULL"]
     for shape, expected in statements.items():
         selection = (directory / (prefix + "-column-chain-" + shape + ".sql")).read_text()
         fixture = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
@@ -30,7 +32,8 @@ def verify(client, family, directory, env=None):
         executed += 1
     if not mysql:
         executed += verify_maria_column_wrappers(client, directory, env)
-    if not mysql:
+        if int(limit.stdout.strip()) == 65536:
+            executed += verify_maria_column_wrapper_packet(client, directory, env)
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
                "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "
@@ -730,3 +733,39 @@ def verify_maria_column_wrappers(client, directory, env):
     array, = rows(setup + many + selection)
     assert json.loads(array) == [1] * 2050 + [2]
     return 4
+
+def verify_maria_column_wrapper_packet(client, directory, env):
+    # Run on the isolated 64 KiB packet profile. The stored source documents are
+    # larger than the connection packet, including when their selected values fit.
+    packet = 65536
+    selection = (directory / "MariaDb-column-chain-wrapped.sql").read_text()
+    order = " ORDER BY `j`.`id` ASC"
+    assert selection.endswith(order)
+    with tempfile.TemporaryDirectory() as temp:
+        data = Path(temp) / "documents"
+        with data.open("w") as stream:
+            for delta in (-1, 0, 1):
+                stream.write(f'{delta}\t{{"n":[{{"k":"' + "x" * (packet - 7 + delta) + '"},{"k":7}]}\n')
+        file = str(data).replace("'", "''")
+        setup = ("SET group_concat_max_len=4; CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT); "
+                 f"LOAD DATA LOCAL INFILE '{file}' INTO TABLE member_source FIELDS TERMINATED BY 0x09 "
+                 "ESCAPED BY '' LINES TERMINATED BY 0x0A; ")
+        def execute(sql):
+            return subprocess.run([*client, "--local-infile=1", "--database=mysql", "--batch", "--skip-column-names"],
+                                  input=setup + sql, env=env, text=True, capture_output=True)
+        sizes = execute("SELECT @@max_allowed_packet,id,OCTET_LENGTH(payload),"
+                        "OCTET_LENGTH(JSON_VALUE(payload,'$.n[0].k')) FROM member_source ORDER BY id")
+        sizes.check_returncode()
+        assert [r.split("\t") for r in sizes.stdout.splitlines()] == [
+            [str(packet), str(d), str(packet + 17 + d), str(packet - 7 + d)] for d in (-1, 0, 1)]
+        for delta in (-1, 0, 1):
+            selected = selection[:-len(order)] + f" WHERE `j`.`id`={delta}" + order
+            result = execute("SELECT OCTET_LENGTH(q.Value1),JSON_LENGTH(q.Value1),"
+                             "OCTET_LENGTH(JSON_VALUE(q.Value1,'$[0]')),JSON_VALUE(q.Value1,'$[1]') "
+                             f"FROM ({selected}) AS q")
+            if delta > 0:
+                assert result.returncode and "1242 (21000)" in result.stderr, result
+            else:
+                result.check_returncode()
+                assert result.stdout.strip().split("\t") == [str(packet + delta), "2", str(packet - 7 + delta), "7"]
+    return 3

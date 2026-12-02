@@ -68,7 +68,7 @@ internal static class MySqlJsonPathDefaults
         {
             writer.Write(" WHEN " + multiple + " THEN ");
             if (wrapColumn is null) Checked(parent, false, true);
-            else MariaJsonColumnMembers.WriteWrapped(wrapTable!, wrapColumn, memberChain!, present, enclosingBytes, writer);
+            else MariaJsonColumnMembers.WriteWrapped(wrapTable!, wrapColumn, memberChain!, present, enclosingBytes, text, writer);
         }
         writer.Write(" ELSE ");
         if (query)

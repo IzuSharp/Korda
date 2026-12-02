@@ -8,7 +8,7 @@ internal static partial class MariaJsonColumnMembers
     // in the same statement and match the complete original document in the final SELECT.
     // Equal documents on separate rows have the same ordered member stream.
     internal static void WriteWrapped(TableNode table, ColumnNode column, MySqlJsonMemberChain chain,
-        string present, int enclosingBytes, ISqlWriter writer)
+        string present, int enclosingBytes, bool text, ISqlWriter writer)
     {
         string id = "kw";
         string qualifier = ((RenderContext)writer).Scope.Relation(column.Relation).Segments[0];
@@ -44,10 +44,15 @@ internal static partial class MariaJsonColumnMembers
                 "MAX(CASE WHEN MOD(pos,2)=1 THEN raw END)) END AS raw FROM " +
                 previous + " GROUP BY id,pos DIV 2)");
         }
-        writer.Write(" SELECT CONCAT('['," + id + "out.raw,']') FROM " + id + "30 AS " + id +
-            "out WHERE BINARY " + id + "out.original <=> BINARY ");
+        // BINARY expr returns SQL NULL for stored documents larger than the connection
+        // packet budget. CONVERT USING binary compares their full bytes on MariaDB.
+        string array = "CONCAT('['," + id + "out.raw,']')";
+        string serialized = text ? array : "JSON_EXTRACT(" + array + ",'$')";
+        writer.Write(" SELECT CASE WHEN OCTET_LENGTH(" + serialized + ") BETWEEN 1 AND @@max_allowed_packet-" +
+            enclosingBytes.ToString(CultureInfo.InvariantCulture) + " THEN " + array + " END FROM " + id + "30 AS " + id +
+            "out WHERE CONVERT(" + id + "out.original USING binary)=CONVERT(");
         writer.Visit(column, 0);
-        writer.Write(" LIMIT 1),(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS " +
+        writer.Write(" USING binary) LIMIT 1),(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS " +
             id + "overflow WHERE " + present + ">1))");
     }
 }
