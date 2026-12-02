@@ -214,7 +214,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -1064,7 +1064,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -1868,7 +1868,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -2672,7 +2672,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -7219,7 +7219,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -11668,7 +11668,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -16117,7 +16117,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -21079,7 +21079,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -21250,7 +21250,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -23358,7 +23358,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -23402,7 +23402,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -25439,7 +25439,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -25687,7 +25687,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -25731,7 +25731,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
@@ -25799,7 +25799,7 @@
         "Compounds/verify.py",
         "tests/Orm/Precompile/Corpus/cte_queries.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/query_degrees.py#verify"
       ]
     },
     {
