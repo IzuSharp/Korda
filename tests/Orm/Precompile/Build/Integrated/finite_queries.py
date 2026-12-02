@@ -15,9 +15,12 @@ def prepare(app):
 def verify_manifest(manifest):
     for filename, classification in (("FiniteQueries.cs", "Compiled"), ("OrdinaryFiniteQueries.cs", "RuntimeExplicit")):
         sites = [site for site in manifest["sites"] if site["source"]["logicalPath"] == filename]
-        assert len(sites) == 3 and all(site["classification"] == classification and "execution.single" in site["bindingIds"] for site in sites), sites
+        assert len(sites) == 5 and all(site["classification"] == classification for site in sites), sites
+        assert all("execution.single" in site["bindingIds"] for site in sites[:3])
+        assert all("execution.first-or-default" in site["bindingIds"] for site in sites[3:])
         if classification == "Compiled":
-            assert [len({t["variantIndex"] for t in s["templates"]}) for s in sites] == [2,3,4]
+            assert all("select.where" in site["bindingIds"] for site in sites[3:])
+            assert [len({t["variantIndex"] for t in s["templates"]}) for s in sites] == [2, 3, 4, 2, 1]
 
 
 def verify_budgets(root, config, version, env, run):
@@ -33,10 +36,17 @@ def verify_budgets(root, config, version, env, run):
     for setting, limit in (("KordaOrmMaxVariants", 1), ("KordaOrmMaxSqlBytes", 1), ("KordaOrmMaxVariants", 2)):
         run("dotnet", "build", "Probe.csproj", "-c", "Release", "-m:1", f"-p:{setting}={limit}", cwd=app, env=env)
         pointer, = (app / "obj").rglob("KordaOrm/current.json")
-        manifest = json.loads((pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"] / "manifest.json").read_bytes())
+        generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
+        manifest = json.loads((generation / "manifest.json").read_bytes())
         site, = manifest["sites"]
         if limit == 1:
+            assert not manifest["generatedFiles"] and not list(generation.glob("Site_*.g.cs"))
             assert site["missReasons"] == ["ORMPC010"] and not site["templates"], site
             assert any(f"{setting}=1" in d["message"] for d in site["diagnostics"]), site
         else:
-            assert site["classification"] == "Compiled" and {t["variantIndex"] for t in site["templates"]} == {0, 1}, site
+            assert site["classification"] == "Compiled" and {t["variantIndex"] for t in site["templates"]} == {0, 1}
+            helper, = generation.glob("Site_*.g.cs")
+            code = helper.read_text(encoding="utf-8-sig")
+            plans = [line for line in code.splitlines() if "static readonly" in line and "CompiledQuery<Args,int> Plan" in line]
+            assert len(plans) == len(site["templates"]) and all(" = new(" in line for line in plans)
+            assert "GetOrAdd" not in code and ".Dictionary<" not in code and "ConcurrentDictionary<" not in code, site

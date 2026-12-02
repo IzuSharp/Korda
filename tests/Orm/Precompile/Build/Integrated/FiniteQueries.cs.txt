@@ -30,4 +30,14 @@ internal static class FiniteQueries
         if (second()) query = Sql.Select(Sql.Value(no()));
         return query.Single(session());
     }
+
+    internal static int Optional(Func<bool> enabled, Func<int> value, Func<OrmSession> session)
+    {
+        var query = Sql.Select(Sql.One());
+        if (enabled()) query = query.Where(Sql.One().Eq(value()));
+        return query.FirstOrDefault(session());
+    }
+
+    internal static int Overwritten(Func<int> prior, Func<int> next, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.One().Eq(prior())).Where(Sql.Two().Eq(next())).FirstOrDefault(session());
 }

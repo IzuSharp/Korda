@@ -35,12 +35,15 @@ internal static class FiniteQueryEmitter
                 captured = $"{Orm}ParameterCapture.Capture({Orm}SqlTypes.Int32, {RuntimeValuePlanner.SourceExpression(argument)})";
                 replayField = $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in Token)";
             }
-            else if (field.Binding.OperationId == "atom.a02.literal" && field.Invocation.Arguments[0].Value.ConstantValue.Value is int number)
-                replayField = $"{Orm}Sql.Literal({number.ToString(CultureInfo.InvariantCulture)})";
-            else if (field.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")
-                replayField = $"{Orm}Sql.{field.Invocation.TargetMethod.Name}()";
-            else throw RewriteVerifier.Invalid("A finite branch needs a known scalar value.");
-            replay.Add($"{i} => {Orm}Sql.Select({replayField})");
+            else replayField = Literal(field);
+            string query = $"{Orm}Sql.Select({replayField})";
+            if (definition.Filter is { } filter)
+            {
+                captured = $"{Orm}ParameterCapture.Capture({Orm}SqlTypes.Int32, {RuntimeValuePlanner.SourceExpression(filter.Input)})";
+                string condition = $"{Orm}FieldOperations.Eq({Literal(filter.Left)}, {Orm}Compilation.CompiledSqlValues.FromCaptured(in Token))";
+                query = $"{Orm}QueryOperations.Where({query}, {condition})";
+            }
+            replay.Add($"{i} => {query}");
             string path = definition.PreservePath ? $"{source.Region.Local.Use.Identifier.Text}.Path + {definition.PathIncrement}" :
                 definition.PathIncrement.ToString(CultureInfo.InvariantCulture);
             string expression = $"new {owner}.Args({path}, {i}, {captured})";
@@ -57,6 +60,15 @@ internal static class FiniteQueryEmitter
                 internal {{Orm}}Query<int> Replay() => Definition switch { {{alternatives}}, _ => throw new global::System.InvalidOperationException("Unknown finite query definition.") };
             }
             """;
+        static string Literal(ScalarExpressionPlan field)
+        {
+            if (field.Binding.OperationId == "atom.a02.literal" && field.Invocation.Arguments[0].Value.ConstantValue.Value is int number)
+                return $"{Orm}Sql.Literal({number.ToString(CultureInfo.InvariantCulture)})";
+            if (field.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")
+                return $"{Orm}Sql.{field.Invocation.TargetMethod.Name}()";
+            throw RewriteVerifier.Invalid("A finite branch needs a known scalar value.");
+        }
+
         return ([first ?? throw RewriteVerifier.Invalid("A finite query region lost its first definition.")], others.ToImmutable(), helpers);
     }
 }

@@ -51,6 +51,31 @@ internal static class FiniteQueryCases
         var edits = sites.Take(3).Select(site => CompiledSiteEmitter.TryEmit(compilation,site.Plan!,out var emit,out var reason)
             ? emit : throw new InvalidOperationException(reason)).ToArray();
         RewriteVerifier.Apply(compilation, edits);
+        const string filters = """
+            using System; using Korda.Orm; using Korda.Orm.Execution;
+            class Filter {
+                static int Raw(OrmSession session, Func<bool> enabled, Func<int> value) {
+                    var q = Sql.Select(Sql.One()); if (enabled()) q = q.Where(Sql.One().Eq(value())); return q.FirstOrDefault(session);
+                }
+                static int Field(OrmSession session, Func<bool> enabled, Func<int> value) {
+                    var q = Sql.Select(Sql.One()); if (enabled()) q = q.Where(Sql.Two().Eq(Sql.Value(value()))); return q.FirstOrDefault(session);
+                }
+                static int Replaced(OrmSession session, Func<int> prior, Func<int> next) =>
+                    Sql.Select(Sql.One()).Where(Sql.One().Eq(prior())).Where(Sql.Two().Eq(next())).FirstOrDefault(session);
+            }
+            """;
+        var (filteredCompilation, filtersFound) = Analyze(filters, 32);
+        if (filtersFound is not [{ Plan.Variants.Length: 2 }, { Plan.Variants.Length: 2 }, { Plan: { Captures.Length: 2 } replaced }])
+            throw new InvalidOperationException("Optional filters: " + string.Join(" | ", filtersFound.Select(f => f.Diagnostic?.Message ?? "compiled")));
+        foreach (var filter in filtersFound.Take(2).Select(site => site.Plan!))
+            if (filter.Variants is not [{ UsedCaptureOrdinals.IsEmpty: true }, { UsedCaptureOrdinals: [0] }] ||
+                filter.Variants[0].Templates.Values.Any(t => t.Sql.Contains("WHERE", StringComparison.Ordinal)) ||
+                filter.Variants[1].Templates.Values.Any(t => !t.Sql.Contains("WHERE", StringComparison.Ordinal) || t.Parameters.Length != 1))
+                throw new InvalidOperationException("An optional filter leaked across its variant boundary.");
+        if (replaced.Variants.Single().UsedCaptureOrdinals is not [1] || replaced.Variants.Single().Templates.Values.Any(t => t.Parameters.Length != 1))
+            throw new InvalidOperationException("An overwritten filter token reached the final binder.");
+        RewriteVerifier.Apply(filteredCompilation, filtersFound.Select(site => CompiledSiteEmitter.TryEmit(filteredCompilation, site.Plan!, out var emit, out var reason)
+            ? emit : throw new InvalidOperationException(reason)).ToArray());
         foreach (var (arms, budget, fits) in new[] { (32,32,true), (33,32,false), (33,33,true), (4,3,false) })
         {
             var cases = string.Join(" ", Enumerable.Range(1,arms - 1).Select(i => $"case {i}: q=Sql.Select(Sql.Literal({i})); break;"));

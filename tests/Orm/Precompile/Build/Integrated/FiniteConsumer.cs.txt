@@ -25,6 +25,32 @@ internal static class FiniteConsumer
                 catch (FormatException actual) when (ReferenceEquals(actual, failure) && events.SequenceEqual(["selector", "throw"])) { continue; }
                 throw new Exception("The selected query lost its original exception or evaluated the session.");
             }
+            foreach (bool active in new[] { false, true }) foreach (int input in new[] { 1, 7 })
+            {
+                var events = new List<string>();
+                bool Enabled() { events.Add("selector"); return active; }
+                int Value() { events.Add("value"); return active ? input : throw new InvalidOperationException("Unused filter."); }
+                OrmSession Session() { events.Add("session"); return session; }
+                int row = ordinary ? OrdinaryFiniteQueries.Optional(Enabled, Value, Session) : FiniteQueries.Optional(Enabled, Value, Session);
+                if (row != (!active || input == 1 ? 1 : 0) || !events.SequenceEqual(active ? ["selector","value","session"] : ["selector","session"]))
+                    throw new InvalidOperationException("The optional filter changed its rows or conditional snapshot.");
+            }
+            foreach (int final in new[] { 2, -9 })
+            {
+                var events = new List<string>();
+                int Prior() { events.Add("overwritten"); return -4; }
+                int Next() { events.Add("final"); return final; }
+                OrmSession Open() { events.Add("session"); return session; }
+                int row = ordinary ? OrdinaryFiniteQueries.Overwritten(Prior, Next, Open) : FiniteQueries.Overwritten(Prior, Next, Open);
+                if (row != (final == 2 ? 1 : 0) || !events.SequenceEqual(["overwritten", "final", "session"]))
+                    throw new InvalidOperationException("The first predicate influenced the final WHERE or lost its snapshot.");
+                var expected = new FormatException("old WHERE");
+                int Fail() { events.Add("throw"); throw expected; }
+                events.Clear();
+                try { _ = ordinary ? OrdinaryFiniteQueries.Overwritten(Fail, Next, Open) : FiniteQueries.Overwritten(Fail, Next, Open); }
+                catch (FormatException actual) when (ReferenceEquals(actual, expected) && events.SequenceEqual(["throw"])) { continue; }
+                throw new InvalidOperationException("A replaced WHERE was allowed to skip or delay its failure.");
+            }
             foreach (int which in new[] { 7, 4, -100 })
             {
                 var events = new List<string>();

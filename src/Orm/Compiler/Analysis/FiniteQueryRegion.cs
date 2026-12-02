@@ -95,6 +95,10 @@ internal sealed record FiniteQueryRegion(LocalQueryRegion Local, IInvocationOper
                     ISimpleAssignmentOperation { IsRef: false, Target: ILocalReferenceOperation target, Value: IInvocationOperation definition } ||
                 !SymbolEqualityComparer.Default.Equals(target.Local, local.Local)) return null;
             reads.Add(destination);
+            if (definition.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is
+                ILocalReferenceOperation { Syntax: IdentifierNameSyntax receiver } input &&
+                SymbolEqualityComparer.Default.Equals(input.Local, local.Local))
+                reads.Add(receiver);
             return definition;
         }
     }
