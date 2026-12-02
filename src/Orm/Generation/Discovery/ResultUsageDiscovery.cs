@@ -170,14 +170,15 @@ internal static class ResultUsageDiscovery
 
     internal static bool IsSqlArray(ITypeSymbol type)
     {
-        if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var inner] })
-            type = inner;
-        if (type is not INamedTypeSymbol { MetadataName: "SqlArray`1", TypeArguments: [var element] } array ||
+        if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable)
+            type = nullable.TypeArguments[0];
+        if (type is not INamedTypeSymbol { MetadataName: "SqlArray`1", Arity: 1 } array ||
             array.ContainingAssembly.Name != "Korda.Orm.Contracts" ||
             !SymbolEqualityComparer.Default.Equals(array.OriginalDefinition, array.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.SqlArray`1")))
             return false;
-        if (element is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var item] })
-            element = item;
+        var element = array.TypeArguments[0];
+        if (element is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullableElement)
+            element = nullableElement.TypeArguments[0];
         return element.SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_String;
     }
 
