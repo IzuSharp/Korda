@@ -9,8 +9,12 @@ internal static class SqliteFloatingReturnQueries
             .Returning(SqlTypes.NullableFloat64)).Single(session);
 
     internal static double? Value(OrmSession session, long? number, double? fallback) =>
-        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).AbsentOnNull(), Sql.Literal("$[0]"))
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).NullOnNull(), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableFloat64).Default(Sql.Value(fallback, SqlTypes.NullableFloat64)).OnEmpty()).Single(session);
+
+    internal static double? Missing(OrmSession session, double? fallback) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(), Sql.Literal("$[0]")).Returning(SqlTypes.NullableFloat64)
+            .Default(Sql.Value(fallback, SqlTypes.NullableFloat64)).OnEmpty()).Single(session);
 
     internal static double? Query(OrmSession session, long? number, double? fallback) =>
         Sql.Select(Sql.JsonQuery(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).NullOnNull())),

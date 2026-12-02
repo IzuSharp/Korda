@@ -32,7 +32,7 @@ def verify(db, directory):
             check("independent-float-value", (number, fallback), result, ())
             check("independent-float-query", (number, fallback), result if number is not None else fallback, ())
             check("independent-float-wrapped", (number, fallback), fallback, ())
-            check("independent-float-absent", (number, fallback), result if number is not None else fallback, ())
+            check("independent-float-absent", (fallback,), fallback, ())
     check("independent-float-literal", (), 0.5, ())
 
     for shape in ("index", "last", "query-index", "query-last"):

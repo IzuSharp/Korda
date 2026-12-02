@@ -293,8 +293,8 @@ internal static class SqliteJsonPathCases
         Emit("independent-float-query", floatingQuery.DefaultOnError(fallbackReal), integerInput, fallbackReal);
         Emit("independent-float-wrapped", floatingQuery.WithUnconditionalWrapper().DefaultOnError(fallbackReal),
             integerInput, fallbackReal);
-        Emit("independent-float-absent", Sql.JsonValue(Sql.JsonArray(integerInput).AbsentOnNull(), Sql.Literal("$[0]"))
-            .Returning(SqlTypes.NullableFloat64).Default(fallbackReal).OnEmpty(), integerInput, fallbackReal);
+        Emit("independent-float-absent", Sql.JsonValue(Sql.JsonArray(), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64).Default(fallbackReal).OnEmpty(), fallbackReal);
         Emit("independent-float-literal", Sql.JsonValue(Sql.JsonArray(Sql.Literal(0.5)), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableFloat64));
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");

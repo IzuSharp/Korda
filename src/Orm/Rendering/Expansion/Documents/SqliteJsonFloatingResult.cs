@@ -4,6 +4,10 @@ internal static class SqliteJsonFloatingResult
 {
     internal static bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
+        // An empty array has no numeric input to convert. A strict subscript
+        // signals ON ERROR and an ordinary subscript follows ON EMPTY.
+        if (document is JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null, Arguments.IsEmpty: true } &&
+            steps is [{ Kind: '[' or '*' }]) return true;
         var item = SqliteJsonFixedInput.Select(document, steps);
         if (item is null) return false;
         if (SqlSemanticBuilder.RelationalFieldType(item)?.Id.Value is "int16" or "int32" or "int64")
