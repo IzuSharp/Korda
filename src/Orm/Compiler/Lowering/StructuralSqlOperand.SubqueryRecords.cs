@@ -7,6 +7,8 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
+    internal IInvocationOperation? CapturedRecordLower { get; init; }
+
     private object ReadRecordSubquery(IInvocationOperation call, MethodBinding binding)
     {
         var method = call.TargetMethod;
@@ -14,8 +16,10 @@ internal sealed partial class StructuralSqlOperand
         if (call.Instance is { } receiver && Read(receiver, receiver.Type!) is ISubqueryRange range && call.Arguments is [var upper])
         {
             if (!KnownRecordElement(upper.Value, range.Descriptor)) throw ComparisonFailure(upper);
-            CapturedSlots = [new(0, upper, range.Descriptor, StructuralInputType.StagedUpper) { ConvertedCarrier = carrier }];
-            return range.Finish(range.Parameter(0), call);
+            int ordinal = CapturedRecordLower is null ? 0 : CapturedSlots.Length;
+            var slot = new StructuralInputSlot(ordinal, upper, range.Descriptor, StructuralInputType.StagedUpper) { ConvertedCarrier = carrier };
+            CapturedSlots = CapturedRecordLower is null ? [slot] : CapturedSlots.Add(slot);
+            return range.Finish(range.Parameter(ordinal), call);
         }
 
         var subject = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
