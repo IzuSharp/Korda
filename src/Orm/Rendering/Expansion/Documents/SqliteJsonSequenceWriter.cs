@@ -4,15 +4,15 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonSequenceWriter
 {
-    internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqliteJsonSubscripts.Range>? Ranges = null);
+    internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqlJsonSubscripts.Range>? Ranges = null);
 
     // SQL/JSON lax member access unwraps one array level. Numeric access wraps a
     // non-array as a singleton. An explicit wildcard consumes one array level.
     internal static List<Step>? Parse(string path)
     {
-        var trimmed = SqliteJsonSubscripts.TrimStart(path.AsSpan()).TrimEnd(" \t\r\n".AsSpan());
+        var trimmed = SqlJsonSubscripts.TrimStart(path.AsSpan()).TrimEnd(" \t\r\n".AsSpan());
         if (trimmed.StartsWith("lax", StringComparison.OrdinalIgnoreCase))
-            trimmed = SqliteJsonSubscripts.TrimStart(trimmed[3..]);
+            trimmed = SqlJsonSubscripts.TrimStart(trimmed[3..]);
         path = trimmed.ToString();
         if (path.Length == 0 || path[0] != '$') return null;
         var steps = new List<Step>();
@@ -46,7 +46,7 @@ internal static class SqliteJsonSequenceWriter
                 }
                 if (SingleTargetJsonPath.Normalize("$" + path[start..i], DatabaseFamily.Sqlite) is { } direct)
                     steps.Add(new('[', direct));
-                else if (SqliteJsonSubscripts.Parse(contents) is { } ranges)
+                else if (SqlJsonSubscripts.Parse(contents) is { } ranges)
                     steps.Add(new('r', "", ranges));
                 else return null;
                 continue;

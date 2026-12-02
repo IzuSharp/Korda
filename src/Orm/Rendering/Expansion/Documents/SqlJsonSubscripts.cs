@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Korda.Orm;
 
-internal static class SqliteJsonSubscripts
+internal static class SqlJsonSubscripts
 {
     internal readonly record struct Bound(bool FromLast, int Offset);
     internal readonly record struct Range(Bound First, Bound Last);

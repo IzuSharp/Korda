@@ -3,7 +3,8 @@ namespace Korda.Orm;
 // JSON_TABLE reads a fixed path once. A terminal lax [*] additionally exposes array elements.
 internal static class MySqlJsonPathDefaults
 {
-    internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes)
+    internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes,
+        IReadOnlyList<SqlJsonSubscripts.Range>? ranges = null)
     {
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
@@ -58,7 +59,8 @@ internal static class MySqlJsonPathDefaults
         if (text) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
         writer.Write(" FROM JSON_TABLE(");
         if (mysql) writer.Write("CAST(");
-        writer.Visit(document, 0);
+        if (ranges is null) writer.Visit(document, 0);
+        else MySqlJsonSubscriptWriter.Write(document, ranges, writer);
         if (mysql) writer.Write(" AS JSON)");
         writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
             "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
