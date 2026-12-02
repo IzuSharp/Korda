@@ -28,7 +28,7 @@ internal static class StructuralInputPlanner
             sample = new(size, sizeMethod);
         }
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured-value" or "array.captured" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "relation.record-column" or "relation.record-values" or "relation.array-values" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured-value" or "array.captured" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         if (binding.ResultRuleId is "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" &&
             (matcher.Match(root.TargetMethod).Binding?.OperationId != "select.projection" ||
                 root.Arguments is not [var projection] || !ReferenceEquals(projection.Value, call))) return null;
@@ -40,7 +40,9 @@ internal static class StructuralInputPlanner
             if (reader.Read(root, root.Type!) is not Query<object> query || !reader.IncludesStructuralQuery ||
                 reader.CapturedSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
             bool sampling = binding.ResultRuleId is "relation.captured-sample" or "relation.captured-seed";
-            if (!sampling && reader.TableReads.Count != 0) return null;
+            if (!sampling && reader.TableReads.Count != 0 &&
+                (binding.ResultRuleId != "relation.record-column" || call.Instance is not ILocalReferenceOperation retained ||
+                 reader.TableReads.Any(read => !SymbolEqualityComparer.Default.Equals(read.Local, retained.Local)))) return null;
             if (sampling)
             {
                 // The receiver runs in its original source position on a hit. It owns any relation IDs
@@ -51,9 +53,9 @@ internal static class StructuralInputPlanner
                 var receiverReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
                 if (receiverReader.Read(subject, subject.Type!) is not TableLike || receiverIds.Used != ids.Used) return null;
             }
-            else if (binding.ResultRuleId == "relation.captured-series")
+            else if (binding.ResultRuleId is "relation.captured-series" or "relation.array-values" or "relation.record-values")
             {
-                // GenerateSeries allocates its relation only after all bounds have been captured.
+                // Each relation is allocated once, after all raw operands have been frozen.
                 if (ids.Used != 1) return null;
             }
             else if (binding.ResultRuleId == "document.table-input")
@@ -104,7 +106,7 @@ internal sealed partial class ScalarExpressionPlanner
         var operation = RuntimeValuePlanner.Describe(source.Call, source.Method, model, token);
         var raw = source.Method.ParameterRoles.Where(r => StructuralInputQuery.IsRaw(r.Role)).Select(r => r.ParameterOrdinal).ToHashSet();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        if (source.Method.ResultRuleId is "relation.captured-seed" or "array.captured-value" && source.Call.Instance is { Type: { } receiverType } receiver &&
+        if (source.Method.ResultRuleId is "relation.record-column" or "relation.captured-seed" or "array.captured-value" && source.Call.Instance is { Type: { } receiverType } receiver &&
             receiver.Syntax is ExpressionSyntax expression)
         {
             int index = Steps.Count;
@@ -115,7 +117,7 @@ internal sealed partial class ScalarExpressionPlanner
         foreach (var argument in source.Arguments)
         {
             var kind = !raw.Contains(argument.Parameter!.Ordinal) ? EvaluationInputKind.Barrier :
-                source.Method.ResultRuleId is "atom.frozen-value" or "comparison.fixed-tokens" ? EvaluationInputKind.ExistingCapture : EvaluationInputKind.RawValue;
+                source.Method.ResultRuleId is "atom.frozen-value" or "relation.record-values" or "comparison.fixed-tokens" ? EvaluationInputKind.ExistingCapture : EvaluationInputKind.RawValue;
             inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
         }
         // Each fresh sequence is a single C# operand. Its elements are snapshotted
@@ -132,9 +134,13 @@ internal sealed partial class ScalarExpressionPlanner
             int index = Captures.Count, step = Steps.Count;
             Steps.Add(new(step, EvaluationStepKind.Capture, source.Call.Syntax.Span, [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], carrier));
             var descriptor = Metadata(carrier, model.Compilation, slot.Descriptor);
-            var closedCapture = source.NavigationCells.IsDefault ? capture.Construct(carrier) :
-                capture.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
-            Captures.Add(new(index, carrier, descriptor, slot.Argument.Value, operation, slot.Argument.Parameter!.Ordinal,
+            var captureMethod = source.Method.ResultRuleId is "relation.record-column" or "relation.record-values"
+                ? model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlReplay")!.GetMembers(source.Method.ResultRuleId == "relation.record-column" ? "ReadRetainedRecordInput" : "ReadRecordTableCell").OfType<IMethodSymbol>().Single()
+                : capture;
+            var closedCapture = source.NavigationCells.IsDefault ? captureMethod.Construct(carrier) :
+                captureMethod.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
+            Captures.Add(new(index, carrier, descriptor, source.Method.ResultRuleId == "relation.record-column" ? source.Call.Instance! : slot.Argument.Value, operation,
+                source.Method.ResultRuleId == "relation.record-column" ? -1 : slot.Argument.Parameter!.Ordinal,
                 closedCapture, null, step, result.Count));
             result.Add(new(result.Count, index, carrier, descriptor));
             steps.Add(step);

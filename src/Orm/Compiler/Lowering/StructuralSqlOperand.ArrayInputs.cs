@@ -7,6 +7,43 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
+    private bool TryReadArrayRelation(IOperation source, out object? value)
+    {
+        value = null;
+        if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not
+            { ResultRuleId: "relation.array-values" or "relation.array-field" } binding ||
+            binding.SemanticRecipeId != binding.ReplayRecipeId || binding.ReplayRecipeId != "Korda.Orm.Sql." + call.TargetMethod.Name)
+            return false;
+        var descriptor = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+        var elements = call.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+        if (binding.ResultRuleId == "relation.array-field")
+        {
+            if (Read(descriptor.Value, descriptor.Parameter!.Type) is not StructuralArrayType array)
+                throw UnprovedInput(descriptor);
+            value = array.Unnest(Read(elements.Value, elements.Parameter!.Type), call);
+        }
+        else
+        {
+            if (!ReferenceEquals(call, CapturedCall) ||
+                Read(descriptor.Value, descriptor.Parameter!.Type) is not SqlTypeDescriptor element)
+                throw UnprovedInput(descriptor);
+            var array = StructuralArrayType.Create(element, call);
+            var count = FixedArrayLength(elements);
+            var fields = new IField[count];
+            var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>(count);
+            for (int i = 0; i < count; i++)
+            {
+                fields[i] = array.Parameter(false, i);
+                slots.Add(new(i, elements, element, StructuralInputType.DeclaredType, i));
+            }
+            CapturedSlots = slots.MoveToImmutable();
+            value = array.Unnest(fields, call);
+        }
+        recipes.Add(binding.ReplayRecipeId);
+        IncludesStructuralQuery = true;
+        return true;
+    }
+
     private bool TryReadArrayInputs(IOperation input, out object? result)
     {
         result = null;

@@ -158,6 +158,10 @@ if (suite is "all" or "semantics" or "select-models")
     StructuralJoinCases.VerifySelections(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "routines")
     RoutineMetadataCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "record-values")
+    RelationColumnCases.VerifyRecords(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "relation-columns")
+    RelationColumnCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "function-outputs")
     TableFunctionOutputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "typed-atoms") StructuralDdlCases.VerifyTypedAtoms(compilation.RemoveAllSyntaxTrees(), profiles);

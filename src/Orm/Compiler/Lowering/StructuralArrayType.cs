@@ -12,6 +12,7 @@ internal abstract class StructuralArrayType
     internal abstract IField Parameter(bool wholeArray, int ordinal);
     internal abstract IField NamedParameter(SlotId id, string name);
     internal abstract StructuralQuantifiedArray Quantify(IInvocationOperation call, object? input);
+    internal abstract TableFunction Unnest(object? source, IOperation at);
     internal abstract object Apply(IInvocationOperation call, object?[] values);
 
     internal static StructuralArrayType Create(SqlTypeDescriptor type, IOperation at)
@@ -50,6 +51,13 @@ internal abstract class StructuralArrayType
 
         internal override StructuralQuantifiedArray Quantify(IInvocationOperation call, object? input) =>
             StructuralQuantifiedArray.Create(call, type, input);
+
+        internal override TableFunction Unnest(object? source, IOperation at) => source switch
+        {
+            Field<SqlArray<T>> field => Sql.Unnest(type, field),
+            IField[] fields when fields.All(f => f is Field<T>) => Sql.Unnest(type, Sql.Array(type, fields.Cast<Field<T>>().ToArray())),
+            _ => throw Unknown(at)
+        };
 
         internal override object Apply(IInvocationOperation call, object?[] values)
         {

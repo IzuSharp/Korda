@@ -9,6 +9,7 @@ internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Binary,
 
 internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argument, SqlTypeDescriptor Descriptor, StructuralInputType TypeSource, int? ElementIndex = null)
 {
+    internal int? RecordColumn { get; init; }
     internal string? PairMember { get; init; }
     internal ITypeSymbol? ConvertedCarrier { get; init; }
 
@@ -48,7 +49,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     internal IArgumentOperation? Declaration => Method.ResultRuleId switch
     {
         "subquery.captured-comparison" when Call.TargetMethod.IsExtensionMethod => Arguments.Single(a => a.Parameter!.Ordinal == 0),
-        "array.captured" or "comparison.captured" or "comparison.captured-array" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
+        "relation.array-values" or "array.captured" or "comparison.captured" or "comparison.captured-array" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
         "document.table-input" or "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
         _ => null
     };
