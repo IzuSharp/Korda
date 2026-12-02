@@ -257,6 +257,10 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     }
     reference_steps = [f"d07.constraint-foreign-key-references-step{degree}.references" for degree in range(1, 23)]
     row_model_routes = {
+        "M:Korda.Orm.AggregateModel.GetAggregateFields``1(Korda.Orm.Field{``0})":
+            ("model.e07.getAggregateFields", "window.closed", ["model.e10.getAggregateFields", "model.n01.multisetagg.read-fields"]),
+        "M:Korda.Orm.AggregateModel.WithAggregateFields``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{Korda.Orm.IField})":
+            ("model.e07.withAggregateFields", "window.closed", ["model.e10.withAggregateFields", "model.n01.multisetagg.replace-fields"]),
         "M:Korda.Orm.ExtendedRowOperations.GetRow``1(Korda.Orm.Field{``0})":
             ("model.n01.multisetagg.read-row", "row.component-list", ["model.n01.rowasfield.read-row"]),
         "M:Korda.Orm.ExtendedRowOperations.GetNullTestRow(Korda.Orm.Condition)":

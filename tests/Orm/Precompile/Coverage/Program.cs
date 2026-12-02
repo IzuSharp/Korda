@@ -276,6 +276,12 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(converseRows.ToJso
 converse.AsObject().Remove("SourceAliases");
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(converseRows.ToJsonString())), "a shared comparison converse must account for both scalar and row receivers");
 
+var collectionFields = rows.Single(row => (string?)row!["DocumentationId"] ==
+    "M:Korda.Orm.AggregateModel.GetAggregateFields``1(Korda.Orm.Field{``0})")!.DeepClone();
+var collectionRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(collectionFields) };
+collectionFields["SourceAliases"]![1] = "model.n01.multisetagg.replace-fields";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(collectionRows.ToJsonString())), "an aggregate field getter cannot replace a collection's fields");
+
 var recordOrigin = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlTableRecord`1.get_Table")!.DeepClone();
 var originRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(recordOrigin) };
 recordOrigin["SourceAliases"]![0] = "model.n04.udtrecord.read-udt";

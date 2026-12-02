@@ -472605,7 +472605,11 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.AggregateModel.GetAggregateFields",
-      "AvailabilityId": "model.e07.getAggregateFields"
+      "AvailabilityId": "model.e07.getAggregateFields",
+      "SourceAliases": [
+        "model.e10.getAggregateFields",
+        "model.n01.multisetagg.read-fields"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -472674,7 +472678,11 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.AggregateModel.WithAggregateFields",
-      "AvailabilityId": "model.e07.withAggregateFields"
+      "AvailabilityId": "model.e07.withAggregateFields",
+      "SourceAliases": [
+        "model.e10.withAggregateFields",
+        "model.n01.multisetagg.replace-fields"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
