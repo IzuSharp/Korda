@@ -1,12 +1,38 @@
 using System.Collections.Immutable;
 using Korda.Orm;
+using System.Text;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Text;
 
 internal static partial class StructuralJoinCases
 {
     internal static void VerifySelections(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        const string source = """
+            using System.Collections.Generic;
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            class SelectInputs
+            {
+                int Hint(string hint, OrmSession s) => Sql.SelectOne().Hint(PostgreSqlProfile.Create(), hint).First(s);
+                int Option(string option, OrmSession s) => Sql.SelectOne().Option(PostgreSqlProfile.Create(), option).First(s);
+                int Fields(IEnumerable<ISelectFieldOrAsterisk> fields, OrmSession s) =>
+                    SelectListOperations.WithSelect(Sql.Select(fields), Sql.SelectOne().Projection).First(s);
+            }
+            """;
+        var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("CallerSelectInputs.cs"));
+        var catalog = MethodBindingCatalog.Core;
+        foreach (var policy in new[] { SqlPrecompilePolicy.Auto, SqlPrecompilePolicy.Require })
+        {
+            var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
+                Convert.ToHexStringLower(text.GetChecksum().AsSpan()), policy, profiles, catalog.Bindings, catalog.Matches, default);
+            if (sites.Length != 3 || sites.Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC004"))
+                throw new InvalidDataException("A runtime hint, option or user field enumerable was accepted as a fixed projection.");
+        }
         StructuralDdlCases.VerifySelectInto(basis, profiles);
         VerifyCases(basis, profiles, [
             Case((left, right) => Sql.SelectOne()),
