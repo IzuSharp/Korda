@@ -8,6 +8,11 @@ namespace Korda.Orm.Compiler.Model;
 internal sealed record PostgresDeclarationRecipe(string Member, string OperationId, string AvailabilityId,
     string CodecId, ScalarValueType ValueType)
 {
+    internal string ReceiverKind => ExtensionName is null ? Member : "Qualified" + Member;
+    internal static IEnumerable<ReceiverOperation> QualifiedExtensions => Closed
+        .Where(recipe => recipe.Member is nameof(AdvancedTypeCatalog.Citext) or nameof(AdvancedTypeCatalog.Hstore) or nameof(AdvancedTypeCatalog.Ltree))
+        .Select(recipe => new ReceiverOperation("Qualified" + recipe.Member, recipe.OperationId, "default"));
+    internal SqlName? ExtensionName { get; init; }
     internal SqlName? DomainName { get; init; }
     internal SqlName? EnumName { get; init; }
     internal bool UsesPortableCarrier { get; init; }
@@ -47,6 +52,14 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         var route = domain ? RegisteredDomain : RegisteredEnum;
         return new(route.ReceiverKind, route.OperationId, route.AvailabilityId, domain ? "domain.base" : "enum.labels", scalar)
             { DomainName = domain ? name : null, EnumName = domain ? null : name, UsesPortableCarrier = true };
+    }
+
+    internal PostgresDeclarationRecipe QualifiedExtension(SqlName name, SqlNullability nullability)
+    {
+        string wire = name.Segments[1];
+        var type = ValueType.Descriptor with { Id = SqlSemanticBuilder.QualifiedTypeId("pg." + wire, name), Nullability = nullability };
+        return this with { CodecId = "postgresql.qualified." + wire + ".v1", AvailabilityId = "default", ExtensionName = name,
+            UsesPortableCarrier = true, ValueType = ValueType with { Descriptor = type } };
     }
 
     internal static readonly PostgresDeclarationRecipe[] Closed =

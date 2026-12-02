@@ -87,6 +87,11 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     {
         if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var value] })
             type = value;
+        if (descriptor.Id.Value.StartsWith("pg.citext|", StringComparison.Ordinal) || descriptor.Id.Value.StartsWith("pg.ltree|", StringComparison.Ordinal))
+            return type.SpecialType == SpecialType.System_String;
+        if (descriptor.Id.Value.StartsWith("pg.hstore|", StringComparison.Ordinal))
+            return type is INamedTypeSymbol { Name: "ImmutableDictionary", TypeArguments: [{ SpecialType: SpecialType.System_String }, { SpecialType: SpecialType.System_String }] }
+                && type.ContainingAssembly.Name == "System.Collections.Immutable";
         return type.TypeKind == TypeKind.Enum && descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal) ||
             type is INamedTypeSymbol { TypeKind: TypeKind.Struct or TypeKind.Enum } && descriptor.Id.Value.StartsWith("pg.domain|", StringComparison.Ordinal);
     }

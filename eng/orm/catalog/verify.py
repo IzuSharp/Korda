@@ -213,6 +213,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     ]
     declared_receivers.append({"ReceiverKind": "Domain", "OperationId": "pg-type.domain", "AvailabilityId": "registered.domain.base"})
     declared_receivers.append({"ReceiverKind": "Enum", "OperationId": "pg-type.enum", "AvailabilityId": "registered.enum.labels"})
+    declared_receivers.extend({"ReceiverKind": "Qualified" + family, "OperationId": "pg-type." + family.lower(), "AvailabilityId": "default"}
+                              for family in ("Citext", "Hstore", "Ltree"))
     partial = {}
     builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"

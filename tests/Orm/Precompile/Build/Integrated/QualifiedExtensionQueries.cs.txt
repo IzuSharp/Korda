@@ -1,0 +1,30 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class QualifiedExtensions
+{
+    internal static string Text(string value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<string>(PostgresTypeFamily.Citext, Sql.Name("orm_ext", "citext"),
+            "postgresql.qualified.citext.v1", text => text).Value(value)).Single(session);
+
+    internal static string Path(string value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<string>(PostgresTypeFamily.Ltree, Sql.Name("orm_ext", "ltree"),
+            "postgresql.qualified.ltree.v1", text => text).Value(value)).Single(session);
+
+    internal static ImmutableDictionary<string,string?> Entries(ImmutableDictionary<string,string?> value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<ImmutableDictionary<string,string?>>(PostgresTypeFamily.Hstore, Sql.Name("orm_ext", "hstore"),
+            "postgresql.qualified.hstore.v1", entries => entries).Value(value)).Single(session);
+
+    internal static string? OptionalText(string? value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<string?>(PostgresTypeFamily.Citext, Sql.Name("orm_ext", "citext"),
+            "postgresql.qualified.citext.v1", text => text, SqlNullability.Nullable).Value(value)).Single(session);
+
+    internal static string? OptionalPath(string? value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<string?>(PostgresTypeFamily.Ltree, Sql.Name("orm_ext", "ltree"),
+            "postgresql.qualified.ltree.v1", text => text, SqlNullability.Nullable).Value(value)).Single(session);
+
+    internal static ImmutableDictionary<string,string?>? OptionalEntries(ImmutableDictionary<string,string?>? value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<ImmutableDictionary<string,string?>?>(PostgresTypeFamily.Hstore, Sql.Name("orm_ext", "hstore"),
+            "postgresql.qualified.hstore.v1", entries => entries, SqlNullability.Nullable).Value(value)).Single(session);
+}

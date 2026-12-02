@@ -1,0 +1,107 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.PostgreSql;
+using Npgsql;
+
+internal static class QualifiedExtensionConsumer
+{
+    internal static async Task Verify(string connectionString)
+    {
+        using var source = new NpgsqlSlimDataSourceBuilder(connectionString).EnableLTree().EnableExtraConversions().Build();
+        using var db = source.OpenConnection();
+        using var command = db.CreateCommand();
+        command.CommandText = """
+            CREATE SCHEMA orm_ext;
+            CREATE SCHEMA shadow;
+            CREATE EXTENSION citext WITH SCHEMA orm_ext;
+            CREATE EXTENSION ltree WITH SCHEMA orm_ext;
+            CREATE EXTENSION hstore WITH SCHEMA orm_ext;
+            CREATE DOMAIN shadow.citext AS text;
+            CREATE DOMAIN shadow.ltree AS text;
+            CREATE DOMAIN shadow.hstore AS text;
+            SET search_path TO shadow,pg_catalog;
+            """;
+        command.ExecuteNonQuery();
+        db.ReloadTypes();
+        command.CommandText = """
+            SELECT count(*) FROM pg_type t
+            JOIN pg_namespace n ON n.oid = t.typnamespace
+            JOIN pg_depend d ON d.classid = 'pg_type'::regclass AND d.objid = t.oid AND d.deptype = 'e'
+            JOIN pg_extension e ON e.oid = d.refobjid AND e.extname = t.typname
+            WHERE n.nspname = 'orm_ext' AND t.typname IN ('citext','ltree','hstore')
+            """;
+        if ((long)command.ExecuteScalar()! != 3) throw new InvalidDataException("The real extensions were not installed at the declared schema.");
+        var ci = Sql.PostgresType<string>(PostgresTypeFamily.Citext, Sql.Name("orm_ext","citext"), "postgresql.qualified.citext.v1", x => x);
+        var path = Sql.PostgresType<string>(PostgresTypeFamily.Ltree, Sql.Name("orm_ext","ltree"), "postgresql.qualified.ltree.v1", x => x);
+        var bag = Sql.PostgresType<ImmutableDictionary<string,string?>>(PostgresTypeFamily.Hstore, Sql.Name("orm_ext","hstore"), "postgresql.qualified.hstore.v1", x => x);
+        var wrongName = Sql.PostgresType<string>(PostgresTypeFamily.Citext, Sql.Name("orm_ext","other"), ci.CodecId, x => x);
+        var wrongCodec = Sql.PostgresType<string>(PostgresTypeFamily.Citext, ci.Name, "application.unknown-codec", x => x);
+        Refused(() => new ProviderCodecCatalogBuilder().AddPostgreSqlExtension(wrongName), "KORM-TYPE-001");
+        Refused(() => new ProviderCodecCatalogBuilder().AddPostgreSqlExtension(wrongCodec), "KORM-TYPE-001");
+        var profile = PostgreSqlProfile.Create();
+        var dictionary = ImmutableDictionary<string,string?>.Empty.Add("Key", null).Add("key", "l'île");
+        await using (var missing = OrmSession.Borrow(db, profile, new PostgreSqlServices(profile, PostgreSqlServices.DefaultCodecs)))
+        {
+            Refused(() => QualifiedExtensions.Text("Case", missing), "KORM-BIND-005");
+            Refused(() => QualifiedExtensions.Path("Root.Child", missing), "KORM-BIND-005");
+            Refused(() => QualifiedExtensions.Entries(dictionary, missing), "KORM-BIND-005");
+        }
+        var catalog = new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs).AddPostgreSqlExtension(ci)
+            .AddPostgreSqlExtension(path).AddPostgreSqlExtension(bag).Build();
+        var services = new PostgreSqlServices(profile, catalog);
+        await using var session = OrmSession.Borrow(db, profile, services);
+        foreach (bool ordinary in new[] { true, false })
+        {
+            var text = ordinary ? OrdinaryQualifiedExtensions.Text("MiXeD", session) : QualifiedExtensions.Text("MiXeD", session);
+            var tree = ordinary ? OrdinaryQualifiedExtensions.Path("Root.Child", session) : QualifiedExtensions.Path("Root.Child", session);
+            var values = ordinary ? OrdinaryQualifiedExtensions.Entries(dictionary, session) : QualifiedExtensions.Entries(dictionary, session);
+            var empty = ordinary ? OrdinaryQualifiedExtensions.OptionalEntries(dictionary.Clear(), session) : QualifiedExtensions.OptionalEntries(dictionary.Clear(), session);
+            var nullText = ordinary ? OrdinaryQualifiedExtensions.OptionalText(null, session) : QualifiedExtensions.OptionalText(null, session);
+            var nullTree = ordinary ? OrdinaryQualifiedExtensions.OptionalPath(null, session) : QualifiedExtensions.OptionalPath(null, session);
+            var nullBag = ordinary ? OrdinaryQualifiedExtensions.OptionalEntries(null, session) : QualifiedExtensions.OptionalEntries(null, session);
+            if (text != "MiXeD" || tree != "Root.Child" || values.Count != 2 || values["Key"] != null || values["key"] != "l'île" ||
+                empty?.IsEmpty != true || nullText != null || nullTree != null || nullBag != null)
+                throw new InvalidDataException("A qualified PostgreSQL extension changed the case, path, hstore entries or nullability.");
+        }
+        command.CommandText = """SELECT 'MiXeD'::orm_ext.citext, 'A.B'::orm_ext.ltree, '"Key" => NULL'::orm_ext.hstore""";
+        using (var raw = command.ExecuteReader())
+        {
+            if (!raw.Read() || services.BindRawReader<string>(raw, 0, new(0, "Text", typeof(string), false))(raw, 0) != "MiXeD" ||
+                services.BindRawReader<string>(raw, 1, new(1, "Path", typeof(string), false))(raw, 1) != "A.B" ||
+                services.BindRawDynamicReader(raw, 2)(raw, 2) is not DynamicCell<ImmutableDictionary<string,string?>> cell ||
+                !cell.Value.TryGetValue("Key", out var entry) || entry != null)
+                throw new InvalidDataException("Raw typed or dynamic reads did not use the registered qualified extension.");
+        }
+        command.CommandText = "SELECT 'fake'::shadow.citext, 'Root'::shadow.ltree, 'key'::shadow.hstore";
+        using (var wrong = command.ExecuteReader())
+        {
+            if (!wrong.Read()) throw new InvalidDataException("Expected the shadow-domain row.");
+            Refused(() => services.BindReader<string>(ci.Type.Descriptor,ci.CodecId)(wrong, 0), "KORM-MAP-002");
+            Refused(() => services.BindReader<string>(path.Type.Descriptor,path.CodecId)(wrong, 1), "KORM-MAP-002");
+            Refused(() => services.BindReader<ImmutableDictionary<string,string?>>(bag.Type.Descriptor,bag.CodecId)(wrong, 2), "KORM-MAP-002");
+        }
+        command.CommandText = "ALTER EXTENSION citext SET SCHEMA public";
+        command.ExecuteNonQuery();
+        db.ReloadTypes();
+        var relocated = Sql.PostgresType<string>(PostgresTypeFamily.Citext, Sql.Name("public","citext"), ci.CodecId, x => x);
+        var inherited = new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs).AddPostgreSqlExtension(relocated).Build();
+        var fresh = new ProviderCodecCatalogBuilder().AddPostgreSqlExtension(relocated).Build();
+        command.CommandText = "SELECT 'PublicCase'::public.citext";
+        using var moved = command.ExecuteReader();
+        if (!moved.Read()) throw new InvalidDataException("Expected the relocated extension.");
+        foreach (var basis in new[] { inherited, fresh })
+        {
+            var registered = new PostgreSqlServices(profile, basis);
+            if (registered.BindReader<string>(relocated.Type.Descriptor, relocated.CodecId)(moved, 0) != "PublicCase")
+                throw new InvalidDataException("Relocating the explicitly registered extension changed its result.");
+        }
+    }
+
+    private static void Refused<T>(Func<T> action, string code)
+    {
+        try { _ = action(); }
+        catch (KordaOrmException error) when (error.Code == code) { return; }
+        throw new InvalidDataException($"Expected {code} from the extension codec.");
+    }
+}

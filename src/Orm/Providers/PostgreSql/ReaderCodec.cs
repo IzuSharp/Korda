@@ -13,14 +13,14 @@ namespace Korda.Orm.PostgreSql;
 internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[] storageNames,
     Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null,
     Func<DbDataReader,int,TStore>? read = null, Func<NpgsqlParameter>? createOutput = null, string wireSchema = "pg_catalog",
-    bool nativeEnum = false)
+    bool nativeEnum = false, bool qualifiedExtension = false)
     : IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
 {
     public void ValidateType(SqlTypeDescriptor type)
     {
         if (id == "interval-day-second" && type.Facets.Precision is < 0 or > 6)
             throw new KordaOrmException("KORM-DIALECT-001", "Bind", "PostgreSQL day-to-second intervals support precision 0 through 6.");
-        if (nativeEnum && type.Facets != new TypeFacets()) throw Diagnostics.Conflict();
+        if ((nativeEnum || qualifiedExtension) && type.Facets != new TypeFacets()) throw Diagnostics.Conflict();
         if (id is ("int8" or "uint8" or "uint16" or "uint32" or "decimal-integer") && type.Facets != new TypeFacets())
             throw Diagnostics.Conflict();
         if (type.Id.Value != id || type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T)) ||
@@ -75,7 +75,7 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         if (target.Parameters is not NpgsqlParameterCollection) throw OrmSession.Incompatible();
         parameter.ParameterName = occurrence.Name;
         parameter.Direction = direction;
-        if (wireSchema == "pg_catalog" && !nativeEnum)
+        if (wireSchema == "pg_catalog" && !nativeEnum && !qualifiedExtension)
             parameter.NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType;
         else
             parameter.DataTypeName = wireSchema + "." + storageNames[0];
@@ -116,7 +116,7 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         if (wire.Namespace != wireSchema || !storageNames.Contains(wire.InternalName, StringComparer.Ordinal))
             throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
         if (nativeEnum ? wire is not Npgsql.PostgresTypes.PostgresEnumType :
-            wireSchema != "pg_catalog" && wire is not Npgsql.PostgresTypes.PostgresBaseType)
+            (qualifiedExtension || wireSchema != "pg_catalog") && wire is not Npgsql.PostgresTypes.PostgresBaseType)
             throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
         if (id is ("int8" or "uint8" or "uint16" or "uint32" or "decimal-integer") &&
             (pg.GetDataTypeOID(ordinal) != wire.OID || pg.GetFieldType(ordinal) == typeof(string)))
