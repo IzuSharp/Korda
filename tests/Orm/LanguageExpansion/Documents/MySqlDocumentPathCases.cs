@@ -108,6 +108,9 @@ internal static class MySqlDocumentPathCases
             var arrayPath = Sql.Literal("$.items[*]", SqlTypes.Text);
             var arrayQuery = Sql.JsonQuery(input, arrayPath).Returning(SqlTypes.NullableText);
             var arrayScalar = Sql.JsonValue(input, arrayPath).Returning(SqlTypes.NullableText);
+            var unscoped = Table.Define(Sql.Name("j")).Column("fallback", SqlTypes.NullableText);
+            Reject(arrayScalar.DefaultOnError(unscoped), "document.json-table-path.default-scope");
+            Reject(arrayQuery.DefaultOnEmpty(Sql.UpperNullable(unscoped)), "document.json-table-path.default-scope");
             foreach (var (label, field) in new[] { ("plain", arrayQuery.WithoutWrapper()),
                 ("conditional", arrayQuery.WithConditionalWrapper()), ("wrapped", arrayQuery.WithUnconditionalWrapper()), ("scalar", arrayScalar) })
                 Emit("sequence-" + label, field.DefaultOnEmpty(Sql.Literal("empty", SqlTypes.NullableText))

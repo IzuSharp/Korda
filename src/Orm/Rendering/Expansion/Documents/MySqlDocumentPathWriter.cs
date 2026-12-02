@@ -128,18 +128,18 @@ internal static class MySqlDocumentPathWriter
         writer.Write(" END");
     }
 
-    internal static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer, int enclosingBytes)
+    internal static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer, int enclosingBytes, string alias = "f")
     {
         if (outcome.Policy != DocumentOnOutcome.Value) { writer.Write("NULL"); return; }
         // The fallback is bound and checked inside its CASE arm only. A non-null JSON null
         // and an SQL NULL (no JSON_TABLE row) retain different values.
         writer.Write("(SELECT ");
-        CheckedJson("f", false, mysql, writer, enclosingBytes);
+        CheckedJson(alias, false, mysql, writer, enclosingBytes);
         writer.Write(" FROM JSON_TABLE(");
         if (mysql) writer.Write("CAST(");
         writer.Visit(outcome.DefaultValue!, 0);
         if (mysql) writer.Write(" AS JSON)");
-        writer.Write(", '$' COLUMNS(present INT EXISTS PATH '$', v JSON PATH '$')) AS f)");
+        writer.Write(", '$' COLUMNS(present INT EXISTS PATH '$', v JSON PATH '$')) AS " + alias + ")");
     }
 
     private static string Outcome(DocumentOutcome value, bool query, SqlProfile profile) => value.Policy switch
