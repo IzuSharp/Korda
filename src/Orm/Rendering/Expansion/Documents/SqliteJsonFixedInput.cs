@@ -25,7 +25,7 @@ internal static class SqliteJsonFixedInput
 
     // An unselected sibling still runs while SQLite builds the document. Only
     // skip the per-row evaluation check for a tree made entirely of fixed inputs.
-    private static bool FixedDocument(SqlNode node) => node switch
+    internal static bool FixedDocument(SqlNode node) => node switch
     {
         LiteralNode or ParameterNode => true,
         JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj =>

@@ -26,7 +26,7 @@ internal static class SqliteJsonPathWriter
             throw Reject("path", "The SQL/JSON path requires a non-null text operand.");
         var pathNode = path as LiteralNode;
         var boundPath = path as ParameterNode;
-        bool rowPath = pathNode is null && boundPath is null && CanEvaluatePath(path);
+        bool rowPath = pathNode is null && boundPath is null && CanEvaluateScalarInput(path);
         bool dynamicPath = boundPath is not null || rowPath;
         bool strict = false;
         IReadOnlyList<SqliteJsonSequenceWriter.Step> steps = [];
@@ -42,13 +42,9 @@ internal static class SqliteJsonPathWriter
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
-        // An uncorrelated SQLite scalar subquery can be reused across outer rows. A
-        // column in a scalar routine argument keeps even a volatile call correlated.
-        // Other inputs require a proof that reuse is unobservable.
-        bool column = false;
-        bool correlatedRoutine = document is NamedFunctionNode && RoutineInput(document, ref column) && column;
-        // Typed constructor proofs also verify every sibling in the fixed tree.
-        if (temporal is null && !floating && !correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
+        // A changing scalar requires a proven outer row. A fixed constructor
+        // or repeatable scalar can be reused across rows without changing it.
+        if (temporal is null && !floating && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
@@ -197,12 +193,11 @@ internal static class SqliteJsonPathWriter
         END
         """;
 
-    private static bool CanEvaluatePath(SqlNode path)
+    private static bool CanEvaluateScalarInput(SqlNode input)
     {
         bool outerColumn = false;
-        // The derived SELECT evaluates a correlated path once per outer row. A
-        // shareable scalar can also be evaluated once when it has no outer columns.
-        return ScalarInput(path) && (outerColumn || SqlSemanticBuilder.Effects(path).CanDuplicate);
+        return ScalarInput(input) && (outerColumn || SqliteJsonFixedInput.FixedDocument(input) ||
+            SqlSemanticBuilder.Effects(input).CanDuplicate);
 
         bool ScalarInput(SqlNode operand)
         {
@@ -211,24 +206,14 @@ internal static class SqliteJsonPathWriter
             {
                 LiteralNode or ParameterNode => true,
                 CastNode cast => ScalarInput(cast.Value),
+                JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
+                    json.Arguments.All(ScalarInput) && json.Members.All(member => ScalarInput(member.Key!) && ScalarInput(member.Value)),
                 FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar &&
                     call.Arguments.All(ScalarInput),
                 NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(ScalarInput),
                 _ => false
             };
         }
-    }
-
-    // A scalar routine consumes all of its arguments. An outer column anywhere in that
-    // routine chain keeps the scalar subquery correlated even if the outer values repeat.
-    private static bool RoutineInput(SqlNode value, ref bool column)
-    {
-        if (value is ColumnNode) { column = true; return true; }
-        if (value is LiteralNode or ParameterNode) return true;
-        if (value is not NamedFunctionNode { Category: FunctionCategory.Scalar } call) return false;
-        foreach (var argument in call.Arguments)
-            if (!RoutineInput(argument, ref column)) return false;
-        return true;
     }
 
     // CASE/COALESCE are lazy for scalar values. An aggregate or window expression

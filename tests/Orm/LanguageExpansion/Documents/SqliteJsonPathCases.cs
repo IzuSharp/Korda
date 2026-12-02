@@ -286,6 +286,22 @@ internal static class SqliteJsonPathCases
             Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), stamp), Sql.JsonEntry(Sql.Literal("other"), Tick("unused", stamp))),
             Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        var constructed = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(Sql.Literal(7))));
+        var paths = new[] { ("present", "$.n[0]"), ("missing", "$.absent"), ("error", "strict $.absent") };
+        foreach (var (state, literal) in paths)
+        {
+            var itemPath = Sql.Literal(literal);
+            foreach (var (name, field) in new[] { ("value", Sql.JsonValue(constructed, itemPath)), ("query", Sql.JsonQuery(constructed, itemPath)) })
+            {
+                string label = "independent-constructor-" + name + "-" + state;
+                Emit(label + "-null-empty", field.NullOnEmpty());
+                Emit(label + "-error-empty", field.ErrorOnEmpty());
+                Emit(label + "-null-error", field.NullOnError());
+                Emit(label + "-error-error", field.ErrorOnError());
+            }
+        }
+        Emit("constructor-observed", Sql.JsonValue(Sql.JsonArray(input), Sql.Literal("$[0]")).NullOnError(), doc);
+        Reject(Sql.JsonValue(Sql.JsonArray(Tick("tick_doc", doc)), path).NullOnEmpty(), "evaluation");
         var integerInput = Sql.Value(Sql.Param("float_source", SqlTypes.NullableInt64));
         var fallbackReal = Sql.Value(Sql.Param("float_default", SqlTypes.NullableFloat64));
         var numericDocument = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(integerInput).NullOnNull()));

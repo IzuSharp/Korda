@@ -25,6 +25,20 @@ def verify(db, directory):
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
+    for receiver in ("value", "query"):
+        for state in ("present", "missing", "error"):
+            for policy in ("null-empty", "error-empty", "null-error", "error-error"):
+                name = f"independent-constructor-{receiver}-{state}-{policy}"
+                if (state,policy) in (("missing","error-empty"),("error","error-error")):
+                    try:
+                        db.execute(sql(name)).fetchone()
+                    except sqlite3.OperationalError as error:
+                        assert "malformed JSON" in str(error), (name,error)
+                    else:
+                        raise AssertionError(name)
+                else:
+                    check(name, (), "7" if state == "present" else None, ())
+    check("constructor-observed", ("7",), "7")
     for number in (0, 1, -1, 9007199254740993, -(2**63), 2**63-1, None):
         # A REAL fallback of 0 or 1 must remain distinct from the null/error markers.
         for fallback in (None, 0.0, -0.0, 1.0, -0.25, 1.0000000000000002, float("-inf"), float("inf")):
