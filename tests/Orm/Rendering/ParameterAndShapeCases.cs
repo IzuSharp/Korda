@@ -7,6 +7,7 @@ internal static class ParameterAndShapeCases
         var pg = RenderProfiles.For(DatabaseFamily.PostgreSql);
         CaptureOrder(pg);
         PortableShape(pg);
+        CatalogueProvenance(pg);
         Correlation(pg);
         Frame(pg);
         FinalListShape();
@@ -58,6 +59,20 @@ internal static class ParameterAndShapeCases
         var portablePlan = SqlRenderer.Render(portableQuery, profile);
         Expect(portablePlan.Id == runtimePlan.Id && portablePlan.Parameters is [{ Type.RuntimeClrType: null }] &&
             portablePlan.Sql == runtimePlan.Sql, "Rendering a metadata-only descriptor");
+    }
+
+    private static void CatalogueProvenance(SqlProfile profile)
+    {
+        var query = Sql.Select(Sql.One());
+        var layout = new TemplateLayout([], [], profile, []);
+        var snapshot = ExpansionCatalog.Describe(profile);
+        TemplateId Identity(DialectCapabilitySet rules) => TemplateFingerprint.Fluent(
+            query.Node, query.Node, profile, rules, layout, query.Projection.Shape, null);
+        var fingerprint = Identity(snapshot);
+        Expect(fingerprint == Identity(snapshot with { CatalogHash = new string('a', 64) }),
+            "An unrelated catalogue row must not change the selected query's identity.");
+        Expect(fingerprint != Identity(snapshot with { RulesVersion = snapshot.RulesVersion + ".next" }),
+            "The rendering rules version remains part of the selected semantics.");
     }
 
     private static void Correlation(SqlProfile profile)
