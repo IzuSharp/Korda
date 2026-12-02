@@ -3,15 +3,15 @@ using Korda.Orm.Execution;
 
 internal sealed class NumericFieldSourceConsumer(OrmSession session, DatabaseFamily family)
 {
-    internal void Check(string source, string operation, bool fixedPoint, bool leftNullable, bool rightNullable,
+    internal void Check(string source, string operation, bool fixedPoint, bool leftNullable, bool rightNullable, bool negateInt64,
         Func<OrmSession,decimal?,decimal?,object?> compiled, Func<OrmSession,decimal?,decimal?,object?> ordinary)
     {
-        decimal left = fixedPoint ? -12.75m : -12m;
+        decimal left = fixedPoint ? -12.75m : operation == "IntegerDivide" ? -13m : -12m;
         decimal right = fixedPoint ? 1.5m : 2m;
         decimal expected = operation switch
         {
             "Add" => left + right, "Subtract" => left - right, "Multiply" => left * right,
-            "Divide" => left / right, "Negate" => -left, "UnaryPlus" => left,
+            "Divide" => left / right, "IntegerDivide" => decimal.Truncate(left / right), "Negate" => -left, "UnaryPlus" => left,
             _ => throw new ArgumentException(operation)
         };
         foreach (var read in new[] { ordinary, compiled })
@@ -21,6 +21,15 @@ internal sealed class NumericFieldSourceConsumer(OrmSession session, DatabaseFam
                 try { read(session, left, right); }
                 catch (KordaOrmException error) when (error.Code == "KORM-TYPE-004" && error.Operation == "Sqlite.Decimal") { continue; }
                 throw new InvalidDataException($"{source} accepted SQLite decimal arithmetic.");
+            }
+            if (negateInt64 && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                try
+                {
+                    read(session, long.MinValue, null);
+                    throw new InvalidDataException($"{source} accepted signed BIGINT negation overflow.");
+                }
+                catch (System.Data.Common.DbException error) when (error.SqlState == "22003") { }
             }
             object? result = read(session, left, right);
             if (result is null || Convert.ToDecimal(result) != expected ||

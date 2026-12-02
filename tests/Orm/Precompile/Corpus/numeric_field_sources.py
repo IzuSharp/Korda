@@ -47,7 +47,7 @@ def write(directory, sqlite_only=False):
         expr = owner + "." + fn + "(" + ", ".join(v[0] for v in args) + ")"
         fixed = args[0][2] == "decimal"
         definition = f"    internal static object? {name}(OrmSession s, decimal? left, decimal? right) => Sql.Select({expr}).Single(s);"
-        flags = (fixed, args[0][1], len(args) > 1 and args[1][1])
+        flags = (fixed, args[0][1], len(args) > 1 and args[1][1], fn == "Negate" and args[0][2] == "long")
         call = f'        check("{name}", "{fn}", ' + ", ".join(str(b).lower() for b in flags) + f", {group}.{name}, Ordinary{group}.{name});"
         groups[group].append((name, fixed, definition, call))
         manifest.append(dict(group=group, method=name, source=sources[0], sources=sources, symbol=symbol, operation=op, fixed=fixed))
@@ -62,7 +62,7 @@ def write(directory, sqlite_only=False):
         lines = ["#nullable enable", "using System;", "using Korda.Orm;", "using Korda.Orm.Execution;",
                  f"internal static class {group}", "{", *primary, "}", '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare the ordinary numeric expression.")]',
                  f"internal static class Ordinary{group}", "{", *ordinary, "}", f"internal static class {group}Controls", "{",
-                 "    internal static void Run(Action<string,string,bool,bool,bool,Func<OrmSession,decimal?,decimal?,object?>,Func<OrmSession,decimal?,decimal?,object?>> check)",
+                 "    internal static void Run(Action<string,string,bool,bool,bool,bool,Func<OrmSession,decimal?,decimal?,object?>,Func<OrmSession,decimal?,decimal?,object?>> check)",
                  "    {", *[v[-1] for v in entries], "    }", "}"]
         (directory/(group+".cs")).write_text("\n".join(lines)+"\n")
     (directory/"numeric-field-sources.json").write_text(json.dumps(manifest, indent=2)+"\n")
