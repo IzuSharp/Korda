@@ -76,6 +76,28 @@ internal sealed class SeekDeclarationConsumer(DbConnection connection, OrmSessio
         }
     }
 
+    internal void CheckOrder(string source, int width, string rule,
+        Func<OrmSession, List<int>> compiled, Func<OrmSession, List<int>> ordinary)
+    {
+        foreach (var execute in new[] { ordinary, compiled })
+        {
+            var result = execute(session);
+            if (!result.Order().SequenceEqual(rows.Keys.Order())) throw new InvalidDataException(source + " changed the input rows.");
+            for (int i = 1; i < result.Count; i++)
+            {
+                int left = result[i - 1], right = result[i];
+                int order = rule switch
+                {
+                    "Id" => left.CompareTo(right),
+                    "KeyThenId" => rows[left][0] == rows[right][0] ? left.CompareTo(right) : rows[left][0].CompareTo(rows[right][0]),
+                    "Keys" => Compare(rows[left], rows[right], width),
+                    _ => throw new InvalidDataException(rule)
+                };
+                if (order > 0) throw new InvalidDataException($"{source} reversed rows {left} and {right} at position {i}.");
+            }
+        }
+    }
+
     private static int Compare(int[] left, int[] right, int width)
     {
         for (int i = 0; i < width; i++)

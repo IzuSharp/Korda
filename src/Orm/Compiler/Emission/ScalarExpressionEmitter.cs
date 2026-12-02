@@ -204,7 +204,7 @@ internal sealed partial class ScalarExpressionEmitter
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
         if (node.ConstantValue is RetainedOrderedQuery ordered)
-            return EmitRetainedOperand(node, ordered.Reads, method.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), type, "field.OrderedSource.Replay()");
+            return EmitRetainedOperand(node, ordered.Reads, method.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), type, root ? "field.Replay()" : "field.OrderedSource.Replay()");
         if (node.ConstantValue is RetainedRecordSource tableRecord) return EmitTableRecord(node, tableRecord, syntax, function, type);
         if (node.Collector is { } collector) return EmitCollector(node, collector, syntax, function, type);
         var declaration = node.Declaration;

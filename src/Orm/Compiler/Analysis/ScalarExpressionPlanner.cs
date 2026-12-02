@@ -50,8 +50,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
-        if (id == "query.order" && call.Parent?.Parent is IInvocationOperation cursor &&
-            cursor.Parent?.Parent?.Syntax == site.Root.Syntax && NameInspectionLiteral.ReadOrderedQuery(call, matcher) is { } ordered)
+        if (id == "query.order" && (call.Parent?.Parent?.Syntax == site.Root.Syntax ||
+            call.Parent?.Parent is IInvocationOperation cursor && QueryOrderProof.Cursor(cursor.TargetMethod) && cursor.Parent?.Parent?.Syntax == site.Root.Syntax) &&
+            NameInspectionLiteral.ReadOrderedQuery(call, matcher) is { } ordered)
         {
             foreach (var read in ordered.Reads.OrderBy(r => r.Syntax.SpanStart))
                 Steps.Add(new(Steps.Count, EvaluationStepKind.SchemaBarrier, read.Syntax.Span, [], read.Type));

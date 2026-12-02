@@ -18,7 +18,11 @@ def verify(root, config, version, env, run):
         controls = Path(filename).stem + "Controls"
         if "internal static DynamicRecord[] NavigationValues" in (app / filename).read_text():
             calls.append(f"{controls}.NavigationValues = navigationValues;")
-        check = "ordered.Check" if filename.startswith("Seek") else "Check"
+        check = "Check"
+        if filename.startswith("Seek"):
+            check = "ordered.Check"
+        elif filename.startswith("PhysicalOrder"):
+            check = "ordered.CheckOrder"
         calls.append(f"{controls}.Run({check});")
     degree_calls = "\n".join(calls)
     project = app / "Seek.csproj"
