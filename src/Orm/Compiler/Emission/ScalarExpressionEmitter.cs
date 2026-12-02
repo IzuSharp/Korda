@@ -48,7 +48,8 @@ internal sealed partial class ScalarExpressionEmitter
         if (root.ConstantValue is ScopedTableRowQuery scoped)
             result = emitter.EmitScopedQuery(root, scoped);
         else if (site.DtoProjection is { OutputFields.Length: 1 } retained && root.Operands is [{ Operands: [var item] }] &&
-            (item.ConstantValue ?? (item.Operands is [var field] ? field.ConstantValue : null)) is RetainedTableBag bag)
+            (item.ConstantValue as RetainedTableBag ??
+                (item.Operands is [{ ConstantValue: RetainedTableBag wrapped }] ? wrapped : null)) is { } bag)
             result = emitter.EmitRetainedTableBag(retained, root, bag);
         else if (site.DtoProjection is { IsFlat: true } dto)
             result = emitter.EmitProjection(dto, root);
