@@ -32,6 +32,12 @@ internal static class SqliteJsonPathCases
         var errorText = Sql.Value(Sql.Param("error_text", SqlTypes.NullableText));
         Emit("text-defaults", text.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
             doc, emptyText, errorText);
+        var serialized = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText);
+        Emit("serialized-defaults", serialized.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
+            doc, emptyText, errorText);
+        Emit("serialized-error-empty", serialized.ErrorOnEmpty().NullOnError(), doc);
+        Emit("serialized-error-error", serialized.NullOnEmpty().ErrorOnError(), doc);
+        Emit("serialized-wrapped", serialized.WithUnconditionalWrapper(), doc);
         Emit("text-error-empty", text.ErrorOnEmpty().NullOnError(), doc);
         Emit("text-error-error", text.NullOnEmpty().ErrorOnError(), doc);
         Emit("conditional", query.WithConditionalWrapper(), doc);
@@ -60,7 +66,7 @@ internal static class SqliteJsonPathCases
         foreach (var invalid in new[] { "$.items[*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
-        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText), "returning");
+        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableInt32), "returning");
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
             Reject(Sql.JsonValue(input, Sql.Literal(invalid, SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonValue(input, path).Returning(Sql.JsonType), "returning");
@@ -74,6 +80,7 @@ internal static class SqliteJsonPathCases
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
             if (caps.Require(id, "sqlite.json-path.single-target.nullable-json").State != SqlCapabilityState.Emulated ||
+                id != "document.json-value" && caps.Require(id, "sqlite.json-query.single-target.nullable-text").State != SqlCapabilityState.Emulated ||
                 id != "document.json-query" && caps.Require(id, "sqlite.json-value.single-target.nullable-text").State != SqlCapabilityState.Emulated)
                 throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
         }

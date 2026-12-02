@@ -38,6 +38,13 @@ internal static class MySqlDocumentPathCases
                     Outside(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32), "document.json-table-path.version");
             }
             Emit("query", query.WithoutWrapper().NullOnEmpty().ErrorOnError());
+            var serialized = query.Returning(SqlTypes.NullableText);
+            Emit("serialized", serialized.WithoutWrapper().NullOnEmpty().ErrorOnError());
+            Emit("serialized-wrapped", serialized.WithUnconditionalWrapper().WithJsonOnEmpty(JsonPathOutcome.EmptyObject).NullOnError());
+            Emit("serialized-error-empty", serialized.ErrorOnEmpty().NullOnError());
+            foreach (string option in new[] { "json-query", "returning", "error-on-empty", "error-on-error", "null-on-empty", "null-on-error" })
+                if (caps.Require("document." + option, "json-query.singular-path.serialized-text").State != SqlCapabilityState.Emulated)
+                    throw new InvalidOperationException("Missing nullable SQL text result for " + option);
             Emit("quoted-member", Sql.JsonQuery(input, Sql.Literal("$.\"o'clock.🍑\"", SqlTypes.Text)).NullOnEmpty());
             var escaped = Sql.Literal("$.\"a\\\"b\".\"slash\\\\key\"[1]", SqlTypes.Text);
             Emit("escaped-members", Sql.JsonQuery(input, escaped).NullOnEmpty());
@@ -84,7 +91,7 @@ internal static class MySqlDocumentPathCases
             Emit("query-error", query.ErrorOnEmpty().NullOnError());
             Reject(Sql.JsonQuery(input, Sql.Value("$.n", SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-parameter");
             Reject(Sql.JsonQuery(input, Sql.Literal("$[*]", SqlTypes.Text)).WithConditionalWrapper(), "document.json-table-path.path-cardinality");
-            Reject(query.Returning(SqlTypes.NullableText), "document.json-table-path.returning");
+            Reject(query.Returning(SqlTypes.NullableInt32), "document.json-table-path.returning");
             var scalar = Sql.JsonValue(input, path);
             Emit("scalar", scalar.NullOnEmpty().NullOnError());
             Emit("scalar-error", scalar.ErrorOnError());

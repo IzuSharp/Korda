@@ -43,18 +43,22 @@ def verify(client, family, directory, env=None):
         executed += 1
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
-    for case in ("query", "conditional", "wrapped"):
+    for case in ("query", "conditional", "wrapped", "serialized", "serialized-wrapped"):
         for document in (None, {}, {"n": None}, {"n": True}, {"n": "é"}, {"n": [1, 2]}, {"n": {"nested": 5}}):
             result = execute(case, document)
             assert result.returncode == 0, (case, document, result.stderr)
             text = result.stdout.rstrip("\n")
-            if document is None or document == {} and case != "wrapped":
+            if document is None or document == {} and case not in ("wrapped", "serialized-wrapped"):
                 assert text == "NULL", (case, document, text)
             else:
-                expected = {} if document == {} else ([document["n"]] if case == "wrapped" else document["n"])
+                expected = {} if document == {} else ([document["n"]] if case in ("wrapped", "serialized-wrapped") else document["n"])
                 value = json.loads(text)
                 assert type(value) is type(expected) and value == expected, (case, document, text, expected)
 
+    text_meta = execute("serialized", {"n": "é"}, metadata=True)
+    assert text_meta.returncode == 0 and any(kind in text_meta.stdout.lower() for kind in ("char", "text")), text_meta
+    error_empty = execute("serialized-error-empty", {})
+    assert error_empty.returncode != 0 and "error" in error_empty.stderr.lower(), (family, error_empty)
     quoted = execute("quoted-member", {"o'clock.🍑": "preserved"})
     assert quoted.returncode == 0 and json.loads(quoted.stdout) == "preserved", (quoted.stdout, quoted.stderr)
     escaped = execute("escaped-members", {'a"b': {"slash\\key": [1, {"v": 7}]}})
