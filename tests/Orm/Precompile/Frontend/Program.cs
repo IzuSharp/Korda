@@ -88,6 +88,7 @@ if (suite is "all" or "binding")
     MethodIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     VariadicPredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextualMembershipCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    StreamFrameCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScopedPolicyCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ContextBoundaryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     OrderedDtoCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
