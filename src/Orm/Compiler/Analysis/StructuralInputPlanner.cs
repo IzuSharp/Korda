@@ -123,7 +123,7 @@ internal sealed partial class ScalarExpressionPlanner
         var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
         string snapshot = source.Method.ResultRuleId == "comparison.fixed-tokens" ? nameof(ParameterCapture.FreezeList) : nameof(ParameterCapture.Capture);
         var capture = source.NavigationCells.IsDefault ? contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers(snapshot).OfType<IMethodSymbol>().Single() :
-            model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlValues")!.GetMembers(nameof(Korda.Orm.Compilation.CompiledSqlValues.RecordParameter)).OfType<IMethodSymbol>().Single();
+            model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlValues")!.GetMembers(nameof(Korda.Orm.Compilation.CompiledSqlValues.RecordParameter)).OfType<IMethodSymbol>().Single(m => m.Arity == 2);
         var steps = ImmutableArray.CreateBuilder<int>();
         var result = ImmutableArray.CreateBuilder<GroupResultSlot>();
         foreach (var slot in source.Slots)
@@ -132,8 +132,10 @@ internal sealed partial class ScalarExpressionPlanner
             int index = Captures.Count, step = Steps.Count;
             Steps.Add(new(step, EvaluationStepKind.Capture, source.Call.Syntax.Span, [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], carrier));
             var descriptor = Metadata(carrier, model.Compilation, slot.Descriptor);
+            var closedCapture = source.NavigationCells.IsDefault ? capture.Construct(carrier) :
+                capture.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
             Captures.Add(new(index, carrier, descriptor, slot.Argument.Value, operation, slot.Argument.Parameter!.Ordinal,
-                capture.Construct(carrier), null, step, result.Count));
+                closedCapture, null, step, result.Count));
             result.Add(new(result.Count, index, carrier, descriptor));
             steps.Add(step);
         }

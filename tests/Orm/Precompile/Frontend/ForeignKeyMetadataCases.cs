@@ -45,6 +45,15 @@ internal static class ForeignKeyMetadataCases
             var pr = Sql.TableRow(parent,Sql.SelectDynamic(pk,code).Projection);
             var cr = Sql.TableRow(child,Sql.SelectDynamic(fk,link).Projection);
             """;
+        const string navigation = """
+            var parents=Table.Define(Sql.Name("p"), [new(["id"],true,true)]);
+            var children=Table.Define(Sql.Name("c"));
+            var id=parents.Column("id",SqlTypes.Int32); var link=children.Column("parent_id",SqlTypes.Int32);
+            var pr=Sql.TableRow(parents,Sql.SelectDynamic(id).Projection);
+            var cr=Sql.TableRow(children,Sql.SelectDynamic(link).Projection);
+            var constraint=Sql.ForeignKey(link).References(parents,id);
+            var key=constraint.RecordReference(cr,pr);
+            """;
         positive.AddRange([
             (composite, "cr.Describe(new[]{Sql.ForeignKey(fk,link).References(parent,pk,code)}).GetReferences()[0].GetKeyFieldsArray(pr.Describe(new[]{Sql.Unique(pk,code)})).Length", 2),
             (common, "schema.GetForeignKeys().Length", 1),
@@ -65,6 +74,10 @@ internal static class ForeignKeyMetadataCases
             (common, "key.Inverse().GetForeignKeyFieldsArray().Length", 1)
         ]);
         ClosedMetadataCases.Verify(basis, profiles, "DeclaredForeignKeys", positive,
+            ($"static long OpenNavigation(OrmSession s, System.Collections.Generic.IEnumerable<SqlTableRecord<DynamicRecord>> rows) {{ {navigation} return Sql.Select(Sql.Count()).From(key.Parents(rows)).Single(s); }}", "ORMPC004"),
+            ($"static long ReassignedRecord(OrmSession s, DynamicRecord input) {{ {navigation} var row=cr.Record(input); row=cr.Record(input); return Sql.Select(Sql.Count()).From(key.Parent(row)).Single(s); }}", "ORMPC004"),
+            ($"static long WrongRecordOrigin(OrmSession s, DynamicRecord input) {{ {navigation} var row=pr.Record(input); return Sql.Select(Sql.Count()).From(key.Parent(row)).Single(s); }}", "ORMPC008"),
+            ($"static long WrongNavigationOrigin(OrmSession s, DynamicRecord input) {{ {navigation} var row=cr.Record(input); return Sql.Select(Sql.Count()).From(constraint.RecordReference(pr,cr).Parent(row)).Single(s); }}", "ORMPC008"),
             ($"static int Swapped(OrmSession s) {{ {composite} return Sql.Select(Sql.Literal(cr.Describe(new[]{{Sql.ForeignKey((System.Collections.Generic.IEnumerable<IField>)new IField[]{{fk,link}}).References(parent,(System.Collections.Generic.IEnumerable<IField>)new IField[]{{code,pk}})}}).GetReferences().Length)).Single(s); }}", "ORMPC008"),
             ($"static int WrongTarget(OrmSession s) {{ {common} return Sql.Select(Sql.Literal(childRow.Describe(new[]{{Sql.ForeignKey(fk).References(parent, fk)}}).GetReferences().Length)).Single(s); }}", "ORMPC008"),
             ("""
