@@ -22,6 +22,19 @@ internal static class RetainedTableCases
             var star = table.Asterisk(id,tag);
             var embedded = Sql.SelectDynamic(id,tag).Projection.AsEmbeddable();
             var labels = Sql.EnumLabels(Sql.Name("status"), Sql.Schema("tenant"), (Status.First,"one"), (Status.Last,"Last"));
+            var col = Sql.Column(Sql.Name("id"), SqlTypes.Int32);
+            var options = new SqlGeneratorContext<int>(System.DateTimeOffset.UnixEpoch, SqlGeneratorStatement.Insert, table, id);
+            var generator = new SqlColumnGenerator<int>(ctx => ctx.Field!, SqlGeneratorStatement.Insert);
+            var generated = col.WithGeneratedAlwaysAs(generator, options);
+            var rawDefault = col.WithDefaultValue(12, SqlTypes.Int32);
+            var rawGenerated = col.WithGeneratedAlwaysAs(14, SqlTypes.Int32);
+            var converted = table.Column("flag",SqlTypes.Text,"yes-no");
+            var converter = StaticConversion<int,string>.Create("yes-no", SqlTypes.Int32, SqlTypes.Text,
+                s => s == "yes" ? 1 : 0, n => n == 1 ? "yes" : "no");
+            var binding = converted.GetBinding(converter);
+            var bound = binding.Bind("yes");
+            var statusType = Sql.PostgresType<Status>(PostgresTypeFamily.Enum,Sql.Name("tenant","status"),"enum.labels",static n => n);
+            var namedDomain = Sql.Domain(Sql.Name("tenant","amount"),SqlTypes.Int32).AsDomainDataType("domain.base");
             var row = Sql.TableRow(table, Sql.Select(id,tag).Projection);
             var primary = Sql.PrimaryKey(id).WithName(Sql.Name("pk"));
             var unique = Sql.Unique((System.Collections.Generic.IEnumerable<IField>)new IField[]{tag}).WithName(Sql.Name("uk")).WithEnforced(false);
@@ -47,6 +60,18 @@ internal static class RetainedTableCases
             ("star.Except((System.Collections.Generic.IEnumerable<IField>)new IField[]{tag}).ExcludedFields.Length",1),
             ("Sql.Name(\"q\").Fields(_ => \"only\").As(Sql.Select(Sql.Literal(1))).GetDerivedColumnList().GetColumnNames()[0].Last()","only"),
             ("Sql.Name(\"q\").Fields((field, index) => index == 0 ? \"first\" : \"last\").As(Sql.Select(Sql.Literal(1),Sql.Literal(2))).GetDerivedColumnList().GetColumnNames()[1].Last()","last"),
+            ("options.RenderTime.Year",1970), ("(int)options.Statement",2), ("options.Table is not null",true),
+            ("options.Field!.TypeDescriptor.Id.Value","int32"), ("options.Profile is null",true),
+            ("generator.Supports(SqlGeneratorStatement.Insert)",true), ("generator.Supports(SqlGeneratorStatement.Update)",false),
+            ("generator.Generate(options).TypeDescriptor.Id.Value","int32"),
+            ("generated.GetGeneratedAlwaysAsGenerator(SqlTypes.Int32)!.Supports(SqlGeneratorStatement.Insert)",true),
+            ("col.GetGeneratedAlwaysAsGenerator(SqlTypes.Int32) is null",true), ("rawDefault.Defaulted()",true), ("rawGenerated.Computed()",true),
+            ("(int)tag.GetConverter().NullPolicy",1), ("id.GetBinding().Read(24)",24),
+            ("converted.GetConverter(converter).GetFromType().Name","Int32"), ("binding.Conversion.GetToType().Name","String"),
+            ("binding.Conversion.Id","yes-no"), ("binding.Read(0)","no"), ("binding.Read(1)","yes"),
+            ("bound.TypeDescriptor.Id.Value","int32"), ("namedDomain.GetDomain()!.GetName()","amount"),
+            ("AdvancedTypeCatalog.Int4Range.GetDomain() is null",true),
+            ("statusType.AsEnumDataType().Descriptor.Id.Value","pg.enum|6:tenant|6:status"),
             ("embedded.IsEmbeddable()",true), ("SqlTypes.Int32.IsEmbeddable()",false),
             ("embedded.Projection.Fields().Length",2), ("embedded.Select().Projection.DataType(1).Id.Value","int32"),
             ("Sql.Select(star.Except(\"tag\")).Projection.Fields().Length",1),
@@ -89,6 +114,20 @@ internal static class RetainedTableCases
             $"public static object Ordinary{i}() {{ {setup} return {item.Source}; }}\n" +
             $"object Q{i}(OrmSession s) {{ {setup} return Sql.Select(Sql.Literal({item.Source}{(item.Expected is string ? ",SqlTypes.Text" : "")})).Single(s); }}");
         const string controls = """
+            object WrongConversion(OrmSession s) {
+                var t=Table.Define(Sql.Name("t")); var label=t.Column("f",SqlTypes.Text,"other");
+                var converter=StaticConversion<int,string>.Create("yes-no",SqlTypes.Int32,SqlTypes.Text,s=>s=="yes"?1:0,n=>n==1?"yes":"no");
+                return Sql.Select(Sql.Literal(label.GetBinding(converter).Read(0),SqlTypes.Text)).Single(s);
+            }
+            object ExternalGenerator(OrmSession s, System.Func<SqlGeneratorContext<int>,Field<int>> callback) {
+                var generator = new SqlColumnGenerator<int>(callback);
+                return Sql.Select(Sql.Literal(generator.Generate(new(default,SqlGeneratorStatement.Select)).TypeDescriptor.Id.Value, SqlTypes.Text)).Single(s);
+            }
+            object InvalidGenerator(OrmSession s) {
+                var generator = new SqlColumnGenerator<int>(_ => Sql.Literal(8),SqlGeneratorStatement.Insert);
+                return Sql.Select(Sql.Literal(generator.Generate(new SqlGeneratorContext<int>(System.DateTimeOffset.UnixEpoch,SqlGeneratorStatement.Update)).TypeDescriptor.Id.Value,SqlTypes.Text)).Single(s);
+            }
+            object InlineSlot(OrmSession s) => Sql.Select(Sql.Literal(Sql.Column(Sql.Name("n"),SqlTypes.Int32).WithDefaultValue(1,SqlTypes.Int32).Defaulted())).Single(s);
             object WrongOwner(OrmSession s) {
                 var t = Table.Define(Sql.Name("items")); var other = Table.Define(Sql.Name("items"));
                 var id = other.Column("id", SqlTypes.Int32);
@@ -128,9 +167,10 @@ internal static class RetainedTableCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != examples.Length + 8 ||
-            !sites.Skip(examples.Length).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008"]))
-            throw new InvalidOperationException("Unexpected retained table controls: " + string.Join(",", sites.Skip(examples.Length).Select(s => s.Diagnostic?.Code)));
+        if (sites.Length != examples.Length + 12 ||
+            !sites.Skip(examples.Length).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008"]))
+            throw new InvalidOperationException("Unexpected retained table controls: " + string.Join(",", sites.Skip(examples.Length).Select(s => s.Diagnostic?.Code)) + " Incomplete examples: " +
+                string.Join(", ", examples.Zip(sites).Where(c => c.Second.Plan is null).Select(c => c.First.Source + " " + c.Second.Diagnostic?.Code)));
         var replacements = new List<SiteReplacement>();
         for (int i = 0; i < examples.Length; i++)
         {
