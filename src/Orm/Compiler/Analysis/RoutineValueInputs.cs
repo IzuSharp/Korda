@@ -40,7 +40,8 @@ internal static class RoutineValueInputs
                 end = call.Syntax.Span.End;
                 var capture = planner.Captures[^1];
                 var raw = call.Arguments.Single(a => a.Parameter!.Ordinal == capture.ParameterOrdinal);
-                if (ScalarValueType.Find(raw.Parameter!.Type) is not { } scalar ||
+                var scalar = ScalarValueType.Find(raw.Parameter!.Type) ?? DocumentScalar.Find(raw.Parameter.Type);
+                if (scalar is null ||
                     capture.Descriptor != scalar.Descriptor && !(scalar.Member == nameof(SqlTypes.Text) && capture.Descriptor == SqlTypes.NullableText.Descriptor))
                 {
                     problem = new(call, "ORMPC004", "The declared routine value needs a supported scalar descriptor.");
