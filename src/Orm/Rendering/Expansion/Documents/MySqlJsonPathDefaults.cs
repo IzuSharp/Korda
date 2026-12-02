@@ -4,7 +4,7 @@ namespace Korda.Orm;
 internal static class MySqlJsonPathDefaults
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes,
-        MySqlJsonSubscriptWriter.Selection? ranges = null)
+        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null)
     {
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
@@ -29,7 +29,7 @@ internal static class MySqlJsonPathDefaults
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
         writer.Write("CASE");
-        if (ranges?.Strict == true)
+        if (ranges?.Strict == true || member?.Strict == true)
         {
             writer.Write(" WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
             Fallback(node.OnError);
@@ -63,7 +63,7 @@ internal static class MySqlJsonPathDefaults
         }
         writer.Write(" END");
         if (text) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
-        if (ranges is null)
+        if (ranges is null && member is null)
         {
             writer.Write(" FROM JSON_TABLE(");
             if (mysql) writer.Write("CAST(");
@@ -77,7 +77,8 @@ internal static class MySqlJsonPathDefaults
             // A computed range is already a JSON array. MySQL does not accept a scalar
             // subquery as a JSON_TABLE argument. Keep SQL NULL documents as zero input rows.
             writer.Write(" FROM (SELECT 1 AS present, d.a AS v FROM (SELECT ");
-            MySqlJsonSubscriptWriter.Write(document, ranges, wrapped, writer);
+            if (member is not null) MySqlJsonMemberWriter.Write(document, member, wrapped, writer);
+            else MySqlJsonSubscriptWriter.Write(document, ranges!, wrapped, writer);
             writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
         }
         if (!text) writer.Write(", '$')");

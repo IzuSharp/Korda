@@ -47,6 +47,27 @@ def verify(client, family, directory, env=None):
 
     verify_root_subscripts(execute)
 
+    for label, document, value, query in (
+        ("auto", '[{"n":3},{"n":5}]', "invalid", "[3,5]"),
+        ("lax", '[null,{"n":[7,8]}]', "invalid", "[7,8]"),
+        ("strict", '[{"n":3}]', "invalid", "invalid"),
+        ("auto", '{"n":1,"n":2}', "2", "2"),
+        ("lax", '[{"n":1,"n":2},{"n":3,"n":4}]', "invalid", "[2,4]"),
+        ("auto", '[{"n":true},[{"n":4}]]', "true", "true"),
+        ("strict", '{"n":null,"n":3}', "3", "3"),
+        ("upper", '{"n":2,"N":5}', "5", "5"),
+        ("strict-upper", '{"n":2}', "invalid", "invalid"),
+        ("missing", '{"n":2}', "missing", "missing"),
+    ):
+        for op, expected in (("value", value), ("query", query)):
+            got = execute(f"member-{op}-{label}", document, raw=True)
+            assert got.returncode == 0, (label, op, document, got.stderr)
+            actual = got.stdout.rstrip("\n")
+            if op == "query" and expected not in ("invalid", "missing"):
+                assert json.loads(actual) == json.loads(expected), (label, document, expected, actual)
+            else:
+                assert actual == expected, (label, document, expected, actual)
+
     for case in ("query", "conditional", "wrapped", "serialized", "serialized-wrapped"):
         for document in (None, {}, {"n": None}, {"n": True}, {"n": "é"}, {"n": [1, 2]}, {"n": {"nested": 5}}):
             result = execute(case, document)
