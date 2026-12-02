@@ -536116,6 +536116,1686 @@
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
       "AvailabilityId": "relation.generate-series"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Between``1(Korda.Orm.Query{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Between``1(Korda.Orm.Query{``0},Korda.Orm.Field{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Between``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Between``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric``1(Korda.Orm.Query{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric``1(Korda.Orm.Query{``0},Korda.Orm.Field{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Compare``1(Korda.Orm.Query{``0},Korda.Orm.ComparisonKind,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Compare",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ComparisonKind",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.compare",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "comparison.operator"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Compare",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Compare",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Compare``1(Korda.Orm.Query{``0},Korda.Orm.ComparisonKind,Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Compare",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ComparisonKind",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.compare",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "comparison.operator"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Compare",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Compare",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.In``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "In",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.membership",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.In",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.In",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom``1(Korda.Orm.Query{``0},Korda.Orm.QuantifiedQuery{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "IsDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.QuantifiedQuery`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.distinct-quantified",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "IsDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.compare",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom``1(Korda.Orm.Query{``0},Korda.Orm.QuantifiedQuery{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "IsNotDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.QuantifiedQuery`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.distinct-quantified",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "IsNotDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.compare",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetween``1(Korda.Orm.Query{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetween``1(Korda.Orm.Query{``0},Korda.Orm.Field{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetween``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetween``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric``1(Korda.Orm.Query{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric``1(Korda.Orm.Query{``0},Korda.Orm.Field{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotIn``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.membership",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotIn",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotIn",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectBetweenStep`1.And(Korda.Orm.Field{`0})",
+      "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+      "MethodName": "And",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectBetweenStep.And",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SelectBetweenStep.And",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectBetweenStep`1.And(Korda.Orm.Query{`0})",
+      "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+      "MethodName": "And",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectBetweenStep.And",
+      "ResultRuleId": "subquery.closed-comparison",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SelectBetweenStep.And",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Scalar``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Scalar",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "subquery.scalar",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Scalar",
+      "ResultRuleId": "subquery.scalar-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Scalar",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Scalar``1(Korda.Orm.Query{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Scalar",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "subquery.scalar",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Scalar",
+      "ResultRuleId": "subquery.scalar-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Scalar",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ScalarReference``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ScalarReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "subquery.scalar",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ScalarReference",
+      "ResultRuleId": "subquery.scalar-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ScalarReference",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Between``1(Korda.Orm.Query{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Between``1(Korda.Orm.Query{``0},``0,``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Between",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric``1(Korda.Orm.Query{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric``1(Korda.Orm.Query{``0},``0,``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.BetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.Compare``1(Korda.Orm.Query{``0},Korda.Orm.ComparisonKind,``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "Compare",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ComparisonKind",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.compare",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "comparison.operator"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.Compare",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Compare",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom``1(Korda.Orm.Query{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "IsDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.compare",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsDistinctFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom``1(Korda.Orm.Query{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "IsNotDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.compare",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.IsNotDistinctFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetween``1(Korda.Orm.Query{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetween``1(Korda.Orm.Query{``0},``0,``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetween",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric``1(Korda.Orm.Query{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SelectBetweenStep`1<!!0>",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric``1(Korda.Orm.Query{``0},``0,``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "!!0",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.NotBetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectBetweenStep`1.And(`0)",
+      "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
+      "MethodName": "And",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "!0"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "subquery.range",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectBetweenStep.And",
+      "ResultRuleId": "subquery.captured-comparison",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectBetweenStep.And",
+      "AvailabilityId": "default"
     }
   ]
 }

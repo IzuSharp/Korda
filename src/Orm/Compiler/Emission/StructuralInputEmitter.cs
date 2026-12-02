@@ -57,7 +57,7 @@ internal static class StructuralInputEmitter
                 callArguments.Add("declaration: " + source);
                 if (input.Method.ResultRuleId == "comparison.captured-array")
                     names[ordinal] = $"{Orm}Sql.ArrayType({state}.Declaration)";
-                else if (input.Method.ResultRuleId is "array.captured" or "comparison.captured")
+                else if (input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "subquery.captured-comparison")
                     names[ordinal] = state + ".Declaration";
             }
             else if (StructuralInputQuery.IsRaw(input.Method.ParameterRoles[ordinal].Role))
@@ -90,7 +90,7 @@ internal static class StructuralInputEmitter
                     names[ordinal] = slot.ElementIndex is null ? Field(slot) : $"{Orm}Sql.Array({Orm}Sql.ArrayType({Orm}SqlTypes.Int32), {Field(slot)})";
                 else throw RewriteVerifier.Invalid("The scalar array input has an unexpected number of snapshots.");
             }
-            else if (input.Method.ResultRuleId is "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
+            else if (input.Method.ResultRuleId is "subquery.captured-comparison" or "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
             {
                 string type = argument.Parameter!.Type.ToDisplayString(TypeName);
                 string local = "argument" + ordinal;
@@ -103,7 +103,7 @@ internal static class StructuralInputEmitter
             }
             else names[ordinal] = source;
         }
-        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "comparison.captured-array")
+        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "comparison.captured-array" or "subquery.captured-comparison")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");
@@ -120,6 +120,7 @@ internal static class StructuralInputEmitter
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",
                 StructuralInputType.QuantifiedArray => Orm + "Sql.ArrayType(declaration).Type",
+                StructuralInputType.QueryColumn => $"(({Orm}Field<{slot.Carrier.ToDisplayString(TypeName)}>){Orm}ProjectionMetadata.Fields(declaration.Projection)[0]).Type",
                 StructuralInputType.FieldType => "declaration.Type",
                 StructuralInputType.Numeric => Orm + "SqlTypes." + ScalarValueType.Of(slot.Descriptor).Member,
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
@@ -181,7 +182,7 @@ internal static class StructuralInputEmitter
                 target = member.WithName(SyntaxFactory.IdentifierName(nameof(XmlExistsPassingStep.PassingByRef)));
         }
         var replayCall = original.WithExpression(target).WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
-        if (input.Method.ResultRuleId is "comparison.captured" or "relation.captured-sample" && input.Call.TargetMethod.IsExtensionMethod)
+        if (input.Method.ResultRuleId is "subquery.captured-comparison" or "comparison.captured" or "relation.captured-sample" && input.Call.TargetMethod.IsExtensionMethod)
         {
             string name = original.Expression switch
             {
@@ -189,6 +190,14 @@ internal static class StructuralInputEmitter
                 SimpleNameSyntax simple => simple.ToString(),
                 _ => throw RewriteVerifier.Invalid("The original extension method cannot be named for field replay.")
             };
+            if (input.Method.ResultRuleId == "subquery.captured-comparison" &&
+                input.Call.TargetMethod.Name is nameof(ExtendedRelationalOperations.IsDistinctFrom) or nameof(ExtendedRelationalOperations.IsNotDistinctFrom))
+            {
+                // The query API exposes its field operand through Compare for these two conveniences.
+                var kind = SyntaxFactory.Argument(SyntaxFactory.ParseExpression(Orm + "ComparisonKind." + input.Call.TargetMethod.Name));
+                replayCall = replayCall.WithArgumentList(replayCall.ArgumentList.WithArguments(replayCall.ArgumentList.Arguments.Insert(1, kind)));
+                name = nameof(ExtendedRelationalOperations.Compare);
+            }
             string containing = input.Call.TargetMethod.ContainingType.ToDisplayString(TypeName);
             replayCall = replayCall.WithExpression(SyntaxFactory.ParseExpression(containing + "." + name));
         }
