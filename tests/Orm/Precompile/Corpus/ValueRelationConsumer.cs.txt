@@ -1,0 +1,23 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class ValueRelationConsumer(OrmSession session)
+{
+    internal void Check(string source, int width, Func<OrmSession, List<DynamicRecord>> compiled, Func<OrmSession, List<DynamicRecord>> ordinary)
+    {
+        foreach (var query in new[] { ordinary, compiled })
+        {
+            var rows = query(session);
+            if (rows.Count != 4) throw new InvalidDataException(source + " changed the number of duplicate rows.");
+            for (int r = 0; r < rows.Count; r++)
+            {
+                var row = rows[r];
+                if (row.Cells.Length != width) throw new InvalidDataException(source + " changed the row degree.");
+                int offset = r == 0 ? -50 : 100;
+                for (int col = 0; col < width; col++)
+                    if (row.Get(col, SqlTypes.Int32) != offset + col + 1 + (r == 3 && col == width - 1 ? 20 : 0))
+                        throw new InvalidDataException($"{source} changed row {r + 1}, column {col + 1}.");
+            }
+        }
+    }
+}
