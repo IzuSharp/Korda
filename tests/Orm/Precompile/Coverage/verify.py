@@ -46,6 +46,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/variable_row_ranges.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/variable_row_comparisons.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/row_construction.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/document_table_sources.py", row_fields / "document-tables"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/nested_row_mappings.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_operators.py", row_fields / "math", "--math-only"], check=True)
         subprocess.run([sys.executable, ROOT / "eng/orm/catalog/verify.py", "--package-output", catalog], check=True)

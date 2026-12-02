@@ -22,6 +22,7 @@ def write(out):
     imports = ["using System;", "using System.Collections.Generic;", "using System.Linq;", "using Korda.Orm;", "using Korda.Orm.Execution;"]
     checks = []
     methods = []
+    inline = []
     document = 'Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"),Sql.Literal(29))),Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"),Sql.Literal(53))))'
     xpath = '"/root/r"'
     text = '"<root><r v=\\"29\\"/><r v=\\"53\\"/></root>"'
@@ -29,8 +30,10 @@ def write(out):
     json_table = f'Sql.JsonTable({document},Sql.Literal("$[*]"))'
     xml_table = f'Sql.XmlTable(Sql.Literal({xpath})).Passing({xml})'
 
-    def add(name, body, expect, parameters="", args="", engine="json"):
+    def add(name, body, expect, parameters="", args="", engine="json", source=None):
         methods.append(f'    internal static List<{expect[0]}> {name}(OrmSession s{parameters}) {{ {body} }}')
+        inline_body = f"return Sql.Select(Sql.One()).From({source}).ToList(s);" if source else body
+        inline.append(f"    internal static List<int> {name}(OrmSession s{parameters}) {{ {inline_body} }}")
         for side in ("Compiled", "Original"):
             checks.append(f'        AssertRows(() => {side}DocumentSources.{name}(s{args}), new {expect[0]}[] {{ {expect[1]} }}, "{engine}", family, "{name}");')
 
@@ -47,7 +50,7 @@ def write(out):
             cell = "SqlTypes.Int64" if ordinal else "SqlTypes.NullableInt32"
             decl = columns + (".ForOrdinality()" if ordinal else f'.Path("{path}")')
             body = f'var rows = {root}.As("items",{decl}); return Sql.Select(rows.Column("v",{cell})).From(rows).ToList(s);'
-            add(prefix + spelling, body, ("long", "1, 2") if ordinal else ("int?", "29, 53"), engine=engine)
+            add(prefix + spelling, body, ("long", "1, 2") if ordinal else ("int?", "29, 53"), engine=engine, source=f'{root}.As("items",{decl})')
 
     inputs = [
         ("RawJson", 'Sql.JsonTable(input,"$[*]")', "json", "JsonText", 'JsonText.Parse("[1,2]")'),
@@ -61,6 +64,7 @@ def write(out):
         body = f'return Sql.Select(Sql.One()).From({root}.As("items",Sql.DocumentColumn("ordinal").ForOrdinality())).ToList(s);'
         add(name, body, ("int", "1, 1"), ", " + carrier + " input" if carrier else "", ", " + value if carrier else "", engine)
 
+    (out / "InlineDocumentSources.cs.txt").write_text("\n".join([*imports, "internal static class InlineDocumentSources {", *inline, "}"]) + "\n")
     for side in ("Compiled", "Original"):
         lines = [*imports]
         if side == "Original":
