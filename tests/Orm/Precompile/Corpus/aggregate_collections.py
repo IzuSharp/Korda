@@ -25,6 +25,8 @@ def factory(row, method, column):
                     "BinaryListAggDistinct", "GroupConcat", "GroupConcatDistinct"}:
         return None
     binary = name.startswith("Binary")
+    if binary:
+        value = column("Binary", tag="bytes_value")
     distinct = name.endswith("Distinct")
     separator = "," if name.startswith("GroupConcat") else ""
     if len(parameters) == 2:
@@ -67,7 +69,9 @@ def refusals(row, method):
     if name == "ModeReference":
         sqlite = "KORM-DIALECT-001/ordered-set.sqlite-coordinate-transport"
     if name in {"ArrayAgg","ArrayAggDistinct"} or row["DeclaringType"] == "org.jooq.ArrayAggOrderByStep":
-        mysql = sqlite = "KORM-DIALECT-001/aggregate.grammar"
+        sqlite = "KORM-DIALECT-001/aggregate.grammar"
+        failures["MySql"] = "KORM-DIALECT-001/mysql.type"
+        failures["MariaDb"] = "KORM-DIALECT-001/mariadb.type"
     if name.startswith("BinaryListAgg"):
         sqlite = "KORM-DIALECT-001/binary-concat"
     elif name in {"ListAggDistinct","StringAggDistinct"}:

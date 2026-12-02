@@ -17,7 +17,7 @@ internal static class AggregateInputRows
             ("i16", "SMALLINT"), ("i32", "INTEGER"), ("i64", "BIGINT"), ("decv", "DECIMAL(20,5)"),
             ("f32", "REAL"), ("f64", family == DatabaseFamily.PostgreSql ? "DOUBLE PRECISION" : "DOUBLE"),
             ("y", "INTEGER"), ("txt", "VARCHAR(12)"), ("truth", "BOOLEAN"), ("same_num", "INTEGER"),
-            ("same_text", "VARCHAR(12)")
+            ("same_text", "VARCHAR(12)"), ("bytes_value", family == DatabaseFamily.PostgreSql ? "BYTEA" : "BLOB")
         };
         foreach (var (column, sqlType) in columnTypes)
         {
@@ -30,7 +30,8 @@ internal static class AggregateInputRows
                     string value = column switch
                     {
                         "y" => high ? "17" : "5", "txt" => high ? "'h'" : "'b'", "truth" => high ? "TRUE" : "FALSE",
-                        "same_num" => "23", "same_text" => "'fixed'", _ => high ? "8" : "2"
+                         "bytes_value" => family == DatabaseFamily.PostgreSql ? (high ? "decode('68','hex')" : "decode('62','hex')") :
+                            (high ? "X'68'" : "X'62'"), "same_num" => "23", "same_text" => "'fixed'", _ => high ? "8" : "2"
                     };
                     rows[i].Add(nullable && i == 3 ? "NULL" : value);
                 }

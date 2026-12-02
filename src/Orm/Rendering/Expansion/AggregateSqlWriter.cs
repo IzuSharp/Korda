@@ -225,16 +225,24 @@ internal static class AggregateSqlWriter
         w.Write(pg ? "string_agg(" : "group_concat(");
         if (node.Distinct) w.Write("DISTINCT ");
         var arg = node.Arguments[0];
-        if (pg && binary && SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value != "binary")
+        // PostgreSQL requires a DISTINCT ordering key to be one of the actual
+        // aggregate arguments. Ordering the original field after coercing it
+        // would either fail at execution or silently change its sort semantics.
+        string? argumentType = SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value;
+        if (pg && node.Distinct && argumentType != (binary ? "binary" : "text") &&
+            node.WithinGroup.Any(sort => SqlSemanticBuilder.Unalias(sort.Expression) == SqlSemanticBuilder.Unalias(arg) &&
+                !node.Arguments.Skip(1).Any(separator => SqlSemanticBuilder.Unalias(separator) == SqlSemanticBuilder.Unalias(sort.Expression))))
+            throw Unsupported(node.Operation, w, "list-agg.distinct-order-coercion");
+        if (pg && binary && argumentType != "binary")
         {
             w.Write("CAST(");
-            bool text = SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value == "text";
+            bool text = argumentType == "text";
             if (!text) w.Write("CAST(");
             w.Visit(arg, 0);
             if (!text) w.Write(" AS text)");
             w.Write(" AS bytea)");
         }
-        else if (pg && !binary && SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value != "text")
+        else if (pg && !binary && argumentType != "text")
         {
             w.Write("CAST("); w.Visit(arg, 0); w.Write(" AS text)");
         }
