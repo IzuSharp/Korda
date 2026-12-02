@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords")
+    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -33,7 +33,9 @@ var baseline = unit.WithMembers([consumer.WithMembers([.. originalMethods, expec
 var oracle = CSharpSyntaxTree.Create(baseline, (CSharpParseOptions)tree.Options, "OriginalAsync.g.cs", Encoding.UTF8);
 var probePath = Path.Combine(Path.GetDirectoryName(args[0])!, "CaptureSequencing.cs");
 var probes = CSharpSyntaxTree.ParseText(File.ReadAllText(probePath), path: probePath, encoding: Encoding.UTF8);
-var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle, probes], references,
+var entryPath = Path.Combine(Path.GetDirectoryName(args[0])!, "BoundEntries.cs");
+var entries = CSharpSyntaxTree.ParseText(File.ReadAllText(entryPath), path: entryPath, encoding: Encoding.UTF8);
+var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle, probes, entries], references,
     new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
 var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
@@ -47,7 +49,9 @@ var mutationExecution = compilation.GetTypeByMetadataName("Korda.Orm.Execution.M
 var terminalSpans = unit.DescendantNodes().OfType<InvocationExpressionSyntax>()
     .Where(invocation => originalModel.GetOperation(invocation) is IInvocationOperation call &&
         (SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, executionExtensions) ||
-            SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, mutationExecution)))
+            SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, mutationExecution) ||
+            (call.TargetMethod.Name == "AsCommand" && SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType,
+                compilation.GetTypeByMetadataName("Korda.Orm.Execution.ExecutionCommandExtensions")))))
     .Select(invocation => invocation.Span).ToHashSet();
 if (terminalSpans.Count == 0 || sites.Length != terminalSpans.Count ||
     !terminalSpans.SetEquals(sites.Select(site => site.Site.SourceSpan)))
@@ -103,7 +107,7 @@ foreach (var replacement in replacements)
         if (layout.OccurrenceTokenMap.Length != expectedOccurrences || layout.OccurrenceTokenMap.Any(t =>
             t.SourceKind != Korda.Orm.Compiler.Model.TokenSourceKind.ExplicitParameterInput || t.SourceId != 0) ||
             methods.Count(method => method.Name == "GetCaptured") != 1 ||
-            methods.Count(method => method.Name == expected.Name && method.ContainingType.Name == "CompiledQuery") != 1 ||
+            methods.Count(method => method.Name == expected.Name && method.ContainingType.Name == (command ? "CompiledCommand" : "CompiledQuery")) != 1 ||
             !methods.Any(method => method.Name == expected.Name && method.OriginalDefinition.GetDocumentationCommentId() == expected.GetDocumentationCommentId()))
             throw new Exception("Explicit binding did not use its single frozen token, compiled terminal and original bound replay.");
         continue;

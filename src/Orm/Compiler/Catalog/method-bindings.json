@@ -559142,6 +559142,93 @@
       "EvaluationRecipeId": "bind.after-inputs",
       "ReplayRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
       "AvailabilityId": "execution.render-and-bind"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.ExecutionCommandExtensions.AsCommand``1(Korda.Orm.BoundCommand{``0},Korda.Orm.Execution.CommandOptions,Korda.Orm.Execution.CompiledMapping{``0})",
+      "DeclaringType": "Korda.Orm.Execution.ExecutionCommandExtensions",
+      "MethodName": "AsCommand",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.BoundCommand`1<!!0>",
+        "Korda.Orm.Execution.CommandOptions",
+        "Korda.Orm.Execution.CompiledMapping`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Execution.ExecutionCommand",
+      "OperationId": "execution.as-command",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.ExecutionCommandExtensions.AsCommand",
+      "ResultRuleId": "terminal.command-entry",
+      "EvaluationRecipeId": "terminal.bound-command",
+      "ReplayRecipeId": "Korda.Orm.Execution.ExecutionCommandExtensions.AsCommand",
+      "AvailabilityId": "execution.as-command"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.ExecutionCommandExtensions.AsCommand(Korda.Orm.BoundMutation,Korda.Orm.Execution.CommandOptions)",
+      "DeclaringType": "Korda.Orm.Execution.ExecutionCommandExtensions",
+      "MethodName": "AsCommand",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.BoundMutation",
+        "Korda.Orm.Execution.CommandOptions"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Execution.ExecutionCommand",
+      "OperationId": "execution.as-command",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.ExecutionCommandExtensions.AsCommand",
+      "ResultRuleId": "terminal.command-entry",
+      "EvaluationRecipeId": "terminal.bound-command",
+      "ReplayRecipeId": "Korda.Orm.Execution.ExecutionCommandExtensions.AsCommand",
+      "AvailabilityId": "execution.as-command"
     }
   ]
 }

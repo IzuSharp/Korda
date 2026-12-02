@@ -19,6 +19,14 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
     {
         terminal = null;
         var method = call.TargetMethod;
+        if (method.Name == "AsCommand" && method.TypeArguments is [var entryRow] &&
+            method.ContainingAssembly.Name == "Korda.Orm.Execution" &&
+            SymbolEqualityComparer.Default.Equals(method.ContainingType, compilation.GetTypeByMetadataName("Korda.Orm.Execution.ExecutionCommandExtensions")) &&
+            SymbolEqualityComparer.Default.Equals(method.ReturnType, compilation.GetTypeByMetadataName("Korda.Orm.Execution.ExecutionCommand")))
+        {
+            terminal = new("execution.as-command", entryRow, false) { ValueType = ResultType(entryRow, compilation) };
+            return true;
+        }
         if (method.ContainingAssembly.Name != "Korda.Orm.Execution" ||
             !SymbolEqualityComparer.Default.Equals(method.ContainingType,
                 method.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.Execution.QueryExecutionExtensions")) ||

@@ -123,10 +123,14 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
     }
 
     /// <summary>Creates a fresh, single-use entry after validating the frozen arguments.</summary>
-    public ExecutionCommand AsCommand(in TArgs args, CommandOptions? options = null)
+    public ExecutionCommand AsCommand(in TArgs args, CommandOptions? options = null) =>
+        AsCommand(in args, options, null);
+
+    /// <summary>Creates a single-use entry with the caller's explicit result mapping.</summary>
+    public ExecutionCommand AsCommand(in TArgs args, CommandOptions? options, CompiledMapping<TResult>? mappingOverride)
     {
         validateArguments(args);
         return new ExecutionCommand(template.Sql, template.Profile, CommandType.Text, options ?? new(),
-            new CompiledExecutionArguments<TArgs>(args, createFactory), ExecutionResultContract.Single(template.Result, mapping));
+            new CompiledExecutionArguments<TArgs>(args, createFactory), ExecutionResultContract.Single(template.Result, mappingOverride ?? mapping));
     }
 }

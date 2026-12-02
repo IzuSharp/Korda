@@ -20,7 +20,7 @@ internal static partial class ExplicitBindingProof
         if (!combined && (binder.OperationId != "execution.bind" || !Receiver(bind, out render))) return null;
         var renderer = matcher.Match(render.TargetMethod).Binding;
         if (renderer?.OperationId != (combined ? "execution.render-and-bind" : "execution.render") ||
-            !Positional(terminal) || !Positional(render) || !Positional(bind) || render.Arguments is not
+            !TerminalOrder(terminal) || !Positional(render) || !Positional(bind) || render.Arguments is not
                 [{ Value: IInvocationOperation query }, var profile, var shape]) return null;
         var calls = query.Descendants().OfType<IInvocationOperation>().Where(c => matcher.Match(c.TargetMethod).Binding?.ResultRuleId == "comparison.declared-list").ToArray();
         if (calls.Length == 0) return null;

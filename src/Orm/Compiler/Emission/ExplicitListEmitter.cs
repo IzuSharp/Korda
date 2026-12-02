@@ -78,10 +78,6 @@ internal static class ExplicitListEmitter
             string.Join(", ", Enumerable.Range(0, list.Count).Select(i => $"{item} value{i}")) + ") {" +
             string.Join(" ", Enumerable.Range(0, list.Count).Select(i => $" internal readonly {item} C{i} = value{i};")) + " }";
         var endpoint = ((IInvocationOperation)plan.Site.Root).TargetMethod;
-        string returns = endpoint.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
-            SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
-        string cancel = endpoint.Parameters.Length == 3 ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
-        string pass = endpoint.Parameters.Length == 3 ? ", cancellationToken" : "";
         string body = binding.Combined ? $$"""
             internal static Invocation RenderAndBind(Source source, {{Orm}}SqlProfile profile, {{Orm}}ParameterValues? values) {
                 {{renderCases}}
@@ -105,8 +101,7 @@ internal static class ExplicitListEmitter
                 internal readonly record struct Source({{Orm}}ListParam<{{carrier}}> List, global::System.Func<{{Orm}}ListParam<{{carrier}}>, {{Orm}}Query<{{row}}>> Replay);
                 {{body}}
                 internal readonly struct Invocation({{compiled}}? plan, Args args, {{bound}}? fallback) {
-                    internal {{returns}} {{endpoint.Name}}({{Exec}}OrmSession session{{cancel}}) => plan != null ?
-                        plan.{{endpoint.Name}}(session, args{{pass}}) : {{Exec}}QueryExecutionExtensions.{{endpoint.Name}}(fallback!, session{{pass}}); } }
+                    {{ExplicitScalarEmitter.InvocationTerminal(endpoint, row, false)}} } }
             """;
         return new(original, replacement, name + ".g.cs", generated);
     }
