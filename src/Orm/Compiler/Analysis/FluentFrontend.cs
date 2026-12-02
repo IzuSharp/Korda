@@ -299,7 +299,8 @@ internal static class FluentFrontend
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-            if (!scalarTerminal.HasSupportedRow && !(source.Type is INamedTypeSymbol { Name: nameof(ReturningMutation<object>) } && FixedRowComparison.IsDynamicRecord(scalarTerminal.RowType))) return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar result.");
+            if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord)
+                return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar or dynamic-record result.");
             var structural = StructuralQueryCompiler.Prove(source, matcher, out var failure);
             if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
             return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Statement,
