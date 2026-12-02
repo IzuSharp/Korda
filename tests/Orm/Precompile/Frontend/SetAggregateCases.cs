@@ -28,6 +28,13 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.Min(Sql.One()).FilterWhere(Sql.Literal(true)))),
             Case(() => Sql.Select(Sql.Min(Sql.One()).FilterWhere(Sql.Literal((bool?)null))))
         ], ["aggregate.deferred-mode", "aggregate.filter"], "DeferredModeAndFilter");
+        VerifyCases(compilation, profiles,
+        [
+            Case(() => Sql.Exists(Sql.Select(Sql.Two())).GetExistsQuery().AsScalarQuery(SqlTypes.Int32)),
+            Case(() => Sql.Exists(Sql.Select(Sql.One())).GetExistsQuery().AsQuery(Sql.Select(Sql.One()).Projection)),
+            Case(() => Sql.Select(Sql.Field(Sql.Exists(Sql.Exists(Sql.Select(Sql.One(), Sql.Two())).GetExistsQuery()
+                .AsQuery(Sql.Select(Sql.One(), Sql.Two()).Projection)))))
+        ], ["query.operand-witness"], "QueryOperandWitnesses");
         var models = new Dictionary<ArrayCase, string[]>
         {
             [Case(() => Sql.Select(Sql.Corr(Sql.Literal(11), Sql.Two()).WithAggregateX(Sql.Literal(19)).GetAggregateX()!.AsField(SqlTypes.Int32)))] = [],
@@ -73,6 +80,8 @@ internal static partial class ArrayQueryCases
                 string Unmapped(OrmSession s) => Sql.Select(Sql.GroupConcat(Sql.Literal("x")).WithAggregateField(Sql.Literal("y")).GetAggregateField()!.AsField(SqlTypes.Text)).First(s);
                 int WrongAxis(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).GetAggregateX()!.AsField(SqlTypes.Int32)).Single(s);
                 double Fraction(OrmSession s) => Sql.Select(Sql.PercentileCont(Sql.Literal(0.5)).WithAggregatePercentile(Sql.Literal(1.1)).GetAggregatePercentile()!.AsField(SqlTypes.Float64)).Single(s);
+                string WrongType(OrmSession s) => Sql.Exists(Sql.Select(Sql.One())).GetExistsQuery().AsScalarQuery(SqlTypes.Text).Single(s);
+                int WrongShape(OrmSession s) => Sql.Exists(Sql.Select(Sql.One())).GetExistsQuery().AsQuery(Sql.Select(Sql.Two()).Projection).Single(s);
                 long Star(OrmSession s) => Sql.Select(Sql.CountDistinct(Sql.Asterisk())).First(s);
                 string Separator(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).GetAggregateSeparator()!.AsField(SqlTypes.Text)).First(s);
                 int Changed(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).WithAggregateField(Sql.Literal("text")).GetAggregateField()!.AsField(SqlTypes.Int32)).First(s);
@@ -84,6 +93,8 @@ internal static partial class ArrayQueryCases
         string[] ordinary = [
             Error(() => Sql.Min(Sql.One()).GetAggregateX(), "KORM-QUERY-004"),
             Error(() => Sql.PercentileCont(Sql.Literal(0.5)).WithAggregatePercentile(Sql.Literal(1.1)), "KORM-QUERY-004"),
+            Error(() => Sql.Exists(Sql.Select(Sql.One())).GetExistsQuery().AsScalarQuery(SqlTypes.Text), "KORM-TYPE-003"),
+            Error(() => Sql.Exists(Sql.Select(Sql.One())).GetExistsQuery().AsQuery(Sql.Select(Sql.Two()).Projection), "KORM-TYPE-003"),
             Error(() => Sql.CountDistinct(Sql.Asterisk()), "KORM-QUERY-002"),
             Error(() => Sql.Min(Sql.One()).GetAggregateSeparator(), "KORM-QUERY-004"),
             Error(() => Sql.Min(Sql.One()).WithAggregateField(Sql.Literal("text")), "KORM-TYPE-003")

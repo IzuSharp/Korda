@@ -532876,6 +532876,66 @@
       "EvaluationRecipeId": "structural.select-operands",
       "ReplayRecipeId": "Korda.Orm.AggregateModel.FilterWhere",
       "AvailabilityId": "model.e00.filterWhere.text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueryOperand.AsQuery``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.SqlQueryOperand",
+      "MethodName": "AsQuery",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "model.e00.query-witness",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlQueryOperand.AsQuery",
+      "ResultRuleId": "query.operand-witness",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlQueryOperand.AsQuery",
+      "AvailabilityId": "model.e00.query-witness"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueryOperand.AsScalarQuery``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.SqlQueryOperand",
+      "MethodName": "AsScalarQuery",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "model.e00.scalar-query-witness",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlQueryOperand.AsScalarQuery",
+      "ResultRuleId": "query.operand-witness",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlQueryOperand.AsScalarQuery",
+      "AvailabilityId": "model.e00.scalar-query-witness"
     }
   ]
 }

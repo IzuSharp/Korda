@@ -529,6 +529,11 @@ internal static class RowComparisonConsumer
                 }
                 catch (KordaOrmException error) when (!matching && error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { }
             }
+            short recoveredQuery = original ? OriginalRows.RecoveredQuery(session) : CompiledRows.RecoveredQuery(session);
+            int recoveredProjection = original ? OriginalRows.RecoveredProjection(session) : CompiledRows.RecoveredProjection(session);
+            bool? recoveredPair = original ? OriginalRows.ExistsRecoveredPair(session) : CompiledRows.ExistsRecoveredPair(session);
+            if (recoveredQuery != -17 || recoveredProjection != 71 || recoveredPair != true)
+                throw new Exception("A witnessed scalar or two-column relation lost its SQL projection.");
 #endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }

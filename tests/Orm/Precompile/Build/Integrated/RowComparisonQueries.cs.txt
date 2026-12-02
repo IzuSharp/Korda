@@ -581,6 +581,16 @@ internal static class CompiledRows
     internal static int? BoundProfileMinimum(OrmSession session) =>
         Sql.Select(Sql.Min(Sql.Literal(47)).FilterWhere(PostgreSqlProfile.Create(), "{0} > 3",
             new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Two()) })).Single(session);
+
+    internal static short RecoveredQuery(OrmSession session) =>
+        Sql.Exists(Sql.Select(Sql.Literal((short)-17))).GetExistsQuery().AsScalarQuery(SqlTypes.Int16).Single(session);
+
+    internal static int RecoveredProjection(OrmSession session) =>
+        Sql.Exists(Sql.Select(Sql.Literal(71))).GetExistsQuery().AsQuery(Sql.Select(Sql.Literal(71)).Projection).Single(session);
+
+    internal static bool? ExistsRecoveredPair(OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Exists(Sql.Exists(Sql.Select(Sql.One(), Sql.Two())).GetExistsQuery()
+            .AsQuery(Sql.Select(Sql.One(), Sql.Two()).Projection)))).Single(session);
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
