@@ -220,6 +220,8 @@ ExplicitListCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyComposite(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyTemporal(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyRoutines(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyOperators(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyModelCollections(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentInputs(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

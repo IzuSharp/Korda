@@ -1,0 +1,109 @@
+using System.Collections.Immutable;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial class StructuralSqlOperand
+{
+    private sealed record OperatorArguments(StructuralOperatorView Model);
+    private sealed record OperatorConstructor(StructuralOperatorView Model);
+    private sealed record ReorderField(string Name) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => Name == nameof(CommutativeOperators.Swap) ? field.Swap() : field.Converse();
+    }
+
+    private sealed record ScalarProducer(FunctionId Operation, IField[] Fields) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => ScalarFunctions.Create(Operation, type, Fields);
+    }
+
+    private object? ReadOperatorOperand(IOperation source, ITypeSymbol type)
+    {
+        if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
+            !ScalarFunctionRecipes.TryGet(binding, out var function) || binding.ParameterRoles.Any(p => p.Role != Model.ArgumentRole.SqlChild) ||
+            ScalarFunctionRecipes.Signature(function, call.TargetMethod) is not { Variadic: false } signature ||
+            call.TargetMethod.ReturnType is not INamedTypeSymbol { TypeArguments: [var carrier] })
+            return Read(source, type);
+        var operands = new IField[call.TargetMethod.Parameters.Length];
+        foreach (var arg in call.Arguments)
+            operands[arg.Parameter!.Ordinal] = ReadOperatorOperand(arg.Value, arg.Parameter.Type) as IField ?? throw StructuralOperatorView.Unproved(arg.Value);
+        bool nullable = carrier.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T || carrier.NullableAnnotation == NullableAnnotation.Annotated;
+        var descriptor = ScalarFunctions.Descriptor(signature.Result, nullable);
+        recipes.Add(binding.ReplayRecipeId!);
+        return StructuralDocumentConstructor.WithType(descriptor, new ScalarProducer(function, operands), source);
+    }
+
+    private bool TryReadOperatorPosition(IOperation input, out object? result)
+    {
+        result = null;
+        if (input is IPropertyReferenceOperation { Instance: IInvocationOperation getter } property &&
+            property.Property.ContainingAssembly.Name == "System.Collections.Immutable" &&
+            property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
+            matcher.Match(getter.TargetMethod).Binding?.OperationId == "model.operator-arguments" &&
+            Read(getter, getter.Type!) is OperatorArguments values)
+        {
+            result = (property.Property.Name, property.Arguments) switch
+            {
+                ("Length", []) => values.Model.Count,
+                (_, [var index]) when property.Property.IsIndexer && index.Value.ConstantValue.Value is int i =>
+                    (uint)i < (uint)values.Model.Count ? values.Model.Get(i) : throw new Unproved(index.Value, "ORMPC008", new IndexOutOfRangeException().Message),
+                _ => throw StructuralOperatorView.Unproved(input)
+            };
+            return true;
+        }
+
+        if (input is not IInvocationOperation call) return false;
+        if (call.TargetMethod.MethodKind == MethodKind.DelegateInvoke && call.Instance is IInvocationOperation get &&
+            matcher.Match(get.TargetMethod).Binding?.OperationId == "model.operator-constructor" &&
+            Read(get, get.Type!) is OperatorConstructor constructor && call.Arguments is [var argument])
+        {
+            IOperation tuple = argument.Value;
+            if (tuple is IConversionOperation { OperatorMethod: null } convert) tuple = convert.Operand;
+            ImmutableArray<object?> elements;
+            if (tuple is ITupleOperation terms)
+                elements = [.. terms.Elements.Select(t => ReadOperatorOperand(t, t.Type!))];
+            else if (tuple is IDefaultValueOperation && constructor.Model.Count == 0) elements = [];
+            else throw StructuralOperatorView.Unproved(argument);
+            result = constructor.Model.Construct(elements, input);
+            return true;
+        }
+        var method = call.TargetMethod;
+        if (matcher.Match(method).Binding is not { ResultRuleId: "operator.closed" } binding ||
+            binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != "Korda.Orm." + method.ContainingType.Name + "." + method.Name) return false;
+        object? receiver = call.Instance is { } owner ? Read(owner, owner.Type!) : null;
+        var args = new object?[method.Parameters.Length];
+        foreach (var arg in call.Arguments) args[arg.Parameter!.Ordinal] = ReadOperatorOperand(arg.Value, arg.Parameter.Type);
+        if (method.ContainingType.Name == nameof(ScalarOperatorModels) || method.ContainingType.Name == nameof(StructuredOperatorModels))
+        {
+            if (args.Length is < 1 or > 5 || args.Skip(1).Any(a => a is not SqlTypeDescriptor)) throw StructuralOperatorView.Unproved(input);
+            result = new StructuralOperatorFactory(method.Name, args[0], [.. args.Skip(1).Cast<SqlTypeDescriptor>()], input).Create();
+        }
+        else if (method.ContainingType.Name == nameof(SqlOperatorPositions) && args[0] is StructuralOperatorView view &&
+            view.Count + 1 == method.Arity && method.Name[^1] is >= '1' and <= '8')
+        {
+            int index = method.Name[^1] - '1';
+            if (index >= view.Count) throw StructuralOperatorView.Unproved(input);
+            result = (binding.OperationId, args.Length) switch
+            {
+                ("model.operator-get", 1) => view.Get(index),
+                ("model.operator-replace", 2) => view.With(index, args[1], input),
+                _ => throw StructuralOperatorView.Unproved(input)
+            };
+        }
+        else if (method.ContainingType.Name == nameof(CommutativeOperators) && args.Length == 1)
+            result = args[0] is Condition condition && method.Name == nameof(CommutativeOperators.Swap)
+                ? condition.Swap() : StructuralFieldDispatch.Visit(args[0], new ReorderField(method.Name), input);
+        else if (receiver is StructuralOperatorView model && args.Length == 0)
+            result = method.Name switch
+            {
+                nameof(SqlOperatorModel<ValueTuple, object>.GetArguments) => new OperatorArguments(model),
+                nameof(SqlOperatorModel<ValueTuple, object>.GetConstructor) => new OperatorConstructor(model),
+                _ => throw StructuralOperatorView.Unproved(input)
+            };
+        else throw StructuralOperatorView.Unproved(input);
+        IncludesStructuralQuery = true;
+        recipes.Add(binding.ReplayRecipeId);
+        return true;
+    }
+}
