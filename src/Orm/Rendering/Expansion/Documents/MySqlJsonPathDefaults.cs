@@ -28,8 +28,11 @@ internal static class MySqlJsonPathDefaults
             : $"COALESCE({parent},'null')";
 
         bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
-        if (mariaColumn && wrapped)
-            throw Reject("member-column-wrapper", "MariaDB cannot correlate the recursive JSON wrapper of this member sequence to its outer table.");
+        var wrapColumn = mariaColumn && wrapped ? (ColumnNode)document : null;
+        var wrapTable = wrapColumn is not null && writer is RenderContext context
+            ? context.Scope.ReadTable(wrapColumn.Relation) : null;
+        if (wrapColumn is not null && wrapTable is null)
+            throw Reject("member-column-wrapper", "A MariaDB wrapped member sequence requires a visible base-table column.");
         if (!text) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
@@ -64,7 +67,8 @@ internal static class MySqlJsonPathDefaults
         if (wrapped && sequence)
         {
             writer.Write(" WHEN " + multiple + " THEN ");
-            Checked(parent, false, true);
+            if (wrapColumn is null) Checked(parent, false, true);
+            else MariaJsonColumnMembers.WriteWrapped(wrapTable!, wrapColumn, memberChain!, present, enclosingBytes, text, writer);
         }
         writer.Write(" ELSE ");
         if (query)

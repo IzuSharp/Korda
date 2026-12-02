@@ -39,17 +39,39 @@ internal static class MySqlDocumentPathCases
             ColumnCase("strict-wildcard", Sql.JsonValue(payload, wildcard).Returning(SqlTypes.NullableText)
                 .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
 
+            foreach (var (label, selector) in new[] {
+                ("mixed-index", "$.items[0].v"), ("wildcard-member", "$.items[*].v"),
+                ("last-index", "$.items[*].v[0]"), ("last-type", "$.items[*].v.type()"),
+                ("last-size", "$.items[*].v.size()"), ("two-wildcards", "$.items[*][*].v"),
+                ("strict-member", "strict $.items[*].v") })
+                ColumnCase("wrapped-" + label, Sql.JsonQuery(payload, Sql.Literal(selector))
+                    .Returning(Sql.NullableJsonType).WithUnconditionalWrapper().NullOnError());
+
+            if (family == DatabaseFamily.MariaDb)
+            {
+                var derivedSource = Sql.Select(payload.As("payload")).From(source).AsTable("member_view");
+                CheckUnavailable(derivedSource, derivedSource.Column("payload", Sql.NullableJsonType));
+                var tableFunction = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject()), "$[*]")
+                    .As("member_function", Sql.DocumentColumn("payload", Sql.NullableJsonType).Path("$"));
+                CheckUnavailable(tableFunction, tableFunction.Column("payload", Sql.NullableJsonType));
+
+                void CheckUnavailable(TableLike relation, Field<JsonText?> field)
+                {
+                    var result = Sql.JsonQuery(field, nestedPath).Returning(Sql.NullableJsonType).WithConditionalWrapper();
+                    try
+                    {
+                        SqlRenderer.Render(Sql.Select(result).From(relation), profile with { Rules = new ColumnRules() });
+                        throw new Exception("The wrapped member sequence accepted an unproved relation.");
+                    }
+                    catch (KordaOrmException miss) when (miss is { Code: "KORM-DIALECT-001",
+                        Operation: "document.json-table-path.member-column-wrapper" }) { }
+                }
+            }
+
             void ColumnCase<T>(string label, Field<T> expression)
             {
                 var selected = Sql.Select(expression).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
                 var render = profile with { Rules = new ColumnRules() };
-                if (family == DatabaseFamily.MariaDb && label == "wrapped")
-                {
-                    try { SqlRenderer.Render(selected, render); }
-                    catch (KordaOrmException error) when (error is { Code: "KORM-DIALECT-001",
-                        Operation: "document.json-table-path.member-column-wrapper" }) { return; }
-                    throw new Exception("The MariaDB member-sequence CTE lost its outer document qualifier.");
-                }
                 var rendered = SqlRenderer.Render(selected, render);
                 if (!rendered.Parameters.IsEmpty || !rendered.Sql.Contains("`j`.`payload`"))
                     throw new Exception("A JSON column input was rebound or captured as an argument.");
