@@ -26,7 +26,7 @@ internal static class MariaJsonColumnMembers
         string lastValue = Item(final, lastIndex);
         string count = "COUNT(CASE WHEN " + lastFound + " THEN 1 END)";
         writer.Write(cardinality
-            ? chain.Strict ? "CASE WHEN " + count + "<COUNT(*) THEN -1 ELSE " + count + " END" : count
+            ? chain.Strict ? "CASE WHEN " + HasStrictFailure(chain) + " THEN -1 ELSE " + count + " END" : count
             : "CASE WHEN " + count + "=1 THEN MAX(" + lastValue + ") END");
         writer.Write(" FROM JSON_TABLE(");
         writer.Visit(column, 0);
@@ -36,6 +36,18 @@ internal static class MariaJsonColumnMembers
         for (int index = 0; index < chain.Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            if (chain.Steps[index] is MySqlJsonMemberChain.ArrayElements)
+            {
+                string isArray = "COALESCE(JSON_TYPE(" + previous + "),'NULL')='ARRAY'";
+                writer.Write(" LEFT JOIN JSON_TABLE(CASE WHEN " + isArray + " THEN " + previous +
+                    " ELSE " + (chain.Strict ? "'[]'" : "'[0]'") + " END,'$[*]' COLUMNS(n FOR ORDINALITY,v JSON PATH '$')) AS e" +
+                    i + " ON (" + found + ") LEFT JOIN JSON_TABLE(COALESCE(CASE WHEN " + isArray + " THEN e" + i +
+                    ".v ELSE " + previous + " END,'null'),'$' COLUMNS(n FOR ORDINALITY,v JSON PATH '$')) AS a" + i +
+                    " ON e" + i + ".n IS NOT NULL");
+                previous = Item(i, true);
+                found = Found(i, true);
+                continue;
+            }
             if (chain.Steps[index] is MySqlJsonMemberChain.ItemMethod method)
             {
                 writer.Write(" LEFT JOIN JSON_TABLE(" + method.Result(previous) +
@@ -80,6 +92,26 @@ internal static class MariaJsonColumnMembers
             found = Found(i, false);
         }
         writer.Write(" HAVING COUNT(*)>0");
+    }
+
+    private static string HasStrictFailure(MySqlJsonMemberChain chain)
+    {
+        var errors = new List<string>();
+        string input = "m0.v", active = "TRUE";
+        for (int index = 0; index < chain.Steps.Count; index++)
+        {
+            var step = chain.Steps[index];
+            string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            bool direct = step is not MySqlJsonMemberChain.Member;
+            string found = Found(i, direct);
+            string invalid = step is MySqlJsonMemberChain.ArrayElements
+                ? "COALESCE(JSON_TYPE(" + input + "),'NULL')<>'ARRAY'"
+                : "NOT COALESCE(" + found + ",FALSE)";
+            errors.Add("(" + active + " AND " + invalid + ")");
+            active = found;
+            input = Item(i, direct);
+        }
+        return "MAX(" + string.Join(" OR ", errors) + ")";
     }
 
     private static string Found(string i, bool subscript) => subscript ? "a" + i + ".n IS NOT NULL" :

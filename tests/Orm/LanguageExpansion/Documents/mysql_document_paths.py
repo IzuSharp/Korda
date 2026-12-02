@@ -40,6 +40,14 @@ def verify(client, family, directory, env=None):
                                 input=fixture + selection, text=True, capture_output=True, env=env)
         assert result.returncode == 0 and result.stdout.splitlines() == expected, (shape, result)
         executed += 1
+    strict_inputs = ['{"items":[]}', '{"items":[{"v":4}]}', '{"items":[null]}', '{}', '{"items":[{"v":3},{"x":1}]}']
+    selection = (directory / (prefix + "-column-chain-strict-wildcard.sql")).read_text()
+    values = ",".join(f"({idx},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for idx, doc in enumerate(strict_inputs))
+    sql = "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); INSERT INTO member_source VALUES " + values + "; " + selection
+    real = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                          input=sql, text=True, capture_output=True, env=env)
+    assert real.returncode == 0 and real.stdout.splitlines() == ["missing", "4", "invalid", "invalid", "invalid"], real
+    executed += 1
     if not mysql:
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
@@ -95,6 +103,12 @@ def verify(client, family, directory, env=None):
         assert not caught.returncode and caught.stdout.strip() == expected, (family, caught)
 
     for name, document, value, query in (
+        ("wildcard", '{"items":[[{"v":1},{"v":2}],{"v":3}]}', "invalid", "[1,2,3]"),
+        ("wildcard-strict", '{"items":[]}', "missing", "missing"),
+        ("wildcard-strict", '{"items":[null]}', "invalid", "invalid"),
+        ("wildcard-strict", '{}', "invalid", "invalid"),
+        ("double-wildcard", '[[1,2],[3],4]', "invalid", "[1,2,3,4]"),
+        ("wildcard-type", '{"items":[3,[4],null]}', "invalid", '["number","array","null"]'),
         ("type", "null", "null", '"null"'),
         ("upper-type", "true", "boolean", '"boolean"'),
         ("mixed-size-method", "[1,2,3]", "3", "3"),

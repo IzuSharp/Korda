@@ -35,6 +35,10 @@ internal static class MySqlDocumentPathCases
                 .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
             ColumnCase("indexed-query", Sql.JsonQuery(payload, mixedColumnPath).Returning(Sql.NullableJsonType).WithoutWrapper());
 
+            var wildcard = Sql.Literal("strict $.items[*].v");
+            ColumnCase("strict-wildcard", Sql.JsonValue(payload, wildcard).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+
             void ColumnCase<T>(string label, Field<T> expression)
             {
                 var selected = Sql.Select(expression).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
@@ -131,7 +135,7 @@ internal static class MySqlDocumentPathCases
             Emit("large-index", Sql.JsonQuery(input, Sql.Literal("$.n[last-2147483647]", SqlTypes.Text)).NullOnEmpty());
             foreach (var invalidIndex in new[] { "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[0 to]", "$[#-1]", "$[-1]", "$[0,,1]", "$[0,1].a" })
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidIndex, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
-            foreach (var invalidPath in new[] { "$.\"bad\\q\"", "$.\"\\ud800\"", "$.\"a\\\"b\"[*].nested" })
+            foreach (var invalidPath in new[] { "$.\"bad\\q\"", "$.\"\\ud800\"", "$.\"a\\\"b\"[*].unexpected()" })
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidPath, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
             foreach (string route in new[] { "json-query.root-subscripts.bound-or-literal.nullable-text", "json-value.root-subscripts.bound-or-literal.nullable-text",
                 "json-path.root-subscripts.bound-or-literal.nullable-json" })
@@ -191,6 +195,8 @@ internal static class MySqlDocumentPathCases
                 ("three", "$.n.k.z"), ("subscript", "$.items[0].v"), ("strict-subscript", "strict $.items[0].v"),
                 ("last-member", "lax $.items[last - 1].v"), ("last-index", "strict $.items[last]"),
                 ("type", "$.type()"), ("upper-type", "$.TYPE()"), ("mixed-size-method", "$.SiZe()"), ("size", "$.size()"), ("size-strict", "strict $.size()"),
+                ("wildcard", "$.items[*].v"), ("wildcard-strict", "strict $.items[*].v"),
+                ("double-wildcard", "$[*][*]"), ("wildcard-type", "$.items[*].type()"),
                 ("mixed-type", "$.items[0].v.type()"), ("mixed-size", "strict $.items[0].v.size()"), ("quoted", "lax $.\"a.b\".\"é\"") })
             {
                 var field = Sql.Literal(pathText);
@@ -314,7 +320,7 @@ internal static class MySqlDocumentPathCases
             var carried = Sql.JsonQuery(input, arrayPath).Returning(Sql.NullableJsonType).WithConditionalWrapper();
             Emit("sequence-nested", Sql.JsonArray(carried));
             Emit("sequence-error", arrayQuery.WithoutWrapper().ErrorOnError());
-            Reject(Sql.JsonQuery(input, Sql.Literal("$[*][*]", SqlTypes.Text)).WithConditionalWrapper(), "document.json-table-path.path-cardinality");
+            Reject(Sql.JsonQuery(input, Sql.Literal("$[*].unknown()", SqlTypes.Text)).WithConditionalWrapper(), "document.json-table-path.path-cardinality");
             Reject(query.Returning(SqlTypes.NullableInt32), "document.json-table-path.returning");
             var scalar = Sql.JsonValue(input, path);
             Emit("scalar", scalar.NullOnEmpty().NullOnError());
@@ -352,7 +358,7 @@ internal static class MySqlDocumentPathCases
                 if (!slots.SequenceEqual(new[] { fallback.Id, document.Id }))
                     throw new Exception("Mixed member/index fallback must bind the fallback and document once in SQL order.");
                 File.WriteAllText(Path.Combine(directory, family + "-path-indexed-captured-empty.sql"), "SELECT " + indexedDefault);
-                var unproved = Sql.JsonValue(input, Sql.Literal("$.nested[*].n")).Returning(SqlTypes.NullableText);
+                var unproved = Sql.JsonValue(input, Sql.Literal("$.nested[*].unknown()")).Returning(SqlTypes.NullableText);
                 Reject(unproved.DefaultOnEmpty(Sql.Value(fallback)), "document.json-table-path.path-cardinality");
                 if (family == DatabaseFamily.MariaDb)
                     Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float64), "document.maria.json-value.conversion-warning");
