@@ -23,7 +23,19 @@ internal static class PostgresJsonValueCases
             SaveQueries("json-jsonb-" + i, jsonQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
             SaveQueries("jsonb-json-" + i, jsonbQuery.Returning(Sql.NullableJsonType), Sql.NullableJsonType);
             SaveQueries("jsonb-jsonb-" + i, jsonbQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
-            if (i == 0) Save("calls", text.DefaultOnEmpty(Observe("empty_tick", empty)).DefaultOnError(Observe("error_tick", error)));
+            if (i == 0)
+            {
+                Save("calls", text.DefaultOnEmpty(Observe("empty_tick", empty)).DefaultOnError(Observe("error_tick", error)));
+                Save("value-empty-error", text.ErrorOnEmpty().DefaultOnError(error));
+                Save("value-error-error", text.DefaultOnEmpty(empty).ErrorOnError());
+                var json = jsonQuery.Returning(Sql.NullableJsonType).WithoutWrapper();
+                var outerEmpty = rows.Column("e", Sql.NullableJsonType);
+                var outerError = rows.Column("r", Sql.NullableJsonType);
+                Save("query-empty-error", json.ErrorOnEmpty().DefaultOnError(outerError));
+                Save("query-error-error", json.DefaultOnEmpty(outerEmpty).ErrorOnError());
+                Save("query-empty-array", json.WithJsonOnEmpty(JsonPathOutcome.EmptyArray).DefaultOnError(outerError));
+                Save("query-error-object", json.DefaultOnEmpty(outerEmpty).WithJsonOnError(JsonPathOutcome.EmptyObject));
+            }
         }
 
         void SaveQueries<T>(string name, Field<T> query, SqlType<T> type)

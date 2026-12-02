@@ -45,3 +45,31 @@ def verify(directory, run):
     result, empty, error = run(setup + f"SELECT json_agg(({expression}) ORDER BY i) FROM (VALUES {rows}) input(i,d,e,r); "
                                "SELECT count(*) FROM ticks WHERE outcome='empty'; SELECT count(*) FROM ticks WHERE outcome='error';").splitlines()
     assert json.loads(result) == [None, "E", None, "empty", "R", "E"] and (empty, error) == ("2", "1")
+
+    # Compare the original SQLSTATE as well as successful text, including after
+    # an error on the same connection. The inner exception handler observes the
+    # server error without aborting the next case.
+    setup = """CREATE FUNCTION pg_temp.observed(statement text) RETURNS text VOLATILE LANGUAGE plpgsql AS $$
+        DECLARE result text;
+        BEGIN
+            EXECUTE statement INTO result;
+            RETURN 'value:' || coalesce(result, '<SQL NULL>');
+        EXCEPTION WHEN OTHERS THEN RETURN 'error:' || SQLSTATE;
+        END $$;"""
+    comparisons = []
+    for kind, function, target in (("value", "JSON_VALUE", "text"), ("query", "JSON_QUERY", "json")):
+        default = "'fallback'" if target == "text" else """'{"fallback":2}'"""
+        pairs = [("empty-error", "ERROR", f"DEFAULT {default}::{target}"),
+                 ("error-error", f"DEFAULT {default}::{target}", "ERROR")]
+        if kind == "query":
+            pairs += [("empty-array", "EMPTY ARRAY", f"DEFAULT {default}::{target}"),
+                      ("error-object", f"DEFAULT {default}::{target}", "EMPTY OBJECT")]
+        for label, empty_policy, error_policy in pairs:
+            expression = (directory / f"postgres-correlated-{kind}-{label}.sql").read_text()
+            reference = (f"{function}(d,'$.n' RETURNING {target} {empty_policy} ON EMPTY {error_policy} ON ERROR)")
+            for document in (None, "{}", '{"n":null}', '{"n":"match"}', '{"n":[1,2]}', '[{"n":1},{"n":2}]'):
+                source = f" FROM (VALUES ({literal(document)}::json, {default}::{target},{default}::{target})) input(d,e,r)"
+                observed = literal(f"SELECT ({expression})::text" + source)
+                expected = literal(f"SELECT ({reference})::text" + source)
+                comparisons.append(f"SELECT pg_temp.observed({observed}) = pg_temp.observed({expected})")
+    assert run(setup + ";".join(comparisons)).splitlines() == ["t"] * len(comparisons)
