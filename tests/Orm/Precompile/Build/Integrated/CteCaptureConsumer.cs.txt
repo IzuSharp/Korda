@@ -1,0 +1,39 @@
+using Korda.Orm.Execution;
+
+internal static class CteCaptureConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        foreach (bool ordinary in new[] { false, true })
+        {
+            var trace = new List<string>();
+            int Run(Func<int> outer, Func<int> inner)
+            {
+                OrmSession Open() { trace.Add("session"); return session; }
+                return ordinary ? OrdinaryCteCaptureOrder.Read(outer, inner, Open) : CteCaptureOrder.Read(outer, inner, Open);
+            }
+
+            foreach (int cteValue in new[] { 17, 83 })
+            {
+                trace.Clear();
+                int Outer() { trace.Add("outer"); return -43; }
+                int Inner() { trace.Add("cte"); return cteValue; }
+                int result = Run(Outer, Inner);
+                if (result != (cteValue == 17 ? -43 : 0) || !trace.SequenceEqual(["outer", "cte", "session"]))
+                    throw new Exception($"Wrong CTE result or evaluation order: {result} / {string.Join(",", trace)}");
+            }
+
+            foreach (bool failOuter in new[] { false, true })
+            {
+                trace.Clear();
+                var failure = new FormatException("capture failed");
+                int Outer() { trace.Add("outer"); return failOuter ? throw failure : -43; }
+                int Inner() { trace.Add("cte"); throw failure; }
+                try { _ = Run(Outer, Inner); }
+                catch (FormatException e) when (ReferenceEquals(e, failure) &&
+                    trace.SequenceEqual(failOuter ? ["outer"] : new[] { "outer", "cte" })) { continue; }
+                throw new Exception("The CTE capture lost the original exception or read a later argument.");
+            }
+        }
+    }
+}
