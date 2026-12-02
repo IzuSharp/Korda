@@ -1,0 +1,76 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+internal static class StreamConstraintConsumer
+{
+    private sealed class CountingConnection() : SqliteConnection("Data Source=:memory:")
+    {
+        internal int Commands;
+        protected override DbCommand CreateDbCommand() { Commands++; return base.CreateDbCommand(); }
+    }
+
+    internal static void Verify()
+    {
+        using var db = new CountingConnection();
+        db.Open();
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var profile = SqliteProfile.Create(limit);
+            foreach (bool hasCodec in new[] { false, true })
+            {
+                var codecs = hasCodec ? SqliteServices.DefaultCodecs : new ProviderCodecCatalogBuilder().Build();
+                var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, codecs));
+                foreach (bool ordinary in new[] { false, true })
+                foreach (bool bound in new[] { false, true })
+                foreach (long value in new[] { -2L, 1L })
+                foreach (bool cancelled in new[] { false, true })
+                {
+                    var events = new List<string>();
+                    int before = db.Commands;
+                    var cancellation = new CancellationToken(cancelled);
+                    long Read() { events.Add("value"); return value; }
+                    ParameterValues Bind(Param<long> p) { events.Add("bind"); return ParameterValues.Empty.With(p, value); }
+                    OrmSession Open() { events.Add("session"); return session; }
+                    CancellationToken Token() { events.Add("token"); return cancellation; }
+                    string[] expected = [bound ? "bind" : "value", "session", "token"];
+                    IAsyncEnumerable<long> stream;
+                    try
+                    {
+                        stream = (ordinary, bound) switch {
+                            (true, true) => OrdinaryStreamQueries.Bound(limit, Bind, Open, Token),
+                            (true, false) => OrdinaryStreamQueries.Direct(Read, Open, Token),
+                            (false, true) => StreamConstraintQueries.Bound(limit, Bind, Open, Token),
+                            _ => StreamConstraintQueries.Direct(Read, Open, Token)
+                        };
+                        if (bound && value < 0) throw new InvalidDataException("An invalid explicit bound was deferred.");
+                    }
+                    catch (KordaOrmException e) when (bound && value < 0 && PureFailure(e))
+                    {
+                        if (db.Commands != before || !events.SequenceEqual(["bind"])) throw new InvalidDataException("Explicit binding read the session or token.");
+                        continue;
+                    }
+                    var iterator = stream.GetAsyncEnumerator();
+                    if (db.Commands != before || !events.SequenceEqual(expected)) throw new InvalidDataException("Stream admission was eager.");
+                    try
+                    {
+                        if (!iterator.MoveNextAsync().AsTask().GetAwaiter().GetResult() || iterator.Current != 1 ||
+                            cancelled || value < 0 || !hasCodec || db.Commands != before + 1) throw new InvalidDataException("Unexpected stream result.");
+                    }
+                    catch (OperationCanceledException e) when (cancelled && e.CancellationToken == cancellation) { }
+                    catch (KordaOrmException e) when (!cancelled && value < 0 && PureFailure(e)) { }
+                    catch (KordaOrmException e) when (!cancelled && value >= 0 && !hasCodec && e.Code == "KORM-BIND-005" &&
+                        e.Message.Contains("No closed write codec", StringComparison.Ordinal)) { }
+                    finally { iterator.DisposeAsync().AsTask().GetAwaiter().GetResult(); }
+                    if (db.Commands != before + (!cancelled && value >= 0 && hasCodec ? 1 : 0) || !events.SequenceEqual(expected))
+                        throw new InvalidDataException("A failed admission opened a command or repeated caller effects.");
+                }
+                session.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            }
+        }
+        static bool PureFailure(KordaOrmException e) => e.Code == "KORM-BIND-005" && e.Operation == "Bind" &&
+            e.Message.Contains("nonnegative", StringComparison.Ordinal);
+    }
+}

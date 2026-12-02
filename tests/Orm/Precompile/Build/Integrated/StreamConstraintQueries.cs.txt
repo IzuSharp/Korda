@@ -1,0 +1,18 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class StreamConstraintQueries
+{
+    internal static IAsyncEnumerable<long> Direct(Func<long> read, Func<OrmSession> open, Func<CancellationToken> token) =>
+        Sql.Select(Sql.Count().Over(Sql.Window().OrderBy(Sql.One().Asc())
+            .RowsBetween(WindowBound.Preceding(Sql.Value(read())), WindowBound.CurrentRow))).StreamAsync(open(), token());
+
+    internal static IAsyncEnumerable<long> Bound(int limit, Func<Param<long>, ParameterValues> values,
+        Func<OrmSession> open, Func<CancellationToken> token)
+    {
+        var offset = Sql.Param("distance", SqlTypes.Int64);
+        return SqlRenderer.Render(Sql.Select(Sql.Count().Over(Sql.Window().OrderBy(Sql.One().Asc())
+            .RowsBetween(WindowBound.Preceding(offset), WindowBound.CurrentRow))), SqliteProfile.Create(limit))
+            .Bind(values(offset)).StreamAsync(open(), token());
+    }
+}
