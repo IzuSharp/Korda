@@ -67,8 +67,8 @@ internal sealed record MySqlJsonFilter(MySqlJsonMemberWriter.Selection? Member, 
             // correlated EXISTS drops matches from an array-valued member otherwise.
             string any;
             if (Expected == "null" && !Equal)
-                any = "EXISTS (SELECT 1 FROM JSON_TABLE(" + item +
-                    ",'$[*]' COLUMNS(v JSON PATH '$')) AS c WHERE COALESCE(JSON_TYPE(c.v),'NULL')<>'NULL')";
+                any = "EXISTS (SELECT 1 FROM JSON_TABLE(CAST(" + item +
+                    " AS JSON),'$[*]' COLUMNS(v JSON PATH '$')) AS c WHERE COALESCE(JSON_TYPE(c.v),'NULL')<>'NULL')";
             else
             {
                 string pairs = Equal ? Expected : Expected == "true" ? "[false,null]" : "[true,null]";
