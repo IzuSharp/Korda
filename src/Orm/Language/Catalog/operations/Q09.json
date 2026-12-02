@@ -4196,7 +4196,10 @@
         "Q09-CURSOR-PREFIX",
         "Q09-SORT-MODEL",
         "Q09-RANK-PREFERENCE",
-        "Q09-ORDINAL"
+        "Q09-ORDINAL",
+        "tests/Orm/Precompile/Corpus/order_declaration_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -11626,7 +11629,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectLimitAfterOffsetStep.limit.45962936cca3e281274aa3d5",
@@ -12452,7 +12455,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 20 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17",
@@ -12485,7 +12489,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.3656987fab44e07aa62ef941",
@@ -12602,7 +12606,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 13 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.3a65c9bc4b4295baffb4e07c",
@@ -12705,7 +12710,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 11 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.456ffddfce0062b7d6f10a4e",
@@ -12780,7 +12786,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 7 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.6c3a007d7690187ef515ed72",
@@ -12834,7 +12841,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 4 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.6cbe0eb560c4b1e0201fbe40",
@@ -12993,7 +13001,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 19 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.6f9bd44896711bd0922942ef",
@@ -13075,7 +13084,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 8 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.7204eeb83d760220d469ac5e",
@@ -13255,7 +13265,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 22 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.73bd8f96cc61a6afaf3ef23c",
@@ -13400,7 +13411,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 17 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.747925178d55946aff88fc26",
@@ -13468,7 +13480,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 6 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.76963dfbb2ad8f78446a47b9",
@@ -13606,7 +13619,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 16 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.7bc4d31a733aced4b567043a",
@@ -13653,7 +13667,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 3 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.8ef7465cd1a249d0b617ef62",
@@ -13784,7 +13799,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 15 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.8f1e04621410ba6c2e7114e0",
@@ -13873,7 +13889,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 9 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.92cbbf6807b02236262ac66b",
@@ -13906,7 +13923,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.a40857eeada920d593319430",
@@ -14002,7 +14019,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 10 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.a5a0c86a24f2bae35591cde9",
@@ -14154,7 +14172,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 18 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.a7a5e24ef2e8a31cdf30c1d9",
@@ -14215,7 +14234,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 5 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.a96e0226e06b152de4c9c3e9",
@@ -14339,7 +14359,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 14 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.b4892e2048cefc06218836d2",
@@ -14449,7 +14470,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 12 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.bbcc3086bf32f50cf2398a5a",
@@ -14482,7 +14504,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.bdcf6320a480de246731bfed",
@@ -14515,7 +14537,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 1 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.bed3b2c5a189b7237df1334a",
@@ -14688,7 +14711,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 21 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectOrderByStep.orderBy.e27dffda77a57de20bcd2c5f",
@@ -14728,7 +14752,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl passes all 2 ordered fields to org.jooq.SelectOrderByStep.orderBy.1591ccda1bc6c3963f334e17 in declaration order."
     },
     {
       "Id": "org.jooq.SelectQuery.addLimit.69e3a1fd074e0b5fcf0804c0",
@@ -15145,7 +15170,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addOrderBy.3d27a6fa064a5efc9243b364",
@@ -15178,7 +15203,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addOrderBy.e0ae2e508c8f3555101ff31d",
@@ -15211,7 +15236,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectQueryImpl delegates the same ordered array to org.jooq.SelectQuery.addOrderBy.3d27a6fa064a5efc9243b364."
     },
     {
       "Id": "org.jooq.SelectQuery.addSeekAfter.3dc3717d763ce69d7736a284",
