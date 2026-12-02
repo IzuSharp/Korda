@@ -18,7 +18,8 @@ internal static class SqliteJsonPathWriter
         bool integral = boolean || bounds.HasValue;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
-        bool typedScalar = integral || uuid || temporal is not null;
+        bool floating = node.ResultType == SqlTypes.NullableFloat64.Descriptor;
+        bool typedScalar = integral || uuid || temporal is not null || floating;
         if (!text && !typedScalar && !scalarWire && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
         if (node.Arguments is not [var document, var path] || SqlSemanticBuilder.RelationalFieldType(path) != SqlTypes.Text.Descriptor)
@@ -36,6 +37,8 @@ internal static class SqliteJsonPathWriter
             throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
         if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
+        if (floating && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
+            throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
@@ -44,33 +47,33 @@ internal static class SqliteJsonPathWriter
         // Other inputs require a proof that reuse is unobservable.
         bool column = false;
         bool correlatedRoutine = document is NamedFunctionNode && RoutineInput(document, ref column) && column;
-        // The temporal proof also verifies every sibling in the fixed constructor tree.
-        if (temporal is null && !correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
+        // Typed constructor proofs also verify every sibling in the fixed tree.
+        if (temporal is null && !floating && !correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
         if (!query && node.Wrapper != JsonWrapper.Default)
             throw Reject("wrapper", "A JSON_VALUE result cannot have an array wrapper.");
 
-        // Successful values stay TEXT until both outcome policies have been applied.
-        // Integer 0 marks a present SQL/JSON null
-        // and integer 1 an error. A SQL NULL match denotes a missing path. These markers
-        // cannot collide with text such as '0', '1' or ''. Apply fallbacks outside the
-        // derived tables to retain their outer scope and evaluate only the selected branch.
+        // SQL NULL denotes a missing path. Distinct markers denote JSON null and an error.
+        // REAL results and fallbacks can equal numeric 0 or 1. BLOB markers avoid any
+        // conversion or loss of precision before the final NULLIF. Other results stay TEXT.
+        string jsonNull = floating ? "X'00'" : "0";
+        string failure = floating ? "X'01'" : "1";
         if (integral) writer.Write("CAST(");
         const string invalidDocument = "typeof(d)<>'text' OR instr(d,char(0))<>0 OR NOT json_valid(d)";
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT ");
         if (!rowPath)
-            writer.Write("CASE WHEN d IS NULL THEN 0 WHEN " + invalidDocument + " THEN 1 ELSE (SELECT CASE ");
+            writer.Write($"CASE WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ELSE (SELECT CASE ");
         else
             // A column path has no Bind phase. Validate its grammar before a SQL NULL
             // document or its outcome policies can hide an unsupported row value.
-            writer.Write("CASE WHEN bound_path IS NULL THEN 0 ELSE (SELECT CASE WHEN failed=2 THEN " +
-                "json_extract('[]','KORDA-SQLITE-JSON-COLUMN-PATH') WHEN d IS NULL THEN 0 WHEN " + invalidDocument + " THEN 1 ");
+            writer.Write($"CASE WHEN bound_path IS NULL THEN {jsonNull} ELSE (SELECT CASE WHEN failed=2 THEN " +
+                $"json_extract('[]','KORDA-SQLITE-JSON-COLUMN-PATH') WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);
-        if (dynamicPath || strict || methods.NeedsErrors) writer.Write("WHEN failed THEN 1 ");
-        writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : "WHEN many IS NOT NULL THEN 1 ELSE ");
+        if (dynamicPath || strict || methods.NeedsErrors) writer.Write($"WHEN failed THEN {failure} ");
+        writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : $"WHEN many IS NOT NULL THEN {failure} ELSE ");
         if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
         else if (scalarWire)
@@ -81,7 +84,10 @@ internal static class SqliteJsonPathWriter
         }
         else if (temporal is not null) temporal.WriteValue(query, writer);
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
-            writer.Write("CASE WHEN j IS NULL THEN NULL ELSE 1 END");
+            writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
+        else if (floating)
+            writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? failure : jsonNull)} " +
+                $"WHEN json_type(j) IN ('integer','real') THEN CAST((j ->> '$') AS REAL) ELSE {failure} END");
         else if (typedScalar)
         {
             // JSON_QUERY coerces the serialized JSON item. Quoted strings and the JSON
@@ -115,9 +121,9 @@ internal static class SqliteJsonPathWriter
         }
         writer.Write(" LIMIT 1 OFFSET 0)), coalesce(");
         Outcome(node.OnEmpty, "empty");
-        writer.Write(", 0)), 1), ");
+        writer.Write($", {jsonNull})), {failure}), ");
         Outcome(node.OnError, "error");
-        writer.Write("), 0)");
+        writer.Write($"), {jsonNull})");
         if (integral) writer.Write(" AS INTEGER)");
 
         void Outcome(DocumentOutcome outcome, string role)

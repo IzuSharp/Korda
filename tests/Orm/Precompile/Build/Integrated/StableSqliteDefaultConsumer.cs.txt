@@ -7,6 +7,7 @@ internal static class StableSqliteDefaultConsumer
 {
     internal static void Verify(DbConnection connection, OrmSession session)
     {
+        SqliteFloatingReturnConsumer.Verify(session);
         using var command = connection.CreateCommand();
         command.CommandText = "CREATE TABLE IF NOT EXISTS stable_default_words(id INTEGER PRIMARY KEY, word TEXT)";
         command.ExecuteNonQuery();
