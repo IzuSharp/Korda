@@ -123,6 +123,8 @@ internal static class DegreeSourceCases
                             failures.Add($"{row.Source} lost its reversed operands: {template.Sql}");
                     }
                 }
+                if (manifest == "implicit-key-sources.json")
+                    ForeignKeyDegreeCases.CheckImplicitProfile(row.Scenario!, site, profiles);
                 if (row.SelectedOperation is { } selected &&
                     site.Plan.ScalarExpression?.SelectedMetadataOperations().Contains(selected) != true &&
                     site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true &&

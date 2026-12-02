@@ -27,7 +27,15 @@ internal static partial class RenderCases
             var foreign = Sql.Constraint("ddl_fk").ForeignKey(key).References(parentTable, key);
             var implicitKey = Sql.CreateTable("ddl_implicit_fk").Columns(nullable)
                 .Constraint(Sql.ForeignKey(key).References(parentTable)).ToCommand();
-            if (family == DatabaseFamily.MySql) Reject(family, implicitKey.Node);
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                Reject(family, implicitKey.Node);
+                var table = Sql.CreateTable(Sql.Name("first_schema", "same_table")).Columns(nullable);
+                var reference = Sql.ForeignKey(key).References(Sql.Name("first_schema", "same_table"));
+                Reject(family, table.Unique(key).Constraint(reference).ToCommand().Node);
+                Reject(family, table.PrimaryKey(key).Constraint(
+                    Sql.ForeignKey(key).References(Sql.Name("second_schema", "same_table"))).ToCommand().Node);
+            }
             else WriteOperations(directory, family + ".implicit-fk.sql", [implicitKey.Node], family);
             var actions = Enum.GetValues<ReferentialAction>();
             foreach (var action in actions)

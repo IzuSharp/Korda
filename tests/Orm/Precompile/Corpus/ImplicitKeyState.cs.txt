@@ -13,7 +13,7 @@ internal sealed class ImplicitKeyState(DbConnection db, DatabaseFamily family, F
     private bool Maria => family == DatabaseFamily.MariaDb;
     private bool initialized, active;
     private int width;
-    private bool useSameNames;
+    private bool self;
 
     internal void Prepare(string scenario)
     {
@@ -26,24 +26,17 @@ internal sealed class ImplicitKeyState(DbConnection db, DatabaseFamily family, F
             initialized = true;
         }
         active = true;
-        bool declared = scenario.StartsWith("Declared", StringComparison.Ordinal);
-        width = int.Parse(scenario[(declared ? 8 : 4)..], CultureInfo.InvariantCulture);
-        useSameNames = Maria && !declared;
-        if (family == DatabaseFamily.MySql && width > 16)
+        self = scenario.StartsWith("Self", StringComparison.Ordinal);
+        width = int.Parse(scenario[(scenario.StartsWith("Declared", StringComparison.Ordinal) ? 8 : 4)..], CultureInfo.InvariantCulture);
+        if (self || family == DatabaseFamily.MySql && width > 16)
             return;
         var ordinals = Enumerable.Range(1, width).ToArray();
-        string p = useSameNames ? "c" : "p";
-        string columns = string.Join(",", ordinals.Select(i => $"{p}{i} INTEGER NOT NULL"));
-        if (!useSameNames)
-            columns += "," + string.Join(",", ordinals.Select(i => $"c{i} INTEGER NOT NULL"));
-        string primary = string.Join(",", (useSameNames ? ordinals.AsEnumerable() : ordinals.Reverse()).Select(i => p + i));
-        // A same-name candidate key is deliberately present. Platform inference must
-        // still refer to the declared primary key in its actual order.
-        string candidate = useSameNames ? "" : ", UNIQUE(" + string.Join(",", ordinals.Select(i => "c" + i)) + ")";
-        Execute($"CREATE TABLE {Parent} ({columns}, PRIMARY KEY({primary}){candidate})");
-        var values = ordinals.Select(i => 100 + i);
-        if (!useSameNames)
-            values = values.Concat(ordinals.Select(i => 900 + i));
+        string columns = string.Join(",", ordinals.Select(i => $"p{i} INTEGER NOT NULL").Concat(
+            ordinals.Select(i => $"c{i} INTEGER NOT NULL")));
+        string primary = string.Join(",", ordinals.Reverse().Select(i => "p" + i));
+        string candidate = string.Join(",", ordinals.Select(i => "c" + i));
+        Execute($"CREATE TABLE {Parent} ({columns}, PRIMARY KEY({primary}), UNIQUE({candidate}))");
+        var values = ordinals.Select(i => 100 + i).Concat(ordinals.Select(i => 900 + i));
         Execute($"INSERT INTO {Parent} VALUES({string.Join(",",values)})");
     }
     internal void Finish()
@@ -63,28 +56,29 @@ internal sealed class ImplicitKeyState(DbConnection db, DatabaseFamily family, F
     internal void Check(string scenario)
     {
         var ordinals = Enumerable.Range(1, width).ToArray();
-        if (Maria)
+        if (Maria || family == DatabaseFamily.MySql)
         {
             using var command = db.CreateCommand();
             command.CommandText =
-                $"SELECT column_name,referenced_column_name FROM information_schema.key_column_usage WHERE table_schema=database() AND table_name='{Child}' AND referenced_table_name='{Parent}' ORDER BY ordinal_position";
+                $"SELECT column_name,referenced_column_name FROM information_schema.key_column_usage WHERE table_schema=database() AND table_name='{Child}' AND referenced_table_name='{(self ? Child : Parent)}' ORDER BY ordinal_position";
             using var rd = command.ExecuteReader();
             foreach (int i in ordinals)
             {
-                string expected = useSameNames ? "c" + i : "p" + (width + 1 - i);
+                string expected = "p" + (width + 1 - i);
                 if (!rd.Read() || rd.GetString(0) != "c" + i || rd.GetString(1) != expected)
                     throw new InvalidDataException("Incorrect physical foreign key at column " + i);
             }
             if (rd.Read())
                 throw new InvalidDataException("Foreign key had an additional column.");
         }
-        var expectedTuple = (useSameNames ? ordinals.AsEnumerable() : ordinals.Reverse()).Select(i => 100 + i);
-        Insert(expectedTuple);
+        var expectedTuple = ordinals.Reverse().Select(i => 100 + i);
+        Insert(self ? expectedTuple.Concat(ordinals.Select(i => 100 + i)) : expectedTuple);
         try
         {
-            Insert(ordinals.Select(i => 900 + i));
+            var invalid = ordinals.Select(i => 900 + i);
+            Insert(self ? invalid.Concat(ordinals.Select(i => 200 + i)) : invalid);
         }
-        catch (DbException e) when (Pg && e.SqlState == "23503" || Lite && errorNumber(e) == 19 || Maria && errorNumber(e) == 1452)
+        catch (DbException e) when (Pg && e.SqlState == "23503" || Lite && errorNumber(e) == 19 || (Maria || family == DatabaseFamily.MySql) && errorNumber(e) == 1452)
         {
             if (Number($"SELECT count(*) FROM {Child}") == 1)
                 return;

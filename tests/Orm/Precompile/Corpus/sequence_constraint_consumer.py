@@ -27,13 +27,14 @@ def constraint_rejections(scenario, operation):
 
 
 def implicit_rejections(scenario, operation):
-    width = int(scenario.removeprefix("Declared").removeprefix("Bare"))
+    width = int(scenario.removeprefix("Declared").removeprefix("Bare").removeprefix("Self"))
+    bare = scenario.startswith("Bare")
     refusal = (
         "mysql.index.maximum-key-parts"
         if width > 16
-        else "mysql.foreign-key.explicit-target-columns"
+        else "mysql.foreign-key.explicit-target-columns" if bare else None
     )
-    return None, None, refusal, None
+    return None, None, refusal, "mariadb.foreign-key.unknown-primary-key" if bare else None
 
 
 def prepare_sequences(corpus, app, groups):
