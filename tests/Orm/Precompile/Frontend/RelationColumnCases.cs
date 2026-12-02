@@ -19,7 +19,8 @@ internal static class RelationColumnCases
         var sources = new List<string>();
         foreach (var source in new[] { $"Sql.Lateral({derived})", $"TableSampling.TableSample({derived}, Sql.Literal(100))", fragment })
         {
-            sources.Add($"var t={source}; return Sql.Select(t.Column(\"n\",SqlTypes.Int32)).From(t).First(s);");
+            var from = source.StartsWith("TableSampling.", StringComparison.Ordinal) ? "t.GetTable()" : "t";
+            sources.Add($"var t={source}; return Sql.Select(t.Column(\"n\",SqlTypes.Int32)).From({from}).First(s);");
             sources.Add($"var t={source}; return Sql.Select(Sql.Literal(t.Shape.Columns.Length)).First(s);");
         }
         foreach (var op in new[] { "As", "AsTable" })
