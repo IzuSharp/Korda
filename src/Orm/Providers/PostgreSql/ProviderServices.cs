@@ -18,7 +18,10 @@ public sealed class PostgreSqlServices : ProviderServices
         typeof(T) == typeof(NpgsqlRange<DateOnly>) || typeof(T) == typeof(NpgsqlRange<DateOnly>?) ||
         typeof(T) == typeof(NpgsqlRange<decimal>) || typeof(T) == typeof(NpgsqlRange<decimal>?) ||
         typeof(T) == typeof(NpgsqlRange<DateTime>) || typeof(T) == typeof(NpgsqlRange<DateTime>?) ||
-        typeof(T) == typeof(NpgsqlRange<DateTimeOffset>) || typeof(T) == typeof(NpgsqlRange<DateTimeOffset>?);
+        typeof(T) == typeof(NpgsqlRange<DateTimeOffset>) || typeof(T) == typeof(NpgsqlRange<DateTimeOffset>?) ||
+        ArrayRow<T, int>() || ArrayRow<T, int?>() || ArrayRow<T, long>() || ArrayRow<T, long?>() || ArrayRow<T, string>();
+    private static bool ArrayRow<TRow, TElement>() =>
+        typeof(TRow) == typeof(SqlArray<TElement>) || typeof(TRow) == typeof(SqlArray<TElement>?);
 
     /// <summary>The standard closed PostgreSQL codecs.</summary>
     public static ProviderCodecCatalog DefaultCodecs { get; } = ScalarCodecs.Build();

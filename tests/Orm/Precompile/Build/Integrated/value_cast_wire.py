@@ -9,6 +9,8 @@ def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     sys.path.insert(0, str(corpus))
     try:
+        from aggregate_factories import write as write_aggregates
+        from aggregate_factory_consumer import prepare as prepare_aggregates
         from value_cast_consumer import prepare
         from value_cast_sources import write
         from pattern_sources import write as write_patterns
@@ -60,6 +62,15 @@ def verify(root, config, version, env, run):
                  for r in json.loads((sources/name).read_bytes())]
     assert len(documents) == 2
     prepare_documents(sources, app, sorted({r["group"] for r in documents}))
+    write_aggregates(sources, only={
+        "org.jooq.Field.countDistinct.f4bf3631ee7898b6dde52adb",
+        "org.jooq.impl.DSL.corr.37eea4c55b40b1b0ffd61229",
+        "org.jooq.impl.DSL.listAgg.90da23e48a3ada37c4a56299",
+        "org.jooq.impl.DSL.percentileCont.fb2195b82cfcc7056f33627e",
+    })
+    aggregates = json.loads((sources / "aggregate-factories.json").read_bytes())
+    assert len(aggregates) == 7
+    prepare_aggregates(sources, app, sorted({r["group"] for r in aggregates}))
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -71,6 +82,7 @@ using Korda.Orm.Sqlite;
 using Microsoft.Data.Sqlite;
 using var connection = new SqliteConnection("Data Source=:memory:");
 connection.Open();
+AggregateInputRows.Prepare(connection, DatabaseFamily.Sqlite);
 foreach (int limit in new[] {32766, 41})
 {
     var profile = SqliteProfile.Create(limit);
@@ -79,6 +91,7 @@ foreach (int limit in new[] {32766, 41})
     PatternCaseConsumer.Run(session, profile.Family, limit == 41);
     ConditionConsumer.Run(connection, session, profile.Family, limit == 41);
     ArrayXmlConsumer.Run(session, profile.Family);
+    AggregateFactoryConsumer.Verify(session, profile.Family);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Require", env=env)
@@ -88,6 +101,6 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans) + len(documents)
+    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates)
     assert sum(site["classification"] == "Compiled" for site in declarations) == expected
     assert sum(site["classification"] == "RuntimeExplicit" for site in declarations) == expected

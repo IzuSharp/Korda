@@ -77,7 +77,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -155,7 +158,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -276,7 +282,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -397,7 +406,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -518,7 +530,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -616,7 +631,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -676,7 +694,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -774,7 +795,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -850,7 +874,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -886,7 +913,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -964,7 +994,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1042,7 +1075,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1163,7 +1199,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1284,7 +1323,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1405,7 +1447,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1526,7 +1571,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1647,7 +1695,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1768,7 +1819,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1889,7 +1943,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2010,7 +2067,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2131,7 +2191,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2191,7 +2254,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2251,7 +2317,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2311,7 +2380,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2371,7 +2443,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E08"
+        "AGG-E08",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3004,7 +3079,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField.median forwards the receiver through numeric() to org.jooq.impl.DSL.median.c98983ad26595b4546036f7d; the installed ordinary and compiled consumers verify the same physical result."
     },
     {
       "Id": "org.jooq.Field.stddevPop.f2da379ca980c1e5ecedcf6d",
@@ -3046,7 +3122,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField.stddevPop forwards the receiver through numeric() to org.jooq.impl.DSL.stddevPop.ce7070f086897539eb850199; the installed ordinary and compiled consumers verify the same physical result."
     },
     {
       "Id": "org.jooq.Field.stddevSamp.d780897dfd252c0e9a7d8def",
@@ -3088,7 +3165,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField.stddevSamp forwards the receiver through numeric() to org.jooq.impl.DSL.stddevSamp.0ba1eeb2f5067902e6d691cb; the installed ordinary and compiled consumers verify the same physical result."
     },
     {
       "Id": "org.jooq.Field.varPop.6a6bc3d371fcd605b410aeab",
@@ -3130,7 +3208,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField.varPop forwards the receiver through numeric() to org.jooq.impl.DSL.varPop.9a38e4c807b1f8d56d104507; the installed ordinary and compiled consumers verify the same physical result."
     },
     {
       "Id": "org.jooq.Field.varSamp.4f6d0858287d5ce43acc1193",
@@ -3172,7 +3251,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField.varSamp forwards the receiver through numeric() to org.jooq.impl.DSL.varSamp.5c2eabe3b65f0c9b93af8f67; the installed ordinary and compiled consumers verify the same physical result."
     },
     {
       "Id": "org.jooq.impl.DSL.approxPercentileCont.78e57fc5f4b2918856913ec5",
@@ -3198,7 +3278,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.approxPercentileCont.f4caee47e2837eea162f5ea7",
@@ -3224,7 +3305,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.approxPercentileDisc.a6ffd48826f937a175a86850",
@@ -3250,7 +3332,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.approxPercentileDisc.d7dc50bc0e4e2a36a0a2b508",
@@ -3276,7 +3359,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.corr.37eea4c55b40b1b0ffd61229",
@@ -3378,7 +3462,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.covarPop.3fab2a70bfb23d4f51761b86",
@@ -3480,7 +3565,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.covarSamp.60d32bd1dac9fae3c1d232ab",
@@ -3582,7 +3668,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.maxBy.cca162169b90a587c3735672",
@@ -3661,7 +3748,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.median.c98983ad26595b4546036f7d",
@@ -3703,7 +3791,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.minBy.667830117edc780f7e215030",
@@ -3782,7 +3871,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.mode.0cb270a0fa8f117d0ac09c6f",
@@ -3800,7 +3890,8 @@
           "ReturnType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.mode.e2a2df6924feed135f84fee9",
@@ -3858,7 +3949,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.percentileCont.014547343cea2f3c7bedf512",
@@ -3884,7 +3976,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.percentileCont.fb2195b82cfcc7056f33627e",
@@ -3910,7 +4003,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.percentileDisc.064c3002927c21c203401dde",
@@ -3936,7 +4030,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.percentileDisc.94982d6940c995f6ded96c36",
@@ -3962,7 +4057,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrAvgX.635ec794929f7e266448e1dc",
@@ -4064,7 +4160,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrAvgY.505eba4fabdd7806ed93a22a",
@@ -4166,7 +4263,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrCount.607eb2529b8a2e57e12dbe89",
@@ -4268,7 +4366,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrIntercept.92dc8f66fb09edea7cc129e1",
@@ -4370,7 +4469,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrR2.9209f5110b4cc062d2147c2c",
@@ -4472,7 +4572,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrSXX.7fa315ae16ff6033de2c6eee",
@@ -4574,7 +4675,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrSXY.cd6bfb5727591e6e4fc641eb",
@@ -4676,7 +4778,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrSYY.5b06b03e817ea6a57e6f31fd",
@@ -4778,7 +4881,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.regrSlope.12f942ae55efc664566c10c5",
@@ -4880,7 +4984,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.stddevPop.ce7070f086897539eb850199",
@@ -4922,7 +5027,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.stddevSamp.0ba1eeb2f5067902e6d691cb",
@@ -4964,7 +5070,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.varPop.9a38e4c807b1f8d56d104507",
@@ -5006,7 +5113,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.varSamp.5c2eabe3b65f0c9b93af8f67",
@@ -5048,7 +5156,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.QOM.ApproxPercentileCont.$percentile.2c7d4d4793e019dcd32b4dd3",

@@ -23,6 +23,13 @@ var noRows = Sql.Sum(price).FilterWhere(Sql.False());
 var stored = (AggregateCallNode)sum.Node;
 Check(stored.ConversionId == "aggregate.int-sum.decimal" && stored.Filter == allowed.Node, "FILTER keeps conversion");
 var pg = new LeafWriter(DatabaseFamily.PostgreSql);
+try
+{
+    pg.Render(Sql.BinaryListAggDistinct(title).OrderBy(title.Desc()).Node);
+    throw new InvalidOperationException("A PostgreSQL binary DISTINCT aggregate accepted the unconverted text sort key.");
+}
+catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "list-agg.distinct-order-coercion") { }
+
 Check(ReferenceEquals(pg.LowerFilter(stored), stored), "PostgreSQL native FILTER");
 
 foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })

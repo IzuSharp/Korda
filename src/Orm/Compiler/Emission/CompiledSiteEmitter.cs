@@ -53,7 +53,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (!plan.IsNonQuery)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow) && plan.StructuralQuery is not null) &&
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow || terminal.IsArrayRow) && plan.StructuralQuery is not null) &&
                 !(terminal.IsTypedRow && plan.StructuralInputQuery?.RetainedValuesTable is not null) && plan.ScalarExpression?.Declaration?.UsesPortableCarrier != true && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
@@ -187,7 +187,7 @@ internal static class CompiledSiteEmitter
         }
         var rowFormat = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
-        string resultType = terminal is { IsDynamicRecord: true } or { IsTypedRow: true } || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
+        string resultType = terminal is { IsDynamicRecord: true } or { IsTypedRow: true } or { IsArrayRow: true } || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
             : plan.DtoProjection?.ResultTypeName ?? plan.StructuralInputQuery?.DtoResultType ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;

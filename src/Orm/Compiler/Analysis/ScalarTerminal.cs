@@ -10,6 +10,7 @@ namespace Korda.Orm.Compiler.Analysis;
 internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, bool IsAsync)
 {
     internal ScalarValueType? ValueType { get; private init; }
+    internal bool IsArrayRow => Generation.Discovery.ResultUsageDiscovery.IsSqlArray(RowType);
     internal bool HasSupportedRow => ValueType is not null;
     internal bool IsTypedRow => RowType is INamedTypeSymbol { Name: "Row", Arity: >= 1 and <= 22 } row &&
         row.ContainingNamespace.ToDisplayString() == "Korda.Orm" &&

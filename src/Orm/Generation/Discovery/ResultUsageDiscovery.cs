@@ -168,6 +168,20 @@ internal static class ResultUsageDiscovery
                 string.Concat(identity.PublicKeyToken.Select(value => value.ToString("x2", System.Globalization.CultureInfo.InvariantCulture))), metadataName);
     }
 
+    internal static bool IsSqlArray(ITypeSymbol type)
+    {
+        if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable)
+            type = nullable.TypeArguments[0];
+        if (type is not INamedTypeSymbol { MetadataName: "SqlArray`1", Arity: 1 } array ||
+            array.ContainingAssembly.Name != "Korda.Orm.Contracts" ||
+            !SymbolEqualityComparer.Default.Equals(array.OriginalDefinition, array.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.SqlArray`1")))
+            return false;
+        var element = array.TypeArguments[0];
+        if (element is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullableElement)
+            element = nullableElement.TypeArguments[0];
+        return element.SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_String;
+    }
+
     internal static bool IsScalar(INamedTypeSymbol type)
     {
         if (type.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T && type.TypeArguments[0] is INamedTypeSymbol value)
@@ -177,6 +191,7 @@ internal static class ResultUsageDiscovery
             or SpecialType.System_Int64 or SpecialType.System_UInt64 or SpecialType.System_Single or SpecialType.System_Double
             or SpecialType.System_Decimal or SpecialType.System_String or SpecialType.System_DateTime
             || type.ToDisplayString() is "System.Guid" or "System.DateOnly" or "System.TimeOnly" or "System.TimeSpan" or "System.DateTimeOffset"
+            || IsSqlArray(type)
             || (type.ToDisplayString() == "System.Numerics.BigInteger" && type.ContainingAssembly.Name == "System.Runtime.Numerics")
             || (type.MetadataName == "NpgsqlRange`1" && type.ContainingNamespace.ToDisplayString() == "NpgsqlTypes" &&
                 type.ContainingAssembly.Name == "Npgsql" && type.TypeArguments[0].ToDisplayString() is

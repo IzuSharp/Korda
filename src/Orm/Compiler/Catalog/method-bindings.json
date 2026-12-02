@@ -112765,7 +112765,10 @@
       "ResultRuleId": "aggregate.count.result",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Count",
-      "AvailabilityId": "aggregate.count"
+      "AvailabilityId": "aggregate.count",
+      "SourceAliases": [
+        "aggregate.count.asterisk"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -112795,7 +112798,10 @@
       "ResultRuleId": "aggregate.countDistinct.result",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
-      "AvailabilityId": "aggregate.countDistinct"
+      "AvailabilityId": "aggregate.countDistinct",
+      "SourceAliases": [
+        "aggregate.countDistinct.asterisk"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -112843,7 +112849,10 @@
       "ResultRuleId": "aggregate.countLarge.result",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.CountLarge",
-      "AvailabilityId": "aggregate.countLarge"
+      "AvailabilityId": "aggregate.countLarge",
+      "SourceAliases": [
+        "aggregate.countLarge.asterisk"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -112873,7 +112882,10 @@
       "ResultRuleId": "aggregate.countLargeDistinct.result",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
-      "AvailabilityId": "aggregate.countLargeDistinct"
+      "AvailabilityId": "aggregate.countLargeDistinct",
+      "SourceAliases": [
+        "aggregate.countLargeDistinct.asterisk"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

@@ -292,6 +292,9 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
         "M:Korda.Orm.TableAliases.GetAliased(Korda.Orm.TableLike)":
             ("relation.table-alias-model", "metadata.a01.alias.getaliased", "relation.closed-source"),
     }
+    for method in ("Count", "CountLarge", "CountDistinct", "CountLargeDistinct"):
+        operation = "aggregate." + method[0].lower() + method[1:]
+        metadata_names[f"M:Korda.Orm.Sql.{method}``1(Korda.Orm.Field{{``0}})"] = (operation, operation + ".asterisk", operation + ".result")
     record_origins = {
         "M:Korda.Orm.SqlCompositeConstructor`1.get_Declaration": ("model.n04.udtconstructor.read-udt", "model.n04.udtrecord.read-udt"),
         "M:Korda.Orm.SqlTableRecord`1.get_Table": ("model.n04.tablerecord.read-gettable", "model.n04.qualifiedrecord.read-getqualifier"),

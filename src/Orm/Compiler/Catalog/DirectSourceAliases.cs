@@ -42,6 +42,14 @@ internal static class DirectSourceAliases
             ("metadata.qualified.getschema", "metadata.qualified.model-schema", "metadata.named-declaration"),
         "M:Korda.Orm.Asterisk.get_Qualifier" =>
             ("metadata.a01.asterisk.qualifier", "metadata.a01.asterisk.table", "metadata.star"),
+        "M:Korda.Orm.Sql.Count``1(Korda.Orm.Field{``0})" =>
+            ("aggregate.count", "aggregate.count.asterisk", "aggregate.count.result"),
+        "M:Korda.Orm.Sql.CountLarge``1(Korda.Orm.Field{``0})" =>
+            ("aggregate.countLarge", "aggregate.countLarge.asterisk", "aggregate.countLarge.result"),
+        "M:Korda.Orm.Sql.CountDistinct``1(Korda.Orm.Field{``0})" =>
+            ("aggregate.countDistinct", "aggregate.countDistinct.asterisk", "aggregate.countDistinct.result"),
+        "M:Korda.Orm.Sql.CountLargeDistinct``1(Korda.Orm.Field{``0})" =>
+            ("aggregate.countLargeDistinct", "aggregate.countLargeDistinct.asterisk", "aggregate.countLargeDistinct.result"),
         _ => null
     };
 
