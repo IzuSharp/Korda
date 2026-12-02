@@ -42,6 +42,7 @@ internal static class TextPatternConsumer
                 (compiled ? CompiledTextPatterns.CharLength(session) : OrdinaryTextPatterns.CharLength(session)) != 3 ||
                 (compiled ? CompiledTextPatterns.ReplaceQuantifier(session) : OrdinaryTextPatterns.ReplaceQuantifier(session)) != true ||
                 (compiled ? CompiledTextPatterns.ReadQuantifier(session) : OrdinaryTextPatterns.ReadQuantifier(session)) != (int)Quantifier.All ||
+                !(compiled ? CompiledTextPatterns.Escaped(session) : OrdinaryTextPatterns.Escaped(session)) ||
                 !(compiled ? CompiledTextPatterns.ReadEscape(session) : OrdinaryTextPatterns.ReadEscape(session)))
                 throw new Exception("Text model reconstruction or the physical length carrier changed.");
             byte[] pattern = [97, 37];

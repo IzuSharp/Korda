@@ -29,6 +29,8 @@ internal static class CompiledTextPatterns
             .WithQuantifiedPattern(Sql.All(Sql.Select(Sql.Literal("a%")))))).First(session);
     internal static int ReadQuantifier(OrmSession session) =>
         Sql.Select(Sql.Literal((int)Sql.Literal("ab").Like(Sql.All(Sql.Select(Sql.Literal("a%")))).GetQuantifiedPattern(SqlTypes.Text).GetQuantifier())).First(session);
+    internal static bool Escaped(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Literal("a_b").Like(Sql.Literal("a!_b")).Escape('!').GetPatternEscape() is '!')).First(session);
     internal static bool ReadEscape(OrmSession session) =>
         Sql.Select(Sql.Literal(Sql.Literal("ab").Like(Sql.Literal("a%")).GetPatternEscape() is null)).First(session);
 }

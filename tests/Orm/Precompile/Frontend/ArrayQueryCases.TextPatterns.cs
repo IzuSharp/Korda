@@ -34,6 +34,7 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.Field(Sql.Literal(new byte[] { 97 }).NotBinaryLike(Sql.Literal(new byte[] { 37 }))))),
             Case(() => Sql.Select(Sql.Field(Sql.Literal(new byte[] { 97 }).BinaryLike(Sql.Any(Sql.Select(Sql.Literal(new byte[] { 37 }))))))),
             Case(() => Sql.Select(Sql.Field(Sql.Literal(new byte[] { 97 }).NotBinaryLike(Sql.All(Sql.Select(Sql.Literal(new byte[] { 37 }))))))),
+            Case(() => Sql.Select(Sql.Literal(Sql.Literal("a").Like(Sql.Literal("%")).Escape('!').GetPatternEscape() is '!'))),
             Case(() => Sql.Select(Sql.Literal(Sql.Literal("a").Like(Sql.Literal("%")).GetPatternEscape() is null))),
             Case(() => Sql.Select(Sql.Literal((int)Sql.Literal("a").Like(Sql.Any(Sql.Select(Sql.Literal("%")))).GetQuantifiedPattern(SqlTypes.Text).GetQuantifier()))),
             Case(() => Sql.Select(Sql.Field(Sql.Literal("a").Like(Sql.Any(Sql.Select(Sql.Literal("b%")))).WithQuantifiedPattern(Sql.All(Sql.Select(Sql.Literal("%"))))))),

@@ -56,6 +56,7 @@ def verify_manifest(app, manifest, families=("Sqlite",)):
         "CharLength": "text.charLength64", "Binary": "atom.a06.binaryLike", "QuantifiedBinary": "atom.a06.notBinaryLike.quantified",
         "ReplaceQuantifier": "model.a06.patternmodel.withquantifiedpattern",
         "ReadQuantifier": "model.a06.patternmodel.getquantifiedpattern", "ReadEscape": "model.a06.patternmodel.getpatternescape",
+        "Escaped": "atom.a06.escape",
     }
     required.update({name + family: row[-1] for family in families for name, row in HANDLES.items()})
     lines = (app / "CompiledTextPatterns.cs").read_text().splitlines()

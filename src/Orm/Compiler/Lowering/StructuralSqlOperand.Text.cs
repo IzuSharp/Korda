@@ -31,7 +31,8 @@ internal sealed partial class StructuralSqlOperand
         if (TryCaptureText(call, binding, out result)) return true;
         bool patternProducer = owner == nameof(PatternPredicates) && method.Name is nameof(PatternPredicates.Like) or nameof(PatternPredicates.NotLike) &&
             method.Parameters[1].Type is INamedTypeSymbol { Name: nameof(Field<int>) or "QuantifiedQuery" };
-        if (!patternProducer && binding.ResultRuleId != "text.closed-model" &&
+        bool escaped = owner == nameof(PatternPredicates) && binding.OperationId == "atom.a06.escape";
+        if (!escaped && !patternProducer && binding.ResultRuleId != "text.closed-model" &&
             !(binding.ResultRuleId == "text.parameter" && windowHandles is not null)) return false;
         var args = new object?[method.Parameters.Length];
         foreach (var arg in call.Arguments)
@@ -78,6 +79,7 @@ internal sealed partial class StructuralSqlOperand
             (nameof(PatternPredicates), nameof(PatternPredicates.NotLike), [Field<string> field, Field<string> pattern]) => field!.NotLike(pattern!),
             (nameof(PatternPredicates), nameof(PatternPredicates.Like), [Field<string> field, QuantifiedQuery<object> pattern]) => field!.Like(QuantifiedAs<string>(pattern)),
             (nameof(PatternPredicates), nameof(PatternPredicates.NotLike), [Field<string> field, QuantifiedQuery<object> pattern]) => field!.NotLike(QuantifiedAs<string>(pattern)),
+            (nameof(PatternPredicates), nameof(PatternPredicates.Escape), [Condition condition, char escape]) => condition.Escape(escape),
             (nameof(PatternModel), nameof(PatternModel.GetPatternEscape), [Condition condition]) => condition.GetPatternEscape(),
             (nameof(PatternModel), nameof(PatternModel.WithQuantifiedPattern), [Condition condition, QuantifiedQuery<object> pattern]) => condition.WithQuantifiedPattern(pattern),
             (nameof(PatternModel), nameof(PatternModel.GetQuantifiedPattern), [Condition condition, SqlTypeDescriptor type]) =>

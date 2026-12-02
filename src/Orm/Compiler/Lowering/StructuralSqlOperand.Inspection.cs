@@ -73,6 +73,7 @@ internal sealed partial class StructuralSqlOperand
             if (test is not IConstantPatternOperation { Value: { } expected } || pattern.Value.Type is not { } type) return false;
             var actual = Read(pattern.Value, type);
             if (expected.ConstantValue is { HasValue: true, Value: null }) result = actual is null;
+            else if (actual is char c && expected.ConstantValue is { HasValue: true, Value: char testChar }) result = c == testChar;
             else if (actual is SqlDependencyMode mode && Read(expected, type) is SqlDependencyMode value) result = mode == value;
             else return false;
             if (negate) result = !(bool)result;
