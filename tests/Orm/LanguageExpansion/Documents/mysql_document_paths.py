@@ -367,6 +367,25 @@ def verify_root_subscripts(execute):
                     assert strict.returncode == 0 and strict.stdout == result.stdout, (name, role, document, strict.stderr)
         assert execute("range-query-" + name, None).stdout.strip() == "NULL", name
 
+    # Strict wildcard yields an empty stream for an empty array. A numeric
+    # subscript, reversed range or an invalid list element is a structural error.
+    strict = {"first": [0], "last": [2], "full": [0, 1, 2], "descending": None,
+              "beyond": None, "negative": None, "repeat": [0, 0], "mixed": [0, 2, 0], "wildcard": [0, 1, 2]}
+    for label, indices in strict.items():
+        for doc, matches in (([2, 4, 6], None if indices is None else [[2, 4, 6][i] for i in indices]),
+                             ([], [] if label == "wildcard" else None), ("null", None), (3, None), ({"v": 2}, None)):
+            for role in ("value", "query"):
+                result = execute(f"range-{role}-strict-{label}", doc, raw=doc == "null")
+                assert result.returncode == 0, (label, role, doc, result.stderr)
+                text = result.stdout.rstrip("\n")
+                if matches is None or role == "value" and len(matches) > 1:
+                    assert text == "invalid", (label, role, doc, text)
+                elif not matches:
+                    assert text == "missing", (label, role, doc, text)
+                else:
+                    assert json.loads(text) == (matches[0] if len(matches) == 1 else matches), (label, role, doc, text)
+        assert execute(f"range-query-strict-{label}", None).stdout.strip() == "NULL"
+
 
 def verify_packet(client, family, directory, env=None):
     """Replay the prepared source at the actual 4096-byte server limit."""

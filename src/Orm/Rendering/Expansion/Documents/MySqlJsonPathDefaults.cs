@@ -4,7 +4,7 @@ namespace Korda.Orm;
 internal static class MySqlJsonPathDefaults
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes,
-        IReadOnlyList<SqlJsonSubscripts.Range>? ranges = null)
+        MySqlJsonSubscriptWriter.Selection? ranges = null)
     {
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
@@ -28,7 +28,13 @@ internal static class MySqlJsonPathDefaults
         if (!text) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
-        writer.Write($"CASE WHEN {alias}.present=0");
+        writer.Write("CASE");
+        if (ranges?.Strict == true)
+        {
+            writer.Write(" WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
+            Fallback(node.OnError);
+        }
+        writer.Write($" WHEN {alias}.present=0");
         if (sequence) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
         writer.Write(" THEN ");
         Fallback(node.OnEmpty);

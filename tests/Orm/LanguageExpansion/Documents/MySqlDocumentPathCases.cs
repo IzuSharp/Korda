@@ -85,14 +85,18 @@ internal static class MySqlDocumentPathCases
                     ? new[] { "json-value", "json-query", "returning", "null-on-empty", "null-on-error", "error-on-empty", "error-on-error" }
                     : new[] { route.StartsWith("json-value.", StringComparison.Ordinal) ? "json-value" : "json-query", "returning", "default-on-empty", "default-on-error" };
                 foreach (string role in roles)
-                    if (caps.Require("document." + role, route).State != SqlCapabilityState.Emulated)
-                        throw new InvalidOperationException("Missing SQL/JSON range capability " + route);
+                    foreach (string variant in new[] { route, route.Replace(".root-subscripts.", ".strict-root-subscripts.", StringComparison.Ordinal) })
+                        if (caps.Require("document." + role, variant).State != SqlCapabilityState.Emulated)
+                            throw new InvalidOperationException("Missing SQL/JSON range capability " + variant);
             }
             foreach (var (label, target) in new[] {
                 ("first", "$[0 to 2]"), ("tail", "$[1 to last]"), ("last-two", "$[last-1 to last]"),
                 ("clipped", "$[last-7 to 2]"), ("before", "$[0 to last-7]"), ("descending", "$[1 to 0]"),
                 ("last-first", "$[last to 0]"), ("repeat", "$[0,0,1]"), ("mixed", "$[2,0 to 1,last-1]"),
-                ("empty-middle", "$[0,2 to 1,0]"), ("negative", "$[-1 to 1]"), ("negative-first", "$[-2,0,1]") })
+                ("empty-middle", "$[0,2 to 1,0]"), ("negative", "$[-1 to 1]"), ("negative-first", "$[-2,0,1]"),
+                ("strict-first", "strict $[0]"), ("strict-last", "strict $[last]"), ("strict-full", " StRiCt $[0 to last]"),
+                ("strict-descending", "strict $[1 to 0]"), ("strict-beyond", "strict $[1 to 4]"), ("strict-negative", "strict $[-1 to 0]"),
+                ("strict-repeat", "strict $[0,0]"), ("strict-mixed", "strict $[0,2,0]"), ("strict-wildcard", "strict $[*]") })
             {
                 var rangePath = Sql.Literal(target);
                 var missing = Sql.Literal("missing", SqlTypes.NullableText);

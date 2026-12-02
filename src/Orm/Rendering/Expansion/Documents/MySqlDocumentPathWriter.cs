@@ -36,7 +36,7 @@ internal static class MySqlDocumentPathWriter
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
         if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
-            document is LiteralNode or ParameterNode && MySqlJsonSubscriptWriter.RootRanges(path.Value) is { } ranges)
+            document is LiteralNode or ParameterNode && MySqlJsonSubscriptWriter.RootSelection(path.Value) is { } ranges)
         {
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, ranges);
             return;
