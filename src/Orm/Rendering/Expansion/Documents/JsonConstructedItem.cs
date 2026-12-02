@@ -1,0 +1,69 @@
+using System.Globalization;
+using System.Text.Json;
+
+namespace Korda.Orm;
+
+internal static class JsonConstructedItem
+{
+    internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    {
+        if (!FixedDocument(document) || steps.Count == 0) return null;
+        SqlNode? value = document;
+        foreach (var step in steps)
+        {
+            if (value is not JsonConstructionNode constructor) return null;
+            value = constructor.Operation switch
+            {
+                FunctionId.JsonObject when step.Kind == '.' => Member(constructor, step.Path),
+                FunctionId.JsonArray when step.Kind == '[' => Element(constructor, step.Path),
+                FunctionId.JsonArray when step.Kind == '*' && constructor.Arguments is [var only] => only,
+                _ => null
+            };
+        }
+        return value;
+    }
+
+    // Unselected siblings are evaluated when the engine constructs the document.
+    // Prove the result type only for trees made entirely of fixed inputs.
+    private static bool FixedDocument(SqlNode node) => node switch
+    {
+        LiteralNode or ParameterNode => true,
+        JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj =>
+            obj.Members.All(m => m.Key is LiteralNode { Value: TypedLiteral.TextValue } && FixedDocument(m.Value)),
+        JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
+            array.Arguments.All(FixedDocument),
+        _ => false
+    };
+
+    private static SqlNode? Member(JsonConstructionNode constructor, string path)
+    {
+        string name = path[2..];
+        if (name[0] == '"')
+        {
+            using var token = JsonDocument.Parse(name);
+            name = token.RootElement.GetString()!;
+        }
+        SqlNode? selected = null;
+        foreach (var member in constructor.Members)
+        {
+            if (member.Key is not LiteralNode { Value: TypedLiteral.TextValue key }) return null;
+            if (!string.Equals(name, key.Value, StringComparison.Ordinal)) continue;
+            if (selected is not null) return null;
+            selected = member.Value;
+        }
+        return selected;
+    }
+
+    private static SqlNode? Element(JsonConstructionNode constructor, string path)
+    {
+        int length = constructor.Arguments.Length;
+        if (constructor.NullPolicy == DocumentNullPolicy.Absent && length > 1) return null;
+        // The path parser normalizes last-based subscripts to SQLite's [#-n].
+        bool fromEnd = path.StartsWith("$[#-", StringComparison.Ordinal);
+        int start = fromEnd ? 4 : 2;
+        if (!int.TryParse(path.AsSpan(start, path.Length - start - 1), NumberStyles.None,
+            CultureInfo.InvariantCulture, out int offset)) return null;
+        int index = fromEnd ? length - offset : offset;
+        return index >= 0 && index < length ? constructor.Arguments[index] : null;
+    }
+}
