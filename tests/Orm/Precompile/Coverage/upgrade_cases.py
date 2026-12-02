@@ -150,6 +150,22 @@ def verify():
             assert field_source["Id"] in str(error) and "no binding for Field1" in str(error)
         else:
             raise AssertionError("Admitted a row field whose exact overload had no compiler binding")
+        # Keep the independent case usable and remove only a different right-hand
+        # shape. The public TableLike overload can reach that shape too.
+        apply = next(row for row in bindings["Bindings"] if row["OperationId"] == "join.cross-apply" and
+                     row["GenericArity"] == 1 and row["ParameterTypes"][1] == "Korda.Orm.TableLike")
+        apply_source = next(row for row in source_catalog.read(root / "operations/Q02.json")[0]["Signatures"]
+                            if row["DeclaringType"] == "org.jooq.SelectJoinStep" and "crossApply(TableLike" in row["Signature"])
+        apply_cells = {("join.cross-apply", kind): "Native" for kind in
+                       ("independent", "correlated-derived", "correlated-transparent-group", "table-function")}
+        apply_profiles = {profile: apply_cells.copy() for profile in source_catalog.RULE_SETS}
+        apply_profiles["sqlite-3.45"][("join.cross-apply", "table-function")] = "Unimplemented"
+        try:
+            verify_admitted_signatures([apply_source], {binding_key(apply): apply}, apply_profiles)
+        except ValueError as error:
+            assert apply_source["Id"] in str(error) and "join.cross-apply/table-function" in str(error)
+        else:
+            raise AssertionError("Accepted a general APPLY table despite its incomplete table-function profile.")
         cell_key = (field["OperationId"], field["AvailabilityId"])
         profile_states = {profile: {cell_key: "Native"} for profile in source_catalog.RULE_SETS}
         profile_states["sqlite-3.45"][cell_key] = "Unimplemented"

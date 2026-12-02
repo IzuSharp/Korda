@@ -393962,7 +393962,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOnStep.On",
-      "AvailabilityId": "join.on"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -393992,7 +393992,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOnStep.On",
-      "AvailabilityId": "join.on"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394022,7 +394022,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOnStep.On",
-      "AvailabilityId": "join.on"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394052,7 +394052,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOnStep.On",
-      "AvailabilityId": "join.on"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394082,7 +394082,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOnStep.On",
-      "AvailabilityId": "join.on"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394130,7 +394130,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOnStep.On",
-      "AvailabilityId": "join.on"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394160,7 +394160,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOnStep.Using",
-      "AvailabilityId": "join.using"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394190,7 +394190,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOnStep.Using",
-      "AvailabilityId": "join.using"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394238,7 +394238,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.AddJoin",
-      "AvailabilityId": "join.append"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394295,7 +394295,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.AddJoin",
-      "AvailabilityId": "join.append"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394361,7 +394361,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.AddJoin",
-      "AvailabilityId": "join.append"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394418,7 +394418,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.AddJoinUsing",
-      "AvailabilityId": "join.using"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394484,7 +394484,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.AddJoinUsing",
-      "AvailabilityId": "join.using"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -394532,7 +394532,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.AddJoinUsing",
-      "AvailabilityId": "join.using"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -395561,7 +395561,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.CrossApply",
-      "AvailabilityId": "join.cross-apply"
+      "AvailabilityId": "correlated-derived"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -395600,7 +395600,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.CrossApply",
-      "AvailabilityId": "join.cross-apply"
+      "AvailabilityId": "independent"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -395675,7 +395675,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.CrossApply",
-      "AvailabilityId": "join.cross-apply"
+      "AvailabilityId": "correlated-derived"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -395714,7 +395714,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.CrossApply",
-      "AvailabilityId": "join.cross-apply"
+      "AvailabilityId": "independent"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -395771,7 +395771,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.CrossApply",
-      "AvailabilityId": "join.cross-apply"
+      "AvailabilityId": "correlated-derived"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -395810,7 +395810,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.CrossApply",
-      "AvailabilityId": "join.cross-apply"
+      "AvailabilityId": "independent"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -395885,7 +395885,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.CrossApply",
-      "AvailabilityId": "join.cross-apply"
+      "AvailabilityId": "correlated-derived"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -395924,7 +395924,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.CrossApply",
-      "AvailabilityId": "join.cross-apply"
+      "AvailabilityId": "independent"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -402935,7 +402935,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.OuterApply",
-      "AvailabilityId": "join.outer-apply"
+      "AvailabilityId": "correlated-derived"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -402974,7 +402974,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.OuterApply",
-      "AvailabilityId": "join.outer-apply"
+      "AvailabilityId": "independent"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -403049,7 +403049,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.OuterApply",
-      "AvailabilityId": "join.outer-apply"
+      "AvailabilityId": "correlated-derived"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -403088,7 +403088,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.OuterApply",
-      "AvailabilityId": "join.outer-apply"
+      "AvailabilityId": "independent"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -403145,7 +403145,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.OuterApply",
-      "AvailabilityId": "join.outer-apply"
+      "AvailabilityId": "correlated-derived"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -403184,7 +403184,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.OuterApply",
-      "AvailabilityId": "join.outer-apply"
+      "AvailabilityId": "independent"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -403259,7 +403259,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.OuterApply",
-      "AvailabilityId": "join.outer-apply"
+      "AvailabilityId": "correlated-derived"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -403298,7 +403298,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinOperations.OuterApply",
-      "AvailabilityId": "join.outer-apply"
+      "AvailabilityId": "independent"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
