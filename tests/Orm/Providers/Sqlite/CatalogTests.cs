@@ -15,6 +15,21 @@ internal static partial class Program
         var options = new SchemaReadOptions(SqliteProfile.Create(), [], [], new("Example.Rows",true,false), [], UnresolvedTypePolicy.Record);
         var reader = new SqliteCatalogReader();
         var result = await reader.ReadAsync(conn,options);
+        var mathKey = "sqlite.enable_math_functions";
+        var disabled = options.Profile with { Settings = options.Profile.Settings.SetItem(mathKey, "0") };
+        var disabledSchema = await reader.ReadAsync(conn, options with { Profile = disabled });
+        Check(disabledSchema.Profile.Settings.Single(setting => setting.Name == mathKey).Value == "0");
+        var enabled = options.Profile with { Settings = options.Profile.Settings.SetItem(mathKey, "1") };
+        if (SQLitePCL.raw.sqlite3_compileoption_used("ENABLE_MATH_FUNCTIONS") == 1)
+        {
+            var enabledSchema = await reader.ReadAsync(conn, options with { Profile = enabled });
+            Check(enabledSchema.Profile.Settings.Single(setting => setting.Name == mathKey).Value == "1");
+        }
+        else
+        {
+            try { await reader.ReadAsync(conn, options with { Profile = enabled }); throw new Exception("Disabled math option entered a schema snapshot."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-EXEC-001") { }
+        }
         var tables = result.Relations.ToDictionary(t => t.Name.Name);
         Check(tables["row_alias"].Columns[0].Options == new SchemaColumnOptions(true,true));
         var unique = tables["indexed_values"].Keys.Where(k => k.Kind == SchemaKeyKind.Unique).Single();

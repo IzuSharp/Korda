@@ -22,6 +22,7 @@ import schema_projection
 import schema_diagnostic_sites
 import schema_profile_selection
 import seek_writers
+import profile_dispositions
 import query_work
 import rejected_outputs
 import reference_inputs
@@ -234,6 +235,7 @@ def verify(root):
     generated_input.verify(root, env)
     failed_host.verify(root, env)
     rejected_outputs.verify(root, env)
+    profile_dispositions.verify(root, env)
     runtime_closure.provider_only(root, ORM, env)
     build_folder, build_files = generation()
     assert all(path.is_file() for path in build_files)
