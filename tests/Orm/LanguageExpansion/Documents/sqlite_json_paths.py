@@ -238,6 +238,8 @@ def verify(db, directory):
         ("numeric-members", '{"n":{"short":2.7,"z":-0.1}}', "[-1,2]", -17),
         ("numeric-failure", '[4,5,"bad"]', "{}", -17),
         ("floor", "1e131072", "{}", -17),
+        ("floor", "-0e1073741823", "[0]", 0),
+        ("floor", "0e1073741824", "{}", -17),
     ):
         check("strict-" + label, (document,), wrapped)
         check("strict-scalar-" + label, (document,), value)

@@ -8,13 +8,14 @@ internal static class SqliteJsonNumericStep
     // Use the JSON number's decimal spelling. SQLite REAL can round a fractional
     // input across an integer boundary or discard low digits in a large magnitude.
     // The reference numeric domain has up to 131072 integer and 16383 fractional
-    // digits. Check both before allocating any padding for an input exponent.
+    // digits. A zero coefficient uses no integer digits even at the JSONB input
+    // exponent limit of INT32_MAX / 2. Bound the magnitude before padding.
     internal static string Value(string item) => $$"""
         (WITH decimal_input(j) AS (SELECT {{item}})
          SELECT (WITH {{SqliteJsonIntegerWriter.DecimalParts}},
          magnitude(negative,digits,scale,point) AS (
            SELECT negative,coefficient,max(fraction-exponent,0),length(coefficient)+exponent-fraction
-           FROM decimal_parts WHERE exponent BETWEEN fraction-16383 AND fraction+131072
+           FROM decimal_parts WHERE exponent BETWEEN fraction-16383 AND 1073741823
              AND (coefficient='' OR length(coefficient)+exponent-fraction<=131072)
          ), split(negative,whole,tail) AS (
            SELECT negative, CASE WHEN digits='' OR point<=0 THEN '0' WHEN point<=length(digits) THEN substr(digits,1,point)
