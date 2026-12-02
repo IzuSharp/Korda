@@ -70,11 +70,13 @@ def comments(r, b):
         arg = "Sql.Comment(" + NOTE + ")" if ts[-1] == "Korda.Orm.SqlComment" else NOTE
         return [(TABLE_COMMENT + ".Is(" + arg + ")", "Table")]
     if o == "CommentOnRoutineParametersStep":
-        arg = "new RoutineParameterMetadata[]{" + PARAM + "}"
+        arg = PARAM
         if "IEnumerable" in ts[-1]:
             arg = (
                 "(System.Collections.Generic.IEnumerable<RoutineParameterMetadata>)"
-                + arg
+                + "new RoutineParameterMetadata[]{"
+                + PARAM
+                + "}"
             )
         return [(FUNC_BASE + ".Parameters(" + arg + ").Is(" + NOTE + ")", "Function")]
     if n in ("GetComment", "WithComment"):
