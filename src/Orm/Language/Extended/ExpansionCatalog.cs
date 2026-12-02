@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "b6b3c0b3a8de82414bb530ac0222aaf4da3719d296a39da2831c458c76a4b26e";
+    internal const string Hash = "4ac1bec359b775e9d0411ccc439263d428fa5232f041a0b731c768e4062cbc7e";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -14612,6 +14612,8 @@ internal static class ExpansionCatalog
             ["document.aggregate-options", "document.aggregate.stored-argument", "document.aggregate.exact-payload-octets", "document.aggregate.null-or-empty", "document.aggregate.signed-int16-int32-int64", "document.aggregate.same-value-order", "document.aggregate.mysql-canonical-octets", "document.aggregate.mysql-session-packet", "document.aggregate.mysql-consumer-provenance"], "document.aggregate.distinct-integer-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "json-query.singular-path.serialized-text", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.query", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "json-value.singular-path.bound-json-default", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "json-value.singular-path.correlated-default", SqlCapabilityState.Unsupported,
@@ -21841,6 +21843,8 @@ internal static class ExpansionCatalog
             ["document.aggregate-options", "document.aggregate.stored-argument", "document.aggregate.exact-payload-octets", "document.aggregate.null-or-empty", "document.aggregate.signed-int16-int32-int64", "document.aggregate.same-value-order"], "document.aggregate.distinct-integer-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "json-query.singular-path.serialized-text", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.query", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "json-value.singular-path.bound-json-default", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "json-value.singular-path.correlated-default", SqlCapabilityState.Unsupported,

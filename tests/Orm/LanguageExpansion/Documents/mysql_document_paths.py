@@ -35,6 +35,8 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
+        if case == "serialized-default":
+            arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
                   values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
@@ -55,6 +57,10 @@ def verify(client, family, directory, env=None):
                 value = json.loads(text)
                 assert type(value) is type(expected) and value == expected, (case, document, text, expected)
 
+    for fallback in ("raw æ text", "null", '"quoted"', None):
+        for document, expected in (({}, fallback), (None, None), ({"n": None}, "null"), ({"n": "real"}, '"real"')):
+            value = execute("serialized-default", document, fallbacks=(fallback, None))
+            assert value.returncode == 0 and value.stdout.rstrip("\n") == ("NULL" if expected is None else expected), (document, expected, value)
     text_meta = execute("serialized", {"n": "é"}, metadata=True)
     assert text_meta.returncode == 0 and any(kind in text_meta.stdout.lower() for kind in ("char", "text")), text_meta
     error_empty = execute("serialized-error-empty", {})

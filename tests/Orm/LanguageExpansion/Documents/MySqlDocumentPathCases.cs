@@ -42,7 +42,14 @@ internal static class MySqlDocumentPathCases
             Emit("serialized", serialized.WithoutWrapper().NullOnEmpty().ErrorOnError());
             Emit("serialized-wrapped", serialized.WithUnconditionalWrapper().WithJsonOnEmpty(JsonPathOutcome.EmptyObject).NullOnError());
             Emit("serialized-error-empty", serialized.ErrorOnEmpty().NullOnError());
-            foreach (string option in new[] { "json-query", "returning", "error-on-empty", "error-on-error", "null-on-empty", "null-on-error" })
+            var textEmpty = Sql.Param("missingText", SqlTypes.NullableText);
+            var boundEmpty = serialized.DefaultOnEmpty(Sql.Value(textEmpty)).ErrorOnError();
+            var textSlots = new List<SlotId>();
+            var textSql = new TestWriter(profile, parameter => textSlots.Add(parameter.Slot)).Render(boundEmpty.Node);
+            if (!textSlots.SequenceEqual(new[] { textEmpty.Id, document.Id }))
+                throw new Exception("The text fallback and document must have one ordered physical bind each.");
+            File.WriteAllText(Path.Combine(directory, family + "-path-serialized-default.sql"), "SELECT " + textSql);
+            foreach (string option in new[] { "json-query", "returning", "error-on-empty", "error-on-error", "null-on-empty", "null-on-error", "default-on-empty" })
                 if (caps.Require("document." + option, "json-query.singular-path.serialized-text").State != SqlCapabilityState.Emulated)
                     throw new InvalidOperationException("Missing nullable SQL text result for " + option);
             Emit("quoted-member", Sql.JsonQuery(input, Sql.Literal("$.\"o'clock.🍑\"", SqlTypes.Text)).NullOnEmpty());

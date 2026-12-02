@@ -50,7 +50,10 @@ internal static class MySqlDocumentPathWriter
             MariaJsonNumberWriter.Write(node, document, sqlPath, target, writer);
             return;
         }
-        string empty = scalarJson ? ScalarPolicy(node.OnEmpty) : Outcome(node.OnEmpty, query, writer.Profile);
+        bool textDefault = serializedText && node.OnEmpty.Policy == DocumentOnOutcome.Value;
+        if (textDefault && node.OnEmpty.DefaultValue is not (LiteralNode or ParameterNode))
+            throw Guard("default-scope", "The serialized text default must be a captured parameter or a literal.");
+        string empty = textDefault ? "NULL" : scalarJson ? ScalarPolicy(node.OnEmpty) : Outcome(node.OnEmpty, query, writer.Profile);
         string error = scalarJson ? ScalarPolicy(node.OnError) : Outcome(node.OnError, query, writer.Profile);
 
         writer.Write("(SELECT ");
@@ -74,7 +77,10 @@ internal static class MySqlDocumentPathWriter
             // MySQL maps a present JSON null to SQL NULL in JSON_TABLE. The independent
             // EXISTS column distinguishes it from a missing item. An SQL NULL document
             // yields no rows, so the enclosing scalar subquery also returns SQL NULL.
-            writer.Write("CASE WHEN j.present=0 THEN j.v ELSE ");
+            writer.Write("CASE WHEN j.present=0 THEN ");
+            if (textDefault) writer.Visit(node.OnEmpty.DefaultValue!, 0);
+            else writer.Write("j.v");
+            writer.Write(" ELSE ");
             CheckedJson("j", node.Wrapper == JsonWrapper.Unconditional, mysql, writer, enclosingBytes);
             writer.Write(" END");
         }
