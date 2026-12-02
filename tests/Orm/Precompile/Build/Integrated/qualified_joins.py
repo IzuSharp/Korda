@@ -14,6 +14,7 @@ def prepare(app, root):
     shutil.copyfile(cases / "QualifiedJoinInner.cs", app / "QualifiedJoinInner.cs")
     shutil.copyfile(corpus / "QualifiedJoinConsumer.cs.txt", app / "QualifiedJoinConsumer.cs")
     shutil.copyfile(corpus / "JoinCaptureOrder.cs.txt", app / "JoinCaptureOrder.cs")
+    shutil.copyfile(corpus / "DivisionCaptureOrder.cs.txt", app / "DivisionCaptureOrder.cs")
     predicates = root / "join-predicate-sources"
     subprocess.run([sys.executable, corpus / "join_predicate_sources.py", predicates, "Sqlite"], check=True)
     shutil.copyfile(predicates / "PredicateExtendPredicate.cs", app / "PredicateExtendPredicate.cs")
@@ -23,7 +24,13 @@ def prepare(app, root):
     key_counts = Counter(row["group"] + ".cs" for row in key_rows)
     for filename in key_counts:
         shutil.copyfile(keys / filename, app / filename)
+    divisions = root / "division-sources"
+    subprocess.run([sys.executable, corpus / "join_division_sources.py", divisions, "Sqlite"], check=True)
+    division_counts = Counter(row["group"] + ".cs" for row in json.loads((divisions / "join-division.json").read_bytes()))
+    for filename in division_counts:
+        shutil.copyfile(divisions / filename, app / filename)
     return {
+        **division_counts,
         **key_counts,
         "QualifiedJoinInner.cs": sum(r["group"] == "QualifiedJoinInner" for r in json.loads((cases / "qualified-joins.json").read_bytes())),
         "PredicateExtendPredicate.cs": sum(r["group"] == "PredicateExtendPredicate" for r in json.loads((predicates / "join-predicates.json").read_bytes())),

@@ -13,10 +13,11 @@ internal static class RetainedValuesInputs
         problem = null;
         if (matcher.Match(root.TargetMethod).Binding is not { OperationId: "select.from" } from ||
             root.Arguments.FirstOrDefault(a => a.Parameter!.Ordinal == 1) is not { } tableArg ||
-            Local(tableArg.Value) is not { } owner || !StructuralSqlOperand.IsValuesLocal(owner, matcher) ||
+            Local(tableArg.Value) is not { } owner || !StructuralSqlOperand.IsRetainedRelation(owner, matcher) ||
             root.Arguments.FirstOrDefault(a => a.Parameter!.Ordinal == 0)?.Value is not IInvocationOperation project ||
             matcher.Match(project.TargetMethod).Binding?.OperationId != "select.projection" ||
-            project.Arguments.Any(a => Local(a.Value) is null))
+            project.Arguments.Any(a => Local(a.Value) is null && (a.Value is not IInvocationOperation column ||
+                StructuralSqlOperand.RetainedColumnOwner(column, matcher) is null)))
             return null;
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
@@ -27,7 +28,7 @@ internal static class RetainedValuesInputs
                 return null;
             QueryValidator.Validate(query.Node);
             if (ids.Used != 0 || reader.TableReads.Count != project.Arguments.Length + 1)
-                throw new StructuralSqlOperand.Unproved(root, "ORMPC004", "The retained VALUES projection requires fixed local columns.");
+                throw new StructuralSqlOperand.Unproved(root, "ORMPC004", "The retained VALUES projection requires fixed columns from one retained relation.");
             return new(root, root, from, [tableArg], [.. reader.FrozenValueSlots], query, recipes.ToImmutable())
             {
                 RetainedValuesTable = owner, RetainedValueOrdinals = [.. reader.FrozenValueOrdinals],

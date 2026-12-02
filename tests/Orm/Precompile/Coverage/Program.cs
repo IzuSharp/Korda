@@ -77,9 +77,9 @@ if (args is [_, _, "join-keys", var keys])
     DegreeSourceCases.Verify(keys, "join-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
-if (args is [_, _, "join-predicates", var predicates])
+if (args is [_, _, "join-predicates", var joinPredicates])
 {
-    DegreeSourceCases.Verify(predicates, "join-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    DegreeSourceCases.Verify(joinPredicates, "join-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
 if (args is [_, _, "qualified-joins", var joins])
