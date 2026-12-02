@@ -13,7 +13,7 @@ internal static class StructuralQueryCompiler
     {
         bool structuralField = source.Descendants().OfType<IPropertyReferenceOperation>().Any(p =>
             p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.named-columns" or "model.collection" or "mutation.delta-table" or "composite.record-origin");
-        bool capturedWindow = false, routine = false, operatorModel = false;
+        bool capturedWindow = false, valueInputs = false, operatorModel = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
         {
@@ -29,7 +29,7 @@ internal static class StructuralQueryCompiler
 
             if (rule == "atom.typed-field") structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
-            if (rule == "routine.closed") routine = true;
+            if (rule is "routine.closed" or "aggregate.filter" || nested?.OperationId == "query.qualify") valueInputs = true;
             if (rule == "window.captured") capturedWindow = true;
             if (!StructuralSqlOperand.IsLiteralReplacement(call, nested, matcher) && rule is "relation.record-column" or "relation.record-values" or "relation.array-values" or "reference.records" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured-value" or "array.captured" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
             if (nested?.ReplayRecipeId == "Korda.Orm.Sql.Sequence" && call.Parent is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
@@ -37,7 +37,7 @@ internal static class StructuralQueryCompiler
             if (rule is "document.lexical" or "enum.closed-index" && !IsScalarInput(call, matcher)) structuralField = true;
             if (rule is "declared.closed-fragment" or "relation.record-column" or "relation.record-values" or "relation.array-field" or "relation.array-values" or "relation.named-columns" or "atom.converted-literal" or "atom.erased-literal" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "mutation.returning-model" or "mutation.delta-table" or "conditional.closed-model" or "query.grouping" or "cte.recursive-body" or "cte.mutation-body" or "cte.row-body" or "cte.query-model" or "subquery.record-comparison" or "aggregate.deferred-mode" or "aggregate.filter" or "query.operand-witness" or "relation.function-output" or "aggregate.captured-separator" or "aggregate.separator-parameter" or "subquery.captured-comparison" or "subquery.field-metadata" or "subquery.scalar-field" or "subquery.closed-comparison" or "operator.closed" or "model.collection" or "numeric.closed-model" or "numeric.cubrid-column" or "text.closed-model" or "literal.closed-binary" or "relation.sample-operand" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "relation.physical-locator" or "routine.closed" or "routine.arguments" or "document.table" or "temporal.captured" or "temporal.closed-unit" or "temporal.closed-model" or "temporal.closed-clock" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.percentile" or "aggregate.percentile-parameter" or "aggregate.captured-percentile" or "aggregate.closed-order" or "aggregate.row-count" or "aggregate.table-count" or "aggregate.closed-model" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options") structuralField = true;
         }
-        capturedCalls = values?.ToImmutable() ?? (routine
+        capturedCalls = values?.ToImmutable() ?? (valueInputs
             ? [.. source.Descendants().OfType<IInvocationOperation>().Where(call =>
                 matcher.Match(call.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" })]
             : []);
@@ -53,7 +53,8 @@ internal static class StructuralQueryCompiler
              window.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.closed")))
             return true;
         if (binding.ResultRuleId is "declared.closed-fragment" or "metadata.star-projection" or "mutation.returning-model" or "cte.row-body" or "cte.query-model" or "relation.closed-join" or "query.closed-filter" or "query.closed-lock" or "relation.closed-source") return true;
-        if (binding.OperationId is "query.order" or "select.from" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
+        if ((binding.OperationId is "query.order" or "select.from" || binding.ReplayRecipeId == "Korda.Orm.QueryOperations.LimitLiteral") &&
+            source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
             is IInvocationOperation before && matcher.Match(before.TargetMethod).Binding is { } prior && IsStructural(before, prior, matcher, out _))
             return true;
         return binding.OperationId == "select.from" && source.Arguments.Any(arg =>

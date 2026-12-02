@@ -63,6 +63,12 @@ internal sealed partial class StructuralSqlOperand
     private IField? ReadField(IInvocationOperation call)
     {
         var method = call.TargetMethod;
+        if (method.Name == nameof(Sql.Rand) && call.Arguments.IsEmpty && matcher.Match(method).Binding is
+            { OperationId: "scalar.rand", SemanticRecipeId: "Korda.Orm.Sql.Rand", ReplayRecipeId: "Korda.Orm.Sql.Rand" } random)
+        {
+            recipes.Add(random.ReplayRecipeId);
+            return Sql.Rand();
+        }
         if (windowHandles is not null && method.ContainingType.Name == nameof(NumericFields) &&
             matcher.Match(method).Binding is { ReplayRecipeId: { } recipe } bindingRow &&
             (bindingRow.ResultRuleId == "arithmetic.parameter" ||

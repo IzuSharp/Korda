@@ -59,10 +59,10 @@ internal static class RoutineValueInputs
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
             }
-            if (reader.IncludesArrayLambda || mapping is null && reader.TableReads.Count != 0 || ids.Used != 0 ||
+            if (reader.IncludesArrayLambda || ids.Used != 0 ||
                 !ReferenceEquals(body.Captured, ParameterValues.Empty))
             {
-                problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without retained relations or other captures.");
+                problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without inline relation allocation or other captures.");
                 return null;
             }
             if (mapping is not null && !OrderedDtoQuery.Matches(mapping, body.Projection.Shape))
