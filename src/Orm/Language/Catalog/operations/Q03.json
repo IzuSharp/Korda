@@ -914,7 +914,10 @@
       ],
       "Fixtures": [
         "TABLE-OPERANDS",
-        "TABLE-SCOPE"
+        "TABLE-SCOPE",
+        "tests/Orm/Precompile/Corpus/table_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/table_function_declarations.py#verify"
       ]
     },
     {
@@ -1760,7 +1763,10 @@
         "TABLESAMPLE-PG",
         "TABLESAMPLE-SCOPE",
         "ROWS-FROM-PADDING",
-        "SERIES-OPERANDS"
+        "SERIES-OPERANDS",
+        "tests/Orm/Precompile/Corpus/table_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/table_function_declarations.py#verify"
       ]
     },
     {
@@ -1801,7 +1807,10 @@
         }
       ],
       "Fixtures": [
-        "Tables/Program.cs"
+        "Tables/Program.cs",
+        "tests/Orm/Precompile/Corpus/table_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/table_function_declarations.py#verify"
       ]
     },
     {
@@ -7422,7 +7431,7 @@
           "ReturnType": "Korda.Orm.ModifiedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.noTable.5f6a671cc03f90f322cdf2ae",
@@ -7466,7 +7475,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.table.1b7d31eef8fc3970023e2620",
@@ -8691,7 +8700,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.TableFunction>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
