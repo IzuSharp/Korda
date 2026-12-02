@@ -3,9 +3,20 @@ using System.Text.Json;
 
 namespace Korda.Orm.Compiler.Catalog;
 
-internal static class MetadataSourceAliases
+internal static class DirectSourceAliases
 {
-    internal static (string Operation, string Alias, string Rule)? Find(string id) => id switch
+    internal static (string Operation, string Alias, string Rule)? Find(SignatureIdentity method)
+    {
+        if (method.DeclaringType == "Korda.Orm.ExtendedRowOperations" && method.MethodName is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge")
+        {
+            string prefix = $"M:Korda.Orm.ExtendedRowOperations.{method.MethodName}``1(Korda.Orm.Field{{``0}},Korda.Orm.";
+            if (method.DocumentationId == prefix + "QuantifiedQuery{``0})" || method.DocumentationId == prefix + "QuantifiedArray{``0})")
+                return ($"atom.a05.{method.MethodName.ToLowerInvariant()}.quantified", "comparison.quantified", "comparison.closed");
+        }
+        return FindMetadata(method.DocumentationId);
+    }
+
+    private static (string Operation, string Alias, string Rule)? FindMetadata(string id) => id switch
     {
         "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)" =>
             ("metadata.a01.field.as", "atom.a01.as", "field.alias"),
@@ -39,7 +50,7 @@ internal static class MetadataSourceAliases
             row.GetProperty("ResultRuleId").GetString() != expected.Rule ||
             row.GetProperty("SourceAliases").EnumerateArray().Select(CatalogValidator.Text).ToArray() is not [var alias] ||
             alias != expected.Alias)
-            throw CatalogValidator.Invalid("Invalid metadata source alias for " + method.DocumentationId);
+            throw CatalogValidator.Invalid("Invalid direct source alias for " + method.DocumentationId);
         return [alias];
     }
 }

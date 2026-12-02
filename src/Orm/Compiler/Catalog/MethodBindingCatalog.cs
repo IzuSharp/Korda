@@ -81,8 +81,8 @@ internal sealed class MethodBindingCatalog
                     jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningModelBinding.Requires(signature) ? ReturningModelBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 var sourceAliases = ForeignKeyReferenceAliases.TargetKind(signature.DocumentationId) is { } targetKind
                     ? ForeignKeyReferenceAliases.Read(row, signature, aliased, targetKind)
-                    : MetadataSourceAliases.Find(signature.DocumentationId) is { } metadata
-                        ? MetadataSourceAliases.Read(row, signature, aliased, metadata)
+                    : DirectSourceAliases.Find(signature) is { } directSource
+                        ? DirectSourceAliases.Read(row, signature, aliased, directSource)
                     : RowModelSourceAliases.Find(signature.DocumentationId) is { } rowModel
                         ? RowModelSourceAliases.Read(row, signature, aliased, rowModel)
                     : QualifiedRecordOriginBinding.Read(row, signature, aliased);

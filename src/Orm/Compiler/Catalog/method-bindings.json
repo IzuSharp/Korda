@@ -33640,7 +33640,7 @@
       "ResultRuleId": "comparison.quantified",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.All",
-      "AvailabilityId": "default"
+      "AvailabilityId": "subquery"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -33670,7 +33670,7 @@
       "ResultRuleId": "comparison.quantified",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Any",
-      "AvailabilityId": "default"
+      "AvailabilityId": "subquery"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

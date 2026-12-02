@@ -322,6 +322,15 @@ foreach (string id in new[] { "M:Korda.Orm.SqlNamedDeclaration.GetName", "M:Kord
     metadata.AsObject().Remove("SourceAliases");
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadataRows.ToJsonString())), "a name operation requires its exact pinned source alias");
 }
+foreach (var carrier in new[] { "QuantifiedQuery", "QuantifiedArray" })
+{
+    var id = $"M:Korda.Orm.ExtendedRowOperations.Eq``1(Korda.Orm.Field{{``0}},Korda.Orm.{carrier}{{``0}})";
+    var comparator = rows.Single(item => (string?)item!["DocumentationId"] == id)!.DeepClone();
+    var mutated = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(comparator) };
+    comparator["SourceAliases"]![0] = "atom.a05.any";
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(mutated.ToJsonString())), "a quantified comparison cannot claim the quantifier factory");
+}
+
 var converse = rows.Single(row => (string?)row!["DocumentationId"] ==
     "M:Korda.Orm.ExtendedRowOperations.Converse(Korda.Orm.Condition)")!.DeepClone();
 var converseRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(converse) };

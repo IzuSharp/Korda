@@ -83,6 +83,19 @@ def verify_source_boundaries(family):
             raise ValueError(f"Incorrect absent-in-pin sources: {sorted(classified_absent ^ absent)}")
 
 
+# The same six field comparators consume a quantified SELECT or a quantified array.
+# The array recipe chooses the availability cell from the original array producer.
+QUANTIFIED_FIELD_ALIASES = {
+    f"M:Korda.Orm.ExtendedRowOperations.{method}``1(Korda.Orm.Field{{``0}},Korda.Orm.{carrier}{{``0}})":
+        (f"atom.a05.{method.lower()}.quantified", cells)
+    for method in ("Eq", "Ne", "Lt", "Le", "Gt", "Ge")
+    for carrier, cells in (
+        ("QuantifiedQuery", ("subquery",)),
+        ("QuantifiedArray", ("comparison.quantified.fixed-elements", "comparison.quantified.query-array", "comparison.quantified.stored-array")),
+    )
+}
+
+
 def admission_gaps(signature, registered, profile_states):
     operation = signature["OperationId"]
     if not signature["CSharpMethods"]:
@@ -96,7 +109,8 @@ def admission_gaps(signature, registered, profile_states):
         if binding["OperationId"] == operation:
             cells.add(binding["AvailabilityId"])
         if operation in binding.get("SourceAliases", []):
-            cells.add(operation)
+            route = QUANTIFIED_FIELD_ALIASES.get(binding["DocumentationId"])
+            cells.update(route[1] if route and operation == "comparison.quantified" else (operation,))
         if not cells:
             yield f"no route to {operation} on {binding['DocumentationId']}"
         for profile, states in profile_states.items():
@@ -305,6 +319,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     row["SemanticRecipeId"] != recipe or row["ReplayRecipeId"] != recipe or row["ResultRuleId"] != "metadata.table-shape" or
                     operations.get(key) != set(ids.values()) or any((op, op) not in cells for cells in profile_cells.values() for op in ids.values())):
                 raise ValueError("ORMPC026 invalid CHECK or key metadata receiver routes")
+            continue
+        if row["DocumentationId"] in QUANTIFIED_FIELD_ALIASES:
+            primary, alias_cells = QUANTIFIED_FIELD_ALIASES[row["DocumentationId"]]
+            alias = "comparison.quantified"
+            if (row["OperationId"] != primary or row["AvailabilityId"] != primary or row["ResultRuleId"] != "comparison.closed" or
+                    row.get("SourceAliases") != [alias] or operations.get(key) != {primary, alias} or
+                    any((primary, primary) not in cells or any((alias, cell) not in cells for cell in alias_cells)
+                        for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 invalid quantified field comparison on {row['DocumentationId']}")
             continue
         if row["DocumentationId"] in metadata_names:
             operation, alias, rule = metadata_names[row["DocumentationId"]]
