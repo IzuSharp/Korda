@@ -19,6 +19,7 @@ def prepare(app, root):
         ("cte_degrees", "cte-degrees", ("CteDegree02", "CteDegree22")),
         ("cte_queries", "cte-prefix-queries", ("CteQuery01", "CteQuery22")),
         ("seek_declaration_sources", "seek-declarations", ("SeekDegree2", "SeekDegree22", "SeekVariable")),
+        ("order_declaration_sources", "order-declarations", ("PhysicalOrderFixed", "PhysicalOrderVariable")),
         ("select_degrees", "select-degrees", ("SelectDegree01", "SelectDegree03", "SelectDegree22")),
     ):
         subprocess.run([sys.executable, corpus / f"{generator}.py", cases], check=True)
