@@ -64,8 +64,12 @@ def composite(source, method):
     name = method["MethodName"]
     owner = source["DeclaringType"].split(".")[-1]
     if owner == "Sequence":
-        if name in ("CurrVal", "NextVal"):
-            return checked(f"Sql.Select({SEQUENCE}.{name}())", 29, scenario=name)
+        if name == "CurrVal":
+            # MariaDB's PREVIOUS VALUE is nullable before a session advances the sequence.
+            return checked('Sql.Select(Sql.Sequence(Sql.Name("orm_sequence"),SqlTypes.NullableInt64).CurrVal())',
+                           29, scenario=name)
+        if name == "NextVal":
+            return checked(f"Sql.Select({SEQUENCE}.NextVal())", 29, scenario=name)
         if name == "NextVals":
             query = f"{SEQUENCE}.NextVals(2).ToList(session)"
             return ("{ var values=" + query + "; return System.Linq.Enumerable.SequenceEqual(values,new long[]{29,30}) "
