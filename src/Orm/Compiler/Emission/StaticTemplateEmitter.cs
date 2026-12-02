@@ -34,6 +34,13 @@ internal static partial class StaticTemplateEmitter
 
     internal static string DeclarationReference(PostgresDeclarationRecipe declaration)
     {
+        if (declaration.DriverRange is { } range)
+        {
+            var element = range.ElementMember;
+            var value = declaration.ValueType;
+            return $"{Orm}Sql.PostgresRange({Orm}Sql.Name(\"pg_catalog\", {Literal(range.Wire)}), {Orm}SqlTypes.{element}, " +
+                $"{Literal(declaration.CodecId)}, static ({value.Keyword} input) => input, {Orm}SqlNullability.{value.Descriptor.Nullability})";
+        }
         var name = declaration.DomainName ?? declaration.EnumName ?? declaration.ExtensionName;
         if (name is null) return Orm + "AdvancedTypeCatalog." + declaration.Member;
         var type = declaration.ValueType;
@@ -57,7 +64,7 @@ internal static partial class StaticTemplateEmitter
     };
 
     private static string RuntimeType(SqlTypeDescriptor descriptor) =>
-        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : ArrayCaptureCarrier.Keyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
+        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : PostgresDriverRange.Keyword(descriptor) ?? ArrayCaptureCarrier.Keyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
 
     internal static string FieldType(SqlTypeDescriptor descriptor) =>
         descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && descriptor.Nullability == SqlNullability.Nullable

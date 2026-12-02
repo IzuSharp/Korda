@@ -87,6 +87,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     {
         if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var value] })
             type = value;
+        if (descriptor.Id.Value.StartsWith("pg.range|", StringComparison.Ordinal)) return PostgresDriverRange.IsDriverCarrier(type);
         if (descriptor.Id.Value.StartsWith("pg.citext|", StringComparison.Ordinal) || descriptor.Id.Value.StartsWith("pg.ltree|", StringComparison.Ordinal))
             return type.SpecialType == SpecialType.System_String;
         if (descriptor.Id.Value.StartsWith("pg.hstore|", StringComparison.Ordinal))

@@ -124706,6 +124706,26 @@
           "ReceiverKind": "QualifiedLtree",
           "OperationId": "pg-type.ltree",
           "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "daterange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.daterange"
+        },
+        {
+          "ReceiverKind": "numrange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.numrange"
+        },
+        {
+          "ReceiverKind": "tsrange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.tsrange"
+        },
+        {
+          "ReceiverKind": "tstzrange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.tstzrange"
         }
       ]
     },
@@ -124798,6 +124818,26 @@
           "ReceiverKind": "QualifiedLtree",
           "OperationId": "pg-type.ltree",
           "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "daterange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.daterange"
+        },
+        {
+          "ReceiverKind": "numrange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.numrange"
+        },
+        {
+          "ReceiverKind": "tsrange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.tsrange"
+        },
+        {
+          "ReceiverKind": "tstzrange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.tstzrange"
         }
       ]
     },

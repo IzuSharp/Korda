@@ -55,6 +55,16 @@ internal static class PostgresDeclarationFactory
                 return extension.QualifiedExtension(name, (SqlNullability)nullability);
             }
         }
+        if (call.TargetMethod.Name == nameof(Sql.PostgresRange) && name.Segments[0] == "pg_catalog" &&
+            PostgresDriverRange.All.FirstOrDefault(range => range.Wire == name.Segments[1]) is { } range &&
+            codec == "pg." + range.Wire && call.TargetMethod.TypeArguments is [var driverCarrier, var elementCarrier])
+        {
+            var rangeMethods = names.ToBuilder();
+            if (TypeInspectionLiteral.Descriptor(args["element"], matcher, rangeMethods, out _) != range.Element) return null;
+            rangeMethods.Add(factory);
+            proof = rangeMethods.ToImmutable();
+            return range.Bind(name, (SqlNullability)nullability, driverCarrier, elementCarrier, compilation);
+        }
         if (nullability != (int)SqlNullability.NonNull) return null;
         var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
             name.Segments.SequenceEqual(item.AvailabilityId.Split('.'), StringComparer.Ordinal));

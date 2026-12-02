@@ -12,6 +12,7 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
     internal static IEnumerable<ReceiverOperation> QualifiedExtensions => Closed
         .Where(recipe => recipe.Member is nameof(AdvancedTypeCatalog.Citext) or nameof(AdvancedTypeCatalog.Hstore) or nameof(AdvancedTypeCatalog.Ltree))
         .Select(recipe => new ReceiverOperation("Qualified" + recipe.Member, recipe.OperationId, "default"));
+    internal PostgresDriverRange? DriverRange { get; init; }
     internal SqlName? ExtensionName { get; init; }
     internal SqlName? DomainName { get; init; }
     internal SqlName? EnumName { get; init; }

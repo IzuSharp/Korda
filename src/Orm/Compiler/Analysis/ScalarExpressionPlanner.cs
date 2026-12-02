@@ -137,7 +137,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             var declaration = PostgresDeclarationFactory.Resolve(descriptor.Value, matcher, model.Compilation, out var factory);
             if (declaration is null || ScalarValueType.Find(call.TargetMethod.TypeArguments[1]) is null)
                 return Reject(call, "ORMPC012", "The PostgreSQL range declaration and element must have closed recipes.");
-            if (declaration.Member is not (nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)))
+            if (declaration.DriverRange is null && declaration.Member is not (nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)))
                 return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
             var planned = Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
             return planned is null ? null : planned with { ConstantBindings = factory };

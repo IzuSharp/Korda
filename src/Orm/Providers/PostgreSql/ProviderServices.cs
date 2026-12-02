@@ -3,6 +3,7 @@ using System.Data.Common;
 
 using Korda.Orm.Execution;
 using Npgsql;
+using NpgsqlTypes;
 
 namespace Korda.Orm.PostgreSql;
 
@@ -11,7 +12,11 @@ public sealed class PostgreSqlServices : ProviderServices
 {
     private readonly ProviderCodecCatalog codecs;
     internal override bool HasProviderScalar<T>() => typeof(T) == typeof(SqlRange<int>) || typeof(T) == typeof(SqlRange<int>?) ||
-        typeof(T) == typeof(SqlRange<long>) || typeof(T) == typeof(SqlRange<long>?);
+        typeof(T) == typeof(SqlRange<long>) || typeof(T) == typeof(SqlRange<long>?) ||
+        typeof(T) == typeof(NpgsqlRange<DateOnly>) || typeof(T) == typeof(NpgsqlRange<DateOnly>?) ||
+        typeof(T) == typeof(NpgsqlRange<decimal>) || typeof(T) == typeof(NpgsqlRange<decimal>?) ||
+        typeof(T) == typeof(NpgsqlRange<DateTime>) || typeof(T) == typeof(NpgsqlRange<DateTime>?) ||
+        typeof(T) == typeof(NpgsqlRange<DateTimeOffset>) || typeof(T) == typeof(NpgsqlRange<DateTimeOffset>?);
 
     /// <summary>The standard closed PostgreSQL codecs.</summary>
     public static ProviderCodecCatalog DefaultCodecs { get; } = ScalarCodecs.Build();
@@ -86,7 +91,7 @@ public sealed class PostgreSqlServices : ProviderServices
             type = new(EnumId(wire), typeof(T), member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull, new());
         else if (ExtensionType(wire) is { } extension)
             type = extension with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
-        else if (IntegerRangeType(wire, member.IsNullable) is { } range)
+        else if (RangeType(wire, member.IsNullable) is { } range)
             type = range;
         else if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
             type = member.IsNullable ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor;
@@ -129,7 +134,7 @@ public sealed class PostgreSqlServices : ProviderServices
         }
         if (ExtensionType(pg) is { } extension)
             return BindDynamicReader(extension with { Nullability = SqlNullability.Nullable });
-        if (IntegerRangeType(pg, nullable: true) is { } range) return BindDynamicReader(range);
+        if (RangeType(pg, nullable: true) is { } range) return BindDynamicReader(range);
         if (pg.Namespace != "pg_catalog") throw ProviderCodecCatalog.MissingRead();
         return BindDynamicReader(pg.InternalName switch
         {
@@ -154,13 +159,22 @@ public sealed class PostgreSqlServices : ProviderServices
             _ => throw ProviderCodecCatalog.MissingRead()
         });
     }
-    private static SqlTypeDescriptor? IntegerRangeType(Npgsql.PostgresTypes.PostgresType wire, bool nullable) =>
+    private static SqlTypeDescriptor? RangeType(Npgsql.PostgresTypes.PostgresType wire, bool nullable) =>
         wire is Npgsql.PostgresTypes.PostgresRangeType { Namespace: "pg_catalog" } ? wire.InternalName switch
         {
             "int4range" => nullable ? AdvancedTypeCatalog.Int4Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int4Range.Type.Descriptor,
             "int8range" => nullable ? AdvancedTypeCatalog.Int8Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int8Range.Type.Descriptor,
+            "daterange" => DriverRange(SqlTypes.Date, wire.InternalName, nullable),
+            "numrange" => DriverRange(SqlTypes.Decimal, wire.InternalName, nullable),
+            "tsrange" => DriverRange(SqlTypes.Timestamp, wire.InternalName, nullable),
+            "tstzrange" => DriverRange(SqlTypes.TimestampTz, wire.InternalName, nullable),
             _ => null
         } : null;
+
+    private static SqlTypeDescriptor DriverRange<T>(SqlType<T> element, string wire, bool nullable) where T : struct =>
+        new(SqlSemanticBuilder.QualifiedTypeId("pg.range", Sql.Name("pg_catalog", wire)),
+            nullable ? typeof(NpgsqlRange<T>?) : typeof(NpgsqlRange<T>), nullable ? SqlNullability.Nullable : SqlNullability.NonNull,
+            new(ElementType: element.Descriptor.Id));
 
     private static SqlTypeId EnumId(Npgsql.PostgresTypes.PostgresType wire) =>
         SqlSemanticBuilder.QualifiedTypeId("pg.enum", Sql.Name(wire.Namespace, wire.InternalName));
