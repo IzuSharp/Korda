@@ -557040,6 +557040,318 @@
       "EvaluationRecipeId": "parameter.reference",
       "ReplayRecipeId": "Korda.Orm.SqlArrayType.Value",
       "AvailabilityId": "atom.a02.param"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlReplay.Limit(Korda.Orm.DeleteBuilder,Korda.Orm.CapturedParameter{System.Int32}@)",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "Limit",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "Korda.Orm.CapturedParameter`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "in"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.limit",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "ResultRuleId": "mutation.captured-limit",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "AvailabilityId": "delete.tail"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlReplay.Limit(Korda.Orm.DeleteBuilder,Korda.Orm.CapturedParameter{System.Int64}@)",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "Limit",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "Korda.Orm.CapturedParameter`1<System.Int64>"
+      ],
+      "RefKinds": [
+        "none",
+        "in"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.limit",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "ResultRuleId": "mutation.captured-limit",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "AvailabilityId": "delete.tail"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlReplay.Limit(Korda.Orm.UpdateBuilder,Korda.Orm.CapturedParameter{System.Int32}@)",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "Limit",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.CapturedParameter`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "in"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.limit",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "ResultRuleId": "mutation.captured-limit",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "AvailabilityId": "update.tail"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlReplay.Limit(Korda.Orm.UpdateBuilder,Korda.Orm.CapturedParameter{System.Int64}@)",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "Limit",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.CapturedParameter`1<System.Int64>"
+      ],
+      "RefKinds": [
+        "none",
+        "in"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.limit",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "ResultRuleId": "mutation.captured-limit",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "AvailabilityId": "update.tail"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Limit(Korda.Orm.DeleteBuilder,System.Int32)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Limit",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.limit",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Limit",
+      "ResultRuleId": "mutation.captured-limit",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Limit",
+      "AvailabilityId": "delete.tail"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Limit(Korda.Orm.DeleteBuilder,System.Int64)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Limit",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "System.Int64"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.limit",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Limit",
+      "ResultRuleId": "mutation.captured-limit",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Limit",
+      "AvailabilityId": "delete.tail"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Limit(Korda.Orm.UpdateBuilder,System.Int32)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Limit",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.limit",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Limit",
+      "ResultRuleId": "mutation.captured-limit",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Limit",
+      "AvailabilityId": "update.tail"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Limit(Korda.Orm.UpdateBuilder,System.Int64)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Limit",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "System.Int64"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.limit",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Limit",
+      "ResultRuleId": "mutation.captured-limit",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Limit",
+      "AvailabilityId": "update.tail"
     }
   ]
 }
