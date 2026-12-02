@@ -40,6 +40,7 @@ internal static class SchemaCases
             fromReference.Evidence.ReferenceHash != first.Input.File.Sha256)
             throw new InvalidOperationException("Member map differs between source and metadata.");
 
+        VerifyChunkGroups(basis, producer, original, snapshot, source);
         ProfileCases.Verify(source, fromReference);
         SchemaProjectionCases.Verify(producer, [], [original], profiles);
         SchemaCommandCases.Verify(producer, [], [original], profiles);
@@ -53,6 +54,9 @@ internal static class SchemaCases
 
         Reject(Replaced("public global::Korda.Orm.Field<global::System.Int64> Id { get; }",
             "public global::Korda.Orm.Field<global::System.Int64> Id { get; set; }"));
+        Reject(Replaced("Archive { get; } = new(global::Korda.Orm.Table.Define(",
+            "Archive { get; set; } = new(global::Korda.Orm.Table.Define("));
+        Reject(Replaced(" As(string alias) => new(Table.As(alias));", " As(object alias) => new(Table.As((string)alias));"));
         Reject(Replaced(hash, new string('0', 64)));
 
         (PortableExecutableReference Reference, ReferenceInput Input) Replaced(string before, string after)
@@ -67,6 +71,62 @@ internal static class SchemaCases
             try { CompiledSchemaReader.Read(basis.AddReferences(bad.Reference), [bad.Input], [], default); }
             catch (InvalidDataException e) when (e.Message.StartsWith("ORMPC007", StringComparison.Ordinal)) { return; }
             throw new InvalidOperationException("Invalid present schema contract survived inspection.");
+        }
+    }
+
+    private static void VerifyChunkGroups(CSharpCompilation basis, CSharpCompilation producer, SchemaInput original,
+        SchemaSnapshot snapshot, CompiledSchemaModel expected)
+    {
+        var metadata = producer.SyntaxTrees.Single(t => t.GetText().ToString().Contains("[assembly: global::Korda.Orm.CompiledSchemaAttribute", StringComparison.Ordinal));
+        var declared = Korda.Orm.Schema.SchemaMetadata.Create(snapshot).Single();
+        string json = declared.CanonicalJsonChunk;
+        int split = json.Length / 2;
+        var first = declared with { ChunkIndex = 0, ChunkCount = 2, CanonicalJsonChunk = json[..split] };
+        var last = declared with { ChunkIndex = 1, ChunkCount = 2, CanonicalJsonChunk = json[split..] };
+        var reversed = Reference(With(last, first), ["schemaAlias"]);
+        var read = CompiledSchemaReader.Read(basis.AddReferences(reversed.Reference), [reversed.Input], [], default).Single();
+        if (read.Evidence.CanonicalHash != expected.Evidence.CanonicalHash || read.Evidence.MemberMapHash != expected.Evidence.MemberMapHash)
+            throw new InvalidOperationException("Reordered schema chunks changed the verified reference contract.");
+
+        Reject(first);
+        Reject(first, first);
+        Reject(first, last with { ChunkCount = 3 });
+        Reject(first, last with { CanonicalHash = new string('0', 64) });
+        string changed = json.Replace("\"formatVersion\": 1", "\"formatVersion\": 2", StringComparison.Ordinal);
+        if (changed == json) throw new InvalidOperationException("The version change did not modify the canonical input.");
+        Reject(declared with { CanonicalJsonChunk = changed, CanonicalHash = Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(changed))) });
+        // Inspect this one as source so Roslyn supplies the actual unpaired UTF-16 code unit.
+        var malformed = With(first with { CanonicalJsonChunk = "\uD800" }, last);
+        bool rejectedUnicode = false;
+        try { CompiledSchemaReader.Read(malformed, [], [original], default); }
+        catch (InvalidDataException e) when (e.Message.StartsWith("ORMPC007", StringComparison.Ordinal)) { rejectedUnicode = true; }
+        if (!rejectedUnicode) throw new InvalidOperationException("Malformed UTF-16 survived schema inspection.");
+
+        const string lookalike = """
+            [assembly: Korda.Orm.CompiledSchemaAttribute("untrusted", "broken", 0, 1, "bad")]
+            namespace Korda.Orm {
+                [System.AttributeUsage(System.AttributeTargets.Assembly)]
+                public sealed class CompiledSchemaAttribute(string id, string hash, int index, int count, string json) : System.Attribute { }
+            }
+            """;
+        var fake = Reference(basis.WithAssemblyName("SchemaLookalike").AddSyntaxTrees(CSharpSyntaxTree.ParseText(lookalike)), ["fake"]);
+        var onlyReal = CompiledSchemaReader.Read(basis.AddReferences(fake.Reference, reversed.Reference), [fake.Input, reversed.Input], [], default);
+        if (onlyReal is not [var verified] || verified.Evidence != read.Evidence)
+            throw new InvalidOperationException("An unrelated attribute was admitted as ORM schema metadata.");
+
+        CSharpCompilation With(params SchemaMetadataChunk[] chunks)
+        {
+            static string Literal(string value) => SymbolDisplay.FormatLiteral(value, true);
+            var attributes = string.Join("\n", chunks.Select(c => $"[assembly: global::Korda.Orm.CompiledSchemaAttribute({Literal(c.SchemaId)}, {Literal(c.CanonicalHash)}, {c.ChunkIndex}, {c.ChunkCount}, {Literal(c.CanonicalJsonChunk)})]"));
+            return producer.ReplaceSyntaxTree(metadata, CSharpSyntaxTree.ParseText(attributes, path: metadata.FilePath));
+        }
+
+        void Reject(params SchemaMetadataChunk[] chunks)
+        {
+            var bad = Reference(With(chunks));
+            try { CompiledSchemaReader.Read(basis.AddReferences(bad.Reference), [bad.Input], [], default); }
+            catch (InvalidDataException e) when (e.Message.StartsWith("ORMPC007", StringComparison.Ordinal)) { return; }
+            throw new InvalidOperationException("Invalid referenced schema chunks survived inspection.");
         }
     }
 

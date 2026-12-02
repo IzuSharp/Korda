@@ -79,6 +79,7 @@ void Check(bool value, string reason)
 }
 var suite = args.SingleOrDefault() ?? "all";
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
+if (suite == "schema-contract") SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-declarations") StructuralDdlCases.VerifyDeclarations(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-model") StructuralDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "binding")
