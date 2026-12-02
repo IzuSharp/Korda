@@ -4009,7 +4009,10 @@
       ],
       "Fixtures": [
         "TABLE-FUNCTION-BOUND",
-        "TABLE-FUNCTION-SCOPE"
+        "TABLE-FUNCTION-SCOPE",
+        "tests/Orm/Precompile/Corpus/table_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/table_function_declarations.py#verify"
       ]
     },
     {
@@ -7600,7 +7603,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its ordered finite elements to org.jooq.impl.DSL.unnest.69de31013144f0e23ae9fca7."
     },
     {
       "Id": "org.jooq.impl.DSL.table.4819558d069984ac815a03fb",
@@ -7751,7 +7755,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its ordered finite elements to org.jooq.impl.DSL.unnest.0bf675ed5c8bc760903de669."
     },
     {
       "Id": "org.jooq.impl.DSL.unnest.0bf675ed5c8bc760903de669",
@@ -7784,7 +7789,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its ordered finite elements to org.jooq.impl.DSL.unnest.69de31013144f0e23ae9fca7."
     },
     {
       "Id": "org.jooq.impl.DSL.unnest.5e93a80046085d3383bdb9ac",
@@ -7850,7 +7856,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The typed finite-element overloads retain ordered raw values and independent SQL field expressions, including empty input, duplicates and SQL NULL. The array-field cursor overload has its own source entry."
     },
     {
       "Id": "org.jooq.impl.DSL.values.07dd8faa06def6f059cf19f1",
