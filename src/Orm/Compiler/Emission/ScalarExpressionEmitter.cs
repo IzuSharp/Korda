@@ -723,8 +723,7 @@ internal sealed partial class ScalarExpressionEmitter
         else if ((node.Declaration ?? node.RangePredicate) is { } closed && !node.ConstantBindings.IsEmpty)
         {
             var supplied = node.Declaration is null ? call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value : call.Instance;
-            var declarations = node.ConstantBindings.Select(proof => proof.ReceiverOperations.IsEmpty ? proof :
-                proof with { OperationId = null, AvailabilityId = null }).Distinct();
+            var declarations = node.ConstantBindings.Select(MethodBindingCatalog.Core.DeclarationForReplay).Distinct();
             var matcher = new KnownMethodMatcher(declarations, MethodBindingCatalog.Core.Matches);
             if (call.SemanticModel is not { } model ||
                 PostgresDeclarationFactory.Resolve(supplied, matcher, model.Compilation, out var proof) != closed ||
@@ -735,8 +734,7 @@ internal sealed partial class ScalarExpressionEmitter
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             // Repeated calls share one declaration while every occurrence remains in the replay proof below.
-            var declarations = node.ConstantBindings.Select(proof => proof.ReceiverOperations.IsEmpty ? proof :
-                proof with { OperationId = null, AvailabilityId = null }).Distinct();
+            var declarations = node.ConstantBindings.Select(MethodBindingCatalog.Core.DeclarationForReplay).Distinct();
             var matcher = new KnownMethodMatcher(declarations, MethodBindingCatalog.Core.Matches);
             var metadata = StructuralMetadataLiteral.Read(argument.Value, matcher, out _);
             if (metadata is null || !metadata.Bindings.SequenceEqual(node.ConstantBindings) || !Equals(metadata.Value, node.ConstantValue) ||

@@ -20,6 +20,18 @@ internal sealed class MethodBindingCatalog
         identities.TryGetValue((binding.DeclaringAssembly, binding.DocumentationId), out var identity) &&
         identity.Matches(declaration);
 
+    // Emission must repeat selection from the CLR declaration, including when one call
+    // selected its primary operation and another occurrence selected a source alias.
+    internal MethodBinding DeclarationForReplay(MethodBinding proof)
+    {
+        if (!proof.ReceiverOperations.IsEmpty) return proof with { OperationId = null, AvailabilityId = null };
+        if (proof.OperationId is { } operation && proof.SourceAliases.Contains(operation) &&
+            identities.TryGetValue((proof.DeclaringAssembly, proof.DocumentationId), out var signature) &&
+            DirectSourceAliases.Find(signature) is { } source && operation == source.Alias)
+            return proof with { OperationId = source.Operation, AvailabilityId = source.Operation };
+        return proof;
+    }
+
     private MethodBindingCatalog(IEnumerable<(MethodBinding Binding, SignatureIdentity Identity)> entries)
     {
         Bindings = [.. entries.Select(x => x.Binding)];
