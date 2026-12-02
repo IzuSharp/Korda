@@ -107,15 +107,15 @@
     },
     {
       "Path": "operations/E07.json",
-      "Sha256": "1aff739470a95628cd1293f6551b274a7084480a549f3f43c067977cb8411925"
+      "Sha256": "52c78fe9a1bc83f906dd3d101433cdec5c75bcd6095d8b472bc07004f6f2aef1"
     },
     {
       "Path": "operations/E08.json",
-      "Sha256": "1eb849558d5e340a432a4a6aca1708c72f4df838c728864302d6f3d31d2ec53a"
+      "Sha256": "0e328672558dd67388261e0946df9b6a770c2d7eabea86958df464ff5be5db73"
     },
     {
       "Path": "operations/E09.json",
-      "Sha256": "9f082e12a3cfbd7a0ebb395f09974bce8721604251d0e49b02509f231091e44c"
+      "Sha256": "02756c4a0adb73d0c808ca87c733942a1f0dfbe653f97bbe42cee904e7dd56b3"
     },
     {
       "Path": "operations/E10.json",

@@ -92,6 +92,12 @@ if (args is [_, _, "qualified-joins", var joins])
     DegreeSourceCases.Verify(joins, "qualified-joins.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "aggregate-sources", var aggregates])
+{
+    DegreeSourceCases.Verify(aggregates, "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+
 if (args is [_, _, "field-predicates", var predicates])
 {
     DegreeSourceCases.Verify(predicates, "field-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -188,6 +194,7 @@ NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalo
 TableLikeSourceCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 SelectRecordBoundCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "unique-constraints.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "scalar-select.json", compilation.RemoveAllSyntaxTrees(), catalog);
 SerializedSourceCases.Verify(Path.Combine(args[3], "serialized"), compilation.RemoveAllSyntaxTrees(), catalog);

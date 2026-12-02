@@ -50,7 +50,7 @@ internal static class StructuralQueryCompiler
 
             if (binding.OperationId == "select.having" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
                 valueInputs = true;
-            if (rule == "atom.typed-field") structuralField = true;
+            if (rule == "atom.typed-field" || nested?.OperationId == "model.e07.getAggregateFields") structuralField = true;
             if (binding.ResultRuleId != "projection.dto" && rule == "field.alias" &&
                 call.Arguments.Any(a => a.Parameter is { Ordinal: 1, Type.SpecialType: SpecialType.System_String } &&
                 !a.Value.ConstantValue.HasValue)) structuralField = true;
@@ -94,6 +94,7 @@ internal static class StructuralQueryCompiler
             {
                 ILocalReferenceOperation local when StructuralSqlOperand.IsValuesLocal(local, matcher) => true,
                 ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "DataChangeDeltaTable", ContainingAssembly.Name: "Korda.Orm.Language" } } => true,
+                IInvocationOperation table when matcher.Match(table.TargetMethod).Binding?.ReplayRecipeId == "Korda.Orm.AggregateModel.GetCountTable" => true,
                 IInvocationOperation relation => matcher.Match(relation.TargetMethod).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.record-values" or "relation.named-columns" or "relation.array-field" or "relation.array-values" or "mutation.delta-table" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "relation.physical-locator" or "relation.closed-join" or "relation.closed-source" or "document.table",
                 IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "composite.record-origin" or "relation.closed-join" or "relation.closed-source" or "document.table",
                 _ => false
