@@ -1,0 +1,99 @@
+using System.Collections.Immutable;
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Emission;
+using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Rewrite;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Text;
+
+internal static class TableFunctionOutputCases
+{
+    internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string source = """
+            using Korda.Orm; using Korda.Orm.Execution;
+            class App {
+                int Direct(OrmSession s) {
+                    var t = Sql.GenerateSeries(Sql.Literal(-4), Sql.Literal(4), Sql.Literal(2));
+                    return Sql.Select(t.Column("generate_series", SqlTypes.Int32)).From(t).First(s);
+                }
+                long Renamed(OrmSession s) {
+                    var t = Sql.GenerateSeries(Sql.One(), Sql.Two()).WithOrdinality().As("series", "n", "pos");
+                    return Sql.Select(t.Column("pos", SqlTypes.Int64)).From(t).First(s);
+                }
+                int Shape(OrmSession s) {
+                    var t = Sql.GenerateSeries(Sql.One(), Sql.Two());
+                    return SelectRelations.From(Sql.Select(Sql.One()), Sql.Fragment(SqliteProfile.Create(),
+                        "(SELECT {0} AS generate_series)", new SqlTemplatePart[] { SqlTemplatePart.From(Sql.One()) }),
+                        "r", t.Shape).First(s);
+                }
+                int InvalidName(OrmSession s) {
+                    var t = Sql.GenerateSeries(Sql.One(), Sql.Two());
+                    return Sql.Select(t.Column("lost", SqlTypes.Int32)).From(t).First(s);
+                }
+                long InvalidType(OrmSession s) {
+                    var t = Sql.GenerateSeries(Sql.One(), Sql.Two());
+                    return Sql.Select(t.Column("generate_series", SqlTypes.Int64)).From(t).First(s);
+                }
+                int Opaque(TableFunction t, OrmSession s) =>
+                    Sql.Select(t.Column("generate_series", SqlTypes.Int32)).From(t).First(s);
+                int Reassigned(OrmSession s) {
+                    var t = Sql.GenerateSeries(Sql.One(), Sql.Two());
+                    t = Sql.GenerateSeries(Sql.Two(), Sql.One());
+                    return Sql.Select(t.Column("generate_series", SqlTypes.Int32)).From(t).First(s);
+                }
+            }
+            """;
+        var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("TableFunctionOutput.cs"));
+        var compilation = basis.AddSyntaxTrees(tree);
+        var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
+        if (errors.Any()) throw new InvalidDataException(string.Join("\n", errors));
+        var catalog = MethodBindingCatalog.Core;
+        foreach (var profile in profiles)
+        {
+            var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                SqlPrecompilePolicy.Require, [profile], catalog.Bindings, catalog.Matches, default);
+            if (sites.Length != 7) throw new InvalidDataException("Unexpected function-output sites: " + sites.Length);
+            var series = Sql.GenerateSeries(Sql.Literal(-4), Sql.Literal(4), Sql.Literal(2));
+            var named = Sql.GenerateSeries(Sql.One(), Sql.Two()).WithOrdinality().As("series", "n", "pos");
+            var edits = new List<SiteReplacement>();
+            for (int i = 0; i < sites.Length; i++)
+            {
+                if (i >= 3)
+                {
+                    var expected = i < 5 ? "ORMPC008" : "ORMPC004";
+                    if (sites[i].Plan is not null || sites[i].Diagnostic?.Code != expected)
+                        throw new InvalidDataException($"Invalid function output {i} on {profile.Name}: {sites[i].Diagnostic}");
+                    continue;
+                }
+                string sql;
+                try
+                {
+                    sql = i switch
+                    {
+                        0 => SqlRenderer.Render(Sql.Select(series.Column("generate_series", SqlTypes.Int32)).From(series), profile.Profile).Sql,
+                        1 => SqlRenderer.Render(Sql.Select(named.Column("pos", SqlTypes.Int64)).From(named), profile.Profile).Sql,
+                        _ => SqlRenderer.Render(SelectRelations.From(Sql.Select(Sql.One()), Sql.Fragment(SqliteProfile.Create(),
+                            "(SELECT {0} AS generate_series)", new SqlTemplatePart[] { SqlTemplatePart.From(Sql.One()) }), "r", series.Shape), profile.Profile).Sql
+                    };
+                }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001")
+                {
+                    if (sites[i].Plan is not null || sites[i].Diagnostic?.Code != "ORMPC009") throw;
+                    continue;
+                }
+                var plan = sites[i].Plan ?? throw new InvalidDataException($"Function output {i} on {profile.Name}: {sites[i].Diagnostic}");
+                if (plan.Captures.Length != 0 || plan.Variants.Single().Templates.Single().Value.Sql != sql)
+                    throw new InvalidDataException($"Wrong function output {i} on {profile.Name}.");
+                if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var diagnostic)) throw new InvalidDataException(diagnostic);
+                edits.Add(edit);
+            }
+            RewriteVerifier.Apply(compilation, edits);
+        }
+    }
+}

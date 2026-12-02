@@ -121,6 +121,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadFunctionOutput(input, out var output)) return output;
         if (TryReadSample(input, out var sampled)) return sampled;
         if (TryReadLocator(input, out var physical)) return physical;
         if (TryReadTemporal(input, out var dateValue)) return dateValue;
