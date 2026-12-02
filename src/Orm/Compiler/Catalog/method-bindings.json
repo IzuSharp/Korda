@@ -532773,7 +532773,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.ForKeyShare",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "key-share"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532812,7 +532812,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.ForKeyShareOfFields",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "key-share"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532851,7 +532851,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.ForNoKeyUpdate",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "no-key-update"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532890,7 +532890,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.ForNoKeyUpdateOfFields",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "no-key-update"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532929,7 +532929,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.ForShareOfFields",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "share"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532968,7 +532968,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.ForUpdateOfFields",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "update"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532998,7 +532998,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Of",
-      "AvailabilityId": "query.lock-configuration"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533037,7 +533037,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Of",
-      "AvailabilityId": "query.lock-configuration"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533076,7 +533076,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Of",
-      "AvailabilityId": "query.lock-configuration"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533115,7 +533115,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Of",
-      "AvailabilityId": "query.lock-configuration"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533154,7 +533154,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForKeyShare",
-      "AvailabilityId": "query.lock-configuration"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533193,7 +533193,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForNoKeyUpdate",
-      "AvailabilityId": "query.lock-configuration"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533232,7 +533232,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForShare",
-      "AvailabilityId": "query.lock-configuration"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533271,7 +533271,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForUpdate",
-      "AvailabilityId": "query.lock-configuration"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533310,7 +533310,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.WaitFor",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "wait.seconds"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533340,7 +533340,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.WithCheckOption",
-      "AvailabilityId": "view.check-option"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533370,7 +533370,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.WithReadOnly",
-      "AvailabilityId": "view.read-only"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533409,7 +533409,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.QueryOperations.ForShare",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "share"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533448,7 +533448,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.QueryOperations.ForUpdate",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "update"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533478,7 +533478,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.QueryOperations.NoWait",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "wait.nowait"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -533508,7 +533508,7 @@
       "ResultRuleId": "query.closed-lock",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.QueryOperations.SkipLocked",
-      "AvailabilityId": "query.lock"
+      "AvailabilityId": "wait.skip-locked"
     }
   ]
 }
