@@ -62,7 +62,7 @@ internal static class DocumentAggregateWriter
         if (standard)
         {
             writer.Write(node.DocumentNulls == DocumentNullPolicy.Absent ? " ABSENT ON NULL" : " NULL ON NULL");
-            writer.Write(" RETURNING " + JsonFunctionWriter.ReturningType(node.Returning ?? node.ResultType));
+            writer.Write(" RETURNING " + JsonConstructorResult.PostgresType(node.Returning ?? node.ResultType));
         }
         writer.Write(")");
         if (node.Filter is not null)

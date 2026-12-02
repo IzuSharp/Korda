@@ -24,6 +24,6 @@ internal sealed class JsonAggregateResult(DialectCapabilitySet capabilities, Act
             return result;
         var value = aggregate with { Returning = null, ResultType = Sql.NullableJsonType.Descriptor };
         report?.Invoke(rule);
-        return type.Id == SqlTypes.Text.Descriptor.Id ? new CastNode(value, type, null) : value;
+        return JsonConstructorResult.Convert(value, type);
     }
 }

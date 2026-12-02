@@ -9,12 +9,23 @@ internal static class JsonConstructorResult
         node.Returning is { } type && Supports(type);
 
     internal static bool Supports(SqlTypeDescriptor type) => type == Sql.JsonType.Descriptor ||
-        type == Sql.NullableJsonType.Descriptor || type == SqlTypes.Text.Descriptor || type == SqlTypes.NullableText.Descriptor;
+        type == Sql.NullableJsonType.Descriptor || type == SqlTypes.Text.Descriptor || type == SqlTypes.NullableText.Descriptor ||
+        Binary(type);
+
+    internal static bool Binary(SqlTypeDescriptor type) =>
+        type == SqlTypes.Binary.Descriptor || type == SqlTypes.NullableBinary.Descriptor;
+
+    internal static string PostgresType(SqlTypeDescriptor type) =>
+        Binary(type) ? "bytea" : JsonFunctionWriter.ReturningType(type);
+
+    internal static SqlNode Convert(SqlNode document, SqlTypeDescriptor target) =>
+        Binary(target) ? new CastNode(document, target, null) { SerializeJsonAsUtf8 = true } :
+        target.Id == SqlTypes.Text.Descriptor.Id ? new CastNode(document, target, null) : document;
 
     internal static SqlNode Lower(JsonConstructionNode node)
     {
         var target = node.Returning!;
         var json = node with { Returning = null, ResultType = Sql.JsonType.Descriptor };
-        return target.Id == SqlTypes.Text.Descriptor.Id ? new CastNode(json, target, null) : json;
+        return Convert(json, target);
     }
 }

@@ -13,8 +13,9 @@ internal static class JsonArrayQueryWriter
         if (writer.Profile.Family == DatabaseFamily.PostgreSql)
         {
             var type = node.Returning ?? node.ResultType;
-            if (type.Id.Value is not ("json" or "pg.jsonb" or "text")) throw Unsupported("returning");
-            string target = JsonFunctionWriter.ReturningType(type);
+            bool bytes = JsonConstructorResult.Binary(type);
+            if (!bytes && type.Id.Value is not ("json" or "pg.jsonb" or "text")) throw Unsupported("returning");
+            string target = JsonConstructorResult.PostgresType(type);
             if (node.NullPolicy != DocumentNullPolicy.Null)
             {
                 writer.Write("COALESCE(JSON_ARRAY(");
@@ -23,9 +24,9 @@ internal static class JsonArrayQueryWriter
                 return;
             }
             if (item.Type.Id.Value == "array") throw Unsupported("nullable-array-input");
-            writer.Write("CAST(" + (binary ? "to_jsonb" : "to_json") + "(ARRAY(");
+            writer.Write((bytes ? "JSON_SERIALIZE(" : "CAST(") + (binary ? "to_jsonb" : "to_json") + "(ARRAY(");
             writer.Visit(query, 0);
-            writer.Write(")) AS " + target + ")");
+            writer.Write(bytes ? ")) RETURNING bytea)" : ")) AS " + target + ")");
             return;
         }
         if (binary || node.Returning != null) throw Unsupported("returning");

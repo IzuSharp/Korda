@@ -42,6 +42,7 @@ import sample_sources
 import filtered_tables
 import locator_declarations
 import json_aggregate_results
+import json_binary_results_sdk
 import json_returning_profile_results
 import json_constructor_results
 import table_function_declarations
@@ -272,6 +273,7 @@ def verify(root):
     filtered_tables.verify(root, app / "NuGet.Config", VERSION, env, run)
     locator_declarations.verify(root, app / "NuGet.Config", VERSION, env, run)
     json_returning_profile_results.verify(root, app / "NuGet.Config", VERSION, env, run)
+    json_binary_results_sdk.verify(root, app / "NuGet.Config", VERSION, env, run)
     json_aggregate_results.verify(root, app / "NuGet.Config", VERSION, env, run)
     json_constructor_results.verify(root, app / "NuGet.Config", VERSION, env, run)
     table_function_declarations.verify(root, app / "NuGet.Config", VERSION, env, run)

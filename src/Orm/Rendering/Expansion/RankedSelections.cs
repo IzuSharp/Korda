@@ -88,6 +88,17 @@ internal static class RankedSelections
         return outer with { From = new DerivedTableNode(inner, layers.InnerId, layers.Names.Take("__korda_products")) };
     }
 
+    internal static SelectNode SerializedDocuments(SelectNode source, SqlProfile profile)
+    {
+        RequireMovable(source, profile);
+        if (source.Qualify is not null || source.Having is { } having && SerializedJsonWriter.ContainsGroup(having))
+            throw ExpansionSelect.Unsupported(profile, "json.serialize.aggregate-predicate");
+        var layers = new Layers(source, profile);
+        var outer = layers.Final(layers.InnerId);
+        var inner = layers.Inner();
+        return outer with { From = new DerivedTableNode(inner, layers.InnerId, layers.Names.Take("__korda_json_results")) };
+    }
+
     internal static SelectNode Statistics(SelectNode source, SqlProfile profile)
     {
         RequireMovable(source, profile);
