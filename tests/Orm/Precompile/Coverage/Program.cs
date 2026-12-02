@@ -72,6 +72,16 @@ if (args is [_, _, "write-sets", var writeSets])
     DegreeSourceCases.Verify(writeSets, "write-sets.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "declared-fragments", var declaredFragments])
+{
+    DegreeSourceCases.Verify(declaredFragments, "declared-fragment-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "operator-models", var operatorModels])
+{
+    DegreeSourceCases.Verify(operatorModels, "operator-model-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "declared-values", var declaredValues])
 {
     DegreeSourceCases.VerifyDeclaredValues(declaredValues, compilation.RemoveAllSyntaxTrees(), catalog);
@@ -461,6 +471,8 @@ DegreeSourceCases.Verify(args[3], "pattern-sources.json", compilation.RemoveAllS
 DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (string family in new[] { "e00", "e10" })
     DegreeSourceCases.Verify(args[3], family + "-analytic-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "declared-fragment-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "operator-model-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "window-frame-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.VerifyDeclaredValues(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "array-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
