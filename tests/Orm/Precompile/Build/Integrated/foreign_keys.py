@@ -15,7 +15,10 @@ def verify(root, config, version, env, run):
     cases = root / "foreign-key-sources"
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     subprocess.run([sys.executable, corpus / "foreign_key_degrees.py", cases], check=True)
+    subprocess.run([sys.executable, corpus / "unique_constraint_sources.py", cases], check=True)
     app.mkdir()
+    shutil.copyfile(cases / "UniqueConstraints.cs", app / "UniqueConstraints.cs")
+    shutil.copyfile(corpus / "FieldPredicateOrder.cs.txt", app / "FieldPredicateOrder.cs")
     inserts = insert_sources.prepare(app, root)
     joins = qualified_joins.prepare(app, root)
     shutil.copyfile(config, app / "NuGet.Config")
@@ -45,6 +48,8 @@ void Check(string id, int width, bool implicitTarget, Func<OrmSession, int> comp
     catch (Exception error) { throw new InvalidOperationException(id, error); }
 }
 ''' + calls + '''
+UniqueConstraintControls.Verify(connection, session);
+FieldPredicateOrder.Verify(session);
 InsertDegreeDriver.Verify(connection, session, profile.Family);
 var joins = new QualifiedJoinConsumer(connection, session, profile.Family, true);
 joins.Prepare();
@@ -63,6 +68,10 @@ JoinCaptureOrder.Verify(session);
     query_degrees.verify(inserts, manifest)
     qualified_joins.check_manifest(manifest, joins)
     sites = manifest["sites"]
+    uniqueness = [site["classification"] for site in sites if site["source"]["logicalPath"] == "UniqueConstraints.cs"]
+    assert uniqueness.count("Compiled") == uniqueness.count("RuntimeExplicit") == 4
+    order = [site["classification"] for site in sites if site["source"]["logicalPath"] == "FieldPredicateOrder.cs"]
+    assert order.count("Compiled") == order.count("RuntimeExplicit") == 1
     cases_by_group = json.loads((cases / "foreign-key-degrees.json").read_bytes())
     for group in groups:
         expected = sum(case["group"] == group for case in cases_by_group)

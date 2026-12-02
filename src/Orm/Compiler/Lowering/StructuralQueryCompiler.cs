@@ -8,6 +8,24 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class StructuralQueryCompiler
 {
+    // An inspection of a closed predicate yields a real Field<T>. Its raw comparison
+    // operand uses the same snapshot and replay operation as the other raw comparisons.
+    internal static MethodBinding? InputBinding(IInvocationOperation call, KnownMethodMatcher matcher)
+    {
+        var binding = matcher.Match(call.TargetMethod).Binding;
+        if (binding is not { ResultRuleId: "condition.three-valued", EvaluationRecipeId: "capture.after-inputs",
+                ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.RuntimeValue }] } ||
+            call.TargetMethod.ContainingType.Name != nameof(FieldOperations) ||
+            call.TargetMethod.Name is not (nameof(FieldOperations.Eq) or nameof(FieldOperations.Ne) or nameof(FieldOperations.Gt) or
+                nameof(FieldOperations.Ge) or nameof(FieldOperations.Lt) or nameof(FieldOperations.Le)))
+            return binding;
+        var subject = call.Arguments.Single(argument => argument.Parameter!.Ordinal == 0);
+        bool inspectsPredicate = subject.Value.DescendantsAndSelf().OfType<IInvocationOperation>().Any(operand =>
+            operand.TargetMethod.ContainingType.Name == nameof(PredicateModel) &&
+            matcher.Match(operand.TargetMethod).Binding?.ResultRuleId == "comparison.closed");
+        return inspectsPredicate ? binding with { ResultRuleId = "comparison.captured" } : binding;
+    }
+
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
         out ImmutableArray<IInvocationOperation> capturedCalls)
     {
@@ -17,7 +35,7 @@ internal static class StructuralQueryCompiler
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
         {
-            var nested = matcher.Match(call.TargetMethod).Binding;
+            var nested = InputBinding(call, matcher);
             var rule = nested?.ResultRuleId;
             if (nested?.OperationId == "row.quantified" && call.Descendants().OfType<ILocalReferenceOperation>()
                 .Any(read => read.Type?.ToDisplayString() == "Korda.Orm.Table"))

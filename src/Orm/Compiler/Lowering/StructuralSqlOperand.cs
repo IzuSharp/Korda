@@ -421,6 +421,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         ("Korda.Orm.Sql.PrimaryKey", [string[] names]) => Sql.PrimaryKey(names),
         ("Korda.Orm.Sql.Unique", [SqlName[] names]) => Sql.Unique(names),
         ("Korda.Orm.Sql.Unique", [string[] names]) => Sql.Unique(names),
+        ("Korda.Orm.Sql.Unique", [IEnumerable<IField> fields]) => Sql.Unique(fields),
         ("Korda.Orm.Sql.Check", [Condition condition]) => Sql.Check(condition),
         ("Korda.Orm.Sql.Constraint", [SqlName name, SqlConstraint constraint]) => Sql.Constraint(name, constraint),
         _ => null
