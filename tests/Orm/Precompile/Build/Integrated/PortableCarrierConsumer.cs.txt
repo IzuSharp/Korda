@@ -50,7 +50,7 @@ internal static class CarrierConsumer
 
     internal static async Task Verify(string connectionString)
     {
-        var source = new NpgsqlSlimDataSourceBuilder(connectionString);
+        var source = new NpgsqlSlimDataSourceBuilder(connectionString).EnableNetworkTypes();
         using var data = source.Build();
         using var db = data.OpenConnection();
         using (var ddl = db.CreateCommand())
