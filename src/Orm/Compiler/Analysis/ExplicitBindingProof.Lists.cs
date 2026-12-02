@@ -35,8 +35,8 @@ internal static partial class ExplicitBindingProof
             factory.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } scalar ||
             variable.FirstAncestorOrSelf<BlockSyntax>() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
             HasWrite(block, handle.Local, model, token)) return null;
-        bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, type.Value, nameof(SqlTypes.NullableText));
-        if (!optionalText && !ScalarExpressionPlanner.KnownDescriptor(model, type.Value, scalar.Member)) return null;
+        bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.UsesFixedDescriptor(model, type.Value, nameof(SqlTypes.NullableText));
+        if (!optionalText && !ScalarExpressionPlanner.UsesFixedDescriptor(model, type.Value, scalar.Member)) return null;
         var descriptor = optionalText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
 
         if (shape.Value is not IInvocationOperation evidence || evidence.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray() is not

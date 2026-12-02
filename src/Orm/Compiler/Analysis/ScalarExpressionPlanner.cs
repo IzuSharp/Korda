@@ -1384,13 +1384,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
     // to the actual SqlType argument and must run at the original call boundary.
     private bool FixedProjectionCapture(IInvocationOperation value, IOperation input, string member)
     {
-        if (input is not IInvocationOperation { TargetMethod: { Name: nameof(SqlTypes.Define), Arity: 1 } factory } define ||
-            !SymbolEqualityComparer.Default.Equals(factory.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlTypes")) ||
-            define.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is not IPropertyReferenceOperation
-                { Instance: { } source, Property.Name: nameof(SqlType<int>.Descriptor) } descriptor ||
-            !SymbolEqualityComparer.Default.Equals(descriptor.Property.ContainingType.OriginalDefinition,
-                model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlType`1")) || !KnownDescriptor(model, source, member))
-            return false;
+        if (!UsesFixedDescriptor(model, input, member)) return false;
         if (value.Parent is not IArgumentOperation { Parent: IInvocationOperation projection } ||
             matcher.Match(projection.TargetMethod).Binding?.OperationId != "select.projection") return false;
         // A later raw field operation could inherit this policy. This route only consumes the
@@ -1403,6 +1397,17 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         }
         return false;
     }
+
+    // This only proves the descriptor. A caller can use this proof when it keeps the
+    // actual runtime SqlType and its snapshot policy at the source binding boundary.
+    internal static bool UsesFixedDescriptor(SemanticModel model, IOperation input, string member) =>
+        KnownDescriptor(model, input, member) ||
+        input is IInvocationOperation { TargetMethod: { Name: nameof(SqlTypes.Define), Arity: 1 } factory } define &&
+        SymbolEqualityComparer.Default.Equals(factory.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlTypes")) &&
+        define.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is IPropertyReferenceOperation
+            { Instance: { } source, Property.Name: nameof(SqlType<int>.Descriptor) } descriptor &&
+        SymbolEqualityComparer.Default.Equals(descriptor.Property.ContainingType.OriginalDefinition,
+            model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlType`1")) && KnownDescriptor(model, source, member);
 
     internal static bool KnownDescriptor(SemanticModel model, IOperation input, string member) =>
         input is IPropertyReferenceOperation { Instance: null } property && property.Property.Name == member &&

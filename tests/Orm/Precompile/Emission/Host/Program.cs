@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture" or "CustomCapture" or "RequiredPolicy" or "MissingTimePolicy" or "OwnedBinary" or "EmptyMembership" or "ExplicitPrecedence")
+    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture" or "CustomCapture" or "RequiredPolicy" or "MissingTimePolicy" or "OwnedBinary" or "EmptyMembership" or "ExplicitPrecedence" or "FrozenExplicitScalar" or "FrozenExplicitList")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -115,11 +115,11 @@ foreach (var replacement in replacements)
     if (site.Plan!.ExplicitScalar is { } explicitBinding)
     {
         var layout = site.Plan.BindingBoundaries.Single().Layouts[new(0, "sqlite")];
-        if (explicitBinding.Membership is { Count: 0 })
+        if (explicitBinding.Membership is { Count: var length })
         {
-            if (!layout.OccurrenceTokenMap.IsEmpty || layout.ListShapeInputIds.Length != 1 ||
-                methods.Count(method => method.Name == "ValidateCapturedList") != 1)
-                throw new Exception("The generated empty binding lost its shape validation.");
+            if (layout.OccurrenceTokenMap.Length != length || layout.ListShapeInputIds.Length != 1 ||
+                methods.Count(method => method.Name == "GetCapturedElement") != length || methods.Count(method => method.Name == "ValidateCapturedList") != 1)
+                throw new Exception("The generated list binding lost its shape or element validation.");
             continue;
         }
         int expectedOccurrences = explicitBinding.Handles.Length == 2 ? 4 : 1;

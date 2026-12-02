@@ -20,6 +20,17 @@ internal static class SnapshotPolicyCases
                     Sql.Select(Sql.Value(7, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))).Single(session);
                 internal static int Unknown(OrmSession session, SqlTypeDescriptor descriptor, Func<int,int> copy) =>
                     Sql.Select(Sql.Value(7, SqlTypes.Define<int>(descriptor, copy))).Single(session);
+                internal static int UnknownHandle(OrmSession session, SqlTypeDescriptor descriptor, Func<int,int> copy)
+                {
+                    var p = Sql.Param("value", SqlTypes.Define<int>(descriptor, copy));
+                    return SqlRenderer.Render(Sql.Select(Sql.Value(p)), SqliteProfile.Create()).Bind(ParameterValues.Empty.With(p, 7)).First(session);
+                }
+                internal static bool? UnknownList(OrmSession session, SqlTypeDescriptor descriptor, Func<int,int> copy)
+                {
+                    var p = Sql.ListParam("list", SqlTypes.Define<int>(descriptor, copy));
+                    return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.One().In(p))), SqliteProfile.Create(), RenderShape.Empty.WithList(p, 1))
+                        .Bind(ParameterValues.Empty.WithList(p, new[] { 7 })).First(session);
+                }
                 internal static long Inherited(OrmSession session, Func<int,int> copy) =>
                     Sql.Select(Sql.Value(7, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy)).Add(3)).Single(session);
             }
@@ -31,8 +42,10 @@ internal static class SnapshotPolicyCases
         if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
             throw new InvalidDataException(error.ToString());
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
-            SqlPrecompilePolicy.Require, [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 3 || sites[0].Plan is null || sites.Skip(1).Any(s => s.Plan is not null || s.Diagnostic is null))
-            throw new InvalidDataException("An opaque descriptor or nested operation with an inherited policy entered the projection proof.");
+            SqlPrecompilePolicy.Require, [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default)
+            .Where(s => s.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.Execution.QueryExecutionExtensions.", StringComparison.Ordinal)).ToArray();
+        if (sites.Length != 5 || sites[0].Plan is null || sites.Skip(1).Any(s => s.Plan is not null || s.Diagnostic is null))
+            throw new InvalidDataException("Unexpected snapshot policy disposition: " + string.Join("; ", sites.Select(s =>
+                $"{s.Site.Root.Syntax}: {(s.Plan is null ? s.Diagnostic?.Code : "compiled")}")));
     }
 }

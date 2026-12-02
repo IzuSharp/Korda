@@ -1514,6 +1514,19 @@ internal static partial class Program
         Check(() => ExplicitFloat64(session, limit, -19.625d), -19.625d);
     }
 
+    private static int FrozenExplicitScalar(OrmSession session, int limit, Func<int, int> copy, Func<Param<int>, ParameterValues> values)
+    {
+        var slot = Sql.Param("explicit_scalar", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy));
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(limit)).Bind(values(slot)).First(Read(session, "session"));
+    }
+
+    private static bool? FrozenExplicitList(OrmSession session, int limit, Func<int, int> copy, Func<ListParam<int>, ParameterValues> values)
+    {
+        var list = Sql.ListParam("explicit_list", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy));
+        return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.One().In(list))), SqliteProfile.Create(limit), RenderShape.Empty.WithList(list, 2))
+            .Bind(values(list)).First(Read(session, "session"));
+    }
+
     private static bool? EmptyMembership(OrmSession session, int limit, Func<ListParam<int>, ParameterValues> values)
     {
         var list = Sql.ListParam("items", SqlTypes.Int32);

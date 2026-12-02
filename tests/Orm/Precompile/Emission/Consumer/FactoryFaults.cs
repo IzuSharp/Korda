@@ -26,6 +26,28 @@ internal static partial class Program
     {
         foreach (bool original in new[] { true, false })
         {
+            Events.Clear();
+            int snapshots = 0;
+            int Copy(int n) { snapshots++; return Read(n + 1, "copy"); }
+            ParameterValues Scalar(Param<int> slot)
+            {
+                if (slot.Id.Value <= 1) throw new InvalidOperationException("This case needs a runtime handle different from layout slot one.");
+                return Read(ParameterValues.Empty.With(slot, 16), "bound");
+            }
+            int value = original ? OriginalFrozenExplicitScalar(session, limit, Copy, Scalar) : FrozenExplicitScalar(session, limit, Copy, Scalar);
+            if (value != 17 || snapshots != 1 || string.Join(",", Events) != "copy,bound,session")
+                throw new InvalidOperationException("An explicit scalar lost the original handle or repeated its snapshot.");
+            Events.Clear();
+            snapshots = 0;
+            ParameterValues List(ListParam<int> slot)
+            {
+                if (slot.Id.Value <= 1) throw new InvalidOperationException("The list needs an independent runtime handle.");
+                return Read(ParameterValues.Empty.WithList(slot, new[] { 8, 0 }), "bound");
+            }
+            bool? member = original ? OriginalFrozenExplicitList(session, limit, Copy, List) : FrozenExplicitList(session, limit, Copy, List);
+            if (member != true || snapshots != 2 || string.Join(",", Events) != "copy,copy,bound,session")
+                throw new InvalidOperationException("An explicit list lost a captured element or captured it twice.");
+
             for (int mode = 0; mode < 3; mode++)
             {
                 Events.Clear();
