@@ -21,9 +21,11 @@ internal sealed partial class ScalarExpressionPlanner
         var method = call.TargetMethod;
         if (method.ContainingType.Name != nameof(SqlRows) || method.Name is not ("ToRowArray" or "ToRowList") ||
             method.Arity < 1 || method.Parameters.Length != (method.Arity == 1 ? 2 : method.Arity) ||
-            !ClosedItemType(method.TypeArguments[0]) || !model.Compilation.IsSymbolAccessibleWithin(method.TypeArguments[0], model.Compilation.Assembly))
+            !ClosedItemType(method.TypeArguments[0]))
             return Reject(call, "ORMPC004", "The collector needs a fixed tuple of typed field selectors.");
         var source = call.Arguments.Single(argument => argument.Parameter!.Ordinal == 0);
+        if (!model.Compilation.IsSymbolAccessibleWithin(method.TypeArguments[0], model.Compilation.Assembly))
+            return Reject(source.Value, "ORMPC005", "The generated collector helper cannot name this source element type.");
         if (FixedRowComparison.SequenceElements(source.Value) is not { } elements)
             return Reject(source.Value, "ORMPC004", "The collector source must prove its enumeration length.");
 
