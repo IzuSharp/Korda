@@ -15,6 +15,8 @@ internal static class StructuralQueryCompiler
         var binding = matcher.Match(call.TargetMethod).Binding;
         if (binding is { ResultRuleId: "document.nullable-value", ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.SqlChild }] } &&
             call.TargetMethod.Name is nameof(Sql.JsonValue) or nameof(Sql.JsonbValue) &&
+            !call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value.DescendantsAndSelf().OfType<IInvocationOperation>().Any(path =>
+                matcher.Match(path.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" }) &&
             call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is IInvocationOperation value &&
             value.Arguments is [var raw] && DocumentScalar.Find(raw.Parameter!.Type) is not null &&
             matcher.Match(value.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs",
