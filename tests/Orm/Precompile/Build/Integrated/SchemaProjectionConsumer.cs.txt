@@ -13,6 +13,11 @@ internal static class Consumer
         QueryExecutionExtensions.Single(session: OrmSession.Borrow(db, SqliteProfile.Create(Barrier.Mark(limit)), services),
             query: QueryOperations.From(table: Tables.Archive.Table, query: Sql.Select(field: Tables.Archive.Id)));
 
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Cold initializer control in its own process")]
+    private static long OrdinaryRead(SqliteConnection db, SqliteServices services, int limit) =>
+        QueryExecutionExtensions.Single(session: OrmSession.Borrow(db, SqliteProfile.Create(Barrier.Mark(limit)), services),
+            query: QueryOperations.From(table: Tables.Archive.Table, query: Sql.Select(field: Tables.Archive.Id)));
+
     private static Row<string, long> ReadPair(SqliteConnection db, SqliteServices services, int limit) =>
         Sql.Select(second: Tables.Archive.Id, first: Tables.Archive.Tag).From(Tables.Archive.Table)
             .Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
@@ -40,9 +45,20 @@ internal static class Consumer
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             if (!initialize)
             {
-                try { Read(db, services, limit); throw new Exception("The schema initializer should have thrown."); }
-                catch (TypeInitializationException e) when (e.InnerException?.Message == "model initialization") { }
-                if (string.Join(",", Barrier.Events) != "session,schema") throw new Exception("Initialization crossed an original argument.");
+                for (int attempt = 0; attempt < 2; attempt++)
+                {
+                    try
+                    {
+                        if (args[0] == "ordinary-fail") OrdinaryRead(db, services, limit);
+                        else Read(db, services, limit);
+                        throw new Exception("The schema initializer should have thrown.");
+                    }
+                    catch (TypeInitializationException error) when (error.InnerException is InvalidOperationException
+                        { Message: "model initialization" }) { }
+                    string expected = attempt == 0 ? "session,schema" : "session,schema,session";
+                    if (string.Join(",", Barrier.Events) != expected)
+                        throw new Exception("The schema initializer crossed caller arguments or ran a second time.");
+                }
                 return;
             }
             long row = Read(db, services, limit);

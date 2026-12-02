@@ -133,6 +133,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         dll = app / "bin/Release/net11.0/linux-x64/Reader.dll"
         run("dotnet", dll, "read", row_id, "managed")
         run("dotnet", dll, "fail", row_id, "managed")
+        run("dotnet", dll, "ordinary-fail", row_id, "managed")
         if mode == "package":
             package_cache = folder / "cache/fixture.schemaprojection/1.0.0"
             assert json.loads((package_cache / ".nupkg.metadata").read_bytes())["source"] == str(feed)
@@ -141,3 +142,25 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
             binary = dll.parent / "publish/Reader"
             run(binary, "read", row_id, "native")
             run(binary, "fail", row_id, "native")
+            run(binary, "ordinary-fail", row_id, "native")
+            store = app / "obj/Release/net11.0/linux-x64/KordaOrm"
+            active = store / "generations" / json.loads((store / "current.json").read_bytes())["inputHash"]
+            sites = json.loads((active / "manifest.json").read_bytes())["sites"]
+            site, = (s for s in sites if s["classification"] == "Compiled" and s["source"]["logicalPath"] == "Program.cs"
+                     and s["templates"][0]["templateId"] == row_id)
+            name = "Site_" + site["siteId"]
+            barrier = folder / "barrier"
+            barrier.mkdir()
+            helper = (active / (name + ".g.cs")).read_text(encoding="utf-8-sig")
+            assert "RunClassConstructor" not in helper
+            (barrier / "Site.cs").write_text(helper)
+            (barrier / "Program.cs").write_text((here / "DescriptorBarrier.cs.txt").read_text().replace("$SITE$", name))
+            barrier_project = barrier / "Barrier.csproj"
+            barrier_project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+<TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable><RuntimeIdentifier>linux-x64</RuntimeIdentifier><PublishAot>true</PublishAot>
+<KordaOrmPrecompileMode>Off</KordaOrmPrecompileMode></PropertyGroup><ItemGroup>{dependency}</ItemGroup></Project>''')
+            run("dotnet", "publish", barrier_project, "-c", "Release", "-m:1")
+            release = barrier / "bin/Release/net11.0/linux-x64"
+            run("dotnet", release / "Barrier.dll", "managed")
+            run(release / "publish/Barrier", "native")
