@@ -12,7 +12,10 @@ internal static class SqliteJsonPathWriter
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
         bool boolean = !query && node.ResultType == SqlTypes.NullableBoolean.Descriptor;
-        if (!text && !boolean && node.ResultType != Sql.NullableJsonType.Descriptor)
+        var bounds = query ? null : SqliteJsonIntegerWriter.Bounds(node.ResultType);
+        bool integral = boolean || bounds.HasValue;
+        bool uuid = !query && node.ResultType == SqlTypes.NullableUuid.Descriptor;
+        if (!text && !integral && !uuid && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor)
@@ -41,7 +44,7 @@ internal static class SqliteJsonPathWriter
         // and integer 1 an error. A SQL NULL match denotes a missing path. These markers
         // cannot collide with text such as '0', '1' or ''. Apply fallbacks outside the
         // derived tables to retain their outer scope and evaluate only the selected branch.
-        if (boolean) writer.Write("CAST(");
+        if (integral) writer.Write("CAST(");
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
             "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
         if (sequence)
@@ -53,6 +56,8 @@ internal static class SqliteJsonPathWriter
         if (query)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
         else if (boolean) writer.Write(BooleanValue);
+        else if (uuid) writer.Write(UuidValue);
+        else if (bounds is { } range) SqliteJsonIntegerWriter.Write(range, writer);
         else
         {
             writer.Write("CASE json_type(j) WHEN 'null' THEN 0 WHEN 'array' THEN 1 WHEN 'object' THEN 1 ");
@@ -78,7 +83,7 @@ internal static class SqliteJsonPathWriter
         writer.Write(", 0)), 1), ");
         Outcome(node.OnError, "error");
         writer.Write("), 0)");
-        if (boolean) writer.Write(" AS INTEGER)");
+        if (integral) writer.Write(" AS INTEGER)");
 
         void Outcome(DocumentOutcome outcome, string role)
         {
@@ -87,9 +92,9 @@ internal static class SqliteJsonPathWriter
                 case DocumentOnOutcome.Default:
                 case DocumentOnOutcome.Null: writer.Write("NULL"); break;
                 case DocumentOnOutcome.Value:
-                    if (boolean) writer.Write("CAST(");
+                    if (integral) writer.Write("CAST(");
                     writer.Visit(outcome.DefaultValue!, 0);
-                    if (boolean) writer.Write(" AS TEXT)");
+                    if (integral) writer.Write(" AS TEXT)");
                     break;
                 case DocumentOnOutcome.Error:
                     // SQLite RAISE() is limited to triggers. json() raises SQLITE_ERROR
@@ -126,6 +131,27 @@ internal static class SqliteJsonPathWriter
                                CASE WHEN marker = 0 THEN 0 ELSE CAST(substr(j,marker+1) AS INTEGER) END AS exponent
                         FROM (SELECT instr(lower(j),'e') AS marker))))
         END END
+        """;
+
+    // The underlying UUID reader consumes canonical D format. A valid input may use
+    // braces and an optional hyphen after each complete four-hex-digit group.
+    private const string UuidValue = """
+        CASE WHEN j IS NULL THEN NULL WHEN json_type(j) = 'null' THEN 0 WHEN json_type(j) <> 'text' THEN 1
+        ELSE (WITH RECURSIVE
+          word(value) AS (SELECT lower(j ->> '$')),
+          body(value) AS (
+            SELECT CASE WHEN substr(value,1,1) = '{' AND substr(value,-1) = '}' THEN substr(value,2,length(value)-2) ELSE value END
+            FROM word WHERE instr(value,char(0)) = 0 AND length(value) BETWEEN 32 AND 41
+          ),
+          groups(rest,digits,step) AS (
+            SELECT value,'',0 FROM body UNION ALL
+            SELECT substr(rest,5+(substr(rest,5,1)='-')),digits||substr(rest,1,4),step+1 FROM groups
+            WHERE step < 8 AND length(rest)>=4 AND substr(rest,1,4) NOT GLOB '*[^0-9a-f]*'
+              AND (step < 7 OR substr(rest,5,1)<>'-')
+          )
+          SELECT coalesce((SELECT substr(digits,1,8)||'-'||substr(digits,9,4)||'-'||substr(digits,13,4)||'-'||substr(digits,17,4)||'-'||substr(digits,21)
+            FROM groups WHERE step=8 AND rest=''),1))
+        END
         """;
 
     // CASE/COALESCE are lazy for scalar values. An aggregate or window expression

@@ -42,6 +42,22 @@ internal static class SqliteJsonPathCases
             Emit(name + "-error-empty", flag.ErrorOnEmpty().NullOnError(), doc);
             Emit(name + "-error-error", flag.NullOnEmpty().ErrorOnError(), doc);
         }
+        TypedValue("uuid", SqlTypes.NullableUuid);
+        TypedValue("int16", SqlTypes.NullableInt16);
+        TypedValue("int32", SqlTypes.NullableInt32);
+        TypedValue("int64", SqlTypes.NullableInt64);
+        void TypedValue<T>(string name, SqlType<T> resultType)
+        {
+            var onEmpty = Sql.Value(Sql.Param("empty_" + name, resultType));
+            var onError = Sql.Value(Sql.Param("error_" + name, resultType));
+            foreach (var (label, literal) in new[] { (name, "$.n"), (name + "-sequence", "$.n[*]") })
+            {
+                var result = Sql.JsonValue(input, Sql.Literal(literal, SqlTypes.Text)).Returning(resultType);
+                Emit(label + "-defaults", result.DefaultOnEmpty(Tick("tick_empty", onEmpty)).DefaultOnError(Tick("tick_error", onError)),
+                    doc, onEmpty, onError);
+                Emit(label + "-error", result.ErrorOnError(), doc);
+            }
+        }
         var serialized = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText);
         Emit("serialized-defaults", serialized.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
             doc, emptyText, errorText);
@@ -88,6 +104,7 @@ internal static class SqliteJsonPathCases
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableInt32), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
             Reject(Sql.JsonValue(input, Sql.Literal(invalid, SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonValue(input, path).Returning(Sql.JsonType), "returning");
@@ -105,7 +122,8 @@ internal static class SqliteJsonPathCases
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
                     id != "document.json-value" && caps.Require(id, "sqlite.json-query." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated ||
                     id != "document.json-query" && (caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated ||
-                        caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-boolean").State != SqlCapabilityState.Emulated))
+                        new[] { "boolean", "int16", "int32", "int64", "uuid" }.Any(typeId =>
+                            caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-" + typeId).State != SqlCapabilityState.Emulated)))
                     throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
             }
         }
@@ -119,7 +137,11 @@ internal static class SqliteJsonPathCases
                 ? "WITH input_rows(v) AS (SELECT " + writer.Render(doc.Node) + ") SELECT " + writer.Render(field.Node) + " FROM input_rows"
                 : "SELECT " + writer.Render(field.Node);
             var expectedType = typeof(T) == typeof(string) ? SqlTypes.NullableText.Descriptor :
-                typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor : type.Descriptor;
+                typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor :
+                typeof(T) == typeof(short?) ? SqlTypes.NullableInt16.Descriptor :
+                typeof(T) == typeof(int?) ? SqlTypes.NullableInt32.Descriptor :
+                typeof(T) == typeof(long?) ? SqlTypes.NullableInt64.Descriptor :
+                typeof(T) == typeof(Guid?) ? SqlTypes.NullableUuid.Descriptor : type.Descriptor;
             if (field.TypeDescriptor != expectedType || !slots.SequenceEqual(parameters.Select(f => QueryProjection.Payload(f).Node)))
                 throw new InvalidOperationException("SQLite JSON output descriptor or physical parameter sequence changed: " + label);
             File.WriteAllText(Path.Combine(directory, "sqlite-path-" + label + ".sql"), sql);

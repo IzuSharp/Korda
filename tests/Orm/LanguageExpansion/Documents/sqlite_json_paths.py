@@ -52,6 +52,55 @@ def verify(db, directory):
         check(case + "-error-empty", (document('"bad"'),), None)
         check(case + "-error-error", ('{}',), None)
 
+    uuid = "12345678-90ab-cdef-abcd-ef1234567890"
+    compact = uuid.replace("-", "")
+    for sequence in (False, True):
+        case = "uuid-sequence" if sequence else "uuid"
+
+        def document(token):
+            return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+        for value in (uuid, compact, "{" + compact.upper() + "}", "-".join(compact[i:i+4] for i in range(0, 32, 4))):
+            check(case + "-defaults", (document(json.dumps(value)), None, None), uuid)
+        for value in (compact[:-1], compact + "-", compact[:3] + "-" + compact[3:], " " + compact, compact + "\0", "g" * 32):
+            check(case + "-defaults", (document(json.dumps(value)), None, uuid), uuid, ("doc", "error"))
+        check(case + "-defaults", (document("null"), uuid, uuid), None)
+        check(case + "-defaults", ("{}", uuid, None), uuid, ("doc", "empty"))
+        check(case + "-defaults", (document("false"), uuid, None), None, ("doc", "error"))
+        if sequence:
+            check(case + "-defaults", ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
+            check(case + "-defaults", ('{"n":[null,null]}', None, uuid), uuid, ("doc", "error"))
+
+    for width in (16, 32, 64):
+        lower, upper = -(1 << (width - 1)), (1 << (width - 1)) - 1
+        for sequence in (False, True):
+            case = f"int{width}" + ("-sequence" if sequence else "")
+
+            def document(token):
+                return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+            for token, value in ((str(lower), lower), (str(upper), upper), (json.dumps(hex(lower)), lower),
+                                 (json.dumps(bin(upper)), upper), ('"0O_17"', 15), ('" +0X_fF "', 255),
+                                 ('"01_02"', 102), ("0.01e2", 1), ("10.0e1", 100), ("0e999", 0), ("null", None)):
+                check(case + "-defaults", (document(token), 2, 3), value)
+            for token in (str(lower - 1), str(upper + 1), json.dumps(hex(upper + 1)), "0e-1", "10e-1", "true",
+                          "false", "9e999", "[]", "{}", '"1__0"', '"1_"', '"_1"', '"0b_2"', '"+ 1"', '"1e0"', '"1.0"'):
+                check(case + "-defaults", (document(token), 2, 3), 3, ("doc", "error"))
+            for value in (lower, 0, upper, None):
+                check(case + "-defaults", ("{}", value, 3), value, ("doc", "empty"))
+                check(case + "-defaults", ("invalid", 2, value), value, ("doc", "error"))
+            check(case + "-defaults", (None, 2, 3), None)
+            if sequence:
+                check(case + "-defaults", ('{"n":[]}', 2, 3), 2, ("doc", "empty"))
+                check(case + "-defaults", ('{"n":[1,2]}', 2, 3), 3, ("doc", "error"))
+            calls.clear()
+            try:
+                db.execute(sql(case + "-error"), (document(str(upper + 1)),)).fetchone()
+            except sqlite3.OperationalError as error:
+                assert str(error) == "malformed JSON" and calls == ["doc"], (case, error, calls)
+            else:
+                raise AssertionError((case, upper + 1))
+
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
         ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
