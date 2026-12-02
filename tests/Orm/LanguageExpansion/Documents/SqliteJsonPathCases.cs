@@ -375,6 +375,14 @@ internal static class SqliteJsonPathCases
         Reject(Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", doc)), path).Returning(type), "evaluation");
         Reject(value, "profile", profile with { MinimumVersion = new Version(3, 40) });
         var caps = ExpansionCatalog.Describe(profile);
+        foreach (var id in new[] { "document.null-on-empty", "document.error-on-empty", "document.null-on-error", "document.error-on-error" })
+        {
+            var entry = caps.Require(id, "default");
+            if (entry is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect,
+                    LoweringRuleId: "document.sqlite.json1-path-outcome" } ||
+                !entry.ValidatorIds.Contains("document.sqlite.json-path.evaluation"))
+                throw new InvalidOperationException("Missing validated SQLite path outcome: " + id);
+        }
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {

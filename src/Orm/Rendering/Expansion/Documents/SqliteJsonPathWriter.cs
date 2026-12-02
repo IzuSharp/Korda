@@ -54,6 +54,22 @@ internal static class SqliteJsonPathWriter
         if (!query && node.Wrapper != JsonWrapper.Default)
             throw Reject("wrapper", "A JSON_VALUE result cannot have an array wrapper.");
 
+        string? emptyRule = PolicyOperation(node.OnEmpty.Policy, "empty");
+        string? errorRule = PolicyOperation(node.OnError.Policy, "error");
+        if (emptyRule is not null || errorRule is not null)
+        {
+            var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
+            RequireRule(emptyRule);
+            RequireRule(errorRule);
+
+            void RequireRule(string? operation)
+            {
+                if (operation is not null && !ExpansionLowering.Emulated(capabilities, operation, "default",
+                        "document.sqlite.json1-path-outcome", ExpansionPhase.Dialect))
+                    throw Reject("profile", "The SQLite profile does not declare the requested SQL/JSON outcome rule.");
+            }
+        }
+
         // SQL NULL denotes a missing path. Distinct markers denote JSON null and an error.
         // REAL results and fallbacks can equal numeric 0 or 1. BLOB markers avoid any
         // conversion or loss of precision before the final NULLIF. Other results stay TEXT.
@@ -199,6 +215,13 @@ internal static class SqliteJsonPathWriter
             FROM groups WHERE step=8 AND rest=''),1))
         END
         """;
+
+    private static string? PolicyOperation(DocumentOnOutcome policy, string role) => policy switch
+    {
+        DocumentOnOutcome.Null => "document.null-on-" + role,
+        DocumentOnOutcome.Error => "document.error-on-" + role,
+        _ => null
+    };
 
     private static bool CanEvaluateScalarInput(SqlNode input)
     {
