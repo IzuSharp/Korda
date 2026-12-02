@@ -24,14 +24,15 @@ def query(row, method, family):
             q = f'{prefix}.SelectFrom(Sql.Name("source_scope"), Sql.Select(Sql.Literal(-7).As("marker")).Projection)'
             return "", q, "73", False
         plain = row["Signature"].endswith("(String sql)")
-        sql = '"(SELECT marker AS chosen FROM source_scope)"' if plain else '"(SELECT marker + {0} AS chosen FROM source_scope)"'
-        parts = 'new SqlTemplatePart[] { }' if plain else 'new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Literal(5)) }'
+        delta = "42" if plain else "{0}"
+        sql = f'"(SELECT chosen FROM cte_physical WHERE chosen + {delta} = (SELECT marker FROM source_scope))"'
+        parts = 'new SqlTemplatePart[] { }' if plain else 'new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Literal(42)) }'
         if params[0] == "fragment":
             args = f'Sql.Fragment({profile}, {sql}, {parts}), "derived", {output}'
         else:
-            tail = 'Sql.Literal(5), new IField[] { }' if "firstBinding" in params else parts
+            tail = 'Sql.Literal(42), new IField[] { }' if "firstBinding" in params else parts
             args = f'{profile}, {sql}, "derived", {output}, {tail}'
-        return "", f'{prefix}.SelectFrom({args})', "73" if plain else "78", True
+        return "", f'{prefix}.SelectFrom({args})', "31", True
     decl = 'Sql.Name("inspection").Fields("left_field","right_field").AsMaterialized(Sql.Select(Sql.Literal(23),Sql.Literal(37)))'
     if op == "cte.model-body":
         return "", prefix + ".Definition.GetQuery().Select!", "73", False
