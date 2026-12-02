@@ -44,8 +44,8 @@ internal sealed partial class StructuralSqlOperand
         {
             if (binding.ResultRuleId == "aggregate.filter")
             {
-                var operands = Arguments();
-                result = StructuralFieldDispatch.Visit(operands[0], new StructuralSetAggregate.Filter(operands, call), call);
+                var filterOperands = Arguments();
+                result = StructuralFieldDispatch.Visit(filterOperands[0], new StructuralSetAggregate.Filter(filterOperands, call), call);
             }
             else if (method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Mode) && call.Arguments.IsEmpty)
                 result = Sql.Mode();
