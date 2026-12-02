@@ -9,7 +9,7 @@ INPUTS = {
     },
     "JSONArrayQueryReturningStep": {
         "Query": 'Sql.JsonArray(Sql.Select(Sql.Value(value, SqlTypes.NullableText))).NullOnNull()',
-        "Empty": 'Sql.JsonArray(Sql.Select(Sql.Value(value, SqlTypes.NullableText)).Where(Sql.Literal(0).Eq(1))).NullOnNull()'
+        "Empty": 'Sql.JsonArray(Sql.Select(Sql.Value(value, SqlTypes.NullableText)).Where(Sql.False())).NullOnNull()'
     },
     "JSONObjectReturningStep": {
         "Object": 'Sql.JsonObject(Sql.Literal("member"), Sql.Value(value, SqlTypes.NullableText)).NullOnNull()'
