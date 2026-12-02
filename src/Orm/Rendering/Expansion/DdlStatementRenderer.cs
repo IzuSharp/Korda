@@ -183,7 +183,7 @@ internal sealed partial class DdlStatementRenderer
         else Need(Pg && d.Existence == DdlExistence.Default, "index.unnamed");
         switch (action)
         {
-            case DefineTable table: Table(table); break;
+            case DefineTable table: Table(table, d.Name); break;
             case DefineIndex index: Index(index); break;
             case DefineView v:
                 if (!v.OutputNames.IsEmpty) Names(v.OutputNames);
@@ -240,7 +240,7 @@ internal sealed partial class DdlStatementRenderer
         return t;
     }
 
-    private void Table(DefineTable t)
+    private void Table(DefineTable t, SqlName? name)
     {
         if (t.Elements.IsEmpty && t.As is null) Need(Pg, "create.empty-table");
         if (t.As is not null && t.Elements.Any(e => e is not TableOutputName))
@@ -248,6 +248,9 @@ internal sealed partial class DdlStatementRenderer
         bool derivedNames = t.As is not null && !t.Elements.IsEmpty && !Pg;
         if (!derivedNames && (!t.Elements.IsEmpty || t.As is null))
         {
+            var selfKeys = Mysql ? t.Elements.OfType<TableConstraintElement>()
+                .Select(element => element.Constraint).Where(constraint => constraint.Kind == DdlConstraintKind.PrimaryKey)
+                .Select(constraint => constraint.Columns).Take(2).ToArray() : [];
             Text(" (");
             Items(t.Elements, element =>
             {
@@ -255,7 +258,12 @@ internal sealed partial class DdlStatementRenderer
                 {
                     case TableColumnElement c: Column(c.Column); break;
                     case TableOutputName n: Name(n.Name); break;
-                    case TableConstraintElement c: Constraint(c.Constraint); break;
+                    case TableConstraintElement { Constraint: var constraint }:
+                        ImmutableArray<SqlName> selfKey = default;
+                        if (Mysql && constraint.Kind == DdlConstraintKind.ForeignKey && constraint.ReferencedTable == name)
+                            selfKey = selfKeys is [var primary] ? primary : [];
+                        Constraint(constraint, selfPrimaryKey: selfKey);
+                        break;
                     case TableIndexElement i: InlineIndex(i); break;
                     default: Missing("create.table-element"); break;
                 }
@@ -345,7 +353,7 @@ internal sealed partial class DdlStatementRenderer
             : base.RewriteNode(node);
     }
 
-    private void Constraint(DdlConstraint c, SqlTypeDescriptor? domainBaseType = null)
+    private void Constraint(DdlConstraint c, SqlTypeDescriptor? domainBaseType = null, ImmutableArray<SqlName> selfPrimaryKey = default)
     {
         if (c.Kind is DdlConstraintKind.PrimaryKey or DdlConstraintKind.Unique or DdlConstraintKind.ForeignKey)
         {
@@ -363,17 +371,20 @@ internal sealed partial class DdlStatementRenderer
                 Text(")");
                 break;
             case DdlConstraintKind.ForeignKey:
-                Need(family != DatabaseFamily.MySql || !c.ReferencedColumns.IsEmpty, "mysql.foreign-key.explicit-target-columns");
                 Need(!Mysql || (c.OnDelete != DdlReferenceAction.SetDefault && c.OnUpdate != DdlReferenceAction.SetDefault),
                     "innodb.foreign-key.set-default");
                 Text("FOREIGN KEY "); Names(c.Columns); Words(" REFERENCES ", c.ReferencedTable!);
                 if (!c.ReferencedColumns.IsEmpty) Names(c.ReferencedColumns);
-                else if (family == DatabaseFamily.MariaDb && !c.DeclaredPrimaryKey.IsEmpty)
+                else if (Mysql)
                 {
-                    // MariaDB interprets an omitted list as the child column names. Use the
-                    // declared parent key to preserve REFERENCES semantics across different names.
-                    Need(c.Columns.Length == c.DeclaredPrimaryKey.Length, "mariadb.foreign-key.primary-degree");
-                    Names(c.DeclaredPrimaryKey);
+                    // An omitted MariaDB target can silently resolve to a same-named secondary key.
+                    // The CREATE TABLE definition or a declared parent supplies the ordered primary columns.
+                    var primary = selfPrimaryKey.IsDefault ? c.DeclaredPrimaryKey : selfPrimaryKey;
+                    Need(!primary.IsDefaultOrEmpty, family == DatabaseFamily.MySql
+                        ? "mysql.foreign-key.explicit-target-columns" : "mariadb.foreign-key.unknown-primary-key");
+                    Need(c.Columns.Length == primary.Length, family == DatabaseFamily.MySql
+                        ? "mysql.foreign-key.primary-degree" : "mariadb.foreign-key.primary-degree");
+                    Names(primary);
                 }
                 if (c.OnDelete != DdlReferenceAction.Default) { Text(" ON DELETE "); Text(ReferentialAction(c.OnDelete)); }
                 if (c.OnUpdate != DdlReferenceAction.Default) { Text(" ON UPDATE "); Text(ReferentialAction(c.OnUpdate)); }

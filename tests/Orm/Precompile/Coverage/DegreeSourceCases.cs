@@ -101,6 +101,8 @@ internal static class DegreeSourceCases
                         string.Join(", ", candidates.Select(m => m.GetDocumentationCommentId())));
                     continue;
                 }
+                if (manifest == "implicit-key-sources.json")
+                    ForeignKeyDegreeCases.CheckImplicitProfile(row.Scenario!, site, profiles);
                 if (row.SelectedOperation is { } selected &&
                     site.Plan.ScalarExpression?.SelectedMetadataOperations().Contains(selected) != true &&
                     site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true &&
