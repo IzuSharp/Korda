@@ -20694,6 +20694,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "constructed-document",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "json.constructor.returning",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "default",
       "State": "Unimplemented",
       "ValidatorIds": [

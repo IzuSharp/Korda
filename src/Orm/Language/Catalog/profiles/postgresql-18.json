@@ -12900,6 +12900,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "constructed-document",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "default",
       "State": "Native",
       "ValidatorIds": [
