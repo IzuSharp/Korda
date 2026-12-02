@@ -341136,7 +341136,30 @@
       "ResultRuleId": "ddl.foreign-key",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DdlOperations.References",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step1.references"
+      "AvailabilityId": "d07.constraint-foreign-key-references-step1.references",
+      "SourceAliases": [
+        "d07.constraint-foreign-key-references-step2.references",
+        "d07.constraint-foreign-key-references-step3.references",
+        "d07.constraint-foreign-key-references-step4.references",
+        "d07.constraint-foreign-key-references-step5.references",
+        "d07.constraint-foreign-key-references-step6.references",
+        "d07.constraint-foreign-key-references-step7.references",
+        "d07.constraint-foreign-key-references-step8.references",
+        "d07.constraint-foreign-key-references-step9.references",
+        "d07.constraint-foreign-key-references-step10.references",
+        "d07.constraint-foreign-key-references-step11.references",
+        "d07.constraint-foreign-key-references-step12.references",
+        "d07.constraint-foreign-key-references-step13.references",
+        "d07.constraint-foreign-key-references-step14.references",
+        "d07.constraint-foreign-key-references-step15.references",
+        "d07.constraint-foreign-key-references-step16.references",
+        "d07.constraint-foreign-key-references-step17.references",
+        "d07.constraint-foreign-key-references-step18.references",
+        "d07.constraint-foreign-key-references-step19.references",
+        "d07.constraint-foreign-key-references-step20.references",
+        "d07.constraint-foreign-key-references-step21.references",
+        "d07.constraint-foreign-key-references-step22.references"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -341223,7 +341246,30 @@
       "ResultRuleId": "ddl.foreign-key",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DdlOperations.References",
-      "AvailabilityId": "d07.constraint-foreign-key-references-step1.references"
+      "AvailabilityId": "d07.constraint-foreign-key-references-step1.references",
+      "SourceAliases": [
+        "d07.constraint-foreign-key-references-step2.references",
+        "d07.constraint-foreign-key-references-step3.references",
+        "d07.constraint-foreign-key-references-step4.references",
+        "d07.constraint-foreign-key-references-step5.references",
+        "d07.constraint-foreign-key-references-step6.references",
+        "d07.constraint-foreign-key-references-step7.references",
+        "d07.constraint-foreign-key-references-step8.references",
+        "d07.constraint-foreign-key-references-step9.references",
+        "d07.constraint-foreign-key-references-step10.references",
+        "d07.constraint-foreign-key-references-step11.references",
+        "d07.constraint-foreign-key-references-step12.references",
+        "d07.constraint-foreign-key-references-step13.references",
+        "d07.constraint-foreign-key-references-step14.references",
+        "d07.constraint-foreign-key-references-step15.references",
+        "d07.constraint-foreign-key-references-step16.references",
+        "d07.constraint-foreign-key-references-step17.references",
+        "d07.constraint-foreign-key-references-step18.references",
+        "d07.constraint-foreign-key-references-step19.references",
+        "d07.constraint-foreign-key-references-step20.references",
+        "d07.constraint-foreign-key-references-step21.references",
+        "d07.constraint-foreign-key-references-step22.references"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

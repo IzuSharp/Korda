@@ -210,6 +210,18 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(originRows.ToJsonS
 recordOrigin.AsObject().Remove("SourceAliases");
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(originRows.ToJsonString())), "a qualified record cannot lose its shared source");
 
+foreach (string kind in new[] { "System.String", "Korda.Orm.SqlName" })
+{
+    var referenceId = "M:Korda.Orm.DdlOperations.References``1(Korda.Orm.SqlForeignKey{``0}," + kind + "," + kind + "[])";
+    var reference = rows.Single(row => (string?)row!["DocumentationId"] == referenceId)!.DeepClone();
+    var referenceRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(reference) };
+    var aliases = reference["SourceAliases"]!.AsArray();
+    aliases[20] = aliases[19]!.DeepClone();
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(referenceRows.ToJsonString())), "degree 22 cannot claim degree 21");
+    reference.AsObject().Remove("SourceAliases");
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(referenceRows.ToJsonString())), "explicit target references require every fixed-degree source");
+}
+
 var qualifierRow = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlCompositePath.get_Qualifier")!.DeepClone();
 var qualifierRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(qualifierRow) };
 qualifierRow["ReceiverOperations"]![0]!["OperationId"] = qualifierRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
