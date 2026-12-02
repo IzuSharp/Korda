@@ -12,7 +12,11 @@ internal static class OperatorPositionConsumer
         {
             int count = compiled ? CompiledOperatorQueries.EmptyModel(session) : OrdinaryOperatorQueries.EmptyModel(session);
             string unary = compiled ? CompiledOperatorQueries.UnaryArgument(session) : OrdinaryOperatorQueries.UnaryArgument(session);
-            double? power = compiled ? CompiledOperatorQueries.Power(session) : OrdinaryOperatorQueries.Power(session);
+            double? Power() => compiled ? CompiledOperatorQueries.Power(session) : OrdinaryOperatorQueries.Power(session);
+            if (family == DatabaseFamily.Sqlite)
+                Reject(() => Power(), "sqlite.compile-option.enable-math-functions");
+            else if (Power() != 9) throw new Exception("POWER reconstructed the wrong base or exponent.");
+            string repeated = compiled ? CompiledOperatorQueries.Repeated(session) : OrdinaryOperatorQueries.Repeated(session);
             string delimiter = compiled ? CompiledOperatorQueries.SplitArgument(session) : OrdinaryOperatorQueries.SplitArgument(session);
             int bucket = compiled ? CompiledOperatorQueries.BucketArgument(session) : OrdinaryOperatorQueries.BucketArgument(session);
             int seed = compiled ? CompiledOperatorQueries.SampleArgument(session) : OrdinaryOperatorQueries.SampleArgument(session);
@@ -29,9 +33,27 @@ internal static class OperatorPositionConsumer
                 : random >= 0 && random <= 1;
             if (Math.Abs(pi - Math.PI) > 0.000001 || Math.Abs(tau - Math.Tau) > 0.000001 || !domain)
                 throw new Exception("A zero-argument numeric function returned the wrong value or range.");
-            if (count != 0 || unary != "A" || power != 9 || delimiter != "," || bucket != 2 || seed != 2 ||
+            if (count != 0 || unary != "A" || repeated != "xyxyxy" || delimiter != "," || bucket != 2 || seed != 2 ||
                 path != "$.other" || outcome != (int)JsonPathOutcome.Null || mask != 0 || swapped != false)
                 throw new Exception("Operator tuple position, constructor, policy or reconstructed SQL changed.");
+            int countAfterConcat = compiled ? CompiledOperatorQueries.CollectionCount(session) : OrdinaryOperatorQueries.CollectionCount(session);
+            int valueAfterRemove = compiled ? CompiledOperatorQueries.CollectionValue(session) : OrdinaryOperatorQueries.CollectionValue(session);
+            bool hasFirst = compiled ? CompiledOperatorQueries.EnumerateEmpty(session) : OrdinaryOperatorQueries.EnumerateEmpty(session);
+            int mapValue = compiled ? CompiledOperatorQueries.MapValue(session) : OrdinaryOperatorQueries.MapValue(session);
+            string key = compiled ? CompiledOperatorQueries.PairKey(session) : OrdinaryOperatorQueries.PairKey(session);
+            string type = compiled ? CompiledOperatorQueries.OperandType(session) : OrdinaryOperatorQueries.OperandType(session);
+            bool noConversion = compiled ? CompiledOperatorQueries.OperandConversion(session) : OrdinaryOperatorQueries.OperandConversion(session);
+            double euler = compiled ? CompiledOperatorQueries.NaturalConstant(session) : OrdinaryOperatorQueries.NaturalConstant(session);
+            string text = compiled ? CompiledOperatorQueries.StringUnaryPlus(session) : OrdinaryOperatorQueries.StringUnaryPlus(session);
+            int modulo = compiled ? CompiledOperatorQueries.Remainder(session) : OrdinaryOperatorQueries.Remainder(session);
+            int dividend = compiled ? CompiledOperatorQueries.Dividend(session) : OrdinaryOperatorQueries.Dividend(session);
+            int divisor = compiled ? CompiledOperatorQueries.Divisor(session) : OrdinaryOperatorQueries.Divisor(session);
+            if (countAfterConcat != 2 || valueAfterRemove != 7 || hasFirst || mapValue != 9 || key != "first" ||
+                type != SqlTypes.Int32.Descriptor.Id.Value || !noConversion || Math.Abs(euler - Math.E) > 0.000001 ||
+                text != "same" || modulo != 2 || dividend != 7 || divisor != 2)
+                throw new Exception("Collection order, typed operand metadata or reconstructed numeric operands changed.");
+            Reject(() => compiled ? CompiledOperatorQueries.DecrementColumn(session) : OrdinaryOperatorQueries.DecrementColumn(session), "vendor.profile-unavailable");
+            Reject(() => compiled ? CompiledOperatorQueries.IncrementColumn(session) : OrdinaryOperatorQueries.IncrementColumn(session), "vendor.profile-unavailable");
             try
             {
                 InvalidSwap(session);
@@ -39,5 +61,12 @@ internal static class OperatorPositionConsumer
             }
             catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002" && e.Operation == "Operator.Swap") { }
         }
+    }
+
+    private static void Reject<T>(Func<T> execute, string operation)
+    {
+        try { execute(); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == operation) { return; }
+        throw new Exception($"A dialect without {operation} accepted the query.");
     }
 }
