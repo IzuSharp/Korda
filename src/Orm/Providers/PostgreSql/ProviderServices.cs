@@ -13,6 +13,8 @@ public sealed class PostgreSqlServices : ProviderServices
     private readonly ProviderCodecCatalog codecs;
     internal override bool HasProviderScalar<T>() => typeof(T) == typeof(SqlRange<int>) || typeof(T) == typeof(SqlRange<int>?) ||
         typeof(T) == typeof(SqlRange<long>) || typeof(T) == typeof(SqlRange<long>?) ||
+        typeof(T) == typeof(NpgsqlRange<int>) || typeof(T) == typeof(NpgsqlRange<int>?) ||
+        typeof(T) == typeof(NpgsqlRange<long>) || typeof(T) == typeof(NpgsqlRange<long>?) ||
         typeof(T) == typeof(NpgsqlRange<DateOnly>) || typeof(T) == typeof(NpgsqlRange<DateOnly>?) ||
         typeof(T) == typeof(NpgsqlRange<decimal>) || typeof(T) == typeof(NpgsqlRange<decimal>?) ||
         typeof(T) == typeof(NpgsqlRange<DateTime>) || typeof(T) == typeof(NpgsqlRange<DateTime>?) ||
