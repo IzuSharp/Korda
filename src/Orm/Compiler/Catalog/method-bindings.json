@@ -487362,7 +487362,7 @@
       "ResultRuleId": "document.closed-query",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.JsonQuery",
-      "AvailabilityId": "document.json-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -487401,7 +487401,7 @@
       "ResultRuleId": "document.closed-query",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.JsonQuery",
-      "AvailabilityId": "document.json-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -491310,7 +491310,7 @@
       "ResultRuleId": "document.captured-query",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.JsonQuery",
-      "AvailabilityId": "document.json-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -491349,7 +491349,7 @@
       "ResultRuleId": "document.captured-query",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.JsonQuery",
-      "AvailabilityId": "document.json-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
