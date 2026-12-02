@@ -29,6 +29,39 @@ internal static class FluentRenderCases
             "Descriptor projection differs from runtime DTO rendering");
     }
 
+    private static void JsonPathFallbackScopes()
+    {
+        var parent = Table.Define(Sql.Name("parent")).As("j");
+        var child = Table.Define(Sql.Name("child")).As("k");
+        var parentId = parent.Column("id", SqlTypes.Int32);
+        var childId = child.Column("id", SqlTypes.Int32);
+        var parentValue = parent.Column("v", SqlTypes.NullableText);
+        var childValue = child.Column("v", SqlTypes.NullableText);
+        var scalar = Sql.JsonValue(Sql.Value((JsonText?)JsonText.Parse("{}")), Sql.Literal("$.items"))
+            .Returning(SqlTypes.NullableText);
+        var condition = Sql.Case(SqlTypes.NullableText)
+            .When(parentId.Eq(Sql.One()), parentValue).Else(Sql.Literal("other", SqlTypes.NullableText));
+        var subquery = Sql.Select(childValue).From(child).Where(childId.Eq(parentId));
+        foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+        {
+            var profile = RenderProfiles.For(family);
+            var chosen = SqlRenderer.Render(Sql.Select(scalar.DefaultOnEmpty(condition)).From(parent), profile).Sql;
+            Require(chosen.Contains("`j`.`id`") && chosen.Contains("`j`.`v`") &&
+                chosen.Contains(" AS q0j"), chosen);
+            var selected = SqlRenderer.Render(Sql.Select(scalar.DefaultOnEmpty(Sql.ScalarReference(subquery.LimitLiteral(1))))
+                .From(parent), profile).Sql;
+            Require(selected.Contains("`k`.`v`") && selected.Contains("`k`.`id`") &&
+                selected.Contains("`j`.`id`") && selected.Contains(" AS q0j"), selected);
+            try
+            {
+                SqlRenderer.Render(Sql.Select(scalar.DefaultOnEmpty(Sql.ScalarReference(subquery))).From(parent), profile);
+                throw new Exception("An unbounded default subquery reached the SQL writer.");
+            }
+            catch (KordaOrmException error) when (error is { Code: "KORM-DIALECT-001",
+                Operation: "document.json-table-path.default-scope" }) { }
+        }
+    }
+
     internal static void Run()
     {
         var sqliteReal = RenderProfiles.For(DatabaseFamily.Sqlite);
@@ -40,6 +73,7 @@ internal static class FluentRenderCases
         var real32 = SqlRenderer.Render(Sql.Select(Sql.Literal(8f).As("n")), sqliteReal);
         Require(real32.Sql == "SELECT 8.0 AS \"n\"", real32.Sql);
         MySqlOrderAndCast();
+        JsonPathFallbackScopes();
         var tiles = Sql.Select(Sql.Ntile(Sql.Two()).Over(Sql.Window()).As("bucket"));
         var pgTiles = SqlRenderer.Render(tiles, RenderProfiles.For(DatabaseFamily.PostgreSql));
         Require(pgTiles.Sql == "SELECT CAST(ntile(2) OVER () AS bigint) AS \"bucket\"", pgTiles.Sql);
