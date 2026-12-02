@@ -1,0 +1,38 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledConditionals
+{
+    internal static int Searched(OrmSession session) =>
+        Sql.Select(Sql.Case(SqlTypes.Int32).When(Sql.True(), Sql.One()).Else(Sql.Two()).WithSearchedBranches(
+            Sql.Case(SqlTypes.Int32).When(Sql.False(), Sql.Two()).When(Sql.True(), Sql.Zero()).Else(Sql.One()).GetSearchedBranches())).First(session);
+    internal static string Simple(OrmSession session) =>
+        Sql.Select(Sql.Case(Sql.One(), SqlTypes.Text).When(Sql.Zero(), Sql.Literal("old")).Else(Sql.Literal("miss")).WithValueBranches(
+            Sql.Case(Sql.One(), SqlTypes.Text).When(Sql.One(), Sql.Literal("first")).When(Sql.One(), Sql.Literal("last")).Else(Sql.Literal("unused")).GetValueBranches())).First(session);
+    internal static int ReadSearch(OrmSession session) =>
+        Sql.Select(Sql.Case(SqlTypes.Int32).When(Sql.True(), Sql.Two()).Else(Sql.Zero()).GetSearchedBranches().First!.Second.AsField(SqlTypes.Int32)).First(session);
+    internal static string MatchPair(OrmSession session) => Sql.Select(Sql.Case(Sql.One()).MapFields(
+        new KeyValuePair<Field<int>,Field<string>>[] { new(Sql.One(), Sql.Literal("first")), new(Sql.One(), Sql.Literal("last")) }).Else(Sql.Literal("miss"))).First(session);
+    internal static string MapValue(Func<int> first, Func<string> result, Func<OrmSession> session) =>
+        Sql.Select(Sql.Case(Sql.One()).MapValues(new KeyValuePair<int,string>[] { new(first(), result()), new(1, "last") }, SqlTypes.Text).Else(Sql.Literal("miss"))).First(session());
+    internal static string Append(OrmSession session, int value) => Sql.Select(Sql.Case(Sql.One(), SqlTypes.Text).When(Sql.Zero(), Sql.Literal("zero"))
+        .MapValues(new KeyValuePair<int,string>[] { new(value, "first"), new(1, "last") }).Else(Sql.Literal("miss"))).First(session);
+    internal static int? Choose(OrmSession session, int index, int last) =>
+        Sql.Select(Sql.Choose(index, SqlTypes.Int32, SqlTypes.NullableInt32, new int[] { 9, last })).First(session);
+    internal static int? EmptyChoice(OrmSession session) =>
+        Sql.Select(Sql.Choose(Sql.One(), SqlTypes.Int32, SqlTypes.NullableInt32, new int[] {})).First(session);
+    internal static string DeclaredDecode(Func<string> other, Func<int> match, Func<string> result, Func<OrmSession> session) =>
+        Sql.Select(Sql.Decode(1, SqlTypes.Int32, other(), SqlTypes.Text, new (int,string)[] { (match(), result()), (1, "last") })).First(session());
+    internal static int? NullSafe(OrmSession session, int? search) =>
+        Sql.Select(Sql.Decode((int?)null, search, 11)).First(session);
+    internal static string? DecodeValue(OrmSession session, string? input) =>
+        Sql.Select(Sql.One().DecodeReference(1, input)).First(session);
+    internal static int? Tail(OrmSession session, int input) =>
+        Sql.Select(Sql.Decode(input, 2, 37, new object?[] { 3, 41, 43 })).First(session);
+    internal static string? ImplicitNull(OrmSession session, int input) =>
+        Sql.Select(Sql.DecodeReference(input, 2, "two", new object?[] { 6, "six" })).First(session);
+    internal static int? FieldTail(OrmSession session, int result) =>
+        Sql.Select(Sql.One().Decode(2, 10, new object?[] { 1, result, 43 })).First(session);
+    internal static string? FieldDefault(OrmSession session, string? fallback) =>
+        Sql.Select(Sql.One().DecodeReference(2, "two", new object?[] { fallback })).First(session);
+}
