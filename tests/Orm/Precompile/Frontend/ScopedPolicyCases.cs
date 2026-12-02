@@ -65,5 +65,32 @@ internal static class ScopedPolicyCases
             throw new InvalidOperationException("The selected user conversion was lost at the identity argument boundary.");
         if (sites.Skip(3).Take(3).Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC006"))
             throw new InvalidOperationException("An invalid explicit profile subset received a plan.");
+        const string mixed = """
+            using Korda.Orm; using Korda.Orm.Execution;
+            class Profiles {
+                int Any(OrmSession s) => Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()))).First(s);
+                [SqlPrecompile(SqlPrecompilePolicy.Auto, ProfileNames = ["pg","lite","my"])]
+                int Selected(OrmSession s) => Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()))).First(s);
+            }
+            """;
+        var input = SourceText.From(mixed, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var mixTree = CSharpSyntaxTree.ParseText(input, path: "MixedProfileSelection.cs");
+        var candidates = profiles.Where(p => p.Name is "pg" or "lite" or "my").Select(p => p with { Opportunistic = true }).ToImmutableArray();
+        var compared = FluentFrontend.Analyze(basis.AddSyntaxTrees(mixTree), mixTree, mixTree.FilePath, Convert.ToHexStringLower(input.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Auto, candidates, catalog.Bindings, catalog.Matches, default);
+        var array = Sql.ArrayType(SqlTypes.Int32);
+        var ordinary = Sql.Select(Sql.Cardinality(array, Sql.Array(array, Sql.One())));
+        var refused = new Dictionary<string,string>(StringComparer.Ordinal);
+        foreach (var p in candidates)
+        {
+            try { _ = SqlRenderer.Render(ordinary, p.Profile); }
+            catch (KordaOrmException e) { refused.Add(p.Name, e.Operation); }
+        }
+        if (compared is not [{ Plan: { Variants: [var admitted] } }, { Plan: null, Diagnostic: { Code: "ORMPC009" } }] ||
+            !admitted.Templates.Keys.SequenceEqual(["pg"]) || refused.Count != 2 ||
+            compared.Any(site => site.RejectedProfiles.Length != refused.Count ||
+                site.RejectedProfiles.Any(reason => refused.GetValueOrDefault(reason.Candidate.Name) != reason.Reason)))
+            throw new InvalidOperationException("The explicit and automatic target sets lost their capability boundaries: " +
+                string.Join(" | ", compared.Select(site => site.Diagnostic?.ToString() ?? "compiled")));
     }
 }
