@@ -22,7 +22,7 @@ internal static class SqliteJsonPathWriter
             || pathNode.Type != SqlTypes.Text.Descriptor)
             throw Reject("path", "A literal SQL/JSON path is required.");
         if (SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps)
-            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
+            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence and item-type filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
@@ -175,7 +175,8 @@ internal static class SqliteJsonPathWriter
         LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
         AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
             NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
-        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length } call =>
+        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length or
+            FunctionId.Trim or FunctionId.Replace or FunctionId.CharLength } call =>
             call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>

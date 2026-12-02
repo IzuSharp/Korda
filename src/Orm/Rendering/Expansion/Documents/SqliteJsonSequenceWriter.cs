@@ -11,10 +11,11 @@ internal static class SqliteJsonSequenceWriter
         ("string()", 'q'), ("boolean()", 'b'), ("integer()", 'i'), ("bigint()", 'l')];
 
     // JSON1 distinguishes its SQL text representation from the SQL/JSON item type.
-    internal const string ItemType = """
-        json_quote(CASE json_type(w.item)
-          WHEN 'integer' THEN 'number' WHEN 'real' THEN 'number' WHEN 'text' THEN 'string'
-          WHEN 'true' THEN 'boolean' WHEN 'false' THEN 'boolean' ELSE json_type(w.item) END)
+    internal static readonly string ItemType = "json_quote(" + TypeName("w.item") + ")";
+
+    internal static string TypeName(string item) => $$"""
+        CASE json_type({{item}}) WHEN 'integer' THEN 'number' WHEN 'real' THEN 'number' WHEN 'text' THEN 'string'
+          WHEN 'true' THEN 'boolean' WHEN 'false' THEN 'boolean' ELSE json_type({{item}}) END
         """;
 
     // SQL/JSON lax member access unwraps one array level. Numeric access wraps a
@@ -31,6 +32,13 @@ internal static class SqliteJsonSequenceWriter
         var steps = new List<Step>();
         for (int i = 1; i < path.Length;)
         {
+            if (path[i] is ' ' or '\t' or '\r' or '\n') { i++; continue; }
+            if (path[i] == '?')
+            {
+                if (SqliteJsonFilter.Parse(path, ref i) is not { } filter) return null;
+                steps.Add(filter);
+                continue;
+            }
             int start = i;
             if (path[i++] == '.')
             {
@@ -46,7 +54,7 @@ internal static class SqliteJsonSequenceWriter
                 }
                 else
                 {
-                    while (i < path.Length && path[i] is not ('.' or '[')) i++;
+                    while (i < path.Length && path[i] is not ('.' or '[' or '?' or ' ' or '\t' or '\r' or '\n')) i++;
                     var member = path.AsSpan(start + 1, i - start - 1);
                     if (member.SequenceEqual("*"))
                     {
@@ -117,9 +125,10 @@ internal static class SqliteJsonSequenceWriter
             }
         }
         bool members = steps.Any(step => step.Kind == 'o');
+        bool filters = steps.Any(SqliteJsonFilter.IsFilter);
         if (strict)
         {
-            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, methods, writer);
+            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, filters, methods, writer);
             return;
         }
         const string candidate = "CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END";
@@ -148,9 +157,10 @@ internal static class SqliteJsonSequenceWriter
                 w.ord || printf('%010d%010d',s.part,a.key){{(members ? " || printf('%010d',m.key)" : "")}}{{(checkedItems ? "," + SqliteJsonItemMethods.Predicate : "")}}
               FROM walk w JOIN steps s ON s.i=w.i
               JOIN json_each(CASE WHEN s.op IN ('.','*','r'{{(members ? ",'o'" : "")}}{{itemOps}}) AND json_type(w.item)='array' THEN w.item ELSE '[0]' END) a{{memberJoin}}
-              WHERE w.item IS NOT NULL AND (s.op <> 'r' OR a.key BETWEEN
+              WHERE w.item IS NOT NULL {{(filters ? "AND s.op NOT IN (" + SqliteJsonFilter.Operators + ")" : "")}} AND (s.op <> 'r' OR a.key BETWEEN
                 s.first + s.start_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END) AND
                 s.final + s.end_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END))
+              {{(filters ? SqliteJsonFilter.Rows(false, checkedItems) : "")}}
             )
             """);
         if (checkedItems)

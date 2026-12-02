@@ -4,7 +4,7 @@ namespace Korda.Orm;
 
 internal static class SqliteStrictJsonSequence
 {
-    internal static void Write(int depth, bool wrapMultiple, bool members, SqliteJsonItemMethods methods, ISqlWriter writer)
+    internal static void Write(int depth, bool wrapMultiple, bool members, bool filters, SqliteJsonItemMethods methods, ISqlWriter writer)
     {
         // A SQL NULL in walk marks a structural error. A JSON null is the text 'null'.
         // Empty arrays produce no wildcard rows. An error on any branch takes precedence
@@ -47,6 +47,7 @@ internal static class SqliteStrictJsonSequence
               WHERE w.item IS NOT NULL AND s.op IN ('*','r') AND
                 (json_type(w.item)<>'array' OR (s.op='r' AND NOT ({{validRange}})))
               {{memberStep}}
+              {{(filters ? SqliteJsonFilter.Rows(true, false) : "")}}
             )
             SELECT min(item) AS j, CASE WHEN count(item)>1 THEN
             """);
