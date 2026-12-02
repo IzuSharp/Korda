@@ -71,6 +71,7 @@ await CurrentInstantTests.Run(session, db, services);
 await OffsetDateTimeTests.Run(session, services);
 await TemporalValuesTests.Run(session, db, services);
 await ScalarValuesTests.Run(session);
+RowMappings<long, string?, byte[]?>.EnsureRegistered();
 MixedValuesTests.Run(session);
 await AdvancedTests.RoundTrip(db,services);
 await SignedBitTests.Run(session);
