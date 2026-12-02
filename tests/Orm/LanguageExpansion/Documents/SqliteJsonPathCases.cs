@@ -53,6 +53,17 @@ internal static class SqliteJsonPathCases
             .ErrorOnError().DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)), doc);
         Emit("padded-index", Sql.JsonValue(input, Sql.Literal("$.items[ 0 ][\t1 ]", SqlTypes.Text)).Returning(type), doc);
         Emit("quoted-star", Sql.JsonQuery(input, Sql.Literal("$.\"*\"", SqlTypes.Text)).WithoutWrapper(), doc);
+        var allItems = Sql.Literal("$.items[*]", SqlTypes.Text);
+        var sequenceQuery = Sql.JsonQuery(input, allItems).Returning(SqlTypes.NullableText);
+        var sequenceValue = Sql.JsonValue(input, allItems).Returning(SqlTypes.NullableText);
+        foreach (var (label, result) in new[] { ("plain", sequenceQuery.WithoutWrapper()),
+            ("conditional", sequenceQuery.WithConditionalWrapper()), ("unconditional", sequenceQuery.WithUnconditionalWrapper()),
+            ("scalar", sequenceValue) })
+            Emit("sequence-" + label, result.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
+                doc, emptyText, errorText);
+        Emit("sequence-json", Sql.JsonQuery(input, allItems).Returning(type).WithConditionalWrapper(), doc);
+        Emit("sequence-error", sequenceQuery.WithoutWrapper().ErrorOnError(), doc);
+        Emit("sequence-root", Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableText), doc);
         Emit("root", Sql.JsonValue(input, Sql.Literal("$", SqlTypes.Text)).Returning(type), doc);
 
         // The derived columns emitted by the lowering are named d and j. Neither may
@@ -63,7 +74,7 @@ internal static class SqliteJsonPathCases
         Emit("bound", Sql.JsonQuery(doc, path).WithUnconditionalWrapper(), doc);
         Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
 
-        foreach (var invalid in new[] { "$.items[*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
+        foreach (var invalid in new[] { "$.items[*].x", "$[*][*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableInt32), "returning");
@@ -79,10 +90,13 @@ internal static class SqliteJsonPathCases
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
-            if (caps.Require(id, "sqlite.json-path.single-target.nullable-json").State != SqlCapabilityState.Emulated ||
-                id != "document.json-value" && caps.Require(id, "sqlite.json-query.single-target.nullable-text").State != SqlCapabilityState.Emulated ||
-                id != "document.json-query" && caps.Require(id, "sqlite.json-value.single-target.nullable-text").State != SqlCapabilityState.Emulated)
-                throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
+            foreach (string pathScope in new[] { "single-target", "terminal-array" })
+            {
+                if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
+                    id != "document.json-value" && caps.Require(id, "sqlite.json-query." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated ||
+                    id != "document.json-query" && caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated)
+                    throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
+            }
         }
 
         void Emit<T>(string label, Field<T> field, params IField[] parameters)

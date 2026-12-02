@@ -20,6 +20,30 @@ def verify(db, directory):
         assert value == wanted and (value is None or isinstance(value, str)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
+    for label, results in (
+        ("plain", ("\"hi\"", "null", "[1,2]", "error")),
+        ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
+        ("unconditional", ("[\"hi\"]", "[null]", "[[1,2]]", "[null,12,\"λ\",{}]")),
+        ("scalar", ("hi", None, "error", "error")),
+    ):
+        case = "sequence-" + label
+        for doc, wanted in zip(('{"items":"hi"}', '{"items":[null]}', '{"items":[[1,2]]}',
+                                '{"items":[null,12,"λ",{}]}'), results):
+            check(case, (doc, "empty", "error"), wanted, ("doc", "error") if wanted == "error" else ("doc",))
+        check(case, ('{"items":[]}', "empty", "error"), "empty", ("doc", "empty"))
+        check(case, ('{}', "empty", "error"), "empty", ("doc", "empty"))
+        check(case, ('invalid', "empty", "error"), "error", ("doc", "error"))
+        check(case, (None, "empty", "error"), None)
+    check("sequence-root", ("[123456789012345678901234567890]",), "123456789012345678901234567890")
+    check("sequence-json", ('{"items":[1.20e29,{"a":1}]}',), '[1.20e29,{"a":1}]')
+    calls.clear()
+    try:
+        db.execute(sql("sequence-error"), ('{"items":[1,2]}',)).fetchone()
+    except sqlite3.OperationalError as error:
+        assert str(error) == "malformed JSON" and calls == ["doc"]
+    else:
+        raise AssertionError("JSON_QUERY WITHOUT WRAPPER accepted multiple results under ERROR ON ERROR")
+
     for kind in ("value", "query", "serialized"):
         case = kind + "-defaults"
         empty, error = '"was empty"', '"was invalid"'
