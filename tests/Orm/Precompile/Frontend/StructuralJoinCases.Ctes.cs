@@ -13,6 +13,7 @@ internal static partial class StructuralJoinCases
 {
     internal static void VerifyCteQueries(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        VerifyCorrelatedGrouping(basis, profiles);
         VerifyCases(basis, profiles, [
             Case((left, right) => Sql.Select(Sql.Literal(41)).Where(Sql.Exists(Sql.With("seed", static field => "v").As(Sql.Select(Sql.Literal(2))).SelectOne()))),
             Case((left, right) => Sql.Select(Sql.Literal(41)).Where(Sql.Exists(Sql.With("seed", static (field, index) => index == 0 ? "v" : "w").As(Sql.Select(Sql.One())).SelectOne()))),

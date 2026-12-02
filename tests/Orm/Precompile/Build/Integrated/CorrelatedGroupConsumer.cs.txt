@@ -1,0 +1,54 @@
+using System.Data.Common;
+using Korda.Orm.Execution;
+
+internal static class CorrelatedGroupConsumer
+{
+    internal static void Verify(DbConnection db, OrmSession session)
+    {
+        using var command = db.CreateCommand();
+        void Execute(string sql)
+        {
+            command.CommandText = sql;
+            command.ExecuteNonQuery();
+        }
+
+        Execute("CREATE TABLE people (id integer NOT NULL)");
+        Execute("CREATE TABLE tags (owner integer NOT NULL, enabled integer NOT NULL)");
+        try
+        {
+            Execute("INSERT INTO people VALUES (1), (2), (3), (4)");
+            Execute("INSERT INTO tags VALUES (1,1), (1,0), (2,2), (2,2), (3,1)");
+            Func<Func<OrmSession>, Func<long>, Func<int>, int>[] read =
+                [CorrelatedGroupQueries.Read, OrdinaryCorrelatedGroupQueries.Read];
+            foreach (var query in read)
+            {
+                var trace = new List<string>();
+                foreach (int match in new[] { 1, 2 })
+                {
+                    trace.Clear();
+                    int actual = query(() => { trace.Add("session"); return session; },
+                        () => { trace.Add("count"); return 1; }, () => { trace.Add("enabled"); return match; });
+                    if (actual != match || !trace.SequenceEqual(["count", "enabled", "session"]))
+                        throw new InvalidOperationException($"Unexpected grouped result {actual} for {match}: {string.Join(",", trace)}");
+                }
+                trace.Clear();
+                var failure = new InvalidOperationException("count");
+                try
+                {
+                    query(() => { trace.Add("session"); return session; }, () => { trace.Add("count"); throw failure; },
+                        () => { trace.Add("enabled"); return 2; });
+                    throw new InvalidOperationException("The count getter did not throw.");
+                }
+                catch (InvalidOperationException error) when (ReferenceEquals(error, failure))
+                {
+                    if (!trace.SequenceEqual(["count"])) throw new InvalidOperationException("An unreached argument ran.");
+                }
+            }
+        }
+        finally
+        {
+            Execute("DROP TABLE tags");
+            Execute("DROP TABLE people");
+        }
+    }
+}
