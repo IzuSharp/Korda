@@ -32,12 +32,22 @@ internal static class MySqlJsonObjectWildcard
             writer.Write(", hits AS (SELECT COALESCE(SUM(JSON_LENGTH(v)),0) AS n FROM objects) " +
                 "SELECT ");
             Count(strict, writer);
-            writer.Write(" AS present, CASE WHEN hits.n=1" + (wrapped ? " OR hits.n>1" : "") + " THEN " +
-                "CASE WHEN hits.n=1 THEN JSON_EXTRACT(");
-            NativeItems(writer);
-            writer.Write(",'$[0]') ELSE ");
-            NativeItems(writer);
-            writer.Write(" END END AS v FROM d CROSS JOIN hits)");
+            writer.Write(" AS present, CASE WHEN hits.n=1 THEN (SELECT CASE WHEN " +
+                "COALESCE(OCTET_LENGTH(JSON_EXTRACT(o.v,CONCAT('$.',JSON_QUOTE(JSON_UNQUOTE(JSON_EXTRACT(JSON_KEYS(o.v),'$[0]')))))),0) " +
+                "NOT BETWEEN 1 AND @@max_allowed_packet THEN " +
+                "(SELECT NULL FROM (SELECT 1 UNION ALL SELECT 2) AS oversize WHERE JSON_LENGTH(o.v)=1) " +
+                "ELSE JSON_EXTRACT(o.v,CONCAT('$.',JSON_QUOTE(JSON_UNQUOTE(JSON_EXTRACT(JSON_KEYS(o.v),'$[0]'))))) END " +
+                "FROM objects AS o WHERE JSON_LENGTH(o.v)=1 LIMIT 1)");
+            if (wrapped)
+            {
+                writer.Write(" WHEN hits.n>1 THEN CASE WHEN COALESCE(OCTET_LENGTH(");
+                NativeItems(writer);
+                writer.Write("),0) NOT BETWEEN 1 AND @@max_allowed_packet THEN " +
+                    "(SELECT NULL FROM (SELECT 1 UNION ALL SELECT 2) AS oversize WHERE hits.n>1) ELSE ");
+                NativeItems(writer);
+                writer.Write(" END");
+            }
+            writer.Write(" END AS v FROM d CROSS JOIN hits)");
             return;
         }
 
@@ -62,7 +72,7 @@ internal static class MySqlJsonObjectWildcard
                 "FROM items CROSS JOIN sizes WHERE sizes.needed<=LEAST(@@max_allowed_packet,@@group_concat_max_len)), " +
                 // A small group_concat_max_len can be below the legal result size. Build the
                 // compact JSON from the verified ordered values without truncating any token.
-                "pieces(idx,raw) AS (SELECT 0,CONCAT(LEFT(d.doc,0),'[') FROM d CROSS JOIN sizes " +
+                "pieces(idx,raw) AS (SELECT 0,CASE WHEN d.doc IS NULL THEN d.doc ELSE '[' END FROM d CROSS JOIN sizes " +
                 "WHERE sizes.needed>@@group_concat_max_len AND sizes.needed<=@@max_allowed_packet UNION ALL " +
                 "SELECT idx+1,CONCAT(raw,IF(idx=0,'',','),JSON_COMPACT(COALESCE(items.v,'null'))) " +
                 "FROM pieces JOIN items ON items.json_position=idx+1)");
