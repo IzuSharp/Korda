@@ -8,11 +8,13 @@ internal sealed record WindowHandle(ILocalSymbol Local, ITypeSymbol Carrier, str
 internal sealed record WindowRawInput(IInvocationOperation Call, MethodBinding Method, IArgumentOperation Argument, ScalarValueType Carrier, SqlTypeDescriptor Descriptor);
 internal sealed record BoundMembership(Query<object> Body, ITypeSymbol Carrier, SqlTypeDescriptor Descriptor,
     int Count, IOperation ShapeSource);
-internal abstract record BoundHandles(ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw);
+internal abstract record BoundHandles(ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw)
+{
+    internal ImmutableArray<ILocalReferenceOperation> Declarations { get; init; } = [];
+}
 internal sealed record BoundWindow(Query<object> Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw = null)
     : BoundHandles(Parameters, Inputs, Raw);
-internal sealed record BoundMutationHandles(Mutation Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs,
-    ImmutableArray<ILocalReferenceOperation> Declarations) : BoundHandles(Parameters, Inputs, null);
+internal sealed record BoundMutationHandles(Mutation Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs) : BoundHandles(Parameters, Inputs, null);
 
 internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvocationOperation Bind, IInvocationOperation Query,
     ImmutableArray<ILocalReferenceOperation> Handles, IOperation Profile, IOperation Values,

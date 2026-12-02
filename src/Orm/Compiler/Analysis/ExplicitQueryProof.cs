@@ -23,7 +23,11 @@ internal static class ExplicitQueryProof
         var rawArgument = mixed ? mixedCalls[0].Call.Arguments.Single(a =>
             mixedCalls[0].Binding!.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.RuntimeValue) : null;
         bool Outer(IOperation value) => rawArgument is null || !rawArgument.Value.Syntax.Span.Contains(value.Syntax.Span);
-        var handles = query.Descendants().Where(Outer).OfType<ILocalReferenceOperation>().OrderBy(r => r.Syntax.SpanStart).ToImmutableArray();
+        var locals = query.Descendants().Where(Outer).OfType<ILocalReferenceOperation>().OrderBy(r => r.Syntax.SpanStart).ToImmutableArray();
+        var table = model.Compilation.GetTypeByMetadataName("Korda.Orm.Table");
+        var tables = locals.Where(r => SymbolEqualityComparer.Default.Equals(r.Type, table)).ToImmutableArray();
+        if (mixed && !tables.IsEmpty) return null;
+        var handles = locals.Where(r => !SymbolEqualityComparer.Default.Equals(r.Type, table)).ToImmutableArray();
         if (handles.IsEmpty || query.DescendantsAndSelf().Where(Outer).Any(op => op is IInstanceReferenceOperation or IParameterReferenceOperation or IAnonymousFunctionOperation))
             return null;
         if (mixed && handles.Any(handle => !mixedCalls[0].Call.Syntax.Span.Contains(handle.Syntax.Span))) return null;
@@ -62,11 +66,12 @@ internal static class ExplicitQueryProof
         try
         {
             if (reader.Read(query, query.Type!) is not Query<object> body || !reader.IncludesStructuralQuery ||
-                ids.Used != 0 || reader.TableReads.Count != 0 || body.Projection.Shape.Columns.Length != 1) return null;
+                ids.Used != 0 || body.Projection.Shape.Columns.Length != 1 ||
+                !tables.Select(r => r.Syntax.Span).ToHashSet().SetEquals(reader.TableReads.Select(r => r.Syntax.Span))) return null;
             recipes.Add(renderMethod.ReplayRecipeId!);
             if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
             return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 1].Value, bindMethod, result, recipes.ToImmutable())
-                { Window = new(body, parameters, inputs, raw) };
+                { Window = new(body, parameters, inputs, raw) { Declarations = tables } };
         }
         catch (Exception e) when (e is StructuralSqlOperand.Unproved or ArgumentException or KordaOrmException) { return null; }
     }

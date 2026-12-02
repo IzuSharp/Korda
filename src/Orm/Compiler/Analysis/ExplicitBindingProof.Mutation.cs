@@ -41,7 +41,7 @@ internal static partial class ExplicitBindingProof
         if (!combined) bindings.Add(bindMethod);
         return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 0].Value, bindMethod,
             ScalarValueType.Of(SqlTypes.Int32.Descriptor), [.. bindings.Select(b => b.ReplayRecipeId!)])
-            { Mutation = new(mutation, slots.Parameters, slots.Inputs, retained) };
+            { Mutation = new(mutation, slots.Parameters, slots.Inputs) { Declarations = retained } };
     }
 }
 

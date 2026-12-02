@@ -62,9 +62,14 @@ static class LoweringTests
             NestedPresencePolicy.Required, new(1024, 4, 2), "row.mapping");
         var logicalRow = new NestedRowNode([], child);
         var wrapped = (CaseNode)legal.Arguments[0];
-        var reintroduced = wrapped with { Branches = [wrapped.Branches[0] with { Result = logicalRow }] };
-        Reject(() => ExpansionLowering.ValidateAfterFilter(aggregate,
-            legal with { Arguments = [reintroduced] }, profile), "KORM-DIALECT-001");
+        var logicalBag = new NestedMultisetNode(Sql.Select(Sql.One()).Node, [], false, child);
+        foreach (SqlNode lateNode in new SqlNode[] { logicalRow, logicalBag })
+        {
+            var reintroduced = wrapped with { Branches = [wrapped.Branches[0] with { Result = lateNode }] };
+            try { ExpansionLowering.ValidateAfterFilter(aggregate, legal with { Arguments = [reintroduced] }, profile); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "aggregate.filter.after-closure") { continue; }
+            throw new Exception($"The post-dialect FILTER pass accepted a new {lateNode.Kind}.");
+        }
     }
 
     static void LockModel()
@@ -561,6 +566,9 @@ static class LoweringTests
             row with { State = SqlCapabilityState.Native, Phase = ExpansionPhase.None, LoweringRuleId = null } : row).ToImmutableArray();
         var wrong = new DialectCapabilitySet(caps.CatalogHash, caps.RulesVersion, Sqlite, changed);
         Reject(() => ExpansionLowering.BeforeDialect(new TruthNode(true), Sqlite, wrong), "KORM-DIALECT-001");
+        var frame = ExpansionCatalog.Describe(Maria).Require("window.frame", "direct-offset");
+        Expect(frame.State == SqlCapabilityState.Native && frame.Transport == CommandTransportRequirement.MySqlConnectorText,
+            "The MariaDB direct frame offset requires the fixed MySqlConnector text protocol.");
         Reject(() => ExpansionCatalog.Describe(Maria with { Settings = Maria.Settings.Remove("command_transport") }), "KORM-DIALECT-001");
         var filtered = new AggregateCallNode(AggregateId.Count, [], false, new TruthNode(false), [], SqlTypes.Int64.Descriptor, null);
         var lower = ExpansionLowering.BeforeDialect(filtered, Maria, ExpansionCatalog.Describe(Maria));

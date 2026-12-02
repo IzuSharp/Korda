@@ -74,8 +74,8 @@ internal static partial class ExplicitScalarEmitter
                     .Append((raw.Argument.Value.Syntax.SpanStart, Text: RuntimeValuePlanner.SourceExpression(raw.Argument).ToString()));
                 handles = string.Join(", ", args.OrderBy(a => a.SpanStart).Select(a => a.Text));
             }
-            else if (captured is BoundMutationHandles mutation)
-                handles = string.Join(", ", binding.Handles.Concat(mutation.Declarations).OrderBy(r => r.Syntax.SpanStart).Select(r => r.Syntax.ToString()));
+            else if (!captured.Declarations.IsEmpty)
+                handles = string.Join(", ", binding.Handles.Concat(captured.Declarations).OrderBy(r => r.Syntax.SpanStart).Select(r => r.Syntax.ToString()));
             handles += ", " + WindowReplay(compilation, query, binding, captured);
         }
         var changes = new[] { Edit(render.Expression.Span, owner + (combined ? ".RenderAndBind" : ".Render")), Edit(query.Span, owner + ".Handles(" + handles + ")") };
