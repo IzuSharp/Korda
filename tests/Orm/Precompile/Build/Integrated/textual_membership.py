@@ -17,7 +17,7 @@ def prepare(app):
 
 def check_manifest(app, manifest):
     sites = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "TextualMembership.cs"]
-    assert [s["classification"] for s in sites] == ["RuntimeDynamic"] * 3 + ["Compiled"], sites
+    assert [s["classification"] for s in sites] == ["RuntimeOptimizationMiss"] * 3 + ["Compiled"], sites
     text = (app / "TextualMembership.cs").read_text()
     for site, expression in zip(sites[:3], ("items()", "[first(), second()]", "rest()"), strict=True):
         assert not site["templates"] and site["missReasons"] == ["ORMPC011"], site
