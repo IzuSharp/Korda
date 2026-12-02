@@ -372796,7 +372796,14 @@
       "ResultRuleId": "condition.three-valued",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Converse",
-      "AvailabilityId": "model.operator-converse"
+      "AvailabilityId": "model.operator-converse",
+      "SourceAliases": [
+        "model.a05.extendedrowoperations.converse",
+        "model.n01.rowge.read-converse",
+        "model.n01.rowgt.read-converse",
+        "model.n01.rowle.read-converse",
+        "model.n01.rowlt.read-converse"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -379558,7 +379565,10 @@
       "ResultRuleId": "row.component-list",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.GetNullTestRow",
-      "AvailabilityId": "model.n01.rowisnull.read-field"
+      "AvailabilityId": "model.n01.rowisnull.read-field",
+      "SourceAliases": [
+        "model.n01.rowisnotnull.read-field"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -379588,7 +379598,10 @@
       "ResultRuleId": "row.component-list",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.GetRow",
-      "AvailabilityId": "model.n01.multisetagg.read-row"
+      "AvailabilityId": "model.n01.multisetagg.read-row",
+      "SourceAliases": [
+        "model.n01.rowasfield.read-row"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

@@ -36,6 +36,11 @@ internal sealed partial class ScalarFieldCompiler
             {
                 operand = RowComparison(source).GetNullTestRow();
             }
+            else if (source.Binding.OperationId == "metadata.a01.row.field")
+            {
+                // Both public RowField constructors use ordinal aliases. The model getter reads only its ordered fields.
+                operand = Sql.RowField(Sql.Row(RowFields(source.Operands.Single()))).GetRow();
+            }
             else
             {
                 var fields = source.Operands.Select(Field).ToArray();

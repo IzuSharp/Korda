@@ -42,7 +42,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -481,7 +483,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5143,7 +5147,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5186,7 +5192,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5229,7 +5237,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5272,7 +5282,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5315,7 +5327,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5358,7 +5372,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5401,7 +5417,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5469,7 +5487,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -63215,7 +63235,9 @@
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/fixed_row_comparisons.py#cases",
         "tests/Orm/Precompile/Coverage/FixedRowPredicateCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/variable_row_comparisons.py#declarations"
+        "tests/Orm/Precompile/Corpus/variable_row_comparisons.py#declarations",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -79021,7 +79043,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -228211,7 +228235,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The original row, field-pair and raw-pair endpoints share inclusive numeric overlap semantics. Ordinary and compiled queries checked touching, disjoint and intersecting ranges on all four physical engines."
     },
     {
       "Id": "org.jooq.Row2.overlaps.789652bb0cb2c778f2606f88",
@@ -228244,7 +228269,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The original row, field-pair and raw-pair endpoints share inclusive numeric overlap semantics. Ordinary and compiled queries checked touching, disjoint and intersecting ranges on all four physical engines."
     },
     {
       "Id": "org.jooq.Row2.overlaps.cdbf34674a069b4bfc25c670",
@@ -228284,7 +228310,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The original row, field-pair and raw-pair endpoints share inclusive numeric overlap semantics. Ordinary and compiled queries checked touching, disjoint and intersecting ranges on all four physical engines."
     },
     {
       "Id": "org.jooq.Row20.between.03cf3fb1daa8db488cc31da0",
@@ -307978,7 +308005,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The retained table-row predicate compares columns belonging to the same physical relation. Equal and unequal projections returned different rows on all four database families."
     },
     {
       "Id": "org.jooq.Table.equal.5f06c81575f2fbb2b010ae23",
@@ -308004,7 +308032,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.equal(Table) delegates directly to org.jooq.Table.eq.6756ddd7a8d5522dbe154d79; the same CLR receiver was executed on all four physical engines."
     },
     {
       "Id": "org.jooq.Table.equals.defbab184b49c80351519df3",
@@ -308040,7 +308069,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The retained table-row predicate compares columns belonging to the same physical relation. Equal and unequal projections returned different rows on all four database families."
     },
     {
       "Id": "org.jooq.Table.notEqual.9aa12cf8761deb3a57ba14e1",
@@ -308066,7 +308096,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.notEqual(Table) delegates directly to org.jooq.Table.ne.8eac4addfa170c549551b858; the same CLR receiver was executed on all four physical engines."
     },
     {
       "Id": "org.jooq.TableLike.asMultiset.9099c8aea86867415cd30229",
@@ -317369,8 +317400,8 @@
           "ReturnType": "Korda.Orm.SqlMultisetSource`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.MultisetAgg.$fields.e94f826f50d9f181dd95ce40",
@@ -318154,8 +318185,8 @@
           "ReturnType": "Korda.Orm.SqlRowOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowAsField.$row.a480ff943d938c55a63801b6",
@@ -318181,8 +318212,8 @@
           "ReturnType": "Korda.Orm.SqlRowOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowGe.$converse.471fb9feb5d8a0ad89b904b7",
@@ -318208,8 +318239,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowGt.$converse.692c132f45d28fd8fb36128e",
@@ -318235,8 +318266,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowIsNotNull.$field.2bc2f621ee00bf56f0f1aac7",
@@ -318262,8 +318293,8 @@
           "ReturnType": "Korda.Orm.SqlRowOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowIsNull.$field.2bc2f621ee00bf56f0f1aac7",
@@ -318289,8 +318320,8 @@
           "ReturnType": "Korda.Orm.SqlRowOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowLe.$converse.1513c8a37c37070e6d65c232",
@@ -318316,8 +318347,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowLt.$converse.8e93f14167cc2ea873f38f06",
@@ -318343,8 +318374,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.TableAsField.$table.15f8bb52977a30397ea32d13",
@@ -318362,8 +318393,8 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     }
   ],
   "SourceEntries": [

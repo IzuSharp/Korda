@@ -113,6 +113,7 @@ DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSy
 DegreeSourceCases.Verify(args[3], "cte-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 ForeignKeyDegreeCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 NestedCollectionCases.Verify(Path.Combine(args[3], "multisets"), compilation.RemoveAllSyntaxTrees(), catalog);
+RowPredicateSourceCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 ScalarOperatorCases.Verify(Path.Combine(args[3], "math"), compilation.RemoveAllSyntaxTrees(), catalog, sqliteMath: true);
 foreach (var (id, operation) in new[]
 {
@@ -254,6 +255,14 @@ foreach (string id in new[] { "M:Korda.Orm.SqlNamedDeclaration.GetName", "M:Kord
     metadata.AsObject().Remove("SourceAliases");
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadataRows.ToJsonString())), "a name operation requires its exact pinned source alias");
 }
+var converse = rows.Single(row => (string?)row!["DocumentationId"] ==
+    "M:Korda.Orm.ExtendedRowOperations.Converse(Korda.Orm.Condition)")!.DeepClone();
+var converseRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(converse) };
+converse["SourceAliases"]![1] = "model.n01.rowisnull.read-field";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(converseRows.ToJsonString())), "a comparison converse cannot claim a null predicate operand");
+converse.AsObject().Remove("SourceAliases");
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(converseRows.ToJsonString())), "a shared comparison converse must account for both scalar and row receivers");
+
 var recordOrigin = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlTableRecord`1.get_Table")!.DeepClone();
 var originRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(recordOrigin) };
 recordOrigin["SourceAliases"]![0] = "model.n04.udtrecord.read-udt";

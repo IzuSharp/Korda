@@ -214,7 +214,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         {
             if (call.Arguments is not [{ Value: IInvocationOperation source }]) return Reject(call, "ORMPC003", "The original row was not proved.");
             bool supported = id == "model.n01.rowisnull.read-field" ? matcher.Match(source.TargetMethod).Binding?.OperationId == "row.null-test" :
-                FixedRowComparison.PositionalAggregate(source.TargetMethod) || ScalarFieldCompiler.VariableAggregate(source.TargetMethod);
+                FixedRowComparison.PositionalAggregate(source.TargetMethod) || ScalarFieldCompiler.VariableAggregate(source.TargetMethod) ||
+                RowMappingProof.Positional(source.TargetMethod) || RowMappingProof.RuntimeDegree(source.TargetMethod);
             if (!supported) return Reject(call, "ORMPC012", "This row-model source has no frozen field proof.");
             return Composite(call, binding, null, 1, false, parentGroup);
         }

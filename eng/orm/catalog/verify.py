@@ -250,7 +250,24 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
         for kind in ("Korda.Orm.SqlName", "System.String")
     }
     reference_steps = [f"d07.constraint-foreign-key-references-step{degree}.references" for degree in range(1, 23)]
+    row_model_routes = {
+        "M:Korda.Orm.ExtendedRowOperations.GetRow``1(Korda.Orm.Field{``0})":
+            ("model.n01.multisetagg.read-row", "row.component-list", ["model.n01.rowasfield.read-row"]),
+        "M:Korda.Orm.ExtendedRowOperations.GetNullTestRow(Korda.Orm.Condition)":
+            ("model.n01.rowisnull.read-field", "row.component-list", ["model.n01.rowisnotnull.read-field"]),
+        "M:Korda.Orm.ExtendedRowOperations.Converse(Korda.Orm.Condition)":
+            ("model.operator-converse", "condition.three-valued",
+             ["model.a05.extendedrowoperations.converse", *[f"model.n01.row{op}.read-converse" for op in ("ge", "gt", "le", "lt")]]),
+    }
     for key, row in registered.items():
+        row_route = row_model_routes.get(row["DocumentationId"])
+        if row_route is not None:
+            primary, rule, aliases = row_route
+            if (row["OperationId"] != primary or row["AvailabilityId"] != primary or row["ResultRuleId"] != rule or
+                    row.get("SourceAliases") != aliases or operations.get(key) != {primary, *aliases} or
+                    any((name, name) not in cells for cells in profile_cells.values() for name in (primary, *aliases))):
+                raise ValueError("ORMPC026 invalid row model source aliases on " + row["DocumentationId"])
+            continue
         reference_kind = foreign_key_methods.get(row["DocumentationId"])
         if reference_kind:
             if (row["DeclaringType"] != "Korda.Orm.DdlOperations" or row["MethodName"] != "References" or
