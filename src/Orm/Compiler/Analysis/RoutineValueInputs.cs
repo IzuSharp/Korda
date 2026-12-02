@@ -55,7 +55,7 @@ internal static class RoutineValueInputs
                 slots.Add(new(slots.Count, raw, descriptor, StructuralInputType.RoutineValue));
             }
             IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as Query<object> : multiset.Read(reader, matcher, recipes);
-            if (body is null || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
+            if (body?.StatementNode is not QueryNode query || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
             {
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
@@ -71,7 +71,7 @@ internal static class RoutineValueInputs
                 problem = new(root, "ORMPC014", "The ordered projection is incompatible with its generated DTO mapping.");
                 return null;
             }
-            QueryValidator.Validate(body.StatementNode);
+            QueryValidator.Validate(query);
             problem = null;
             return new(root, ordered[0], matcher.Match(ordered[0].TargetMethod).Binding!, [], slots.ToImmutable(), body, recipes.ToImmutable())
                 {
