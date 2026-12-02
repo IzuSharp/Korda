@@ -9,6 +9,7 @@ internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Binary,
 
 internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argument, SqlTypeDescriptor Descriptor, StructuralInputType TypeSource, int? ElementIndex = null)
 {
+    internal IArgumentOperation? DocumentValue { get; init; }
     internal int? RecordColumn { get; init; }
     internal string? PairMember { get; init; }
     internal ITypeSymbol? ConvertedCarrier { get; init; }

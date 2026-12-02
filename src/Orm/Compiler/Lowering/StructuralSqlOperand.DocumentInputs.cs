@@ -24,6 +24,19 @@ internal sealed partial class StructuralSqlOperand
         {
             var parameter = inputArgument.Parameter!;
             if (ReferenceEquals(inputArgument, declaration)) continue;
+            if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.SqlChild &&
+                inputArgument.Value is IInvocationOperation value && value.Arguments is [var rawDocument] &&
+                matcher.Match(value.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs",
+                    ReplayRecipeId: "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured" } &&
+                DocumentScalar.Find(rawDocument.Parameter!.Type) is { } documentType && DocumentScalar.Field(parameter.Type) == documentType)
+            {
+                var token = SqlSemanticBuilder.Parameter(new SlotId(slots.Count + 1L), documentType.Descriptor);
+                arguments[parameter.Ordinal] = StructuralArrayModel.RecoverField(
+                    new SqlFieldOperand(token, ParameterValues.Empty, documentType.Descriptor), documentType.Descriptor, value);
+                slots.Add(new(slots.Count, inputArgument, documentType.Descriptor, StructuralInputType.DeclaredType)
+                    { ConvertedCarrier = rawDocument.Parameter.Type, DocumentValue = rawDocument });
+                continue;
+            }
             if (binding.ParameterRoles[parameter.Ordinal].Role is ArgumentRole.SqlChild or ArgumentRole.SqlTypeReference)
             {
                 arguments[parameter.Ordinal] = Read(inputArgument.Value, parameter.Type);

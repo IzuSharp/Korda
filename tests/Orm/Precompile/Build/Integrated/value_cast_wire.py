@@ -16,6 +16,7 @@ def verify(root, config, version, env, run):
         from value_cast_sources import write
         from pattern_sources import write as write_patterns
         from document_operand_sources import write as write_document_operands
+        from document_function_sources import write as write_document_functions
         from document_operand_consumer import prepare as prepare_document_operands
         from array_declarations import write as write_arrays
         from xml_declarations import write as write_xml
@@ -94,6 +95,13 @@ def verify(root, config, version, env, run):
     operands = json.loads((sources / "document-operands.json").read_bytes())
     assert len(operands) == 5
     prepare_document_operands(sources, app, sorted({r["group"] for r in operands}))
+    write_document_functions(sources, only={
+        "org.jooq.impl.DSL.jsonGetElement.2d3c37fb8ab24f534e362435",
+        "org.jooq.impl.DSL.jsonArrayLength.37987ca7bf83e05a58e265f4",
+        "org.jooq.impl.DSL.jsonSet.07e7bd8cb5e0ef9edb41983e",
+    })
+    functions = json.loads((sources / "document-functions.json").read_bytes())
+    prepare_document_operands(sources, app, sorted({r["group"] for r in functions}), "document-functions.json", "DocumentFunctionChecks")
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -117,6 +125,7 @@ foreach (int limit in new[] {32766, 41})
     ArrayXmlConsumer.Run(session, profile.Family);
     AggregateFactoryConsumer.Verify(session, profile.Family);
     DocumentOperandChecks.Verify(session, profile.Family);
+    DocumentFunctionChecks.Verify(session, profile.Family);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Auto", env=env)
@@ -126,7 +135,7 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands)
+    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + 1
     rejected = [site for site in declarations if site["classification"] == "RuntimeProfileUnknown"]
     rejected_names = set()
     for site in rejected:
