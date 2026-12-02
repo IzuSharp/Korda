@@ -124741,6 +124741,11 @@
           "ReceiverKind": "tstzrange",
           "OperationId": "pg-type.range",
           "AvailabilityId": "pg_catalog.tstzrange"
+        },
+        {
+          "ReceiverKind": "ReferenceDomain",
+          "OperationId": "pg-type.domain",
+          "AvailabilityId": "default"
         }
       ]
     },
@@ -124853,6 +124858,11 @@
           "ReceiverKind": "tstzrange",
           "OperationId": "pg-type.range",
           "AvailabilityId": "pg_catalog.tstzrange"
+        },
+        {
+          "ReceiverKind": "ReferenceDomain",
+          "OperationId": "pg-type.domain",
+          "AvailabilityId": "default"
         }
       ]
     },

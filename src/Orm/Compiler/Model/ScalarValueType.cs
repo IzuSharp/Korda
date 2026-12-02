@@ -98,7 +98,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
             return type is INamedTypeSymbol { Name: "ImmutableDictionary", TypeArguments: [{ SpecialType: SpecialType.System_String }, { SpecialType: SpecialType.System_String }] }
                 && type.ContainingAssembly.Name == "System.Collections.Immutable";
         return type.TypeKind == TypeKind.Enum && descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal) ||
-            type is INamedTypeSymbol { TypeKind: TypeKind.Struct or TypeKind.Enum } && descriptor.Id.Value.StartsWith("pg.domain|", StringComparison.Ordinal);
+            type is INamedTypeSymbol { TypeKind: TypeKind.Struct or TypeKind.Enum or TypeKind.Class } && descriptor.Id.Value.StartsWith("pg.domain|", StringComparison.Ordinal);
     }
 
     internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null || IsNamedCarrier(slot.ValueType, slot.Descriptor)

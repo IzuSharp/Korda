@@ -18,6 +18,8 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
     internal SqlName? DomainName { get; init; }
     internal SqlName? EnumName { get; init; }
     internal bool UsesPortableCarrier { get; init; }
+    internal static readonly ReceiverOperation ReferenceDomain = new("ReferenceDomain", "pg-type.domain", "default");
+    internal bool IsReferenceDomain => Member == ReferenceDomain.ReceiverKind;
     internal static readonly ReceiverOperation RegisteredEnum = new("Enum", "pg-type.enum", "registered.enum.labels");
     internal static readonly ReceiverOperation RegisteredDomain = new("Domain", "pg-type.domain", "registered.domain.base");
 
@@ -38,10 +40,12 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
     {
         var named = carrier as INamedTypeSymbol;
         bool lifted = named?.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
-        if (lifted != (nullability == SqlNullability.Nullable)) return null;
+        bool referenceDomain = domain && carrier is INamedTypeSymbol { TypeKind: TypeKind.Class, SpecialType: SpecialType.None, IsAbstract: false };
+        if (referenceDomain ? carrier.NullableAnnotation == NullableAnnotation.Annotated != (nullability == SqlNullability.Nullable) :
+            lifted != (nullability == SqlNullability.Nullable)) return null;
         var nominal = lifted ? named!.TypeArguments[0] : carrier;
         if (nominal is not INamedTypeSymbol { IsFileLocal: false, IsRefLikeType: false } type ||
-            (domain ? type.TypeKind is not (TypeKind.Struct or TypeKind.Enum) || type.SpecialType != SpecialType.None || type.IsGenericType :
+            (domain ? (!referenceDomain && type.TypeKind is not (TypeKind.Struct or TypeKind.Enum)) || type.SpecialType != SpecialType.None || type.IsGenericType :
                 type.TypeKind != TypeKind.Enum) || !compilation.IsSymbolAccessibleWithin(type, compilation.Assembly)) return null;
         for (var owner = type.ContainingType; owner is not null; owner = owner.ContainingType)
             if (owner.IsGenericType || owner.IsFileLocal) return null;
@@ -51,7 +55,7 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         var descriptor = SqlTypeDescriptor.FromMetadata(id, ClrIdentityBuilder.FromSymbol(carrier, compilation), nullability, new());
         var scalar = new ScalarValueType(SpecialType.None, carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
             domain ? "Domain" : "Enum", descriptor);
-        var route = domain ? RegisteredDomain : RegisteredEnum;
+        var route = referenceDomain ? ReferenceDomain : domain ? RegisteredDomain : RegisteredEnum;
         return new(route.ReceiverKind, route.OperationId, route.AvailabilityId, domain ? "domain.base" : "enum.labels", scalar)
             { DomainName = domain ? name : null, EnumName = domain ? null : name, UsesPortableCarrier = true };
     }
