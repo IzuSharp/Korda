@@ -554655,6 +554655,36 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectListOperations.GetSelectParts``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.SelectListOperations",
+      "MethodName": "GetSelectParts",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.ISelectFieldOrAsterisk>",
+      "OperationId": "select.read-fields",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectListOperations.GetSelectParts",
+      "ResultRuleId": "query.select-model",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectListOperations.GetSelectParts",
+      "AvailabilityId": "select.read-fields"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.SelectListOperations.WithSelect``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.ISelectFieldOrAsterisk})",
       "DeclaringType": "Korda.Orm.SelectListOperations",
       "MethodName": "WithSelect",

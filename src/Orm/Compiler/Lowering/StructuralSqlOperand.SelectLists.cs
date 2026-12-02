@@ -68,6 +68,7 @@ internal sealed partial class StructuralSqlOperand
             (nameof(ResultCoercions.Coerce), null, [Query<object> query, Table schema]) => PreserveShape(query.Coerce(schema)),
             (nameof(SelectListOperations.GetQuery), null, [Query<object> query]) => query.GetQuery(),
             (nameof(SelectListOperations.GetSelect), null, [Query<object> query]) => query.GetSelect(),
+            (nameof(SelectListOperations.GetSelectParts), null, [Query<object> query]) => query.GetSelectParts(),
             (nameof(SelectListOperations.WithSelect), null, [Query<object> query, Projection<object> output]) => query.WithSelect(output),
             (nameof(SelectListOperations.WithSelect), null, [Query<object> query, ReadOnlyCollection<ISelectFieldOrAsterisk> fields]) => PreserveShape(query.WithSelect(fields)),
             (nameof(SelectListOperations.AddSelect), null, [Query<object> query, ISelectFieldOrAsterisk[] fields]) => PreserveShape(query.AddSelect(fields)),
