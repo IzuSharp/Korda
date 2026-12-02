@@ -14705,6 +14705,20 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-query.member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.member-chain",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "json-query.root-ascii-member.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14789,6 +14803,20 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-query.strict-member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.strict-member-chain",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "json-query.strict-root-ascii-member.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14866,6 +14894,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-value.member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -15005,6 +15047,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-value.strict-member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.strict-member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -15859,6 +15915,20 @@
     },
     {
       "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-query.member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.member-chain",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
       "AvailabilityId": "json-query.root-ascii-member.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
@@ -15922,6 +15992,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.query",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-query.strict-member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.strict-member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -16006,6 +16090,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-value.member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -16145,6 +16243,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-value.strict-member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.strict-member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -18578,6 +18690,20 @@
     },
     {
       "OperationId": "document.json-query",
+      "AvailabilityId": "json-query.member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.member-chain",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
       "AvailabilityId": "json-query.multiple-or-unverified-path",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -18708,6 +18834,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.query",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "json-query.strict-member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.strict-member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -18934,6 +19074,20 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "json-value.member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.member-chain",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "json-value.root-ascii-member.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
@@ -19052,6 +19206,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "json-value.strict-member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.strict-member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -21205,6 +21373,20 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.member-chain",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.multiple-or-unverified-path",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -21342,6 +21524,20 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.strict-member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.strict-member-chain",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.strict-root-ascii-member.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
@@ -21419,6 +21615,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-value.member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -21531,6 +21741,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-value.strict-member-chain.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.strict-member-chain",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],

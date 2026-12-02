@@ -17,26 +17,48 @@ internal static class MySqlJsonMemberWriter
         bool strict = split > 0 && path[..split].Equals("strict", StringComparison.OrdinalIgnoreCase);
         if (strict || split > 0 && path[..split].Equals("lax", StringComparison.OrdinalIgnoreCase))
             path = SqlJsonSubscripts.TrimStart(path[split..]);
-        if (!path.StartsWith("$.") || path.Length < 3) return null;
-        if (path[2] == '"')
+        if (path.IsEmpty || path[0] != '$') return null;
+        path = path[1..];
+        if (!TakeMember(ref path, strict, out var member) || !path.IsEmpty) return null;
+        return member;
+    }
+
+    internal static bool TakeMember(ref ReadOnlySpan<char> path, bool strict, out Selection? member)
+    {
+        member = null;
+        if (path.Length < 2 || path[0] != '.') return false;
+        int end = 1;
+        string name;
+        if (path[end] == '"')
         {
-            string token = path[2..].ToString();
+            end++;
+            while (end < path.Length && path[end] != '"')
+            {
+                if (path[end] == '\\') end++;
+                end++;
+            }
+            if (end >= path.Length) return false;
+            end++;
             try
             {
-                using var json = JsonDocument.Parse(token);
-                return json.RootElement.ValueKind == JsonValueKind.String
-                    ? new(json.RootElement.GetString()!, token, strict) : null;
+                using var json = JsonDocument.Parse(path[1..end].ToString());
+                name = json.RootElement.GetString()!;
             }
             catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException)
             {
-                return null;
+                return false;
             }
         }
-        if (!(char.IsAsciiLetter(path[2]) || path[2] == '_')) return null;
-        foreach (char c in path[3..])
-            if (!char.IsAsciiLetterOrDigit(c) && c != '_') return null;
-        string name = path[2..].ToString();
-        return new(name, name, strict);
+        else
+        {
+            if (!(char.IsAsciiLetter(path[end]) || path[end] == '_')) return false;
+            end++;
+            while (end < path.Length && (char.IsAsciiLetterOrDigit(path[end]) || path[end] == '_')) end++;
+            name = path[1..end].ToString();
+        }
+        member = new(name, path[1..end].ToString(), strict);
+        path = path[end..];
+        return true;
     }
 
     internal static void WriteMySql(SqlNode document, Selection member, ISqlWriter writer)

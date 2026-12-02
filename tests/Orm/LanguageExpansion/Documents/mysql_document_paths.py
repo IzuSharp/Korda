@@ -35,7 +35,7 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
-        if case in ("serialized-default", "text-captured-missing"):
+        if case in ("serialized-default", "text-captured-missing", "chain-captured-empty"):
             arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
@@ -49,6 +49,39 @@ def verify(client, family, directory, env=None):
 
     verify_root_subscripts(execute)
     verify_object_members(execute, client, family, env)
+
+    for doc, expected in (({}, "caught"), ({"nested": {"n": 17}}, "17"), (None, "NULL")):
+        caught = execute("chain-captured-empty", doc, fallbacks=("caught", None))
+        assert not caught.returncode and caught.stdout.strip() == expected, (family, caught)
+
+    for name, document, value, query in (
+        ("nested", '[{"n":{"k":1}},{"n":{"k":3}}]', "invalid", "[1,3]"),
+        ("nested", '{"n":[{"k":2},{"k":4}]}', "invalid", "[2,4]"),
+        ("nested", '{"n":[[{"k":8}]]}', "missing", "missing"),
+        ("nested", '{"n":{"k":1},"n":{"k":3,"k":4}}', "4", "4"),
+        ("nested", '{"n":{"k":null}}', "NULL", "null"),
+        ("strict", '{"n":{}}', "invalid", "invalid"),
+        ("strict", '[{"n":{"k":1}}]', "invalid", "invalid"),
+        ("three", '{"n":{"k":[{"z":2},{"z":3}]}}', "invalid", "[2,3]"),
+        ("quoted", '{"a.b":{"é":"apple"}}', "apple", '"apple"'),
+    ):
+        for kind, expected in (("value", value), ("query", query)):
+            actual = execute(f"chain-{kind}-{name}", document, raw=True)
+            assert actual.returncode == 0, (name, kind, document, actual.stderr)
+            result = actual.stdout.rstrip("\n")
+            if kind == "query" and expected not in ("invalid", "missing"):
+                assert json.loads(result) == json.loads(expected), (name, kind, document, result, expected)
+            else:
+                assert result == expected, (name, kind, document, result, expected)
+
+            nullable = execute(f"chain-{kind}-null-{name}", document, raw=True)
+            throwing = execute(f"chain-{kind}-error-{name}", document, raw=True)
+            if expected in ("missing", "invalid"):
+                code = ("3665" if expected == "missing" else "3666") if mysql else ("4176" if expected == "missing" else "4178")
+                assert nullable.returncode == 0 and nullable.stdout.strip() == "NULL", (name, document, nullable)
+                assert throwing.returncode and code in throwing.stderr, (name, document, throwing)
+            else:
+                assert not nullable.returncode and not throwing.returncode and nullable.stdout == throwing.stdout, (name, document, nullable, throwing)
 
     if mysql:
         for document, expected in (({}, "from parameter"), ({"n": 12}, "12"), (None, "NULL")):
@@ -574,6 +607,23 @@ def verify_packet(client, family, directory, env=None):
             assert result.returncode == 0 and result.stdout.strip() == "invalid", (family, role, result.stderr)
         else:
             assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (family, role, result.stderr)
+    chain = (directory / (prefix + "-path-chain-query-nested.sql")).read_text()
+    for n in (682, 683):
+        for form in forms:
+            original = chain + " AS result"
+            statement = (original if form == "direct" else "SELECT result FROM (" + original + ") AS d"
+                         if form == "derived" else "CREATE TEMPORARY TABLE chain_packet AS " + original)
+            script = ("SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
+                      "SET @doc=CONCAT('{\"n\":{\"k\":[',REPEAT('1000,'," + str(n - 1) + "),'1000]}}'); " +
+                      "SET @s='" + statement.replace("'", "''") + "'; PREPARE p FROM @s; EXECUTE p USING @doc;")
+            if form == "ctas":
+                script += " SELECT result FROM chain_packet;"
+            result = run(script)
+            checked += 1
+            if family == "mysql" and n == 683:
+                assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (family, n, form, result)
+            else:
+                assert result.returncode == 0 and json.loads(result.stdout) == [1000] * n, (family, n, form, result)
     selected = (directory / (prefix + "-path-object-members-lax.sql")).read_text()
     for doc, expected in (
         ("JSON_OBJECT('zz',REPEAT('x',80),'a',REPEAT('y',80))", ["y" * 80, "x" * 80]),
