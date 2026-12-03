@@ -57,8 +57,8 @@ internal static class MySqlMemberIndexTokens
     // relative token before handing it to JSON_EXTRACT, preserving ordinary indices.
     internal static string IndexToken(string argument) =>
         "CASE WHEN LOCATE('l',LOWER(" + argument + "))=0 THEN " + argument +
-        " WHEN LOCATE('-'," + argument + ")=0 THEN 'last' ELSE CONCAT('last-',CAST(SUBSTRING_INDEX(" +
-        argument + ",'-',-1) AS UNSIGNED)) END";
+        " WHEN LOCATE('-'," + argument + ")=0 THEN 'last' ELSE CONCAT('last-',REGEXP_SUBSTR(" +
+        argument + ",'[0-9]+')) END";
 
     internal static string NativeMemberPath(string arg) =>
         "CONCAT('$.',CASE WHEN LEFT(" + arg + ",1)=CHAR(34) THEN " + arg + " ELSE JSON_QUOTE(" + arg + ") END)";
