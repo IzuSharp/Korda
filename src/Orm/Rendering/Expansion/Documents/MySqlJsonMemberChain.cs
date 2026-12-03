@@ -122,7 +122,8 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
         writer.Write("d AS (SELECT doc ");
-        MySqlJsonScalarText.StartTable(document, writer, keepNumberText);
+        string? firstMember = Steps[0] is Member first ? MySqlJsonObjectInput.Name(first.Selection.Name) : null;
+        MySqlJsonScalarText.StartTable(document, writer, keepNumberText, firstMember);
         writer.Write(", '$' COLUMNS(doc JSON PATH '$')) AS source)," +
             "s0 AS (SELECT 1 AS pos,doc AS v,0 AS bad FROM d)");
         string previous = "s0";

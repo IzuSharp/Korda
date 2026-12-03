@@ -7,14 +7,40 @@ internal static class MySqlBoundJsonPath
     internal static void Write(SqlNode document, SqlNode path, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        writer.Write("(WITH RECURSIVE raw AS (SELECT ");
-        MySqlJsonScalarText.Input(document, writer, keepNumberText);
-        writer.Write(" AS doc,");
-        MySqlStoredJsonPath.WritePath(path, writer);
+        writer.Write("(WITH RECURSIVE ");
+        if (mysql && keepNumberText)
+        {
+            writer.Write("supplied AS (SELECT CONCAT(CONVERT(");
+            MySqlJsonScalarText.WriteDocumentText(document, writer);
+            writer.Write(" USING utf8mb4),REPEAT('',@@max_allowed_packet)) AS doc,");
+            MySqlStoredJsonPath.WritePath(path, writer);
+            writer.Write(" AS path LIMIT 1), tails AS (SELECT doc,path,REGEXP_REPLACE(SUBSTRING(path,LOCATE('$',path)+1)," +
+                "'[[:space:]]+$','') tail FROM supplied), first_token AS (SELECT doc,path,tail,SUBSTRING(tail,2,(" +
+                MySqlMemberIndexTokens.Width("tail") + ")-1) arg FROM tails), original_member AS (SELECT doc,path," +
+                "CASE WHEN LEFT(tail,1)='.' AND RIGHT(arg,1)<>')' THEN " + MySqlMemberIndexTokens.NameValue("arg") +
+                " END AS member_name,LEFT(tail,1)='.' AND RIGHT(arg,1)=')' AS method," +
+                "LOWER(TRIM(arg)) LIKE 'type%' AS type_method FROM first_token), raw AS (SELECT ");
+            // A root item method only observes the container kind (or the array length for size).
+            // Avoid expanding unrelated scalar tokens before a large object or array is classified.
+            string input = "CASE WHEN original_member.method AND OCTET_LENGTH(original_member.doc)>@@max_allowed_packet DIV 2 " +
+                "AND JSON_VALID(original_member.doc) THEN CASE WHEN REGEXP_LIKE(original_member.doc,'^[[:space:]]*[{]') THEN '{}' " +
+                "WHEN original_member.type_method AND REGEXP_SUBSTR(original_member.doc,'[^[:space:]]')='[' THEN '[]' " +
+                "ELSE original_member.doc END ELSE original_member.doc END";
+            MySqlJsonScalarText.SelectedInput(input, "original_member.member_name", writer);
+            writer.Write(" AS doc,original_member.path AS path FROM original_member LIMIT 1),");
+        }
+        else
+        {
+            writer.Write("raw AS (SELECT ");
+            MySqlJsonScalarText.Input(document, writer, false);
+            writer.Write(" AS doc,");
+            MySqlStoredJsonPath.WritePath(path, writer);
+            writer.Write(" AS path LIMIT 1),");
+        }
         string limit = mysql ? "@@cte_max_recursion_depth" : "@@max_recursive_iterations";
         // MariaDB can truncate a recursive result and report only warning 1931.
         // Include the terminating pass so a partial walk cannot select ON EMPTY.
-        writer.Write(" AS path LIMIT 1),d AS (SELECT j.doc,REGEXP_REPLACE(raw.path,'^[[:space:]]+|[[:space:]]+$','') AS path " +
+        writer.Write("d AS (SELECT j.doc,REGEXP_REPLACE(raw.path,'^[[:space:]]+|[[:space:]]+$','') AS path " +
             "FROM raw JOIN JSON_TABLE(raw.doc,'$' COLUMNS(doc JSON PATH '$')) AS j WHERE CASE WHEN " +
             MySqlMemberIndexTokens.Depth("raw.path") + "<=" + limit + " THEN TRUE ELSE " +
             "(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS depth_limit WHERE raw.path IS NOT NULL) END),");

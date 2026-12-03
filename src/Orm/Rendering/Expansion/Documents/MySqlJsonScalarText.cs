@@ -26,9 +26,9 @@ internal static class MySqlJsonScalarText
     private static readonly string NumberValues = SqlPattern(Key + "|\"~(" + NumberBody + ")\"|(" + Quoted + ")");
     private static readonly string StringValues = SqlPattern(Key + "|(\"(?:[^\"\\\\]|\\\\.)*?)~(\")|(" + Quoted + ")");
 
-    private const string StartScan = "(WITH RECURSIVE input_data(raw) AS (SELECT CONCAT(CONVERT(";
+    private const string StartScan = "(WITH RECURSIVE original(raw) AS (SELECT CONCAT(CONVERT(";
 
-    private static string FinishScan(string pattern, string replacement, bool restore)
+    private static string FinishScan(string pattern, string replacement, bool restore, string? member = null)
     {
         // Short documents can be transformed in two nonrecursive passes, even
         // when a session permits fewer recursive steps than there are numbers.
@@ -40,8 +40,10 @@ internal static class MySqlJsonScalarText
         // ICU's replacement buffer can overflow with a valid packet even for a
         // one-byte edit. Take only the token from ICU and edit the UTF-8 text in SQL.
         // The seed is a long text expression also when the input is a short literal.
-        return " USING utf8mb4),REPEAT('',@@max_allowed_packet))),s(v,p) AS (SELECT CONCAT(IF(" + fits + "," + bulk + ",raw),REPEAT('',@@max_allowed_packet))," +
-            "IF(" + fits + ",0,1) FROM input_data UNION ALL " +
+        string source = member is null ? "original" : "input_data";
+        string projection = member is null ? "" : MySqlJsonObjectInput.SelectMember(member) + ",";
+        return " USING utf8mb4),REPEAT('',@@max_allowed_packet)))," + projection + "s(v,p) AS (SELECT CONCAT(IF(" + fits + "," + bulk + ",raw),REPEAT('',@@max_allowed_packet))," +
+            "IF(" + fits + ",0,1) FROM " + source + " UNION ALL " +
             "SELECT INSERT(s.v,h.n,CHAR_LENGTH(h.t),r.v),h.n+CHAR_LENGTH(r.v) " +
             "FROM s JOIN (SELECT " + pattern + " rx) AS pat JOIN LATERAL " +
             "(SELECT GREATEST(1,LEAST(s.p,CHAR_LENGTH(s.v))) i LIMIT 1) AS off " +
@@ -52,7 +54,7 @@ internal static class MySqlJsonScalarText
 
     internal static string RestoredDocument(string item) => StartScan + item + FinishScan(ToRestore, Untag, true);
 
-    internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText)
+    internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText, string? member = null)
     {
         if (!keepNumberText)
         {
@@ -61,17 +63,22 @@ internal static class MySqlJsonScalarText
         }
         writer.Write(StartScan);
         WriteDocumentText(document, writer);
-        writer.Write(FinishScan(ToMark, Tag, false));
+        writer.Write(FinishScan(ToMark, Tag, false, member));
     }
 
-    internal static void StartTable(SqlNode document, ISqlWriter writer, bool keepNumberText)
+    internal static void SelectedInput(string raw, string member, ISqlWriter writer)
+    {
+        writer.Write(StartScan + raw + FinishScan(ToMark, Tag, false, member));
+    }
+
+    internal static void StartTable(SqlNode document, ISqlWriter writer, bool keepNumberText, string? member = null)
     {
         if (keepNumberText)
         {
             // MySQL JSON_TABLE accepts a derived column and rejects a scalar
             // SELECT in its argument. Preserve the document's single occurrence.
             writer.Write("FROM (SELECT ");
-            Input(document, writer, true);
+            Input(document, writer, true, member);
             writer.Write(" AS source_doc LIMIT 1) AS k_input CROSS JOIN JSON_TABLE(k_input.source_doc");
             return;
         }

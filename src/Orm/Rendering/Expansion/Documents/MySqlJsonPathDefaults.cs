@@ -95,7 +95,8 @@ internal static class MySqlJsonPathDefaults
         if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null && boundPath is null)
         {
             writer.Write(" ");
-            MySqlJsonScalarText.StartTable(document, writer, encodeNumbers);
+            string? firstMember = encodeNumbers ? MySqlJsonObjectInput.LiteralMember(path.Replace("''", "'", StringComparison.Ordinal)) : null;
+            MySqlJsonScalarText.StartTable(document, writer, encodeNumbers, firstMember);
             writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
                 "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
         }

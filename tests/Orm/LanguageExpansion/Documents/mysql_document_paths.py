@@ -876,6 +876,37 @@ def verify_packet(client, family, directory, env=None):
                 result = run(statement + "SET @doc=" + document + "; EXECUTE q USING @doc;")
                 assert result.returncode == 0 and result.stdout.strip() == lexeme, (padding, lexeme, result.stderr, result.stdout)
                 checked += 1
+        for leading, trailing in (
+            ('{"skip":"', '","n":12345678901234567890123}'),
+            ('{"n":12345678901234567890123,"skip":"', '"}'),
+            ('{"nested":{"n":1},"n":12345678901234567890123,"skip":"', '"}'),
+            ('{"n":1,"skip":"', '","nested":{"n":2},"\\u006e":12345678901234567890123}'),
+        ):
+            parts = ["CONVERT(0x" + piece.encode().hex() + " USING utf8mb4)" for piece in (leading, trailing)]
+            padding = 4096 - len(leading.encode()) - len(trailing.encode())
+            doc = "CONCAT(" + parts[0] + ",REPEAT('x'," + str(padding) + ")," + parts[1] + ")"
+            result = run(statement + "SET @doc=" + doc + "; SELECT OCTET_LENGTH(@doc); EXECUTE q USING @doc;")
+            assert result.returncode == 0 and result.stdout.splitlines() == ["4096", "12345678901234567890123"], result
+            checked += 1
+        for shape, expects in (
+            ("value", ("12345678901234567890123", "7", "object")),
+            ("wrapped", ("[12345678901234567890123]", "[7]", '["object"]')),
+        ):
+            bound = (directory / f"MySql-path-bound-{shape}.sql").read_text()
+            prepare = ("SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES'; " +
+                       "SET @s='" + bound.replace("'", "''") + "'; PREPARE b FROM @s; ")
+            begin, end = '{"p":"', '","n":12345678901234567890123,"a":{"v":7}}'
+            doc = "CONCAT('" + begin + "',REPEAT('x'," + str(4096-len(begin)-len(end)) + "),'" + end + "')"
+            for path, expected in zip(('$."n"', '$.a.v', '$.type()'), expects):
+                result = run(prepare + "SET @d=" + doc + ",@path='" + path +
+                             "'; SELECT OCTET_LENGTH(@d); EXECUTE b USING @d,@path;")
+                assert result.returncode == 0 and result.stdout.splitlines() == ["4096", expected], (shape, path, result)
+                checked += 1
+            array = """CONCAT('["',REPEAT('x',4068),'",12345678901234567890123]')"""
+            result = run(prepare + "SET @d=" + array + ",@path='$.type()'; SELECT OCTET_LENGTH(@d); EXECUTE b USING @d,@path;")
+            expected = "array" if shape == "value" else '["array"]'
+            assert result.returncode == 0 and result.stdout.splitlines() == ["4096", expected], (shape, result)
+            checked += 1
         tree = run(statement + """SET @doc=CONCAT('{"n":{"large":"',REPEAT('x',2600),
             '","number":12345678901234567890123,"number~":"~1.230","fraction":1.2300}}'); EXECUTE q USING @doc;""")
         assert tree.returncode == 0, tree.stderr
