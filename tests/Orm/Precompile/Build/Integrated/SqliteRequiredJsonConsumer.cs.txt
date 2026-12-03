@@ -68,6 +68,8 @@ internal static class SqliteRequiredJsonConsumer
         {
             if (read(session, Sql.Json("""{"n":79228162514264337593543950335}""")) != decimal.MaxValue ||
                 read(session, Sql.Json("""{"n":-1e-28}""")) != -0.0000000000000000000000000001m ||
+                read(session, Sql.Json("""{"n":7922816251426433759354395100.0}""")) != 7922816251426433759354395100m ||
+                read(session, Sql.Json("""{"n":-7922.8162514264337593544011590}""")) != -7922.816251426433759354401159m ||
                 read(session, Sql.Json("""{"n":"NaN"}""")) != -7m || read(session, Sql.Json("{}")) is not null)
                 throw new InvalidDataException("A decimal result changed its digits, input kind or selected outcome.");
             foreach (string payload in new[] { "79228162514264337593543950336", "79228162514264337593543950335.0", "0e-250", "1e-29" })

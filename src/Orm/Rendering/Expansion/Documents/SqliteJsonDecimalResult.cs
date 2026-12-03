@@ -60,9 +60,12 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
             """);
     }
 
-    // NUMERIC's original display scale is part of the PostgreSQL CLR reader's
-    // range check. Preserve out-of-range numeric text so the SQLite codec
-    // rejects it on Read, after SQL/JSON has selected a valid numeric result.
+    // NUMERIC stores groups of four decimal digits and an independent display
+    // scale. Npgsql permits trailing zeros on short magnitudes. Its eighth
+    // group requires a 96-bit scaled coefficient and no extra display zeros
+    // beyond the stored group. Keep rejected numerics for the codec's Read.
+    // The offset 32 is divisible by four and makes both integer divisions
+    // nonnegative for every scale accepted by the decimal reader (at most 28).
     private static void WriteUnbounded(bool query, ISqlWriter writer) => writer.Write($$"""
         CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? 1 : 0)}}
           WHEN json_type(j) NOT IN ('integer','real') THEN 1 ELSE
@@ -72,11 +75,16 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
               SELECT negative,whole,tail,ltrim(whole||tail,'0') FROM split
             ), result(negative,whole,tail,coefficient,digits,point) AS (
               SELECT negative,whole,tail,coefficient,rtrim(coefficient,'0'),length(coefficient)-length(tail) FROM wire
+            ), physical AS (
+              SELECT *, (point+31)/4 - (point-length(digits)+32)/4+1 AS groups,
+                ((point-length(digits)+32)/4*4-32)+length(tail) AS scale_difference FROM result
             )
-            SELECT CASE WHEN length(tail)<=28 AND (length(coefficient)<29 OR
-                length(coefficient)=29 AND coefficient COLLATE BINARY<='79228162514264337593543950335')
+            SELECT CASE WHEN length(tail)<=28 AND (coefficient='' OR
+                groups<8 AND (length(whole)<29 OR length(whole)=29 AND whole COLLATE BINARY<='79228162514264337593543950335') OR
+                groups=8 AND scale_difference<=0 AND (length(coefficient)<29 OR
+                  length(coefficient)=29 AND coefficient COLLATE BINARY<='79228162514264337593543950335'))
               THEN {{CanonicalValue}} ELSE CASE WHEN negative AND digits<>'' THEN '-' ELSE '' END||
-                whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END END FROM result),1) END
+                whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END END FROM physical),1) END
         """);
 
     private const string CanonicalValue = """

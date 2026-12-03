@@ -54,6 +54,14 @@ internal static partial class Program
         Check(await Sql.Select(Sql.JsonQuery(Sql.Value(Sql.Json("79228162514264337593543950335")), Sql.Literal("$"))
             .Returning(SqlTypes.Decimal)).SingleAsync(session) == decimal.MaxValue);
 
+        foreach (var (number, expected) in new[] {
+            ("7922816251426433759354395100.0", 7922816251426433759354395100m),
+            ("-7922.8162514264337593544011590", -7922.816251426433759354401159m) })
+        {
+            var payload = Sql.Value(Sql.Json("{\"n\":" + number + "}"));
+            Check(await Sql.Select(Sql.JsonQuery(payload, path).Returning(SqlTypes.Decimal)).SingleAsync(session) == expected);
+        }
+
         await using var wires = connection.CreateCommand();
         wires.CommandText = """
             SELECT 7::int2,7::int4,7::int8,(-129)::int8,128::int8,(-1)::int2,
