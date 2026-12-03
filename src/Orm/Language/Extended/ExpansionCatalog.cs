@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "e95b3c464d3788cd9ddacb9944ec7e5a2db52a53e0f03e21be2a17110d8bf5fa";
+    internal const string Hash = "49b7b51ef02b2527aea17c493912c979e0f54141470161a3c42a38cfbf3cffce";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -14080,6 +14080,14 @@ internal static class ExpansionCatalog
             [], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.specification-model.get-windows", "window.specification-model.get-windows", SqlCapabilityState.Native,
             [], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.json-query", "sqlite.json-query.required-result", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "sqlite.json-value.required-result", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "sqlite.json-query.required-result", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "sqlite.json-value.required-result", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
     ];
 
     private static bool IsMySql(SqlProfile profile) =>

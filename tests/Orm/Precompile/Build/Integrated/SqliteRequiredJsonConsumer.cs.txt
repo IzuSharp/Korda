@@ -1,0 +1,50 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SqliteRequiredJsonConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        var time = new TimeOnly(1, 2, 3, 456, 789);
+        foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
+            if (read(session, time) != new TimeOnly(1, 2, 3, 457))
+                throw new InvalidDataException("The required time projection lost millisecond rounding.");
+        var one = Sql.Json("""{"n":7}""");
+        var empty = Sql.Json("{}");
+        var itemNull = Sql.Json("""{"n":null}""");
+        var array = Sql.Json("""{"n":[1,2]}""");
+        foreach (var method in new Func<OrmSession, JsonText?, int>[] { SqliteRequiredJsonQueries.Value, OrdinarySqliteRequiredJsonQueries.Value })
+            CheckInteger((s, d) => method(s, d));
+        foreach (var method in new Func<OrmSession, JsonText?, long>[] { SqliteRequiredJsonQueries.Query, OrdinarySqliteRequiredJsonQueries.Query })
+            CheckInteger(method);
+        void CheckInteger(Func<OrmSession, JsonText?, long> read)
+        {
+            if (read(session, one) != 7) throw new InvalidDataException("The required integer result lost its value.");
+            foreach (var input in new JsonText?[] { empty, itemNull, array, null })
+                Missing(() => read(session, input));
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, short>[] { SqliteRequiredJsonQueries.Default, OrdinarySqliteRequiredJsonQueries.Default })
+        {
+            if (read(session, one) != 7 || read(session, empty) != 13 || read(session, array) != -7)
+                throw new InvalidDataException("The staged required integer selected the wrong branch.");
+            Missing(() => read(session, null));
+            Missing(() => read(session, itemNull));
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, JsonText>[] { SqliteRequiredJsonQueries.Token, OrdinarySqliteRequiredJsonQueries.Token })
+        {
+            foreach (var (source, expected) in new[] { (one, "7"), (itemNull, "null"), (array, "[1,2]") })
+                if (System.Text.Encoding.UTF8.GetString(read(session, source).Utf8.Span) != expected)
+                    throw new InvalidDataException("The required JSON result changed its token.");
+            Missing(() => read(session, null));
+            Missing(() => read(session, empty));
+        }
+    }
+
+    private static void Missing(Action read)
+    {
+        try { read(); }
+        catch (KordaOrmException error) when (error.Code == "KORM-MAP-003" && error.Operation == "Read") { return; }
+        throw new InvalidDataException("SQL NULL must fail while reading the required projection.");
+    }
+}
