@@ -78,6 +78,17 @@ def verify_packet(client, directory, family, env=None):
                 commands.append('EXECUTE q USING ' + args)
                 wanted = b'\xff\x02' if decoded is None else b'z' * before + decoded + b'q' * after
                 expected.append((boundary, distance, text, hashlib.sha256(wanted).hexdigest()))
+    for prefix, pair, count, tail, decoded in [
+            ('x', 'aB', 29000, '12', b'\xab' * 29000 + b'\x12'),
+            ('x', 'aB ', 18500, '12', b'\xab' * 18500 + b'\x12'),
+            ('x', 'aB ', 18500, '1 2', None), ('x', 'aB', 26500, '\rZ', None),
+            ('X', 'ff', 28000, '', None), ('x', 'aB\t', 12000, '12\r\n', b'\xab' * 12000 + b'\x12'),
+            ('x', ' aB', 18000, '3', None)]:
+        unit = "CONVERT(X'" + pair.encode().hex() + "' USING utf8mb4)"
+        end = "CONVERT(X'" + tail.encode().hex() + "' USING utf8mb4)"
+        commands.append(f"SET @doc=JSON_OBJECT('v',CONCAT(CHAR(92),'{prefix}',REPEAT({unit},{count}),{end}))")
+        commands.append('EXECUTE q USING ' + args)
+        expected.append((prefix, count, tail, hashlib.sha256(b'\xff\x02' if decoded is None else decoded).hexdigest()))
     result = subprocess.run([*client, '--batch', '--raw', '--skip-column-names'], env=env, text=True, capture_output=True,
                             input=';\n'.join(commands) + ';\n')
     assert result.returncode == 0, (family, result.stderr[-1300:])
