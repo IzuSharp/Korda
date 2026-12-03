@@ -47,8 +47,12 @@ internal static class SqliteJsonPathWriter
             !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps));
         if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
+        // JSON_QUERY converts the serialized item. A selected JSON string still
+        // has its quotes, including "NaN". Only a JSON number reaches the binary converter.
         bool storedFloat = floating && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
-            && (SqliteJsonFloatingResult.EndsInNumber(steps) || query && steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r'));
+            && (query || SqliteJsonFloatingResult.EndsInNumber(steps));
+        bool filteredQueryFloat = storedFloat && query && !SqliteJsonFloatingResult.EndsInNumber(steps) &&
+            steps.Any(step => step.Kind is not ('.' or '[' or '*' or 'o' or 'r'));
         if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
             throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
@@ -68,13 +72,15 @@ internal static class SqliteJsonPathWriter
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (requiredResult || utcResult || narrowInteger || bigInteger || decimalResult is not null || query && scalarWire ||
+        if (requiredResult || utcResult || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || query && scalarWire ||
             emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
             if (query && width.HasValue) RequireResult("serialized-bounded-text", "document.sqlite.json1-serialized-result");
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
+            if (filteredQueryFloat) RequireResult(single ? "stored-filter-or-method.float32" : "stored-filter-or-method.float64",
+                single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (decimalResult is not null)
             {
                 string shape = decimalResult.Precision.HasValue ? "bounded-decimal" : "unbounded-decimal";

@@ -737,3 +737,30 @@ def verify_narrow_oracle(directory, run):
             for doc, expected in zip(documents, pg, strict=True):
                 results = [db.execute(sql, (doc, 2, 3)).fetchone()[0] for sql in (value, query)]
                 assert results == expected, (kind, doc, results, expected)
+
+
+def verify_floating_query_paths(directory, run):
+    import struct
+
+    documents = [None, "{}", '{"v":null}', '{"v":true}', '{"v":"NaN"}', '{"v":"12"}',
+                 '{"v":"false"}', '{"v":[]}', '{"v":[1,2]}', '{"v":{}}',
+                 '{"v":9.75527957177886534878744040434e23}', '{"v":1.0000000596046447753906250000000000001}',
+                 '{"v":1e309}', '{"v":1e-324}', '{"v":[0,1.25]}', '{"v":[1.25,2.5]}',
+                 '{"rows":[{"keep":true,"v":3.5},{"keep":false,"v":"bad"}]}',
+                 '{"rows":[{"keep":true,"v":"NaN"}]}', '{"rows":[{"keep":false,"v":23}]}']
+    inputs = json.dumps(documents).replace("'", "''")
+    paths = {"item": "$.v ? (@ != null)", "member": "$.rows[*] ? (@.keep == true).v",
+             "strict": "strict $.v[*] ? (@ > 0)", "type": "$.v.type()", "string": "$.v.string()",
+             "boolean": "$.v.boolean()", "regex": '$.v ? (@ like_regex "nan" flag "i")'}
+    with sqlite3.connect(":memory:") as db:
+        for label, path in paths.items():
+            for target, name, sender, fmt in (("real", "float32", "float4send", ">f"),
+                                              ("double precision", "float64", "float8send", ">d")):
+                reference = run(f"""SELECT coalesce(encode({sender}(JSON_QUERY(d::jsonb,'{path}' RETURNING {target}
+                    DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex'),'null')
+                    FROM jsonb_array_elements_text('{inputs}'::jsonb) WITH ORDINALITY source(d,i) ORDER BY i""").splitlines()
+                sql = (directory / f"sqlite-path-float-path-{label}-{name}.sql").read_text()
+                for doc, expected in zip(documents, reference, strict=True):
+                    value = db.execute(sql, (doc, 19.0, -17.0)).fetchone()[0]
+                    bits = "null" if value is None else struct.pack(fmt, value).hex()
+                    assert bits == expected, (path, name, doc, bits, expected)

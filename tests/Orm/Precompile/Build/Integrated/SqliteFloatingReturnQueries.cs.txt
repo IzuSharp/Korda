@@ -20,6 +20,21 @@ internal static class SqliteFloatingReturnQueries
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n"))
             .Returning(SqlTypes.NullableFloat32).NullOnError()).Single(session);
 
+    internal static double? FilteredMember(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.rows[*] ? (@.keep == true).v"))
+            .Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
+            .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64))).Single(session);
+
+    internal static float? PositiveItem(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("strict $.n[*] ? (@ > 0)"))
+            .Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))
+            .DefaultOnError(Sql.Literal((float?)-17, SqlTypes.NullableFloat32))).Single(session);
+
+    internal static double? ItemType(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.type()"))
+            .Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
+            .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64))).Single(session);
+
     internal static float? IntegerSingle(OrmSession session, long? number) =>
         Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).NullOnNull(), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableFloat32)).Single(session);
