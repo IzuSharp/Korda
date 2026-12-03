@@ -28,6 +28,7 @@ internal sealed partial class StructuralSqlOperand
         Field<ushort?> f => Select(f, second),
         Field<uint> f => Select(f, second),
         Field<uint?> f => Select(f, second),
+        Field<ulong> f => Select(f, second),
         Field<ulong?> f => Select(f, second),
         Field<int> f => Select(f, second),
         Field<short> f => Select(f, second),

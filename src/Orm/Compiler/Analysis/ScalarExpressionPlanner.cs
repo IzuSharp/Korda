@@ -847,13 +847,22 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             KnownDescriptor(model, descriptor, type.DescriptorMember(type.InferredDescriptor));
         var scalarDescriptor = nullableReference ? type.InferredDescriptor : witness?.Descriptor;
         var facets = ImmutableArray.CreateBuilder<MethodBinding>();
-        if (RetainsCaptureTypeAtSource && binding.OperationId == "atom.a02.value" && type.Carrier == SpecialType.System_String &&
-            descriptor is IInvocationOperation { TargetMethod.Name: nameof(DataTypeOperations.Length) } length &&
-            length.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is { } source &&
-            (KnownDescriptor(model, source, nameof(SqlTypes.Text)) || KnownDescriptor(model, source, nameof(SqlTypes.NullableText))))
+        if (RetainsCaptureTypeAtSource && binding.OperationId == "atom.a02.value" && descriptor is IInvocationOperation facet &&
+            facet.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is { } source)
         {
-            scalarDescriptor = TypeInspectionLiteral.Descriptor(length, matcher, facets, out var diagnostic);
-            if (diagnostic is not null) return Reject(length, diagnostic, "The captured text length must be valid.");
+            bool fixedFacet = (type.Carrier, facet.TargetMethod.Name, facet.Arguments.Length) switch
+            {
+                (SpecialType.System_String, nameof(DataTypeOperations.Length), 2) =>
+                    KnownDescriptor(model, source, nameof(SqlTypes.Text)) || KnownDescriptor(model, source, nameof(SqlTypes.NullableText)),
+                (SpecialType.System_Decimal, nameof(DataTypeOperations.Precision), 3) =>
+                    KnownDescriptor(model, source, type.Member),
+                _ => false
+            };
+            if (fixedFacet)
+            {
+                scalarDescriptor = TypeInspectionLiteral.Descriptor(facet, matcher, facets, out var diagnostic);
+                if (diagnostic is not null) return Reject(facet, diagnostic, "The captured SQL type facets must be valid.");
+            }
         }
         var leaf = ScalarLeaf(call, binding, parentGroup, type, scalarDescriptor);
         return leaf is null ? null : leaf with { AtomWitness = witness, ExplicitNullableReference = nullableReference,
