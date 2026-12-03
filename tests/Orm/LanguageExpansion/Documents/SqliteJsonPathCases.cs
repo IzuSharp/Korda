@@ -404,9 +404,9 @@ internal static class SqliteJsonPathCases
             var projected = Sql.JsonQuery(doc, Sql.Literal(expression, SqlTypes.Text));
             var emptySingle = Sql.Value(Sql.Param("empty_single", SqlTypes.NullableFloat32));
             var emptyDouble = Sql.Value(Sql.Param("empty_double", SqlTypes.NullableFloat64));
-            Emit("float-path-" + label + "-float32", projected.Returning(SqlTypes.NullableFloat32)
+            Emit("independent-float-path-" + label + "-float32", projected.Returning(SqlTypes.NullableFloat32)
                 .DefaultOnEmpty(emptySingle).DefaultOnError(singleFallback), doc, emptySingle, singleFallback);
-            Emit("float-path-" + label + "-float64", projected.Returning(SqlTypes.NullableFloat64)
+            Emit("independent-float-path-" + label + "-float64", projected.Returning(SqlTypes.NullableFloat64)
                 .DefaultOnEmpty(emptyDouble).DefaultOnError(fallbackReal), doc, emptyDouble, fallbackReal);
         }
         Reject(Sql.JsonValue(doc, Sql.Literal("$.v.string()")).Returning(SqlTypes.NullableFloat64), "floating-domain");

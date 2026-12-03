@@ -759,7 +759,7 @@ def verify_floating_query_paths(directory, run):
                 reference = run(f"""SELECT coalesce(encode({sender}(JSON_QUERY(d::jsonb,'{path}' RETURNING {target}
                     DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex'),'null')
                     FROM jsonb_array_elements_text('{inputs}'::jsonb) WITH ORDINALITY source(d,i) ORDER BY i""").splitlines()
-                sql = (directory / f"sqlite-path-float-path-{label}-{name}.sql").read_text()
+                sql = (directory / f"sqlite-path-independent-float-path-{label}-{name}.sql").read_text()
                 for doc, expected in zip(documents, reference, strict=True):
                     value = db.execute(sql, (doc, 19.0, -17.0)).fetchone()[0]
                     bits = "null" if value is None else struct.pack(fmt, value).hex()
