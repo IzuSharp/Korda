@@ -43,8 +43,9 @@ internal static class SqliteJsonPathWriter
             throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
         if (bigInteger && (dynamicPath || !SqliteJsonIntegerWriter.FitsSqliteInteger(document, steps)))
             throw Reject("integer-domain", "The SQLite arbitrary integer codec requires an input proven to fit its signed 64-bit storage.");
-        if (decimalResult is not null && !query && (dynamicPath ||
-            !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps)))
+        bool decimalStrings = decimalResult is not null && !query && (dynamicPath ||
+            !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps));
+        if (decimalStrings && decimalResult!.Precision is null)
             throw Reject("decimal-domain", "SQLite needs a proven numeric input to preserve decimal width and unsupported numeric strings.");
         if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
@@ -79,7 +80,7 @@ internal static class SqliteJsonPathWriter
             if (decimalResult is not null)
             {
                 string shape = decimalResult.Precision.HasValue ? "bounded-decimal" : "unbounded-decimal";
-                RequireResult(query ? shape : "numeric-" + shape, decimalResult.Precision.HasValue ?
+                RequireResult(query ? shape : (decimalStrings ? "scalar-" : "numeric-") + shape, decimalResult.Precision.HasValue ?
                     "document.sqlite.json1-bounded-decimal" : "document.sqlite.json1-unbounded-decimal");
             }
             if (bigInteger) RequireResult("bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
@@ -145,7 +146,7 @@ internal static class SqliteJsonPathWriter
         else if (temporal is not null) temporal.WriteValue(query, writer);
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
-        else if (decimalResult is not null) decimalResult.Write(query, writer);
+        else if (decimalResult is not null) decimalResult.Write(query, decimalStrings, writer);
         else if (floating)
         {
             string number = single ? SqliteJsonFloatingNumber.Single :

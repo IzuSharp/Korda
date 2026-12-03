@@ -80,6 +80,21 @@ internal static class SqliteRequiredJsonConsumer
         foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.IntegralPrecision, OrdinarySqliteRequiredJsonQueries.IntegralPrecision })
             if (read(session, Sql.Json("""{"n":-1.5}""")) != 2m || read(session, Sql.Json("""{"n":999.5}""")) is not null)
                 throw new InvalidDataException("A precision-only decimal did not use scale zero.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.ScalarDecimal, OrdinarySqliteRequiredJsonQueries.ScalarDecimal })
+        {
+            if (read(session, Sql.Json("""{"n":"-.125e+1"}""")) != -1.25m ||
+                read(session, Sql.Json("""{"n":" +0X_2a "}""")) != 42m ||
+                read(session, Sql.Json("""{"n":"0b_10_1"}""")) != 5m ||
+                read(session, Sql.Json("""{"n":"9_999.995"}""")) != -7m ||
+                read(session, Sql.Json("""{"n":"Infinity"}""")) != -7m ||
+                read(session, Sql.Json("""{"n":"1e1073741824"}""")) != -7m ||
+                read(session, Sql.Json("""{"n":null}""")) is not null ||
+                read(session, Sql.Json("{}")) is not null)
+                throw new InvalidDataException("A stored numeric string selected a different value or outcome.");
+            try { read(session, Sql.Json("""{"n":"NaN"}""")); }
+            catch (KordaOrmException e) when (e.Code == "KORM-TYPE-005" && e.Operation == "Read") { continue; }
+            throw new InvalidDataException("The selected SQL NUMERIC NaN did not reach the decimal reader.");
+        }
         var time = new TimeOnly(1, 2, 3, 456, 789);
         foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
             if (read(session, time) != new TimeOnly(1, 2, 3, 457))

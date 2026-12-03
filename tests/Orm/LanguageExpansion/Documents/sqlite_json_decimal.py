@@ -52,6 +52,25 @@ def verify(directory, run):
             error = "-1E-28" if scale == precision else "-1"
             db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", ((d, fallback, error) for d in inputs))
             values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i,d in enumerate(inputs))
+            # A bounded NUMERIC typmod accepts SQL lexical forms beyond JSON numbers.
+            # A valid NaN reaches the CLR reader, while infinity selects ON ERROR.
+            strings = ["+.25e-2", "1.e+3", " -1_2.3_45 ", "0b_101_0", "-0o7_1", "0X_f_f", ".5e+0_1",
+                       "0x" + "0" * 120 + "f", hex(10**28 - 1), hex(10**28), oct(10**28 - 1), bin(10**28),
+                       "NaN", "+NaN", "-INF", "+Infinity", "1e-16384", "1e-1073741823", "1e-1073741824",
+                       "1e1073741824", "0e1073741823", "1__0", "1._2", "1e_2", "0x_", "0b_2", "1.2.0", "1e+", "", "１２"]
+            stored = inputs + [json.dumps({"n": word}) for word in strings]
+            db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, fallback, error) for doc in stored[len(inputs):]])
+            raw = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(stored))
+            sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-scalar.sql").read_text()
+            expected = json.loads(run(f"""SELECT json_agg((JSON_VALUE(d::json,'$.n' RETURNING numeric({precision},{scale})
+                DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text ORDER BY i)
+                FROM (VALUES {raw}) input(i,d)"""))
+            for doc, (value,), reference in zip(stored, db.execute(sql + " ORDER BY rowid"), expected, strict=True):
+                if reference in (None, "NaN"):
+                    assert value == reference, (doc, value, reference)
+                else:
+                    assert isinstance(value, str) and Decimal(value) == Decimal(reference), (doc, value, reference)
+            db.execute("DELETE FROM decimal_inputs WHERE rowid>?", (len(inputs),))
             for label, wrapper in (("value", ""), ("wrapped", "WITH UNCONDITIONAL WRAPPER")):
                 sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-{label}.sql").read_text()
                 expected = json.loads(run(f"""SELECT json_agg((JSON_QUERY(d::json, '$.n' RETURNING numeric({precision},{scale})

@@ -18,7 +18,7 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
     // Keep JSON numbers in decimal digits so SQLite REAL never chooses a
     // rounding side. JSON_QUERY coerces the serialized token, including null.
     // A proven numeric JSON_VALUE preserves an SQL NULL for a selected null.
-    internal void Write(bool query, ISqlWriter writer)
+    internal void Write(bool query, bool includeStrings, ISqlWriter writer)
     {
         if (Precision is not int limit)
         {
@@ -27,18 +27,24 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
         }
         string precision = limit.ToString(System.Globalization.CultureInfo.InvariantCulture);
         string scale = Scale.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        // NaN is a valid SQL NUMERIC even with a typmod. Return its wire text so
+        // the decimal reader owns that failure. Infinities exceed a finite typmod.
+        string kinds = includeStrings ? "'integer','real','text'" : "'integer','real'";
+        string special = includeStrings ? "WHEN json_type(j)='text' AND instr(j ->> '$',char(0))=0 AND lower(trim(j ->> '$',char(9,10,11,12,13,32)))='nan' THEN 'NaN'" : "";
+        string input = includeStrings ? SqliteJsonDecimalString.FiniteInput : "item_input(j) AS (SELECT j)";
+        string minimumExponent = includeStrings ? "CASE WHEN json_type(j)='text' THEN -1073741823 ELSE fraction-16383 END" : "fraction-16383";
         writer.Write($$"""
             CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? 1 : 0)}}
-            WHEN json_type(j) NOT IN ('integer','real') THEN 1 ELSE
-            coalesce((WITH item_input(j) AS (SELECT j),
+            {{special}} WHEN json_type(j) NOT IN ({{kinds}}) THEN 1 ELSE
+            coalesce((WITH RECURSIVE {{input}},
               {{SqliteJsonIntegerWriter.DecimalInput("item_input")}},
               position(negative,digits,cut) AS (
                 SELECT negative,coefficient,length(coefficient)+exponent-fraction+{{scale}} FROM decimal_parts
-                WHERE exponent BETWEEN fraction-16383 AND 1073741823 AND
+                WHERE exponent BETWEEN {{minimumExponent}} AND 1073741823 AND
                   (coefficient='' OR length(coefficient)+exponent-fraction<={{precision}}-{{scale}})
               ), kept(negative,magnitude,carry) AS (
                 SELECT negative,CASE WHEN digits='' OR cut<=0 THEN '' ELSE substr(digits,1,cut)||
-                    replace(hex(zeroblob(max(0,cut-length(digits)))),'00','0') END,
+                    replace(hex(zeroblob(max(0,min({{precision}},cut-length(digits))))),'00','0') END,
                   cut>=0 AND substr(digits,cut+1,1)>='5' FROM position
               ), rounded(negative,magnitude) AS (
                 SELECT negative,CASE WHEN NOT carry THEN magnitude ELSE

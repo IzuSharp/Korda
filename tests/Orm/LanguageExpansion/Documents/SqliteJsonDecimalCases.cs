@@ -16,6 +16,9 @@ internal static class SqliteJsonDecimalCases
             var empty = rows.Column("e", type);
             var error = rows.Column("r", type);
             var value = query.Returning(type);
+            var stored = Sql.JsonValue(document, path).Returning(type).DefaultOnEmpty(empty).DefaultOnError(error);
+            File.WriteAllText(Path.Combine(directory, $"sqlite-json-decimal-{precision}-{scale}-scalar.sql"),
+                "SELECT " + writer.Render(stored.Node) + " FROM decimal_inputs");
             foreach (var method in new[] { "size", "abs", "floor", "ceiling", "integer", "bigint" })
             {
                 var numeric = Sql.JsonValue(document, Sql.Literal("$.n." + method + "()")).Returning(type)
@@ -51,7 +54,6 @@ internal static class SqliteJsonDecimalCases
             "SELECT " + writer.Render(precisionOnly.Node) + " FROM decimal_inputs");
         Reject(query.Returning(SqlTypes.NullableDecimal.Precision(29, 2)), "returning");
         Reject(Sql.JsonValue(document, path).Returning(SqlTypes.NullableDecimal), "decimal-domain");
-        Reject(Sql.JsonValue(document, path).Returning(SqlTypes.NullableDecimal.Precision(6, 2)), "decimal-domain");
 
         void Reject<T>(Field<T> field, string reason)
         {
