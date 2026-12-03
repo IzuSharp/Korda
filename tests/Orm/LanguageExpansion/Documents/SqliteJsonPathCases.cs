@@ -399,7 +399,7 @@ internal static class SqliteJsonPathCases
         foreach (var (label, expression) in new[] {
             ("item", "$.v ? (@ != null)"), ("member", "$.rows[*] ? (@.keep == true).v"),
             ("strict", "strict $.v[*] ? (@ > 0)"), ("type", "$.v.type()"),
-            ("string", "$.v.string()"), ("boolean", "$.v.boolean()"), ("regex", "$.v ? (@ like_regex \"nan\" flag \"i\")") })
+            ("string", "$.v.string()"), ("boolean", "$.v.boolean()"), ("regex", "$.v ? (@ like_regex \"^NaN$\")") })
         {
             var projected = Sql.JsonQuery(doc, Sql.Literal(expression, SqlTypes.Text));
             var emptySingle = Sql.Value(Sql.Param("empty_single", SqlTypes.NullableFloat32));

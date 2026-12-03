@@ -751,7 +751,7 @@ def verify_floating_query_paths(directory, run):
     inputs = json.dumps(documents).replace("'", "''")
     paths = {"item": "$.v ? (@ != null)", "member": "$.rows[*] ? (@.keep == true).v",
              "strict": "strict $.v[*] ? (@ > 0)", "type": "$.v.type()", "string": "$.v.string()",
-             "boolean": "$.v.boolean()", "regex": '$.v ? (@ like_regex "nan" flag "i")'}
+             "boolean": "$.v.boolean()", "regex": '$.v ? (@ like_regex "^NaN$")'}
     with sqlite3.connect(":memory:") as db:
         for label, path in paths.items():
             for target, name, sender, fmt in (("real", "float32", "float4send", ">f"),
