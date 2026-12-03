@@ -21,7 +21,7 @@ internal static class JsonRequiredNumberTests
             where T : struct, IEquatable<T>
         {
             var path = Sql.Literal("$.n");
-            Field<T> Field(JsonText? doc) => Sql.JsonValue(Sql.Value(doc, Sql.NullableJsonType), path).Returning(type);
+            Field<T> Field(JsonText? doc) => Sql.JsonValue(Sql.Value(doc, Sql.GetDataType<JsonText?>()), path).Returning(type);
             static JsonText Number(string text) => JsonText.Parse("{\"n\":" + text + "}");
 
             foreach (var doc in new JsonText?[] { null, Number("null"), JsonText.Parse("{}"), Number(overflow) })

@@ -1,0 +1,40 @@
+using Korda.Orm; using Korda.Orm.Execution;
+internal static class RequiredChecks
+{
+    internal static void Run(OrmSession session, DatabaseFamily family)
+    {
+        // Numeric result cases
+        void Check<T>(string name, string good, T expected, string overflow, T absent, T bad,
+            params Func<OrmSession,Func<JsonText?>,Func<T>,Func<T>,T>[] methods) where T:struct,IEquatable<T>
+        {
+            foreach(var method in methods)
+            {
+                foreach(var sample in new (string Label,JsonText? Doc,T? Value)[] {
+                    ("value",Number(good),expected), ("empty",JsonText.Parse("{}"),absent),("range-error",Number(overflow),bad),
+                    ("non-number",Number("[]"),bad),("json-null",Number("null"),null),("sql-null",null,null) })
+                {
+                    string effects=""; string observed;
+                    try
+                    {
+                        T result=method(session,()=>{effects+="D";return sample.Doc;},()=>{effects+="E";return absent;},()=>{effects+="R";return bad;});
+                        if(sample.Value is not { } value || !value.Equals(result)) throw new Exception($"{name}/{sample.Label}: {result} expected {sample.Value}");
+                        observed="value";
+                    }
+                    catch(KordaOrmException e) when(sample.Value is null && e.Code=="KORM-MAP-003" && e.Operation=="Read") { observed="KORM-MAP-003/Read"; }
+                    if(effects!="DER") throw new Exception($"{name}/{sample.Label} effects {effects}");
+                    Console.WriteLine($"checked-number\t{family}\t{name}\t{sample.Label}\t{observed}\t{effects}");
+                }
+                foreach(string throwing in new[]{"D","E","R"})
+                {
+                    string effects="";
+                    TVal Act<TVal>(string ch,TVal value) { effects+=ch; if(ch==throwing) throw new ApplicationException(ch); return value; }
+                    try { _=method(session,()=>Act("D",(JsonText?)Number(good)),()=>Act("E",absent),()=>Act("R",bad)); }
+                    catch(ApplicationException e) when(e.Message==throwing && effects==("DER"[..("DER".IndexOf(throwing,StringComparison.Ordinal)+1)]))
+                    { Console.WriteLine($"checked-number-throw\t{family}\t{name}\t{throwing}\t{effects}"); continue; }
+                    throw new Exception($"Unexpected throw trace {name} {effects}");
+                }
+            }
+            static JsonText Number(string n) => JsonText.Parse("{\"n\":"+n+"}");
+        }
+    }
+}
