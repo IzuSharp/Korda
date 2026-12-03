@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "e83ceabd09d71324c2735d71e92b53b76cf7c29b19aae30c0c75ddac5c4ab249";
+    internal const string Hash = "215c85107fc62cc7be37a8ef116a53fd8731539d7da836b5069492944306f4d7";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -8880,6 +8880,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-bound-member-index", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.bounded-decimal", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-bounded-decimal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-query", "sqlite.json-query.bounded-decimal-integer", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.integer-domain"], "document.sqlite.json1-integer-carrier", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.checked-int8", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.checked-uint16", SqlCapabilityState.Emulated,
@@ -8986,6 +8988,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-lax-array-subscripts", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.bound-member-index.nullable-text", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-bound-member-index", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "sqlite.json-value.bounded-decimal-integer", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.integer-domain"], "document.sqlite.json1-integer-carrier", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.checked-int8", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.checked-uint16", SqlCapabilityState.Emulated,
@@ -8996,6 +9000,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.column-member-index.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-column-member-index", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "sqlite.json-value.numeric-bounded-decimal", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.decimal-domain"], "document.sqlite.json1-bounded-decimal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.numeric-item-result.nullable-float32", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-serialized-number-to-binary32", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.numeric-item-result.nullable-float64", SqlCapabilityState.Emulated,
@@ -9454,6 +9460,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-bound-member-index", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.bounded-decimal", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-bounded-decimal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "sqlite.json-query.bounded-decimal-integer", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.integer-domain"], "document.sqlite.json1-integer-carrier", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.checked-int8", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.checked-uint16", SqlCapabilityState.Emulated,
@@ -9552,6 +9560,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-lax-array-subscripts", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.bound-member-index.nullable-text", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-bound-member-index", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "sqlite.json-value.bounded-decimal-integer", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.integer-domain"], "document.sqlite.json1-integer-carrier", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.checked-int8", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.checked-uint16", SqlCapabilityState.Emulated,
@@ -9562,6 +9572,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.column-member-index.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-column-member-index", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "sqlite.json-value.numeric-bounded-decimal", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.decimal-domain"], "document.sqlite.json1-bounded-decimal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.numeric-item-result.nullable-float32", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-serialized-number-to-binary32", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.numeric-item-result.nullable-float64", SqlCapabilityState.Emulated,

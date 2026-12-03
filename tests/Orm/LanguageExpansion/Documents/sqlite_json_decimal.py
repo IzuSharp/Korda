@@ -12,6 +12,18 @@ def verify(directory, run):
               '"1.2"', '"NaN"', "null", "true", "[]", "{}"]
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+        integer_sources = ['{"n":' + token + '}' for token in
+                           ["-9223372036854775808", "9223372036854775807", "-9223372036854775809",
+                            "9223372036854775808", '"-17"', '"NaN"', "null", "true", "[]", "{}"]] + ["{}", None]
+        db.executemany("INSERT INTO decimal_inputs(d) VALUES(?)", [(d,) for d in integer_sources])
+        values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(integer_sources))
+        for receiver in ("value", "query"):
+            sql = (directory / f"sqlite-json-bounded-bigint-{receiver}.sql").read_text()
+            expected = json.loads(run(f"""SELECT json_agg((JSON_{receiver}(d::json, '$.n.bigint()' RETURNING numeric))::text ORDER BY i)
+                FROM (VALUES {values}) input(i,d)"""))
+            actual = db.execute(sql + " ORDER BY rowid").fetchall()
+            for source, (value,), reference in zip(integer_sources, actual, expected, strict=True):
+                assert value == (int(reference) if reference is not None else None), (receiver, source, value, reference)
         for precision, scale in [(1, 0), (6, 2), (12, 6), (28, 14), (28, 28), (28, 0)]:
             high = "9" * (precision-scale) or "0"
             high += "." + "9" * scale if scale else "."
@@ -33,6 +45,16 @@ def verify(directory, run):
                         assert actual is None, (source, actual, reference)
                     else:
                         assert isinstance(actual, str) and Decimal(actual) == Decimal(reference), (precision, scale, label, source, actual, reference)
+            for method in ("size", "abs", "floor", "ceiling", "integer", "bigint"):
+                sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-{method}.sql").read_text()
+                expected = json.loads(run(f"""SELECT json_agg((JSON_VALUE(d::json, '$.n.{method}()' RETURNING numeric({precision},{scale})
+                    DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text ORDER BY i)
+                    FROM (VALUES {values}) input(i,d)"""))
+                for source, (actual,), reference in zip(inputs, db.execute(sql + " ORDER BY rowid"), expected, strict=True):
+                    if reference is None:
+                        assert actual is None, (method, source, actual, reference)
+                    else:
+                        assert isinstance(actual, str) and Decimal(actual) == Decimal(reference), (method, precision, scale, source, actual, reference)
             strict = (directory / f"sqlite-json-decimal-{precision}-{scale}-strict.sql").read_text()
             db.execute("DELETE FROM decimal_inputs")
             db.execute("INSERT INTO decimal_inputs(d) VALUES (?)", ('{"n":' + high + "5}",))
@@ -42,3 +64,14 @@ def verify(directory, run):
                 assert "malformed JSON" in str(exc), exc
             else:
                 raise AssertionError(("missing overflow", precision, scale))
+
+def verify_local(directory):
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+        db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [
+            ('{"n":-12.345}', "1", "-1"), ('{"n":9999.995}', "1", "-1"), ('{"n":"NaN"}', "1", "-1"),
+            ("{}", "1", "-1"), (None,"1","-1")])
+        query = (directory / "sqlite-json-decimal-6-2-value.sql").read_text()
+        absolute = (directory / "sqlite-json-decimal-6-2-abs.sql").read_text()
+        assert db.execute(query + " ORDER BY rowid").fetchall() == [("-12.35",),("-1",),("-1",),("1",),(None,)]
+        assert db.execute(absolute + " ORDER BY rowid").fetchall() == [("12.35",),("-1",),("-1",),("1",),(None,)]

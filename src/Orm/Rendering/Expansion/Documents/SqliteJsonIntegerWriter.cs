@@ -14,6 +14,14 @@ internal static class SqliteJsonIntegerWriter
         return null;
     }
 
+    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    {
+        if (steps is [.., { Kind: 's' or 'i' or 'l' }]) return true;
+        var item = SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true);
+        return item is not null && SqlSemanticBuilder.RelationalFieldType(item)?.Id.Value is
+            "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64";
+    }
+
     internal static readonly string DecimalParts = DecimalInput(null);
 
     internal static string DecimalInput(string? source) => $$"""

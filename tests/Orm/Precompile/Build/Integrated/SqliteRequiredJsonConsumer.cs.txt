@@ -41,6 +41,20 @@ internal static class SqliteRequiredJsonConsumer
             if (read(session, Sql.Json("""{"n":-1.5e-28}""")) != -0.0000000000000000000000000002m ||
                 read(session, Sql.Json("""{"n":0.00010000}""")) != 0.0001m || read(session, Sql.Json("{}")) is not null)
                 throw new InvalidDataException("The fractional decimal changed its midpoint, scale or null result.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.AbsoluteDecimal, OrdinarySqliteRequiredJsonQueries.AbsoluteDecimal })
+            if (read(session, Sql.Json("""{"n":-12.345}""")) != 12.35m || read(session, Sql.Json("""{"n":"NaN"}""")) != -7m ||
+                read(session, Sql.Json("""{"n":9999.995}""")) != -7m || read(session, null) is not null)
+                throw new InvalidDataException("The numeric path method lost decimal conversion or its selected policy.");
+        foreach (var read in new Func<OrmSession, long, decimal>[] { SqliteRequiredJsonQueries.IntegerDecimal, OrdinarySqliteRequiredJsonQueries.IntegerDecimal })
+            if (read(session, long.MinValue) != long.MinValue || read(session, long.MaxValue) != long.MaxValue)
+                throw new InvalidDataException("The typed integer constructor lost an exact decimal endpoint.");
+        foreach (var read in new Func<OrmSession, long?, System.Numerics.BigInteger?>[] { SqliteRequiredJsonQueries.WideValue, OrdinarySqliteRequiredJsonQueries.WideValue })
+            if (read(session, long.MinValue) != long.MinValue || read(session, long.MaxValue) != long.MaxValue || read(session, null) is not null)
+                throw new InvalidDataException("The wide CLR integer lost a proven SQLite integer value.");
+        foreach (var read in new Func<OrmSession, JsonText?, System.Numerics.BigInteger?>[] { SqliteRequiredJsonQueries.WideQuery, OrdinarySqliteRequiredJsonQueries.WideQuery })
+            if (read(session, Sql.Json("""{"n":9223372036854775807}""")) != long.MaxValue ||
+                read(session, Sql.Json("""{"n":9223372036854775808}""")) is not null || read(session, null) is not null)
+                throw new InvalidDataException("A bounded bigint path lost its value or overflow outcome.");
         var time = new TimeOnly(1, 2, 3, 456, 789);
         foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
             if (read(session, time) != new TimeOnly(1, 2, 3, 457))

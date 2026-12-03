@@ -16,6 +16,13 @@ internal static class SqliteJsonDecimalCases
             var empty = rows.Column("e", type);
             var error = rows.Column("r", type);
             var value = query.Returning(type);
+            foreach (var method in new[] { "size", "abs", "floor", "ceiling", "integer", "bigint" })
+            {
+                var numeric = Sql.JsonValue(document, Sql.Literal("$.n." + method + "()")).Returning(type)
+                    .DefaultOnEmpty(empty).DefaultOnError(error);
+                File.WriteAllText(Path.Combine(directory, $"sqlite-json-decimal-{precision}-{scale}-{method}.sql"),
+                    "SELECT " + writer.Render(numeric.Node) + " FROM decimal_inputs");
+            }
             foreach (var (label, projection) in new[] {
                 ("value", value.DefaultOnEmpty(empty).DefaultOnError(error)),
                 ("wrapped", value.WithUnconditionalWrapper().DefaultOnEmpty(empty).DefaultOnError(error)),
@@ -28,13 +35,23 @@ internal static class SqliteJsonDecimalCases
                     "SELECT " + writer.Render(projection.Node) + " FROM decimal_inputs");
             }
         }
+        var bigPath = Sql.Literal("$.n.bigint()");
+        var wideValue = Sql.JsonValue(document, bigPath).Returning(SqlTypes.NullableDecimalInteger);
+        var wideQuery = Sql.JsonQuery(document, bigPath).Returning(SqlTypes.NullableDecimalInteger);
+        File.WriteAllText(Path.Combine(directory, "sqlite-json-bounded-bigint-value.sql"),
+            "SELECT " + writer.Render(wideValue.Node) + " FROM decimal_inputs");
+        File.WriteAllText(Path.Combine(directory, "sqlite-json-bounded-bigint-query.sql"),
+            "SELECT " + writer.Render(wideQuery.Node) + " FROM decimal_inputs");
         foreach (var unsupported in new[] { query.Returning(SqlTypes.NullableDecimal),
-            query.Returning(SqlTypes.NullableDecimal.Precision(29, 2)),
-            Sql.JsonValue(document, path).Returning(SqlTypes.NullableDecimal.Precision(6, 2)) })
+            query.Returning(SqlTypes.NullableDecimal.Precision(29, 2)) })
         {
             try { writer.Render(unsupported.Node); }
             catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path.returning") { continue; }
             throw new InvalidOperationException("An unproved decimal result reached SQLite.");
         }
+        var opaque = Sql.JsonValue(document, path).Returning(SqlTypes.NullableDecimal.Precision(6, 2));
+        try { writer.Render(opaque.Node); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path.decimal-domain") { return; }
+        throw new InvalidOperationException("An arbitrary JSON_VALUE string reached the numeric decimal coercion.");
     }
 }

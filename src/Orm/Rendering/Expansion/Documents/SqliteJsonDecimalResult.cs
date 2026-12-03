@@ -10,15 +10,16 @@ internal sealed record SqliteJsonDecimalResult(int Precision, int Scale)
                type == SqlTypes.NullableDecimal.Precision(precision, scale).Descriptor ? new(precision, scale) : null;
     }
 
-    // SQL/JSON coerces the serialized item. A quoted string, JSON null and a
-    // container cannot be input to the SQL numeric type. Keep JSON numbers in
-    // decimal digits throughout so SQLite REAL never chooses a rounding side.
-    internal void Write(ISqlWriter writer)
+    // Keep JSON numbers in decimal digits so SQLite REAL never chooses a
+    // rounding side. JSON_QUERY coerces the serialized token, including null.
+    // A proven numeric JSON_VALUE preserves an SQL NULL for a selected null.
+    internal void Write(bool query, ISqlWriter writer)
     {
         string precision = Precision.ToString(System.Globalization.CultureInfo.InvariantCulture);
         string scale = Scale.ToString(System.Globalization.CultureInfo.InvariantCulture);
         writer.Write($$"""
-            CASE WHEN j IS NULL THEN NULL WHEN json_type(j) NOT IN ('integer','real') THEN 1 ELSE
+            CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? 1 : 0)}}
+            WHEN json_type(j) NOT IN ('integer','real') THEN 1 ELSE
             coalesce((WITH item_input(j) AS (SELECT j),
               {{SqliteJsonIntegerWriter.DecimalInput("item_input")}},
               position(negative,digits,cut) AS (

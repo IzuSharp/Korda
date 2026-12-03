@@ -58,6 +58,7 @@ def aggregate_profiles(family, row):
 
 def verify_sqlite(directory):
     sqlite_json_regex.verify_local(directory)
+    sqlite_json_decimal.verify_local(directory)
     sqlite_json_column_paths.verify(directory)
     with sqlite3.connect(":memory:") as db:
         assert db.execute((directory / "Sqlite-inspection.sql").read_text()).fetchone() == (17, 23, "<r/>", 29)
