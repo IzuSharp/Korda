@@ -17,29 +17,24 @@ internal static class SqliteJsonDecimalRadix
           SELECT negative,radix,CAST(digits AS BLOB),stride,multiplier FROM radix_digits JOIN radix_limits USING(radix)
           WHERE length(digits)>CASE radix WHEN 2 THEN 94 WHEN 8 THEN 32 ELSE 24 END AND
             (length(digits)<max_digits OR length(digits)=max_digits AND substr(digits,1,14) COLLATE BINARY<=leading)
-        ), radix_chunks(chunk,pos,unit) AS (
-          SELECT 0,1,0 FROM wide_word UNION ALL
-          SELECT chunk+CASE WHEN pos%stride=length(digits)%stride THEN 1 ELSE 0 END,pos+1,
-            (CASE WHEN pos>1 AND (pos-1)%stride=length(digits)%stride THEN 0 ELSE unit END)*radix
-              +instr('0123456789abcdef',CAST(substr(digits,pos,1) AS TEXT))-1
-          FROM radix_chunks,wide_word WHERE pos<=length(digits)
-        ), chunks(n,v) AS MATERIALIZED (
-          SELECT chunk,unit FROM radix_chunks,wide_word WHERE pos>1 AND (pos-1)%stride=length(digits)%stride
-        ), converted(n,limbs) AS (
-          SELECT 0,CAST('000000000000' AS BLOB) FROM wide_word UNION ALL
-          SELECT converted.n+1,CAST((WITH RECURSIVE addition(i,carry,part) AS (
-            SELECT length(limbs),chunk.v,'' UNION ALL
+        ), converted(negative,radix,digits,stride,multiplier,pos,width,limbs) AS (
+          SELECT negative,radix,digits,stride,multiplier,1,(length(digits)-1)%stride+1,CAST('000000000000' AS BLOB)
+          FROM wide_word UNION ALL
+          SELECT negative,radix,digits,stride,multiplier,pos+width,stride,CAST((WITH RECURSIVE unit(k,val) AS (
+            VALUES (0,0) UNION ALL
+            SELECT k+1,val*radix+instr('0123456789abcdef',CAST(substr(digits,pos+k,1) AS TEXT))-1 FROM unit WHERE k<width
+          ), addition(i,carry,part) AS (
+            SELECT length(limbs),val,'' FROM unit WHERE k=width UNION ALL
             SELECT i-12,(CAST(substr(limbs,i-11,12) AS INTEGER)*multiplier+carry)/1000000000000,
               printf('%012d',(CAST(substr(limbs,i-11,12) AS INTEGER)*multiplier+carry)%1000000000000)
             FROM addition WHERE i>0
           )
-          SELECT CASE WHEN carry>0 THEN printf('%012d',carry) ELSE '' END ||
-            (SELECT group_concat(part,'' ORDER BY i) FROM addition WHERE part<>'')
-          FROM addition WHERE i=0) AS BLOB)
-          FROM converted JOIN chunks chunk ON chunk.n=converted.n+1 CROSS JOIN wide_word
+          SELECT group_concat((CASE WHEN i=0 AND carry>0 THEN printf('%012d',carry) ELSE '' END)||part,'' ORDER BY i)
+          FROM addition WHERE part<>'') AS BLOB)
+          FROM converted WHERE pos<=length(digits)
         ), expanded_radix(value) AS (
           SELECT CASE WHEN negative THEN '-' ELSE '' END || ltrim(CAST(limbs AS TEXT),'0')
-          FROM converted,wide_word ORDER BY n DESC LIMIT 1
+          FROM converted WHERE pos>length(digits)
         )
         """;
 }

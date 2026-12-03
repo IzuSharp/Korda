@@ -94,6 +94,9 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
     private static void WriteUnbounded(bool query, bool includeStrings, ISqlWriter writer)
     {
         string input = includeStrings ? SqliteJsonDecimalString.UnboundedInput : "item_input(j) AS (SELECT j)";
+        // Split the normalized word once even when the path and conversion are
+        // correlated with the current document row.
+        string materialized = includeStrings ? "MATERIALIZED " : "";
         string kinds = includeStrings ? "'integer','real','text'" : "'integer','real'";
         // PostgreSQL NUMERIC admits signed infinities and unsigned NaN. Keep
         // them as successful wire values so the decimal reader owns the failure.
@@ -108,7 +111,7 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
               {{nonfinite}} WHEN json_type(j) NOT IN ({{kinds}}) THEN 1 ELSE
               coalesce((WITH RECURSIVE {{input}},
                 {{SqliteJsonNumericStep.SplitDecimal}},
-                wire(negative,whole,tail,coefficient) AS (
+                wire(negative,whole,tail,coefficient) AS {{materialized}}(
                   SELECT negative,whole,tail,ltrim(whole||tail,'0') FROM split
                 ), result(negative,whole,tail,coefficient,digits,point) AS (
                   SELECT negative,whole,tail,coefficient,rtrim(coefficient,'0'),length(coefficient)-length(tail) FROM wire

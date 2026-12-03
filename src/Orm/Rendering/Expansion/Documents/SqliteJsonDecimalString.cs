@@ -2,9 +2,8 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonDecimalString
 {
-    // NUMERIC(p,s) accepts decimal digits with an optional point/exponent and
-    // signed binary, octal and hex integers. Each supported p is at most 28.
-    // Two base-10^14 limbs hold all significant radix inputs in that range.
+    // Decimal and radix strings share their grammar across NUMERIC types.
+    // Two base-10^14 limbs suffice for every supported finite typmod.
     // Their multiplication and carry stay below the SQLite signed INTEGER limit.
     private static readonly string ParseWord = $$"""
         atom(kind,word) AS (
@@ -55,5 +54,5 @@ internal static class SqliteJsonDecimalString
     internal static readonly string FiniteInput = ParseWord + ", item_input(j) AS (" + ShortInputs + ")";
 
     internal static readonly string UnboundedInput = ParseWord + ", " + SqliteJsonDecimalRadix.Wide +
-        ", item_input(j) AS (" + ShortInputs + " UNION ALL SELECT value FROM expanded_radix)";
+        ", item_input(j) AS MATERIALIZED (" + ShortInputs + " UNION ALL SELECT value FROM expanded_radix)";
 }
