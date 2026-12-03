@@ -31,9 +31,10 @@ internal static class MySqlJsonScalarWire
             return false;
         if (!Fallback(node.OnEmpty) || !Fallback(node.OnError)) return false;
 
+        MySqlJsonOutcomePolicy.Validate(node, writer);
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, () => new KordaOrmException("KORM-DIALECT-001",
             "document.json-table-path.default-scope", "A path fallback needs a visible column or a closed SQL value."));
-        string alias = prefix + "wire";
+        string alias = prefix + "j";
         string v = alias + ".item", found = alias + ".present";
         string kind = "COALESCE(JSON_TYPE(" + v + "),'NULL')";
         string scalar = boolean
@@ -72,7 +73,7 @@ internal static class MySqlJsonScalarWire
                 writer.Visit(outcome.DefaultValue!, 0);
             else if (outcome.Policy == DocumentOnOutcome.Error)
                 writer.Write("(SELECT v FROM JSON_TABLE(JSON_ARRAY(" + found + "), '$' COLUMNS(v LONGTEXT " +
-                    (empty ? "PATH '$.missing' ERROR ON EMPTY" : "PATH '$' ERROR ON ERROR") + ")) AS " + prefix + "bad)");
+                    (empty ? "PATH '$.missing' ERROR ON EMPTY" : "PATH '$' ERROR ON ERROR") + ")) AS " + prefix + "f)");
             else writer.Write("NULL");
         }
     }

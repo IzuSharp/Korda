@@ -16839,13 +16839,15 @@
     {
       "OperationId": "document.error-on-empty",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.input",
+        "document.json-table-path.packet-width"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.path.unverified-return-or-sequence",
+      "LoweringRuleId": "document.mysql-family.path-outcome",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -17370,13 +17372,15 @@
     {
       "OperationId": "document.error-on-error",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.input",
+        "document.json-table-path.packet-width"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.path.unverified-return-or-sequence",
+      "LoweringRuleId": "document.mysql-family.path-outcome",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -20339,13 +20343,15 @@
     {
       "OperationId": "document.null-on-empty",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.input",
+        "document.json-table-path.packet-width"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.path.unverified-return-or-sequence",
+      "LoweringRuleId": "document.mysql-family.path-outcome",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -20870,13 +20876,15 @@
     {
       "OperationId": "document.null-on-error",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.input",
+        "document.json-table-path.packet-width"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.path.unverified-return-or-sequence",
+      "LoweringRuleId": "document.mysql-family.path-outcome",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

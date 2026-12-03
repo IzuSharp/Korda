@@ -16,6 +16,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     private bool staticOnly;
     private ScopeFrame? scope;
     public SqlProfile Profile => profile;
+    internal DialectCapabilitySet Capabilities => capabilities;
     internal string Sql => occurrenceCount <= maximumParameters ? sql.ToString() :
         throw SqlTemplates.ParameterLimit(profile, occurrenceCount, maximumParameters);
     internal ImmutableArray<ParameterOccurrence> Parameters => parameters.ToImmutable();
