@@ -88,9 +88,15 @@ internal static class SqliteJsonPathWriter
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);
         if (dynamicPath || strict || methods.NeedsErrors) writer.Write($"WHEN failed THEN {failure} ");
-        writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : $"WHEN many IS NOT NULL THEN {failure} ELSE ");
+        bool serializeText = query && text;
+        if (wrapsMany && serializeText) writer.Write("WHEN many IS NULL AND j IS NULL THEN NULL ELSE ");
+        else writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : $"WHEN many IS NOT NULL THEN {failure} ELSE ");
         if (query && !typedScalar)
-            writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
+        {
+            string item = node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j";
+            if (serializeText) SqliteJsonQueryText.Write(wrapsMany ? $"coalesce(many,{item})" : item, writer);
+            else writer.Write(item);
+        }
         else if (scalarWire)
         {
             writer.Write("CASE WHEN j IS NULL THEN NULL ELSE ");
