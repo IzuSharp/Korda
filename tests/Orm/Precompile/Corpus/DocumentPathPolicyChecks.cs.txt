@@ -9,16 +9,6 @@ internal static partial class PathPolicyChecks
 {
     private delegate string? Read(Func<JsonText?> document, Func<string> path, Func<OrmSession> session);
     private sealed record PathCase(string Receiver, string Policy, string Source, string Path, Read Compiled, Read Original);
-    private static readonly string?[] Documents = [
-        null, "null", "{}", """{"v":"direct"}""", """{"v":null}""", """{"v":[1,2]}""", "[]", "[1,2]",
-        """{"items":[]}""", """{"items":{"v":"object"}}""", """{"items":[{"v":"a","ok":true}]}""",
-        """{"items":[{"v":null,"ok":true},{"v":"b","ok":false}]}""",
-        """{"items":[{"v":"a","ok":true},{"v":"b","ok":true}]}""", """{"items":[{"v":[1,2],"ok":true}]}""",
-        """{"items":[[{"v":"nested"}]]}""", """{"items":[[{"v":"left"},{"v":"right"}]]}""",
-        """{"items":[[[],{"v":"last"}]]}""", """[{"v":"one"},{"v":"two"}]""",
-        """{"items":[{"ok":false,"v":"wrong"},{"ok":true,"v":"right"}]}""", """{"items":null}""",
-        """{"items":[1]}""", """{"items":[[{"v":null},{"other":2}]]}"""
-    ];
 
     internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family, string record = "policy")
     {
@@ -145,7 +135,8 @@ internal static partial class PathPolicyChecks
             catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["path"])) { }
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             {
-                foreach (var (wildcard, expected) in new[] { ("$.items[0].v[*]", "present"), ("strict $.items[0].v[*]", (string?)null) })
+                foreach (var (wildcard, expected) in new[] { ("$.items[0].v[*]", "present"), ("strict $.items[0].v[*]", (string?)null),
+                    ("$.items[0].v.type()", "string"), ("$.items.type()", "array") })
                 {
                     trace.Clear();
                     selector = wildcard;
@@ -231,6 +222,8 @@ internal static partial class PathPolicyChecks
                     throw new InvalidDataException("A changing escaped member lost its exact key, value or evaluation order.");
             }
             foreach (var (json, path, expected) in new (string, string, string?)[] {
+                ("12345678901234567890123", "$.type()", "number"), ("\"~123\"", "$.type()", "string"),
+                ("[]", "$.TYPE().type( )", "string"), ("null", "$.type()", "null"),
                 ("[3]", "$[*]", "3"), ("[[7],[]]", "strict $[*][*]", "7"),
                 ("[3,4]", "$[*]", null), ("3", "lax $[ * ]", "3"), ("3", "strict $[*]", null),
                 ("""{"a.b":[{"v":"selected"}]}""", """$."a.b"[*].v""", "selected") })
@@ -240,9 +233,9 @@ internal static partial class PathPolicyChecks
                 var observed = read(() => { trace.Add("doc"); return JsonText.Parse(json); }, sameGetter,
                     () => { trace.Add("session"); return session; });
                 if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
-                    throw new InvalidDataException("A changing array wildcard lost an element, cardinality or evaluation order.");
+                    throw new InvalidDataException("A changing selector returned the wrong value or changed the getter order.");
             }
-            foreach (string unsupported in new[] { "$[**]", "$.a ? (@ > 1)", "$.a.type()", "$[-1]", "$[01]",
+            foreach (string unsupported in new[] { "$[**]", "$.a ? (@ > 1)", "$.a.type(1)", "$[-1]", "$[01]",
                 "$[2147483648]", "$.\"unfinished", """$."\u0000" """, """$."\ud800" """, """$."\udc00" """, "$.n\0tail" })
             {
                 trace.Clear();

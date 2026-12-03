@@ -26,13 +26,35 @@ def wildcard_cases():
     ]
 
 
+def type_cases():
+    return [
+        ("null", "$.type()", "null", ["null"]),
+        (None, "$.type()", None, None),
+        ("12345678901234567890123", "$.TyPe()", "number", ["number"]),
+        ('"~123"', "$.type()", "string", ["string"]),
+        ('"7~"', "$.type()", "string", ["string"]),
+        ("true", "$.type()", "boolean", ["boolean"]),
+        ("[]", "lax $.type()", "array", ["array"]),
+        ("{}", "strict $.type()", "object", ["object"]),
+        ('{"type()":3}', '$."type()"', "3", [3]),
+        ('{"type()":[2]}', '$."type()".type()', "array", ["array"]),
+        ("[]", "$.type().type()", "string", ["string"]),
+        ('{"v":[1]}', "$.v.type( )", "array", ["array"]),
+        ('{"v":true}', "$.v. TYPE ()", "boolean", ["boolean"]),
+        ('{}', "$.v.type()", "missing", None),
+        ('{}', "strict $.v.type()", "invalid", None),
+        ('[3,null,[],{},true,"~3"]', "strict $[*].type()", "invalid",
+         ["number", "null", "array", "object", "boolean", "string"]),
+    ]
+
+
 def verify_postgres(psql):
     def text(value):
         if value is None:
             return "NULL"
         return "convert_from(decode('" + value.encode().hex() + "','hex'),'UTF8')"
 
-    cases = wildcard_cases()
+    cases = wildcard_cases() + type_cases()
     source = ",".join(f"({i},{text(doc)}::json,{text(selector)}::jsonpath)"
                       for i, (doc, selector, _, _) in enumerate(cases))
     query = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
@@ -83,6 +105,7 @@ def verify(client, family, directory, env):
         (r'{"a.b":[{"q\"r":{"🚀":7}}]}', r'strict $."a.b"[0]."q\"r".🚀', "7", [7]),
     ]
     cases.extend(wildcard_cases())
+    cases.extend(type_cases())
     invalid = ["$.items[**]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
                "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a", r'$."\u0000"', r'$."\ud800"',
                r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"']

@@ -14,10 +14,20 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         {
             string type = "COALESCE(JSON_TYPE(" + item + "),'NULL')";
             if (Size) return "CASE WHEN " + type + "='ARRAY' THEN JSON_LENGTH(" + item + ") ELSE 1 END";
-            // Native JSON stores date, time and opaque values as strings when serialized.
-            return "JSON_QUOTE(CASE " + type + " WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' " +
+            return TypeResult(item, false);
+        }
+
+        internal static string TypeResult(string item, bool encoded)
+        {
+            // A captured MySQL document tags its numeric lexemes and strings before extraction.
+            // Return the method's text result using the same internal representation.
+            string scalar = encoded
+                ? "IF(RIGHT(JSON_UNQUOTE(" + item + "),1)='~','string','number')"
+                : "'string'";
+            string name = "CASE COALESCE(JSON_TYPE(" + item + "),'NULL') WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' " +
                 "WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN 'boolean' WHEN 'INTEGER' THEN 'number' " +
-                "WHEN 'UNSIGNED INTEGER' THEN 'number' WHEN 'DOUBLE' THEN 'number' WHEN 'DECIMAL' THEN 'number' ELSE 'string' END)";
+                "WHEN 'UNSIGNED INTEGER' THEN 'number' WHEN 'DOUBLE' THEN 'number' WHEN 'DECIMAL' THEN 'number' ELSE " + scalar + " END";
+            return "JSON_QUOTE(" + (encoded ? "CONCAT(" + name + ",'~')" : name) + ")";
         }
     }
 
