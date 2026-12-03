@@ -25,6 +25,8 @@ internal static class MySqlJsonUuidCases
                 var selected = Sql.Select(expression);
                 if (source == "stored") selected = selected.From(table);
                 var rendered = SqlRenderer.Render(selected, profile);
+                if (rendered.Result.Columns.Single().ConversionId != "values.uuid.canonical")
+                    throw new InvalidOperationException("UUID projection did not select the canonical 36-character result reader.");
                 string sql = rendered.Sql;
                 foreach (var occurrence in rendered.Parameters.Reverse())
                     sql = sql.Replace("@" + occurrence.Name, "?", StringComparison.Ordinal);

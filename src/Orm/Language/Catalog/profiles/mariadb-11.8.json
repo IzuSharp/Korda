@@ -22049,7 +22049,9 @@
       "LoweringRuleId": "document.json-table-path.uuid",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.uuid.canonical"
+      ],
       "Transport": "Any"
     },
     {

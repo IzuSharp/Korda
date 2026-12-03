@@ -128,7 +128,8 @@ internal static class MySqlJsonPathDefaults
         }
         writer.Write(" END");
         if (boolean) writer.Write(" AS SIGNED)");
-        else if (uuid || text || textualJson) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
+        else if (uuid) writer.Write(" AS CHAR(36) CHARACTER SET ascii)");
+        else if (text || textualJson) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
         if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null && boundPath is null)
         {
             writer.Write(" ");

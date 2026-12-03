@@ -84,6 +84,8 @@ internal static class MySqlResultConversions
             switch (node)
             {
                 case FunctionNode { Function: FunctionId.Microsecond } when family == DatabaseFamily.MySql && typeId == "int32":
+                case JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Returning: { } result }
+                    when typeId == "uuid" && MySqlJsonUuid.Accepts(result):
                 case FunctionNode { Function: FunctionId.Uuid } when family == DatabaseFamily.MySql && typeId == "uuid":
                     return true;
                 // Direct result parameters and literals may use a wider signed protocol type.

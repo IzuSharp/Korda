@@ -11,7 +11,8 @@ internal static class MySqlJsonUuid
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-path.scalar.uuid",
-                "document.json-table-path.uuid", ExpansionPhase.Dialect))
+                "document.json-table-path.uuid", ExpansionPhase.Dialect) ||
+            !capabilities.Require("document.returning", "json-path.scalar.uuid").RequiredCodecIds.Contains("values.uuid.canonical"))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
     }
 
