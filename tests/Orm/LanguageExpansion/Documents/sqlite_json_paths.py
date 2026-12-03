@@ -96,7 +96,7 @@ def verify(db, directory):
         for width in ("float32", "float64"):
             for method, expected in (("abs", 2.5), ("floor", -3.0), ("ceiling", -2.0), ("size", 1.0),
                                      ("integer", -3.0), ("bigint", -3.0)):
-                case = f"numeric-item-{receiver}-{method}-{width}"
+                case = f"independent-numeric-item-{receiver}-{method}-{width}"
                 check(case, ('{"v":-2.5}', -17.0), expected, ())
                 check(case, ('{"v":"NaN"}', -17.0), 1.0 if method == "size" else -17.0, ())
                 check(case, ("{}", -17.0), None, ())

@@ -4,6 +4,14 @@ using Korda.Orm.Execution;
 
 internal static class SqliteFloatingReturnQueries
 {
+    internal static float? AbsoluteSingle(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n.abs()"))
+            .Returning(SqlTypes.NullableFloat32).NullOnError()).Single(session);
+
+    internal static double? FloorDouble(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.floor()"))
+            .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
+
     internal static double? StoredDouble(OrmSession session, JsonText? document, string path) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Value(path, SqlTypes.Text))
             .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);

@@ -356,9 +356,9 @@ internal static class SqliteJsonPathCases
             var methodPath = Sql.Literal("$.v." + method + "()");
             foreach (var (name, field) in new[] { ("value", Sql.JsonValue(doc, methodPath)), ("query", Sql.JsonQuery(doc, methodPath)) })
             {
-                Emit($"numeric-item-{name}-{method}-float64", field.Returning(SqlTypes.NullableFloat64)
+                Emit($"independent-numeric-item-{name}-{method}-float64", field.Returning(SqlTypes.NullableFloat64)
                     .DefaultOnError(fallbackReal), doc, fallbackReal);
-                Emit($"numeric-item-{name}-{method}-float32", field.Returning(SqlTypes.NullableFloat32)
+                Emit($"independent-numeric-item-{name}-{method}-float32", field.Returning(SqlTypes.NullableFloat32)
                     .DefaultOnError(singleFallback), doc, singleFallback);
             }
         }
