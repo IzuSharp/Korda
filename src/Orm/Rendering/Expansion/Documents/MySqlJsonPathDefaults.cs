@@ -45,6 +45,9 @@ internal static class MySqlJsonPathDefaults
         if (wrapColumn is not null && wrapTable is null)
             throw Reject("member-column-wrapper", "A MariaDB wrapped member sequence requires a visible base-table column.");
         var querySource = queryText && !mysql ? MariaJsonQueryTextSource.Find(document, boundPath, prefix, writer) : null;
+        // MariaDB must materialize the private one-row selection before a
+        // second JSON_TABLE traversal, especially after JSON_OBJECT_TO_ARRAY.
+        string endSelection = queryText && !mysql ? " LIMIT 1)" : ")";
         if (querySource is not null) querySource.Start(writer);
         else if (queryText) writer.Write("(WITH RECURSIVE selected(raw) AS ");
         if (!boolean && !uuid && !binary && !text && !textualJson) writer.Write("JSON_EXTRACT(");
@@ -148,7 +151,7 @@ internal static class MySqlJsonPathDefaults
             string? firstMember = encodeNumbers ? MySqlJsonObjectInput.LiteralMember(path.Replace("''", "'", StringComparison.Ordinal)) : null;
             MySqlJsonScalarText.StartTable(document, writer, encodeNumbers, firstMember);
             writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
-                "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
+                "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + endSelection);
         }
         else if (counted)
         {
@@ -164,7 +167,7 @@ internal static class MySqlJsonPathDefaults
                 else MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
                 writer.Write(" AS " + alias);
             }
-            writer.Write(")");
+            writer.Write(endSelection);
         }
         else
         {
@@ -173,7 +176,7 @@ internal static class MySqlJsonPathDefaults
             writer.Write(" FROM (SELECT 1 AS present, d.a AS v FROM (SELECT ");
             if (member is not null) MySqlJsonMemberWriter.WriteMySql(document, member, writer, encodeNumbers);
             else MySqlJsonSubscriptWriter.Write(document, ranges!, wrapped, writer, encodeNumbers);
-            writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
+            writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + endSelection);
         }
         if (!boolean && !uuid && !binary && !text && !textualJson) writer.Write(", '$')");
         if (queryText)

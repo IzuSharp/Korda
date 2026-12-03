@@ -64,11 +64,16 @@ internal static class MySqlJsonQueryText
                 "CONCAT(IF(c.position=1,'',', '),IF(c.name IS NULL,'',CONCAT(" + Quote("c.name", false) + ",': '))) FROM kept k JOIN ordered c ON c.scope_id=k.scope_id AND c.parent=k.id)," +
                 "nodes AS (SELECT k.scope_id,k.location,k.prefix,t.flag,t.raw FROM kept k JOIN tree t ON t.scope_id=k.scope_id AND t.id=k.id),");
         }
-        writer.Write("query_parts(scope_id,ord,flag,part) AS (SELECT t.scope_id,t.location,t.flag,CONCAT(t.prefix,CASE JSON_TYPE(t.raw) WHEN 'ARRAY' THEN '[' WHEN 'OBJECT' THEN '{' ELSE ");
+        // Read each recursive node once. MySQL can fail to convert a
+        // JSON_ARRAYAGG result when a UNION reopens the nodes CTE to close it.
+        writer.Write("query_parts(scope_id,ord,flag,part) AS (SELECT t.scope_id," +
+            "IF(edge.closing,CONCAT(t.location,UNHEX('FFFFFFFF')),t.location),t.flag," +
+            "CASE WHEN edge.closing THEN IF(JSON_TYPE(t.raw)='ARRAY',']','}') ELSE " +
+            "CONCAT(t.prefix,CASE JSON_TYPE(t.raw) WHEN 'ARRAY' THEN '[' WHEN 'OBJECT' THEN '{' ELSE ");
         // SQL NULL marks a conversion failure. Count it before concatenating pieces.
         MySqlJsonScalarText.Write("t.raw", encoded, 0, writer, () => writer.Write("NULL"), () => writer.Write("NULL"), serialize: true);
-        writer.Write(" END) FROM nodes t UNION ALL SELECT t.scope_id,CONCAT(t.location,UNHEX('FFFFFFFF')),0," +
-            "IF(JSON_TYPE(t.raw)='ARRAY',']','}') FROM nodes t WHERE JSON_TYPE(t.raw) IN ('ARRAY','OBJECT'))," +
+        writer.Write(" END) END FROM nodes t CROSS JOIN (SELECT FALSE AS closing UNION ALL SELECT TRUE) AS edge " +
+            "WHERE NOT edge.closing OR JSON_TYPE(t.raw) IN ('ARRAY','OBJECT'))," +
             "qfold0 AS (SELECT f.scope_id,ROW_NUMBER() OVER(PARTITION BY f.scope_id ORDER BY " +
             (mysql ? "CAST(f.ord AS BINARY(404))" : MySqlBoundIndexRange.OrderBy("query_parts", false, "b.scope_id=f.scope_id AND ")) + ")-1 AS pos," +
             "f.part AS raw,f.flag,CHAR_LENGTH(f.part) AS chars,OCTET_LENGTH(f.part) AS bytes,f.part IS NULL AS bad FROM query_parts f)");
