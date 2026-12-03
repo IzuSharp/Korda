@@ -126,6 +126,12 @@ internal static partial class ArrayQueryCases
                     return Sql.Select(Sql.JsonValue(t.Column("doc",Sql.GetDataType<JsonText?>()),
                         Sql.Concat(t.Column("p",SqlTypes.Text), Sql.Literal("",SqlTypes.Text))).NullOnError()).From(t).ToList(s);
                 }
+                decimal? RetainedDefault(OrmSession s, JsonText? document) {
+                    var t = Table.Define(Sql.Name("defaults"));
+                    var fallback = t.Column("n", SqlTypes.NullableDecimal.Precision(6, 2));
+                    return Sql.Select(Sql.JsonValue(Sql.Value(document),Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+                        .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(t).Single(s);
+                }
                 System.Collections.Generic.List<JsonText?> Coalesce(OrmSession s) {
                     var t = Table.Define(Sql.Name("path_rows"));
                     return Sql.Select(Sql.JsonQuery(t.Column("doc",Sql.GetDataType<JsonText?>()),
@@ -141,7 +147,7 @@ internal static partial class ArrayQueryCases
         var sqliteSites = FluentFrontend.Analyze(sqliteCompilation, sqliteTree, sqliteTree.FilePath,
             Convert.ToHexStringLower(sqliteSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
             MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
-        if (sqliteSites.Length != 5) throw new InvalidDataException("Expected the UUID, constructed input, JSON getter and computed-path sites.");
+        if (sqliteSites.Length != 6) throw new InvalidDataException("Expected the UUID, constructed input, JSON getter, retained fallback and computed-path sites.");
         foreach (var site in sqliteSites)
         {
             if (site.Plan is null || site.Plan.Variants.Single().Templates.Count != 1 ||
@@ -180,6 +186,13 @@ internal static partial class ArrayQueryCases
                     .WithoutJsonReturning(SqlTypes.Int32)).Single(s);
                 object? ObjectOrder(OrmSession s) => Sql.Select(Sql.JsonObjectAgg(Sql.Literal("k"), Sql.One())
                     .OrderBy(Sql.Two().Asc())).Single(s);
+                object Reassigned(OrmSession s, JsonText? document, bool swap) {
+                    var t = Table.Define(Sql.Name("defaults"));
+                    var fallback = t.Column("first", SqlTypes.NullableDecimal.Precision(6, 2));
+                    if (swap) fallback = t.Column("second", SqlTypes.NullableDecimal.Precision(6, 2));
+                    return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+                        .DefaultOnEmpty(fallback)).From(t).Single(s);
+                }
                 object Descriptor(OrmSession s, JsonText? document, System.Func<SqlType<int>> type, System.Func<int> key) {
                     var t = Table.Define(Sql.Name("parent"));
                     return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
@@ -198,7 +211,7 @@ internal static partial class ArrayQueryCases
             var descriptor = sites[^1].Diagnostic?.Source;
             if (descriptor is null || rejected.Substring(descriptor.Start, descriptor.Length) != "t.Column(\"id\", type()).Eq(key())")
                 throw new InvalidDataException($"The custom SQL type must be retained on the original comparison: {sites[^1].Diagnostic}");
-            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004"]))
+            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004"]))
                 throw new InvalidDataException($"Unexpected JSON outcome boundary for {policy}: {string.Join(", ", sites.Select(s => s.Diagnostic?.Code))}");
         }
     }

@@ -57,7 +57,9 @@ def verify(directory, run):
             EXECUTE statement INTO result;
             RETURN 'value:' || coalesce(result, '<SQL NULL>');
         EXCEPTION WHEN OTHERS THEN RETURN 'error:' || SQLSTATE;
-        END $$;"""
+        END $$;
+        CREATE FUNCTION pg_temp.selected_default(v text) RETURNS text VOLATILE LANGUAGE plpgsql AS $$
+        BEGIN RETURN v; END $$;"""
     comparisons = []
     for kind, function, target in (("value", "JSON_VALUE", "text"), ("query", "JSON_QUERY", "json")):
         default = "'fallback'" if target == "text" else """'{"fallback":2}'"""
@@ -83,6 +85,22 @@ def verify(directory, run):
             observed = literal(f"SELECT ({expression})::text" + source)
             expected = literal(f"SELECT ({native})::text" + source)
             comparisons.append(f"SELECT pg_temp.observed({observed}) = pg_temp.observed({expected})")
+    for storage in ("json", "jsonb"):
+        for function, suffix in (("JSON_VALUE", ""), ("JSON_QUERY", "-without")):
+            prefix = "typed" if function == "JSON_VALUE" else "typed-query"
+            expression = (directory / f"postgres-correlated-{prefix}-{storage}-text2-0{suffix}.sql").read_text()
+            for document in (None, "{}", '{"n":1}', '{"n":123}', '{"n":null}'):
+                for fallback in (None, "a", "abc", "ab  ", "🐾x  ", "ab\t"):
+                    value = literal(fallback) + "::text"
+                    source = f" FROM (VALUES ({literal(document)}::{storage},{value},{value})) input(d,e,r)"
+                    # Keep the native DEFAULT unevaluated until the same outcome
+                    # selects it. PostgreSQL can otherwise coerce an invalid literal
+                    # while planning, even for a NULL document or successful item.
+                    selected = f"pg_temp.selected_default({value})"
+                    native = f"{function}(d,'$.n' RETURNING varchar(2) DEFAULT {selected} ON EMPTY DEFAULT {selected} ON ERROR)"
+                    observed = literal(f"SELECT ({expression})::text" + source)
+                    expected = literal(f"SELECT ({native})::text" + source)
+                    comparisons.append(f"SELECT pg_temp.observed({observed}) = pg_temp.observed({expected})")
     assert run(setup + ";".join(comparisons)).splitlines() == ["t"] * len(comparisons)
 
 
