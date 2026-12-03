@@ -32,11 +32,13 @@ internal static class MySqlOutcomeRuleCases
             throw new Exception($"An invalid required-result rule executed on {profile.Family}.");
         }
         var uuidRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-path.scalar.uuid");
+        var missingUuidCodec = new DialectCapability(uuidRule.OperationId, uuidRule.AvailabilityId, uuidRule.State,
+            uuidRule.ValidatorIds, uuidRule.LoweringRuleId, uuidRule.Phase, uuidRule.ReasonId, [], uuidRule.Transport);
         foreach (var node in new[] { Sql.JsonValue(document, path).Returning(SqlTypes.Uuid).Node,
                                     Sql.JsonQuery(document, path).Returning(SqlTypes.NullableUuid).Node })
         {
             foreach (var wrong in new[] { uuidRule with { Phase = ExpansionPhase.AfterDialect },
-                uuidRule with { LoweringRuleId = "document.json-table-path.boolean" }, uuidRule with { RequiredCodecIds = [] } })
+                uuidRule with { LoweringRuleId = "document.json-table-path.boolean" }, missingUuidCodec })
             {
                 var changed = profile with { Rules = new WrongRule(wrong) };
                 try { _ = new TestWriter(changed, _ => throw new Exception("Rejected UUID rule visited an operand.")).Render(node); }
