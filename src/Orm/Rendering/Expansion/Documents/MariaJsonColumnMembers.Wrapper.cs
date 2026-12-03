@@ -35,17 +35,7 @@ internal static partial class MariaJsonColumnMembers
         // A legal packet is at most 1 GiB. Thirty pairwise reductions cover every
         // representable array without group_concat_max_len or recursive iteration limits.
         string budget = "@@max_allowed_packet-" + checked(enclosingBytes + 2).ToString(CultureInfo.InvariantCulture);
-        const string needed = "SUM(needed)+COUNT(*)-1";
-        for (int level = 1; level <= 30; level++)
-        {
-            string next = id + level.ToString(CultureInfo.InvariantCulture);
-            string previous = id + (level - 1).ToString(CultureInfo.InvariantCulture);
-            writer.Write("," + next + " AS (SELECT id,MAX(original) AS original,pos DIV 2 AS pos," + needed +
-                " AS needed,CASE WHEN COUNT(raw)=COUNT(*) AND " + needed + "<=" + budget +
-                " THEN CONCAT_WS(',',MAX(CASE WHEN MOD(pos,2)=0 THEN raw END)," +
-                "MAX(CASE WHEN MOD(pos,2)=1 THEN raw END)) END AS raw FROM " +
-                previous + " GROUP BY id,pos DIV 2)");
-        }
+        WriteFold(id, budget, true, writer);
         // BINARY expr returns SQL NULL for stored documents larger than the connection
         // packet budget. CONVERT USING binary compares their full bytes on MariaDB.
         string array = "CONCAT('['," + id + "out.raw,']')";
@@ -56,5 +46,20 @@ internal static partial class MariaJsonColumnMembers
         writer.Visit(column, 0);
         writer.Write(" USING binary) LIMIT 1),(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS " +
             id + "overflow WHERE " + present + ">1))");
+    }
+
+    internal static void WriteFold(string id, string budget, bool perDocument, ISqlWriter writer)
+    {
+        const string needed = "SUM(needed)+COUNT(*)-1";
+        for (int level = 1; level <= 30; level++)
+        {
+            string next = id + level.ToString(CultureInfo.InvariantCulture);
+            string previous = id + (level - 1).ToString(CultureInfo.InvariantCulture);
+            writer.Write("," + next + " AS (SELECT " + (perDocument ? "id,MAX(original) AS original," : "") + "pos DIV 2 AS pos," + needed +
+                " AS needed,CASE WHEN COUNT(raw)=COUNT(*) AND " + needed + "<=" + budget +
+                " THEN CONCAT_WS(',',MAX(CASE WHEN MOD(pos,2)=0 THEN raw END)," +
+                "MAX(CASE WHEN MOD(pos,2)=1 THEN raw END)) END AS raw FROM " +
+                previous + " GROUP BY " + (perDocument ? "id," : "") + "pos DIV 2)");
+        }
     }
 }

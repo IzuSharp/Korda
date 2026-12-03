@@ -58,7 +58,26 @@ def write(app, paths=PATHS):
         "#nullable enable\ninternal static partial class PathPolicyChecks\n{\n    private static readonly PathCase[] Cases = [\n"
         + "\n".join(cases) + "\n    ];\n}\n")
     (app / "Program.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyProgram.cs.txt").read_bytes())
+    write_column_path(app, original=True)
+    write_column_path(app)
     (app / "PathPolicyChecks.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyChecks.cs.txt").read_bytes())
+
+
+def write_column_path(app, original=False):
+    name = "OriginalColumnPath" if original else "CompiledColumnPath"
+    attribute = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Exercise a path read from a physical row.")]' if original else ""
+    (app / (name + ".cs")).write_text('''#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+''' + attribute + "\ninternal static class " + name + '''
+{
+    internal static string? Read(OrmSession session)
+    {
+        var t = Table.Define(Sql.Name("korda_path_rows")).As("r");
+        return Sql.Select(Sql.JsonValue(t.Column("payload", Sql.GetDataType<JsonText?>()), t.Column("selector", SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session);
+    }
+}
+''')
 
 
 def operations(catalog):
@@ -86,7 +105,7 @@ def operations(catalog):
     return originals
 
 
-AVAILABLE = ("Member", "MembersAtIndex", "LaxMembersAtIndex", "StrictMembersAtIndex", "TypeMethod", "Filter", "RootIndex", "TerminalSequence")
+AVAILABLE = tuple(PATHS)
 JSON_TABLE = "document.json-table-path."
 
 
@@ -111,10 +130,7 @@ def check_manifest(manifest, sources, catalog):
         for profile, provenance in profile_ids.items():
             candidates = [c for c in site["candidates"] if c["provenance"] == provenance]
             assert len(candidates) == (3 if profile in ("mysql-8.4", "mariadb-11.8") else 1), (name, profile)
-            reason = None if profile in ("postgresql-18", "sqlite-3.45") or path in AVAILABLE else (
-                JSON_TABLE + ("path-parameter" if path == "Runtime" else "path-cardinality"))
-            assert all(c["rejectionReason"] == reason and
-                       ((c["profileIdentity"] in templates) == (reason is None)) for c in candidates), (name, profile)
+            assert all(c["rejectionReason"] is None and c["profileIdentity"] in templates for c in candidates), (name, profile)
         covered.add(name)
     original = [s for s in data["sites"] if s["source"]["logicalPath"] == "OriginalPathPolicies.cs"]
     assert covered == names.keys() and len(original) == len(covered)
@@ -186,12 +202,8 @@ def check_database(pg, log, family):
     counts, differences = Counter(), []
     assert actual.keys() == pg.keys()
     for key, result in actual.items():
-        expected, path = pg[key], key[2]
-        if result.startswith("korda/") and family in ("MySql", "MariaDb") and path not in AVAILABLE:
-            refusal = "path-parameter" if path == "Runtime" else "path-cardinality"
-            assert result == "korda/KORM-DIALECT-001/" + JSON_TABLE + refusal, (key, result)
-            counts[refusal] += 1
-        elif (family in ("MySql", "MariaDb") and key[1:3] == ("ErrorOnError", "StrictMembersAtIndex") and
+        expected = pg[key]
+        if (family in ("MySql", "MariaDb") and key[1:3] == ("ErrorOnError", "StrictMembersAtIndex") and
               expected in ("db/22033", "db/22039", "db/2203A") and
               result == ("db/2203F/3666" if family == "MySql" else "db/HY000/4178")):
             # PostgreSQL identifies the invalid subscript, missing array or missing member.
