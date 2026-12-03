@@ -39,12 +39,12 @@ internal static partial class Program
             VerifyScalarTarget(Fraction(SqlTypes.NullableOffsetTime), "\"12:23:34.123456+01:02:03\"",
                 new SqlOffsetTime(clock.Ticks * 100, 3723), "\"invalid clock\"", new SqlOffsetTime(86_400_000_000_000, -3599));
         }
-        try
-        {
-            _ = SqlRenderer.Render(Sql.Select(Sql.JsonQuery(document, "$.absent").Returning(SqlTypes.NullableDate)), PostgreSqlProfile.Create());
-            throw new InvalidOperationException("Only a JSON scalar can request a PostgreSQL date result.");
-        }
-        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "json.returning.type") { }
+        var selectedDate = Sql.Value(Sql.Json("""{"good":"2024-02-29","bad":"2023-02-29"}"""));
+        Field<DateOnly?> QueryDate(string path) => Sql.JsonQuery(selectedDate, path).Returning(SqlTypes.NullableDate);
+        Check(Sql.Select(QueryDate("$.good")).Single(session) == new DateOnly(2024, 2, 29));
+        Check(Sql.Select(QueryDate("$.bad").DefaultOnError(Sql.Value((DateOnly?)new DateOnly(2000, 1, 1))))
+            .Single(session) == new DateOnly(2000, 1, 1));
+        Check(Sql.Select(QueryDate("$.absent")).Single(session) is null);
         var binary = Sql.JsonbValue(Sql.Value(Sql.Jsonb("{}")), "$.absent");
         Check(Sql.Select(binary.DefaultOnEmpty(Sql.Value((JsonbText?)Sql.Jsonb("[42]")))).Single(session)?.JsonData() == "[42]");
 
