@@ -17,7 +17,8 @@ internal static class MySqlJsonPathDefaults
             Reject("default-scope", "The document fallback column must have a visible qualifier and its declared value type."));
         string alias = prefix + "j";
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        bool encodeNumbers = mysql && !query && text && document is (ParameterNode or LiteralNode) &&
+        bool textualJson = mysql && MySqlDocumentPathWriter.TextualJson(node);
+        bool encodeNumbers = textualJson || mysql && !query && text && document is (ParameterNode or LiteralNode) &&
             memberChain?.Steps.Any(step => step is MySqlJsonMemberChain.ItemMethod) != true;
         bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null || boundPath is not null;
         bool mariaColumn = !mysql && memberChain is not null && document is ColumnNode;
@@ -36,9 +37,9 @@ internal static class MySqlJsonPathDefaults
             ? context.Scope.ReadTable(wrapColumn.Relation) : null;
         if (wrapColumn is not null && wrapTable is null)
             throw Reject("member-column-wrapper", "A MariaDB wrapped member sequence requires a visible base-table column.");
-        if (!text) writer.Write("JSON_EXTRACT(");
+        if (!text && !textualJson) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
-        if (text) writer.Write("CAST(");
+        if (text || textualJson) writer.Write("CAST(");
         writer.Write("CASE");
         if (ranges?.Strict == true || member?.Strict == true || objectWildcardStrict == true || memberChain?.Strict == true || boundPath is not null)
         {
@@ -84,7 +85,7 @@ internal static class MySqlJsonPathDefaults
             writer.Write(" END");
         }
         writer.Write(" END");
-        if (text) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
+        if (text || textualJson) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
         if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null && boundPath is null)
         {
             writer.Write(" FROM JSON_TABLE(");
@@ -119,11 +120,20 @@ internal static class MySqlJsonPathDefaults
             else MySqlJsonSubscriptWriter.Write(document, ranges!, wrapped, writer, encodeNumbers);
             writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
         }
-        if (!text) writer.Write(", '$')");
+        if (!text && !textualJson) writer.Write(", '$')");
 
         void Checked(string value, bool wrap, bool json)
         {
             int reserve = checked(enclosingBytes + (wrap ? 2 : 0));
+            if (textualJson)
+            {
+                string bound = reserve.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                writer.Write("(SELECT CASE WHEN OCTET_LENGTH(serialized.raw) BETWEEN 1 AND @@max_allowed_packet-" + bound +
+                    " THEN " + (wrap ? "CONCAT('[',serialized.raw,']')" : "serialized.raw") + " ELSE ");
+                Error();
+                writer.Write(" END FROM (SELECT " + MySqlJsonScalarText.RestoredDocument(value) + " AS raw LIMIT 1) AS serialized)");
+                return;
+            }
             string expanded = "JSON_EXTRACT(" + value + ",'$')";
             string measured = json && (mysql || reserve > 0) ? expanded : value;
             string width = "OCTET_LENGTH(" + measured + ")";
@@ -153,6 +163,15 @@ internal static class MySqlJsonPathDefaults
                 case DocumentOnOutcome.Error: Error(); break;
                 case DocumentOnOutcome.Value:
                     if (text) writer.Visit(outcome.DefaultValue!, 0);
+                    else if (textualJson)
+                    {
+                        writer.Write("(SELECT CASE WHEN OCTET_LENGTH(fallback.raw)>@@max_allowed_packet-" +
+                            enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + " THEN ");
+                        Error();
+                        writer.Write(" ELSE fallback.raw END FROM (SELECT CAST(");
+                        MySqlJsonScalarText.WriteDocumentText(outcome.DefaultValue!, writer);
+                        writer.Write(" AS CHAR CHARACTER SET utf8mb4) AS raw LIMIT 1) AS fallback)");
+                    }
                     else MySqlDocumentPathWriter.WriteFallback(outcome, mysql, writer, enclosingBytes, prefix + "f");
                     break;
                 case DocumentOnOutcome.EmptyArray when query: writer.Write("JSON_ARRAY()"); break;

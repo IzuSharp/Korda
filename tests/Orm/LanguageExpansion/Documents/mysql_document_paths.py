@@ -731,7 +731,7 @@ def verify_object_members(execute, client, family, env):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (
             ("{}", "missing", "missing"),
-            (source, "12345678901234567890123", expected_number),
+            (source, "12345678901234567890123", "12345678901234567890123"),
             ("null", on_non_object, on_non_object),
             ('{"n":null}', "NULL", "null"),
             ('{"n":[3]}', "invalid", "[3]"),

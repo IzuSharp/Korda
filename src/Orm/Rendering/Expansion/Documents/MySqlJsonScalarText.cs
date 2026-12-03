@@ -15,11 +15,35 @@ internal static class MySqlJsonScalarText
 
     private static string SqlText(string value) => "CONVERT(0x" + Convert.ToHexString(Encoding.ASCII.GetBytes(value)) + " USING utf8mb4)";
 
+    private const string KeyToken = "(\"" + StringBody + "\"[[:space:]]*:)";
+    private const string StringToken = "(\"" + StringBody + "\")";
+    private static readonly string MarkedNumbers = SqlText(KeyToken + "|\"~(-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?)\"|" + StringToken);
+    private static readonly string MarkedStrings = SqlText(KeyToken + "|(\"(?:[^\"\\\\]|\\\\.)*?)~(\")|" + StringToken);
+    private static readonly string Unmark = SqlText("$1$2$3$4");
+
+    // Match complete keys before their values. A literal key or string can itself
+    // contain the number marker, escaped quotes or a colon.
+    internal static string RestoredDocument(string item) =>
+        "REGEXP_REPLACE(REGEXP_REPLACE(CAST(" + item + " AS CHAR CHARACTER SET utf8mb4)," + MarkedNumbers + "," + Restore + ")," +
+        MarkedStrings + "," + Unmark + ")";
+
     internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText)
     {
         if (keepNumberText) writer.Write("REGEXP_REPLACE(REGEXP_REPLACE(CONVERT(");
-        writer.Visit(document, 0);
+        if (keepNumberText) WriteDocumentText(document, writer);
+        else writer.Visit(document, 0);
         if (keepNumberText) writer.Write(" USING utf8mb4)," + Tokens + "," + Mark + ")," + Keys + "," + Restore + ")");
+    }
+
+    internal static void WriteDocumentText(SqlNode document, ISqlWriter writer)
+    {
+        // The normal formatters cast a parameter or literal to binary JSON. Its
+        // original decimal lexeme must reach the text serializer before that cast.
+        if (document is ParameterNode parameter && writer is RenderContext context)
+            writer.Write(context.CollectParameter(parameter.Slot, -1, parameter.Type, parameter.Constraint));
+        else if (document is LiteralNode literal)
+            writer.Visit(new LiteralNode(literal.Value, SqlTypes.Text.Descriptor), 0);
+        else writer.Visit(document, 0);
     }
 
     internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber)
