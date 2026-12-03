@@ -39,8 +39,9 @@ def verify(directory):
     # A computed path is not the raw selector read from the declared table.
     column = directory / "CompiledColumnPath.cs"
     source = directory / "ComputedColumnPath.cs"
-    source.write_text(column.read_text().replace("CompiledColumnPath", "ComputedColumnPath").replace(
-        't.Column("selector", SqlTypes.Text)', 'Sql.Upper(t.Column("selector", SqlTypes.Text))'))
+    source.write_text(column.read_text().split("    internal static string? WithDocument", 1)[0].replace(
+        "CompiledColumnPath", "ComputedColumnPath").replace('t.Column("selector", SqlTypes.Text)',
+        'Sql.Upper(t.Column("selector", SqlTypes.Text))') + "}\n")
     line = next(i for i, text in enumerate(source.read_text().splitlines(), 1) if "return Sql.Select(" in text)
     diagnostic = re.compile(r"(\w+\.cs)\((\d+),\d+,\d+,\d+\): error (ORMPC\d+): (.*?) \[")
     for mode in ("Auto", "Require"):
@@ -74,9 +75,9 @@ def verify(directory):
     assert len(accepted) == sum(s["classification"] == "RuntimeExplicit" and s["source"]["logicalPath"] == "OriginalPathPolicies.cs" for s in data["sites"]) == len(AVAILABLE) * len(RECEIVERS) * len(POLICIES)
     assert all(len(s["templates"]) == len(s["candidates"]) == 1 and
                s["candidates"][0]["rejectionReason"] is None for s in accepted)
-    stored, = [s for s in data["sites"] if s["source"]["logicalPath"] == "CompiledColumnPath.cs"]
-    assert stored["classification"] == "Compiled" and len(stored["templates"]) == 1
-    print(directory.name, "Require", len(accepted), "policy templates and one stored selector")
+    stored = [s for s in data["sites"] if s["source"]["logicalPath"] == "CompiledColumnPath.cs"]
+    assert len(stored) == 3 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in stored)
+    print(directory.name, "Require", len(accepted), "policy templates and three stored selector/document pairs")
 
 
 

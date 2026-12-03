@@ -30,7 +30,7 @@ internal static class RoutineValueInputs
         (matcher.Match(field.TargetMethod).Binding?.OperationId is "atom.a02.literal" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" ||
          RetainedColumn(field));
 
-    private static bool RetainedColumn(IInvocationOperation field) =>
+    internal static bool RetainedColumn(IInvocationOperation field) =>
         field.Instance is ILocalReferenceOperation && field.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(Table).Assembly.FullName &&
         field.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
             "M:Korda.Orm.Table.Column``1(System.String,Korda.Orm.SqlType{``0})" &&

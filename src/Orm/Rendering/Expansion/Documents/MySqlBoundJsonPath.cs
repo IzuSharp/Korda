@@ -10,9 +10,7 @@ internal static class MySqlBoundJsonPath
         writer.Write("(WITH RECURSIVE raw AS (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS doc,");
-        if (path is ParameterNode parameter)
-            writer.Visit(parameter with { Constraint = ParameterValueConstraint.MySqlJsonMemberIndexPath }, 0);
-        else writer.Visit(path, 0);
+        MySqlStoredJsonPath.WritePath(path, writer);
         string limit = mysql ? "@@cte_max_recursion_depth" : "@@max_recursive_iterations";
         // MariaDB can truncate a recursive result and report only warning 1931.
         // Include the terminating pass so a partial walk cannot select ON EMPTY.

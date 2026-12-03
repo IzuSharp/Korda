@@ -99,6 +99,63 @@ internal static partial class PathPolicyChecks
             if (original != expected || compiled != original)
                 throw new InvalidDataException($"Stored path {path} expected {expected}, got {original} and {compiled}.");
         }
+        cmd.CommandText = "UPDATE korda_path_rows SET selector='$.slot'";
+        cmd.ExecuteNonQuery();
+        foreach (var read in new Func<Func<JsonText?>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithDocument, CompiledColumnPath.WithDocument })
+        {
+            string? source = null;
+            var trace = new List<string>();
+            JsonText? Document() { trace.Add("document"); return source is null ? null : JsonText.Parse(source); }
+            OrmSession Open() { trace.Add("session"); return session; }
+            foreach (var (json, value) in new (string?, string?)[] {
+                ("""{"slot":"first"}""", "first"), (null, null), ("""{"slot":"next"}""", "next") })
+            {
+                trace.Clear();
+                source = json;
+                if (read(Document, Open) != value || !trace.SequenceEqual(["document", "session"]))
+                    throw new InvalidDataException("The row selector lost its current document or moved its getter.");
+            }
+            trace.Clear();
+            try
+            {
+                read(() => { trace.Add("document"); throw new FormatException("capture"); }, Open);
+                throw new InvalidDataException("The row selector swallowed its source exception.");
+            }
+            catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["document"])) { }
+        }
+        foreach (var read in new Func<Func<string>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithPath, CompiledColumnPath.WithPath })
+        {
+            string selector = "";
+            var trace = new List<string>();
+            string Path() { trace.Add("path"); return selector; }
+            OrmSession Open() { trace.Add("session"); return session; }
+            foreach (var (input, expected) in new[] { ("$.items[1].v", "next"), ("$.items[0].v", "present") })
+            {
+                trace.Clear();
+                selector = input;
+                if (read(Path, Open) != expected || !trace.SequenceEqual(["path", "session"]))
+                    throw new InvalidDataException("The stored document lost or duplicated its captured selector.");
+            }
+            trace.Clear();
+            try
+            {
+                read(() => { trace.Add("path"); throw new FormatException("capture"); }, Open);
+                throw new InvalidDataException("The stored document swallowed its path exception.");
+            }
+            catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["path"])) { }
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                trace.Clear();
+                selector = "$[*]";
+                try
+                {
+                    _ = read(Path, Open);
+                    throw new InvalidDataException("An unproved captured selector reached the stored document.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["path", "session"])) { }
+            }
+        }
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
             cmd.CommandText = "UPDATE korda_path_rows SET payload=NULL,selector='$[*]'";

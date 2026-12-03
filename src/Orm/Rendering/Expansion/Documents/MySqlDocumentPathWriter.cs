@@ -40,7 +40,7 @@ internal static class MySqlDocumentPathWriter
             MySqlJsonPathDefaults.Write(node, node.Arguments[0], "$", true, writer, enclosingBytes, boundPath: boundPath);
             return;
         }
-        if (node.Arguments is [var input, ColumnNode columnPath] &&
+        if (node.Arguments is [var input, var columnPath] &&
             (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
             MySqlStoredJsonPath.Table(input, columnPath, writer) is not null)
         {
