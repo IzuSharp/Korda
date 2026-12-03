@@ -301,7 +301,7 @@ def verify(client, family, directory, env=None):
         ("strict", '[{"n":3}]', "invalid", "invalid"),
         ("auto", '{"n":1,"n":2}', "2", "2"),
         ("lax", '[{"n":1,"n":2},{"n":3,"n":4}]', "invalid", "[2,4]"),
-        ("auto", '[{"n":true},[{"n":4}]]', "true", "true"),
+        ("auto", '[{"n":true},[{"n":4}]]', "t", "true"),
         ("strict", '{"n":null,"n":3}', "3", "3"),
         ("upper", '{"n":2,"N":5}', "5", "5"),
         ("strict-upper", '{"n":2}', "invalid", "invalid"),
@@ -420,6 +420,16 @@ def verify(client, family, directory, env=None):
     assert padded.returncode == 0 and padded.stdout.strip() == "5", (padded.stdout, padded.stderr)
     distant = execute("large-index", {"n": [2, 5]})
     assert distant.returncode == 0 and distant.stdout.strip() == "NULL", (distant.stdout, distant.stderr)
+    # Native SQL/JSON scalar text distinguishes a JSON Boolean from a string and
+    # preserves the decimal scale even when the data has an explicit exponent.
+    for token, expected in (
+            ("false", "f"), ("true", "t"), ('"true"', "true"), ('"false"', "false"),
+            ("1.20", "1.20"), ("-0.000", "0.000"), ("1e+2", "100"), ("1.2300e-5", "0.000012300"),
+            ("-0.070000E+2", "-7.0000"), ("0.00000e2", "0.000"), ("0e2", "0"),
+            ("9007199254740993.001000", "9007199254740993.001000"),
+            ('"~1.20"', "~1.20"), ('"ends~~"', "ends~~"), ('"𐐷~"', "𐐷~"), ('""', "")):
+        result = execute("text", '{"n":' + token + '}', raw=True)
+        assert result.returncode == 0 and result.stdout.rstrip("\n") == expected, (token, result.stdout, result.stderr)
     for case in ("scalar", "scalar-default"):
         for doc in (None, {}, {"n": None}, {"n": False}, {"n": "x"}, {"n": 19}, {"n": [1]}, {"n": {}}):
             actual = execute(case, doc)
@@ -439,7 +449,7 @@ def verify(client, family, directory, env=None):
               ("decimal", {"n":"1234567890123456789012345.1234"}, "NULL"), ("unsigned", {}, str(2**64-1)), ("unsigned", {"n": 2**64-1}, str(2**64-1)),
               ("unsigned", {"n": "invalid"}, "NULL"), ("double", {"n": 1.0000000000000002}, "1.0000000000000002"),
               ("double", {"n": "invalid"}, "-1.25")] if mysql else []) + (
-             [("text", {"n": "é"}, "é"), ("text", {"n": True}, "true"), ("text", {"n": None}, "NULL"),
+             [("text", {"n": "é"}, "é"), ("text", {"n": True}, "t"), ("text", {"n": None}, "NULL"),
               ("text", {"n": "x" * 69000}, "x" * 69000), ("text-default", {}, "missing's"),
               ("text-default", {"n": [1]}, "bad"), ("text-default", {"n": None}, "NULL")])
     for case, doc, expected in cases:
@@ -718,7 +728,7 @@ def verify_object_members(execute, client, family, env):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (
             ("{}", "missing", "missing"),
-            (source, expected_number, expected_number),
+            (source, "12345678901234567890123", expected_number),
             ("null", on_non_object, on_non_object),
             ('{"n":null}', "NULL", "null"),
             ('{"n":[3]}', "invalid", "[3]"),

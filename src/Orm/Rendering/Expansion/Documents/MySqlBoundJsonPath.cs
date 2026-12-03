@@ -4,11 +4,11 @@ namespace Korda.Orm;
 // and walk the bound member names and array indices as data in the prepared statement.
 internal static class MySqlBoundJsonPath
 {
-    internal static void Write(SqlNode document, ParameterNode path, bool wrapped, ISqlWriter writer)
+    internal static void Write(SqlNode document, ParameterNode path, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write("(WITH RECURSIVE raw AS (SELECT ");
-        writer.Visit(document, 0);
+        MySqlJsonScalarText.Input(document, writer, keepNumberText);
         writer.Write(" AS doc,");
         writer.Visit(path with { Constraint = ParameterValueConstraint.MySqlJsonMemberIndexPath }, 0);
         string limit = mysql ? "@@cte_max_recursion_depth" : "@@max_recursive_iterations";
