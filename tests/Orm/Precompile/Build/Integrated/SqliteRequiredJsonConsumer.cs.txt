@@ -122,6 +122,7 @@ internal static class SqliteRequiredJsonConsumer
                 throw new InvalidDataException("A successful NUMERIC outside System.Decimal failed in the wrong phase.");
             }
         }
+        var empty = Sql.Json("{}");
         using var setup = connection.CreateCommand();
         setup.CommandText = "CREATE TEMP TABLE IF NOT EXISTS json_typed_defaults(v TEXT)";
         setup.ExecuteNonQuery();
@@ -135,7 +136,6 @@ internal static class SqliteRequiredJsonConsumer
             OrdinarySqliteRequiredJsonQueries.DecimalValueDefault, SqliteRequiredJsonQueries.DecimalQueryDefault,
             OrdinarySqliteRequiredJsonQueries.DecimalQueryDefault })
         {
-            var empty = Sql.Json("{}");
             var error = Sql.Json("""{"n":"bad"}""");
             var item = Sql.Json("""{"n":12.50}""");
             Store("1.245");
@@ -156,7 +156,6 @@ internal static class SqliteRequiredJsonConsumer
         }
         foreach (var read in new Func<OrmSession, JsonText?, string?>[] { SqliteRequiredJsonQueries.BoundedTextDefault, OrdinarySqliteRequiredJsonQueries.BoundedTextDefault })
         {
-            var empty = Sql.Json("{}");
             var error = Sql.Json("""{"n":123}""");
             Store("🐾x  ");
             if (read(session, empty) != "🐾x" || read(session, error) != "🐾x") throw new InvalidDataException("A width-2 fallback lost Unicode or retained excess spaces.");
@@ -183,7 +182,6 @@ internal static class SqliteRequiredJsonConsumer
             if (read(session, time) != new TimeOnly(1, 2, 3, 457))
                 throw new InvalidDataException("The required time projection lost millisecond rounding.");
         var one = Sql.Json("""{"n":7}""");
-        var empty = Sql.Json("{}");
         var itemNull = Sql.Json("""{"n":null}""");
         var array = Sql.Json("""{"n":[1,2]}""");
         foreach (var method in new Func<OrmSession, JsonText?, int>[] { SqliteRequiredJsonQueries.Value, OrdinarySqliteRequiredJsonQueries.Value })
