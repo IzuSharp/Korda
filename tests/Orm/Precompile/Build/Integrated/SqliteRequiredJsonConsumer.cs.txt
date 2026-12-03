@@ -19,6 +19,16 @@ internal static class SqliteRequiredJsonConsumer
         foreach (var read in new Func<OrmSession, DateTimeOffset?, DateTimeOffset?>[] { SqliteRequiredJsonQueries.UtcQuery, OrdinarySqliteRequiredJsonQueries.UtcQuery })
             if (read(session, null) is not null || read(session, epoch.AddTicks(-4990)) is not { } near || !near.EqualsExact(epoch))
                 throw new InvalidDataException("The nullable UTC result lost its null state or nearest instant.");
+        foreach (var read in new Func<OrmSession, JsonText?, sbyte>[] { SqliteRequiredJsonQueries.SignedByte, OrdinarySqliteRequiredJsonQueries.SignedByte })
+        {
+            if (read(session, Sql.Json("""{"n":"-0x80"}""")) != sbyte.MinValue || read(session, Sql.Json("""{"n":128}""")) != -7)
+                throw new InvalidDataException("A checked signed byte failed at its conversion boundary.");
+            Missing(() => read(session, null));
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, uint?>[] { SqliteRequiredJsonQueries.UnsignedQuery, OrdinarySqliteRequiredJsonQueries.UnsignedQuery })
+            if (read(session, Sql.Json("""{"n":4294967295}""")) != uint.MaxValue || read(session, Sql.Json("""{"n":-1}""")) != 17 ||
+                read(session, Sql.Json("""{"n":"9"}""")) != 17 || read(session, Sql.Json("{}")) is not null)
+                throw new InvalidDataException("The unsigned query result lost its range or JSON token kind.");
         var time = new TimeOnly(1, 2, 3, 456, 789);
         foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
             if (read(session, time) != new TimeOnly(1, 2, 3, 457))

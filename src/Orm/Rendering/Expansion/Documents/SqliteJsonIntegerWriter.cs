@@ -4,6 +4,10 @@ internal static class SqliteJsonIntegerWriter
 {
     internal static (string Minimum, string Maximum)? Bounds(SqlTypeDescriptor type)
     {
+        if (type == SqlTypes.NullableInt8.Descriptor || type == SqlTypes.Int8.Descriptor) return ("-128", "127");
+        if (type == SqlTypes.NullableUInt8.Descriptor || type == SqlTypes.UInt8.Descriptor) return ("0", "255");
+        if (type == SqlTypes.NullableUInt16.Descriptor || type == SqlTypes.UInt16.Descriptor) return ("0", "65535");
+        if (type == SqlTypes.NullableUInt32.Descriptor || type == SqlTypes.UInt32.Descriptor) return ("0", "4294967295");
         if (type == SqlTypes.NullableInt16.Descriptor || type == SqlTypes.Int16.Descriptor) return ("-32768", "32767");
         if (type == SqlTypes.NullableInt32.Descriptor || type == SqlTypes.Int32.Descriptor) return ("-2147483648", "2147483647");
         if (type == SqlTypes.NullableInt64.Descriptor || type == SqlTypes.Int64.Descriptor) return ("-9223372036854775808", "9223372036854775807");
@@ -76,7 +80,7 @@ internal static class SqliteJsonIntegerWriter
             {{StringDigits}}
           ),
           {{IntegerScan(range)}}
-        SELECT coalesce((SELECT CAST(CASE WHEN negative THEN value ELSE -value END AS TEXT) FROM scan WHERE step > length(digits)),1))
+        SELECT coalesce((SELECT CAST(CASE WHEN negative THEN value ELSE -value END AS TEXT) FROM scan WHERE step > length(digits) AND value >= bound),1))
         END
         """;
 }

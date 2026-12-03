@@ -26,6 +26,14 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(instant, SqlTypes.NullableTimestampTz)), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableTimestampTz.Precision(3))).Single(session);
 
+    internal static sbyte SignedByte(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int8)
+            .DefaultOnError(Sql.Literal((sbyte)-7))).Single(session);
+
+    internal static uint? UnsignedQuery(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableUInt32)
+            .DefaultOnError(Sql.Literal((uint?)17, SqlTypes.NullableUInt32))).Single(session);
+
     internal static JsonText Token(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(Sql.GetDataType<JsonText>())).Single(session);
 }

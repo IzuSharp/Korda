@@ -61,10 +61,12 @@ internal static class SqliteJsonPathWriter
         var errorRule = PolicyRule(node.OnError.Policy, "error");
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
-        if (requiredResult || utcResult || emptyRule is not null || errorRule is not null)
+        bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
+        if (requiredResult || utcResult || narrowInteger || emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
+            if (narrowInteger) RequireResult("checked-" + node.ResultType.Id.Value, "document.sqlite.json1-checked-integer");
             if (utcResult) RequireResult("typed-utc-timestamp", "document.sqlite.json1-typed-temporal");
             void RequireResult(string shape, string rule)
             {

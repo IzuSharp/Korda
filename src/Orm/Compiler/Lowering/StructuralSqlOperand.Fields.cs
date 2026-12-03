@@ -20,9 +20,13 @@ internal sealed partial class StructuralSqlOperand
     private static Query<object>? Projection(IField first, IField? second) => first switch
     {
         Field<byte[]> f => Select(f, second),
+        Field<sbyte> f => Select(f, second),
         Field<sbyte?> f => Select(f, second),
+        Field<byte> f => Select(f, second),
         Field<byte?> f => Select(f, second),
+        Field<ushort> f => Select(f, second),
         Field<ushort?> f => Select(f, second),
+        Field<uint> f => Select(f, second),
         Field<uint?> f => Select(f, second),
         Field<ulong?> f => Select(f, second),
         Field<int> f => Select(f, second),

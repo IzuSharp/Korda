@@ -43,6 +43,10 @@ internal static class SqliteJsonPathCases
             Emit(name + "-error-error", flag.NullOnEmpty().ErrorOnError(), doc);
         }
         TypedValue("uuid", SqlTypes.NullableUuid);
+        TypedValue("int8", SqlTypes.NullableInt8);
+        TypedValue("uint8", SqlTypes.NullableUInt8);
+        TypedValue("uint16", SqlTypes.NullableUInt16);
+        TypedValue("uint32", SqlTypes.NullableUInt32);
         TypedValue("int16", SqlTypes.NullableInt16);
         TypedValue("int32", SqlTypes.NullableInt32);
         TypedValue("int64", SqlTypes.NullableInt64);
@@ -60,6 +64,10 @@ internal static class SqliteJsonPathCases
         }
         TypedQuery("uuid", SqlTypes.NullableUuid);
         TypedQuery("boolean", SqlTypes.NullableBoolean);
+        TypedQuery("int8", SqlTypes.NullableInt8);
+        TypedQuery("uint8", SqlTypes.NullableUInt8);
+        TypedQuery("uint16", SqlTypes.NullableUInt16);
+        TypedQuery("uint32", SqlTypes.NullableUInt32);
         TypedQuery("int16", SqlTypes.NullableInt16);
         TypedQuery("int32", SqlTypes.NullableInt32);
         TypedQuery("int64", SqlTypes.NullableInt64);
@@ -471,6 +479,10 @@ internal static class SqliteJsonPathCases
                 typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor :
                 typeof(T) == typeof(float?) ? SqlTypes.NullableFloat32.Descriptor :
                 typeof(T) == typeof(double?) ? SqlTypes.NullableFloat64.Descriptor :
+                typeof(T) == typeof(sbyte?) ? SqlTypes.NullableInt8.Descriptor :
+                typeof(T) == typeof(byte?) ? SqlTypes.NullableUInt8.Descriptor :
+                typeof(T) == typeof(ushort?) ? SqlTypes.NullableUInt16.Descriptor :
+                typeof(T) == typeof(uint?) ? SqlTypes.NullableUInt32.Descriptor :
                 typeof(T) == typeof(short?) ? SqlTypes.NullableInt16.Descriptor :
                 typeof(T) == typeof(int?) ? SqlTypes.NullableInt32.Descriptor :
                 typeof(T) == typeof(long?) ? SqlTypes.NullableInt64.Descriptor :
