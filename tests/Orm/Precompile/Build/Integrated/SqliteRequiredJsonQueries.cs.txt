@@ -34,6 +34,14 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableUInt32)
             .DefaultOnError(Sql.Literal((uint?)17, SqlTypes.NullableUInt32))).Single(session);
 
+    internal static decimal Decimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Decimal.Precision(28, 14))
+            .DefaultOnError(Sql.Literal(-7m, SqlTypes.Decimal.Precision(28, 14)))).Single(session);
+
+    internal static decimal? Fraction(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableDecimal.Precision(28, 28))).Single(session);
+
     internal static JsonText Token(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(Sql.GetDataType<JsonText>())).Single(session);
 }
