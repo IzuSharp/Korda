@@ -382,6 +382,14 @@ internal static class SqliteJsonPathCases
                 !entry.ValidatorIds.Contains("document.sqlite.json-path.evaluation"))
                 throw new InvalidOperationException("Missing validated SQLite path outcome: " + id);
         }
+        foreach (var id in new[] { "document.default-on-empty", "document.default-on-error" })
+        {
+            var entry = caps.Require(id, "default");
+            if (entry is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect,
+                    LoweringRuleId: "document.sqlite.json1-lazy-default" } ||
+                !entry.ValidatorIds.Contains("document.sqlite.json-path.default"))
+                throw new InvalidOperationException("Missing lazy SQLite path fallback: " + id);
+        }
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
