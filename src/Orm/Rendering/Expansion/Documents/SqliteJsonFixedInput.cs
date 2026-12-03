@@ -5,12 +5,15 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonFixedInput
 {
-    internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool allowScalarFilters = false)
     {
         if (!FixedDocument(document) || steps.Count == 0) return null;
         SqlNode? value = document;
         foreach (var step in steps)
         {
+            // A filter can discard a proven scalar without changing the retained
+            // item's type. Subsequent structural or transforming steps still fail.
+            if (allowScalarFilters && value is (ParameterNode or LiteralNode) && SqliteJsonFilter.IsFilter(step)) continue;
             if (value is not JsonConstructionNode constructor) return null;
             value = constructor.Operation switch
             {

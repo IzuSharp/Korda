@@ -291,7 +291,7 @@ internal static class SqliteJsonPathCases
         {
             var target = SqlTypes.NullableTimestampTz.Precision(precision);
             var utcFallback = Sql.Value(Sql.Param("utcFallback", target));
-            var valueResult = Sql.JsonValue(utcArray.AbsentOnNull(), utcPath).Returning(target)
+            var valueResult = Sql.JsonValue(utcArray, Sql.Literal("$[0] ? (@ != null)")).Returning(target)
                 .DefaultOnEmpty(utcFallback);
             var queryResult = Sql.JsonQuery(utcArray, utcPath).Returning(target)
                 .DefaultOnError(utcFallback);
