@@ -52,7 +52,7 @@ internal static class MariaStoredJsonPath
         string method = "(LEFT(w.tail,1)='.' AND RIGHT(" + arg + ",1)=')')";
         string expand = "(JSON_TYPE(w.v)='ARRAY' AND ((LEFT(w.tail,1)='.' AND NOT " + method + " AND NOT w.strict_mode) OR " + wildcard + "))";
         writer.Write(" UNION ALL SELECT w.id,w.original,w.selector,CASE WHEN " + method + " THEN " +
-            MySqlJsonMemberChain.ItemMethod.TypeResult("w.v", false) + " WHEN LEFT(w.tail,1)='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " +
+            MySqlJsonMemberChain.ItemMethod.BoundResult("w.v", arg, "w.strict_mode", false) + " WHEN LEFT(w.tail,1)='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " +
             "(SELECT COALESCE(k.v,'null') FROM JSON_TABLE(CASE WHEN JSON_TYPE(h.obj)='OBJECT' AND JSON_LENGTH(h.obj)>0 " +
             "THEN JSON_OBJECT_TO_ARRAY(h.obj) ELSE '[]' END,'$[*]' COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
             "WHERE CONVERT(k.label USING binary)=CONVERT(" + MySqlMemberIndexTokens.NameValue(arg) + " USING binary) ORDER BY k.n DESC LIMIT 1) " +

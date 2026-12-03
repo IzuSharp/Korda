@@ -36,7 +36,7 @@ internal static class MySqlBoundJsonPath
         // Append an ordinal only while descending an array. Eight hexadecimal digits
         // cover any index in a legal packet, and a MySQL JSON document has at most 100 levels.
         writer.Write("walk(i,v,ord) AS (SELECT 0,COALESCE(d.doc,'null'),CAST('' AS CHAR(1024) CHARACTER SET ascii) FROM d " +
-            "UNION ALL SELECT w.i+1,CASE WHEN s.kind='(' THEN " + MySqlJsonMemberChain.ItemMethod.TypeResult("w.v", keepNumberText) +
+            "UNION ALL SELECT w.i+1,CASE WHEN s.kind='(' THEN " + MySqlJsonMemberChain.ItemMethod.BoundResult("w.v", "s.arg", "s.strict_mode", keepNumberText) +
             " WHEN s.kind='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " + member +
             " WHEN " + wildcard + " THEN CASE WHEN JSON_TYPE(w.v)='ARRAY' THEN COALESCE(e.element,'null') WHEN NOT s.strict_mode THEN w.v END " +
             "WHEN s.kind='[' AND JSON_TYPE(w.v)='ARRAY' THEN JSON_EXTRACT(w.v,CONCAT('$[',s.arg,']')) " +

@@ -223,6 +223,8 @@ internal static partial class PathPolicyChecks
             }
             foreach (var (json, path, expected) in new (string, string, string?)[] {
                 ("12345678901234567890123", "$.type()", "number"), ("\"~123\"", "$.type()", "string"),
+                ("[]", "strict $.SiZe()", "0"), ("[1,2]", "$.size()", "2"),
+                ("true", "$.size().type()", "number"), ("true", "strict $.size()", null),
                 ("[]", "$.TYPE().type( )", "string"), ("null", "$.type()", "null"),
                 ("[3]", "$[*]", "3"), ("[[7],[]]", "strict $[*][*]", "7"),
                 ("[3,4]", "$[*]", null), ("3", "lax $[ * ]", "3"), ("3", "strict $[*]", null),
@@ -235,7 +237,7 @@ internal static partial class PathPolicyChecks
                 if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
                     throw new InvalidDataException("A changing selector returned the wrong value or changed the getter order.");
             }
-            foreach (string unsupported in new[] { "$[**]", "$.a ? (@ > 1)", "$.a.type(1)", "$[-1]", "$[01]",
+            foreach (string unsupported in new[] { "$[**]", "$.a ? (@ > 1)", "$.a.type(1)", "$.a.size(1)", "$[-1]", "$[01]",
                 "$[2147483648]", "$.\"unfinished", """$."\u0000" """, """$."\ud800" """, """$."\udc00" """, "$.n\0tail" })
             {
                 trace.Clear();
