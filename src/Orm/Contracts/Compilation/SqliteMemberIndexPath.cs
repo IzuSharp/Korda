@@ -9,7 +9,7 @@ namespace Korda.Orm;
 // tokens as data and keeps the original text available at every other occurrence.
 internal static class SqliteMemberIndexPath
 {
-    internal static bool Accepts(string path, bool allowNullCharacter = true, bool allowArrayWildcard = false)
+    internal static bool Accepts(string path, bool allowNullCharacter = true, bool allowArrayWildcard = false, bool allowTypeMethod = false)
     {
         var text = path.AsSpan().Trim(" \t\r\n".AsSpan());
         int root = text.IndexOf('$');
@@ -26,6 +26,11 @@ internal static class SqliteMemberIndexPath
         {
             if (text[i++] == '.')
             {
+                if (allowTypeMethod && TypeMethodLength(text[i..]) is > 0 and var method)
+                {
+                    i += method;
+                    continue;
+                }
                 if (i < text.Length && text[i] == '"')
                 {
                     if (!ReadQuoted(text, ref i, allowNullCharacter)) return false;
@@ -48,6 +53,17 @@ internal static class SqliteMemberIndexPath
                 !int.TryParse(index, NumberStyles.None, CultureInfo.InvariantCulture, out _)) return false;
         }
         return true;
+    }
+
+    private static int TypeMethodLength(ReadOnlySpan<char> text)
+    {
+        const string whitespace = " \t\r\n";
+        var token = text.TrimStart(whitespace.AsSpan());
+        if (!token.StartsWith("type", StringComparison.OrdinalIgnoreCase)) return 0;
+        token = token[4..].TrimStart(whitespace.AsSpan());
+        if (token.IsEmpty || token[0] != '(') return 0;
+        token = token[1..].TrimStart(whitespace.AsSpan());
+        return !token.IsEmpty && token[0] == ')' ? text.Length - token.Length + 1 : 0;
     }
 
     internal static bool ReadName(ReadOnlySpan<char> path, ref int position)
