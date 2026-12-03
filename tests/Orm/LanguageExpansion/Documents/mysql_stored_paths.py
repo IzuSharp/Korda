@@ -77,6 +77,14 @@ def relative_index_cases():
         ('{"a.b":[{"x":1},{"x":3}]}', '$."a.b"[last].x', "3", [3]),
         ("[[1,2],[],[3,4]]", "$[*][last]", "invalid", [2, 4]),
         ("[[1,2],[],[3,4]]", "strict $[*][last-1]", "invalid", None),
+        ("[[1,2],[]]", "$[last].size()", "0", [0]),
+        ("[[1,2],[]]", "$[last-1].size()", "2", [2]),
+        ("[3]", "strict $[last].size()", "invalid", None),
+        ('["x",{}]', "$[last].type()", "object", ["object"]),
+        ('{"last":[null,true]}', '$."last"[last].type()', "boolean", ["boolean"]),
+        ("[2,1,3]", "$.size()[last]", "3", [3]),
+        ("[[],[2,3],[]]", "$[*].size()[last]", "invalid", [0, 2, 0]),
+        ("[[1,3],null,[]]", "strict $[*][last].type()", "invalid", None),
         (None, "$[last]", None, None),
     ]
 
