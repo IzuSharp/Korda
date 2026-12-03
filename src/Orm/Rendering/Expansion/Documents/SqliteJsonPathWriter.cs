@@ -12,7 +12,8 @@ internal static class SqliteJsonPathWriter
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
         int? width = !query && node.ResultType.Nullability == SqlNullability.Nullable ? JsonConstructorResult.CharacterLimit(node.ResultType) : null;
-        bool scalarWire = width.HasValue || !query && node.ResultType == SqlTypes.NullableBinary.Descriptor;
+        bool binary = !query && node.ResultType == SqlTypes.NullableBinary.Descriptor;
+        bool scalarWire = !query && text || width.HasValue || binary;
         bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor;
         var bounds = SqliteJsonIntegerWriter.Bounds(node.ResultType);
         bool integral = boolean || bounds.HasValue;
@@ -100,7 +101,7 @@ internal static class SqliteJsonPathWriter
         else if (scalarWire)
         {
             writer.Write("CASE WHEN j IS NULL THEN NULL ELSE ");
-            SqliteJsonScalarWire.Write(width, writer);
+            SqliteJsonScalarWire.Write(width, binary, writer);
             writer.Write(" END");
         }
         else if (temporal is not null) temporal.WriteValue(query, writer);
@@ -126,7 +127,6 @@ internal static class SqliteJsonPathWriter
         else
         {
             writer.Write("CASE json_type(j) WHEN 'null' THEN 0 WHEN 'array' THEN 1 WHEN 'object' THEN 1 ");
-            if (text) writer.Write("WHEN 'text' THEN j ->> '$' ");
             writer.Write("ELSE j END");
         }
         // OFFSET prevents flattening: the document and extracted item each evaluate once.

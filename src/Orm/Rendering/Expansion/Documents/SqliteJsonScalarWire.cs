@@ -6,7 +6,7 @@ namespace Korda.Orm;
 // SQL storage class so that the integer markers cannot collide with text or blobs.
 internal static class SqliteJsonScalarWire
 {
-    internal static void Write(int? width, ISqlWriter writer)
+    internal static void Write(int? width, bool binary, ISqlWriter writer)
     {
         writer.Write("(WITH RECURSIVE item_input(j) AS (SELECT j), " +
             SqliteJsonNumericStep.SplitDecimal + """
@@ -19,6 +19,11 @@ internal static class SqliteJsonScalarWire
                  WHEN 'real' THEN coalesce((SELECT value FROM numeric_text),1) ELSE 1 END FROM item_input
              )
             """);
+        if (width is null && !binary)
+        {
+            writer.Write(" SELECT value FROM scalar)");
+            return;
+        }
         writer.Write(CharacterTokens);
         if (width is int length)
         {
