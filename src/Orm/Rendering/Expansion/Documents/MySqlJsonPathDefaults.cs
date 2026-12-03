@@ -68,14 +68,20 @@ internal static class MySqlJsonPathDefaults
             writer.Write(" THEN ");
             Fallback(node.OnError);
         }
-        if (wrapped && sequence)
+        bool combinedWrapper = textualJson && wrapped && sequence;
+        if (wrapped && sequence && !combinedWrapper)
         {
             writer.Write(" WHEN " + multiple + " THEN ");
             if (wrapColumn is null) Checked(parent, false, true);
             else MariaJsonColumnMembers.WriteWrapped(wrapTable!, wrapColumn, memberChain!, present, enclosingBytes, text, writer);
         }
         writer.Write(" ELSE ");
-        if (query)
+        if (combinedWrapper)
+        {
+            string singleton = node.Wrapper == JsonWrapper.Unconditional ? "JSON_ARRAY(JSON_EXTRACT(" + item + ",'$'))" : item;
+            Checked("IF(" + multiple + "," + parent + "," + singleton + ")", false, true);
+        }
+        else if (query)
             Checked(item, node.Wrapper == JsonWrapper.Unconditional, true);
         else
         {

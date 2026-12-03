@@ -857,6 +857,26 @@ def verify_packet(client, family, directory, env=None):
     assert run("SELECT @@max_allowed_packet").stdout.strip() == "4096"
     forms = ["direct", "derived", "ctas"]
     checked = 0
+    if family == "mysql":
+        # A small selected value can live beyond ICU's 2 KiB UTF-16 scratch
+        # buffer on a connection that accepts a full 4 KiB document.
+        # Also serialize a large selected subtree containing marked strings.
+        query = (directory / "MySql-path-query.sql").read_text()
+        statement = "SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4); PREPARE q FROM @q; "
+        for padding in (16, 2050, 3000):
+            for lexeme in ("12345678901234567890123", "1.2300", '"~12"'):
+                document = ("""CONCAT('{"skip":"',REPEAT('x',""" + str(padding) +
+                            """),'","n":""" + lexeme + """}')""")
+                result = run(statement + "SET @doc=" + document + "; EXECUTE q USING @doc;")
+                assert result.returncode == 0 and result.stdout.strip() == lexeme, (padding, lexeme, result.stderr, result.stdout)
+                checked += 1
+        tree = run(statement + """SET @doc=CONCAT('{"n":{"large":"',REPEAT('x',2600),
+            '","number":12345678901234567890123,"number~":"~1.230","fraction":1.2300}}'); EXECUTE q USING @doc;""")
+        assert tree.returncode == 0, tree.stderr
+        assert json.loads(tree.stdout, parse_float=str) == {
+            "large": "x" * 2600, "number": 12345678901234567890123, "number~": "~1.230", "fraction": "1.2300",
+        }
+        checked += 1
     for n in (682, 683):
         for name, wrappers in (("query", 0), ("conditional", 0), ("wrapped", 1), ("composed", 2), ("nested", 3)):
             original = (directory / (prefix + "-path-" + name + ".sql")).read_text() + " AS result"
