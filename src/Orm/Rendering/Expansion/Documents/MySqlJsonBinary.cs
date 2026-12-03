@@ -2,12 +2,12 @@ namespace Korda.Orm;
 
 internal static class MySqlJsonBinary
 {
-    internal static void Require(ISqlWriter writer)
+    internal static void Require(ISqlWriter writer, bool query)
     {
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-value.scalar.binary",
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", query ? "json-query.serialized.binary" : "json-value.scalar.binary",
                 "document.json-table-path.binary", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
     }
@@ -15,7 +15,7 @@ internal static class MySqlJsonBinary
     // PostgreSQL bytea_in accepts either hex pairs with whitespace between
     // pairs or UTF-8 bytes with doubled backslashes and three-digit octal escapes.
     // SQL NULL signals an invalid conversion to the caller's ON ERROR arm.
-    internal static void WriteWord(string word, ISqlWriter writer)
+    internal static void WriteWord(string word, ISqlWriter writer, string cuts = "bc")
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         string octets = "CONVERT(" + word + " USING binary)";
@@ -30,8 +30,8 @@ internal static class MySqlJsonBinary
             " ELSE CONCAT(");
         for (int i = 0; i < 8; i++)
         {
-            string start = i == 0 ? "0" : "bc.c" + i;
-            string count = i == 7 ? "" : ",bc.c" + (i + 1) + "-" + start;
+            string start = i == 0 ? "0" : cuts + ".c" + i;
+            string count = i == 7 ? "" : "," + cuts + ".c" + (i + 1) + "-" + start;
             if (i != 0) writer.Write(",");
             writer.Write(DecodeEscapes("SUBSTRING(" + octets + "," + start + "+1" + count + ")", mysql));
         }
@@ -42,25 +42,25 @@ internal static class MySqlJsonBinary
     // workspace bytes once hex digits and their delimiter have been marked.
     // Cutting in eighths bounds each buffer without splitting an octal escape
     // or the two backslashes representing a literal backslash.
-    internal static void WriteCuts(string word, ISqlWriter writer)
+    internal static void WriteCuts(string word, ISqlWriter writer, string quarters = "bq", string positions = "bp", string cuts = "bc")
     {
         string octets = "CONVERT(" + word + " USING binary)";
         string first = "IF(OCTET_LENGTH(" + word + ")>@@max_allowed_packet DIV 6,OCTET_LENGTH(" + word + ") DIV 8,0)";
-        WritePositions(i => i + "*" + first, "bq", writer);
+        WritePositions(i => i + "*" + first, quarters, writer);
         string Candidate(int i)
         {
-            string n = "bq.c" + i;
+            string n = quarters + ".c" + i;
             return "CASE WHEN " + n + "=0 THEN 0 WHEN ORD(SUBSTRING(" + octets + "," + n + ",1))=92 THEN " + n +
                 " WHEN ORD(SUBSTRING(" + octets + "," + n + "-1,1))=92 THEN " + n + "-1" +
                 " WHEN ORD(SUBSTRING(" + octets + "," + n + "-2,1))=92 THEN " + n + "-2 ELSE " + n + " END";
         }
-        WritePositions(Candidate, "bp", writer);
+        WritePositions(Candidate, positions, writer);
         string Boundary(int i)
         {
-            string n = "bp.c" + i;
+            string n = positions + ".c" + i;
             return n + "-MOD(" + n + "-OCTET_LENGTH(TRIM(TRAILING X'5C' FROM LEFT(" + octets + "," + n + "))),2)";
         }
-        WritePositions(Boundary, "bc", writer);
+        WritePositions(Boundary, cuts, writer);
     }
 
     private static void WritePositions(Func<int, string> position, string alias, ISqlWriter writer)

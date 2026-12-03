@@ -10,9 +10,9 @@ internal static class MySqlJsonPathDefaults
         var type = node.Returning ?? node.ResultType;
         bool boolean = MySqlJsonBoolean.Accepts(type);
         bool uuid = MySqlJsonUuid.Accepts(type);
-        bool binary = !query && JsonConstructorResult.Binary(type);
+        bool binary = JsonConstructorResult.Binary(type);
         int? width = MySqlJsonCharacter.Width(node);
-        bool queryText = query && (width.HasValue || type == SqlTypes.NullableText.Descriptor);
+        bool queryText = query && (binary || width.HasValue || type == SqlTypes.NullableText.Descriptor);
         bool text = width.HasValue || type == SqlTypes.NullableText.Descriptor;
         if (!text && !boolean && !uuid && !binary && type != Sql.NullableJsonType.Descriptor)
             throw Reject("path-cardinality", "A typed JSON_VALUE conversion is only verified on a single-target path.");
@@ -101,7 +101,7 @@ internal static class MySqlJsonPathDefaults
             writer.Write(")");
             if (!query) writer.Write(" END");
         }
-        else if (binary)
+        else if (binary && !query)
         {
             writer.Write("CASE WHEN JSON_TYPE(" + item + ")='NULL' THEN NULL ELSE COALESCE(");
             MySqlJsonScalarText.Write(item, encodeNumbers, 0, writer, Error, () => writer.Write("NULL"), binaryResult: true);
@@ -139,7 +139,7 @@ internal static class MySqlJsonPathDefaults
         }
         writer.Write(" END");
         if (boolean) writer.Write(" AS SIGNED)");
-        else if (binary) writer.Write(" AS BINARY)");
+        else if (binary) writer.Write(query ? " AS CHAR CHARACTER SET utf8mb4)" : " AS BINARY)");
         else if (uuid || text || textualJson) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
         if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null && boundPath is null)
         {
@@ -178,7 +178,7 @@ internal static class MySqlJsonPathDefaults
         if (queryText)
         {
             querySource?.End(writer);
-            MySqlJsonQueryText.Write(node, width, encodeNumbers, writer, querySource);
+            MySqlJsonQueryText.Write(node, width, encodeNumbers, writer, querySource, binary, prefix);
         }
 
         void Checked(string value, bool wrap, bool json)

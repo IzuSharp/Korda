@@ -75,16 +75,20 @@ internal static class MySqlOutcomeRuleCases
                 throw new Exception("Typed UUID RETURNING accepted an invalid rule.");
             }
         }
-        var binaryRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.scalar.binary");
-        var binary = Sql.JsonValue(document, path).Returning(SqlTypes.NullableBinary);
-        foreach (var invalidRule in new[] { binaryRule with { Phase = ExpansionPhase.AfterDialect },
-                                            binaryRule with { LoweringRuleId = "document.json-table-path.uuid" } })
+        foreach (var (representation, binary) in new[] {
+            ("json-value.scalar.binary", Sql.JsonValue(document, path).Returning(SqlTypes.NullableBinary).Node),
+            ("json-query.serialized.binary", Sql.JsonQuery(document, path).Returning(SqlTypes.NullableBinary).Node) })
         {
-            var changed = profile with { Rules = new WrongRule(invalidRule) };
-            try { _ = new TestWriter(changed, _ => throw new Exception("Rejected binary result visited an operand.")).Render(binary.Node); }
-            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
-                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
-            throw new Exception("Binary JSON_VALUE accepted an invalid rule.");
+            var binaryRule = ExpansionCatalog.Describe(profile).Require("document.returning", representation);
+            foreach (var invalidRule in new[] { binaryRule with { Phase = ExpansionPhase.AfterDialect },
+                    binaryRule with { LoweringRuleId = "document.json-table-path.uuid" } })
+            {
+                var changed = profile with { Rules = new WrongRule(invalidRule) };
+                try { _ = new TestWriter(changed, _ => throw new Exception("Rejected binary result visited an operand.")).Render(binary); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+                throw new Exception($"{representation} accepted an invalid rule.");
+            }
         }
         var widthCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.bound-or-literal.varchar");
         var capturedText = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText.Length(2));

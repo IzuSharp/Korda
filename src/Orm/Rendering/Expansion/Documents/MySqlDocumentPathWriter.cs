@@ -52,8 +52,8 @@ internal static class MySqlDocumentPathWriter
         if (boolean) MySqlJsonBoolean.Require(writer, "json-path.scalar.boolean");
         bool uuid = MySqlJsonUuid.Accepts(type);
         if (uuid) MySqlJsonUuid.Require(writer);
-        bool binary = !query && JsonConstructorResult.Binary(type);
-        if (binary) MySqlJsonBinary.Require(writer);
+        bool binary = JsonConstructorResult.Binary(type);
+        if (binary) MySqlJsonBinary.Require(writer, query);
         int? width = MySqlJsonCharacter.Width(node);
         if (width.HasValue) MySqlJsonCharacter.Require(writer, query);
         bool pathResult = width.HasValue || binary || uuid || boolean || type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor;

@@ -90,12 +90,13 @@ internal static class MySqlJsonQueryText
             "FROM qfold" + levels.ToString(CultureInfo.InvariantCulture) + " GROUP BY scope_id)");
     }
 
-    internal static void Write(JsonConstructionNode node, int? width, bool encoded, ISqlWriter writer, MariaJsonQueryTextSource? source = null)
+    internal static void Write(JsonConstructionNode node, int? width, bool encoded, ISqlWriter writer, MariaJsonQueryTextSource? source = null,
+        bool binary = false, string prefix = "")
     {
         WriteRows(width, encoded, writer, source);
         string result = source?.ResultAlias ?? "totals";
         string tooLong = width is int max ? " OR chars>" + max.ToString(CultureInfo.InvariantCulture) : "";
-        writer.Write(" SELECT CASE ");
+        writer.Write(binary ? " SELECT CAST(CASE " : " SELECT CASE ");
         source?.CheckDocument(writer);
         writer.Write("WHEN flag IS NULL OR flag=-3 THEN NULL WHEN flag=-1 THEN ");
         Outcome(node.OnEmpty);
@@ -105,7 +106,17 @@ internal static class MySqlJsonQueryText
         Outcome(node.OnError);
         writer.Write(" WHEN bytes>@@max_allowed_packet THEN ");
         Error();
-        writer.Write(" ELSE " + result + ".raw END FROM totals" + (source is null ? "" : " AS " + result));
+        if (binary)
+        {
+            writer.Write(" ELSE COALESCE(");
+            MySqlJsonBinary.WriteWord(result + ".raw", writer, prefix + "byteedges");
+            writer.Write(",");
+            Outcome(node.OnError);
+            writer.Write(") END AS BINARY)");
+        }
+        else writer.Write(" ELSE " + result + ".raw END");
+        writer.Write(" FROM totals" + (source is null ? "" : " AS " + result));
+        if (binary) MySqlJsonBinary.WriteCuts(result + ".raw", writer, prefix + "bytequarters", prefix + "byteoffsets", prefix + "byteedges");
         source?.Match(writer);
         writer.Write(")");
 
