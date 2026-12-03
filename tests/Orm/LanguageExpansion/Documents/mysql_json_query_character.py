@@ -9,7 +9,7 @@ def verify(client, directory, family, env):
     rows = [
         (None, None, []), ('{}', None, []),
         ('{"s":null}', 'null', ['null']), ('{"s":"true"}', '"true"', ['"true"']),
-        ('{"s":true}', 'true', ['true']), ('{"s":-0.000}', '0.000', ['0.000']),
+        ('{"s":true}', 'true', ['true']), ('{"s":"null"}', '"null"', ['"null"']), ('{"s":-0.000}', '0.000', ['0.000']),
         ('{"s":1.2300e-5}', '0.000012300', ['0.000012300']),
         ('{"s":12345678901234567890123}', '12345678901234567890123', ['12345678901234567890123']),
         ('{"s":[]}', '[]', []),
@@ -108,8 +108,7 @@ def stored_rows(client, directory, family, env):
     def literal(text):
         return "NULL" if text is None else "CONVERT(0x" + text.encode().hex() + " USING utf8mb4)"
 
-    setup = ("CREATE DATABASE IF NOT EXISTS korda_json_query_output; USE korda_json_query_output; "
-             "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload LONGTEXT,selector VARCHAR(120),fallback VARCHAR(25)); "
+    setup = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload LONGTEXT,selector VARCHAR(120),fallback VARCHAR(25)); "
              "INSERT INTO member_source VALUES " + ",".join(
                  "(" + str(i) + "," + ",".join(literal(a) for a in doc) + ")" for i, doc in enumerate(documents)) + "; ")
     number = "12345678901234567890123"
@@ -129,6 +128,19 @@ def stored_rows(client, directory, family, env):
         if name in expected:
             assert not result.returncode and result.stdout.splitlines() == expected[name], (family, name, result)
         else:
-            code = "3140" if family == "MySql" else "4038"
+            code = "3141" if family == "MySql" else "4038"
             assert result.returncode and ("ERROR " + code + " ") in result.stderr, (family, name, result)
-    return sum(map(len, expected.values())) + 2
+    bound_doc = r'{"s":{"a":1,"\u0061":1.20,"z":12345678901234567890123}}'
+    canonical = '{"a": 1.20, "z": 12345678901234567890123}'
+    for name, value, want in [
+        ("path", "$.s", expected["query-serialized-fixed"]),
+        ("document", bound_doc, [canonical] * 8 + ["first", "second"]),
+    ]:
+        file = directory / f"{family}-query-row-with-{name}"
+        arguments = ",".join(["@bound"] * int(file.with_suffix(".parameters").read_text()))
+        sql = (setup + "SET @stmt=" + literal(file.with_suffix(".sql").read_text()) + ",@bound=" + literal(value) +
+               "; PREPARE statement FROM @stmt; EXECUTE statement USING " + arguments + ";")
+        run = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=sql,
+                             text=True, capture_output=True, env=env)
+        assert not run.returncode and run.stdout.splitlines() == want, (family, name, run)
+    return sum(map(len, expected.values())) + 2 + 20

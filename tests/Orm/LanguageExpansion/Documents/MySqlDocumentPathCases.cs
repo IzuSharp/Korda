@@ -59,19 +59,29 @@ internal static class MySqlDocumentPathCases
                 var selector = capturePath ? Sql.Value(selectorParameter) : storedPath;
                 var field = Sql.JsonValue(json, selector).Returning(SqlTypes.NullableText)
                     .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText));
-                var select = Sql.Select(field).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
-                var rendered = SqlRenderer.Render(select, profile with { Rules = new ColumnRules(), Placeholders = PlaceholderStyle.Named });
-                var occurrences = rendered.Parameters;
-                var expected = capturePath ? ParameterValueConstraint.MySqlJsonMemberIndexPath : ParameterValueConstraint.None;
-                if (occurrences.IsEmpty || occurrences.Any(p => p.Slot != (capturePath ? selectorParameter.Id : document.Id) ||
-                    p.Constraint != expected || p.Type != (capturePath ? SqlTypes.Text.Descriptor : Sql.NullableJsonType.Descriptor)))
-                    throw new InvalidOperationException("The hybrid path changed the input handle, descriptor or constraint.");
-                string sql = rendered.Sql;
-                foreach (var occurrence in occurrences.Reverse())
-                    sql = sql.Replace("@" + occurrence.Name, "?", StringComparison.Ordinal);
-                string name = Path.Combine(directory, family + "-row-with-" + (capturePath ? "path" : "document"));
-                File.WriteAllText(name + ".sql", sql);
-                File.WriteAllText(name + ".parameters", occurrences.Length.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                Write("-row-with-", field, false);
+                Write("-query-row-with-", Sql.JsonQuery(json, selector).Returning(SqlTypes.NullableText)
+                    .WithoutWrapper().DefaultOnEmpty(source.Column("fallback", SqlTypes.NullableText)).NullOnError(), true);
+
+                void Write(string suffix, Field<string?> expression, bool validOnly)
+                {
+                    var id = source.Column("id", SqlTypes.Int32);
+                    var select = Sql.Select(expression).From(source);
+                    if (validOnly) select = select.Where(id.Lt(Sql.Literal(10)));
+                    select = select.OrderBy(id.Asc());
+                    var rendered = SqlRenderer.Render(select, profile with { Rules = new ColumnRules(), Placeholders = PlaceholderStyle.Named });
+                    var occurrences = rendered.Parameters;
+                    var expected = capturePath ? ParameterValueConstraint.MySqlJsonMemberIndexPath : ParameterValueConstraint.None;
+                    if (occurrences.IsEmpty || occurrences.Any(p => p.Slot != (capturePath ? selectorParameter.Id : document.Id) ||
+                        p.Constraint != expected || p.Type != (capturePath ? SqlTypes.Text.Descriptor : Sql.NullableJsonType.Descriptor)))
+                        throw new InvalidOperationException("The hybrid path changed the input handle, descriptor or constraint.");
+                    string sql = rendered.Sql;
+                    foreach (var occurrence in occurrences.Reverse())
+                        sql = sql.Replace("@" + occurrence.Name, "?", StringComparison.Ordinal);
+                    string name = Path.Combine(directory, family + suffix + (capturePath ? "path" : "document"));
+                    File.WriteAllText(name + ".sql", sql);
+                    File.WriteAllText(name + ".parameters", occurrences.Length.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                }
             }
 
             var mixedColumnPath = Sql.Literal("$.items[0].v");
