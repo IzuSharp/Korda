@@ -41,6 +41,11 @@ internal static class RoutineValueInputs
         if (scalar is null) return null;
         if (captured == scalar.Descriptor) return scalar.Descriptor;
         if (captured == scalar.InferredDescriptor) return scalar.InferredDescriptor;
+        if (scalar.Carrier == SpecialType.System_Decimal && captured.Facets is { Precision: int precision, Scale: int scale })
+        {
+            var number = SqlTypeInspection.SetPrecisionScale(scalar.Descriptor, precision, scale);
+            return number == captured ? number : null;
+        }
         if (scalar.Carrier != SpecialType.System_String || captured.Facets.Length is not { } width) return null;
         var text = captured.Nullability == SqlNullability.Nullable ? SqlTypes.NullableText.Descriptor : SqlTypes.Text.Descriptor;
         var bounded = SqlTypeInspection.SetLength(text, width);

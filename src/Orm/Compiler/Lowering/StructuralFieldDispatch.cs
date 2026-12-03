@@ -20,6 +20,7 @@ internal static class StructuralFieldDispatch
             Field<ushort?> field => operation.Run(field),
             Field<uint> field => operation.Run(field),
             Field<uint?> field => operation.Run(field),
+            Field<ulong> field => operation.Run(field),
             Field<ulong?> field => operation.Run(field),
             Field<short> field => operation.Run(field),
             Field<short?> field => operation.Run(field),
