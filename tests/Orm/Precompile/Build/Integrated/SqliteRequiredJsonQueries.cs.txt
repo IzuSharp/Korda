@@ -14,6 +14,10 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int16)
             .Default(Sql.Literal((short)13)).OnEmpty().Default(Sql.Literal((short)-7)).OnError()).Single(session);
 
+    internal static TimeOnly Time(OrmSession session, TimeOnly value) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(value, SqlTypes.Time)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.Time.Precision(3))).Single(session);
+
     internal static JsonText Token(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(Sql.GetDataType<JsonText>())).Single(session);
 }

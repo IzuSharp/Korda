@@ -6,6 +6,10 @@ internal static class SqliteRequiredJsonConsumer
 {
     internal static void Verify(OrmSession session)
     {
+        var time = new TimeOnly(1, 2, 3, 456, 789);
+        foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
+            if (read(session, time) != new TimeOnly(1, 2, 3, 457))
+                throw new InvalidDataException("The required time projection lost millisecond rounding.");
         var one = Sql.Json("""{"n":7}""");
         var empty = Sql.Json("{}");
         var itemNull = Sql.Json("""{"n":null}""");
