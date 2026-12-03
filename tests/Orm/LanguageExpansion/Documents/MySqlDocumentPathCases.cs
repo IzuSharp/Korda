@@ -36,6 +36,26 @@ internal static class MySqlDocumentPathCases
             ColumnCase("row-path-wrapped", Sql.JsonQuery(payload, storedPath).Returning(Sql.NullableJsonType)
                 .WithUnconditionalWrapper().NullOnEmpty().NullOnError());
 
+            var selectorParameter = Sql.Param("stored_selector", SqlTypes.Text);
+            foreach (bool capturePath in new[] { false, true })
+            {
+                var json = capturePath ? payload : input;
+                var selector = capturePath ? Sql.Value(selectorParameter) : storedPath;
+                var field = Sql.JsonValue(json, selector).Returning(SqlTypes.NullableText)
+                    .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText));
+                var select = Sql.Select(field).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
+                var rendered = SqlRenderer.Render(select, profile with { Rules = new ColumnRules(), Placeholders = PlaceholderStyle.Named });
+                var occurrences = rendered.Parameters;
+                var expected = capturePath ? ParameterValueConstraint.MySqlJsonMemberIndexPath : ParameterValueConstraint.None;
+                if (occurrences.IsEmpty || occurrences.Any(p => p.Slot != (capturePath ? selectorParameter.Id : document.Id) ||
+                    p.Constraint != expected || p.Type != (capturePath ? SqlTypes.Text.Descriptor : Sql.NullableJsonType.Descriptor)))
+                    throw new InvalidOperationException("The hybrid path changed the input handle, descriptor or constraint.");
+                string sql = rendered.Sql;
+                foreach (var occurrence in occurrences.Reverse())
+                    sql = sql.Replace("@" + occurrence.Name, "?", StringComparison.Ordinal);
+                File.WriteAllText(Path.Combine(directory, family + "-row-with-" + (capturePath ? "path" : "document") + ".sql"), sql);
+            }
+
             var mixedColumnPath = Sql.Literal("$.items[0].v");
             ColumnCase("indexed-text", Sql.JsonValue(payload, mixedColumnPath).Returning(SqlTypes.NullableText)
                 .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));

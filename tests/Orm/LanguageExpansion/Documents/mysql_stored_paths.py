@@ -71,4 +71,21 @@ def verify(client, family, directory, env):
                          prepared(selected("id=400")))
             assert result.returncode == 0 and json.loads(result.stdout) == list(range(2051)), (prefix, result)
             executed += 1
+    for capture_path in (False, True):
+        shape = "path" if capture_path else "document"
+        query = (directory / f"{prefix}-row-with-{shape}.sql").read_text()
+        order = query.rindex(" ORDER BY ")
+        query = query[:order] + " WHERE id IN (6,7,10)" + query[order:]
+        # Bind the same captured handle to all physical occurrences in statement order.
+        bind = "SET @sql=" + literal(query) + "; PREPARE p FROM @sql;"
+        using = " EXECUTE p USING " + ",".join("@input" for _ in range(query.count("?"))) + ";"
+        inputs = [("$.Name", ["upper", "upper", "missing"]), ("$.name", ["new", "new", "missing"])] if capture_path else [
+            ('{"Name":"A","name":"B","items":[{"v":7}]}', ["B", "A", "7"]),
+            ('{"Name":"C","name":"D"}', ["D", "C", "missing"]), (None, ["NULL"] * 3)]
+        for value, expected in inputs:
+            bind += "SET @input=" + literal(value) + ";" + using
+        result = run(bind)
+        assert result.returncode == 0 and result.stdout.splitlines() == [
+            line for _, expected in inputs for line in expected], (prefix, shape, result)
+        executed += len(inputs) * 3
     return executed
