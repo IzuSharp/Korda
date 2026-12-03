@@ -9,6 +9,7 @@ import sys
 import tempfile
 from xml.etree import ElementTree as XML
 
+from document_policy_sources import verify as verify_policy_sources
 from upgrade_cases import verify as verify_upgrades
 
 HERE = Path(__file__).resolve().parent
@@ -131,6 +132,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/nested_row_results.py", row_fields / "multisets"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_operators.py", row_fields / "math", "--math-only"], check=True)
         subprocess.run([sys.executable, ROOT / "eng/orm/catalog/verify.py", "--package-output", catalog], check=True)
+        verify_policy_sources(catalog)
         # Build the normal Language project with one additional public overload.
         # The product checkout and its SDK outputs stay untouched.
         control = Path(temp) / "added-overload"
