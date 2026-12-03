@@ -9,20 +9,26 @@ internal static class MySqlJsonQueryNumberWriter
         if (optional is null || JsonNumberTarget.ForReturnType(optional) is not { } target)
             return false;
         if (node.Arguments is not [ParameterNode or LiteralNode, var selector]) return false;
-        if (selector is not LiteralNode { Value: TypedLiteral.TextValue path })
-            throw new KordaOrmException("KORM-DIALECT-001", "document.json-table-path.path-parameter",
-                "Numeric JSON_QUERY requires a fixed path on this profile.");
-        var chain = MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true);
-        if (chain is null || !chain.Steps.All(s => s is MySqlJsonMemberChain.Member or
-                MySqlJsonMemberChain.Subscript or MySqlJsonMemberChain.ArrayElements))
-            throw new KordaOrmException("KORM-DIALECT-001", "document.json-table-path.path-cardinality",
-                "This path has no checked numeric JSON_QUERY lowering.");
+        var pathParameter = selector is ParameterNode parameter && parameter.Type == SqlTypes.Text.Descriptor ? parameter : null;
+        MySqlJsonMemberChain? chain = null;
+        if (pathParameter is null)
+        {
+            if (selector is not LiteralNode { Value: TypedLiteral.TextValue path })
+                throw new KordaOrmException("KORM-DIALECT-001", "document.json-table-path.path-parameter",
+                    "Numeric JSON_QUERY requires a fixed selector or a checked text parameter.");
+            chain = MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true);
+            if (chain is null || !chain.Steps.All(s => s is MySqlJsonMemberChain.Member or
+                    MySqlJsonMemberChain.Subscript or MySqlJsonMemberChain.ArrayElements))
+                throw new KordaOrmException("KORM-DIALECT-001", "document.json-table-path.path-cardinality",
+                    "This path has no checked numeric JSON_QUERY lowering.");
+        }
 
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
         bool floating = target.Store == "DOUBLE";
-        string availability = floating ? "json-query.fixed-path.binary-float" : "json-query.fixed-path.exact-number";
+        string row = pathParameter is null ? "json-query.fixed-path." : "json-query.checked-path.";
+        string availability = row + (floating ? "binary-float" : "exact-number");
         string lowering = floating ? "document.mysql-family.binary-float" : "document.mysql-family.serialized-number";
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
@@ -70,7 +76,10 @@ internal static class MySqlJsonQueryNumberWriter
         {
             writer.Write("(SELECT f.present,f.v," + (mysql ? "(" + rawNumber + " OR (" + marked + "))" : rawNumber) +
                 " AS number_item," + (mysql ? "IF(" + marked + ",SUBSTR(" + text + ",2)," + text + ")" : text) + " AS t FROM ");
-            chain.Write(node.Arguments[0], false, writer, keepNumberText: mysql);
+            if (pathParameter is not null)
+                MySqlBoundJsonPath.Write(node.Arguments[0], pathParameter, false, writer, keepNumberText: mysql);
+            else
+                chain!.Write(node.Arguments[0], false, writer, keepNumberText: mysql);
             writer.Write(" AS f)");
         }
 

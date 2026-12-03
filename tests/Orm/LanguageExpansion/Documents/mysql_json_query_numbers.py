@@ -139,6 +139,29 @@ def error_outcomes(client, family, directory, env):
     return total + 1
 
 
+def changing(client, label, directory, env):
+    count = 0
+    document = '{"n":7,"pairs":[7,8],"a.b":{"x":9}}'
+    cases = [(document, "$.n", 7), (document, '$."a.b".x', 9), (document, "$.absent", 17),
+             (document, "$.pairs[last]", 8), (document, "$.pairs[0 to last]", 19),
+             (document, "$.pairs[0,0]", 19), (document, "$.pairs.size()", 2), (document, "$.n.type()", 19),
+             (document, "strict $.absent", 19), ('{"n":"7"}', "$.n", 19), (None, "$.n", None)]
+    for target in (*RANGES, "float32", "float64"):
+        sql = (directory / f"{label}-query-number-checked-path-{target}.sql").read_text()
+        cmds = [f"SET @q=CONVERT(0x{sql.encode().hex()} USING utf8mb4); PREPARE q FROM @q;"]
+        for doc, path, _ in cases:
+            value = "NULL" if doc is None else "CONVERT(0x" + doc.encode().hex() + " USING utf8mb4)"
+            cmds.append(f"SET @d={value},@p=CONVERT(0x{path.encode().hex()} USING utf8mb4); EXECUTE q USING @d,@p;")
+        run = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input="\n".join(cmds),
+                             text=True, capture_output=True, env=env)
+        if run.returncode:
+            raise AssertionError((label, target, run.stderr.splitlines()[-1:]))
+        for (doc, path, expected), result in zip(cases, run.stdout.splitlines(), strict=True):
+            assert (None if result == "NULL" else Decimal(result)) == expected, (label, target, doc, path, result, expected)
+            count += 1
+    return count
+
+
 def verify(client, family, directory, env=None):
     count = 0
     label = "MySql" if family == "mysql" else "MariaDb"
@@ -164,4 +187,5 @@ def verify(client, family, directory, env=None):
         count += prepared(client, sql, samples, family, selector, env)
     count += floating(client, label, directory, env)
     count += error_outcomes(client, label, directory, env)
+    count += changing(client, label, directory, env)
     print(f"{label} verified {count} numeric JSON_QUERY values, wrappers and outcome branches.")

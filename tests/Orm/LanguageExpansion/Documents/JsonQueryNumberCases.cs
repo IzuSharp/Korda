@@ -7,6 +7,8 @@ internal static class JsonQueryNumberCases
         var parameter = Sql.Param("document", Sql.GetDataType<JsonText?>());
         var document = Sql.Value(parameter);
         var path = Sql.Literal("$.n");
+        var selector = Sql.Param("selector", SqlTypes.Text);
+        var capturedPath = Sql.Value(selector);
         Pair(SqlTypes.Int8, SqlTypes.NullableInt8, (sbyte)17, (sbyte)19);
         Pair(SqlTypes.UInt8, SqlTypes.NullableUInt8, (byte)17, (byte)19);
         Pair(SqlTypes.Int16, SqlTypes.NullableInt16, (short)17, (short)19);
@@ -39,6 +41,10 @@ internal static class JsonQueryNumberCases
 
         void Pair<T>(SqlType<T> required, SqlType<T?> optional, T empty, T error) where T : struct
         {
+            string sql = Render(required, empty, error, "default", capturedPath, bound: true);
+            string nullable = Render(optional, (T?)empty, (T?)error, "default", capturedPath, bound: true);
+            if (sql != nullable) throw new InvalidOperationException("Changing numeric path changed its SQL for a nullable carrier.");
+            File.WriteAllText(Path.Combine(directory, $"{profile.Family}-query-number-checked-path-{required.Descriptor.Id.Value}.sql"), sql);
             foreach (string wrapper in new[] { "default", "without", "conditional", "unconditional" })
             {
                 string req = Render(required, empty, error, wrapper);
@@ -48,7 +54,7 @@ internal static class JsonQueryNumberCases
             }
         }
 
-        string Render<T>(SqlType<T> type, T empty, T error, string wrapper, Field<string>? selectedPath = null)
+        string Render<T>(SqlType<T> type, T empty, T error, string wrapper, Field<string>? selectedPath = null, bool bound = false)
         {
             var field = Sql.JsonQuery(document, selectedPath ?? path).Returning(type);
             field = wrapper switch
@@ -59,14 +65,13 @@ internal static class JsonQueryNumberCases
                 _ => field
             };
             var value = field.DefaultOnEmpty(Sql.Literal(empty, type)).DefaultOnError(Sql.Literal(error, type));
-            int calls = 0;
-            var writer = new TestWriter(profile, slot =>
-            {
-                if (slot.Slot != parameter.Id) throw new InvalidOperationException("JSON_QUERY changed the document identity.");
-                calls++;
-            });
+            var captured = new List<ParameterNode>();
+            var writer = new TestWriter(profile, captured.Add);
             string sql = writer.Render(value.Node);
-            if (calls != 1) throw new InvalidOperationException("JSON_QUERY must evaluate its document exactly once.");
+            if (captured.Count != (bound ? 2 : 1) || captured[0].Slot != parameter.Id ||
+                captured[0].Constraint != ParameterValueConstraint.None ||
+                bound && (captured[1].Slot != selector.Id || captured[1].Constraint != ParameterValueConstraint.MySqlJsonMemberIndexPath))
+                throw new InvalidOperationException("JSON_QUERY changed the order, identity or validation of its document and path.");
             return "SELECT " + sql;
         }
     }

@@ -33,15 +33,18 @@ internal static class MySqlOutcomeRuleCases
         }
         CheckQueryNumberRule(SqlTypes.Int32, "json-query.fixed-path.exact-number");
         CheckQueryNumberRule(SqlTypes.Float64, "json-query.fixed-path.binary-float");
-        void CheckQueryNumberRule<T>(SqlType<T> type, string availability)
+        CheckQueryNumberRule(SqlTypes.Int32, "json-query.checked-path.exact-number", true);
+        CheckQueryNumberRule(SqlTypes.Float64, "json-query.checked-path.binary-float", true);
+        void CheckQueryNumberRule<T>(SqlType<T> type, string availability, bool bound = false)
         {
             var rule = ExpansionCatalog.Describe(profile).Require("document.returning", availability);
             foreach (var wrong in new[] { rule with { Phase = ExpansionPhase.AfterDialect },
                 rule with { LoweringRuleId = "document.mysql-family.unproved" } })
             {
                 var changed = profile with { Rules = new WrongRule(wrong) };
+                var selector = bound ? Sql.Value(Sql.Param("input_selector", SqlTypes.Text)) : path;
                 try { _ = new TestWriter(changed, _ => throw new Exception("Rejected numeric query visited an argument."))
-                        .Render(Sql.JsonQuery(document, path).Returning(type).Node); }
+                        .Render(Sql.JsonQuery(document, selector).Returning(type).Node); }
                 catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule")
                 { continue; }
                 throw new Exception("Invalid numeric query rule produced SQL.");
