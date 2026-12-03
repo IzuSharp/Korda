@@ -83,6 +83,13 @@ def verify(db, directory):
         assert [r[0] for r in db.execute("SELECT (SELECT d FROM (SELECT " + expr +
                                          " AS d LIMIT 1 OFFSET 0)) FROM policy_groups")] == moved
     check("independent-getter-input", ('{"nested":{"n":7}}',), "7", ())
+    for document, integer, token, with_default in (
+        ('{"n":7}', 7, "7", 7), ('{}', None, None, 13), ('{"n":null}', None, "null", None),
+        ('{"n":[1,2]}', None, "[1,2]", -7), (None, None, None, None),
+    ):
+        check("required-int64", (document,), integer, ())
+        check("required-json", (document,), token, ())
+        check("required-int64-default", (document,), with_default, ())
     check("constructor-observed", ("7",), "7")
     for number in (0, 1, -1, 9007199254740993, -(2**63), 2**63-1, None):
         # A REAL fallback of 0 or 1 must remain distinct from the null/error markers.

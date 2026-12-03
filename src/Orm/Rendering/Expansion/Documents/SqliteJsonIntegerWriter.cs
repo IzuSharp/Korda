@@ -4,9 +4,9 @@ internal static class SqliteJsonIntegerWriter
 {
     internal static (string Minimum, string Maximum)? Bounds(SqlTypeDescriptor type)
     {
-        if (type == SqlTypes.NullableInt16.Descriptor) return ("-32768", "32767");
-        if (type == SqlTypes.NullableInt32.Descriptor) return ("-2147483648", "2147483647");
-        if (type == SqlTypes.NullableInt64.Descriptor) return ("-9223372036854775808", "9223372036854775807");
+        if (type == SqlTypes.NullableInt16.Descriptor || type == SqlTypes.Int16.Descriptor) return ("-32768", "32767");
+        if (type == SqlTypes.NullableInt32.Descriptor || type == SqlTypes.Int32.Descriptor) return ("-2147483648", "2147483647");
+        if (type == SqlTypes.NullableInt64.Descriptor || type == SqlTypes.Int64.Descriptor) return ("-9223372036854775808", "9223372036854775807");
         return null;
     }
 

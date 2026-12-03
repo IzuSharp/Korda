@@ -1,0 +1,19 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SqliteRequiredJsonQueries
+{
+    internal static int Value(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int32)).Single(session);
+
+    internal static long Query(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int64)).Single(session);
+
+    internal static short Default(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int16)
+            .Default(Sql.Literal((short)13)).OnEmpty().Default(Sql.Literal((short)-7)).OnError()).Single(session);
+
+    internal static JsonText Token(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(Sql.GetDataType<JsonText>())).Single(session);
+}

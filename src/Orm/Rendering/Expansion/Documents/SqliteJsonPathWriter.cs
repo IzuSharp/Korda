@@ -10,19 +10,21 @@ internal static class SqliteJsonPathWriter
             || !writer.Profile.Settings.TryGetValue("json", out var json) || json != "required")
             throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
         bool query = node.Operation == FunctionId.JsonQuery;
-        bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
-        int? width = !query && node.ResultType.Nullability == SqlNullability.Nullable ? JsonConstructorResult.CharacterLimit(node.ResultType) : null;
-        bool binary = !query && node.ResultType == SqlTypes.NullableBinary.Descriptor;
+        // SQL may still yield NULL for a required CLR target. Preserve the declared
+        // descriptor so the ordinary result codec enforces that boundary on read.
+        bool text = node.ResultType == SqlTypes.NullableText.Descriptor || node.ResultType == SqlTypes.Text.Descriptor;
+        int? width = !query ? JsonConstructorResult.CharacterLimit(node.ResultType) : null;
+        bool binary = !query && JsonConstructorResult.Binary(node.ResultType);
         bool scalarWire = !query && text || width.HasValue || binary;
-        bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor;
+        bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor || node.ResultType == SqlTypes.Boolean.Descriptor;
         var bounds = SqliteJsonIntegerWriter.Bounds(node.ResultType);
         bool integral = boolean || bounds.HasValue;
-        bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
+        bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor || node.ResultType == SqlTypes.Uuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
-        bool single = node.ResultType == SqlTypes.NullableFloat32.Descriptor;
-        bool floating = single || node.ResultType == SqlTypes.NullableFloat64.Descriptor;
+        bool single = node.ResultType == SqlTypes.NullableFloat32.Descriptor || node.ResultType == SqlTypes.Float32.Descriptor;
+        bool floating = single || node.ResultType == SqlTypes.NullableFloat64.Descriptor || node.ResultType == SqlTypes.Float64.Descriptor;
         bool typedScalar = integral || uuid || temporal is not null || floating;
-        if (!text && !typedScalar && !scalarWire && node.ResultType != Sql.NullableJsonType.Descriptor)
+        if (!text && !typedScalar && !scalarWire && node.ResultType != Sql.NullableJsonType.Descriptor && node.ResultType != Sql.JsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
         if (node.Arguments is not [var document, var path] || SqlSemanticBuilder.RelationalFieldType(path) != SqlTypes.Text.Descriptor)
             throw Reject("path", "The SQL/JSON path requires a non-null text operand.");
