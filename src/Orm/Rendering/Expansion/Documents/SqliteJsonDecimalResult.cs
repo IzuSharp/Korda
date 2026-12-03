@@ -25,8 +25,6 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
             WriteUnbounded(query, writer);
             return;
         }
-        string precision = limit.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        string scale = Scale.ToString(System.Globalization.CultureInfo.InvariantCulture);
         // NaN is a valid SQL NUMERIC even with a typmod. Return its wire text so
         // the decimal reader owns that failure. Infinities exceed a finite typmod.
         string kinds = includeStrings ? "'integer','real','text'" : "'integer','real'";
@@ -37,27 +35,54 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
             CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? 1 : 0)}}
             {{special}} WHEN json_type(j) NOT IN ({{kinds}}) THEN 1 ELSE
             coalesce((WITH RECURSIVE {{input}},
-              {{SqliteJsonIntegerWriter.DecimalInput("item_input")}},
-              position(negative,digits,cut) AS (
-                SELECT negative,coefficient,length(coefficient)+exponent-fraction+{{scale}} FROM decimal_parts
-                WHERE exponent BETWEEN {{minimumExponent}} AND 1073741823 AND
-                  (coefficient='' OR length(coefficient)+exponent-fraction<={{precision}}-{{scale}})
-              ), kept(negative,magnitude,carry) AS (
-                SELECT negative,CASE WHEN digits='' OR cut<=0 THEN '' ELSE substr(digits,1,cut)||
-                    replace(hex(zeroblob(max(0,min({{precision}},cut-length(digits))))),'00','0') END,
-                  cut>=0 AND substr(digits,cut+1,1)>='5' FROM position
-              ), rounded(negative,magnitude) AS (
-                SELECT negative,CASE WHEN NOT carry THEN magnitude ELSE
-                  (CASE WHEN prefix='' THEN '1' ELSE substr(prefix,1,length(prefix)-1)||
-                    (CAST(substr(prefix,-1) AS INTEGER)+1) END)||
-                  replace(hex(zeroblob(length(magnitude)-length(prefix))),'00','0') END
-                FROM (SELECT *,rtrim(magnitude,'9') AS prefix FROM kept)
-              ), result(negative,digits,point) AS (
-                SELECT negative,rtrim(magnitude,'0'),length(magnitude)-{{scale}} FROM rounded
-                WHERE length(magnitude)<={{precision}}
-              )
+              {{BoundedParts(limit, minimumExponent)}}
               SELECT {{CanonicalValue}} FROM result),1) END
             """);
+    }
+
+    // A selected SQL DEFAULT is coerced to the target typmod independently of
+    // the input item. Materialize it once within that outcome's lazy branch.
+    internal void WriteFallback(SqlNode value, ISqlWriter writer)
+    {
+        if (Precision is not int limit)
+        {
+            writer.Visit(value, 0);
+            return;
+        }
+        writer.Write("(WITH decimal_default(v) AS MATERIALIZED (SELECT ");
+        writer.Visit(value, 0);
+        writer.Write($$"""
+            ) SELECT CASE WHEN v IS NULL THEN NULL ELSE coalesce((WITH item_input(j) AS (SELECT CAST(v AS TEXT)),
+              {{BoundedParts(limit, "fraction-16383")}}
+              SELECT {{CanonicalValue}} FROM result),json('numeric default exceeds precision')) END FROM decimal_default)
+            """);
+    }
+
+    private string BoundedParts(int limit, string minimumExponent)
+    {
+        string precision = limit.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        string scale = Scale.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return $$"""
+            {{SqliteJsonIntegerWriter.DecimalInput("item_input")}},
+            position(negative,digits,cut) AS (
+              SELECT negative,coefficient,length(coefficient)+exponent-fraction+{{scale}} FROM decimal_parts
+              WHERE exponent BETWEEN {{minimumExponent}} AND 1073741823 AND
+                (coefficient='' OR length(coefficient)+exponent-fraction<={{precision}}-{{scale}})
+            ), kept(negative,magnitude,carry) AS (
+              SELECT negative,CASE WHEN digits='' OR cut<=0 THEN '' ELSE substr(digits,1,cut)||
+                  replace(hex(zeroblob(max(0,min({{precision}},cut-length(digits))))),'00','0') END,
+                cut>=0 AND substr(digits,cut+1,1)>='5' FROM position
+            ), rounded(negative,magnitude) AS (
+              SELECT negative,CASE WHEN NOT carry THEN magnitude ELSE
+                (CASE WHEN prefix='' THEN '1' ELSE substr(prefix,1,length(prefix)-1)||
+                  (CAST(substr(prefix,-1) AS INTEGER)+1) END)||
+                replace(hex(zeroblob(length(magnitude)-length(prefix))),'00','0') END
+              FROM (SELECT *,rtrim(magnitude,'9') AS prefix FROM kept)
+            ), result(negative,digits,point) AS (
+              SELECT negative,rtrim(magnitude,'0'),length(magnitude)-{{scale}} FROM rounded
+              WHERE length(magnitude)<={{precision}}
+            )
+            """;
     }
 
     // NUMERIC stores groups of four decimal digits and an independent display

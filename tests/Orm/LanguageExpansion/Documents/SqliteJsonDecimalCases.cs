@@ -39,6 +39,16 @@ internal static class SqliteJsonDecimalCases
             }
         }
         var bigPath = Sql.Literal("$.n.bigint()");
+        var bounded = SqlTypes.NullableDecimal.Precision(6, 2);
+        foreach (var (label, source) in new[] { ("value", Sql.JsonValue(document, path)), ("query", query) })
+        {
+            var sentinels = source.Returning(bounded).DefaultOnEmpty(Probe("decimal_empty", rows.Column("e", bounded)))
+                .DefaultOnError(Probe("decimal_error", rows.Column("r", bounded)));
+            File.WriteAllText(Path.Combine(directory, "sqlite-json-decimal-default-" + label + ".sql"),
+                "SELECT " + writer.Render(sentinels.Node) + " FROM decimal_inputs");
+        }
+        static Field<decimal?> Probe(string name, Field<decimal?> value) => Sql.Function(
+            new SqlFunctionSignature<decimal?>(Sql.Name(name), value.Type, "fixture.tick", RoutineVolatility.Volatile, value.TypeDescriptor), value);
         var wideValue = Sql.JsonValue(document, bigPath).Returning(SqlTypes.NullableDecimalInteger);
         var wideQuery = Sql.JsonQuery(document, bigPath).Returning(SqlTypes.NullableDecimalInteger);
         File.WriteAllText(Path.Combine(directory, "sqlite-json-bounded-bigint-value.sql"),

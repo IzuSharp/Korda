@@ -35,6 +35,34 @@ def verify(directory, run):
                         assert isinstance(value, float), (label, target, doc, value)
                         assert struct.pack(">f" if target == "float32" else ">d", value).hex() == wanted, (label, target, doc, value, wanted)
         db.execute("DELETE FROM decimal_inputs")
+        called = []
+        for role in ("empty", "error"):
+            db.create_function("decimal_" + role, 1, lambda value, role=role: called.append(role) or value)
+        for receiver in ("value", "query"):
+            query = (directory / f"sqlite-json-decimal-default-{receiver}.sql").read_text()
+            for doc, selected in [("{}", "empty"), ('{"n":"bad"}', "error"), ('{"n":12.50}', None), (None, None)]:
+                for fallback in ["1.245", "-1.245", "9999.994", "9999.995", None]:
+                    db.execute("DELETE FROM decimal_inputs")
+                    db.execute("INSERT INTO decimal_inputs VALUES(?,?,?)", (doc, fallback, fallback))
+                    called.clear()
+                    if selected and fallback == "9999.995":
+                        try:
+                            db.execute(query).fetchone()
+                        except sqlite3.OperationalError as exc:
+                            assert "malformed JSON" in str(exc), exc
+                        else:
+                            raise AssertionError((receiver, doc, "selected default overflow"))
+                    else:
+                        item = db.execute(query).fetchone()[0]
+                        actual = Decimal(item) if item is not None else None
+                        if selected:
+                            expected = {None: None, "1.245": Decimal("1.25"), "-1.245": Decimal("-1.25"),
+                                        "9999.994": Decimal("9999.99")}[fallback]
+                        else:
+                            expected = None if doc is None else Decimal("12.50")
+                        assert actual == expected, (receiver, doc, fallback, actual, expected)
+                    assert called == ([selected] if selected else []), (receiver, doc, fallback, called)
+        db.execute("DELETE FROM decimal_inputs")
         unbounded = (directory / "sqlite-json-decimal-unbounded.sql").read_text()
         integer_scale = (directory / "sqlite-json-decimal-default-scale.sql").read_text()
         extra = ["79228162514264337593543950335", "79228162514264337593543950335.0", "79228162514264337593543950336",
