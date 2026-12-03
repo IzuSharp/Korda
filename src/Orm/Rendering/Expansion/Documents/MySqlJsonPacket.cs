@@ -19,11 +19,25 @@ internal static class MySqlJsonPacket
         bool path = MySqlDocumentPathWriter.CheckedOrigin(child) && child is JsonConstructionNode typed &&
             typed.ResultType == Sql.NullableJsonType.Descriptor;
         if (!path && (!mysql || !MariaJsonAggregateWriter.RequiresCheckedMySqlArray(child))) return false;
+        if (mysql && MySqlDocumentPathWriter.TextualJson(child))
+        {
+            writer.Write("CONCAT('" + new string('[', wrappers) + "',COALESCE(");
+            MySqlDocumentPathWriter.Write((JsonConstructionNode)child, writer, checked(wrappers * 2));
+            writer.Write(",'null'),'" + new string(']', wrappers) + "')");
+            return true;
+        }
         for (int i=0;i<wrappers;i++) writer.Write(mysql ? "JSON_ARRAY(" : "JSON_ARRAY(JSON_EXTRACT(");
         if (path) MySqlDocumentPathWriter.Write((JsonConstructionNode)child, writer, checked(wrappers * 2));
         else MariaJsonAggregateWriter.Write((AggregateCallNode)child, writer, checked(wrappers * 2));
         for (int i=0;i<wrappers;i++) writer.Write(mysql ? ")" : ", '$'))");
         return true;
+    }
+
+    internal static bool TextualJson(SqlNode value)
+    {
+        while (value is JsonConstructionNode constructor && Unary(constructor))
+            value = SqlSemanticBuilder.Unalias(constructor.Arguments[0]);
+        return MySqlDocumentPathWriter.TextualJson(value);
     }
 
     // JSON_LENGTH reads the native document and returns an integer. An IS NULL

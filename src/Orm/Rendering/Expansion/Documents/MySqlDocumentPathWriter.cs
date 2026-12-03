@@ -11,6 +11,12 @@ internal static class MySqlDocumentPathWriter
         (node.Returning is not null || node.Wrapper != JsonWrapper.Default || node.OnEmpty.Policy != DocumentOnOutcome.Default || node.OnError.Policy != DocumentOnOutcome.Default) &&
         (node.ResultType == Sql.NullableJsonType.Descriptor || node.ResultType == SqlTypes.NullableText.Descriptor);
 
+    internal static bool TextualJson(SqlNode value) => value is JsonConstructionNode
+        { Operation: FunctionId.JsonQuery, Arguments: [ParameterNode or LiteralNode, var path] } query &&
+        CheckedOrigin(query) && (query.Returning ?? query.ResultType) == Sql.NullableJsonType.Descriptor &&
+        (path is ParameterNode || path is LiteralNode { Value: TypedLiteral.TextValue literal } &&
+         MySqlJsonMemberChain.Parse(literal.Value)?.Steps.Any(step => step is MySqlJsonMemberChain.ItemMethod) != true);
+
     internal static void Write(JsonConstructionNode node, ISqlWriter writer, int enclosingBytes = 0)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
@@ -100,7 +106,7 @@ internal static class MySqlDocumentPathWriter
         bool sqlFallback = node.OnEmpty.DefaultValue is ParameterNode || node.OnError.DefaultValue is ParameterNode ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnError.DefaultValue);
-        if (sequence || !query && type == SqlTypes.NullableText.Descriptor || sqlFallback && (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
+        if (sequence || !query && type == SqlTypes.NullableText.Descriptor || mysql && TextualJson(node) || sqlFallback && (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
         {
             MySqlJsonPathDefaults.Write(node, document, sqlPath, sequence, writer, enclosingBytes);
             return;

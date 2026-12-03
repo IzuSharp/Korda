@@ -1,6 +1,7 @@
 """Replay SQL from the native emitter using the real MySQL/MariaDB text prepare protocol."""
 
 import json
+from decimal import Decimal
 import subprocess
 import tempfile
 from pathlib import Path
@@ -614,7 +615,7 @@ def verify(client, family, directory, env=None):
         actual = execute(case, doc)
         assert actual.returncode != 0 and code in actual.stderr, (case, actual.stdout, actual.stderr)
 
-    types = {"query": "json", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double", "double": "double"}
+    types = {"query": "longtext", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double", "double": "double"}
     for case, expected in types.items():
         result = execute(case, {"n": 1}, metadata=True)
         assert result.returncode == 0, result.stderr
@@ -727,6 +728,14 @@ def verify_object_members(execute, client, family, env):
     # MariaDB retains its decimal digits in the JSON column.
     expected_number = "1.2345678901234568e22" if family == "mysql" else "12345678901234567890123"
     assert physical == ["DOUBLE" if family == "mysql" else "INTEGER", expected_number], physical
+    # A captured JSON document has its full decimal coefficient before storage.
+    # Exercise the JSON-typed result separately from the explicit text conversion.
+    for value in ("12345678901234567890123", "1.2300e-5", "0.123456789012345678901234567890",
+                  '{"~1":[12345678901234567890123,"~1","tail~"]}'):
+        result = execute("query", '{"n":' + value + '}', raw=True)
+        assert result.returncode == 0, result.stderr
+        actual = json.loads(result.stdout, parse_int=Decimal, parse_float=Decimal)
+        assert actual == json.loads(value, parse_int=Decimal, parse_float=Decimal), (value, actual)
     for mode in ("lax", "strict"):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (
