@@ -31,6 +31,36 @@ internal static class MySqlOutcomeRuleCases
                 error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
             throw new Exception($"An invalid required-result rule executed on {profile.Family}.");
         }
+        var numberRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.required-number");
+        CheckRequiredNumber(SqlTypes.Int8, SqlTypes.NullableInt8, (sbyte)-1);
+        CheckRequiredNumber(SqlTypes.UInt8, SqlTypes.NullableUInt8, (byte)1);
+        CheckRequiredNumber(SqlTypes.Int16, SqlTypes.NullableInt16, (short)-1);
+        CheckRequiredNumber(SqlTypes.UInt16, SqlTypes.NullableUInt16, (ushort)1);
+        CheckRequiredNumber(SqlTypes.Int32, SqlTypes.NullableInt32, -1);
+        CheckRequiredNumber(SqlTypes.UInt32, SqlTypes.NullableUInt32, 1u);
+        CheckRequiredNumber(SqlTypes.Int64, SqlTypes.NullableInt64, -1L);
+        CheckRequiredNumber(SqlTypes.UInt64, SqlTypes.NullableUInt64, 1uL);
+        CheckRequiredNumber(SqlTypes.Float32, SqlTypes.NullableFloat32, 1.25f);
+        CheckRequiredNumber(SqlTypes.Float64, SqlTypes.NullableFloat64, 1.25);
+        CheckRequiredNumber(SqlTypes.Decimal.Precision(7, 2), SqlTypes.NullableDecimal.Precision(7, 2), 1.25m);
+
+        void CheckRequiredNumber<T>(SqlType<T> required, SqlType<T?> optional, T fallback) where T : struct
+        {
+            var a = Sql.JsonValue(document, path).Returning(required).DefaultOnError(Sql.Value(fallback, required));
+            var b = Sql.JsonValue(document, path).Returning(optional).DefaultOnError(Sql.Value((T?)fallback, optional));
+            var renderer = new TestWriter(profile, _ => { });
+            if (a.Type != required || b.Type != optional || renderer.Render(a.Node) != renderer.Render(b.Node))
+                throw new Exception($"Required {required.Descriptor} changed its conversion SQL on {profile.Family}.");
+            foreach (var bad in new[] { numberRule with { Phase = ExpansionPhase.AfterDialect },
+                numberRule with { LoweringRuleId = "document.json-table-path.boolean" } })
+            {
+                var invalid = profile with { Rules = new WrongRule(bad) };
+                try { _ = new TestWriter(invalid, _ => throw new Exception("Invalid numeric rule visited an operand.")).Render(a.Node); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" &&
+                    e.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+                throw new Exception($"Invalid numeric RETURNING rule accepted for {required.Descriptor}.");
+            }
+        }
         var widthCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.bound-or-literal.varchar");
         var capturedText = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText.Length(2));
         foreach (var wrong in new[] { widthCell with { Phase = ExpansionPhase.AfterDialect },
