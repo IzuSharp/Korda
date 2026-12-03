@@ -60,7 +60,7 @@ internal static class MySqlBoundJsonPath
             "THEN JSON_OBJECT_TO_ARRAY(h.obj) ELSE '[]' END,'$[*]' " +
             "COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
             "WHERE CONVERT(k.label USING binary)=CONVERT(" + MySqlMemberIndexTokens.NameValue("s.arg") + " USING binary) ORDER BY k.n DESC LIMIT 1)";
-        writer.Write("walk(i,v,ord) AS (SELECT 0,COALESCE(d.doc,'null'),CAST('' AS CHAR(1024) CHARACTER SET binary) FROM d " +
+        writer.Write("walk(i,v,ord) AS (SELECT 0,COALESCE(d.doc,'null'),order_seed.ord FROM d" + MySqlBoundIndexRange.OrderSeed +
             "UNION ALL SELECT w.i+1,CASE WHEN s.kind='(' THEN " + MySqlJsonMemberChain.ItemMethod.BoundResult("w.v", "s.arg", "s.strict_mode", keepNumberText) +
             " WHEN s.kind='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " + member +
             " WHEN " + MySqlBoundIndexRange.Active + " THEN " + MySqlBoundIndexRange.Value("s.strict_mode") +
@@ -71,8 +71,10 @@ internal static class MySqlBoundJsonPath
             "FROM walk AS w JOIN steps AS s ON w.i=s.i" + MySqlBoundIndexRange.Join("s.arg", "s.kind='['") + "JOIN JSON_TABLE(CASE WHEN " + expand +
             " THEN w.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,element JSON PATH '$')) AS e " +
             "JOIN JSON_TABLE(COALESCE(CASE WHEN " + expand + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
-            "WHERE w.v IS NOT NULL AND " + MySqlBoundIndexRange.Keep("s.strict_mode") + "),finished AS (SELECT ROW_NUMBER() OVER(ORDER BY w.ord) AS pos,w.v,w.v IS NULL AS bad " +
-            "FROM walk AS w JOIN tokens AS t ON w.i=t.i WHERE (t.tail='' AND w.v IS NOT NULL) OR (t.strict_mode AND w.v IS NULL))");
+            "WHERE w.v IS NOT NULL AND " + MySqlBoundIndexRange.Keep("s.strict_mode") + "),finished_rows AS (SELECT w.ord,w.v FROM walk AS w " +
+            "JOIN tokens AS t ON w.i=t.i WHERE (t.tail='' AND w.v IS NOT NULL) OR (t.strict_mode AND w.v IS NULL))," +
+            "finished AS (SELECT ROW_NUMBER() OVER(ORDER BY " + (mysql ? "f.ord" : MySqlBoundIndexRange.OrderBy("finished_rows", false)) +
+            ") AS pos,f.v,f.v IS NULL AS bad FROM finished_rows AS f)");
         if (!mysql && wrapped) WriteMariaWrapped(writer);
         else MySqlJsonMemberChain.WriteResult("finished", wrapped, writer);
     }

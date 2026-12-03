@@ -28,7 +28,7 @@ internal static class MariaStoredJsonPath
         string doc = field is null ? ns + "input.doc" : source + "." + writer.Identifier(field.Name);
         string selector = storedPath is null ? ns + "input.path" : source + "." + writer.Identifier(storedPath.Name);
         string clean = "REGEXP_REPLACE(" + selector + ",'^[[:space:]]+|[[:space:]]+$','')";
-        string raw = ns + "raw", walk = ns + "walk", done = ns + "done", chosen = ns + "chosen";
+        string raw = ns + "raw", walk = ns + "walk", rows = ns + "rows", done = ns + "done", chosen = ns + "chosen";
         string budget = MySqlMemberIndexTokens.Depth(selector) + "<=@@max_recursive_iterations";
         string original = field is null ? doc : "CASE WHEN JSON_VALID(" + doc + ") THEN " + doc + " END";
         writer.Write("(WITH RECURSIVE " + raw + " AS (SELECT ROW_NUMBER() OVER() AS id," + original + " AS original," +
@@ -42,7 +42,7 @@ internal static class MariaStoredJsonPath
         }
         writer.Write(" WHERE " + original + " IS NOT NULL AND " + MySqlMemberIndexTokens.Valid(selector, false) + " AND " + budget + ")," +
             walk + "(id,original,selector,v,tail,strict_mode,ord) AS (SELECT id,original,selector,original," +
-            "SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict',CAST('' AS CHAR(1024) CHARACTER SET binary) FROM " + raw);
+            "SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict',order_seed.ord FROM " + raw + MySqlBoundIndexRange.OrderSeed);
 
         // Read one token and descend one level in the same recursive row. Independent
         // reads of the base table are never joined on an unordered row number.
@@ -66,9 +66,11 @@ internal static class MariaStoredJsonPath
             MySqlBoundIndexRange.Join("SUBSTRING_INDEX(SUBSTRING(w.tail,2),']',1)", "LEFT(w.tail,1)='['") + "JOIN JSON_TABLE(CASE WHEN " +
             expand + " THEN w.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,element JSON PATH '$')) AS e " +
             "JOIN JSON_TABLE(COALESCE(CASE WHEN " + expand + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
-            "WHERE w.tail<>'' AND w.v IS NOT NULL AND " + MySqlBoundIndexRange.Keep("w.strict_mode") + ")," + done + " AS (SELECT id,original,selector,v," +
-            "ROW_NUMBER() OVER(PARTITION BY id ORDER BY ord) AS pos,COUNT(*) OVER(PARTITION BY id) AS n," +
-            "MAX(v IS NULL) OVER(PARTITION BY id) AS bad FROM " + walk + " WHERE (tail='' AND v IS NOT NULL) OR (strict_mode AND v IS NULL))");
+            "WHERE w.tail<>'' AND w.v IS NOT NULL AND " + MySqlBoundIndexRange.Keep("w.strict_mode") + ")," + rows +
+            " AS (SELECT id,original,selector,v,ord FROM " + walk + " WHERE (tail='' AND v IS NOT NULL) OR (strict_mode AND v IS NULL))," +
+            done + " AS (SELECT f.id,f.original,f.selector,f.v,ROW_NUMBER() OVER(PARTITION BY f.id ORDER BY " +
+            MySqlBoundIndexRange.OrderBy(rows, true) + ") AS pos,COUNT(*) OVER(PARTITION BY f.id) AS n," +
+            "MAX(f.v IS NULL) OVER(PARTITION BY f.id) AS bad FROM " + rows + " AS f)");
 
         if (value && wrapped)
         {
