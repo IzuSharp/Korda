@@ -2,6 +2,11 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonFloatingResult
 {
+    // Each of these path methods produces a JSON number or signals an outcome.
+    // A string such as "NaN" cannot become an SQL floating result through it.
+    internal static bool EndsInNumber(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps) =>
+        steps is [.., { Kind: 's' or 'a' or 'f' or 'c' or 'i' or 'l' }];
+
     internal static bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
         // An empty array has no numeric input to convert. A strict subscript
