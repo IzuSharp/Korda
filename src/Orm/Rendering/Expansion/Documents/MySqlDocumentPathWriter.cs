@@ -13,13 +13,13 @@ internal static class MySqlDocumentPathWriter
 
     internal static void Write(JsonConstructionNode node, ISqlWriter writer, int enclosingBytes = 0)
     {
-        MySqlJsonOutcomePolicy.Validate(node, writer);
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         var version = mysql ? new Version(8, 4) : new Version(11, 8);
         if (writer.Profile.MinimumVersion < version ||
             writer.Profile.MaximumExclusive > new Version(version.Major, version.Minor + 1, 0, 0))
             throw Guard("version", "Unverified JSON_TABLE path profile.");
 
+        MySqlJsonOutcomePolicy.Validate(node, writer);
         bool query = node.Operation == FunctionId.JsonQuery;
         var type = node.Returning ?? node.ResultType;
         bool serializedText = query && type == SqlTypes.NullableText.Descriptor;
