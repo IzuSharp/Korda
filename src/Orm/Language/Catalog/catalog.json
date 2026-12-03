@@ -259,11 +259,11 @@
     },
     {
       "Path": "profiles/mariadb-11.8.json",
-      "Sha256": "828f13c49b70ebeb0d67011d71209036e3f6f6bfa840f5a1f20e7d4be6cb831f"
+      "Sha256": "984588e19785f7f087e23105dfc0a55ac09aac7b5104ec374952ae535d3ca15e"
     },
     {
       "Path": "profiles/mysql-8.4.json",
-      "Sha256": "404241904905cbac596cfadd7a58c33ee9b01f80df01072179dd4223eb8a5228"
+      "Sha256": "c1aac058052de0c924d76cdf951cbef416f58110fa8c36a8370c798f0b2f7f75"
     },
     {
       "Path": "profiles/postgresql-18.json",

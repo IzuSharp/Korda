@@ -20,22 +20,6 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
         [SqlTypes.Float64.Descriptor] = SqlTypes.NullableFloat64.Descriptor
     };
 
-    // The JSON extraction and its exceptional outcomes can return SQL NULL.
-    // Only the physical expression uses the nullable form. The requested logical
-    // type stays on the original projection and its ordinary or compiled reader.
-    internal static JsonConstructionNode RequiredWire(JsonConstructionNode node, ISqlWriter writer)
-    {
-        if (node.Returning is not { Nullability: SqlNullability.NonNull } required || OptionalNumber(required) is not { } optional)
-            return node;
-        var profile = writer.Profile;
-        var capabilities = writer is RenderContext context ? context.Capabilities :
-            profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-value.required-number",
-                "document.mysql-family.required-number", ExpansionPhase.Dialect))
-            throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
-        return node with { Returning = optional, ResultType = optional };
-    }
-
     internal static SqlTypeDescriptor? OptionalNumber(SqlTypeDescriptor required)
     {
         if (RequiredNumbers.TryGetValue(required, out var optional)) return optional;

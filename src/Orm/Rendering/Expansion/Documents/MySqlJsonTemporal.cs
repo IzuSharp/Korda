@@ -7,6 +7,18 @@ internal static class MySqlJsonTemporal
     private static readonly DateTime LastTimestamp = new(9999, 12, 31, 23, 59, 59, 499, 999);
     internal static string LastTimestampText => LastTimestamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 
+    internal static SqlTypeDescriptor? Optional(SqlTypeDescriptor required)
+    {
+        if (required == SqlTypes.Date.Descriptor) return SqlTypes.NullableDate.Descriptor;
+        if (required.Facets.Precision is not (>= 0 and <= 6) || required.Facets != new TypeFacets(Precision: required.Facets.Precision))
+            return null;
+        if (required == (SqlTypes.Time.Descriptor with { Facets = required.Facets }))
+            return SqlTypes.NullableTime.Descriptor with { Facets = required.Facets };
+        if (required == (SqlTypes.Timestamp.Descriptor with { Facets = required.Facets }))
+            return SqlTypes.NullableTimestamp.Descriptor with { Facets = required.Facets };
+        return null;
+    }
+
     internal static string? Store(SqlTypeDescriptor? type)
     {
         if (type == SqlTypes.NullableDate.Descriptor) return "DATE";

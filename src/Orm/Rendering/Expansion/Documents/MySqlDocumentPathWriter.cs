@@ -13,6 +13,28 @@ internal static class MySqlDocumentPathWriter
         type == SqlTypes.Text.Descriptor ? SqlTypes.NullableText.Descriptor :
         type == Sql.JsonType.Descriptor ? Sql.NullableJsonType.Descriptor : type;
 
+    // SQL extraction may return NULL. The projection keeps its required logical
+    // descriptor so the ordinary and compiled readers report the same failure.
+    internal static JsonConstructionNode RequiredValueWire(JsonConstructionNode node, ISqlWriter writer)
+    {
+        if (node.Returning is not { Nullability: SqlNullability.NonNull } required) return node;
+        var optional = JsonNumberTarget.OptionalNumber(required);
+        string domain = "number";
+        if (optional is null)
+        {
+            optional = MySqlJsonTemporal.Optional(required);
+            if (optional is null) return node;
+            domain = "temporal";
+        }
+        var profile = writer.Profile;
+        var capabilities = writer is RenderContext context ? context.Capabilities :
+            profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-value.required-" + domain,
+                "document.mysql-family.required-" + domain, ExpansionPhase.Dialect))
+            throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
+        return node with { Returning = optional, ResultType = optional };
+    }
+
     internal static bool CheckedOrigin(SqlNode value) => value is JsonConstructionNode node &&
         node.Operation is FunctionId.JsonQuery or FunctionId.JsonValue &&
         (node.Returning is not null || node.Wrapper != JsonWrapper.Default || node.OnEmpty.Policy != DocumentOnOutcome.Default || node.OnError.Policy != DocumentOnOutcome.Default) &&
