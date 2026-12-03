@@ -56,7 +56,7 @@ internal static class MySqlJsonScalarText
             // SELECT in its argument. Preserve the document's single occurrence.
             writer.Write("FROM (SELECT ");
             Input(document, writer, true);
-            writer.Write(" AS doc LIMIT 1) AS k_input CROSS JOIN JSON_TABLE(k_input.doc");
+            writer.Write(" AS source_doc LIMIT 1) AS k_input CROSS JOIN JSON_TABLE(k_input.source_doc");
             return;
         }
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
