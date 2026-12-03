@@ -492,9 +492,9 @@ def verify(db, directory):
             assert encoded.execute(sql("strict-object-members"), (members,)).fetchone()[0] == "[8,5,20,7,4,3,6,1]"
 
     for label, results in (
-        ("plain", ("\"hi\"", "null", "[1,2]", "error")),
-        ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
-        ("unconditional", ("[\"hi\"]", "[null]", "[[1,2]]", "[null,12,\"λ\",{}]")),
+        ("plain", ("\"hi\"", "null", "[1, 2]", "error")),
+        ("conditional", ("\"hi\"", "null", "[1, 2]", "[null, 12, \"λ\", {}]")),
+        ("unconditional", ("[\"hi\"]", "[null]", "[[1, 2]]", "[null, 12, \"λ\", {}]")),
         ("scalar", ("hi", None, "error", "error")),
     ):
         case = "sequence-" + label
@@ -528,9 +528,11 @@ def verify(db, directory):
         check(case, (b'{"n":1}', empty, error), error, ("doc", "error"))
         check(case, ('{"n":null}', empty, error), None if kind == "value" else 'null')
         for token in ('true', 'false', '1.200e28', '12345678901234567890123456789', '""', '"!"', '"λ"', '"a\\u0000b"'):
-            check(case, ('{"n":' + token + '}', empty, error), token)
+            expected = "12" + "0" * 27 if kind == "serialized" and token == "1.200e28" else token
+            check(case, ('{"n":' + token + '}', empty, error), expected)
         for token in ("[]", '{"a":2}'):
-            check(case, ('{"n":' + token + '}', empty, error), token if kind != "value" else error,
+            expected = '{"a": 2}' if kind == "serialized" and token.startswith("{") else token
+            check(case, ('{"n":' + token + '}', empty, error), expected if kind != "value" else error,
                   ("doc",) if kind != "value" else ("doc", "error"))
         for label, document in (("-error-empty", "{}"), ("-error-error", "broken")):
             calls.clear()
@@ -549,6 +551,11 @@ def verify(db, directory):
     for fallback in ('', 'not JSON', '0', '1', 'null', 'a\0b', None):
         check("serialized-defaults", ('{}', fallback, 'unused'), fallback, ("doc", "empty"))
         check("serialized-defaults", ('invalid', 'unused', fallback), fallback, ("doc", "error"))
+    # SQL text exposes PostgreSQL's JSONB serialization, including decimal scale
+    # and the last value of a duplicate key. The JSON result keeps its source spelling.
+    document = r'{"n":{"duplicate":1,"\u0064uplicate":2.500e-2,"a":[-0.00e1,true]}}'
+    check("serialized-defaults", (document, "empty", "error"), '{"a": [0.0, true], "duplicate": 0.02500}')
+    check("serialized-wrapped", (document,), '[{"a": [0.0, true], "duplicate": 0.02500}]')
     check("serialized-wrapped", ('{"n":"λ"}',), '["λ"]')
     check("serialized-wrapped", ('{"n":null}',), '[null]')
     text = "text-defaults"
