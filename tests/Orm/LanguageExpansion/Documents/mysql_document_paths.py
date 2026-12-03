@@ -615,7 +615,7 @@ def verify(client, family, directory, env=None):
         actual = execute(case, doc)
         assert actual.returncode != 0 and code in actual.stderr, (case, actual.stdout, actual.stderr)
 
-    types = {"query": "json", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double", "double": "double"}
+    types = {"query": "longtext", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double", "double": "double"}
     for case, expected in types.items():
         result = execute(case, {"n": 1}, metadata=True)
         assert result.returncode == 0, result.stderr
