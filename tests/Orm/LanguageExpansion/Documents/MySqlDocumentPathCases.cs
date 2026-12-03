@@ -66,11 +66,9 @@ internal static class MySqlDocumentPathCases
             }
 
             var storedSelect = Sql.Select(payload.As("payload"), storedPath.As("selector")).From(source).AsTable("info");
-            var storedRows = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject()), "$[*]").As("info",
-                Sql.DocumentColumn("payload", Sql.NullableJsonType).Path("$.value"),
-                Sql.DocumentColumn("selector", SqlTypes.Text).Path("$.selector"));
+            var storedRows = Sql.Unnest(SqlTypes.Text, "$.items[0]").As("info", "selector");
             RejectStoredRelation(storedSelect, storedSelect.Column("payload", Sql.NullableJsonType), storedSelect.Column("selector", SqlTypes.Text));
-            RejectStoredRelation(storedRows, storedRows.Column("payload", Sql.NullableJsonType), storedRows.Column("selector", SqlTypes.Text));
+            RejectStoredRelation(storedRows, input, storedRows.Column("selector", SqlTypes.Text));
 
             void RejectStoredRelation(TableLike relation, Field<JsonText?> columnDocument, Field<string> columnSelector)
             {
