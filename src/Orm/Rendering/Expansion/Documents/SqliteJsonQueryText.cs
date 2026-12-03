@@ -5,8 +5,17 @@ namespace Korda.Orm;
 // coerce them to INTEGER or REAL. Closing tokens sort after their entire subtree.
 internal static class SqliteJsonQueryText
 {
-    internal static void Write(string result, ISqlWriter writer) => writer.Write($$"""
-        (WITH RECURSIVE tree(location,raw,prefix) AS (
+    internal const string SelectText = "SELECT CASE WHEN count(part)<count(*) THEN 1 ELSE group_concat(part,'' ORDER BY location COLLATE BINARY) END FROM tokens";
+
+    internal static void Write(string result, ISqlWriter writer)
+    {
+        writer.Write("(WITH RECURSIVE ");
+        WriteTree(result, writer);
+        writer.Write(SelectText + ")");
+    }
+
+    internal static void WriteTree(string result, ISqlWriter writer) => writer.Write($$"""
+        tree(location,raw,prefix) AS (
           SELECT '',{{result}},'' WHERE ({{result}}) IS NOT NULL
           UNION ALL
           SELECT t.location||printf('/%010d',e.key),
@@ -28,6 +37,5 @@ internal static class SqliteJsonQueryText
           UNION ALL SELECT location||'~',CASE json_type(raw) WHEN 'array' THEN ']' ELSE '}' END
           FROM tree WHERE json_type(raw) IN ('array','object')
         )
-        SELECT CASE WHEN count(part)<count(*) THEN 1 ELSE group_concat(part,'' ORDER BY location COLLATE BINARY) END FROM tokens)
         """);
 }
