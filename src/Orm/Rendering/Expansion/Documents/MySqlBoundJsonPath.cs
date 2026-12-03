@@ -1,0 +1,66 @@
+namespace Korda.Orm;
+
+// Both JSON_TABLE grammars require a literal PATH. Keep their row declarations fixed
+// and walk the bound member names and array indices as data in the prepared statement.
+internal static class MySqlBoundJsonPath
+{
+    internal static void Write(SqlNode document, SqlNode path, bool wrapped, ISqlWriter writer)
+    {
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        writer.Write("(WITH RECURSIVE raw AS (SELECT ");
+        writer.Visit(document, 0);
+        writer.Write(" AS doc,");
+        MySqlStoredJsonPath.WritePath(path, writer);
+        string limit = mysql ? "@@cte_max_recursion_depth" : "@@max_recursive_iterations";
+        // MariaDB can truncate a recursive result and report only warning 1931.
+        // Include the terminating pass so a partial walk cannot select ON EMPTY.
+        writer.Write(" AS path LIMIT 1),d AS (SELECT j.doc,REGEXP_REPLACE(raw.path,'^[[:space:]]+|[[:space:]]+$','') AS path " +
+            "FROM raw JOIN JSON_TABLE(raw.doc,'$' COLUMNS(doc JSON PATH '$')) AS j WHERE CASE WHEN 1+LENGTH(raw.path)-" +
+            "LENGTH(REPLACE(REPLACE(raw.path,'.',''),'[',''))<=" + limit + " THEN TRUE ELSE " +
+            "(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS depth_limit WHERE raw.path IS NOT NULL) END),");
+        const string length = "CASE WHEN LEFT(tail,1)='[' THEN LOCATE(']',tail) " +
+            "ELSE LENGTH(SUBSTRING_INDEX(REPLACE(SUBSTRING(tail,2),'[','.'),'.',1))+1 END";
+        writer.Write("tokens(i,tail,strict_mode) AS (SELECT 0,SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict' FROM d " +
+            "UNION ALL SELECT i+1,SUBSTRING(tail,(" + length + ")+1),strict_mode FROM tokens WHERE tail<>'')," +
+            "steps AS (SELECT i,LEFT(tail,1) AS kind,SUBSTRING(tail,2,(" + length + ")-IF(LEFT(tail,1)='[',2,1)) AS arg," +
+            "strict_mode FROM tokens WHERE tail<>''),");
+        const string unwrap = "s.kind='.' AND NOT s.strict_mode AND JSON_TYPE(w.v)='ARRAY'";
+        // MariaDB may evaluate a correlated JSON_OBJECT_TO_ARRAY on the empty
+        // object during recursion and raise 4038. An empty object has no members.
+        string member = mysql ? "JSON_EXTRACT(h.obj,CONCAT('$.',s.arg))" :
+            "(SELECT COALESCE(k.v,'null') FROM JSON_TABLE(CASE WHEN JSON_TYPE(h.obj)='OBJECT' AND JSON_LENGTH(h.obj)>0 " +
+            "THEN JSON_OBJECT_TO_ARRAY(h.obj) ELSE '[]' END,'$[*]' " +
+            "COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
+            "WHERE CONVERT(k.label USING binary)=CONVERT(s.arg USING binary) ORDER BY k.n DESC LIMIT 1)";
+        // Append an ordinal only while descending an array. Eight hexadecimal digits
+        // cover any index in a legal packet, and a MySQL JSON document has at most 100 levels.
+        writer.Write("walk(i,v,ord) AS (SELECT 0,COALESCE(d.doc,'null'),CAST('' AS CHAR(1024) CHARACTER SET ascii) FROM d " +
+            "UNION ALL SELECT w.i+1,CASE WHEN s.kind='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " + member +
+            " WHEN s.kind='[' AND JSON_TYPE(w.v)='ARRAY' THEN JSON_EXTRACT(w.v,CONCAT('$[',s.arg,']')) " +
+            " WHEN s.kind='[' AND NOT s.strict_mode AND s.arg='0' THEN w.v END," +
+            "CASE WHEN " + unwrap + " THEN CONCAT(w.ord,LPAD(HEX(e.n),8,'0')) ELSE w.ord END " +
+            "FROM walk AS w JOIN steps AS s ON w.i=s.i JOIN JSON_TABLE(CASE WHEN " + unwrap +
+            " THEN w.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,element JSON PATH '$')) AS e " +
+            "JOIN JSON_TABLE(COALESCE(CASE WHEN " + unwrap + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
+            "WHERE w.v IS NOT NULL),finished AS (SELECT ROW_NUMBER() OVER(ORDER BY w.ord) AS pos,w.v,w.v IS NULL AS bad " +
+            "FROM walk AS w JOIN tokens AS t ON w.i=t.i WHERE (t.tail='' AND w.v IS NOT NULL) OR (t.strict_mode AND w.v IS NULL))");
+        if (!mysql && wrapped) WriteMariaWrapped(writer);
+        else MySqlJsonMemberChain.WriteResult("finished", wrapped, writer);
+    }
+    private static void WriteMariaWrapped(ISqlWriter writer)
+    {
+        // A bound selector can find more members than max_recursive_iterations or
+        // group_concat_max_len permits. The fixed-depth packet fold preserves every item.
+        const string item = "JSON_COMPACT(COALESCE(v,'null'))";
+        writer.Write(",hits AS (SELECT COUNT(*) AS n,COALESCE(MAX(bad),0) AS bad FROM finished)," +
+            "fold0 AS (SELECT pos-1 AS pos," + item + " AS raw,OCTET_LENGTH(" + item + ") AS needed " +
+            "FROM finished CROSS JOIN hits WHERE hits.n>1 AND hits.bad=0)");
+        MariaJsonColumnMembers.WriteFold("fold", "@@max_allowed_packet-2", false, writer);
+        const string array = "CONCAT('[',fold30.raw,']')";
+        writer.Write(" SELECT IF(hits.bad=1,-1,hits.n) AS present,CASE WHEN hits.n=1 THEN (SELECT v FROM finished LIMIT 1) " +
+            "WHEN hits.n>1 AND hits.bad=0 THEN (SELECT CASE WHEN OCTET_LENGTH(JSON_EXTRACT(" + array + ",'$')) " +
+            "BETWEEN 1 AND @@max_allowed_packet THEN " + array + " ELSE " +
+            "(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS overflow WHERE hits.n>1) END FROM fold30) END AS v FROM d CROSS JOIN hits)");
+    }
+
+}

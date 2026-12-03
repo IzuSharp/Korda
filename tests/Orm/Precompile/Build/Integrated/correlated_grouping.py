@@ -75,7 +75,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     required = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteRequiredJsonQueries.cs"]
     assert len(required) == 11 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
     floating = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteFloatingReturnQueries.cs"]
-    assert len(floating) == 8 and all(site["classification"] == "Compiled" and site["templates"] for site in floating), floating
+    assert len(floating) == 10 and all(site["classification"] == "Compiled" and site["templates"] for site in floating), floating
     prepare_json(app)
     custom = Path(__file__).with_name("CorrelatedColumnCopy.cs.txt").read_text()
     (app / "CorrelatedColumnCopy.cs").write_text(custom)

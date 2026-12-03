@@ -33,6 +33,20 @@ internal static class MySqlDocumentPathWriter
                 "MariaDB JSON_TABLE issues conversion warnings with a substituted number instead of applying the declared ON ERROR policy.");
         if (query && !serializedText && type != Sql.NullableJsonType.Descriptor || !query && !scalarJson && number is null && temporal is null && type != SqlTypes.NullableText.Descriptor)
             throw Guard("returning", "The path requires a registered nullable JSON or SQL text result.");
+        if (node.Arguments is [LiteralNode or ParameterNode, ParameterNode boundPath] &&
+            boundPath.Type == SqlTypes.Text.Descriptor &&
+            (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
+        {
+            MySqlJsonPathDefaults.Write(node, node.Arguments[0], "$", true, writer, enclosingBytes, boundPath: boundPath);
+            return;
+        }
+        if (node.Arguments is [var input, var columnPath] &&
+            (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+            MySqlStoredJsonPath.Table(input, columnPath, writer) is not null)
+        {
+            MySqlStoredJsonPath.Write(node, input, columnPath, writer, enclosingBytes);
+            return;
+        }
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
         if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
@@ -77,9 +91,12 @@ internal static class MySqlDocumentPathWriter
         if (normalized.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
         string sqlPath = normalized.Replace("'", "''", StringComparison.Ordinal);
-        bool correlated = MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
+        // JSON_TABLE accepts only literal DEFAULT syntax. Keep SQL parameters and
+        // outer fields in the selected CASE arm with the separate presence flag.
+        bool sqlFallback = node.OnEmpty.DefaultValue is ParameterNode || node.OnError.DefaultValue is ParameterNode ||
+            MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnError.DefaultValue);
-        if (sequence || correlated && (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
+        if (sequence || sqlFallback && (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
         {
             MySqlJsonPathDefaults.Write(node, document, sqlPath, sequence, writer, enclosingBytes);
             return;

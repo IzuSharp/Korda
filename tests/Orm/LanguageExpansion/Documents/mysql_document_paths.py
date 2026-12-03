@@ -2,6 +2,8 @@
 
 import json
 import subprocess
+import tempfile
+from pathlib import Path
 
 
 def verify(client, family, directory, env=None):
@@ -11,32 +13,95 @@ def verify(client, family, directory, env=None):
                            text=True, capture_output=True, env=env, check=True)
     if int(limit.stdout.strip()) == 4096:
         return verify_packet(client, family, directory, env)
-    executed = 0
+    executed = verify_column_filters(client, directory, prefix, env)
+    from mysql_stored_paths import verify as verify_stored
+    executed += verify_stored(client, family, directory, env)
+
+    # Rebind a single prepared statement to different paths. Its JSON_TABLE
+    # declarations remain constant even as member names, indices and mode change.
+    for shape in ("value", "wrapped"):
+        selection = (directory / f"{prefix}-path-bound-{shape}.sql").read_text()
+        doc = '{"items":[[{"v":"first"},{"v":"second"}],{"v":4}],"name":"old","name":"new","z":null}'
+        cases = [
+            (doc, "$.items[0].v", "invalid", ["first", "second"]),
+            (doc, "strict $.items[0].v", "invalid", None),
+            (doc, "lax $.items[1].v", "4", [4]),
+            (doc, "$.items[1].v[0]", "4", [4]),
+            (doc, "$.items[1].v[3]", "missing", None),
+            (doc, "strict $.items[1].v[0]", "invalid", None),
+            (doc, "$.name", "new", ["new"]),
+            (doc, "$.z", None, [None]),
+            (doc, "$.absent", "missing", None),
+            ("{}", "$.items[0].v", "missing", None),
+            ("{}", "strict $.items[0].v", "invalid", None),
+            (doc, "strict $.absent", "invalid", None),
+            ("null", "$", None, [None]),
+            (None, "$.items[0].v", None, None),
+            ('{"items":[[{"v":"changed"}]]}', "$.items[0].v", "changed", ["changed"]),
+        ]
+        statement = ["SET @code=CONVERT(0x" + selection.encode().hex() + " USING utf8mb4); PREPARE q FROM @code;"]
+        for document, path, _, _ in cases:
+            arg = "NULL" if document is None else "CONVERT(0x" + document.encode().hex() + " USING utf8mb4)"
+            statement.append("SET @doc=" + arg + ", @path=CONVERT(0x" + path.encode().hex() +
+                             " USING utf8mb4); EXECUTE q USING @doc,@path;")
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                input="\n".join(statement), text=True, capture_output=True, env=env)
+        assert result.returncode == 0, (prefix, shape, result.stderr)
+        actual = [None if v == "NULL" else json.loads(v) if shape == "wrapped" else v
+                  for v in result.stdout.splitlines()]
+        assert actual == [row[3 if shape == "wrapped" else 2] for row in cases], (prefix, shape, actual)
+        executed += len(cases)
+        recursion_limit = "cte_max_recursion_depth" if mysql else "max_recursive_iterations"
+        limited = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                 input="SET SESSION " + recursion_limit + "=1; " + statement[0] + statement[1],
+                                 text=True, capture_output=True, env=env)
+        assert limited.returncode and "1242" in limited.stderr, (prefix, shape, limited)
+        executed += 1
+        if not mysql and shape == "wrapped":
+            large = """[{"n":1}""" + ',{"n":1}' * 2050 + "]"
+            prepared = ("SET SESSION max_recursive_iterations=3; SET SESSION group_concat_max_len=4; " + statement[0] +
+                        "SET @doc=CONVERT(0x" + large.encode().hex() + " USING utf8mb4),@path='$.n'; EXECUTE q USING @doc,@path;")
+            result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                    input=prepared, text=True, capture_output=True, env=env)
+            assert result.returncode == 0 and json.loads(result.stdout) == [1] * 2051, result
+            executed += 1
 
     statements = {
         "text": ["invalid", "8", "missing", "NULL"],
         "query": ["NULL", "8", "NULL", "NULL"],
         "signed": ["-97", "8", "-91", "NULL"],
     }
-    if mysql:
-        statements["wrapped"] = ["[1, 3]", "8", "NULL", "NULL"]
+    statements["wrapped"] = ["[1, 3]", "8", "NULL", "NULL"]
     for shape, expected in statements.items():
         selection = (directory / (prefix + "-column-chain-" + shape + ".sql")).read_text()
         fixture = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
                    """INSERT INTO member_source VALUES(1,'[{"n":{"k":1}},{"n":{"k":3}}]'),"""
                    """(2,'{"n":{"k":8}}'),(3,'{}'),(4,NULL); """)
-        run = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        run = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                              input=fixture + selection, text=True, capture_output=True, env=env)
         assert run.returncode == 0 and run.stdout.splitlines() == expected, (shape, run)
         executed += 1
     physical_inputs = [(1, '{"items":[[{"v":"nested"}]]}'), (2, '{"items":[[{"v":"left"},{"v":"right"}]]}'),
                        (3, '{"items":[[{"v":"last","v":"final"}]]}'), (4, '{}'), (5, '{"items":[null]}')]
+    nested = '{"items":[[{"v":[2,4]},{"v":[5]}],[{"v":[9,6]}]]}'
+    for path, values in (("mixed-index", [[2, 4], [5]]), ("wildcard-member", [[2, 4], [5], [9, 6]]),
+                         ("last-index", [2, 5, 9]), ("last-type", ["array", "array", "array"]),
+                         ("last-size", [2, 1, 2]), ("two-wildcards", [[2, 4], [5], [9, 6]]),
+                         ("strict-member", None)):
+        selection = (directory / (prefix + "-column-chain-wrapped-" + path + ".sql")).read_text()
+        query = ("CREATE TEMPORARY TABLE member_source(id INT,payload JSON); "
+                 f"INSERT INTO member_source VALUES (1,'{nested}'); " + selection)
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                input=query, text=True, capture_output=True, env=env, check=True)
+        actual = result.stdout.strip()
+        assert (None if actual == "NULL" else json.loads(actual)) == values, (path, actual, values)
+        executed += 1
     for shape, expected in (("indexed-text", ["nested", "invalid", "final", "missing", "missing"]),
                             ("indexed-query", ['"nested"', "NULL", '"final"', "NULL", "NULL"])):
         selection = (directory / (prefix + "-column-chain-" + shape + ".sql")).read_text()
         values = ",".join(f"({row},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for row, doc in physical_inputs)
         fixture = "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); INSERT INTO member_source VALUES " + values + "; "
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=fixture + selection, text=True, capture_output=True, env=env)
         assert result.returncode == 0 and result.stdout.splitlines() == expected, (shape, result)
         executed += 1
@@ -44,16 +109,20 @@ def verify(client, family, directory, env=None):
     selection = (directory / (prefix + "-column-chain-strict-wildcard.sql")).read_text()
     values = ",".join(f"({idx},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for idx, doc in enumerate(strict_inputs))
     sql = "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); INSERT INTO member_source VALUES " + values + "; " + selection
-    real = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+    real = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                           input=sql, text=True, capture_output=True, env=env)
     assert real.returncode == 0 and real.stdout.splitlines() == ["missing", "4", "invalid", "invalid", "invalid"], real
     executed += 1
     if not mysql:
+        executed += verify_maria_column_wrappers(client, directory, env)
+        if int(limit.stdout.strip()) == 65536:
+            executed += verify_maria_column_wrapper_packet(client, directory, env)
+            executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True)
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
                "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "
                "SELECT v FROM d) FROM member_source AS j")
-        run = subprocess.run([*client, "--database=mysql", "--batch"], input=sql, text=True, capture_output=True, env=env)
+        run = subprocess.run([*client, "--batch"], input=sql, text=True, capture_output=True, env=env)
         assert run.returncode != 0 and "1054" in run.stderr and "j.payload" in run.stderr, run
         executed += 1
 
@@ -103,6 +172,16 @@ def verify(client, family, directory, env=None):
         assert not caught.returncode and caught.stdout.strip() == expected, (family, caught)
 
     for name, document, value, query in (
+        ("member-filter", '{"items":[{"ok":false,"v":"x"},{"ok":true,"v":"a"},{"ok":[false,true],"v":"b"}]}', "invalid", '["a","b"]'),
+        ("member-filter", '{"items":[{"ok":true,"ok":false,"v":"x"},{"ok":false,"ok":true,"v":"last"}]}', "last", '"last"'),
+        ("member-filter-strict", '{"items":[{"ok":[true],"v":"array"},{"ok":true,"v":4}]}', "4", "4"),
+        ("member-filter-strict", '{"items":[{"ok":true},{"ok":true,"v":4}]}', "invalid", "invalid"),
+        ("current-boolean", '[false,{},[true,false]]', "invalid", '[true,false]'),
+        ("current-not-boolean", '[true,3,null,false]', "invalid", '[null,false]'),
+        ("strict-boolean", '[true]', "missing", "missing"),
+        ("not-null", '[null,2,false]', "invalid", '[2,false]'),
+        ("null-member", '[{},{"n":null,"v":3}]', "invalid", '{"n":null,"v":3}'),
+        ("different-member", '[{"n":[false,true]}]', "invalid", '{"n":[false,true]}'),
         ("wildcard", '{"items":[[{"v":1},{"v":2}],{"v":3}]}', "invalid", "[1,2,3]"),
         ("wildcard-strict", '{"items":[]}', "missing", "missing"),
         ("wildcard-strict", '{"items":[null]}', "invalid", "invalid"),
@@ -557,6 +636,43 @@ def verify(client, family, directory, env=None):
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
 
 
+def verify_column_filters(client, directory, prefix, env):
+    # Each expected array was selected by PostgreSQL 18.7 JSON_QUERY over these same rows.
+    documents = [
+        None,
+        'null',
+        '{}',
+        '{"items":[]}',
+        '{"items":{"ok":true,"v":0}}',
+        '{"items":[{"ok":true,"v":1},{"ok":false,"v":2},{"ok":null,"v":3},{"v":4}]}',
+        '{"items":[{"ok":[false,true],"v":"pair"},{"ok":[true],"v":"one"}]}',
+        '{"items":[[{"ok":true,"v":"a"},{"ok":true,"v":"b"}]]}',
+        '{"items":[{"ok":true},{"ok":true,"v":8}]}',
+        '{"items":[{"ok":"true","v":"string"},{"ok":1,"v":"number"}]}',
+        '{"items":[{"ok":null,"v":null},{"ok":false,"v":[]}]}',
+        '{"items":[{"ok":false,"ok":true,"v":0},{"ok":false,"v":1}]}',
+        '{"items":[{"ok":true,"v":1},{"ok":false,"v":2},{"ok":null,"v":3},{"v":4}]}',
+    ]
+    expected = {
+        'lax': [None, None, None, None, [0], [1], ['pair', 'one'], ['a', 'b'], [8], None, None, [0], [1]],
+        'strict': [None, None, None, None, None, [1], None, None, None, None, None, [0], [1]],
+        'negated': [None, None, None, None, None, [2, 3], ['pair'], None, None, None, [None, []], [1], [2, 3]],
+        'null': [None, None, None, None, None, [3], None, None, None, None, [None], None, [3]],
+    }
+    def literal(raw):
+        return "NULL" if raw is None else "CONVERT(0x" + raw.encode().hex() + " USING utf8mb4)"
+    rows = ",".join(f"({i},{literal(doc)})" for i, doc in enumerate(documents))
+    setup = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
+             "INSERT INTO member_source VALUES " + rows + "; ")
+    for shape, values in expected.items():
+        sql = (directory / (prefix + "-column-chain-filter-" + shape + ".sql")).read_text()
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                input=setup + sql, text=True, capture_output=True, env=env, check=True)
+        actual = [None if line == "NULL" else json.loads(line) for line in result.stdout.splitlines()]
+        assert actual == values, (prefix, shape, actual, values)
+    return len(expected) * len(documents)
+
+
 def verify_object_members(execute, client, family, env):
     source = '{"n":12345678901234567890123}'
     physical = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
@@ -779,3 +895,68 @@ def verify_packet(client, family, directory, env=None):
             checked += 1
             assert actual.returncode == 0 and actual.stdout.strip() == "7", (actual.stdout, actual.stderr)
     print(f"{prefix} verified {checked} packet-boundary rows through direct SELECT, derived SELECT and CTAS.")
+
+def verify_maria_column_wrappers(client, directory, env):
+    selection = (directory / "MariaDb-column-chain-wrapped.sql").read_text()
+    inputs = [
+        ('{"n":[{"k":null},{"k":[7]}]}', [None, [7]]),
+        ('[{"n":{"k":1}},{"n":[{"k":3},{"k":9}]}]', [1, 3, 9]),
+        (r'{"n":[{"k":1,"k":2},{"\u006b":3}]}', [2, 3]),
+        ('{"n":{"k":"single"}}', "single"),
+        ('{"unknown":1}', None),
+    ]
+    for value in ("left", "right", "left"):
+        inputs.append((json.dumps({"prefix": "x"*2048, "n": {"k": value}}), value))
+    prefix = "CREATE TEMPORARY TABLE member_source(id INT, payload LONGTEXT); INSERT INTO member_source VALUES "
+    clean = ",".join(f"({i},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for i, (doc, _) in enumerate(inputs))
+    def rows(sql):
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                input=sql, text=True, capture_output=True, env=env, check=True)
+        return result.stdout.splitlines()
+    for limit in ("DEFAULT", 4, 5):
+        values = rows(f"SET group_concat_max_len={limit};SET max_sort_length=64;" + prefix + clean + ";" + selection)
+        assert [None if v == "NULL" else json.loads(v) for v in values] == [v for _, v in inputs]
+    setup = ("SET group_concat_max_len=4; SET max_recursive_iterations=1; "
+             "CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT); ")
+    many = """INSERT INTO member_source VALUES(1,CONCAT('{"n":[',REPEAT('{"k":1},',2050),'{"k":2}]}'));"""
+    array, = rows(setup + many + selection)
+    assert json.loads(array) == [1] * 2050 + [2]
+    return 4
+
+def verify_maria_column_wrapper_packet(client, directory, env, stored_path=False):
+    # Run on the isolated 64 KiB packet profile. The stored source documents are
+    # larger than the connection packet, including when their selected values fit.
+    packet = 65536
+    name = "row-path-wrapped" if stored_path else "wrapped"
+    selection = (directory / f"MariaDb-column-chain-{name}.sql").read_text()
+    order = " ORDER BY `j`.`id` ASC"
+    assert selection.endswith(order)
+    with tempfile.TemporaryDirectory() as temp:
+        data = Path(temp) / "documents"
+        with data.open("w") as stream:
+            for delta in (-1, 0, 1):
+                stream.write(f'{delta}\t{{"n":[{{"k":"' + "x" * (packet - 7 + delta) + '"},{"k":7}]}\n')
+        file = str(data).replace("'", "''")
+        selector = ",selector VARCHAR(255) DEFAULT '$.n.k'" if stored_path else ""
+        setup = (f"SET group_concat_max_len=4; CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT{selector}); "
+                 f"LOAD DATA LOCAL INFILE '{file}' INTO TABLE member_source FIELDS TERMINATED BY 0x09 "
+                 "ESCAPED BY '' LINES TERMINATED BY 0x0A (id,payload); ")
+        def execute(sql):
+            return subprocess.run([*client, "--local-infile=1", "--batch", "--skip-column-names"],
+                                  input=setup + sql, env=env, text=True, capture_output=True)
+        sizes = execute("SELECT @@max_allowed_packet,id,OCTET_LENGTH(payload),"
+                        "OCTET_LENGTH(JSON_VALUE(payload,'$.n[0].k')) FROM member_source ORDER BY id")
+        sizes.check_returncode()
+        assert [r.split("\t") for r in sizes.stdout.splitlines()] == [
+            [str(packet), str(d), str(packet + 17 + d), str(packet - 7 + d)] for d in (-1, 0, 1)]
+        for delta in (-1, 0, 1):
+            selected = selection[:-len(order)] + f" WHERE `j`.`id`={delta}" + order
+            result = execute("SELECT OCTET_LENGTH(q.Value1),JSON_LENGTH(q.Value1),"
+                             "OCTET_LENGTH(JSON_VALUE(q.Value1,'$[0]')),JSON_VALUE(q.Value1,'$[1]') "
+                             f"FROM ({selected}) AS q")
+            if delta > 0:
+                assert result.returncode and "1242 (21000)" in result.stderr, result
+            else:
+                result.check_returncode()
+                assert result.stdout.strip().split("\t") == [str(packet + delta), "2", str(packet - 7 + delta), "7"]
+    return 3

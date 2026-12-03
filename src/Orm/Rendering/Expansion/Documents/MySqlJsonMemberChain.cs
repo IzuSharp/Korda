@@ -6,6 +6,7 @@ namespace Korda.Orm;
 internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberChain.Step> Steps)
 {
     internal abstract record Step;
+    internal sealed record Filter(MySqlJsonFilter Predicate) : Step;
     internal sealed record ArrayElements : Step;
     internal sealed record ItemMethod(bool Size) : Step
     {
@@ -28,12 +29,16 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             : Bound.Offset.ToString(CultureInfo.InvariantCulture);
     }
 
-    internal bool HasEscapedMember => Steps.OfType<Member>().Any(step => step.Selection.PathToken.Contains('\\'));
+    internal bool HasEscapedMember => Steps.Any(step => step switch
+    {
+        Member member => member.Selection.PathToken.Contains('\\'),
+        Filter filter => filter.Predicate.Member?.PathToken.Contains('\\') is true,
+        _ => false
+    });
 
     internal static MySqlJsonMemberChain? ForInput(SqlNode document, string path)
     {
-        if (document is not (LiteralNode or ParameterNode or ColumnNode) || Parse(path) is not { } chain) return null;
-        return chain;
+        return document is LiteralNode or ParameterNode or ColumnNode ? Parse(path) : null;
     }
 
     internal static MySqlJsonMemberChain? Parse(string input)
@@ -48,7 +53,11 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         List<Step> steps = [];
         while (!path.IsEmpty)
         {
-            if (path.StartsWith(".type()", StringComparison.OrdinalIgnoreCase) || path.StartsWith(".size()", StringComparison.OrdinalIgnoreCase))
+            path = SqlJsonSubscripts.TrimStart(path);
+            if (path.IsEmpty) break;
+            if (path[0] == '?' && MySqlJsonFilter.Take(ref path, strict) is { } predicate)
+                steps.Add(new Filter(predicate));
+            else if (path.StartsWith(".type()", StringComparison.OrdinalIgnoreCase) || path.StartsWith(".size()", StringComparison.OrdinalIgnoreCase))
             {
                 steps.Add(new ItemMethod(path[1] is 's' or 'S'));
                 path = path[7..];
@@ -72,7 +81,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         // The existing direct member-array renderer preserves the native error
         // for a second item under ERROR ON ERROR.
         if (steps is [Member, ArrayElements] && input.StartsWith('$')) return null;
-        return steps.Count > 1 || steps is [ItemMethod] ? new(strict, steps) : null;
+        return steps.Count > 1 || steps is [ItemMethod] or [Filter] ? new(strict, steps) : null;
     }
 
     // A non-scalar JSON item enters the existing checked numeric conversion's ON ERROR
@@ -112,6 +121,12 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         for (int index = 0; index < Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            if (Steps[index] is Filter filter)
+            {
+                filter.Predicate.Write(previous, i, Strict, mysql, writer);
+                previous = "s" + i;
+                continue;
+            }
             if (Steps[index] is ArrayElements)
             {
                 string expand = "s.bad=0 AND COALESCE(JSON_TYPE(s.v),'NULL')='ARRAY'";
@@ -161,6 +176,12 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
                 (Strict ? ")" : " WHERE found=1)"));
         }
 
+        WriteResult(previous, wrapped, writer);
+    }
+
+    internal static void WriteResult(string previous, bool wrapped, ISqlWriter writer)
+    {
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(", hits AS (SELECT COUNT(*) AS n,COALESCE(MAX(bad),0) AS bad FROM " + previous + ")");
         if (wrapped && mysql)
             writer.Write(", packed AS (SELECT JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$')) OVER " +

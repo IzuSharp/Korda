@@ -75,7 +75,9 @@ internal static class StableSqliteDefaultConsumer
         Lookup(missing, 2, "updated");
         foreach (var (document, fallback, result) in new (JsonText?, string?, string?)[] {
             (null,"unused",null), (missing,"unused",null), (many,"multiple","multiple"),
-            (many,null,null), (actual,"unused","\"actual\""), (nullItem,"unused","null") })
+            (many,null,null), (actual,"unused","\"actual\""), (nullItem,"unused","null"),
+            (Sql.Json("""{"n":[{"long":0,"z":[-0.00e1,1.2300e-5]}]}"""), "unused", """{"z": [0.0, 0.000012300], "long": 0}"""),
+            (Sql.Json("""{"n":[{"a":1,"\u0061":2.00}]}"""), "unused", """{"a": 2.00}""") })
             Equal(result, StableSqliteDefaultQueries.QueryValue(session, document, fallback),
                 OrdinaryStableSqliteDefaultQueries.QueryValue(session, document, fallback));
         foreach (var (document, id, onEmpty, onError) in new (JsonText?, int, string?, string?)[] {

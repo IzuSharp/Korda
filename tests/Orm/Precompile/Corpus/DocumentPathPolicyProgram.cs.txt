@@ -4,6 +4,8 @@ using Korda.Orm;
 using Korda.Orm.Execution;
 using Korda.Orm.MySql;
 using Korda.Orm.PostgreSql;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
 using MySqlConnector;
 using Npgsql;
 
@@ -11,18 +13,32 @@ if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("
 string family = args.Single();
 string dsn = Environment.GetEnvironmentVariable("KORDA_TASK06_DSN") ?? throw new ArgumentException("A database connection string is required.");
 using var pg = family == "PostgreSql" ? new NpgsqlSlimDataSourceBuilder(dsn).Build() : null;
-using DbConnection connection = pg is null ? new MySqlConnection(dsn) : pg.CreateConnection();
+using DbConnection connection = family switch
+{
+    "PostgreSql" => pg!.CreateConnection(),
+    "Sqlite" => new SqliteConnection(dsn),
+    "MySql" or "MariaDb" => new MySqlConnection(dsn),
+    _ => throw new ArgumentException("Unknown database family.")
+};
 connection.Open();
 var profile = family switch
 {
     "PostgreSql" => PostgreSqlProfile.Create(),
+    "Sqlite" => SqliteProfile.Create(),
     "MySql" => MySqlProfile.Create(0),
     "MariaDb" => MariaDbProfile.Create(0),
-    _ => throw new ArgumentException("Expected PostgreSql, MySql or MariaDb.")
+    _ => throw new ArgumentException("Unknown database family.")
 };
-ProviderServices services = pg is null
-    ? new MySqlServices(profile, MySqlServices.DefaultCodecs(profile.Family))
-    : new PostgreSqlServices(profile, PostgreSqlServices.DefaultCodecs);
-await using var session = OrmSession.Borrow(connection, profile, services);
-PathPolicyChecks.Run(connection, session, profile.Family);
+var profiles = family == "Sqlite" ? new[] { profile, SqliteProfile.Create(41) } : [profile];
+foreach (var selected in profiles)
+{
+    ProviderServices services = selected.Family switch
+    {
+        DatabaseFamily.PostgreSql => new PostgreSqlServices(selected, PostgreSqlServices.DefaultCodecs),
+        DatabaseFamily.Sqlite => new SqliteServices(selected, SqliteServices.DefaultCodecs),
+        _ => new MySqlServices(selected, MySqlServices.DefaultCodecs(selected.Family))
+    };
+    await using var session = OrmSession.Borrow(connection, selected, services);
+    PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");
+}
 Console.WriteLine($"{family} {connection.ServerVersion} dynamic={RuntimeFeature.IsDynamicCodeSupported} JSON path policies verified");

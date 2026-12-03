@@ -1,5 +1,6 @@
 #nullable enable
 using System.Data.Common;
+using System.Diagnostics.Metrics;
 using System.Text.Json;
 using Korda.Orm;
 using Korda.Orm.Execution;
@@ -19,10 +20,24 @@ internal static partial class PathPolicyChecks
         """{"items":[1]}""", """{"items":[[{"v":null},{"other":2}]]}"""
     ];
 
-    internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family)
+    internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family, string record = "policy")
     {
         if (family == DatabaseFamily.PostgreSql)
             Reference(db);
+        using var meter = new MeterListener();
+        long hits = 0, misses = 0;
+        meter.InstrumentPublished = (instrument, listener) =>
+        {
+            if (instrument.Meter.Name == "Korda.Orm" && instrument.Name == "korda.orm.precompile.dispatches")
+                listener.EnableMeasurementEvents(instrument);
+        };
+        meter.SetMeasurementEventCallback<long>((instrument, value, tags, state) =>
+        {
+            foreach (var tag in tags)
+                if (tag.Value is "CompiledHit") hits += value;
+                else if (tag.Value is "RuntimeProfileMiss") misses += value;
+        });
+        meter.Start();
         foreach (var path in Cases)
         for (int index = 0; index < Documents.Length; index++)
         {
@@ -30,6 +45,7 @@ internal static partial class PathPolicyChecks
             string? original = null;
             foreach (var execute in new[] { path.Original, path.Compiled })
             {
+                long previousHits = hits, previousMisses = misses;
                 var events = new List<string>();
                 string result;
                 try
@@ -40,15 +56,162 @@ internal static partial class PathPolicyChecks
                 }
                 catch (KordaOrmException error) { result = "korda/" + error.Code + "/" + error.Operation; }
                 catch (MySqlConnector.MySqlException error) { result = $"db/{error.SqlState}/{error.Number}"; }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1 &&
+                    error.SqliteExtendedErrorCode == 1 && error.Message.Contains("malformed JSON", StringComparison.Ordinal))
+                {
+                    result = "db/sqlite/1/malformed-json";
+                }
                 catch (DbException error) { result = "db/" + error.SqlState; }
                 if (!events.SequenceEqual(path.Source == "Runtime" ? ["doc", "path", "session"] : ["doc", "session"]))
                     throw new InvalidDataException("The document and path getters moved for " + path);
+                bool compiled = original is not null;
+                bool matched = record == "policy";
+                if (hits - previousHits != (compiled && matched ? 1 : 0) ||
+                    misses - previousMisses != (compiled && !matched ? 1 : 0))
+                    throw new InvalidDataException($"Unexpected dispatch for {family} {path.Receiver}/{path.Policy}/{path.Source} {record}.");
                 if (original is not null && result != original) throw new InvalidDataException($"Original {original}, Auto {result} for {path} document {index}.");
                 original = result;
             }
-            Console.WriteLine($"policy\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{index}\t{original}");
+            Console.WriteLine($"{record}\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{index}\t{original}");
         }
-        if (family != DatabaseFamily.PostgreSql) PreparePath(db, family);
+        Console.WriteLine($"dispatch\t{record}\t{hits}\t{misses}");
+        VerifyChangingPath(session, family);
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            PreparePath(db, family);
+        VerifyColumnPath(db, session, family);
+    }
+
+    private static void VerifyColumnPath(DbConnection db, OrmSession session, DatabaseFamily family)
+    {
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS korda_path_rows(payload JSON,selector VARCHAR(100))";
+        cmd.ExecuteNonQuery();
+        cmd.CommandText = "DELETE FROM korda_path_rows";
+        cmd.ExecuteNonQuery();
+        cmd.CommandText = """INSERT INTO korda_path_rows VALUES ('{"items":[{"v":"present"},{"v":"next"}]}','$.items[0].v')""";
+        cmd.ExecuteNonQuery();
+        foreach (var (path, expected) in new[] { ("$.items[0].v", "present"), ("$.items[1].v", "next"), ("$.absent", (string?)null) })
+        {
+            cmd.CommandText = $"UPDATE korda_path_rows SET selector='{path}'";
+            cmd.ExecuteNonQuery();
+            string? original = OriginalColumnPath.Read(session);
+            string? compiled = CompiledColumnPath.Read(session);
+            if (original != expected || compiled != original)
+                throw new InvalidDataException($"Stored path {path} expected {expected}, got {original} and {compiled}.");
+        }
+        cmd.CommandText = "UPDATE korda_path_rows SET selector='$.slot'";
+        cmd.ExecuteNonQuery();
+        foreach (var read in new Func<Func<JsonText?>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithDocument, CompiledColumnPath.WithDocument })
+        {
+            string? source = null;
+            var trace = new List<string>();
+            JsonText? Document() { trace.Add("document"); return source is null ? null : JsonText.Parse(source); }
+            OrmSession Open() { trace.Add("session"); return session; }
+            foreach (var (json, value) in new (string?, string?)[] {
+                ("""{"slot":"first"}""", "first"), (null, null), ("""{"slot":"next"}""", "next") })
+            {
+                trace.Clear();
+                source = json;
+                if (read(Document, Open) != value || !trace.SequenceEqual(["document", "session"]))
+                    throw new InvalidDataException("The row selector lost its current document or moved its getter.");
+            }
+            trace.Clear();
+            try
+            {
+                read(() => { trace.Add("document"); throw new FormatException("capture"); }, Open);
+                throw new InvalidDataException("The row selector swallowed its source exception.");
+            }
+            catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["document"])) { }
+        }
+        foreach (var read in new Func<Func<string>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithPath, CompiledColumnPath.WithPath })
+        {
+            string selector = "";
+            var trace = new List<string>();
+            string Path() { trace.Add("path"); return selector; }
+            OrmSession Open() { trace.Add("session"); return session; }
+            foreach (var (input, expected) in new[] { ("$.items[1].v", "next"), ("$.items[0].v", "present") })
+            {
+                trace.Clear();
+                selector = input;
+                if (read(Path, Open) != expected || !trace.SequenceEqual(["path", "session"]))
+                    throw new InvalidDataException("The stored document lost or duplicated its captured selector.");
+            }
+            trace.Clear();
+            try
+            {
+                read(() => { trace.Add("path"); throw new FormatException("capture"); }, Open);
+                throw new InvalidDataException("The stored document swallowed its path exception.");
+            }
+            catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["path"])) { }
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                trace.Clear();
+                selector = "$[*]";
+                try
+                {
+                    _ = read(Path, Open);
+                    throw new InvalidDataException("An unproved captured selector reached the stored document.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["path", "session"])) { }
+            }
+        }
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+        {
+            cmd.CommandText = "UPDATE korda_path_rows SET payload=NULL,selector='$[*]'";
+            cmd.ExecuteNonQuery();
+            foreach (var read in new Func<OrmSession, string?>[] { OriginalColumnPath.Read, CompiledColumnPath.Read })
+            {
+                try
+                {
+                    _ = read(session);
+                    throw new InvalidDataException("A SQL NULL document hid the invalid stored selector.");
+                }
+                catch (MySqlConnector.MySqlException error) when (
+                    error.Number == (family == DatabaseFamily.MySql ? 3665 : 4176) &&
+                    error.Message.Contains("KORDA_JSON_COLUMN_PATH", StringComparison.Ordinal)) { }
+            }
+        }
+        Console.WriteLine($"stored-path\t{family}\tverified");
+    }
+
+    private static void VerifyChangingPath(OrmSession session, DatabaseFamily family)
+    {
+        var site = Cases.SingleOrDefault(c => c.Receiver == "Value" && c.Policy == "NullOnError" && c.Source == "Runtime");
+        if (site is null) return;
+        const string source = """{"items":[{"v":"first"},{"v":"second"}],"name":"old","name":"new"}""";
+        foreach (var read in new[] { site.Original, site.Compiled })
+        {
+            var trace = new List<string>();
+            string currentPath = "";
+            string ReadPath() { trace.Add("path"); return currentPath; }
+            Func<string> sameGetter = ReadPath;
+            foreach (var (path, expected) in new[] { ("$.items[0].v", "first"), ("$.items[1].v", "second"),
+                ("strict $.items[2].v", null), (" lax $.name ", "new"), ("$.items[0].v", "first") })
+            {
+                trace.Clear();
+                currentPath = path;
+                string? result = read(() => { trace.Add("doc"); return JsonText.Parse(source); },
+                    sameGetter, () => { trace.Add("session"); return session; });
+                if (result != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException($"Changing path {path} returned {result} on {family}.");
+            }
+            if (family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) continue;
+            foreach (string unsupported in new[] { "$[*]", "$.a ? (@ > 1)", "$.a.type()", "$[-1]", "$[01]",
+                "$[2147483648]", "$.\"quoted\"", "$.λ", "$.n\0tail" })
+            {
+                trace.Clear();
+                currentPath = unsupported;
+                try
+                {
+                    read(() => { trace.Add("doc"); return null; }, sameGetter,
+                        () => { trace.Add("session"); return session; });
+                    throw new InvalidDataException($"A SQL NULL document hid the unsupported selector {unsupported}.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["doc", "path", "session"])) { }
+            }
+        }
     }
 
     private static string Observed(string? value, string receiver)
@@ -66,8 +229,15 @@ internal static partial class PathPolicyChecks
         foreach (var path in Cases)
         for (int i = 0; i < Documents.Length; i++)
         {
-            string policy = path.Policy.StartsWith("Error", StringComparison.Ordinal) ? "ERROR" : "NULL";
-            policy += path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? " ON EMPTY" : " ON ERROR";
+            string policy = "";
+            if (path.Policy != "Returning")
+            {
+                string sentinel = path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? "empty" : "error";
+                string fallback = path.Receiver == "Value" ? sentinel : ("\"" + sentinel + "\"");
+                policy = path.Policy.StartsWith("Default", StringComparison.Ordinal) ? "DEFAULT '" + fallback + "'"
+                    : path.Policy.StartsWith("Error", StringComparison.Ordinal) ? "ERROR" : "NULL";
+                policy += path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? " ON EMPTY" : " ON ERROR";
+            }
             string operation = path.Receiver == "Value" ? "JSON_VALUE" : "JSON_QUERY";
             string target = path.Receiver switch { "Value" => "text", "Query" => "json WITHOUT WRAPPER", _ => "json WITH UNCONDITIONAL WRAPPER" };
             using var command = db.CreateCommand();

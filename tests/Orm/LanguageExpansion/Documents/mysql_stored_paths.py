@@ -1,0 +1,91 @@
+"""Exercise stored selectors in their original relation through native prepared SQL."""
+import json
+import subprocess
+
+
+def verify(client, family, directory, env):
+    mysql = family == "mysql"
+    prefix = "MySql" if mysql else "MariaDb"
+    execute = [*client, "--batch", "--raw", "--skip-column-names"]
+    source = '{"items":[[{"v":"first"},{"v":"second"}],{"v":4}],"Name":"upper","name":"old","name":"new","z":null}'
+    # Identical documents with different selectors, identical selectors with different
+    # documents, and duplicate complete pairs must remain independent outer rows.
+    cases = [
+        (source, "$.items[0].v", "invalid", ["first", "second"]),
+        (source, "strict $.items[0].v", "invalid", None),
+        (source, "lax $.items[1].v", "4", [4]),
+        (source, "$.items[1].v[0]", "4", [4]),
+        (source, "$.items[1].v[3]", "missing", None),
+        (source, "strict $.items[1].v[0]", "invalid", None),
+        (source, "$.name", "new", ["new"]),
+        (source, "$.Name", "upper", ["upper"]),
+        (source, "$.z", None, [None]),
+        (source, "$.absent", "missing", None),
+        ("{}", "$.items[0].v", "missing", None),
+        ("{}", "strict $.items[0].v", "invalid", None),
+        ("null", "$", None, [None]),
+        (None, "$.items[0].v", None, None),
+        ('{"items":[[{"v":"changed"}]]}', "$.items[0].v", "changed", ["changed"]),
+        (source, "$.items[0].v", "invalid", ["first", "second"]),
+        (source, None, None, None),
+        ('{"_9":[42]}', "\tStRiCt$._9[0]\n", "42", [42]),
+        (source, "$[2147483647]", "missing", None),
+    ]
+    invalid = ["$.items[*]", "$.x ? (@.n)", "$.name()", '$."quoted"', "$.λ", "$.n\0tail",
+               "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a"]
+    def literal(value):
+        return "NULL" if value is None else "CONVERT(0x" + value.encode().hex() + " USING utf8mb4)"
+
+    rows = [f"({i},{literal(doc)},{literal(path)})" for i, (doc, path, _, _) in enumerate(cases)]
+    rows.extend(f"({i + len(cases)},NULL,{literal(path)})" for i, path in enumerate(invalid))
+    setup = ("SET NAMES utf8mb4; CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON,selector TEXT); "
+             "INSERT INTO member_source VALUES " + ",".join(rows) + "; ")
+    def prepared(sql):
+        return "SET @sql=" + literal(sql) + "; PREPARE p FROM @sql; EXECUTE p;"
+    def run(statement):
+        return subprocess.run(execute, input=setup + statement, capture_output=True, text=True, env=env)
+    executed = 0
+    for shape in ("value", "wrapped"):
+        query = (directory / f"{prefix}-column-chain-row-path-{shape}.sql").read_text()
+        order = query.rindex(" ORDER BY ")
+        def selected(test):
+            return query[:order] + " WHERE " + test + query[order:]
+        result = run(prepared(selected("id<" + str(len(cases)))))
+        assert result.returncode == 0, (prefix, shape, result.stderr)
+        rows = [None if line == "NULL" else json.loads(line) if shape == "wrapped" else line
+                for line in result.stdout.splitlines()]
+        assert rows == [c[3 if shape == "wrapped" else 2] for c in cases], (prefix, shape, rows)
+        executed += len(cases)
+        for i, path in enumerate(invalid, len(cases)):
+            result = run(prepared(selected("id=" + str(i))))
+            assert result.returncode and ("3665" if mysql else "4176") in result.stderr and "KORDA_JSON_COLUMN_PATH" in result.stderr, (prefix, shape, path, result)
+            executed += 1
+        limit = "cte_max_recursion_depth" if mysql else "max_recursive_iterations"
+        result = run("SET SESSION " + limit + "=1;" + prepared(selected("id=0")))
+        assert result.returncode and "1242" in result.stderr, (prefix, shape, result)
+        executed += 1
+        if not mysql and shape == "wrapped":
+            many = json.dumps([{"n": i} for i in range(2051)], separators=(",", ":"))
+            result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
+                         "INSERT INTO member_source VALUES (400," + literal(many) + ",'$.n'); " +
+                         prepared(selected("id=400")))
+            assert result.returncode == 0 and json.loads(result.stdout) == list(range(2051)), (prefix, result)
+            executed += 1
+    for capture_path in (False, True):
+        shape = "path" if capture_path else "document"
+        query = (directory / f"{prefix}-row-with-{shape}.sql").read_text()
+        order = query.rindex(" ORDER BY ")
+        query = query[:order] + " WHERE id IN (6,7,10)" + query[order:]
+        # Bind the same captured handle to all physical occurrences in statement order.
+        bind = "SET @sql=" + literal(query) + "; PREPARE p FROM @sql;"
+        using = " EXECUTE p USING " + ",".join("@input" for _ in range(query.count("?"))) + ";"
+        inputs = [("$.Name", ["upper", "upper", "missing"]), ("$.name", ["new", "new", "missing"])] if capture_path else [
+            ('{"Name":"A","name":"B","items":[{"v":7}]}', ["B", "A", "7"]),
+            ('{"Name":"C","name":"D"}', ["D", "C", "missing"]), (None, ["NULL"] * 3)]
+        for value, expected in inputs:
+            bind += "SET @input=" + literal(value) + ";" + using
+        result = run(bind)
+        assert result.returncode == 0 and result.stdout.splitlines() == [
+            line for _, expected in inputs for line in expected], (prefix, shape, result)
+        executed += len(inputs) * 3
+    return executed

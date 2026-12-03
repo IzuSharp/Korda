@@ -4,7 +4,7 @@ namespace Korda.Orm;
 internal static class MySqlJsonPathDefaults
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes,
-        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null, bool? objectWildcardStrict = null, MySqlJsonMemberChain? memberChain = null)
+        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null, bool? objectWildcardStrict = null, MySqlJsonMemberChain? memberChain = null, SqlNode? boundPath = null)
     {
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
@@ -17,9 +17,10 @@ internal static class MySqlJsonPathDefaults
             Reject("default-scope", "The document fallback column must have a visible qualifier and its declared value type."));
         string alias = prefix + "j";
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null;
+        bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null || boundPath is not null;
         bool mariaColumn = !mysql && memberChain is not null && document is ColumnNode;
-        string present = (mariaColumn ? prefix + "status" : alias) + ".present";
+        bool mariaStored = !mysql && boundPath is not null && (document is ColumnNode || boundPath is ColumnNode);
+        string present = (mariaColumn || mariaStored ? prefix + "status" : alias) + ".present";
         string parent = alias + ".v";
         string isArray = $"JSON_TYPE({parent})='ARRAY'";
         string multiple = counted ? present + ">1" : $"({isArray} AND JSON_LENGTH({parent})>1)";
@@ -28,13 +29,16 @@ internal static class MySqlJsonPathDefaults
             : $"COALESCE({parent},'null')";
 
         bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
-        if (mariaColumn && wrapped)
-            throw Reject("member-column-wrapper", "MariaDB cannot correlate the recursive JSON wrapper of this member sequence to its outer table.");
+        var wrapColumn = mariaColumn && wrapped ? (ColumnNode)document : null;
+        var wrapTable = wrapColumn is not null && writer is RenderContext context
+            ? context.Scope.ReadTable(wrapColumn.Relation) : null;
+        if (wrapColumn is not null && wrapTable is null)
+            throw Reject("member-column-wrapper", "A MariaDB wrapped member sequence requires a visible base-table column.");
         if (!text) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
         writer.Write("CASE");
-        if (ranges?.Strict == true || member?.Strict == true || objectWildcardStrict == true || memberChain?.Strict == true)
+        if (ranges?.Strict == true || member?.Strict == true || objectWildcardStrict == true || memberChain?.Strict == true || boundPath is not null)
         {
             writer.Write(counted ? " WHEN " + present + "<0 THEN " : " WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
             Fallback(node.OnError);
@@ -64,7 +68,8 @@ internal static class MySqlJsonPathDefaults
         if (wrapped && sequence)
         {
             writer.Write(" WHEN " + multiple + " THEN ");
-            Checked(parent, false, true);
+            if (wrapColumn is null) Checked(parent, false, true);
+            else MariaJsonColumnMembers.WriteWrapped(wrapTable!, wrapColumn, memberChain!, present, enclosingBytes, text, writer);
         }
         writer.Write(" ELSE ");
         if (query)
@@ -77,7 +82,7 @@ internal static class MySqlJsonPathDefaults
         }
         writer.Write(" END");
         if (text) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
-        if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null)
+        if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null && boundPath is null)
         {
             writer.Write(" FROM JSON_TABLE(");
             if (mysql) writer.Write("CAST(");
@@ -89,10 +94,13 @@ internal static class MySqlJsonPathDefaults
         else if (counted)
         {
             writer.Write(" FROM ");
-            if (mariaColumn) MariaJsonColumnMembers.WriteSources((ColumnNode)document, memberChain!, prefix, writer);
+            if (mariaStored)
+                MariaStoredJsonPath.WriteSources(document, boundPath!, wrapped, prefix, writer);
+            else if (mariaColumn) MariaJsonColumnMembers.WriteSources((ColumnNode)document, memberChain!, prefix, writer);
             else
             {
-                if (objectWildcardStrict is bool strict) MySqlJsonObjectWildcard.Write(document, strict, wrapped, writer);
+                if (boundPath is not null) MySqlBoundJsonPath.Write(document, boundPath, wrapped, writer);
+                else if (objectWildcardStrict is bool strict) MySqlJsonObjectWildcard.Write(document, strict, wrapped, writer);
                 else if (memberChain is not null) memberChain.Write(document, wrapped, writer);
                 else MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
                 writer.Write(" AS " + alias);
@@ -132,7 +140,7 @@ internal static class MySqlJsonPathDefaults
             switch (outcome.Policy)
             {
                 case DocumentOnOutcome.Default or DocumentOnOutcome.Null: writer.Write("NULL"); break;
-                case DocumentOnOutcome.Error when member is not null || objectWildcardStrict.HasValue || memberChain is not null:
+                case DocumentOnOutcome.Error when member is not null || objectWildcardStrict.HasValue || memberChain is not null || boundPath is not null:
                     // Ask the engine to raise its native missing-member or non-scalar
                     // JSON_TABLE error. Correlation keeps evaluation in the selected arm.
                     string pathClause = empty ? "PATH '$.missing' ERROR ON EMPTY" : "PATH '$' ERROR ON ERROR";
