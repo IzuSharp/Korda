@@ -1,5 +1,6 @@
 """Check source ownership for staged and direct SQL/JSON policy receivers."""
 from collections import Counter
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import sys
 
@@ -30,3 +31,30 @@ def verify(catalog):
         if row["policy"].startswith("Default"):
             assert row["receiver"] == "Value" and row["method"] == (
                 "M:Korda.Orm.JsonValueDefaultStep`1." + row["policy"].removeprefix("Default"))
+
+    # The main policy calls may all compile even if just one physical/captured
+    # pair loses a provider template.
+    with TemporaryDirectory() as directory:
+        consumer = Path(directory)
+        profiles = {("mysql", "catalog:fixture"), ("sqlite", "catalog:sqlite")}
+        sites = []
+        for original in (False, True):
+            policies.write_column_path(consumer, original)
+            name = "OriginalColumnPath.cs" if original else "CompiledColumnPath.cs"
+            for line, code in enumerate((consumer / name).read_text().splitlines(), 1):
+                if "return Sql.Select(" not in code:
+                    continue
+                sites.append({"source": {"logicalPath": name, "startLine": line},
+                              "classification": "RuntimeExplicit" if original else "Compiled",
+                              "templates": [] if original else [{"profileIdentity": ident} for ident, _ in profiles],
+                              "candidates": [{"profileIdentity": ident, "provenance": value, "rejectionReason": None}
+                                             for ident, value in profiles],
+                              "bindingIds": ["document.json-value", "document.null-on-error", "document.returning"]})
+        assert admission.column_sites(sites, consumer, profiles) == {"compiled": 3, "templates": 6, "off": 3}
+        sites[1]["templates"].pop()
+        try:
+            admission.column_sites(sites, consumer, profiles)
+        except ValueError as error:
+            assert "stored selector" in str(error)
+        else:
+            raise AssertionError("A missing mixed-site profile template passed the source audit")
