@@ -84,6 +84,22 @@ internal static class SqliteRequiredJsonQueries
             .Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)3f, SqlTypes.NullableFloat32))
             .DefaultOnError(Sql.Literal((float?)-7f, SqlTypes.NullableFloat32))).Single(session);
 
+    internal static decimal? DecimalValueDefault(OrmSession session, JsonText? document)
+    {
+        var values = Table.Define(Sql.Name("json_decimal_defaults"));
+        var fallback = values.Column("v", SqlTypes.NullableDecimal.Precision(6, 2));
+        return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+            .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(values).Single(session);
+    }
+
+    internal static decimal? DecimalQueryDefault(OrmSession session, JsonText? document)
+    {
+        var values = Table.Define(Sql.Name("json_decimal_defaults"));
+        var fallback = values.Column("v", SqlTypes.NullableDecimal.Precision(6, 2));
+        return Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+            .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(values).Single(session);
+    }
+
     internal static decimal? IntegralPrecision(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n.abs()"))
             .Returning(SqlTypes.NullableDecimal.Precision(3))).Single(session);

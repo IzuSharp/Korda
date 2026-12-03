@@ -39,6 +39,16 @@ internal static class SqliteJsonDecimalCases
             }
         }
         var bigPath = Sql.Literal("$.n.bigint()");
+        var bounded = SqlTypes.NullableDecimal.Precision(6, 2);
+        foreach (var (label, source) in new[] { ("value", Sql.JsonValue(document, path)), ("query", query) })
+        {
+            var sentinels = source.Returning(bounded).DefaultOnEmpty(Probe("decimal_empty", rows.Column("e", bounded)))
+                .DefaultOnError(Probe("decimal_error", rows.Column("r", bounded)));
+            File.WriteAllText(Path.Combine(directory, "sqlite-json-decimal-default-" + label + ".sql"),
+                "SELECT " + writer.Render(sentinels.Node) + " FROM decimal_inputs");
+        }
+        static Field<decimal?> Probe(string name, Field<decimal?> value) => Sql.Function(
+            new SqlFunctionSignature<decimal?>(Sql.Name(name), value.Type, "fixture.tick", RoutineVolatility.Volatile, value.TypeDescriptor), value);
         var wideValue = Sql.JsonValue(document, bigPath).Returning(SqlTypes.NullableDecimalInteger);
         var wideQuery = Sql.JsonQuery(document, bigPath).Returning(SqlTypes.NullableDecimalInteger);
         File.WriteAllText(Path.Combine(directory, "sqlite-json-bounded-bigint-value.sql"),
@@ -56,13 +66,13 @@ internal static class SqliteJsonDecimalCases
             ("lax", "$.n ? (!(@.type() != \"number\")) ? (exists (@))") })
         {
             var filtered = Sql.JsonValue(document, Sql.Literal(selected));
-            EmitFiltered("decimal", SqlTypes.NullableDecimal, (decimal?)3m, (decimal?)-7m);
-            EmitFiltered("float32", SqlTypes.NullableFloat32, (float?)3f, (float?)-7f);
-            EmitFiltered("float64", SqlTypes.NullableFloat64, (double?)3d, (double?)-7d);
-            void EmitFiltered<T>(string type, SqlType<T> descriptor, T empty, T error)
+            EmitFiltered("decimal", SqlTypes.NullableDecimal);
+            EmitFiltered("float32", SqlTypes.NullableFloat32);
+            EmitFiltered("float64", SqlTypes.NullableFloat64);
+            void EmitFiltered<T>(string type, SqlType<T> descriptor)
             {
-                var result = filtered.Returning(descriptor).DefaultOnEmpty(Sql.Literal(empty, descriptor))
-                    .DefaultOnError(Sql.Literal(error, descriptor));
+                var result = filtered.Returning(descriptor).DefaultOnEmpty(rows.Column("e", descriptor))
+                    .DefaultOnError(rows.Column("r", descriptor));
                 File.WriteAllText(Path.Combine(directory, $"sqlite-json-number-filter-{label}-{type}.sql"),
                     "SELECT " + writer.Render(result.Node) + " FROM decimal_inputs");
             }
