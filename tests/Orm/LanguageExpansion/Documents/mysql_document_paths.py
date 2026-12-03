@@ -16,7 +16,7 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = verify_column_filters(client, directory, prefix, env)
     executed += verify_constructed_wire(client, directory, prefix, env)
-    from mysql_stored_paths import verify as verify_stored, wildcard_cases
+    from mysql_stored_paths import verify as verify_stored, wildcard_cases, relative_index_cases
     executed += verify_stored(client, family, directory, env)
 
     # Rebind a single prepared statement to different paths. Its JSON_TABLE
@@ -50,7 +50,7 @@ def verify(client, family, directory, env=None):
             (labeled, "$.🚀", "6", [6]),
             (r'{"λ":4,"\u03bb":7}', r'$."\u03bb"', "7", [7]),
         ])
-        cases.extend(wildcard_cases())
+        cases.extend(wildcard_cases() + relative_index_cases())
         punctuated_case = next(i for i, row in enumerate(cases) if row[1] == '$."a.b[0]"')
         statement = ["SET NAMES utf8mb4; SET @code=CONVERT(0x" + selection.encode().hex() + " USING utf8mb4); PREPARE q FROM @code;"]
         for document, path, _, _ in cases:

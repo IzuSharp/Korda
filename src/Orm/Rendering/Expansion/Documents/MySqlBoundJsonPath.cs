@@ -23,6 +23,7 @@ internal static class MySqlBoundJsonPath
             "UNION ALL SELECT i+1,SUBSTRING(tail,(" + length + ")+1),strict_mode FROM tokens WHERE tail<>'')," +
             "steps AS (SELECT i,LEFT(tail,1) AS kind,SUBSTRING(tail,2,(" + length + ")-IF(LEFT(tail,1)='[',2,1)) AS arg," +
             "strict_mode FROM tokens WHERE tail<>''),");
+        string index = MySqlMemberIndexTokens.IndexToken("s.arg");
         const string wildcard = "(s.kind='[' AND LOCATE('*',s.arg)>0)";
         const string expand = "(JSON_TYPE(w.v)='ARRAY' AND ((s.kind='.' AND NOT s.strict_mode) OR " + wildcard + "))";
         // MariaDB may evaluate a correlated JSON_OBJECT_TO_ARRAY on the empty
@@ -37,8 +38,8 @@ internal static class MySqlBoundJsonPath
         writer.Write("walk(i,v,ord) AS (SELECT 0,COALESCE(d.doc,'null'),CAST('' AS CHAR(1024) CHARACTER SET ascii) FROM d " +
             "UNION ALL SELECT w.i+1,CASE WHEN s.kind='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " + member +
             " WHEN " + wildcard + " THEN CASE WHEN JSON_TYPE(w.v)='ARRAY' THEN COALESCE(e.element,'null') WHEN NOT s.strict_mode THEN w.v END " +
-            "WHEN s.kind='[' AND JSON_TYPE(w.v)='ARRAY' THEN JSON_EXTRACT(w.v,CONCAT('$[',s.arg,']')) " +
-            " WHEN s.kind='[' AND NOT s.strict_mode AND s.arg='0' THEN w.v END," +
+            "WHEN s.kind='[' AND JSON_TYPE(w.v)='ARRAY' THEN JSON_EXTRACT(w.v,CONCAT('$['," + index + ",']')) " +
+            " WHEN s.kind='[' AND NOT s.strict_mode AND (" + index + ") IN ('0','last','last-0') THEN w.v END," +
             "CASE WHEN " + expand + " THEN CONCAT(w.ord,LPAD(HEX(e.n),8,'0')) ELSE w.ord END " +
             "FROM walk AS w JOIN steps AS s ON w.i=s.i JOIN JSON_TABLE(CASE WHEN " + expand +
             " THEN w.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,element JSON PATH '$')) AS e " +

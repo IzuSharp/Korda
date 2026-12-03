@@ -34,6 +34,9 @@ internal static class SqlJsonSubscripts
 
     internal static ReadOnlySpan<char> TrimStart(ReadOnlySpan<char> value) => value.TrimStart(" \t\r\n".AsSpan());
 
+    internal static bool IsRelativeIndex(ReadOnlySpan<char> text) =>
+        ReadBound(ref text, out var bound) && bound.FromLast && TrimStart(text).IsEmpty;
+
     private static bool ReadBound(ref ReadOnlySpan<char> source, out Bound bound)
     {
         source = TrimStart(source);
