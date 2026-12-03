@@ -129,6 +129,6 @@ def stored_rows(client, directory, family, env):
         if name in expected:
             assert not result.returncode and result.stdout.splitlines() == expected[name], (family, name, result)
         else:
-            code = "3140" if family == "MySql" else "4038"
+            code = "3141" if family == "MySql" else "4038"
             assert result.returncode and ("ERROR " + code + " ") in result.stderr, (family, name, result)
     return sum(map(len, expected.values())) + 2
