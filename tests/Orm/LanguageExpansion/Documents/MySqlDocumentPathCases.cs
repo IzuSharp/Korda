@@ -369,6 +369,28 @@ internal static class MySqlDocumentPathCases
             Emit("query-error", query.ErrorOnEmpty().NullOnError());
             var pathParameter = Sql.Param("selector", SqlTypes.Text);
             var dynamicPath = Sql.Value(pathParameter);
+            foreach (bool errorDefault in new[] { true, false })
+            {
+                var onMissing = Sql.Literal((bool?)!errorDefault);
+                var invalid = Sql.Literal((bool?)errorDefault);
+                var scalarBoolean = Sql.JsonValue(input, dynamicPath).Returning(SqlTypes.NullableBoolean);
+                var queryBoolean = Sql.JsonQuery(input, dynamicPath).Returning(SqlTypes.NullableBoolean);
+                foreach (var (shape, expression) in new[] { ("value", scalarBoolean), ("query", queryBoolean.WithoutWrapper()),
+                    ("conditional", queryBoolean.WithConditionalWrapper()), ("array", queryBoolean.WithUnconditionalWrapper()) })
+                    EmitBoundPath($"boolean-{shape}-{(errorDefault ? 1 : 0)}", expression.DefaultOnEmpty(onMissing).DefaultOnError(invalid));
+                ColumnCase($"row-boolean-value-{(errorDefault ? 1 : 0)}",
+                    Sql.JsonValue(payload, storedPath).Returning(SqlTypes.NullableBoolean).DefaultOnEmpty(onMissing).DefaultOnError(invalid));
+                ColumnCase($"row-boolean-query-{(errorDefault ? 1 : 0)}",
+                    Sql.JsonQuery(payload, storedPath).Returning(SqlTypes.NullableBoolean).DefaultOnEmpty(onMissing).DefaultOnError(invalid));
+                Emit($"boolean-literal-{(errorDefault ? 1 : 0)}", Sql.JsonValue(input, path).Returning(SqlTypes.NullableBoolean)
+                    .DefaultOnEmpty(onMissing).DefaultOnError(invalid));
+            }
+            foreach (var (name, option) in new[] { ("array", JsonPathOutcome.EmptyArray), ("object", JsonPathOutcome.EmptyObject) })
+            {
+                var returning = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableBoolean);
+                Emit("boolean-fallback-empty-" + name, returning.WithJsonOnEmpty(option).NullOnError());
+                Emit("boolean-fallback-error-" + name, returning.NullOnEmpty().WithJsonOnError(option));
+            }
             EmitBoundPath("value", Sql.JsonValue(input, dynamicPath).Returning(SqlTypes.NullableText)
                 .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
             EmitBoundPath("wrapped", Sql.JsonQuery(input, dynamicPath).Returning(Sql.NullableJsonType)

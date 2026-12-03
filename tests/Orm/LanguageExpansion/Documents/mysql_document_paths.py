@@ -16,6 +16,7 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = verify_column_filters(client, directory, prefix, env)
     executed += verify_constructed_wire(client, directory, prefix, env)
+    executed += verify_boolean_paths(client, directory, prefix, env)
     from mysql_stored_paths import verify as verify_stored, wildcard_cases, item_method_cases, relative_index_cases
     executed += verify_stored(client, family, directory, env)
 
@@ -690,6 +691,105 @@ def constructed_wire_expected():
             if result is not None and width is not None:
                 result = None if len(result.rstrip(" ")) > width else result[:width]
             yield label, operation, value, width, result
+
+
+def boolean_cases():
+    # Role codes give distinct observable defaults for an empty match and a conversion error.
+    # Each fixture is checked against the original SQL/JSON functions on PostgreSQL.
+    rows = [
+        (None, "$.n", "null", "null"), ("{}", "$.n", "empty", "empty"),
+        ('{"n":null}', "$.n", "null", "error"), ('{"n":true}', "$.n", "1", "1"),
+        ('{"n":false}', "$.n", "0", "0"), ('{"n":1e0}', "$.n", "1", "1"),
+        ('{"n":1.0}', "$.n", "error", "error"), ('{"n":0.000}', "$.n", "error", "error"),
+        ('{"n":-0e2}', "$.n", "0", "0"), ('{"n":10e-1}', "$.n", "error", "error"),
+        ('{"n":0.1e1}', "$.n", "1", "1"), ('{"n":10000000000000000000001}', "$.n", "error", "error"),
+        ('{"n":" tRu "}', "$.n", "1", "error"), ('{"n":"off"}', "$.n", "0", "error"),
+        ('{"n":"o"}', "$.n", "error", "error"), ('{"n":"~1"}', "$.n", "error", "error"),
+        ('{"n":"１"}', "$.n", "error", "error"), ('{"n":"\\u0074rue"}', "$.n", "1", "error"),
+        ('{"n":{}}', "$.n", "error", "error"), ('[0,1]', "$[*]", "error", "error"),
+        ('[1]', "$[*]", "1", "1"), ('[]', "$[*]", "empty", "empty"),
+        ('[]', "strict $.n", "error", "error"), ('[1,0]', "$[last]", "0", "0"),
+        ('[true]', "$.size()", "1", "1"), ('{"a.b":"yes"}', '$."a.b"', "1", "error"),
+    ]
+    return rows
+
+
+def boolean_expected(row, shape, invalid):
+    document, _, scalar, query = row
+    role = scalar if shape == "value" else query
+    if shape == "array" and document is not None and role != "empty":
+        role = "error"
+    return {"null": None, "empty": str(1-invalid), "error": str(invalid), "0": "0", "1": "1"}[role]
+
+
+def verify_boolean_postgres(psql):
+    cases = boolean_cases()
+    def literal(text):
+        return "NULL" if text is None else "convert_from(decode('" + text.encode().hex() + "','hex'),'UTF8')"
+    data = ",".join(f"({i},{literal(d)}::json,{literal(p)}::jsonpath)" for i,(d,p,_,_) in enumerate(cases))
+    calls, expected = [], []
+    for shape, wrap in [("value", ""), ("query", "WITHOUT WRAPPER"), ("conditional", "WITH CONDITIONAL WRAPPER"),
+                        ("array", "WITH UNCONDITIONAL WRAPPER")]:
+        op = "JSON_VALUE" if shape == "value" else "JSON_QUERY"
+        for invalid in (0, 1):
+            calls.append(f"{op}(d,p RETURNING boolean {wrap} DEFAULT {not invalid} ON EMPTY DEFAULT {bool(invalid)} ON ERROR)")
+            expected.append([boolean_expected(row, shape, invalid) for row in cases])
+    statement = "SELECT json_build_array(" + ",".join(calls) + ") FROM (VALUES " + data + ") v(i,d,p) ORDER BY i"
+    output = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=statement, text=True, capture_output=True, check=True)
+    for i,row in enumerate(output.stdout.splitlines()):
+        observed = [None if value is None else str(int(value)) for value in json.loads(row)]
+        assert observed == [column[i] for column in expected], (cases[i], observed, [column[i] for column in expected])
+    assert len(output.stdout.splitlines()) == len(cases)
+
+
+def verify_boolean_paths(client, directory, prefix, env):
+    cases = boolean_cases()
+    def literal(text):
+        return "NULL" if text is None else "CONVERT(0x" + text.encode().hex() + " USING utf8mb4)"
+    statements = ["SET NAMES utf8mb4"]
+    expected = []
+    for shape in ("value", "query", "conditional", "array", "literal"):
+        for invalid in (0, 1):
+            label = ("bound-boolean-" + shape if shape != "literal" else "boolean-literal") + "-" + str(invalid)
+            sql = (directory / f"{prefix}-path-{label}.sql").read_text()
+            statements += ["SET @q=" + literal(sql), "PREPARE boolstmt FROM @q"]
+            for row in cases:
+                if shape == "literal" and row[1] != "$.n":
+                    continue
+                statements += ["SET @d=" + literal(row[0]) + ", @p=" + literal(row[1]),
+                               "EXECUTE boolstmt USING @d" + ("" if shape == "literal" else ",@p")]
+                expected.append((row, shape, boolean_expected(row, "value" if shape == "literal" else shape, invalid)))
+    control = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=";\n".join(statements)+";\n",
+                             text=True, capture_output=True, env=env)
+    assert control.returncode == 0, (len(control.stdout.splitlines()), control.stderr[-2600:])
+    for (row, shape, wanted), actual in zip(expected, control.stdout.splitlines(), strict=True):
+        assert actual == ("NULL" if wanted is None else wanted), (prefix, row, shape, actual, wanted)
+    # Use a physical text column for the document to retain its original spelling on both servers.
+    # The database's JSON column type may already have normalized a fractional number.
+    stored = [r for r in cases if r[0] in (None, "{}", '{"n":null}', '{"n":true}', '{"n":false}',
+              '{"n":" tRu "}', '{"n":"off"}', '{"n":"o"}', '[0,1]', '[1]', '[]', '[1,0]')]
+    rows = ",".join(f"({i},{literal(d)},{literal(path)})" for i,(d,path,_,_) in enumerate(stored))
+    script = ["SET NAMES utf8mb4", "CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT,selector VARCHAR(100))",
+              "INSERT INTO member_source VALUES " + rows]
+    answers = []
+    for invalid in (0, 1):
+        for shape in ("value", "query"):
+            statement = (directory / f"{prefix}-column-chain-row-boolean-{shape}-{invalid}.sql").read_text()
+            script.append(statement)
+            answers.extend(boolean_expected(row, shape, invalid) for row in stored)
+    actual = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=";\n".join(script)+";\n",
+                            text=True, capture_output=True, env=env)
+    assert actual.returncode == 0, actual.stderr
+    assert actual.stdout.splitlines() == ["NULL" if r is None else r for r in answers], (prefix, actual.stdout, answers)
+    for name in ("array", "object"):
+        for clause, selected in (("empty", "{}"), ("error", '{"n":"off"}')):
+            statement = (directory / f"{prefix}-path-boolean-fallback-{clause}-{name}.sql").read_text()
+            prepared = "SET @q=" + literal(statement) + "; PREPARE p FROM @q; SET @d=" + literal('{"n":true}') + "; EXECUTE p USING @d;"
+            prepared += "SET @d=" + literal(selected) + "; EXECUTE p USING @d;"
+            outcome = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=prepared,
+                                     text=True, capture_output=True, env=env)
+            assert outcome.stdout.splitlines() == ["1"] and outcome.returncode and "1242 (21000)" in outcome.stderr, (prefix, outcome)
+    return len(expected) + len(answers) + 8
 
 
 def verify_constructed_wire(client, directory, prefix, env):

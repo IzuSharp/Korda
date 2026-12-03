@@ -93,7 +93,7 @@ internal static class MySqlJsonScalarText
         else writer.Visit(document, 0);
     }
 
-    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber)
+    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false)
     {
         string value = "JSON_UNQUOTE(" + item + ")";
         const string numericJson = "v.kind IN ('INTEGER','DOUBLE','DECIMAL','UNSIGNED INTEGER')";
@@ -103,19 +103,32 @@ internal static class MySqlJsonScalarText
         string text = encoded ? "IF(RIGHT(v.raw,1)='~',LEFT(v.raw,CHAR_LENGTH(v.raw)-1),v.raw)" : "v.raw";
         string coefficient = "TRIM(LEADING '0' FROM REPLACE(m.mantissa,'.',''))";
         string sign = "IF(LEFT(" + number + ",1)='-',-1,1)";
-        writer.Write("(SELECT CASE WHEN v.kind='BOOLEAN' THEN IF(v.raw='true','t','f') WHEN v.kind='NULL' THEN NULL " +
-            "WHEN " + numeric + " THEN CASE WHEN p.scale_digits>16383 OR p.point>131072 AND c.digits<>'' OR m.exp10>1073741823 THEN ");
-        invalidNumber();
-        writer.Write(" WHEN GREATEST(1,p.point)+IF(p.scale_digits=0,0,1+p.scale_digits)+IF(m.signum=-1 AND c.digits<>'',1,0)>@@max_allowed_packet-" +
-            enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + " THEN ");
-        error();
-        writer.Write(" ELSE CONCAT(IF(m.signum=-1 AND c.digits<>'','-',''),CASE WHEN c.digits='' OR p.point<=0 THEN '0' " +
-            "WHEN p.point<=CHAR_LENGTH(c.digits) THEN LEFT(c.digits,p.point) ELSE CONCAT(c.digits,REPEAT('0',p.point-CHAR_LENGTH(c.digits))) END," +
-            "CASE WHEN p.scale_digits=0 THEN '' WHEN c.digits='' THEN CONCAT('.',REPEAT('0',p.scale_digits)) " +
-            "WHEN p.point<0 THEN CONCAT('.',REPEAT('0',-p.point),c.digits) ELSE CONCAT('.',SUBSTR(c.digits,p.point+1)) END) END " +
-            "WHEN OCTET_LENGTH(" + text + ")>@@max_allowed_packet-" + enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + " THEN ");
-        error();
-        writer.Write(" ELSE " + text + " END FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +
+        if (booleanResult)
+        {
+            // Numeric text is scale sensitive: 1e0 is true, while 1.0 selects ON ERROR.
+            // Resolve zero and one from the digits without expanding a large exponent.
+            writer.Write("(SELECT CASE WHEN v.kind='BOOLEAN' THEN v.raw='true' WHEN " + numeric +
+                " THEN CASE WHEN p.scale_digits=0 AND m.exp10<=1073741823 THEN CASE WHEN c.digits='' THEN 0" +
+                " WHEN c.digits='1' AND m.signum=1 AND p.point=1 THEN 1 END END");
+            if (!query) writer.Write(" WHEN v.kind='STRING' THEN " + MySqlJsonBoolean.Word(text));
+        }
+        else
+        {
+            writer.Write("(SELECT CASE WHEN v.kind='BOOLEAN' THEN IF(v.raw='true','t','f') WHEN v.kind='NULL' THEN NULL " +
+                "WHEN " + numeric + " THEN CASE WHEN p.scale_digits>16383 OR p.point>131072 AND c.digits<>'' OR m.exp10>1073741823 THEN ");
+            invalidNumber();
+            writer.Write(" WHEN GREATEST(1,p.point)+IF(p.scale_digits=0,0,1+p.scale_digits)+IF(m.signum=-1 AND c.digits<>'',1,0)>@@max_allowed_packet-" +
+                enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + " THEN ");
+            error();
+            writer.Write(" ELSE CONCAT(IF(m.signum=-1 AND c.digits<>'','-',''),CASE WHEN c.digits='' OR p.point<=0 THEN '0' " +
+                "WHEN p.point<=CHAR_LENGTH(c.digits) THEN LEFT(c.digits,p.point) ELSE CONCAT(c.digits,REPEAT('0',p.point-CHAR_LENGTH(c.digits))) END," +
+                "CASE WHEN p.scale_digits=0 THEN '' WHEN c.digits='' THEN CONCAT('.',REPEAT('0',p.scale_digits)) " +
+                "WHEN p.point<0 THEN CONCAT('.',REPEAT('0',-p.point),c.digits) ELSE CONCAT('.',SUBSTR(c.digits,p.point+1)) END) END " +
+                "WHEN OCTET_LENGTH(" + text + ")>@@max_allowed_packet-" + enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + " THEN ");
+            error();
+            writer.Write(" ELSE " + text);
+        }
+        writer.Write(" END FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +
             "'$' COLUMNS(raw LONGTEXT PATH '$[0]',kind VARCHAR(32) PATH '$[1]')) AS v " +
             "CROSS JOIN JSON_TABLE(JSON_ARRAY(IF(" + numeric + ",LOWER(" + number + "),'0'))," +
             "'$' COLUMNS(n LONGTEXT PATH '$[0]')) AS input " +

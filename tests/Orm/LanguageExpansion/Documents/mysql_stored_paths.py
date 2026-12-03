@@ -92,6 +92,8 @@ def relative_index_cases():
 
 
 def verify_postgres(psql):
+    from mysql_document_paths import verify_boolean_postgres
+    verify_boolean_postgres(psql)
     def text(value):
         if value is None:
             return "NULL"
