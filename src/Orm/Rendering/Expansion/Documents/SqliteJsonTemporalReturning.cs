@@ -20,7 +20,7 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
 
     internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
-        if (SqliteJsonFixedInput.Select(document, steps) is not { } value ||
+        if (SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true) is not { } value ||
             SqlSemanticBuilder.RelationalFieldType(value) is not { } type) return false;
         return Kind switch
         {
