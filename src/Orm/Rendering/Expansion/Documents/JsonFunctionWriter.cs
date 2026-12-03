@@ -80,7 +80,7 @@ internal static class JsonFunctionWriter
             op is FunctionId.JsonValue or FunctionId.JsonQuery && MySqlJsonScalarWire.TryWrite(node, writer)) return;
         if (options && mysql && op == FunctionId.JsonValue &&
             pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor &&
-            !MySqlJsonBoolean.Accepts(pathResult) && MySqlJsonCharacter.Width(node) is null)
+            !MySqlJsonBoolean.Accepts(pathResult) && !MySqlJsonUuid.Accepts(pathResult) && MySqlJsonCharacter.Width(node) is null)
         {
             MySqlJsonValueWriter.Write(node, writer);
             return;

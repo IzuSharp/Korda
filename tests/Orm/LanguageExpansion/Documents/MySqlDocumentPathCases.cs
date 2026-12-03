@@ -20,6 +20,7 @@ internal static class MySqlDocumentPathCases
             MySqlConstructedWireCases.Write(directory, family, profile);
             MySqlJsonCharacterCases.Write(directory, family, profile);
             MySqlJsonQueryCharacterCases.Write(directory, family, profile);
+            MySqlJsonUuidCases.Write(directory, family, profile with { Rules = new ColumnRules(), Placeholders = PlaceholderStyle.Named });
             var document = Sql.Param("payload", Sql.NullableJsonType);
             var input = Sql.Value(document);
             var path = Sql.Literal("$.n", SqlTypes.Text);
