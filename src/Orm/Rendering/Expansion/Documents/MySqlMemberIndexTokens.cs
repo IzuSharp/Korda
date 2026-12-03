@@ -17,8 +17,10 @@ internal static class MySqlMemberIndexTokens
         "2147483[0-5][0-9]{2}|21474836[0-3][0-9]|214748364[0-7])";
     private const string Space = @"[ \t\n\r]*";
     private const string Relative = "[Ll][Aa][Ss][Tt](?:" + Space + "-" + Space + Index + ")?";
+    private const string Bound = "(?:" + Relative + "|[+-]?" + Space + Index + ")";
+    private const string Interval = Bound + @"[ \t\n\r]+[Tt][Oo][ \t\n\r]+" + Bound;
     private static readonly string Grammar = Pattern(@"\A[ \t\n\r]*(?:(?:[sS][tT][rR][iI][cC][tT]|[lL][aA][xX])[ \t\n\r]*)?" +
-        @"\$(?:\.(?:" + Name + "|" + Quoted + "|" + ItemMethod + @")|\[(?:" + Index + "|" + Space + @"(?:\*|" + Relative + ")" + Space + @")\])*[ \t\n\r]*\z");
+        @"\$(?:\.(?:" + Name + "|" + Quoted + "|" + ItemMethod + @")|\[(?:" + Index + "|" + Space + @"(?:\*|" + Relative + "|" + Interval + ")" + Space + @")\])*[ \t\n\r]*\z");
     private static readonly string QuotedLexeme = Pattern("\"" + @"(?:[^""\\]|\\.)*" + "\"");
 
     private static string Pattern(string regex) =>

@@ -89,13 +89,37 @@ def relative_index_cases():
     ]
 
 
+def changing_range_cases():
+    return [
+        ("[]", "$[0 to last]", "missing", None),
+        ("[]", "strict $[0 to last]", "invalid", None),
+        ("[null]", "strict $[last to last]", None, [None]),
+        ("[3,2,1]", "$[last - 1 to last]", "invalid", [2, 1]),
+        ("[3,2,1]", "$[LAST\t-\n1 To\r last-1]", "2", [2]),
+        ("[3,2,1]", "$[last-2147483647 to 0]", "3", [3]),
+        ("[3,2,1]", "$[1 to 2147483647]", "invalid", [2, 1]),
+        ("[3,2,1]", "$[-2 to +0]", "3", [3]),
+        ("[3,2,1]", "$[2 to 0]", "missing", None),
+        ("[3,2,1]", "strict $[2 to 0]", "invalid", None),
+        ("[3,2,1]", "strict $[-1 to 0]", "invalid", None),
+        ("[3,2,1]", "strict $[0 to 3]", "invalid", None),
+        ("3", "$[0 to 2]", "3", [3]),
+        ("3", "strict $[0 to 0]", "invalid", None),
+        ("null", "$[last to last]", None, [None]),
+        ('{"a.b":[{"x":3},{"x":2}]}', '$."a.b"[0 to last].x', "invalid", [3, 2]),
+        ("[[3,2],[],[1]]", "$[*][0 to last]", "invalid", [3, 2, 1]),
+        ("[[3,2],[],[1]]", "strict $[*][0 to last]", "invalid", None),
+        (None, "strict $[0 to last]", None, None),
+    ]
+
+
 def verify_postgres(psql):
     def text(value):
         if value is None:
             return "NULL"
         return "convert_from(decode('" + value.encode().hex() + "','hex'),'UTF8')"
 
-    cases = wildcard_cases() + item_method_cases() + relative_index_cases()
+    cases = wildcard_cases() + item_method_cases() + relative_index_cases() + changing_range_cases()
     source = ",".join(f"({i},{text(doc)}::json,{text(selector)}::jsonpath)"
                       for i, (doc, selector, _, _) in enumerate(cases))
     query = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
@@ -148,9 +172,10 @@ def verify(client, family, directory, env):
     cases.extend(wildcard_cases())
     cases.extend(item_method_cases())
     cases.extend(relative_index_cases())
+    cases.extend(changing_range_cases())
     invalid = ["$.items[**]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
                "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a", r'$."\u0000"', r'$."\ud800"',
-               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"', "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last]"]
+               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"', "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,0]", "$[0 to]", "$[last to last+1]", "$[0too1]"]
     def literal(value):
         return "NULL" if value is None else "CONVERT(0x" + value.encode().hex() + " USING utf8mb4)"
 

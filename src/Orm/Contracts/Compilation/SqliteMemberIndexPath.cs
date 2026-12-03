@@ -9,7 +9,7 @@ namespace Korda.Orm;
 // tokens as data and keeps the original text available at every other occurrence.
 internal static class SqliteMemberIndexPath
 {
-    internal static bool Accepts(string path, bool allowNullCharacter = true, bool allowArrayWildcard = false, bool allowItemMethods = false, bool allowRelativeIndex = false)
+    internal static bool Accepts(string path, bool allowNullCharacter = true, bool allowArrayWildcard = false, bool allowItemMethods = false, bool allowRelativeIndex = false, bool allowIndexRange = false)
     {
         var text = path.AsSpan().Trim(" \t\r\n".AsSpan());
         int root = text.IndexOf('$');
@@ -39,11 +39,12 @@ internal static class SqliteMemberIndexPath
                 continue;
             }
             if (text[i - 1] != '[') return false;
-            if ((allowArrayWildcard || allowRelativeIndex) && text[i..].IndexOf(']') is >= 1 and var close)
+            if ((allowArrayWildcard || allowRelativeIndex || allowIndexRange) && text[i..].IndexOf(']') is >= 1 and var close)
             {
                 var subscript = text.Slice(i, close);
                 if ((allowArrayWildcard && subscript.Trim(" \t\r\n".AsSpan()).SequenceEqual("*")) ||
-                    (allowRelativeIndex && SqlJsonSubscripts.IsRelativeIndex(subscript)))
+                    (allowRelativeIndex && SqlJsonSubscripts.IsRelativeIndex(subscript)) ||
+                    (allowIndexRange && SqlJsonSubscripts.IsSingleRange(subscript)))
                 {
                     i += close + 1;
                     continue;
