@@ -351,6 +351,18 @@ internal static class SqliteJsonPathCases
             .DefaultOnError(singleFallback), doc, singleFallback);
         Emit("independent-float-single-root", Sql.JsonQuery(doc, Sql.Literal("$")).Returning(SqlTypes.NullableFloat32)
             .DefaultOnError(singleFallback), doc, singleFallback);
+        foreach (string method in new[] { "abs", "floor", "ceiling", "size", "integer", "bigint" })
+        {
+            var methodPath = Sql.Literal("$.v." + method + "()");
+            foreach (var (name, field) in new[] { ("value", Sql.JsonValue(doc, methodPath)), ("query", Sql.JsonQuery(doc, methodPath)) })
+            {
+                Emit($"numeric-item-{name}-{method}-float64", field.Returning(SqlTypes.NullableFloat64)
+                    .DefaultOnError(fallbackReal), doc, fallbackReal);
+                Emit($"numeric-item-{name}-{method}-float32", field.Returning(SqlTypes.NullableFloat32)
+                    .DefaultOnError(singleFallback), doc, singleFallback);
+            }
+        }
+        Reject(Sql.JsonValue(doc, Sql.Literal("$.v.string()")).Returning(SqlTypes.NullableFloat64), "floating-domain");
         var stored = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat64);
         Emit("float-stored", stored.DefaultOnError(fallbackReal), doc, fallbackReal);
         Emit("float-stored-wrapped", stored.WithUnconditionalWrapper().DefaultOnError(fallbackReal), doc, fallbackReal);
@@ -396,6 +408,11 @@ internal static class SqliteJsonPathCases
             if (id != "document.json-value" && caps.Require(id, "sqlite.json-query.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated ||
                 id != "document.json-query" && caps.Require(id, "sqlite.json-value.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated)
                 throw new InvalidOperationException("Missing bound SQLite JSON path capability for " + id);
+            foreach (string receiver in new[] { "json-query", "json-value" })
+                if ((id == "document." + receiver || id is not ("document.json-value" or "document.json-query")) &&
+                    new[] { "float32", "float64" }.Any(width =>
+                        caps.Require(id, $"sqlite.{receiver}.numeric-item-result.nullable-{width}").State != SqlCapabilityState.Emulated))
+                    throw new InvalidOperationException("Missing SQLite floating path method capability for " + id);
             if (id != "document.json-value" && new[] { "stored-single-target", "stored-bound-member-index" }.Any(scope =>
                 caps.Require(id, "sqlite.json-query." + scope + ".nullable-float64").State != SqlCapabilityState.Emulated ||
                 caps.Require(id, "sqlite.json-query." + scope + ".nullable-float32").State != SqlCapabilityState.Emulated))

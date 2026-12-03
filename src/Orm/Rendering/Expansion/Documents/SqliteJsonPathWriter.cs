@@ -38,8 +38,8 @@ internal static class SqliteJsonPathWriter
             throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
         if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
-        bool storedFloat = floating && query && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
-            && steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r');
+        bool storedFloat = floating && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
+            && (SqliteJsonFloatingResult.EndsInNumber(steps) || query && steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r'));
         if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
             throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
