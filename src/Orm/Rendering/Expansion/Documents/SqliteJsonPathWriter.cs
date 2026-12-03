@@ -59,9 +59,19 @@ internal static class SqliteJsonPathWriter
 
         var emptyRule = PolicyRule(node.OnEmpty.Policy, "empty");
         var errorRule = PolicyRule(node.OnError.Policy, "error");
-        if (emptyRule is not null || errorRule is not null)
+        bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
+        if (requiredResult || emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
+            if (requiredResult)
+            {
+                string receiver = query ? "json-query" : "json-value";
+                string availability = "sqlite." + receiver + ".required-result";
+                const string rule = "document.sqlite.json1-required-result";
+                if (!ExpansionLowering.Emulated(capabilities, "document." + receiver, availability, rule, ExpansionPhase.Dialect) ||
+                    !ExpansionLowering.Emulated(capabilities, "document.returning", availability, rule, ExpansionPhase.Dialect))
+                    throw Reject("returning", "The selected SQLite profile does not declare this required result.");
+            }
             RequireRule(emptyRule);
             RequireRule(errorRule);
 
