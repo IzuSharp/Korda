@@ -76,6 +76,16 @@ using Korda.Orm.Execution;
         var t = Table.Define(Sql.Name("korda_path_rows")).As("r");
         return Sql.Select(Sql.JsonValue(t.Column("payload", Sql.GetDataType<JsonText?>()), t.Column("selector", SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session);
     }
+    internal static string? WithDocument(Func<JsonText?> document, Func<OrmSession> session)
+    {
+        var t = Table.Define(Sql.Name("korda_path_rows")).As("r");
+        return Sql.Select(Sql.JsonValue(Sql.Value(document()), t.Column("selector", SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session());
+    }
+    internal static string? WithPath(Func<string> path, Func<OrmSession> session)
+    {
+        var t = Table.Define(Sql.Name("korda_path_rows")).As("r");
+        return Sql.Select(Sql.JsonValue(t.Column("payload", Sql.GetDataType<JsonText?>()), Sql.Value(path(), SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session());
+    }
 }
 ''')
 

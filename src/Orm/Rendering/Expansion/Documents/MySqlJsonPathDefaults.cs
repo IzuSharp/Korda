@@ -19,7 +19,7 @@ internal static class MySqlJsonPathDefaults
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null || boundPath is not null;
         bool mariaColumn = !mysql && memberChain is not null && document is ColumnNode;
-        bool mariaStored = !mysql && boundPath is ColumnNode;
+        bool mariaStored = !mysql && boundPath is not null && (document is ColumnNode || boundPath is ColumnNode);
         string present = (mariaColumn || mariaStored ? prefix + "status" : alias) + ".present";
         string parent = alias + ".v";
         string isArray = $"JSON_TYPE({parent})='ARRAY'";
@@ -95,7 +95,7 @@ internal static class MySqlJsonPathDefaults
         {
             writer.Write(" FROM ");
             if (mariaStored)
-                MariaStoredJsonPath.WriteSources(document, (ColumnNode)boundPath!, wrapped, prefix, writer);
+                MariaStoredJsonPath.WriteSources(document, boundPath!, wrapped, prefix, writer);
             else if (mariaColumn) MariaJsonColumnMembers.WriteSources((ColumnNode)document, memberChain!, prefix, writer);
             else
             {

@@ -2,36 +2,44 @@ namespace Korda.Orm;
 
 internal static class MariaStoredJsonPath
 {
-    internal static void WriteSources(SqlNode document, ColumnNode path, bool wrapped, string prefix, ISqlWriter writer)
+    internal static void WriteSources(SqlNode document, SqlNode path, bool wrapped, string prefix, ISqlWriter writer)
     {
-        var field = (ColumnNode)document;
-        var table = MySqlStoredJsonPath.Table(field, path, writer)!;
+        var table = MySqlStoredJsonPath.Table(document, path, writer)!;
         writer.Write("JSON_TABLE(CASE WHEN ");
-        writer.Visit(field, 0);
+        writer.Visit(document, 0);
         writer.Write(" IS NOT NULL THEN COALESCE(");
-        WriteSelection(table, field, path, false, false, writer);
+        WriteSelection(table, document, path, false, false, writer);
         writer.Write(",0) END,'$' COLUMNS(present BIGINT PATH '$')) AS " + prefix + "status CROSS JOIN JSON_TABLE(COALESCE(");
-        WriteSelection(table, field, path, true, wrapped, writer);
+        WriteSelection(table, document, path, true, wrapped, writer);
         writer.Write(",'null'),'$' COLUMNS(v JSON PATH '$')) AS " + prefix + "j");
     }
 
-    private static void WriteSelection(TableNode table, ColumnNode field, ColumnNode path, bool value, bool wrapped, ISqlWriter writer)
+    private static void WriteSelection(TableNode table, SqlNode document, SqlNode path, bool value, bool wrapped, ISqlWriter writer)
     {
         // No outer references inside WITH on MariaDB. Carry the original document and
         // selector through each walk. Equal rows always yield the same ordered sequence.
-        string outer = ((RenderContext)writer).Scope.Relation(path.Relation).Segments[0];
+        var field = document as ColumnNode;
+        var storedPath = path as ColumnNode;
+        string outer = ((RenderContext)writer).Scope.Relation((storedPath ?? field!).Relation).Segments[0];
         string ns = "kr";
         while (outer.StartsWith(ns, StringComparison.OrdinalIgnoreCase) ||
             table.Name.Segments[^1].StartsWith(ns, StringComparison.OrdinalIgnoreCase)) ns += "r";
         string source = ns + "base";
-        string doc = source + "." + writer.Identifier(field.Name);
-        string selector = source + "." + writer.Identifier(path.Name);
+        string doc = field is null ? ns + "input.doc" : source + "." + writer.Identifier(field.Name);
+        string selector = storedPath is null ? ns + "input.path" : source + "." + writer.Identifier(storedPath.Name);
         string clean = "REGEXP_REPLACE(" + selector + ",'^[[:space:]]+|[[:space:]]+$','')";
         string raw = ns + "raw", walk = ns + "walk", done = ns + "done", chosen = ns + "chosen";
         string budget = "1+LENGTH(" + selector + ")-LENGTH(REPLACE(REPLACE(" + selector + ",'.',''),'[',''))<=@@max_recursive_iterations";
         writer.Write("(WITH RECURSIVE " + raw + " AS (SELECT ROW_NUMBER() OVER() AS id," + doc + " AS original," +
-            selector + " AS selector," + clean + " AS path FROM " + writer.Identifier(table.Name) + " AS " + source +
-            " WHERE " + doc + " IS NOT NULL AND " + MySqlStoredJsonPath.Valid(selector, false) + " AND " + budget + ")," +
+            selector + " AS selector," + clean + " AS path FROM " + writer.Identifier(table.Name) + " AS " + source);
+        if (field is null || storedPath is null)
+        {
+            writer.Write(" CROSS JOIN (SELECT ");
+            if (field is null) writer.Visit(document, 0);
+            else MySqlStoredJsonPath.WritePath(path, writer);
+            writer.Write((field is null ? " AS doc" : " AS path") + " LIMIT 1) AS " + ns + "input");
+        }
+        writer.Write(" WHERE " + doc + " IS NOT NULL AND " + MySqlStoredJsonPath.Valid(selector, false) + " AND " + budget + ")," +
             walk + "(id,original,selector,v,tail,strict_mode,ord) AS (SELECT id,original,selector,original," +
             "SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict',CAST('' AS CHAR(1024) CHARACTER SET ascii) FROM " + raw);
 
@@ -78,8 +86,12 @@ internal static class MariaStoredJsonPath
                 ",'$')),0) NOT BETWEEN 1 AND @@max_allowed_packet THEN (SELECT n FROM " +
                 "(SELECT 1 AS n UNION ALL SELECT 2) AS overflow WHERE " + chosen + ".packed) ELSE " + result + " END";
         }
-        writer.Write(" SELECT " + result + " FROM " + chosen + " WHERE CONVERT(" + chosen +
-            ".original USING binary)=CONVERT(" + MySqlStoredJsonPath.Column(field, writer) + " USING binary) AND CONVERT(" + chosen +
-            ".selector USING binary)=CONVERT(" + MySqlStoredJsonPath.Column(path, writer) + " USING binary) LIMIT 1)");
+        var equal = new List<string>();
+        if (field is not null) equal.Add(Matches("original", field));
+        if (storedPath is not null) equal.Add(Matches("selector", storedPath));
+        writer.Write(" SELECT " + result + " FROM " + chosen + " WHERE " + string.Join(" AND ", equal) + " LIMIT 1)");
+
+        string Matches(string input, ColumnNode column) => "CONVERT(" + chosen + "." + input +
+            " USING binary)=CONVERT(" + MySqlStoredJsonPath.Column(column, writer) + " USING binary)";
     }
 }

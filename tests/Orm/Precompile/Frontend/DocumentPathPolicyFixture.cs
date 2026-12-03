@@ -13,6 +13,7 @@ internal static class DocumentPathPolicyFixture
 {
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string directory)
     {
+        VerifyStoredInputs(basis, profiles, directory);
         string file = Path.Combine(directory, "CompiledPathPolicies.cs");
         var source = SourceText.From("using System;\n" + File.ReadAllText(file), Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(source, path: file);
@@ -72,4 +73,34 @@ internal static class DocumentPathPolicyFixture
             }
         }
     }
+    private static void VerifyStoredInputs(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string directory)
+    {
+        string file = Path.Combine(directory, "CompiledColumnPath.cs");
+        var source = SourceText.From("using System;\n" + File.ReadAllText(file), Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: file);
+        var compilation = basis.AddSyntaxTrees(tree);
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(compilation, tree, file, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+        var methods = tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().ToArray();
+        if (sites.Length != 3 || methods.Length != 3)
+            throw new InvalidOperationException("Each stored document/selector pair needs its original terminal.");
+        foreach (var (method, site) in methods.Zip(sites))
+        {
+            string name = method.Identifier.ValueText;
+            var table = Table.Define(Sql.Name("korda_path_rows")).As("r");
+            var payload = name == "WithDocument" ? Sql.Value((JsonText?)JsonText.Parse("{}")) :
+                table.Column("payload", Sql.GetDataType<JsonText?>());
+            var path = name == "WithPath" ? Sql.Value("$.v", SqlTypes.Text) : table.Column("selector", SqlTypes.Text);
+            var query = Sql.Select(Sql.JsonValue(payload, path).Returning(SqlTypes.NullableText).NullOnError()).From(table);
+            var templates = site.Plan?.Variants.Single().Templates ?? throw new InvalidOperationException(name + ": " + site.Diagnostic);
+            foreach (var profile in profiles)
+            {
+                string expected = SqlRenderer.Render(query, profile.Profile).Sql;
+                if (!templates.TryGetValue(profile.Name, out var template) || template.Sql != expected)
+                    throw new InvalidOperationException($"{name} lost its scoped SQL on {profile.Name}.");
+            }
+        }
+    }
+
 }
