@@ -89,9 +89,73 @@ internal static partial class PathPolicyChecks
             if (original != expected || compiled != original)
                 throw new InvalidDataException($"Stored path {path} expected {expected}, got {original} and {compiled}.");
         }
+        cmd.CommandText = "UPDATE korda_path_rows SET selector='$.slot'";
+        cmd.ExecuteNonQuery();
+        foreach (var read in new Func<Func<JsonText?>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithDocument, CompiledColumnPath.WithDocument })
+        {
+            string? source = null;
+            var trace = new List<string>();
+            JsonText? Document() { trace.Add("document"); return source is null ? null : JsonText.Parse(source); }
+            OrmSession Open() { trace.Add("session"); return session; }
+            foreach (var (json, value) in new (string?, string?)[] {
+                ("""{"slot":"first"}""", "first"), (null, null), ("""{"slot":"next"}""", "next") })
+            {
+                trace.Clear();
+                source = json;
+                if (read(Document, Open) != value || !trace.SequenceEqual(["document", "session"]))
+                    throw new InvalidDataException("The row selector lost its current document or moved its getter.");
+            }
+            trace.Clear();
+            try
+            {
+                read(() => { trace.Add("document"); throw new FormatException("capture"); }, Open);
+                throw new InvalidDataException("The row selector swallowed its source exception.");
+            }
+            catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["document"])) { }
+        }
+        foreach (var read in new Func<Func<string>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithPath, CompiledColumnPath.WithPath })
+        {
+            string selector = "";
+            var trace = new List<string>();
+            string Path() { trace.Add("path"); return selector; }
+            OrmSession Open() { trace.Add("session"); return session; }
+            foreach (var (input, expected) in new[] { ("$.items[1].v", "next"), ("$.items[0].v", "present") })
+            {
+                trace.Clear();
+                selector = input;
+                if (read(Path, Open) != expected || !trace.SequenceEqual(["path", "session"]))
+                    throw new InvalidDataException("The stored document lost or duplicated its captured selector.");
+            }
+            trace.Clear();
+            try
+            {
+                read(() => { trace.Add("path"); throw new FormatException("capture"); }, Open);
+                throw new InvalidDataException("The stored document swallowed its path exception.");
+            }
+            catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["path"])) { }
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                foreach (var (wildcard, expected) in new[] { ("$.items[0].v[*]", "present"), ("strict $.items[0].v[*]", (string?)null) })
+                {
+                    trace.Clear();
+                    selector = wildcard;
+                    if (read(Path, Open) != expected || !trace.SequenceEqual(["path", "session"]))
+                        throw new InvalidDataException("The stored document lost the captured wildcard or its strictness.");
+                }
+                trace.Clear();
+                selector = "$[**]";
+                try
+                {
+                    _ = read(Path, Open);
+                    throw new InvalidDataException("An unproved captured selector reached the stored document.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["path", "session"])) { }
+            }
+        }
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
-            cmd.CommandText = "UPDATE korda_path_rows SET payload=NULL,selector='$[*]'";
+            cmd.CommandText = "UPDATE korda_path_rows SET payload=NULL,selector='$[**]'";
             cmd.ExecuteNonQuery();
             foreach (var read in new Func<OrmSession, string?>[] { OriginalColumnPath.Read, CompiledColumnPath.Read })
             {
@@ -103,6 +167,20 @@ internal static partial class PathPolicyChecks
                 catch (MySqlConnector.MySqlException error) when (
                     error.Number == (family == DatabaseFamily.MySql ? 3665 : 4176) &&
                     error.Message.Contains("KORDA_JSON_COLUMN_PATH", StringComparison.Ordinal)) { }
+            }
+            cmd.CommandText = "DELETE FROM korda_path_rows";
+            cmd.ExecuteNonQuery();
+            foreach (var read in new Func<Func<string>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithPath, CompiledColumnPath.WithPath })
+            {
+                var trace = new List<string>();
+                try
+                {
+                    _ = read(() => { trace.Add("path"); return "$[01]"; },
+                        () => { trace.Add("session"); return session; });
+                    throw new InvalidDataException("An empty relation hid the invalid captured selector.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["path", "session"])) { }
             }
         }
         Console.WriteLine($"stored-path\t{family}\tverified");
@@ -130,8 +208,32 @@ internal static partial class PathPolicyChecks
                     throw new InvalidDataException($"Changing path {path} returned {result} on {family}.");
             }
             if (family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) continue;
-            foreach (string unsupported in new[] { "$[*]", "$.a ? (@ > 1)", "$.a.type()", "$[-1]", "$[01]",
-                "$[2147483648]", "$.\"quoted\"", "$.λ", "$.n\0tail" })
+            const string quotedKeys = """{"a.b":[{"q\"r":{"🚀":"selected"}}],"\u03bb":"old","λ":"last","":"empty","🚀":"rocket"}""";
+            foreach (var (selector, expected) in new[] {
+                ("""strict $."a.b"[0]."q\"r".🚀""", "selected"), ("""$."\ud83d\ude80" """, "rocket"),
+                ("$.λ", "last"), ("""$."\u03bb" """, "last"), ("$.\"\"", "empty") })
+            {
+                trace.Clear();
+                currentPath = selector;
+                var observed = read(() => { trace.Add("doc"); return JsonText.Parse(quotedKeys); }, sameGetter,
+                    () => { trace.Add("session"); return session; });
+                if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException("A changing escaped member lost its exact key, value or evaluation order.");
+            }
+            foreach (var (json, path, expected) in new (string, string, string?)[] {
+                ("[3]", "$[*]", "3"), ("[[7],[]]", "strict $[*][*]", "7"),
+                ("[3,4]", "$[*]", null), ("3", "lax $[ * ]", "3"), ("3", "strict $[*]", null),
+                ("""{"a.b":[{"v":"selected"}]}""", """$."a.b"[*].v""", "selected") })
+            {
+                trace.Clear();
+                currentPath = path;
+                var observed = read(() => { trace.Add("doc"); return JsonText.Parse(json); }, sameGetter,
+                    () => { trace.Add("session"); return session; });
+                if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException("A changing array wildcard lost an element, cardinality or evaluation order.");
+            }
+            foreach (string unsupported in new[] { "$[**]", "$.a ? (@ > 1)", "$.a.type()", "$[-1]", "$[01]",
+                "$[2147483648]", "$.\"unfinished", """$."\u0000" """, """$."\ud800" """, """$."\udc00" """, "$.n\0tail" })
             {
                 trace.Clear();
                 currentPath = unsupported;

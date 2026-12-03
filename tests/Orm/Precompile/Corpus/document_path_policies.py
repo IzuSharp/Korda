@@ -110,6 +110,16 @@ using Korda.Orm.Execution;
         var t = Table.Define(Sql.Name("korda_path_rows")).As("r");
         return Sql.Select(Sql.JsonValue(t.Column("payload", Sql.GetDataType<JsonText?>()), t.Column("selector", SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session);
     }
+    internal static string? WithDocument(Func<JsonText?> document, Func<OrmSession> session)
+    {
+        var t = Table.Define(Sql.Name("korda_path_rows")).As("r");
+        return Sql.Select(Sql.JsonValue(Sql.Value(document()), t.Column("selector", SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session());
+    }
+    internal static string? WithPath(Func<string> path, Func<OrmSession> session)
+    {
+        var t = Table.Define(Sql.Name("korda_path_rows")).As("r");
+        return Sql.Select(Sql.JsonValue(t.Column("payload", Sql.GetDataType<JsonText?>()), Sql.Value(path(), SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session());
+    }
 }
 ''')
 
@@ -169,6 +179,17 @@ def check_manifest(manifest, sources, catalog):
     original = [s for s in data["sites"] if s["source"]["logicalPath"] == "OriginalPathPolicies.cs"]
     assert covered == names.keys() and len(original) == len(covered)
     assert all(s["classification"] == "RuntimeExplicit" and not s["templates"] for s in original)
+    column_sites = [s for s in data["sites"] if s["source"]["logicalPath"] == "CompiledColumnPath.cs"]
+    column_controls = [s for s in data["sites"] if s["source"]["logicalPath"] == "OriginalColumnPath.cs"]
+    assert len(column_sites) == len(column_controls) == 3
+    assert sorted(s["source"]["startLine"] for s in column_sites) == sorted(s["source"]["startLine"] for s in column_controls)
+    assert all(s["classification"] == "RuntimeExplicit" and not s["templates"] for s in column_controls)
+    for site in column_sites:
+        assert site["classification"] == "Compiled"
+        assert {c["provenance"] for c in site["candidates"]} == set(profile_ids.values())
+        assert len(site["candidates"]) == len(site["templates"]) == 8
+        assert all(c["rejectionReason"] is None for c in site["candidates"])
+        assert {c["profileIdentity"] for c in site["candidates"]} == {t["profileIdentity"] for t in site["templates"]}
     return len(compiled), sum(len(s["templates"]) for s in compiled.values()), len(original)
 
 

@@ -4,8 +4,8 @@ internal static class MySqlJsonOutcomePolicy
 {
     internal static void Validate(JsonConstructionNode node, ISqlWriter writer)
     {
-        string? empty = Operation(node.OnEmpty.Policy, "empty");
-        string? error = Operation(node.OnError.Policy, "error");
+        var empty = Rule(node.OnEmpty.Policy, "empty");
+        var error = Rule(node.OnError.Policy, "error");
         if (empty is null && error is null) return;
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
@@ -13,18 +13,19 @@ internal static class MySqlJsonOutcomePolicy
         Require(empty);
         Require(error);
 
-        void Require(string? operation)
+        void Require((string Operation, string Lowering)? rule)
         {
-            if (operation is not null && !ExpansionLowering.Emulated(capabilities, operation, "default",
-                    "document.mysql-family.path-outcome", ExpansionPhase.Dialect))
-                throw ExpansionSelect.Unsupported(profile, operation + ".unimplemented-or-invalid-rule");
+            if (rule is { } selected && !ExpansionLowering.Emulated(capabilities, selected.Operation, "default",
+                    selected.Lowering, ExpansionPhase.Dialect))
+                throw ExpansionSelect.Unsupported(profile, selected.Operation + ".unimplemented-or-invalid-rule");
         }
     }
 
-    private static string? Operation(DocumentOnOutcome policy, string role) => policy switch
+    private static (string Operation, string Lowering)? Rule(DocumentOnOutcome policy, string role) => policy switch
     {
-        DocumentOnOutcome.Null => "document.null-on-" + role,
-        DocumentOnOutcome.Error => "document.error-on-" + role,
+        DocumentOnOutcome.Null => ("document.null-on-" + role, "document.mysql-family.path-outcome"),
+        DocumentOnOutcome.Error => ("document.error-on-" + role, "document.mysql-family.path-outcome"),
+        DocumentOnOutcome.Value => ("document.default-on-" + role, "document.mysql-family.lazy-default"),
         _ => null
     };
 }

@@ -371,10 +371,25 @@ internal static class SqliteJsonPathCases
         Reject(Sql.JsonQuery(Tick("tick_doc", doc), path).Returning(SqlTypes.NullableFloat64), "evaluation");
         Reject(Sql.JsonValue(Sql.JsonArray(Sql.Literal(1.0000000000000002)), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableFloat64), "floating-domain");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
+        var required = Sql.JsonValue(doc, path).Returning(SqlTypes.Int64);
+        var requiredJson = Sql.JsonQuery(doc, path).Returning(Sql.JsonType);
+        WriteRequired("int64", required, SqlTypes.Int64);
+        WriteRequired("json", requiredJson, Sql.JsonType);
+        WriteRequired("int64-default", required.DefaultOnEmpty(Sql.Literal(13L)).DefaultOnError(Sql.Literal(-7L)), SqlTypes.Int64);
+
+        void WriteRequired<T>(string label, Field<T> field, SqlType<T> target)
+        {
+            if (field.TypeDescriptor != target.Descriptor || target.Descriptor.Nullability != SqlNullability.NonNull)
+                throw new InvalidOperationException("The required result descriptor changed: " + label);
+            var slots = new List<ParameterNode>();
+            var sql = new TestWriter(profile, slots.Add).Render(field.Node);
+            if (slots is not [var capture] || capture != doc.Node)
+                throw new InvalidOperationException("The required result changed document capture: " + label);
+            File.WriteAllText(Path.Combine(directory, "sqlite-path-required-" + label + ".sql"), "SELECT " + sql);
+        }
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
             Reject(Sql.JsonValue(input, Sql.Literal(invalid, SqlTypes.Text)).Returning(type), "path");
-        Reject(Sql.JsonValue(input, path).Returning(Sql.JsonType), "returning");
+
         Reject(Sql.JsonValue(Tick("tick_doc", doc), path).Returning(type), "evaluation");
         var aggregate = Sql.Aggregate(new SqlFunctionSignature<JsonText?>(Sql.Name("group_json"), type, "fixture.tick",
             RoutineVolatility.Volatile, type.Descriptor), doc);
@@ -386,6 +401,13 @@ internal static class SqliteJsonPathCases
         Reject(Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", doc)), path).Returning(type), "evaluation");
         Reject(value, "profile", profile with { MinimumVersion = new Version(3, 40) });
         var caps = ExpansionCatalog.Describe(profile);
+        foreach (var receiver in new[] { "json-value", "json-query" })
+        {
+            foreach (var operation in new[] { "document.returning", "document." + receiver })
+                if (caps.Require(operation, "sqlite." + receiver + ".required-result") is not
+                    { State: SqlCapabilityState.Emulated, LoweringRuleId: "document.sqlite.json1-required-result" })
+                    throw new InvalidOperationException("Missing required SQLite result: " + receiver);
+        }
         foreach (var id in new[] { "document.null-on-empty", "document.error-on-empty", "document.null-on-error", "document.error-on-error" })
         {
             var entry = caps.Require(id, "default");

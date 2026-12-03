@@ -1,56 +1,62 @@
-using System.Text;
-
 namespace Korda.Orm;
 
 internal static class MySqlStoredJsonPath
 {
-    // ICU and PCRE both treat \A and \z as absolute anchors. Encode the pattern
-    // independently of the active connection's NO_BACKSLASH_ESCAPES setting.
-    private const string Index = "(?:0|[1-9][0-9]{0,8}|1[0-9]{9}|20[0-9]{8}|21[0-3][0-9]{7}|" +
-        "214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|" +
-        "2147483[0-5][0-9]{2}|21474836[0-3][0-9]|214748364[0-7])";
-    private const string Pattern = @"\A[ \t\n\r]*(?:(?:[sS][tT][rR][iI][cC][tT]|[lL][aA][xX])[ \t\n\r]*)?" +
-        @"\$(?:\.[A-Za-z_][A-Za-z0-9_]*|\[" + Index + @"\])*[ \t\n\r]*\z";
-    private static readonly string Regex = "CONVERT(0x" + Convert.ToHexString(Encoding.ASCII.GetBytes(Pattern)) + " USING utf8mb4)";
-
-    internal static TableNode? Table(SqlNode document, ColumnNode path, ISqlWriter writer)
+    internal static TableNode? Table(SqlNode document, SqlNode path, ISqlWriter writer)
     {
-        if (writer is not RenderContext context || path.Type != SqlTypes.Text.Descriptor || path.ConversionId is not null ||
-            context.Scope.UnqualifiedTarget == path.Relation) return null;
-        if (document is ColumnNode column)
+        if (writer is not RenderContext context || document is not (ColumnNode or ParameterNode or LiteralNode))
+            return null;
+        var column = document as ColumnNode;
+        var selector = path as ColumnNode;
+        if (path is ParameterNode parameter)
         {
-            if (column.Relation != path.Relation || column.ConversionId is not null) return null;
+            if (parameter.Type != SqlTypes.Text.Descriptor) return null;
         }
-        else if (document is not (LiteralNode or ParameterNode) || writer.Profile.Family == DatabaseFamily.MariaDb) return null;
-        return context.Scope.ReadTable(path.Relation);
+        else if (selector is null || selector.Type != SqlTypes.Text.Descriptor || selector.ConversionId is not null)
+            return null;
+        var owner = selector ?? column;
+        if (owner is null || context.Scope.UnqualifiedTarget == owner.Relation ||
+            column is not null && (column.Relation != owner.Relation || column.ConversionId is not null)) return null;
+        return context.Scope.ReadTable(owner.Relation);
     }
 
-    internal static void Write(JsonConstructionNode node, SqlNode document, ColumnNode path, ISqlWriter writer, int enclosingBytes)
+    internal static void Write(JsonConstructionNode node, SqlNode document, SqlNode path, ISqlWriter writer, int enclosingBytes)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        writer.Write("(CASE WHEN ");
-        writer.Visit(path, 0);
-        writer.Write(" IS NULL THEN NULL WHEN ");
-        writer.Write(Valid(Column(path, writer), mysql));
-        writer.Write(" THEN ");
+        if (path is ColumnNode column)
+        {
+            string selector = Column(column, writer);
+            writer.Write("(CASE WHEN " + selector + " IS NULL THEN NULL WHEN NOT (" + MySqlMemberIndexTokens.Valid(selector, mysql) + ") THEN " +
+                "(SELECT KORDA_JSON_COLUMN_PATH FROM JSON_TABLE(JSON_ARRAY(CHAR_LENGTH(" + selector +
+                ")),'$' COLUMNS(KORDA_JSON_COLUMN_PATH INT PATH '$.missing' ERROR ON EMPTY)) AS invalid_path) ELSE ");
+        }
         if (!mysql)
         {
-            string input = Column(path, writer);
-            writer.Write("CASE WHEN " + Column((ColumnNode)document, writer) + " IS NOT NULL AND 1+LENGTH(" + input +
-                ")-LENGTH(REPLACE(REPLACE(" + input + ",'.',''),'[',''))>@@max_recursive_iterations THEN " +
-                "(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS depth_limit WHERE " + input + " IS NOT NULL) ELSE ");
+            writer.Write("(CASE ");
+            if (document is ColumnNode physical)
+            {
+                // The inner scan must never evaluate malformed text from another row.
+                // Parse this selected document explicitly so its original error survives.
+                string input = Column(physical, writer);
+                writer.Write("WHEN JSON_VALID(" + input + ")=0 THEN (SELECT invalid_doc.n FROM JSON_TABLE(" + input +
+                    ",'$' COLUMNS(n INT EXISTS PATH '$')) AS invalid_doc) ");
+            }
+            writer.Write("WHEN ");
+            writer.Visit(document, 0);
+            writer.Write(" IS NOT NULL AND ");
+            MySqlMemberIndexTokens.WriteDepth(path, writer);
+            writer.Write(">@@max_recursive_iterations THEN (SELECT n FROM " +
+                "(SELECT 1 AS n UNION ALL SELECT 2) AS depth_limit WHERE ");
+            WritePath(path, writer);
+            writer.Write(" IS NOT NULL) ELSE ");
         }
         MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, boundPath: path);
-        if (!mysql) writer.Write(" END");
-        // This failure is local to the selected row. The regular expression prevents
-        // a malformed path from becoming a successful ON EMPTY / ON ERROR result.
-        writer.Write(" ELSE (SELECT KORDA_JSON_COLUMN_PATH FROM JSON_TABLE(JSON_ARRAY(CHAR_LENGTH(");
-        writer.Visit(path, 0);
-        writer.Write(")),'$' COLUMNS(KORDA_JSON_COLUMN_PATH INT PATH '$.missing' ERROR ON EMPTY)) AS invalid_path) END)");
+        if (!mysql) writer.Write(" END)");
+        if (path is ColumnNode) writer.Write(" END)");
     }
 
-    internal static string Valid(string path, bool mysql) => mysql ? "REGEXP_LIKE(" + path + "," + Regex + ",'c')" :
-        "CONVERT(" + path + " USING utf8mb4) COLLATE utf8mb4_bin REGEXP " + Regex;
+    internal static void WritePath(SqlNode path, ISqlWriter writer) =>
+        writer.Visit(path is ParameterNode parameter ? parameter with { Constraint = ParameterValueConstraint.MySqlJsonMemberIndexPath } : path, 0);
 
     internal static string Column(ColumnNode column, ISqlWriter writer) =>
         writer.Identifier(((RenderContext)writer).Scope.Relation(column.Relation)) + "." + writer.Identifier(column.Name);

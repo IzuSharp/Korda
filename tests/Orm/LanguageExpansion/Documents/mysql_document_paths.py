@@ -1,6 +1,7 @@
 """Replay SQL from the native emitter using the real MySQL/MariaDB text prepare protocol."""
 
 import json
+from decimal import Decimal
 import subprocess
 import tempfile
 from pathlib import Path
@@ -15,7 +16,7 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = verify_column_filters(client, directory, prefix, env)
     executed += verify_constructed_wire(client, directory, prefix, env)
-    from mysql_stored_paths import verify as verify_stored
+    from mysql_stored_paths import verify as verify_stored, wildcard_cases
     executed += verify_stored(client, family, directory, env)
 
     # Rebind a single prepared statement to different paths. Its JSON_TABLE
@@ -40,20 +41,38 @@ def verify(client, family, directory, env=None):
             (None, "$.items[0].v", None, None),
             ('{"items":[[{"v":"changed"}]]}', "$.items[0].v", "changed", ["changed"]),
         ]
-        statement = ["SET @code=CONVERT(0x" + selection.encode().hex() + " USING utf8mb4); PREPARE q FROM @code;"]
+        labels = ["a.b[0]", 'q"r', "a\\b", "λ", "é", "é", "🚀", "", "with space"]
+        labeled = json.dumps({k: i for i, k in enumerate(labels)}, ensure_ascii=False)
+        for i, key in enumerate(labels):
+            for spelling in sorted({json.dumps(key, ensure_ascii=False), json.dumps(key, ensure_ascii=True)}):
+                cases.append((labeled, "$." + spelling, str(i), [i]))
+        cases.extend([
+            (labeled, "$.🚀", "6", [6]),
+            (r'{"λ":4,"\u03bb":7}', r'$."\u03bb"', "7", [7]),
+        ])
+        cases.extend(wildcard_cases())
+        punctuated_case = next(i for i, row in enumerate(cases) if row[1] == '$."a.b[0]"')
+        statement = ["SET NAMES utf8mb4; SET @code=CONVERT(0x" + selection.encode().hex() + " USING utf8mb4); PREPARE q FROM @code;"]
         for document, path, _, _ in cases:
             arg = "NULL" if document is None else "CONVERT(0x" + document.encode().hex() + " USING utf8mb4)"
             statement.append("SET @doc=" + arg + ", @path=CONVERT(0x" + path.encode().hex() +
                              " USING utf8mb4); EXECUTE q USING @doc,@path;")
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
-                                input="\n".join(statement), text=True, capture_output=True, env=env)
-        assert result.returncode == 0, (prefix, shape, result.stderr)
-        actual = [None if v == "NULL" else json.loads(v) if shape == "wrapped" else v
-                  for v in result.stdout.splitlines()]
-        assert actual == [row[3 if shape == "wrapped" else 2] for row in cases], (prefix, shape, actual)
-        executed += len(cases)
         recursion_limit = "cte_max_recursion_depth" if mysql else "max_recursive_iterations"
-        limited = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        for mode in ("", "SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY';"):
+            result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                    input=mode + "\n".join(statement), text=True, capture_output=True, env=env)
+            assert result.returncode == 0, (prefix, shape, mode, result.stderr)
+            actual = [None if v == "NULL" else json.loads(v) if shape == "wrapped" else v
+                      for v in result.stdout.splitlines()]
+            assert actual == [row[3 if shape == "wrapped" else 2] for row in cases], (prefix, shape, mode, actual)
+            executed += len(cases)
+        # Brackets and dots within the quoted key consume a single step.
+        limited_key = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                     input="SET SESSION " + recursion_limit + "=2;" + statement[0] + statement[1 + punctuated_case],
+                                     text=True, capture_output=True, env=env)
+        assert limited_key.returncode == 0 and limited_key.stdout.strip() == ("[0]" if shape == "wrapped" else "0"), (prefix, shape, limited_key)
+        executed += 1
+        limited = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                  input="SET SESSION " + recursion_limit + "=1; " + statement[0] + statement[1],
                                  text=True, capture_output=True, env=env)
         assert limited.returncode and "1242" in limited.stderr, (prefix, shape, limited)
@@ -62,10 +81,14 @@ def verify(client, family, directory, env=None):
             large = """[{"n":1}""" + ',{"n":1}' * 2050 + "]"
             prepared = ("SET SESSION max_recursive_iterations=3; SET SESSION group_concat_max_len=4; " + statement[0] +
                         "SET @doc=CONVERT(0x" + large.encode().hex() + " USING utf8mb4),@path='$.n'; EXECUTE q USING @doc,@path;")
-            result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+            result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                     input=prepared, text=True, capture_output=True, env=env)
             assert result.returncode == 0 and json.loads(result.stdout) == [1] * 2051, result
-            executed += 1
+            wildcard = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                      input=prepared.replace("@path='$.n'", "@path='$[*].n'"),
+                                      text=True, capture_output=True, env=env)
+            assert wildcard.returncode == 0 and json.loads(wildcard.stdout) == [1] * 2051, wildcard
+            executed += 2
 
     statements = {
         "text": ["invalid", "8", "missing", "NULL"],
@@ -78,7 +101,7 @@ def verify(client, family, directory, env=None):
         fixture = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
                    """INSERT INTO member_source VALUES(1,'[{"n":{"k":1}},{"n":{"k":3}}]'),"""
                    """(2,'{"n":{"k":8}}'),(3,'{}'),(4,NULL); """)
-        run = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        run = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                              input=fixture + selection, text=True, capture_output=True, env=env)
         assert run.returncode == 0 and run.stdout.splitlines() == expected, (shape, run)
         executed += 1
@@ -92,7 +115,7 @@ def verify(client, family, directory, env=None):
         selection = (directory / (prefix + "-column-chain-wrapped-" + path + ".sql")).read_text()
         query = ("CREATE TEMPORARY TABLE member_source(id INT,payload JSON); "
                  f"INSERT INTO member_source VALUES (1,'{nested}'); " + selection)
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=query, text=True, capture_output=True, env=env, check=True)
         actual = result.stdout.strip()
         assert (None if actual == "NULL" else json.loads(actual)) == values, (path, actual, values)
@@ -102,7 +125,7 @@ def verify(client, family, directory, env=None):
         selection = (directory / (prefix + "-column-chain-" + shape + ".sql")).read_text()
         values = ",".join(f"({row},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for row, doc in physical_inputs)
         fixture = "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); INSERT INTO member_source VALUES " + values + "; "
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=fixture + selection, text=True, capture_output=True, env=env)
         assert result.returncode == 0 and result.stdout.splitlines() == expected, (shape, result)
         executed += 1
@@ -110,7 +133,7 @@ def verify(client, family, directory, env=None):
     selection = (directory / (prefix + "-column-chain-strict-wildcard.sql")).read_text()
     values = ",".join(f"({idx},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for idx, doc in enumerate(strict_inputs))
     sql = "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); INSERT INTO member_source VALUES " + values + "; " + selection
-    real = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+    real = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                           input=sql, text=True, capture_output=True, env=env)
     assert real.returncode == 0 and real.stdout.splitlines() == ["missing", "4", "invalid", "invalid", "invalid"], real
     executed += 1
@@ -119,11 +142,12 @@ def verify(client, family, directory, env=None):
         if int(limit.stdout.strip()) == 65536:
             executed += verify_maria_column_wrapper_packet(client, directory, env)
             executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True)
+            executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True, path="$.n[*].k")
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
                "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "
                "SELECT v FROM d) FROM member_source AS j")
-        run = subprocess.run([*client, "--database=mysql", "--batch"], input=sql, text=True, capture_output=True, env=env)
+        run = subprocess.run([*client, "--batch"], input=sql, text=True, capture_output=True, env=env)
         assert run.returncode != 0 and "1054" in run.stderr and "j.payload" in run.stderr, run
         executed += 1
 
@@ -614,7 +638,7 @@ def verify(client, family, directory, env=None):
         actual = execute(case, doc)
         assert actual.returncode != 0 and code in actual.stderr, (case, actual.stdout, actual.stderr)
 
-    types = {"query": "json", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double", "double": "double"}
+    types = {"query": "longtext", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double", "double": "double"}
     for case, expected in types.items():
         result = execute(case, {"n": 1}, metadata=True)
         assert result.returncode == 0, result.stderr
@@ -710,7 +734,7 @@ def verify_column_filters(client, directory, prefix, env):
              "INSERT INTO member_source VALUES " + rows + "; ")
     for shape, values in expected.items():
         sql = (directory / (prefix + "-column-chain-filter-" + shape + ".sql")).read_text()
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=setup + sql, text=True, capture_output=True, env=env, check=True)
         actual = [None if line == "NULL" else json.loads(line) for line in result.stdout.splitlines()]
         assert actual == values, (prefix, shape, actual, values)
@@ -727,11 +751,19 @@ def verify_object_members(execute, client, family, env):
     # MariaDB retains its decimal digits in the JSON column.
     expected_number = "1.2345678901234568e22" if family == "mysql" else "12345678901234567890123"
     assert physical == ["DOUBLE" if family == "mysql" else "INTEGER", expected_number], physical
+    # A captured JSON document has its full decimal coefficient before storage.
+    # Exercise the JSON-typed result separately from the explicit text conversion.
+    for value in ("12345678901234567890123", "1.2300e-5", "0.123456789012345678901234567890",
+                  '{"~1":[12345678901234567890123,"~1","tail~"]}'):
+        result = execute("query", '{"n":' + value + '}', raw=True)
+        assert result.returncode == 0, result.stderr
+        actual = json.loads(result.stdout, parse_int=Decimal, parse_float=Decimal)
+        assert actual == json.loads(value, parse_int=Decimal, parse_float=Decimal), (value, actual)
     for mode in ("lax", "strict"):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (
             ("{}", "missing", "missing"),
-            (source, "12345678901234567890123", "12345678901234567890123"),
+            (source, "12345678901234567890123", expected_number),
             ("null", on_non_object, on_non_object),
             ('{"n":null}', "NULL", "null"),
             ('{"n":[3]}', "invalid", "[3]"),
@@ -954,7 +986,7 @@ def verify_maria_column_wrappers(client, directory, env):
     prefix = "CREATE TEMPORARY TABLE member_source(id INT, payload LONGTEXT); INSERT INTO member_source VALUES "
     clean = ",".join(f"({i},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for i, (doc, _) in enumerate(inputs))
     def rows(sql):
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=sql, text=True, capture_output=True, env=env, check=True)
         return result.stdout.splitlines()
     for limit in ("DEFAULT", 4, 5):
@@ -967,7 +999,7 @@ def verify_maria_column_wrappers(client, directory, env):
     assert json.loads(array) == [1] * 2050 + [2]
     return 4
 
-def verify_maria_column_wrapper_packet(client, directory, env, stored_path=False):
+def verify_maria_column_wrapper_packet(client, directory, env, stored_path=False, path="$.n.k"):
     # Run on the isolated 64 KiB packet profile. The stored source documents are
     # larger than the connection packet, including when their selected values fit.
     packet = 65536
@@ -981,12 +1013,12 @@ def verify_maria_column_wrapper_packet(client, directory, env, stored_path=False
             for delta in (-1, 0, 1):
                 stream.write(f'{delta}\t{{"n":[{{"k":"' + "x" * (packet - 7 + delta) + '"},{"k":7}]}\n')
         file = str(data).replace("'", "''")
-        selector = ",selector VARCHAR(255) DEFAULT '$.n.k'" if stored_path else ""
+        selector = f",selector VARCHAR(255) DEFAULT '{path}'" if stored_path else ""
         setup = (f"SET group_concat_max_len=4; CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT{selector}); "
                  f"LOAD DATA LOCAL INFILE '{file}' INTO TABLE member_source FIELDS TERMINATED BY 0x09 "
                  "ESCAPED BY '' LINES TERMINATED BY 0x0A (id,payload); ")
         def execute(sql):
-            return subprocess.run([*client, "--local-infile=1", "--database=mysql", "--batch", "--skip-column-names"],
+            return subprocess.run([*client, "--local-infile=1", "--batch", "--skip-column-names"],
                                   input=setup + sql, env=env, text=True, capture_output=True)
         sizes = execute("SELECT @@max_allowed_packet,id,OCTET_LENGTH(payload),"
                         "OCTET_LENGTH(JSON_VALUE(payload,'$.n[0].k')) FROM member_source ORDER BY id")

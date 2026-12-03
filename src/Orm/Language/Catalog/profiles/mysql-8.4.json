@@ -14257,13 +14257,16 @@
     {
       "OperationId": "document.default-on-empty",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.input",
+        "document.json-table-path.packet-width",
+        "document.json-table-path.default-scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.path.unverified-return-or-sequence",
+      "LoweringRuleId": "document.mysql-family.lazy-default",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -15542,13 +15545,16 @@
     {
       "OperationId": "document.default-on-error",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.input",
+        "document.json-table-path.packet-width",
+        "document.json-table-path.default-scope"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "document.path.unverified-return-or-sequence",
+      "LoweringRuleId": "document.mysql-family.lazy-default",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

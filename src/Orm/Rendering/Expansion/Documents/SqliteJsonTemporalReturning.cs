@@ -9,11 +9,11 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
 {
     internal static SqliteJsonTemporalReturning? Target(SqlTypeDescriptor type)
     {
-        if (type == SqlTypes.NullableDate.Descriptor) return new("date", 0);
+        if (type == SqlTypes.NullableDate.Descriptor || type == SqlTypes.Date.Descriptor) return new("date", 0);
         if (type.Facets.Precision is not int p || p is < 0 or > 6) return null;
         var full = type with { Facets = type.Facets with { Precision = 6 } };
-        if (full == SqlTypes.NullableTime.Descriptor) return new("time", p);
-        if (full == SqlTypes.NullableTimestamp.Descriptor) return new("timestamp", p);
+        if (full == SqlTypes.NullableTime.Descriptor || full == SqlTypes.Time.Descriptor) return new("time", p);
+        if (full == SqlTypes.NullableTimestamp.Descriptor || full == SqlTypes.Timestamp.Descriptor) return new("timestamp", p);
         return null;
     }
 

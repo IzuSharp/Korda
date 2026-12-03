@@ -10,6 +10,7 @@ import sqlite_json_regex
 import sqlite_json_column_paths
 import postgres_json_value_defaults
 import mysql_document_paths
+import mysql_stored_paths
 import mysql_temporal_precision
 import os
 import platform
@@ -88,6 +89,7 @@ def verify_postgres(psql, directory):
     sqlite_json_scalar_wire.verify(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
     postgres_json_value_defaults.verify(directory, run)
+    mysql_stored_paths.verify_postgres(psql)
     sqlite_json_regex.verify_oracle(directory, run)
     sqlite_json_column_paths.verify_oracle(directory, run)
     row = json.loads(run((directory / "postgres.sql").read_text()))
