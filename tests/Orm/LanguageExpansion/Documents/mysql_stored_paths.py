@@ -60,13 +60,34 @@ def item_method_cases():
     ]
 
 
+def relative_index_cases():
+    return [
+        ("[]", "$[last]", "missing", None),
+        ("[]", "strict $[last]", "invalid", None),
+        ("[null]", "$[last]", None, [None]),
+        ("[1,2,3]", "$[last]", "3", [3]),
+        ("[1,2,3]", "strict $[last-1]", "2", [2]),
+        ("[1,2,3]", "$[ LAST\t-\n2 ]", "1", [1]),
+        ("[1,2,3]", "$[LaSt-2147483647]", "missing", None),
+        ("[1,2,3]", "strict $[last - 3]", "invalid", None),
+        ("3", "lax $[last-0]", "3", [3]),
+        ("3", "$[last-1]", "missing", None),
+        ("3", "strict $[last]", "invalid", None),
+        ("null", "$[last]", None, [None]),
+        ('{"a.b":[{"x":1},{"x":3}]}', '$."a.b"[last].x', "3", [3]),
+        ("[[1,2],[],[3,4]]", "$[*][last]", "invalid", [2, 4]),
+        ("[[1,2],[],[3,4]]", "strict $[*][last-1]", "invalid", None),
+        (None, "$[last]", None, None),
+    ]
+
+
 def verify_postgres(psql):
     def text(value):
         if value is None:
             return "NULL"
         return "convert_from(decode('" + value.encode().hex() + "','hex'),'UTF8')"
 
-    cases = wildcard_cases() + item_method_cases()
+    cases = wildcard_cases() + item_method_cases() + relative_index_cases()
     source = ",".join(f"({i},{text(doc)}::json,{text(selector)}::jsonpath)"
                       for i, (doc, selector, _, _) in enumerate(cases))
     query = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
@@ -118,9 +139,10 @@ def verify(client, family, directory, env):
     ]
     cases.extend(wildcard_cases())
     cases.extend(item_method_cases())
+    cases.extend(relative_index_cases())
     invalid = ["$.items[**]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
                "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a", r'$."\u0000"', r'$."\ud800"',
-               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"']
+               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"', "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last]"]
     def literal(value):
         return "NULL" if value is None else "CONVERT(0x" + value.encode().hex() + " USING utf8mb4)"
 
