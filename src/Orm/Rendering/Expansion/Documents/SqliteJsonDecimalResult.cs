@@ -22,7 +22,7 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
     {
         if (Precision is not int limit)
         {
-            WriteUnbounded(query, writer);
+            WriteUnbounded(query, includeStrings, writer);
             return;
         }
         // NaN is a valid SQL NUMERIC even with a typmod. Return its wire text so
@@ -91,26 +91,42 @@ internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
     // beyond the stored group. Keep rejected numerics for the codec's Read.
     // The offset 32 is divisible by four and makes both integer divisions
     // nonnegative for every scale accepted by the decimal reader (at most 28).
-    private static void WriteUnbounded(bool query, ISqlWriter writer) => writer.Write($$"""
-        CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? 1 : 0)}}
-          WHEN json_type(j) NOT IN ('integer','real') THEN 1 ELSE
-          coalesce((WITH item_input(j) AS (SELECT j),
-            {{SqliteJsonNumericStep.SplitDecimal}},
-            wire(negative,whole,tail,coefficient) AS (
-              SELECT negative,whole,tail,ltrim(whole||tail,'0') FROM split
-            ), result(negative,whole,tail,coefficient,digits,point) AS (
-              SELECT negative,whole,tail,coefficient,rtrim(coefficient,'0'),length(coefficient)-length(tail) FROM wire
-            ), physical AS (
-              SELECT *, (point+31)/4 - (point-length(digits)+32)/4+1 AS groups,
-                ((point-length(digits)+32)/4*4-32)+length(tail) AS scale_difference FROM result
-            )
-            SELECT CASE WHEN length(tail)<=28 AND (coefficient='' OR
-                groups<8 AND (length(whole)<29 OR length(whole)=29 AND whole COLLATE BINARY<='79228162514264337593543950335') OR
-                groups=8 AND scale_difference<=0 AND (length(coefficient)<29 OR
-                  length(coefficient)=29 AND coefficient COLLATE BINARY<='79228162514264337593543950335'))
-              THEN {{CanonicalValue}} ELSE CASE WHEN negative AND digits<>'' THEN '-' ELSE '' END||
-                whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END END FROM physical),1) END
-        """);
+    private static void WriteUnbounded(bool query, bool includeStrings, ISqlWriter writer)
+    {
+        string input = includeStrings ? SqliteJsonDecimalString.UnboundedInput : "item_input(j) AS (SELECT j)";
+        // Split the normalized word once even when the path and conversion are
+        // correlated with the current document row.
+        string materialized = includeStrings ? "MATERIALIZED " : "";
+        string kinds = includeStrings ? "'integer','real','text'" : "'integer','real'";
+        // PostgreSQL NUMERIC admits signed infinities and unsigned NaN. Keep
+        // them as successful wire values so the decimal reader owns the failure.
+        string nonfinite = includeStrings ? """
+            WHEN json_type(j)='text' AND instr(j ->> '$',char(0))=0 AND
+              lower(trim(j ->> '$',char(9,10,11,12,13,32))) IN ('nan','inf','+inf','-inf','infinity','+infinity','-infinity') THEN
+              CASE lower(trim(j ->> '$',char(9,10,11,12,13,32))) WHEN 'nan' THEN 'NaN'
+                WHEN '-inf' THEN '-Infinity' WHEN '-infinity' THEN '-Infinity' ELSE 'Infinity' END
+            """ : "";
+        writer.Write($$"""
+            CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? 1 : 0)}}
+              {{nonfinite}} WHEN json_type(j) NOT IN ({{kinds}}) THEN 1 ELSE
+              coalesce((WITH RECURSIVE {{input}},
+                {{SqliteJsonNumericStep.SplitDecimal}},
+                wire(negative,whole,tail,coefficient) AS {{materialized}}(
+                  SELECT negative,whole,tail,ltrim(whole||tail,'0') FROM split
+                ), result(negative,whole,tail,coefficient,digits,point) AS (
+                  SELECT negative,whole,tail,coefficient,rtrim(coefficient,'0'),length(coefficient)-length(tail) FROM wire
+                ), physical AS (
+                  SELECT *, (point+31)/4 - (point-length(digits)+32)/4+1 AS groups,
+                    ((point-length(digits)+32)/4*4-32)+length(tail) AS scale_difference FROM result
+                )
+                SELECT CASE WHEN length(tail)<=28 AND (coefficient='' OR
+                    groups<8 AND (length(whole)<29 OR length(whole)=29 AND whole COLLATE BINARY<='79228162514264337593543950335') OR
+                    groups=8 AND scale_difference<=0 AND (length(coefficient)<29 OR
+                      length(coefficient)=29 AND coefficient COLLATE BINARY<='79228162514264337593543950335'))
+                  THEN {{CanonicalValue}} ELSE CASE WHEN negative AND digits<>'' THEN '-' ELSE '' END||
+                    whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END END FROM physical),1) END
+            """);
+    }
 
     private const string CanonicalValue = """
         CASE WHEN negative AND digits<>'' THEN '-' ELSE '' END ||

@@ -59,6 +59,10 @@ internal static class SqliteJsonDecimalCases
         File.WriteAllText(Path.Combine(directory, "sqlite-json-decimal-unbounded.sql"),
             "SELECT " + writer.Render(unbounded.DefaultOnEmpty(rows.Column("e", SqlTypes.NullableDecimal))
                 .DefaultOnError(rows.Column("r", SqlTypes.NullableDecimal)).Node) + " FROM decimal_inputs");
+        var storedDecimal = Sql.JsonValue(document, path).Returning(SqlTypes.NullableDecimal);
+        File.WriteAllText(Path.Combine(directory, "sqlite-json-decimal-stored-string.sql"),
+            "SELECT " + writer.Render(storedDecimal.DefaultOnEmpty(rows.Column("e", SqlTypes.NullableDecimal))
+                .DefaultOnError(rows.Column("r", SqlTypes.NullableDecimal)).Node) + " FROM decimal_inputs");
         var precisionOnly = Sql.JsonValue(document, Sql.Literal("$.n.abs()")).Returning(SqlTypes.NullableDecimal.Precision(3));
         File.WriteAllText(Path.Combine(directory, "sqlite-json-decimal-default-scale.sql"),
             "SELECT " + writer.Render(precisionOnly.Node) + " FROM decimal_inputs");
@@ -81,11 +85,9 @@ internal static class SqliteJsonDecimalCases
             "$.n ? (@.type() == \"number\").value", "$.n ? ((@.value > 0) is unknown)" })
         {
             var opaque = Sql.JsonValue(document, Sql.Literal(resets));
-            Reject(opaque.Returning(SqlTypes.NullableDecimal), "decimal-domain");
             Reject(opaque.Returning(SqlTypes.NullableFloat64), "floating-domain");
         }
         Reject(query.Returning(SqlTypes.NullableDecimal.Precision(29, 2)), "returning");
-        Reject(Sql.JsonValue(document, path).Returning(SqlTypes.NullableDecimal), "decimal-domain");
 
         void Reject<T>(Field<T> field, string reason)
         {

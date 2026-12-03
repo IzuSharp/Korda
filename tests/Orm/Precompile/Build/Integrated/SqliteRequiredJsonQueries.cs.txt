@@ -74,6 +74,11 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
             .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal.Precision(6, 2)))).Single(session);
 
+    internal static decimal? StoredDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnEmpty(Sql.Literal((decimal?)3m, SqlTypes.NullableDecimal))
+            .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal))).Single(session);
+
     internal static decimal? FilteredDecimal(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n ? (@.type() == \"number\") ? (exists (@))"))
             .Returning(SqlTypes.NullableDecimal).DefaultOnEmpty(Sql.Literal((decimal?)3m, SqlTypes.NullableDecimal))
