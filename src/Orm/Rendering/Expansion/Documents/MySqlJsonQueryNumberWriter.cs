@@ -6,7 +6,7 @@ internal static class MySqlJsonQueryNumberWriter
     {
         if (node.Returning is not { } result) return false;
         var optional = result.Nullability == SqlNullability.NonNull ? JsonNumberTarget.OptionalNumber(result) : result;
-        if (optional is null || JsonNumberTarget.ForReturnType(optional) is not { } target || target.Store == "DOUBLE")
+        if (optional is null || JsonNumberTarget.ForReturnType(optional) is not { } target)
             return false;
         if (node.Arguments is not [ParameterNode or LiteralNode, var selector]) return false;
         if (selector is not LiteralNode { Value: TypedLiteral.TextValue path })
@@ -21,13 +21,15 @@ internal static class MySqlJsonQueryNumberWriter
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-query.fixed-path.exact-number",
-                "document.mysql-family.serialized-number", ExpansionPhase.Dialect))
+        bool floating = target.Store == "DOUBLE";
+        string availability = floating ? "json-query.fixed-path.binary-float" : "json-query.fixed-path.exact-number";
+        string lowering = floating ? "document.mysql-family.binary-float" : "document.mysql-family.serialized-number";
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
 
         bool mysql = profile.Family == DatabaseFamily.MySql;
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported);
-        string source = prefix + "j", number = prefix + "k.n";
+        string source = prefix + "j", number = floating ? source + ".n" : prefix + "k.n";
         string presence = source + ".present", rawText = source + ".t", digits = prefix + "s";
         string kind = "JSON_TYPE(f.v)";
         string text = "JSON_UNQUOTE(f.v)";
@@ -49,14 +51,28 @@ internal static class MySqlJsonQueryNumberWriter
         Outcome(node.OnEmpty, true);
         writer.Write(" WHEN " + invalid + " THEN ");
         Outcome(node.OnError, false);
-        writer.Write(" ELSE " + number + " END AS " + target.Store + ") FROM (SELECT f.present,f.v," +
-            (mysql ? "(" + rawNumber + " OR (" + marked + "))" : rawNumber) + " AS number_item," +
-            (mysql ? "IF(" + marked + ",SUBSTR(" + text + ",2)," + text + ")" : text) + " AS t FROM ");
-        chain.Write(node.Arguments[0], false, writer, keepNumberText: mysql);
-        writer.Write(" AS f) AS " + source);
-        JsonNumberDigits.WriteRoundedDecimal(target, prefix, writer);
+        writer.Write(" ELSE " + number + " END AS " + target.Store + ") FROM ");
+        if (floating)
+        {
+            MySqlJsonQueryFloating.Write(WriteInput, optional == SqlTypes.NullableFloat32.Descriptor, writer);
+            writer.Write(" AS " + source);
+        }
+        else
+        {
+            WriteInput();
+            writer.Write(" AS " + source);
+            JsonNumberDigits.WriteRoundedDecimal(target, prefix, writer);
+        }
         writer.Write(")");
         return true;
+
+        void WriteInput()
+        {
+            writer.Write("(SELECT f.present,f.v," + (mysql ? "(" + rawNumber + " OR (" + marked + "))" : rawNumber) +
+                " AS number_item," + (mysql ? "IF(" + marked + ",SUBSTR(" + text + ",2)," + text + ")" : text) + " AS t FROM ");
+            chain.Write(node.Arguments[0], false, writer, keepNumberText: mysql);
+            writer.Write(" AS f)");
+        }
 
         void Outcome(DocumentOutcome outcome, bool empty)
         {

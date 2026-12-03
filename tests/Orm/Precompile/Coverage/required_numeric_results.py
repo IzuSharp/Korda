@@ -26,8 +26,6 @@ CASES = (
 def calls():
     for receiver in ("Value", "Query"):
         for name, clr, raw, expected, overflow, empty, error in CASES:
-            if receiver == "Query" and name in ("Float32", "Float64"):
-                continue
             method = ("Query" if receiver == "Query" else "") + name
             yield receiver, name, method, clr, raw, expected, overflow, empty, error
 

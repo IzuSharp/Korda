@@ -21588,6 +21588,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.fixed-path.binary-float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.binary-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.fixed-path.exact-number",
       "State": "Emulated",
       "ValidatorIds": [
