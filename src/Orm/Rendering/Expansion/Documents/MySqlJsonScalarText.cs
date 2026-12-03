@@ -150,7 +150,7 @@ internal static class MySqlJsonScalarText
             }
             writer.Write(" ELSE ");
             if (binaryResult) MySqlJsonBinary.WriteWord(text, writer);
-            else writer.Write(serialize ? MySqlJsonQueryCharacter.Quote(text, writer.Profile.Family == DatabaseFamily.MySql) : text);
+            else writer.Write(serialize ? MySqlJsonQueryText.Quote(text, writer.Profile.Family == DatabaseFamily.MySql) : text);
         }
         if (!uuidResult) writer.Write(" END");
         writer.Write(" FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +

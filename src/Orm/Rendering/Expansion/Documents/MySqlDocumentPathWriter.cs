@@ -132,7 +132,7 @@ internal static class MySqlDocumentPathWriter
         bool sqlFallback = node.OnEmpty.DefaultValue is ParameterNode || node.OnError.DefaultValue is ParameterNode ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnError.DefaultValue);
-        if (width.HasValue || uuid || boolean || sequence || !query && type == SqlTypes.NullableText.Descriptor || mysql && TextualJson(node) || sqlFallback && pathResult)
+        if (width.HasValue || serializedText || uuid || boolean || sequence || !query && type == SqlTypes.NullableText.Descriptor || mysql && TextualJson(node) || sqlFallback && pathResult)
         {
             MySqlJsonPathDefaults.Write(node, document, sqlPath, sequence, writer, enclosingBytes);
             return;

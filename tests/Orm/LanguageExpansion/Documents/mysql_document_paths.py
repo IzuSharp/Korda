@@ -187,7 +187,9 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
-        if case in ("serialized-default", "text-captured-missing", "chain-captured-empty", "indexed-captured-empty"):
+        if case == "serialized-default":
+            arguments = "@doc,@e"
+        if case in ("text-captured-missing", "chain-captured-empty", "indexed-captured-empty"):
             arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +

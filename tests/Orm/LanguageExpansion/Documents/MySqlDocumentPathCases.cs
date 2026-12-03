@@ -42,6 +42,16 @@ internal static class MySqlDocumentPathCases
             ColumnCase("row-path-wrapped", Sql.JsonQuery(payload, storedPath).Returning(Sql.NullableJsonType)
                 .WithUnconditionalWrapper().NullOnEmpty().NullOnError());
 
+            var rowQueryText = Sql.JsonQuery(payload, storedPath).Returning(SqlTypes.NullableText);
+            ColumnCase("query-serialized", rowQueryText.WithoutWrapper()
+                .DefaultOnEmpty(source.Column("fallback", SqlTypes.NullableText)).NullOnError(), true);
+            ColumnCase("query-serialized-wrapped", rowQueryText.WithUnconditionalWrapper().NullOnEmpty().NullOnError(), true);
+            ColumnCase("query-serialized-fixed", Sql.JsonQuery(payload, Sql.Literal("$.s")).Returning(SqlTypes.NullableText)
+                .WithoutWrapper().DefaultOnEmpty(source.Column("fallback", SqlTypes.NullableText)).NullOnError(), true);
+            ColumnCase("query-serialized-invalid", rowQueryText.NullOnEmpty().NullOnError(), false);
+            ColumnCase("query-serialized-fixed-invalid", Sql.JsonQuery(payload, Sql.Literal("$.s")).Returning(SqlTypes.Text)
+                .WithoutWrapper().NullOnEmpty().NullOnError(), false);
+
             var selectorParameter = Sql.Param("stored_selector", SqlTypes.Text);
             foreach (bool capturePath in new[] { false, true })
             {
@@ -131,9 +141,12 @@ internal static class MySqlDocumentPathCases
                 }
             }
 
-            void ColumnCase<T>(string label, Field<T> expression)
+            void ColumnCase<T>(string label, Field<T> expression, bool? validRows = null)
             {
-                var selected = Sql.Select(expression).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
+                var id = source.Column("id", SqlTypes.Int32);
+                var selected = Sql.Select(expression).From(source);
+                if (validRows.HasValue) selected = selected.Where(validRows.Value ? id.Lt(Sql.Literal(10)) : id.Eq(Sql.Literal(10)));
+                selected = selected.OrderBy(id.Asc());
                 var render = profile with { Rules = new ColumnRules() };
                 var rendered = SqlRenderer.Render(selected, render);
                 if (!rendered.Parameters.IsEmpty || !rendered.Sql.Contains("`j`.`payload`"))
@@ -190,7 +203,7 @@ internal static class MySqlDocumentPathCases
             var boundEmpty = serialized.DefaultOnEmpty(Sql.Value(textEmpty)).ErrorOnError();
             var textSlots = new List<SlotId>();
             var textSql = new TestWriter(profile, parameter => textSlots.Add(parameter.Slot)).Render(boundEmpty.Node);
-            if (!textSlots.SequenceEqual(new[] { textEmpty.Id, document.Id }))
+            if (!textSlots.SequenceEqual(new[] { document.Id, textEmpty.Id }))
                 throw new Exception("The text fallback and document must have one ordered physical bind each.");
             File.WriteAllText(Path.Combine(directory, family + "-path-serialized-default.sql"), "SELECT " + textSql);
             foreach (string option in new[] { "json-query", "returning", "error-on-empty", "error-on-error", "null-on-empty", "null-on-error", "default-on-empty" })

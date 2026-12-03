@@ -10,12 +10,14 @@ import shutil
 import subprocess
 import sys
 
-from Documents import maria_json, mysql_document_paths, mysql_json_value, mysql_temporal_precision, ordered_json_arrays
 from native_fixture import published
 from Scalar import server_checks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE / "Documents"))
+import maria_json, mysql_document_paths, mysql_json_value, mysql_temporal_precision, ordered_json_arrays
+
 sys.path.insert(0, str(ROOT / "eng/ci"))
 from modules.orm_language_servers import SERVER_SUITES
 

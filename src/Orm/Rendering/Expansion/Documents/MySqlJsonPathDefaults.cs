@@ -12,7 +12,7 @@ internal static class MySqlJsonPathDefaults
         bool uuid = MySqlJsonUuid.Accepts(type);
         bool binary = !query && JsonConstructorResult.Binary(type);
         int? width = MySqlJsonCharacter.Width(node);
-        bool queryWidth = query && width.HasValue;
+        bool queryText = query && (width.HasValue || type == SqlTypes.NullableText.Descriptor);
         bool text = width.HasValue || type == SqlTypes.NullableText.Descriptor;
         if (!text && !boolean && !uuid && !binary && type != Sql.NullableJsonType.Descriptor)
             throw Reject("path-cardinality", "A typed JSON_VALUE conversion is only verified on a single-target path.");
@@ -24,8 +24,8 @@ internal static class MySqlJsonPathDefaults
         string alias = prefix + "j";
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         bool textualJson = mysql && MySqlDocumentPathWriter.TextualJson(node);
-        bool numericWireInput = document is ParameterNode or LiteralNode || (uuid || binary) && document is ColumnNode;
-        bool encodeNumbers = textualJson || mysql && (binary || uuid || boolean || queryWidth || !query && text) && numericWireInput &&
+        bool numericWireInput = document is ParameterNode or LiteralNode || (uuid || binary || queryText) && document is ColumnNode;
+        bool encodeNumbers = textualJson || mysql && (binary || uuid || boolean || queryText || !query && text) && numericWireInput &&
             memberChain?.Steps.Any(step => step is MySqlJsonMemberChain.ItemMethod) != true;
         bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null || boundPath is not null;
         bool mariaColumn = !mysql && memberChain is not null && document is ColumnNode;
@@ -44,7 +44,9 @@ internal static class MySqlJsonPathDefaults
             ? context.Scope.ReadTable(wrapColumn.Relation) : null;
         if (wrapColumn is not null && wrapTable is null)
             throw Reject("member-column-wrapper", "A MariaDB wrapped member sequence requires a visible base-table column.");
-        if (queryWidth) writer.Write("(WITH RECURSIVE selected(raw) AS ");
+        var querySource = queryText && !mysql ? MariaJsonQueryTextSource.Find(document, boundPath, prefix, writer) : null;
+        if (querySource is not null) querySource.Start(writer);
+        else if (queryText) writer.Write("(WITH RECURSIVE selected(raw) AS ");
         if (!boolean && !uuid && !binary && !text && !textualJson) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
         if (binary || uuid || boolean || text || textualJson) writer.Write("CAST(");
@@ -173,8 +175,11 @@ internal static class MySqlJsonPathDefaults
             writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
         }
         if (!boolean && !uuid && !binary && !text && !textualJson) writer.Write(", '$')");
-        if (queryWidth)
-            MySqlJsonQueryCharacter.Write(node, width!.Value, encodeNumbers, writer);
+        if (queryText)
+        {
+            querySource?.End(writer);
+            MySqlJsonQueryText.Write(node, width, encodeNumbers, writer, querySource);
+        }
 
         void Checked(string value, bool wrap, bool json)
         {
@@ -204,7 +209,7 @@ internal static class MySqlJsonPathDefaults
 
         void Fallback(DocumentOutcome outcome, bool empty = false)
         {
-            if (queryWidth)
+            if (queryText)
             {
                 // SQL/JSON fallback text is already a SQL value. Keep its branch
                 // separate from every legal JSON token until serialization ends.
