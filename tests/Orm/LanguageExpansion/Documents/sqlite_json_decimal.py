@@ -173,6 +173,9 @@ def verify_unbounded_strings(directory, run, db):
         magnitude = (1 << bits) - 1
         for form in (bin, oct, hex):
             words.extend([form(magnitude), "-" + form(magnitude - 1), form(0)[:2] + "0" * 5 + form(magnitude)[2:]])
+    # Each spelling exceeds PostgreSQL's 131072 integer digits. Reject its
+    # magnitude before expanding hundreds of thousands of radix digits.
+    words.extend(["0b" + "1" * 435412, "0o" + "7" * 145138, "0x" + "f" * 108853])
     docs = [json.dumps({"n": word}, ensure_ascii=False) for word in words] + ["{}", '{"n":null}', '{"n":[1,2]}', None]
     expression = (directory / "sqlite-json-decimal-stored-string.sql").read_text()
     values = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(docs))
