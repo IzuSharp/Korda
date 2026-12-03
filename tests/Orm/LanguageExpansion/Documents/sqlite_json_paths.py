@@ -139,8 +139,20 @@ def verify(db, directory):
 
     for shape in ("index", "last", "query-index", "query-last"):
         for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
-                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):
+                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000"),
+                              ("1999-12-31T23:59:59.999499", "1999-12-31T23:59:59.999000"),
+                              ("1999-12-31T23:59:59.999500", "1999-12-31T23:59:59.999000"),
+                              ("1999-12-31T23:59:59.999501", "2000-01-01T00:00:00.000000"),
+                              ("2000-01-01T00:00:00.000500", "2000-01-01T00:00:00.001000")):
             check("temporal-" + shape, (raw,), expected, ())
+
+    for precision in range(7):
+        for raw, expected in utc_midpoints(precision):
+            for receiver in ("value", "query"):
+                case = f"utc-{receiver}-{precision}"
+                check(case, (raw, "2024-02-29T23:59:59.000000Z"), expected, ())
+                check(case, (None, expected), expected, ())
+                check(case, (None, None), None, ())
 
     for path, document, value, wrapped in (
         ("$.items[0]", '{"items":["abc"]}', "abc", '"abc"'),
@@ -654,3 +666,28 @@ def verify(db, directory):
     rows = db.execute("SELECT rank() OVER (ORDER BY word),result FROM default_ties ORDER BY result").fetchall()
     assert rows == [(1, "lower"), (1, "upper")], rows
     assert db.execute("SELECT count(*) FROM default_ties WHERE word='a'").fetchone() == (2,)
+
+def utc_midpoints(precision):
+    from datetime import datetime, timedelta
+    epoch = datetime(2000, 1, 1)
+    unit = 10 ** (6 - precision)
+    # PostgreSQL rounds the signed interval from its epoch, including an exact
+    # half on either side of midnight. Exercise the adjacent microseconds too.
+    distances = sorted({0, max(0, unit // 2 - 1), unit // 2, unit // 2 + 1, 3 * unit // 2})
+    for sign in (-1, 1):
+        for distance in distances:
+            raw = epoch + timedelta(microseconds=sign * distance)
+            rounded = epoch + timedelta(microseconds=sign * ((distance + unit // 2) // unit) * unit)
+            yield raw.isoformat(timespec="microseconds") + "Z", rounded.isoformat(timespec="microseconds") + "Z"
+
+
+def verify_utc_oracle(run):
+    for precision in range(7):
+        rows = ",".join(f"('{raw}'::timestamptz,'{expected}'::timestamptz)" for raw, expected in utc_midpoints(precision))
+        target = f"timestamptz({precision})"
+        for zone in ("UTC", "Asia/Kathmandu"):
+            sql = f"""SET TIME ZONE '{zone}';
+                SELECT count(*) FROM (VALUES {rows}) input(raw,expected)
+                WHERE JSON_VALUE(json_build_array(raw),'$[0]' RETURNING {target}) IS DISTINCT FROM expected
+                   OR JSON_QUERY(json_build_array(raw),'$[0]' RETURNING {target}) IS DISTINCT FROM expected"""
+            assert run(sql) == "0", (zone, precision)

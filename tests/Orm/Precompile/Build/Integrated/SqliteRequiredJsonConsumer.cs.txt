@@ -6,6 +6,19 @@ internal static class SqliteRequiredJsonConsumer
 {
     internal static void Verify(OrmSession session)
     {
+        var epoch = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        foreach (var read in new Func<OrmSession, DateTimeOffset, DateTimeOffset>[] { SqliteRequiredJsonQueries.UtcValue, OrdinarySqliteRequiredJsonQueries.UtcValue })
+        {
+            if (!read(session, epoch.AddTicks(-5000)).EqualsExact(epoch.AddMilliseconds(-1)) ||
+                !read(session, epoch.AddTicks(5000)).EqualsExact(epoch.AddMilliseconds(1)))
+                throw new InvalidDataException("The required UTC result rounded a timestamp tie in the wrong direction.");
+            try { read(session, epoch.ToOffset(TimeSpan.FromHours(1))); }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-005" && e.Operation == "Capture") { continue; }
+            throw new InvalidDataException("The UTC input accepted an unsupported offset.");
+        }
+        foreach (var read in new Func<OrmSession, DateTimeOffset?, DateTimeOffset?>[] { SqliteRequiredJsonQueries.UtcQuery, OrdinarySqliteRequiredJsonQueries.UtcQuery })
+            if (read(session, null) is not null || read(session, epoch.AddTicks(-4990)) is not { } near || !near.EqualsExact(epoch))
+                throw new InvalidDataException("The nullable UTC result lost its null state or nearest instant.");
         var time = new TimeOnly(1, 2, 3, 456, 789);
         foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
             if (read(session, time) != new TimeOnly(1, 2, 3, 457))

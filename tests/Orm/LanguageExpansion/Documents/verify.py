@@ -86,6 +86,7 @@ def verify_postgres(psql, directory):
 
     assert run((directory / "PostgreSql-inspection.sql").read_text()) == "17|23|<r/>|29"
     sqlite_json_scalar_wire.verify(directory, run)
+    sqlite_json_paths.verify_utc_oracle(run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
     postgres_json_value_defaults.verify(directory, run)
     sqlite_json_regex.verify_oracle(directory, run)

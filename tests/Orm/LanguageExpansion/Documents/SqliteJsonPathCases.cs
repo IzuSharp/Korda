@@ -284,6 +284,30 @@ internal static class SqliteJsonPathCases
             if (slots.Count != 2 || slots.Any(slot => slot != stamp.Node))
                 throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
         }
+        var utc = Sql.Value(Sql.Param("utc", SqlTypes.NullableTimestampTz));
+        var utcPath = Sql.Literal("$[0]");
+        var utcArray = Sql.JsonArray(utc);
+        for (int precision = 0; precision <= 6; precision++)
+        {
+            var target = SqlTypes.NullableTimestampTz.Precision(precision);
+            var utcFallback = Sql.Value(Sql.Param("utcFallback", target));
+            var valueResult = Sql.JsonValue(utcArray.AbsentOnNull(), utcPath).Returning(target)
+                .DefaultOnEmpty(utcFallback);
+            var queryResult = Sql.JsonQuery(utcArray, utcPath).Returning(target)
+                .DefaultOnError(utcFallback);
+            foreach (var (label, field) in new[] { ("value", valueResult), ("query", queryResult) })
+            {
+                var slots = new List<ParameterNode>();
+                var writer = new TestWriter(profile, slots.Add);
+                var sql = "SELECT " + writer.Render(field.Node);
+                if (field.TypeDescriptor != target.Descriptor || !slots.SequenceEqual(new[] { utc.Node, utcFallback.Node }))
+                    throw new InvalidOperationException("The UTC result changed its precision or parameter order.");
+                File.WriteAllText(Path.Combine(directory, $"sqlite-path-utc-{label}-{precision}.sql"), sql);
+            }
+        }
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonArray(stamp), utcPath).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        Reject(Sql.JsonQuery(utcArray, utcPath).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(nested, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(Sql.JsonArray(stamp, Sql.Literal("other")), Sql.Literal("$[*]"))
             .Returning(SqlTypes.NullableTimestamp), "temporal-domain");

@@ -14,6 +14,7 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         var full = type with { Facets = type.Facets with { Precision = 6 } };
         if (full == SqlTypes.NullableTime.Descriptor || full == SqlTypes.Time.Descriptor) return new("time", p);
         if (full == SqlTypes.NullableTimestamp.Descriptor || full == SqlTypes.Timestamp.Descriptor) return new("timestamp", p);
+        if (full == SqlTypes.NullableTimestampTz.Descriptor || full == SqlTypes.TimestampTz.Descriptor) return new("timestamptz", p);
         return null;
     }
 
@@ -25,7 +26,9 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         {
             "date" => type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor,
             "time" => type == SqlTypes.Time.Descriptor || type == SqlTypes.NullableTime.Descriptor,
-            _ => type == SqlTypes.Timestamp.Descriptor || type == SqlTypes.NullableTimestamp.Descriptor
+            "timestamp" => type == SqlTypes.Timestamp.Descriptor || type == SqlTypes.NullableTimestamp.Descriptor,
+            "timestamptz" => type == SqlTypes.TimestampTz.Descriptor || type == SqlTypes.NullableTimestampTz.Descriptor,
+            _ => false
         };
     }
 
@@ -56,12 +59,17 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         for (int p = Precision; p < 6; p++) scale *= 10;
         bool time = Kind == "time";
         int seconds = time ? 8 : 19;
-        string rounded = FormattableString.Invariant($"((CAST(substr({value},{seconds+2},6) AS INTEGER)+{scale/2})/{scale}*{scale})");
+        // PostgreSQL rounds timestamp ties away from its 2000-01-01 epoch.
+        // UTC and local timestamps both use the codec's fixed-width ISO date.
+        string bias = (scale / 2).ToString(CultureInfo.InvariantCulture);
+        if (!time) bias += "-(" + value + " COLLATE BINARY < '2000-01-01')";
+        string rounded = FormattableString.Invariant($"((CAST(substr({value},{seconds+2},6) AS INTEGER)+{bias})/{scale}*{scale})");
         string whole = "substr(" + value + ",1," + seconds.ToString(CultureInfo.InvariantCulture) + ")";
         string carried = time
             ? "CASE WHEN " + whole + "='23:59:59' THEN '24:00:00' ELSE time(" + whole + ",'+1 second') END"
             : "coalesce(strftime('%Y-%m-%dT%H:%M:%S'," + whole + ",'+1 second'),'10000-01-01T00:00:00')";
-        writer.Write("CASE WHEN " + value + " IS NULL THEN NULL WHEN " + rounded + "=1000000 THEN (" + carried +
-            ")||'.000000' ELSE " + whole + "||'.'||printf('%06d'," + rounded + ") END");
+        writer.Write("(CASE WHEN " + value + " IS NULL THEN NULL WHEN " + rounded + "=1000000 THEN (" + carried +
+            ")||'.000000' ELSE " + whole + "||'.'||printf('%06d'," + rounded + ") END)");
+        if (Kind == "timestamptz") writer.Write("||'Z'");
     }
 }

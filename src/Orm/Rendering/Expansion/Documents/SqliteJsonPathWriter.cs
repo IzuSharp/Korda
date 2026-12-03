@@ -40,7 +40,7 @@ internal static class SqliteJsonPathWriter
         else if (!dynamicPath)
             throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
         if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
-            throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
+            throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
         bool storedFloat = floating && query && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
             && steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r');
         if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
@@ -60,17 +60,19 @@ internal static class SqliteJsonPathWriter
         var emptyRule = PolicyRule(node.OnEmpty.Policy, "empty");
         var errorRule = PolicyRule(node.OnError.Policy, "error");
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
-        if (requiredResult || emptyRule is not null || errorRule is not null)
+        bool utcResult = temporal?.Kind == "timestamptz";
+        if (requiredResult || utcResult || emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
-            if (requiredResult)
+            if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
+            if (utcResult) RequireResult("typed-utc-timestamp", "document.sqlite.json1-typed-temporal");
+            void RequireResult(string shape, string rule)
             {
                 string receiver = query ? "json-query" : "json-value";
-                string availability = "sqlite." + receiver + ".required-result";
-                const string rule = "document.sqlite.json1-required-result";
+                string availability = "sqlite." + receiver + "." + shape;
                 if (!ExpansionLowering.Emulated(capabilities, "document." + receiver, availability, rule, ExpansionPhase.Dialect) ||
                     !ExpansionLowering.Emulated(capabilities, "document.returning", availability, rule, ExpansionPhase.Dialect))
-                    throw Reject("returning", "The selected SQLite profile does not declare this required result.");
+                    throw Reject("returning", "The selected SQLite profile does not declare this result shape.");
             }
             RequireRule(emptyRule);
             RequireRule(errorRule);

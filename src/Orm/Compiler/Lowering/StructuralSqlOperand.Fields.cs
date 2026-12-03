@@ -44,6 +44,7 @@ internal sealed partial class StructuralSqlOperand
         Field<TimeOnly?> f => Select(f, second),
         Field<DateTime> f => Select(f, second),
         Field<DateTime?> f => Select(f, second),
+        Field<DateTimeOffset> f => Select(f, second),
         Field<DateTimeOffset?> f => Select(f, second),
         Field<SqlTupleId> f => Select(f, second),
         Field<SqlOffsetTime> f => Select(f, second),
