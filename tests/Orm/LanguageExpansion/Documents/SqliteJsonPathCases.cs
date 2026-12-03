@@ -396,6 +396,19 @@ internal static class SqliteJsonPathCases
                     .DefaultOnError(singleFallback), doc, singleFallback);
             }
         }
+        foreach (var (label, expression) in new[] {
+            ("item", "$.v ? (@ != null)"), ("member", "$.rows[*] ? (@.keep == true).v"),
+            ("strict", "strict $.v[*] ? (@ > 0)"), ("type", "$.v.type()"),
+            ("string", "$.v.string()"), ("boolean", "$.v.boolean()"), ("regex", "$.v ? (@ like_regex \"^NaN$\")") })
+        {
+            var projected = Sql.JsonQuery(doc, Sql.Literal(expression, SqlTypes.Text));
+            var emptySingle = Sql.Value(Sql.Param("empty_single", SqlTypes.NullableFloat32));
+            var emptyDouble = Sql.Value(Sql.Param("empty_double", SqlTypes.NullableFloat64));
+            Emit("independent-float-path-" + label + "-float32", projected.Returning(SqlTypes.NullableFloat32)
+                .DefaultOnEmpty(emptySingle).DefaultOnError(singleFallback), doc, emptySingle, singleFallback);
+            Emit("independent-float-path-" + label + "-float64", projected.Returning(SqlTypes.NullableFloat64)
+                .DefaultOnEmpty(emptyDouble).DefaultOnError(fallbackReal), doc, emptyDouble, fallbackReal);
+        }
         Reject(Sql.JsonValue(doc, Sql.Literal("$.v.string()")).Returning(SqlTypes.NullableFloat64), "floating-domain");
         var stored = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat64);
         Emit("float-stored", stored.DefaultOnError(fallbackReal), doc, fallbackReal);

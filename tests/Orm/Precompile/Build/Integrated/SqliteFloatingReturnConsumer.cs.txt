@@ -24,6 +24,28 @@ internal static class SqliteFloatingReturnConsumer
         var nonnumeric = Sql.Json("""{"n":"NaN"}""");
         Equal(null, SqliteFloatingReturnQueries.AbsoluteSingle(session, nonnumeric),
             OrdinarySqliteFloatingReturnQueries.AbsoluteSingle(session, nonnumeric));
+        foreach (var (raw, expected) in new (string?, double?)[] {
+            ("""{"rows":[{"keep":false,"v":"NaN"},{"keep":true,"v":9.75527957177886534878744040434e23}]}""",
+                BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            ("""{"rows":[{"keep":true,"v":"NaN"}]}""", -17), ("""{"rows":[{"keep":true,"v":12},{"keep":true,"v":15}]}""", -17),
+            ("""{"rows":[{"keep":false,"v":4}]}""", 19), (null, null) })
+        {
+            JsonText? document = raw is null ? null : Sql.Json(raw);
+            Equal(expected, SqliteFloatingReturnQueries.FilteredMember(session, document), OrdinarySqliteFloatingReturnQueries.FilteredMember(session, document));
+        }
+        foreach (var (raw, expected) in new (string?, float?)[] {
+            ("""{"n":[0,1.0000000596046447753906250000000000001]}""", BitConverter.UInt32BitsToSingle(0x3f800001)),
+            ("""{"n":[0,-1]}""", 19), ("""{"n":[1,2]}""", -17), ("""{"n":1}""", -17), (null, null) })
+        {
+            JsonText? document = raw is null ? null : Sql.Json(raw);
+            Equal(expected, SqliteFloatingReturnQueries.PositiveItem(session, document), OrdinarySqliteFloatingReturnQueries.PositiveItem(session, document));
+        }
+        foreach (var (raw, expected) in new (string?, double?)[] {
+            ("""{"n":"NaN"}""", -17), ("""{"n":1}""", -17), ("{}", 19), (null, null) })
+        {
+            JsonText? document = raw is null ? null : Sql.Json(raw);
+            Equal(expected, SqliteFloatingReturnQueries.ItemType(session, document), OrdinarySqliteFloatingReturnQueries.ItemType(session, document));
+        }
         var belowZero = Sql.Json("""{"n":-0.00000000000000000001}""");
         Equal(-1d, SqliteFloatingReturnQueries.FloorDouble(session, belowZero),
             OrdinarySqliteFloatingReturnQueries.FloorDouble(session, belowZero));
