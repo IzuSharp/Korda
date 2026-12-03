@@ -17,7 +17,7 @@ internal static partial class PathPolicyChecks
             for (int i = 0; i < Documents.Length; i++)
                 yield return (site, i, Documents[i], "");
             if (site.Source != "Runtime") continue;
-            foreach (var (label, samples) in new[] { ("-wildcard", ChangingWildcards), ("-range", ChangingRanges) })
+            foreach (var (label, samples) in new[] { ("-wildcard", ChangingWildcards), ("-range", ChangingRanges), ("-list", ChangingLists) })
                 for (int i = 0; i < samples.Length; i++)
                     yield return (site with { Path = samples[i].Path }, i, samples[i].Document, label);
         }
@@ -41,7 +41,7 @@ internal static partial class PathPolicyChecks
                 else if (tag.Value is "RuntimeProfileMiss") misses += value;
         });
         meter.Start();
-        var counts = new Dictionary<string, (long Hits, long Misses)> { [""] = default, ["-wildcard"] = default, ["-range"] = default };
+        var counts = new Dictionary<string, (long Hits, long Misses)> { [""] = default, ["-wildcard"] = default, ["-range"] = default, ["-list"] = default };
         foreach (var (path, index, input, group) in Inputs())
         {
             string? original = null;
@@ -305,7 +305,8 @@ internal static partial class PathPolicyChecks
                 ("[2,1,3]", "$.size()[last]", "3"),
                 ("[1,3,7]", "$[last to last]", "7"), ("[1,3,7]", "$[-2 to +0]", "1"), ("[3,2,1]", "$[0 to+0]", "3"),
                 ("[1,3,7]", "$[1 to last]", null), ("[1]", "strict $[0 to 2]", null),
-                ("null", "$[0 to 0].type()", "null") })
+                ("null", "$[0 to 0].type()", "null"), ("[1,3,7]", "$[9,1,9]", "3"),
+                ("[1,3,7]", "$[0,0]", null), ("[1,3,7]", "strict $[99,1]", null), ("3", "$[-1,0].type()", "number") })
             {
                 trace.Clear();
                 currentPath = path;
@@ -314,7 +315,7 @@ internal static partial class PathPolicyChecks
                 if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
                     throw new InvalidDataException("The changing subscript selected unexpected items or changed the getter order.");
             }
-            foreach (string unsupported in new[] { "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,0]", "$[0 to]", "$[last to last+1]", "$[0too1]", "$[1to-2]", "$[0 to2]", "$[**]", "$.a ? (@ > 1)", "$.a.type(1)", "$.a.size(1)", "$[-1]", "$[01]",
+            foreach (string unsupported in new[] { "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,,0]", "$[0,]", "$[,1]", "$[1,01]", "$[*,0]", "$[0 to]", "$[last to last+1]", "$[0too1]", "$[1to-2]", "$[0 to2]", "$[**]", "$.a ? (@ > 1)", "$.a.type(1)", "$.a.size(1)", "$[-1]", "$[01]",
                 "$[2147483648]", "$.\"unfinished", """$."\u0000" """, """$."\ud800" """, """$."\udc00" """, "$.n\0tail" })
             {
                 trace.Clear();

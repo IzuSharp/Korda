@@ -28,7 +28,13 @@ RANGE_INPUTS = (
     ("[3,2,1]", "$[-2 to +0]"), ("[3,2,1]", "strict $[2 to 0]"),
     ("[[3,2],[],[1]]", "$[*][0 to last]"), ("[null]", "strict $[last to last]"),
 )
-CHANGING_INPUTS = {"-wildcard": WILDCARD_INPUTS, "-range": RANGE_INPUTS}
+LIST_INPUTS = (
+    (None, "$[0,1]"), ("null", "$[-1,0]"), ("[]", "$[last,0]"), ('["one"]', "$[-1,0]"),
+    ("[3,2,1]", "$[1,0,1]"), ("[3,2,1]", "strict $[0,2147483647]"),
+    ("[3,2,1]", "$[0 to 1,1 to last]"), ("3", "strict $[0,0]"),
+    ("[[3,2],[],[1]]", "$[*][1,0]"), ("[null]", "strict $[last,0]"),
+)
+CHANGING_INPUTS = {"-wildcard": WILDCARD_INPUTS, "-range": RANGE_INPUTS, "-list": LIST_INPUTS}
 RECEIVERS = ("Value", "Query", "WrappedQuery")
 POLICIES = ("NullOnEmpty", "ErrorOnEmpty", "NullOnError", "ErrorOnError", "DefaultOnEmpty", "DefaultOnError", "Returning")
 
@@ -106,7 +112,7 @@ def write(app, paths=PATHS):
         + "\n".join(cases) + "\n    ];\n    private static readonly string?[] Documents = [\n" + documents + "\n    ];\n"
         + "".join("    private static readonly (string? Document, string Path)[] " + name + " = [\n"
                   + "\n".join(f"        ({json.dumps(doc)}, {json.dumps(path)})," for doc, path in samples) + "\n    ];\n"
-                  for name, samples in (("ChangingWildcards", WILDCARD_INPUTS), ("ChangingRanges", RANGE_INPUTS))) + "}\n")
+                  for name, samples in (("ChangingWildcards", WILDCARD_INPUTS), ("ChangingRanges", RANGE_INPUTS), ("ChangingLists", LIST_INPUTS))) + "}\n")
     (app / "Program.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyProgram.cs.txt").read_bytes())
     write_column_path(app, original=True)
     write_column_path(app)

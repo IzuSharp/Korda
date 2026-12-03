@@ -117,6 +117,28 @@ def changing_range_cases():
     ]
 
 
+def changing_list_cases():
+    return [
+        ("[]", "$[1,0,1]", "missing", None),
+        ("[]", "strict $[0,2147483647]", "invalid", None),
+        ("[null]", "$[0,0].type()", "invalid", ['null', 'null']),
+        ("[3,2,1]", "$[1,0,1]", "invalid", [2, 3, 2]),
+        ("[3,2,1]", "$[0 to 1,1 to last]", "invalid", [3, 2, 2, 1]),
+        ("[3,2,1]", "strict $[0,2147483647]", "invalid", None),
+        ("[3,2,1]", "$[0,2147483647]", "3", [3]),
+        ("[3,2,1]", "$[last,last-1,0]", "invalid", [1, 2, 3]),
+        ("[3,2,1]", "$[last,2 to 0]", "1", [1]),
+        ("[3,2,1]", "strict $[last,2 to 0]", "invalid", None),
+        ("3", "$[-1,0,0]", "invalid", [3, 3]),
+        ("null", "strict $[-1,0,0]", "invalid", None),
+        ("[null]", "$[0 to last,1]", None, [None]),
+        ("[[1,2],[],[3,4]]", "$[*][1,0]", "invalid", [2, 1, 4, 3]),
+        ("[[1,2],[],[3,4]]", "strict $[*][1,0]", "invalid", None),
+        ("{\"a\":[{\"v\":1},{\"v\":3},{\"v\":2}]}", "$.a[2,0].v", "invalid", [2, 1]),
+        (None, "strict $[0,1]", None, None),
+    ]
+
+
 def verify_postgres(psql):
     from mysql_document_paths import verify_boolean_postgres
     verify_boolean_postgres(psql)
@@ -125,7 +147,7 @@ def verify_postgres(psql):
             return "NULL"
         return "convert_from(decode('" + value.encode().hex() + "','hex'),'UTF8')"
 
-    cases = wildcard_cases() + item_method_cases() + relative_index_cases() + changing_range_cases()
+    cases = wildcard_cases() + item_method_cases() + relative_index_cases() + changing_range_cases() + changing_list_cases()
     source = ",".join(f"({i},{text(doc)}::json,{text(selector)}::jsonpath)"
                       for i, (doc, selector, _, _) in enumerate(cases))
     query = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
@@ -179,9 +201,10 @@ def verify(client, family, directory, env):
     cases.extend(item_method_cases())
     cases.extend(relative_index_cases())
     cases.extend(changing_range_cases())
+    cases.extend(changing_list_cases())
     invalid = ["$.items[**]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
                "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a", r'$."\u0000"', r'$."\ud800"',
-               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"', "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,0]", "$[0 to]", "$[last to last+1]", "$[0too1]", "$[1to-2]", "$[0 to2]"]
+               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"', "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,,0]", "$[0,]", "$[,1]", "$[1,01]", "$[*,0]", "$[0 to]", "$[last to last+1]", "$[0too1]", "$[1to-2]", "$[0 to2]"]
     def literal(value):
         return "NULL" if value is None else "CONVERT(0x" + value.encode().hex() + " USING utf8mb4)"
 
@@ -242,7 +265,8 @@ def verify(client, family, directory, env):
             executed += 1
         if not mysql and shape == "wrapped":
             many = json.dumps([{"n": i} for i in range(2051)], separators=(",", ":"))
-            for selector, ordered in (("$.n", range(2051)), ("$[*].n", range(2051)), ("$[1 to last-1].n", range(1, 2050))):
+            for selector, ordered in (("$.n", range(2051)), ("$[*].n", range(2051)), ("$[1 to last-1].n", range(1, 2050)),
+                                      ("$[256,1,32,0,256,255].n", [256, 1, 32, 0, 256, 255])):
                 result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
                              "INSERT INTO member_source VALUES (400," + literal(many) + "," + literal(selector) + "); " +
                              prepared(selected("id=400")))

@@ -60,16 +60,14 @@ internal static class MySqlBoundJsonPath
             "THEN JSON_OBJECT_TO_ARRAY(h.obj) ELSE '[]' END,'$[*]' " +
             "COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
             "WHERE CONVERT(k.label USING binary)=CONVERT(" + MySqlMemberIndexTokens.NameValue("s.arg") + " USING binary) ORDER BY k.n DESC LIMIT 1)";
-        // Append an ordinal only while descending an array. Eight hexadecimal digits
-        // cover any index in a legal packet, and a MySQL JSON document has at most 100 levels.
-        writer.Write("walk(i,v,ord) AS (SELECT 0,COALESCE(d.doc,'null'),CAST('' AS CHAR(1024) CHARACTER SET ascii) FROM d " +
+        writer.Write("walk(i,v,ord) AS (SELECT 0,COALESCE(d.doc,'null'),CAST('' AS CHAR(1024) CHARACTER SET binary) FROM d " +
             "UNION ALL SELECT w.i+1,CASE WHEN s.kind='(' THEN " + MySqlJsonMemberChain.ItemMethod.BoundResult("w.v", "s.arg", "s.strict_mode", keepNumberText) +
             " WHEN s.kind='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " + member +
             " WHEN " + MySqlBoundIndexRange.Active + " THEN " + MySqlBoundIndexRange.Value("s.strict_mode") +
             " WHEN " + wildcard + " THEN CASE WHEN JSON_TYPE(w.v)='ARRAY' THEN COALESCE(e.element,'null') WHEN NOT s.strict_mode THEN w.v END " +
             "WHEN s.kind='[' AND JSON_TYPE(w.v)='ARRAY' THEN JSON_EXTRACT(w.v,CONCAT('$['," + index + ",']')) " +
             " WHEN s.kind='[' AND NOT s.strict_mode AND (" + index + ") IN ('0','last','last-0') THEN w.v END," +
-            "CASE WHEN " + expand + " THEN CONCAT(w.ord,LPAD(HEX(e.n),8,'0')) ELSE w.ord END " +
+            MySqlBoundIndexRange.Ordinal(expand) + " " +
             "FROM walk AS w JOIN steps AS s ON w.i=s.i" + MySqlBoundIndexRange.Join("s.arg", "s.kind='['") + "JOIN JSON_TABLE(CASE WHEN " + expand +
             " THEN w.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,element JSON PATH '$')) AS e " +
             "JOIN JSON_TABLE(COALESCE(CASE WHEN " + expand + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
