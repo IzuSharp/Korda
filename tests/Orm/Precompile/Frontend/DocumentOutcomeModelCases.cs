@@ -163,18 +163,29 @@ internal static partial class ArrayQueryCases
                     Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableText)
                         .DefaultOnEmpty(Sql.Coalesce(Sql.Value(first, SqlTypes.NullableText), Sql.Value(second, SqlTypes.NullableText))
                             .Cast(SqlTypes.NullableText))).Single(session);
+                string? Retained(OrmSession session, JsonText? document) {
+                    var table = Table.Define(Sql.Name("defaults"));
+                    var fallback = table.Column("v", SqlTypes.NullableText.Length(2));
+                    return Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableText.Length(2))
+                        .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(table).Single(session);
+                }
             }
             """;
         var textSource = SourceText.From(composed, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var textTree = CSharpSyntaxTree.ParseText(textSource, path: Path.GetFullPath("TextOutcome.cs"));
         var textCompilation = basis.WithOptions(basis.Options.WithSpecificDiagnosticOptions(
-            basis.Options.SpecificDiagnosticOptions.SetItem("CS8620", ReportDiagnostic.Error))).AddSyntaxTrees(textTree);
+            basis.Options.SpecificDiagnosticOptions.SetItem("CS8620", ReportDiagnostic.Error)
+                .SetItem("CS8619", ReportDiagnostic.Error))).AddSyntaxTrees(textTree);
         var typed = FluentFrontend.Analyze(textCompilation, textTree, textTree.FilePath,
             Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
-            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).Single();
-        if (typed.Plan is null || !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(textCompilation, typed.Plan, out var typedEdit, out _))
-            throw new InvalidDataException("A nullable text fallback must retain its cast: " + typed.Diagnostic);
-        Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(textCompilation, [typedEdit]);
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
+        if (typed.Length != 2) throw new InvalidDataException("Expected two nullable text fallback plans.");
+        foreach (var site in typed)
+        {
+            if (site.Plan is null || !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(textCompilation, site.Plan, out var typedEdit, out _))
+                throw new InvalidDataException("A nullable text fallback lost its type: " + site.Diagnostic);
+            Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(textCompilation, [typedEdit]);
+        }
         const string rejected = """
             using Korda.Orm; using Korda.Orm.Execution;
             class BadOutcome {
