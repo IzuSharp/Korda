@@ -52,7 +52,13 @@ def verify(client, directory, family, env):
             matches = [error for error in errors if f"at line {line}:" in error]
             # Explicit ERROR raises the native missing/non-scalar diagnostic or
             # cardinality error. A failing varchar assignment raises the latter.
-            assert len(matches) == 1 and matches[0].split()[1] in {"1242", "3665", "3666", "4176", "4177"}, (family, name, doc, matches, rows[pos:pos + 1])
+            code = "1242"
+            if name.endswith("-raise"):
+                if family == "MySql":
+                    code = "3665" if doc == "{}" else "3666"
+                else:
+                    code = "4176" if doc == "{}" else "4178"
+            assert len(matches) == 1 and matches[0].split()[1] == code, (family, name, doc, code, matches)
             errors.remove(matches[0])
         else:
             assert pos < len(rows) and rows[pos] == value, (family, name, doc, value, rows[pos:pos + 1], proc.stderr[:300])
