@@ -4,7 +4,7 @@ namespace Korda.Orm;
 internal static class MySqlJsonPathDefaults
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes,
-        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null, bool? objectWildcardStrict = null, MySqlJsonMemberChain? memberChain = null, ParameterNode? boundPath = null)
+        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null, bool? objectWildcardStrict = null, MySqlJsonMemberChain? memberChain = null, SqlNode? boundPath = null)
     {
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
@@ -19,7 +19,8 @@ internal static class MySqlJsonPathDefaults
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null || boundPath is not null;
         bool mariaColumn = !mysql && memberChain is not null && document is ColumnNode;
-        string present = (mariaColumn ? prefix + "status" : alias) + ".present";
+        bool mariaStored = !mysql && boundPath is ColumnNode;
+        string present = (mariaColumn || mariaStored ? prefix + "status" : alias) + ".present";
         string parent = alias + ".v";
         string isArray = $"JSON_TYPE({parent})='ARRAY'";
         string multiple = counted ? present + ">1" : $"({isArray} AND JSON_LENGTH({parent})>1)";
@@ -93,7 +94,9 @@ internal static class MySqlJsonPathDefaults
         else if (counted)
         {
             writer.Write(" FROM ");
-            if (mariaColumn) MariaJsonColumnMembers.WriteSources((ColumnNode)document, memberChain!, prefix, writer);
+            if (mariaStored)
+                MariaStoredJsonPath.WriteSources(document, (ColumnNode)boundPath!, wrapped, prefix, writer);
+            else if (mariaColumn) MariaJsonColumnMembers.WriteSources((ColumnNode)document, memberChain!, prefix, writer);
             else
             {
                 if (boundPath is not null) MySqlBoundJsonPath.Write(document, boundPath, wrapped, writer);

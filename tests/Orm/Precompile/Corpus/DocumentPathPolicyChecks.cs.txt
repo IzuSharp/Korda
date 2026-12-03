@@ -77,31 +77,45 @@ internal static partial class PathPolicyChecks
         Console.WriteLine($"dispatch\t{record}\t{hits}\t{misses}");
         VerifyChangingPath(session, family);
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-        {
             PreparePath(db, family);
-            VerifyColumnPath(db, session);
-        }
+        VerifyColumnPath(db, session, family);
     }
 
-    private static void VerifyColumnPath(DbConnection db, OrmSession session)
+    private static void VerifyColumnPath(DbConnection db, OrmSession session, DatabaseFamily family)
     {
         using var cmd = db.CreateCommand();
         cmd.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS korda_path_rows(payload JSON,selector VARCHAR(100))";
         cmd.ExecuteNonQuery();
         cmd.CommandText = "DELETE FROM korda_path_rows";
         cmd.ExecuteNonQuery();
-        cmd.CommandText = """INSERT INTO korda_path_rows VALUES ('{"items":[{"v":"present"}]}','$.items[0].v')""";
+        cmd.CommandText = """INSERT INTO korda_path_rows VALUES ('{"items":[{"v":"present"},{"v":"next"}]}','$.items[0].v')""";
         cmd.ExecuteNonQuery();
-        foreach (var read in new Func<OrmSession, string?>[] { OriginalColumnPath.Read, CompiledColumnPath.Read })
+        foreach (var (path, expected) in new[] { ("$.items[0].v", "present"), ("$.items[1].v", "next"), ("$.absent", (string?)null) })
         {
-            try
-            {
-                _ = read(session);
-                throw new InvalidDataException("A row-dependent selector was substituted for a captured path.");
-            }
-            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
-                error.Operation == "document.json-table-path.path-parameter") { }
+            cmd.CommandText = $"UPDATE korda_path_rows SET selector='{path}'";
+            cmd.ExecuteNonQuery();
+            string? original = OriginalColumnPath.Read(session);
+            string? compiled = CompiledColumnPath.Read(session);
+            if (original != expected || compiled != original)
+                throw new InvalidDataException($"Stored path {path} expected {expected}, got {original} and {compiled}.");
         }
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+        {
+            cmd.CommandText = "UPDATE korda_path_rows SET payload=NULL,selector='$[*]'";
+            cmd.ExecuteNonQuery();
+            foreach (var read in new Func<OrmSession, string?>[] { OriginalColumnPath.Read, CompiledColumnPath.Read })
+            {
+                try
+                {
+                    _ = read(session);
+                    throw new InvalidDataException("A SQL NULL document hid the invalid stored selector.");
+                }
+                catch (MySqlConnector.MySqlException error) when (
+                    error.Number == (family == DatabaseFamily.MySql ? 3665 : 4176) &&
+                    error.Message.Contains("KORDA_JSON_COLUMN_PATH", StringComparison.Ordinal)) { }
+            }
+        }
+        Console.WriteLine($"stored-path\t{family}\tverified");
     }
 
     private static void VerifyChangingPath(OrmSession session, DatabaseFamily family)

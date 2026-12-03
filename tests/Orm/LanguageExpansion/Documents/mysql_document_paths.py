@@ -13,7 +13,8 @@ def verify(client, family, directory, env=None):
                            text=True, capture_output=True, env=env, check=True)
     if int(limit.stdout.strip()) == 4096:
         return verify_packet(client, family, directory, env)
-    executed = 0
+    from mysql_stored_paths import verify as verify_stored
+    executed = verify_stored(client, family, directory, env)
 
     # Rebind a single prepared statement to different paths. Its JSON_TABLE
     # declarations remain constant even as member names, indices and mode change.
