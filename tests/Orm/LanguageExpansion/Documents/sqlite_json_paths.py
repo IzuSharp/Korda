@@ -153,6 +153,12 @@ def verify(db, directory):
         check("parameter-value", (document, path), value)
         check("parameter-query", (document, path), wrapped)
 
+    for token, value in (("true", "t"), ("false", "f"), ('"t"', "t"), ('"true"', "true"),
+                         ("1.20", "1.20"), ("1.2300e-5", "0.000012300"), ("-0.00e1", "0.0"),
+                         ("1.2e4", "12000"), ("1e-9", "0.000000001"),
+                         ("9007199254740993123456789", "9007199254740993123456789")):
+        check("text-defaults", ('{"n":' + token + '}', "empty", "error"), value)
+
     check("word-fallbacks", ('{}', "  empty ", "xx!"), "empty", ("doc", "empty"))
     check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
     check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")
