@@ -92,6 +92,14 @@ def verify(db, directory):
             check("independent-float-query", (number, fallback), result if number is not None else fallback, ())
             check("independent-float-wrapped", (number, fallback), fallback, ())
             check("independent-float-absent", (fallback,), fallback, ())
+    for receiver in ("value", "query"):
+        for width in ("float32", "float64"):
+            for method, expected in (("abs", 2.5), ("floor", -3.0), ("ceiling", -2.0), ("size", 1.0),
+                                     ("integer", -3.0), ("bigint", -3.0)):
+                case = f"independent-numeric-item-{receiver}-{method}-{width}"
+                check(case, ('{"v":-2.5}', -17.0), expected, ())
+                check(case, ('{"v":"NaN"}', -17.0), 1.0 if method == "size" else -17.0, ())
+                check(case, ("{}", -17.0), None, ())
     check("independent-float-literal", (), 0.5, ())
 
     # Compare actual returned bits at finite rounding boundaries, including a
@@ -484,9 +492,9 @@ def verify(db, directory):
             assert encoded.execute(sql("strict-object-members"), (members,)).fetchone()[0] == "[8,5,20,7,4,3,6,1]"
 
     for label, results in (
-        ("plain", ("\"hi\"", "null", "[1,2]", "error")),
-        ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
-        ("unconditional", ("[\"hi\"]", "[null]", "[[1,2]]", "[null,12,\"λ\",{}]")),
+        ("plain", ("\"hi\"", "null", "[1, 2]", "error")),
+        ("conditional", ("\"hi\"", "null", "[1, 2]", "[null, 12, \"λ\", {}]")),
+        ("unconditional", ("[\"hi\"]", "[null]", "[[1, 2]]", "[null, 12, \"λ\", {}]")),
         ("scalar", ("hi", None, "error", "error")),
     ):
         case = "sequence-" + label
@@ -520,9 +528,11 @@ def verify(db, directory):
         check(case, (b'{"n":1}', empty, error), error, ("doc", "error"))
         check(case, ('{"n":null}', empty, error), None if kind == "value" else 'null')
         for token in ('true', 'false', '1.200e28', '12345678901234567890123456789', '""', '"!"', '"λ"', '"a\\u0000b"'):
-            check(case, ('{"n":' + token + '}', empty, error), token)
+            expected = "12" + "0" * 27 if kind == "serialized" and token == "1.200e28" else token
+            check(case, ('{"n":' + token + '}', empty, error), expected)
         for token in ("[]", '{"a":2}'):
-            check(case, ('{"n":' + token + '}', empty, error), token if kind != "value" else error,
+            expected = '{"a": 2}' if kind == "serialized" and token.startswith("{") else token
+            check(case, ('{"n":' + token + '}', empty, error), expected if kind != "value" else error,
                   ("doc",) if kind != "value" else ("doc", "error"))
         for label, document in (("-error-empty", "{}"), ("-error-error", "broken")):
             calls.clear()
@@ -541,12 +551,19 @@ def verify(db, directory):
     for fallback in ('', 'not JSON', '0', '1', 'null', 'a\0b', None):
         check("serialized-defaults", ('{}', fallback, 'unused'), fallback, ("doc", "empty"))
         check("serialized-defaults", ('invalid', 'unused', fallback), fallback, ("doc", "error"))
+    # SQL text exposes PostgreSQL's JSONB serialization, including decimal scale
+    # and the last value of a duplicate key. The JSON result keeps its source spelling.
+    document = r'{"n":{"duplicate":1,"\u0064uplicate":2.500e-2,"a":[-0.00e1,true]}}'
+    check("serialized-defaults", (document, "empty", "error"), '{"a": [0.0, true], "duplicate": 0.02500}')
+    check("serialized-wrapped", (document,), '[{"a": [0.0, true], "duplicate": 0.02500}]')
     check("serialized-wrapped", ('{"n":"λ"}',), '["λ"]')
     check("serialized-wrapped", ('{"n":null}',), '[null]')
     text = "text-defaults"
     for token, wanted in ((r'"a\u0000b"', "a\0b"), ('""', ''), ('"!"', '!'), ('"0"', '0'), ('"1"', '1'),
-                          (r'"\ud83d\ude00"', '😀'), ('true', 'true'), ('false', 'false'), ('null', None),
-                          ('12345678901234567890123456789', '12345678901234567890123456789'), ('1.20e29', '1.20e29')):
+                          (r'"\ud83d\ude00"', '😀'), ('true', 't'), ('false', 'f'), ('null', None),
+                          ('"t"', 't'), ('"true"', 'true'), ('1.20', '1.20'), ('1.2300e-5', '0.000012300'),
+                          ('-0.00e1', '0.0'), ('1.2e4', '12000'), ('1e-9', '0.000000001'),
+                          ('12345678901234567890123456789', '12345678901234567890123456789'), ('1.20e29', '12' + '0' * 28)):
         check(text, ('{"n":' + token + '}', 'unused', 'unused'), wanted)
     for fallback in ('', '!', '1', 'null', 'a\0b', None):
         check(text, ('{}', fallback, 'wrong'), fallback, ("doc", "empty"))

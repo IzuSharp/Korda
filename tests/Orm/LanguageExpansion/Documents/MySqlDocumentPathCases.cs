@@ -32,6 +32,12 @@ internal static class MySqlDocumentPathCases
             ColumnCase("signed", Sql.JsonValue(payload, nestedPath).Returning(SqlTypes.NullableInt32)
                 .DefaultOnEmpty(Sql.Literal((int?)-91)).DefaultOnError(Sql.Literal((int?)-97)));
 
+            var storedPath = source.Column("selector", SqlTypes.Text);
+            ColumnCase("row-path-value", Sql.JsonValue(payload, storedPath).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+            ColumnCase("row-path-wrapped", Sql.JsonQuery(payload, storedPath).Returning(Sql.NullableJsonType)
+                .WithUnconditionalWrapper().NullOnEmpty().NullOnError());
+
             var mixedColumnPath = Sql.Literal("$.items[0].v");
             ColumnCase("indexed-text", Sql.JsonValue(payload, mixedColumnPath).Returning(SqlTypes.NullableText)
                 .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
@@ -59,6 +65,25 @@ internal static class MySqlDocumentPathCases
                 ColumnCase("filter-" + label, Sql.JsonQuery(payload, filter)
                     .Returning(Sql.NullableJsonType).WithUnconditionalWrapper()
                     .NullOnEmpty().NullOnError());
+            }
+
+            var storedSelect = Sql.Select(payload.As("payload"), storedPath.As("selector")).From(source).AsTable("info");
+            var storedRows = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject()), "$[*]").As("info",
+                Sql.DocumentColumn("payload", Sql.NullableJsonType).Path("$.value"),
+                Sql.DocumentColumn("selector", SqlTypes.Text).Path("$.selector"));
+            RejectStoredRelation(storedSelect, storedSelect.Column("payload", Sql.NullableJsonType), storedSelect.Column("selector", SqlTypes.Text));
+            RejectStoredRelation(storedRows, storedRows.Column("payload", Sql.NullableJsonType), storedRows.Column("selector", SqlTypes.Text));
+
+            void RejectStoredRelation(TableLike relation, Field<JsonText?> columnDocument, Field<string> columnSelector)
+            {
+                try
+                {
+                    var q = Sql.Select(Sql.JsonValue(columnDocument, columnSelector).NullOnError()).From(relation);
+                    SqlRenderer.Render(q, profile with { Rules = new ColumnRules() });
+                    throw new InvalidDataException("A computed relation was mistaken for a named selector table.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter") { }
             }
 
             if (family == DatabaseFamily.MariaDb)

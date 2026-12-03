@@ -19,6 +19,14 @@ internal static class SqliteFloatingReturnConsumer
         var aboveHalf = Sql.Json("""{"n":1.0000000596046447753906250000000000001}""");
         Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.StoredSingle(session, aboveHalf),
             OrdinarySqliteFloatingReturnQueries.StoredSingle(session, aboveHalf));
+        Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.AbsoluteSingle(session, aboveHalf),
+            OrdinarySqliteFloatingReturnQueries.AbsoluteSingle(session, aboveHalf));
+        var nonnumeric = Sql.Json("""{"n":"NaN"}""");
+        Equal(null, SqliteFloatingReturnQueries.AbsoluteSingle(session, nonnumeric),
+            OrdinarySqliteFloatingReturnQueries.AbsoluteSingle(session, nonnumeric));
+        var belowZero = Sql.Json("""{"n":-0.00000000000000000001}""");
+        Equal(-1d, SqliteFloatingReturnQueries.FloorDouble(session, belowZero),
+            OrdinarySqliteFloatingReturnQueries.FloorDouble(session, belowZero));
         const long aboveIntegerHalf = 4611686293305294849L;
         Equal(BitConverter.UInt32BitsToSingle(0x5e800001), SqliteFloatingReturnQueries.IntegerSingle(session, aboveIntegerHalf),
             OrdinarySqliteFloatingReturnQueries.IntegerSingle(session, aboveIntegerHalf));

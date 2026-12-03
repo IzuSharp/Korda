@@ -4,13 +4,15 @@ namespace Korda.Orm;
 // and walk the bound member names and array indices as data in the prepared statement.
 internal static class MySqlBoundJsonPath
 {
-    internal static void Write(SqlNode document, ParameterNode path, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
+    internal static void Write(SqlNode document, SqlNode path, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write("(WITH RECURSIVE raw AS (SELECT ");
         MySqlJsonScalarText.Input(document, writer, keepNumberText);
         writer.Write(" AS doc,");
-        writer.Visit(path with { Constraint = ParameterValueConstraint.MySqlJsonMemberIndexPath }, 0);
+        if (path is ParameterNode parameter)
+            writer.Visit(parameter with { Constraint = ParameterValueConstraint.MySqlJsonMemberIndexPath }, 0);
+        else writer.Visit(path, 0);
         string limit = mysql ? "@@cte_max_recursion_depth" : "@@max_recursive_iterations";
         // MariaDB can truncate a recursive result and report only warning 1931.
         // Include the terminating pass so a partial walk cannot select ON EMPTY.

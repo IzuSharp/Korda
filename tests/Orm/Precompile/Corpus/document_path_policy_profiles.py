@@ -36,9 +36,11 @@ def build(directory, mode):
 
 def verify(directory):
     write(directory)
-    # The table row has no pre-command Bind phase. Its selector cannot use the
-    # constrained placeholder even when its current value shares the same spelling.
-    source = directory / "CompiledColumnPath.cs"
+    # A computed path is not the raw selector read from the declared table.
+    column = directory / "CompiledColumnPath.cs"
+    source = directory / "ComputedColumnPath.cs"
+    source.write_text(column.read_text().replace("CompiledColumnPath", "ComputedColumnPath").replace(
+        't.Column("selector", SqlTypes.Text)', 'Sql.Upper(t.Column("selector", SqlTypes.Text))'))
     line = next(i for i, text in enumerate(source.read_text().splitlines(), 1) if "return Sql.Select(" in text)
     diagnostic = re.compile(r"(\w+\.cs)\((\d+),\d+,\d+,\d+\): error (ORMPC\d+): (.*?) \[")
     for mode in ("Auto", "Require"):
@@ -49,12 +51,8 @@ def verify(directory):
             (source.name, str(line), "ORMPC009", "JSON_TABLE requires a fixed path at preparation.")
         }, result.stdout
         assert not list((directory / "obj").rglob("KordaOrm/current.json"))
-        print(directory.name, mode, "row-sourced path rejected at its original location")
-    # Keep the original-source row site available to the ordinary controls.
-    # Recompile the probe as Off while checking every genuinely prepared capture.
-    source.write_text(source.read_text().replace("internal static class CompiledColumnPath",
-        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "The selected provider requires a captured path.")]\n'
-        'internal static class CompiledColumnPath'))
+        print(directory.name, mode, "computed path rejected at its original location")
+    source.unlink()
     for mode in ("Auto", "Require"):
         result = build(directory, mode)
         (directory / ("Accepted-" + mode + ".log")).write_text(result.stdout)
@@ -76,7 +74,10 @@ def verify(directory):
     assert len(accepted) == sum(s["classification"] == "RuntimeExplicit" and s["source"]["logicalPath"] == "OriginalPathPolicies.cs" for s in data["sites"]) == len(AVAILABLE) * len(RECEIVERS) * len(POLICIES)
     assert all(len(s["templates"]) == len(s["candidates"]) == 1 and
                s["candidates"][0]["rejectionReason"] is None for s in accepted)
-    print(directory.name, "Require", len(accepted), "selected templates")
+    stored, = [s for s in data["sites"] if s["source"]["logicalPath"] == "CompiledColumnPath.cs"]
+    assert stored["classification"] == "Compiled" and len(stored["templates"]) == 1
+    print(directory.name, "Require", len(accepted), "policy templates and one stored selector")
+
 
 
 if __name__ == "__main__":
