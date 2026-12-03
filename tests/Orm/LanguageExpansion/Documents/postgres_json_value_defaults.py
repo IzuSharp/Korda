@@ -57,7 +57,9 @@ def verify(directory, run):
             EXECUTE statement INTO result;
             RETURN 'value:' || coalesce(result, '<SQL NULL>');
         EXCEPTION WHEN OTHERS THEN RETURN 'error:' || SQLSTATE;
-        END $$;"""
+        END $$;
+        CREATE FUNCTION pg_temp.selected_default(v text) RETURNS text VOLATILE LANGUAGE plpgsql AS $$
+        BEGIN RETURN v; END $$;"""
     comparisons = []
     for kind, function, target in (("value", "JSON_VALUE", "text"), ("query", "JSON_QUERY", "json")):
         default = "'fallback'" if target == "text" else """'{"fallback":2}'"""
@@ -91,7 +93,11 @@ def verify(directory, run):
                 for fallback in (None, "a", "abc", "ab  ", "🐾x  ", "ab\t"):
                     value = literal(fallback) + "::text"
                     source = f" FROM (VALUES ({literal(document)}::{storage},{value},{value})) input(d,e,r)"
-                    native = f"{function}(d,'$.n' RETURNING varchar(2) DEFAULT {value} ON EMPTY DEFAULT {value} ON ERROR)"
+                    # Keep the native DEFAULT unevaluated until the same outcome
+                    # selects it. PostgreSQL can otherwise coerce an invalid literal
+                    # while planning, even for a NULL document or successful item.
+                    selected = f"pg_temp.selected_default({value})"
+                    native = f"{function}(d,'$.n' RETURNING varchar(2) DEFAULT {selected} ON EMPTY DEFAULT {selected} ON ERROR)"
                     observed = literal(f"SELECT ({expression})::text" + source)
                     expected = literal(f"SELECT ({native})::text" + source)
                     comparisons.append(f"SELECT pg_temp.observed({observed}) = pg_temp.observed({expected})")
