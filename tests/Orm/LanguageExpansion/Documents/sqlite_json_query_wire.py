@@ -50,17 +50,21 @@ def verify(directory, pg=None):
                 if file.stem == "sqlite-querywire-chars7-0-array":
                     actual = dict(zip(inputs, values, strict=True))
                     assert actual['"abc"'] == '["abc"]' and actual['"abc  "'] == "r"
-            bounded = (directory / "sqlite-querywire-chars2-1-plain.sql").read_text()
-            for d, fallback, result in [('{"v":1}', "too long", "1"), ('{}', "xy  ", "xy"), ('{}', None, None)]:
-                row = db.execute("SELECT " + bounded + " FROM (SELECT ? AS d,? AS e,? AS r) wire_inputs",
-                                 (d, fallback, fallback)).fetchone()
-                assert row == (result,), (encoding, d, fallback, row)
-            try:
-                db.execute("SELECT " + bounded + " FROM (SELECT '{}' AS d,'abc' AS e,'r' AS r) wire_inputs").fetchone()
-            except sqlite3.OperationalError as error:
-                assert "malformed JSON" in str(error), error
-            else:
-                raise AssertionError("An overlong selected default escaped its declared varchar width.")
+            for name in ("sqlite-querywire-chars2-1-plain.sql", "sqlite-wire-chars2-1.sql"):
+                bounded = (directory / name).read_text()
+                for d, fallback, result in [('{"v":1}', "too long", "1"), ('{}', "xy  ", "xy"),
+                                            ('{}', "🐾x  ", "🐾x"), ('{"v":123}', "ab  ", "ab"), ('{}', None, None),
+                                            (None, "too long", None)]:
+                    row = db.execute("SELECT " + bounded + " FROM (SELECT ? AS d,? AS e,? AS r) wire_inputs",
+                                     (d, fallback, fallback)).fetchone()
+                    assert row == (result,), (encoding, name, d, fallback, row)
+                for d, bad in [("{}", "abc"), ('{"v":123}', "ab\t")]:
+                    try:
+                        db.execute("SELECT " + bounded + " FROM (SELECT ? AS d, ? AS e, ? AS r) wire_inputs", (d, bad, bad)).fetchone()
+                    except sqlite3.OperationalError as error:
+                        assert "malformed JSON" in str(error), error
+                    else:
+                        raise AssertionError((encoding, name, "overlong selected VARCHAR default", d, bad))
             for target, expected_empty in (("chars2", "[]"), ("bytes", b"[]")):
                 expr = (directory / f"sqlite-querywire-{target}.outcome").read_text()
                 assert db.execute("SELECT " + expr + " FROM wire_inputs WHERE d='{}' LIMIT 1").fetchone() == (expected_empty,)

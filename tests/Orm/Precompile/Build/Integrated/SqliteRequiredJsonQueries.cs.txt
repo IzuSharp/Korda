@@ -86,7 +86,7 @@ internal static class SqliteRequiredJsonQueries
 
     internal static decimal? DecimalValueDefault(OrmSession session, JsonText? document)
     {
-        var values = Table.Define(Sql.Name("json_decimal_defaults"));
+        var values = Table.Define(Sql.Name("json_typed_defaults"));
         var fallback = values.Column("v", SqlTypes.NullableDecimal.Precision(6, 2));
         return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
             .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(values).Single(session);
@@ -94,9 +94,17 @@ internal static class SqliteRequiredJsonQueries
 
     internal static decimal? DecimalQueryDefault(OrmSession session, JsonText? document)
     {
-        var values = Table.Define(Sql.Name("json_decimal_defaults"));
+        var values = Table.Define(Sql.Name("json_typed_defaults"));
         var fallback = values.Column("v", SqlTypes.NullableDecimal.Precision(6, 2));
         return Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+            .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(values).Single(session);
+    }
+
+    internal static string? BoundedTextDefault(OrmSession session, JsonText? document)
+    {
+        var values = Table.Define(Sql.Name("json_typed_defaults"));
+        var fallback = values.Column("v", SqlTypes.NullableText.Length(2));
+        return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableText.Length(2))
             .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(values).Single(session);
     }
 
