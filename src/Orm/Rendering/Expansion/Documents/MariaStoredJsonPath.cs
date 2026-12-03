@@ -63,13 +63,22 @@ internal static class MariaStoredJsonPath
                 "CASE WHEN pos=1 THEN selector END AS selector,pos-1 AS pos," + item + " AS raw,OCTET_LENGTH(" + item + ") AS needed FROM " +
                 done + " WHERE n>1 AND bad=0)");
             MariaJsonColumnMembers.WriteFold(fold, "@@max_allowed_packet-2", true, writer, retainSelector: true);
-            writer.Write("," + chosen + " AS (SELECT original,selector,v AS result FROM " + done + " WHERE n=1 AND bad=0 " +
-                "UNION ALL SELECT original,selector,CONCAT('[',raw,']') AS result FROM " + fold + "30)");
+            writer.Write("," + chosen + " AS (SELECT original,selector,v AS result,FALSE AS packed FROM " + done + " WHERE n=1 AND bad=0 " +
+                "UNION ALL SELECT original,selector,CONCAT('[',raw,']') AS result,TRUE AS packed FROM " + fold + "30)");
         }
         else
             writer.Write("," + chosen + " AS (SELECT original,selector," + (value ? "v" : "IF(bad=1,-1,n)") +
                 " AS result FROM " + done + " WHERE " + (value ? "n=1 AND bad=0" : "pos=1") + ")");
-        writer.Write(" SELECT " + chosen + ".result FROM " + chosen + " WHERE CONVERT(" + chosen +
+        string result = chosen + ".result";
+        if (value && wrapped)
+        {
+            // MariaDB can expand a compact array while serializing JSON_QUERY. Check
+            // that final representation for this row, after resolving its exact inputs.
+            result = "CASE WHEN " + chosen + ".packed AND COALESCE(OCTET_LENGTH(JSON_EXTRACT(" + result +
+                ",'$')),0) NOT BETWEEN 1 AND @@max_allowed_packet THEN (SELECT n FROM " +
+                "(SELECT 1 AS n UNION ALL SELECT 2) AS overflow WHERE " + chosen + ".packed) ELSE " + result + " END";
+        }
+        writer.Write(" SELECT " + result + " FROM " + chosen + " WHERE CONVERT(" + chosen +
             ".original USING binary)=CONVERT(" + MySqlStoredJsonPath.Column(field, writer) + " USING binary) AND CONVERT(" + chosen +
             ".selector USING binary)=CONVERT(" + MySqlStoredJsonPath.Column(path, writer) + " USING binary) LIMIT 1)");
     }
