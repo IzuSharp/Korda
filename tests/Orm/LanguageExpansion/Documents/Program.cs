@@ -90,6 +90,7 @@ JsonModelCases.Run(args[0], pg, sqlite);
 DocumentProfileCases.Run(args[0], pg);
 MySqlJsonValueCases.Run(args[0]);
 SqliteJsonPathCases.Run(args[0]);
+SqliteJsonDecimalCases.Run(args[0]);
 SqliteJsonRegexCases.Run(args[0]);
 SqliteJsonColumnPathCases.Run(args[0]);
 SqliteJsonScalarWireCases.Run(args[0]);

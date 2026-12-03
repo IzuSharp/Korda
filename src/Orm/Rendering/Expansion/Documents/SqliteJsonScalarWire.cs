@@ -19,6 +19,29 @@ internal static class SqliteJsonScalarWire
                  WHEN 'real' THEN coalesce((SELECT value FROM numeric_text),1) ELSE 1 END FROM item_input
              )
             """);
+        WriteResult(width, binary, writer);
+    }
+
+    internal static void WriteQuery(string item, int? width, bool binary, ISqlWriter writer)
+    {
+        writer.Write("(WITH RECURSIVE ");
+        SqliteJsonQueryText.WriteTree(item, writer);
+        writer.Write(", scalar(value) AS MATERIALIZED (" + SqliteJsonQueryText.SelectText + ")");
+        WriteResult(width, binary, writer);
+    }
+
+    internal static void WriteWidthFallback(SqlNode fallback, int width, ISqlWriter writer)
+    {
+        writer.Write("(SELECT CASE WHEN typeof(v)='integer' THEN json('JSON fallback width') ELSE v END FROM (SELECT " +
+            "(WITH RECURSIVE scalar(value) AS MATERIALIZED (SELECT ");
+        writer.Visit(fallback, 0);
+        writer.Write(")");
+        WriteResult(width, false, writer);
+        writer.Write(" AS v LIMIT 1 OFFSET 0))");
+    }
+
+    private static void WriteResult(int? width, bool binary, ISqlWriter writer)
+    {
         if (width is null && !binary)
         {
             writer.Write(" SELECT value FROM scalar)");

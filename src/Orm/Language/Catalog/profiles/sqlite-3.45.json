@@ -18191,6 +18191,109 @@
     },
     {
       "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.bounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-bounded-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.bounded-decimal-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.integer-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-integer-carrier",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.checked-int8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.checked-uint16",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.checked-uint32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.checked-uint8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
       "AvailabilityId": "sqlite.json-query.column-member-index.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -18252,6 +18355,40 @@
         "document.sqlite.json-path.default"
       ],
       "LoweringRuleId": "document.sqlite.json1-required-result",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.serialized-binary",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-serialized-result",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.serialized-bounded-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-serialized-result",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -18632,6 +18769,41 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.typed-utc-timestamp",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.unbounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-unbounded-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.json-remove",
       "AvailabilityId": "default",
       "State": "Native",
@@ -18991,6 +19163,92 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.bounded-decimal-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.integer-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-integer-carrier",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.checked-int8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.checked-uint16",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.checked-uint32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.checked-uint8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "sqlite.json-value.column-member-index.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -19001,6 +19259,24 @@
         "document.sqlite.json-path.default"
       ],
       "LoweringRuleId": "document.sqlite.json1-column-member-index",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.numeric-bounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.decimal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-bounded-decimal",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -19042,6 +19318,24 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.numeric-unbounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.decimal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-unbounded-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "sqlite.json-value.required-result",
       "State": "Emulated",
       "ValidatorIds": [
@@ -19052,6 +19346,23 @@
         "document.sqlite.json-path.default"
       ],
       "LoweringRuleId": "document.sqlite.json1-required-result",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.scalar-bounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-bounded-decimal",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -19392,6 +19703,24 @@
         "document.sqlite.json-path.default"
       ],
       "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.typed-utc-timestamp",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -22763,6 +23092,109 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.bounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-bounded-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.bounded-decimal-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.integer-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-integer-carrier",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.checked-int8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.checked-uint16",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.checked-uint32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.checked-uint8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-query.column-member-index.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -22824,6 +23256,40 @@
         "document.sqlite.json-path.default"
       ],
       "LoweringRuleId": "document.sqlite.json1-required-result",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.serialized-binary",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-serialized-result",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.serialized-bounded-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-serialized-result",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -23295,6 +23761,41 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.typed-utc-timestamp",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.unbounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-unbounded-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-value.array-steps.nullable-boolean",
       "State": "Emulated",
       "ValidatorIds": [
@@ -23516,6 +24017,92 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.bounded-decimal-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.integer-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-integer-carrier",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.checked-int8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.checked-uint16",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.checked-uint32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.checked-uint8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-checked-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-value.column-member-index.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -23526,6 +24113,24 @@
         "document.sqlite.json-path.default"
       ],
       "LoweringRuleId": "document.sqlite.json1-column-member-index",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.numeric-bounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.decimal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-bounded-decimal",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -23567,6 +24172,24 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.numeric-unbounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.decimal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-unbounded-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-value.required-result",
       "State": "Emulated",
       "ValidatorIds": [
@@ -23577,6 +24200,23 @@
         "document.sqlite.json-path.default"
       ],
       "LoweringRuleId": "document.sqlite.json1-required-result",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.scalar-bounded-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-bounded-decimal",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -23997,6 +24637,24 @@
     {
       "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-value.typed-constructor.nullable-timestamp",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.typed-utc-timestamp",
       "State": "Emulated",
       "ValidatorIds": [
         "document.json-options",

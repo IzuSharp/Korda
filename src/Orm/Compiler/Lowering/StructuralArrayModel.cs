@@ -205,6 +205,8 @@ internal static class StructuralArrayModel
             ("time", SqlNullability.Nullable) => Read(SqlTypes.NullableTime),
             ("timestamp", SqlNullability.NonNull) => Read(SqlTypes.Timestamp),
             ("timestamp", SqlNullability.Nullable) => Read(SqlTypes.NullableTimestamp),
+            ("timestamptz", SqlNullability.NonNull) when requested.RuntimeClrType == typeof(DateTimeOffset) => Read(SqlTypes.TimestampTz),
+            ("timestamptz", SqlNullability.Nullable) when requested.RuntimeClrType == typeof(DateTimeOffset?) => Read(SqlTypes.NullableTimestampTz),
             ("uuid", SqlNullability.NonNull) => Read(SqlTypes.Uuid),
             ("uuid", SqlNullability.Nullable) => Read(SqlTypes.NullableUuid),
             ("binary", SqlNullability.NonNull) => Read(SqlTypes.Binary),

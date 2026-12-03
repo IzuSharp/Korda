@@ -12,8 +12,22 @@ internal static class JsonFunctionWriter
         _ => throw new KordaOrmException("KORM-DIALECT-001", "json.returning.type", "The SQL/JSON RETURNING type has no implemented profile spelling.")
     };
 
+    // jOOQ maps DECIMAL and DECIMAL_INTEGER to PostgreSQL numeric. The
+    // existing CLR codecs independently validate the precision of a read.
+    internal static string? PathNumericType(SqlTypeDescriptor type)
+    {
+        if (type == SqlTypes.DecimalInteger.Descriptor || type == SqlTypes.NullableDecimalInteger.Descriptor) return "numeric";
+        if (type.Id.Value != "decimal") return null;
+        var plain = type with { Facets = type.Facets with { Precision = null, Scale = null } };
+        if (plain != SqlTypes.Decimal.Descriptor && plain != SqlTypes.NullableDecimal.Descriptor) return null;
+        if (type.Facets.Precision is not int precision) return type.Facets.Scale.HasValue ? null : "numeric";
+        return type.Facets.Scale is int scale ? FormattableString.Invariant($"numeric({precision},{scale})") :
+            FormattableString.Invariant($"numeric({precision})");
+    }
+
     internal static string PathReturningType(SqlTypeDescriptor type)
     {
+        if (PathNumericType(type) is { } numeric) return numeric;
         if (JsonConstructorResult.Binary(type)) return "bytea";
         if (JsonConstructorResult.CharacterLimit(type) is { } length) return FormattableString.Invariant($"varchar({length})");
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";

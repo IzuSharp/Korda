@@ -43,6 +43,10 @@ internal static class SqliteJsonPathCases
             Emit(name + "-error-error", flag.NullOnEmpty().ErrorOnError(), doc);
         }
         TypedValue("uuid", SqlTypes.NullableUuid);
+        TypedValue("int8", SqlTypes.NullableInt8);
+        TypedValue("uint8", SqlTypes.NullableUInt8);
+        TypedValue("uint16", SqlTypes.NullableUInt16);
+        TypedValue("uint32", SqlTypes.NullableUInt32);
         TypedValue("int16", SqlTypes.NullableInt16);
         TypedValue("int32", SqlTypes.NullableInt32);
         TypedValue("int64", SqlTypes.NullableInt64);
@@ -60,6 +64,10 @@ internal static class SqliteJsonPathCases
         }
         TypedQuery("uuid", SqlTypes.NullableUuid);
         TypedQuery("boolean", SqlTypes.NullableBoolean);
+        TypedQuery("int8", SqlTypes.NullableInt8);
+        TypedQuery("uint8", SqlTypes.NullableUInt8);
+        TypedQuery("uint16", SqlTypes.NullableUInt16);
+        TypedQuery("uint32", SqlTypes.NullableUInt32);
         TypedQuery("int16", SqlTypes.NullableInt16);
         TypedQuery("int32", SqlTypes.NullableInt32);
         TypedQuery("int64", SqlTypes.NullableInt64);
@@ -265,6 +273,8 @@ internal static class SqliteJsonPathCases
             "fixture.tick", RoutineVolatility.Volatile, SqlTypes.Text.Descriptor), pathColumn);
         Reject(Sql.JsonValue(input, aggregatePath).Returning(type), "path");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "floating-domain");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimalInteger), "integer-domain");
+        Reject(Sql.JsonQuery(input, Sql.Literal("$.n.floor()")).Returning(SqlTypes.DecimalInteger), "integer-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
         Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
@@ -284,6 +294,30 @@ internal static class SqliteJsonPathCases
             if (slots.Count != 2 || slots.Any(slot => slot != stamp.Node))
                 throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
         }
+        var utc = Sql.Value(Sql.Param("utc", SqlTypes.NullableTimestampTz));
+        var utcPath = Sql.Literal("$[0]");
+        var utcArray = Sql.JsonArray(utc);
+        for (int precision = 0; precision <= 6; precision++)
+        {
+            var target = SqlTypes.NullableTimestampTz.Precision(precision);
+            var utcFallback = Sql.Value(Sql.Param("utcFallback", target));
+            var valueResult = Sql.JsonValue(utcArray, Sql.Literal("$[0] ? (@ != null)")).Returning(target)
+                .DefaultOnEmpty(utcFallback);
+            var queryResult = Sql.JsonQuery(utcArray, utcPath).Returning(target)
+                .DefaultOnError(utcFallback);
+            foreach (var (label, field) in new[] { ("value", valueResult), ("query", queryResult) })
+            {
+                var slots = new List<ParameterNode>();
+                var writer = new TestWriter(profile, slots.Add);
+                var sql = "SELECT " + writer.Render(field.Node);
+                if (field.TypeDescriptor != target.Descriptor || !slots.SequenceEqual(new[] { utc.Node, utcFallback.Node }))
+                    throw new InvalidOperationException("The UTC result changed its precision or parameter order.");
+                File.WriteAllText(Path.Combine(directory, $"sqlite-path-utc-{label}-{precision}.sql"), sql);
+            }
+        }
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonArray(stamp), utcPath).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        Reject(Sql.JsonQuery(utcArray, utcPath).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(nested, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(Sql.JsonArray(stamp, Sql.Literal("other")), Sql.Literal("$[*]"))
             .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
@@ -464,6 +498,10 @@ internal static class SqliteJsonPathCases
                 typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor :
                 typeof(T) == typeof(float?) ? SqlTypes.NullableFloat32.Descriptor :
                 typeof(T) == typeof(double?) ? SqlTypes.NullableFloat64.Descriptor :
+                typeof(T) == typeof(sbyte?) ? SqlTypes.NullableInt8.Descriptor :
+                typeof(T) == typeof(byte?) ? SqlTypes.NullableUInt8.Descriptor :
+                typeof(T) == typeof(ushort?) ? SqlTypes.NullableUInt16.Descriptor :
+                typeof(T) == typeof(uint?) ? SqlTypes.NullableUInt32.Descriptor :
                 typeof(T) == typeof(short?) ? SqlTypes.NullableInt16.Descriptor :
                 typeof(T) == typeof(int?) ? SqlTypes.NullableInt32.Descriptor :
                 typeof(T) == typeof(long?) ? SqlTypes.NullableInt64.Descriptor :

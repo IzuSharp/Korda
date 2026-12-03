@@ -147,8 +147,20 @@ def verify(db, directory):
 
     for shape in ("index", "last", "query-index", "query-last"):
         for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
-                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):
+                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000"),
+                              ("1999-12-31T23:59:59.999499", "1999-12-31T23:59:59.999000"),
+                              ("1999-12-31T23:59:59.999500", "1999-12-31T23:59:59.999000"),
+                              ("1999-12-31T23:59:59.999501", "2000-01-01T00:00:00.000000"),
+                              ("2000-01-01T00:00:00.000500", "2000-01-01T00:00:00.001000")):
             check("temporal-" + shape, (raw,), expected, ())
+
+    for precision in range(7):
+        for raw, expected in utc_midpoints(precision):
+            for receiver in ("value", "query"):
+                case = f"utc-{receiver}-{precision}"
+                check(case, (raw, "2024-02-29T23:59:59.000000Z"), expected, ())
+                check(case, (None, expected), expected, ())
+                check(case, (None, None), None, ())
 
     for path, document, value, wrapped in (
         ("$.items[0]", '{"items":["abc"]}', "abc", '"abc"'),
@@ -279,10 +291,11 @@ def verify(db, directory):
                 check(q, ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
                 check(q, ('{"n":[0,1]}', None, uuid), uuid, ("doc", "error"))
 
-    for width in (16, 32, 64):
-        lower, upper = -(1 << (width - 1)), (1 << (width - 1)) - 1
+    integer_types = (("int8", -128, 127), ("uint8", 0, 255), ("uint16", 0, 65535), ("uint32", 0, 4294967295),
+                     ("int16", -32768, 32767), ("int32", -(2**31), 2**31-1), ("int64", -(2**63), 2**63-1))
+    for kind, lower, upper in integer_types:
         for sequence in (False, True):
-            case = f"int{width}" + ("-sequence" if sequence else "")
+            case = kind + ("-sequence" if sequence else "")
 
             def document(token):
                 return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
@@ -290,7 +303,10 @@ def verify(db, directory):
             for token, value in ((str(lower), lower), (str(upper), upper), (json.dumps(hex(lower)), lower),
                                  (json.dumps(bin(upper)), upper), ('"0O_17"', 15), ('" +0X_fF "', 255),
                                  ('"01_02"', 102), ("0.01e2", 1), ("10.0e1", 100), ("0e999", 0), ("null", None)):
-                check(case + "-defaults", (document(token), 2, 3), value)
+                if value is None or lower <= value <= upper:
+                    check(case + "-defaults", (document(token), 2, 3), value)
+                else:
+                    check(case + "-defaults", (document(token), 2, 3), 3, ("doc", "error"))
             for token in (str(lower - 1), str(upper + 1), json.dumps(hex(upper + 1)), "0e-1", "10e-1", "true",
                           "false", "9e999", "[]", "{}", '"1__0"', '"1_"', '"_1"', '"0b_2"', '"+ 1"', '"1e0"', '"1.0"'):
                 check(case + "-defaults", (document(token), 2, 3), 3, ("doc", "error"))
@@ -309,7 +325,7 @@ def verify(db, directory):
             else:
                 raise AssertionError((case, upper + 1))
 
-    for kind in ("boolean", "int16", "int32", "int64"):
+    for kind in ("boolean", *(t[0] for t in integer_types)):
         boolean = kind == "boolean"
         for sequence in (False, True):
             base = "query-" + kind + ("-sequence" if sequence else "")
@@ -669,3 +685,55 @@ def verify(db, directory):
     rows = db.execute("SELECT rank() OVER (ORDER BY word),result FROM default_ties ORDER BY result").fetchall()
     assert rows == [(1, "lower"), (1, "upper")], rows
     assert db.execute("SELECT count(*) FROM default_ties WHERE word='a'").fetchone() == (2,)
+
+def utc_midpoints(precision):
+    from datetime import datetime, timedelta
+    epoch = datetime(2000, 1, 1)
+    unit = 10 ** (6 - precision)
+    # PostgreSQL rounds the signed interval from its epoch, including an exact
+    # half on either side of midnight. Exercise the adjacent microseconds too.
+    distances = sorted({0, max(0, unit // 2 - 1), unit // 2, unit // 2 + 1, 3 * unit // 2})
+    for sign in (-1, 1):
+        for distance in distances:
+            raw = epoch + timedelta(microseconds=sign * distance)
+            rounded = epoch + timedelta(microseconds=sign * ((distance + unit // 2) // unit) * unit)
+            yield raw.isoformat(timespec="microseconds") + "Z", rounded.isoformat(timespec="microseconds") + "Z"
+
+
+def verify_utc_oracle(run):
+    for precision in range(7):
+        rows = ",".join(f"('{raw}'::timestamptz,'{expected}'::timestamptz)" for raw, expected in utc_midpoints(precision))
+        target = f"timestamptz({precision})"
+        for zone in ("UTC", "Asia/Kathmandu"):
+            sql = f"""SET TIME ZONE '{zone}';
+                SELECT count(*) FROM (VALUES {rows}) input(raw,expected)
+                WHERE JSON_VALUE(json_build_array(raw),'$[0]' RETURNING {target}) IS DISTINCT FROM expected
+                   OR JSON_QUERY(json_build_array(raw),'$[0]' RETURNING {target}) IS DISTINCT FROM expected"""
+            assert run(sql) == "0", (zone, precision)
+
+def verify_narrow_oracle(directory, run):
+    # PostgreSQL's base integer types have wider physical ranges. A checked
+    # domain supplies the precise common CLR range before the ON ERROR branch.
+    with sqlite3.connect(":memory:") as db:
+        for name in ("tick_doc", "tick_empty", "tick_error"):
+            db.create_function(name, 1, lambda value: value)
+        for kind, pgtype, lower, upper in (("int8", "smallint", -128, 127), ("uint8", "smallint", 0, 255),
+                                         ("uint16", "integer", 0, 65535), ("uint32", "bigint", 0, 4294967295)):
+            tokens = [str(x) for x in (lower-1, lower, -1, 0, 1, upper, upper+1)]
+            tokens += [json.dumps(hex(lower)), json.dumps(hex(upper)), '"-0"', '" 0b_101 "', '"01_02"',
+                       '"1__2"', '"1.0"', "1.0", "10e-1", "0.01e2", "1e99", "true", "false", "null", "[]", "{}"]
+            documents = ['{"n":' + word + '}' for word in tokens] + ["{}", None]
+            terms = ["(%d,%s)" % (i, "NULL" if doc is None else "'" + doc + "'") for i, doc in enumerate(documents)]
+            target = "pg_temp." + kind
+            pg = json.loads(run(f"""
+                CREATE TEMP TABLE domain_scope(n integer);
+                CREATE DOMAIN {target} AS {pgtype} CHECK (VALUE BETWEEN {lower} AND {upper});
+                SELECT json_agg(json_build_array(
+                    JSON_VALUE(d::json, '$.n' RETURNING {target} DEFAULT 2 ON EMPTY DEFAULT 3 ON ERROR),
+                    JSON_QUERY(d::json, '$.n' RETURNING {target} DEFAULT 2 ON EMPTY DEFAULT 3 ON ERROR)) ORDER BY i)
+                FROM (VALUES {','.join(terms)}) input(i,d)"""))
+            value = (directory / f"sqlite-path-{kind}-defaults.sql").read_text()
+            query = (directory / f"sqlite-path-query-{kind}-plain.sql").read_text()
+            for doc, expected in zip(documents, pg, strict=True):
+                results = [db.execute(sql, (doc, 2, 3)).fetchone()[0] for sql in (value, query)]
+                assert results == expected, (kind, doc, results, expected)
