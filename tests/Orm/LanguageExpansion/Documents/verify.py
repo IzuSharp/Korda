@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import maria_json
 import ordered_json_arrays
+import mysql_json_query_numbers
 import mysql_json_value
 import sqlite_json_paths
 import sqlite_json_regex
@@ -132,6 +133,7 @@ def verify_mysql(client, family, version, directory):
         if not databases:
             raise RuntimeError(f"{family} document fixture requires an accessible test database")
         prepared_client = [*client, "--database=" + sorted(databases)[0]]
+    mysql_json_query_numbers.verify(prepared_client, family, directory)
     if family == "mysql":
         mysql_json_value.verify(prepared_client, directory)
     ordered_json_arrays.verify(prepared_client, family, directory)

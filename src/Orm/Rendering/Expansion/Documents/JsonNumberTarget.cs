@@ -25,14 +25,8 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
     // type stays on the original projection and its ordinary or compiled reader.
     internal static JsonConstructionNode RequiredWire(JsonConstructionNode node, ISqlWriter writer)
     {
-        if (node.Returning is not { Nullability: SqlNullability.NonNull } required) return node;
-        if (!RequiredNumbers.TryGetValue(required, out var optional))
-        {
-            if (required.Id.Value != "decimal" ||
-                required != (SqlTypes.Decimal.Descriptor with { Facets = required.Facets })) return node;
-            optional = SqlTypes.NullableDecimal.Descriptor with { Facets = required.Facets };
-            if (FacetedDecimal(optional) is null) return node;
-        }
+        if (node.Returning is not { Nullability: SqlNullability.NonNull } required || OptionalNumber(required) is not { } optional)
+            return node;
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
@@ -40,6 +34,15 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
                 "document.mysql-family.required-number", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         return node with { Returning = optional, ResultType = optional };
+    }
+
+    internal static SqlTypeDescriptor? OptionalNumber(SqlTypeDescriptor required)
+    {
+        if (RequiredNumbers.TryGetValue(required, out var optional)) return optional;
+        if (required.Id.Value != "decimal" || required != (SqlTypes.Decimal.Descriptor with { Facets = required.Facets }))
+            return null;
+        optional = SqlTypes.NullableDecimal.Descriptor with { Facets = required.Facets };
+        return FacetedDecimal(optional) is null ? null : optional;
     }
 
     internal string? WideDecimal => Store.StartsWith("DECIMAL(", StringComparison.Ordinal)

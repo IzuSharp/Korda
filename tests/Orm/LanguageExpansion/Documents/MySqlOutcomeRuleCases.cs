@@ -31,6 +31,17 @@ internal static class MySqlOutcomeRuleCases
                 error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
             throw new Exception($"An invalid required-result rule executed on {profile.Family}.");
         }
+        var queryNumberRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-query.fixed-path.exact-number");
+        foreach (var invalid in new[] { queryNumberRule with { Phase = ExpansionPhase.AfterDialect },
+                 queryNumberRule with { LoweringRuleId = "document.mysql-family.required-number" } })
+        {
+            var changed = profile with { Rules = new WrongRule(invalid) };
+            try { _ = new TestWriter(changed, _ => throw new Exception("Invalid numeric query rule read the document."))
+                    .Render(Sql.JsonQuery(document, path).Returning(SqlTypes.Int32).Node); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule")
+            { continue; }
+            throw new Exception("Invalid numeric query rule produced SQL.");
+        }
         var numberRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.required-number");
         CheckRequiredNumber(SqlTypes.Int8, SqlTypes.NullableInt8, (sbyte)-1);
         CheckRequiredNumber(SqlTypes.UInt8, SqlTypes.NullableUInt8, (byte)1);

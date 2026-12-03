@@ -128,7 +128,7 @@ internal static class MySqlResultConversions
                     when targetId == typeId && typeId is "int16" or "int32" or "int64":
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
-                case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
+                case JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Returning: var target }
                     when typeId == target?.Id.Value && (target == SqlTypes.NullableFloat32.Descriptor || target == SqlTypes.Float32.Descriptor ||
                         target == SqlTypes.NullableInt16.Descriptor || target == SqlTypes.Int16.Descriptor ||
                         target == SqlTypes.NullableInt32.Descriptor || target == SqlTypes.Int32.Descriptor):

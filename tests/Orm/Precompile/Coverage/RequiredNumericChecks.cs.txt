@@ -9,18 +9,24 @@ internal static class RequiredChecks
         DecimalFacets(session, family, NumberQueries.Decimal);
         DecimalFacets(session, family, NumberOff.Decimal);
 
-        void Check<T>(string name, string good, T expected, string overflow, T absent, T bad,
+        void Check<T>(string name, bool query, string good, T expected, string overflow, T absent, T bad,
             params Func<OrmSession, Func<JsonText?>, Func<T>, Func<T>, T>[] methods) where T : struct, IEquatable<T>
         {
-            var samples = new (string Label, JsonText? Document, T? Value)[]
+            var samples = new List<(string Label, JsonText? Document, T? Value)>
             {
                 ("value", Number(good), expected),
                 ("empty", JsonText.Parse("{}"), absent),
                 ("range-error", Number(overflow), bad),
                 ("non-number", Number("[]"), bad),
-                ("json-null", Number("null"), null),
+                ("json-null", Number("null"), query ? bad : null),
                 ("sql-null", null, null)
             };
+            if (query)
+            {
+                samples.Add(("quoted-integer", Number("\"7\""), bad));
+                samples.Add(("serialized-scale", Number(good + (good.Contains('.') ? "0" : ".0")),
+                    name == "QueryDecimal" ? expected : bad));
+            }
             foreach (var method in methods)
             {
                 foreach (var sample in samples)

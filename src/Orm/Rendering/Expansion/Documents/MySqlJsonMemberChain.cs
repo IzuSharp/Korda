@@ -62,7 +62,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         return document is LiteralNode or ParameterNode or ColumnNode ? Parse(path) : null;
     }
 
-    internal static MySqlJsonMemberChain? Parse(string input)
+    internal static MySqlJsonMemberChain? Parse(string input, bool includeSimplePaths = false)
     {
         var path = input.AsSpan().Trim(" \t\r\n".AsSpan());
         int split = path.IndexOfAny(" \t\r\n");
@@ -101,6 +101,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         }
         // The existing direct member-array renderer preserves the native error
         // for a second item under ERROR ON ERROR.
+        if (includeSimplePaths) return new(strict, steps);
         if (steps is [Member, ArrayElements] && input.StartsWith('$')) return null;
         return steps.Count > 1 || steps is [ItemMethod] or [Filter] ? new(strict, steps) : null;
     }

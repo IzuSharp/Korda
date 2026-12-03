@@ -1,4 +1,4 @@
-"""Generate a provider consumer for required JSON_VALUE numeric results and validate its native evidence."""
+"""Generate an installed consumer of required numeric SQL/JSON results and check its native evidence."""
 import argparse
 from collections import Counter
 import hashlib
@@ -23,21 +23,31 @@ CASES = (
 )
 
 
+def calls():
+    for receiver in ("Value", "Query"):
+        for name, clr, raw, expected, overflow, empty, error in CASES:
+            if receiver == "Query" and name in ("Float32", "Float64"):
+                continue
+            method = ("Query" if receiver == "Query" else "") + name
+            yield receiver, name, method, clr, raw, expected, overflow, empty, error
+
+
 def sources():
-    methods, calls = [], []
-    for name, clr, raw, expected, overflow, empty, error in CASES:
+    methods, checks = [], []
+    for receiver, name, method, clr, raw, expected, overflow, empty, error in calls():
         descriptor = "SqlTypes." + name + (".Precision(7,2)" if name == "Decimal" else "")
-        methods.append(f"    internal static {clr} {name}(OrmSession s, Func<JsonText?> doc, Func<{clr}> empty, Func<{clr}> error) => "
-                       f'Sql.Select(Sql.JsonValue(Sql.Value(doc()),Sql.Literal("$.n")).Returning({descriptor})'
+        methods.append(f"    internal static {clr} {method}(OrmSession s, Func<JsonText?> doc, Func<{clr}> empty, Func<{clr}> error) => "
+                       f'Sql.Select(Sql.Json{receiver}(Sql.Value(doc()),Sql.Literal("$.n")).Returning({descriptor})'
                        f".DefaultOnEmpty(Sql.Value(empty(),{descriptor})).DefaultOnError(Sql.Value(error(),{descriptor}))).Single(s);")
-        calls.append(f'        Check<{clr}>("{name}", "{raw}",{expected},"{overflow}",{empty},{error},'
-                     f"NumberQueries.{name},NumberOff.{name});")
+        query = "true" if receiver == "Query" else "false"
+        checks.append(f'        Check<{clr}>("{method}", {query}, "{raw}",{expected},"{overflow}",{empty},{error},'
+                      f"NumberQueries.{method},NumberOff.{method});")
     for name, policy in (("NumberQueries", "Require"), ("NumberOff", "Off")):
         yield name + ".cs", ('using Korda.Orm; using Korda.Orm.Execution;\n'
                              f'[SqlPrecompile(SqlPrecompilePolicy.{policy},Reason="Verify exact checked numeric results.")]\n'
                              f'internal static class {name}\n{{\n' + "\n".join(methods) + "\n}\n")
-    checks = Path(__file__).with_name("RequiredNumericChecks.cs.txt").read_text()
-    yield "RequiredChecks.cs", checks.replace("        // Numeric result cases\n", "\n".join(calls) + "\n")
+    template = Path(__file__).with_name("RequiredNumericChecks.cs.txt").read_text()
+    yield "RequiredChecks.cs", template.replace("        // Numeric result cases\n", "\n".join(checks) + "\n")
 
 
 def write(directory):
@@ -61,7 +71,7 @@ def check(directory, profiles):
             raise ValueError(f"Unexpected source or manifest checksum for {name}.")
     candidates = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "NumberQueries.cs"]
     controls = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "NumberOff.cs"]
-    if len(candidates) != len(CASES) or len(controls) != len(CASES) or any(
+    if len(candidates) != len(tuple(calls())) or len(controls) != len(tuple(calls())) or any(
             site["classification"] != "RuntimeExplicit" or site["templates"] for site in controls):
         raise ValueError("Missing required numeric sites or rewritten ordinary controls.")
     for family in ("MySql", "MariaDb"):
@@ -73,9 +83,13 @@ def check(directory, profiles):
             if site["classification"] != "Compiled" or not matches or not all(entry["profileIdentity"] in actual for entry in matches):
                 raise ValueError(f"Missing exact {family} numeric template at {site['source']}.")
         expected = Counter()
-        for name, *_ in CASES:
-            for sample in ("value", "empty", "range-error", "non-number", "json-null", "sql-null"):
-                outcome = "KORM-MAP-003/Read" if sample.endswith("-null") else "value"
+        for receiver, _, name, *_ in calls():
+            samples = ["value", "empty", "range-error", "non-number", "json-null", "sql-null"]
+            if receiver == "Query":
+                samples.extend(("quoted-integer", "serialized-scale"))
+            for sample in samples:
+                missing = sample == "sql-null" or sample == "json-null" and receiver == "Value"
+                outcome = "KORM-MAP-003/Read" if missing else "value"
                 expected[("checked-number", family, name, sample, outcome, "DER")] = 2
             for effect, trace in (("D", "D"), ("E", "DE"), ("R", "DER")):
                 expected[("checked-number-throw", family, name, effect, trace)] = 2
