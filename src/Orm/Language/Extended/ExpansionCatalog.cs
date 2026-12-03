@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "0a6b374590635d3803d8ade55a95064b14ef53e245c3b4afa3360ecb8759c240";
+    internal const string Hash = "ba75d62023fc86b41859e3f5fd5a1570f4e55676338876be385e5913f52453d8";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17282,6 +17282,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.terminal-array.outer-column.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.bound-or-literal.varchar", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.json-table-path.varchar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.member-chain.bound-or-literal.nullable-int16", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.member-chain", ExpansionPhase.Dialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.member-chain.bound-or-literal.nullable-int32", SqlCapabilityState.Emulated,
@@ -25069,6 +25071,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.terminal-array.outer-column.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.bound-or-literal.varchar", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.json-table-path.varchar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.member-chain.bound-or-literal.nullable-int16", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.member-chain", ExpansionPhase.Dialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.member-chain.bound-or-literal.nullable-int32", SqlCapabilityState.Emulated,

@@ -100,7 +100,7 @@ internal static class MySqlJsonScalarText
         else writer.Visit(document, 0);
     }
 
-    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false)
+    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false, int? characterWidth = null)
     {
         string value = "JSON_UNQUOTE(" + item + ")";
         const string numericJson = "v.kind IN ('INTEGER','DOUBLE','DECIMAL','UNSIGNED INTEGER')";
@@ -124,7 +124,14 @@ internal static class MySqlJsonScalarText
             writer.Write("(SELECT CASE WHEN v.kind='BOOLEAN' THEN IF(v.raw='true','t','f') WHEN v.kind='NULL' THEN NULL " +
                 "WHEN " + numeric + " THEN CASE WHEN p.scale_digits>16383 OR p.point>131072 AND c.digits<>'' OR m.exp10>1073741823 THEN ");
             invalidNumber();
-            writer.Write(" WHEN GREATEST(1,p.point)+IF(p.scale_digits=0,0,1+p.scale_digits)+IF(m.signum=-1 AND c.digits<>'',1,0)>@@max_allowed_packet-" +
+            const string numberLength = "IF(c.digits='',1,GREATEST(1,p.point))+IF(p.scale_digits=0,0,1+p.scale_digits)+IF(m.signum=-1 AND c.digits<>'',1,0)";
+            string? width = characterWidth?.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (width is not null)
+            {
+                writer.Write(" WHEN " + numberLength + ">" + width + " THEN ");
+                invalidNumber();
+            }
+            writer.Write(" WHEN " + numberLength + ">@@max_allowed_packet-" +
                 enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + " THEN ");
             error();
             writer.Write(" ELSE CONCAT(IF(m.signum=-1 AND c.digits<>'','-',''),CASE WHEN c.digits='' OR p.point<=0 THEN '0' " +
@@ -133,6 +140,12 @@ internal static class MySqlJsonScalarText
                 "WHEN p.point<0 THEN CONCAT('.',REPEAT('0',-p.point),c.digits) ELSE CONCAT('.',SUBSTR(c.digits,p.point+1)) END) END " +
                 "WHEN OCTET_LENGTH(" + text + ")>@@max_allowed_packet-" + enclosingBytes.ToString(System.Globalization.CultureInfo.InvariantCulture) + " THEN ");
             error();
+            if (width is not null)
+            {
+                writer.Write(" WHEN CHAR_LENGTH(RTRIM(" + text + "))>" + width + " THEN ");
+                invalidNumber();
+                text = "LEFT(" + text + "," + width + ")";
+            }
             writer.Write(" ELSE " + text);
         }
         writer.Write(" END FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +

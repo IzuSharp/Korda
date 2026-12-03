@@ -18,6 +18,7 @@ internal static class MySqlDocumentPathCases
                 throw new Exception("Missing JSON path representation or effect-specific capability.");
             MySqlOutcomeRuleCases.Run(profile);
             MySqlConstructedWireCases.Write(directory, family, profile);
+            MySqlJsonCharacterCases.Write(directory, family, profile);
             var document = Sql.Param("payload", Sql.NullableJsonType);
             var input = Sql.Value(document);
             var path = Sql.Literal("$.n", SqlTypes.Text);

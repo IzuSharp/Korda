@@ -14,6 +14,17 @@ internal static class MySqlOutcomeRuleCases
         var textDefault = Sql.Value(Sql.Param("text_default", SqlTypes.NullableText));
         var intDefault = Sql.Value(Sql.Param("int_default", SqlTypes.NullableInt32));
         var jsonDefault = Sql.Value(Sql.Param("json_default", Sql.NullableJsonType));
+        var widthCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.bound-or-literal.varchar");
+        var capturedText = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText.Length(2));
+        foreach (var wrong in new[] { widthCell with { Phase = ExpansionPhase.AfterDialect },
+            widthCell with { LoweringRuleId = "document.json-table-path.boolean" } })
+        {
+            var changed = profile with { Rules = new WrongRule(wrong) };
+            try { _ = new TestWriter(changed, _ => throw new Exception("Rejected width visited an argument.")).Render(capturedText.Node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+            throw new Exception("Typed varchar RETURNING accepted an invalid rule.");
+        }
         var boolCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-path.constructed-scalar.boolean");
         var constructed = Sql.JsonArray(Sql.Literal("yes"));
         foreach (var node in new[] { Sql.JsonValue(constructed, Sql.Literal("$[0]")).Returning(SqlTypes.NullableBoolean).Node,

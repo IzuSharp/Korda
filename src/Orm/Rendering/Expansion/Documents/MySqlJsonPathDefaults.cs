@@ -9,7 +9,8 @@ internal static class MySqlJsonPathDefaults
         bool query = node.Operation == FunctionId.JsonQuery;
         var type = node.Returning ?? node.ResultType;
         bool boolean = MySqlJsonBoolean.Accepts(type);
-        bool text = type == SqlTypes.NullableText.Descriptor;
+        int? width = MySqlJsonCharacter.Width(node);
+        bool text = width.HasValue || type == SqlTypes.NullableText.Descriptor;
         if (!text && !boolean && type != Sql.NullableJsonType.Descriptor)
             throw Reject("path-cardinality", "A typed JSON_VALUE conversion is only verified on a single-target path.");
         if (!Allowed(node.OnEmpty) || !Allowed(node.OnError))
@@ -103,7 +104,7 @@ internal static class MySqlJsonPathDefaults
         else
         {
             writer.Write("CASE WHEN JSON_TYPE(" + item + ")='NULL' THEN NULL ELSE ");
-            if (text) MySqlJsonScalarText.Write(item, encodeNumbers, enclosingBytes, writer, Error, () => Fallback(node.OnError));
+            if (text) MySqlJsonScalarText.Write(item, encodeNumbers, enclosingBytes, writer, Error, () => Fallback(node.OnError), characterWidth: width);
             else Checked(item, false, true);
             writer.Write(" END");
         }
@@ -185,7 +186,8 @@ internal static class MySqlJsonPathDefaults
                     break;
                 case DocumentOnOutcome.Error: Error(); break;
                 case DocumentOnOutcome.Value:
-                    if (text || boolean) writer.Visit(outcome.DefaultValue!, 0);
+                    if (width is int limit) MySqlJsonCharacter.Default(outcome.DefaultValue!, limit, prefix + "w", writer);
+                    else if (text || boolean) writer.Visit(outcome.DefaultValue!, 0);
                     else if (textualJson)
                     {
                         writer.Write("(SELECT CASE WHEN OCTET_LENGTH(fallback.raw)>@@max_allowed_packet-" +
