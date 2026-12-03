@@ -24,7 +24,7 @@ internal static class MySqlJsonSubscriptWriter
         return SqlJsonSubscripts.Parse(contents) is { } ranges ? new(strict, false, ranges) : null;
     }
 
-    internal static void Write(SqlNode document, Selection selection, bool wrapMultiple, ISqlWriter writer)
+    internal static void Write(SqlNode document, Selection selection, bool wrapMultiple, ISqlWriter writer, bool keepNumberText = false)
     {
         var ranges = selection.Ranges;
         // Scalar and JSON-null inputs become one-element sequences in lax mode. MySQL
@@ -73,7 +73,7 @@ internal static class MySqlJsonSubscriptWriter
             "FROM JSON_TABLE(");
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         if (mysql) writer.Write("CAST(");
-        writer.Visit(document, 0);
+        MySqlJsonScalarText.Input(document, writer, keepNumberText);
         if (mysql) writer.Write(" AS JSON)");
         writer.Write(", '$' COLUMNS(v JSON PATH '$')) AS j LIMIT 1) AS seq LIMIT 1) AS items LIMIT 1) AS parts)");
 

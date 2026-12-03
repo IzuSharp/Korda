@@ -61,7 +61,7 @@ internal static class MySqlJsonMemberWriter
         return true;
     }
 
-    internal static void WriteMySql(SqlNode document, Selection member, ISqlWriter writer)
+    internal static void WriteMySql(SqlNode document, Selection member, ISqlWriter writer, bool keepNumberText = false)
     {
         string key = member.SqlToken;
         writer.Write("(SELECT CASE ");
@@ -69,7 +69,7 @@ internal static class MySqlJsonMemberWriter
         else writer.Write("WHEN JSON_TYPE(d.v)='ARRAY' THEN COALESCE(JSON_EXTRACT(d.v,'$[*]." + key + "'),JSON_ARRAY()) ");
         writer.Write("WHEN JSON_CONTAINS_PATH(d.v,'one','$." + key + "') THEN JSON_ARRAY(JSON_EXTRACT(d.v,'$." + key +
             "')) ELSE JSON_ARRAY() END FROM JSON_TABLE(CAST(");
-        writer.Visit(document, 0);
+        MySqlJsonScalarText.Input(document, writer, keepNumberText);
         writer.Write(" AS JSON), '$' COLUMNS(v JSON PATH '$')) AS d)");
     }
 

@@ -19,6 +19,10 @@ internal static class MySqlDocumentPathWriter
             writer.Profile.MaximumExclusive > new Version(version.Major, version.Minor + 1, 0, 0))
             throw Guard("version", "Unverified JSON_TABLE path profile.");
 
+        if (node.Arguments is [_, LiteralNode { Value: TypedLiteral.TextValue selector }] &&
+            selector.Value.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+            throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
+        MySqlJsonOutcomePolicy.Validate(node, writer);
         bool query = node.Operation == FunctionId.JsonQuery;
         var type = node.Returning ?? node.ResultType;
         bool serializedText = query && type == SqlTypes.NullableText.Descriptor;
@@ -96,7 +100,7 @@ internal static class MySqlDocumentPathWriter
         bool sqlFallback = node.OnEmpty.DefaultValue is ParameterNode || node.OnError.DefaultValue is ParameterNode ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnError.DefaultValue);
-        if (sequence || sqlFallback && (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
+        if (sequence || !query && type == SqlTypes.NullableText.Descriptor || sqlFallback && (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
         {
             MySqlJsonPathDefaults.Write(node, document, sqlPath, sequence, writer, enclosingBytes);
             return;

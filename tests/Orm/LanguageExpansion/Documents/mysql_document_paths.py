@@ -14,6 +14,7 @@ def verify(client, family, directory, env=None):
     if int(limit.stdout.strip()) == 4096:
         return verify_packet(client, family, directory, env)
     executed = verify_column_filters(client, directory, prefix, env)
+    executed += verify_constructed_wire(client, directory, prefix, env)
     from mysql_stored_paths import verify as verify_stored
     executed += verify_stored(client, family, directory, env)
 
@@ -303,7 +304,7 @@ def verify(client, family, directory, env=None):
         ("strict", '[{"n":3}]', "invalid", "invalid"),
         ("auto", '{"n":1,"n":2}', "2", "2"),
         ("lax", '[{"n":1,"n":2},{"n":3,"n":4}]', "invalid", "[2,4]"),
-        ("auto", '[{"n":true},[{"n":4}]]', "true", "true"),
+        ("auto", '[{"n":true},[{"n":4}]]', "t", "true"),
         ("strict", '{"n":null,"n":3}', "3", "3"),
         ("upper", '{"n":2,"N":5}', "5", "5"),
         ("strict-upper", '{"n":2}', "invalid", "invalid"),
@@ -422,6 +423,16 @@ def verify(client, family, directory, env=None):
     assert padded.returncode == 0 and padded.stdout.strip() == "5", (padded.stdout, padded.stderr)
     distant = execute("large-index", {"n": [2, 5]})
     assert distant.returncode == 0 and distant.stdout.strip() == "NULL", (distant.stdout, distant.stderr)
+    # Native SQL/JSON scalar text distinguishes a JSON Boolean from a string and
+    # preserves the decimal scale even when the data has an explicit exponent.
+    for token, expected in (
+            ("false", "f"), ("true", "t"), ('"true"', "true"), ('"false"', "false"),
+            ("1.20", "1.20"), ("-0.000", "0.000"), ("1e+2", "100"), ("1.2300e-5", "0.000012300"),
+            ("-0.070000E+2", "-7.0000"), ("0.00000e2", "0.000"), ("0e2", "0"),
+            ("9007199254740993.001000", "9007199254740993.001000"),
+            ('"~1.20"', "~1.20"), ('"ends~~"', "ends~~"), ('"𐐷~"', "𐐷~"), ('""', "")):
+        result = execute("text", '{"n":' + token + '}', raw=True)
+        assert result.returncode == 0 and result.stdout.rstrip("\n") == expected, (token, result.stdout, result.stderr)
     for case in ("scalar", "scalar-default"):
         for doc in (None, {}, {"n": None}, {"n": False}, {"n": "x"}, {"n": 19}, {"n": [1]}, {"n": {}}):
             actual = execute(case, doc)
@@ -441,7 +452,7 @@ def verify(client, family, directory, env=None):
               ("decimal", {"n":"1234567890123456789012345.1234"}, "NULL"), ("unsigned", {}, str(2**64-1)), ("unsigned", {"n": 2**64-1}, str(2**64-1)),
               ("unsigned", {"n": "invalid"}, "NULL"), ("double", {"n": 1.0000000000000002}, "1.0000000000000002"),
               ("double", {"n": "invalid"}, "-1.25")] if mysql else []) + (
-             [("text", {"n": "é"}, "é"), ("text", {"n": True}, "true"), ("text", {"n": None}, "NULL"),
+             [("text", {"n": "é"}, "é"), ("text", {"n": True}, "t"), ("text", {"n": None}, "NULL"),
               ("text", {"n": "x" * 69000}, "x" * 69000), ("text-default", {}, "missing's"),
               ("text-default", {"n": [1]}, "bad"), ("text-default", {"n": None}, "NULL")])
     for case, doc, expected in cases:
@@ -636,6 +647,39 @@ def verify(client, family, directory, env=None):
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
 
 
+def constructed_wire_expected():
+    texts = ["", "é", "Ａ", "🙂", "a ", "  ", "ab  ", "ab c", "x/y", 'q"e', "a\tb", "a\\b"]
+    cases = [(label + str(i), value, width) for label, width in (("text", 2), ("long", 16))
+             for i, value in enumerate(texts)]
+    cases += [("text-bytes" + str(i), value, None) for i, value in enumerate(texts[:9])]
+    cases += [("integer", -12, 2), ("integer-bytes", -(1 << 63), None), ("true", True, 4),
+              ("false", False, 4), ("boolean-bytes", False, None), ("null", None, 3)]
+    for label, value, width in cases:
+        for operation in ("value", "query", "conditional", "wrapped"):
+            if operation == "value":
+                result = (value if value is None or isinstance(value, str) else
+                          ("t" if value else "f") if isinstance(value, bool) else str(value))
+            else:
+                result = json.dumps([value] if operation == "wrapped" else value, ensure_ascii=False)
+            if result is not None and width is not None:
+                result = None if len(result.rstrip(" ")) > width else result[:width]
+            yield label, operation, value, width, result
+
+
+def verify_constructed_wire(client, directory, prefix, env):
+    cases = list(constructed_wire_expected())
+    queries = [(directory / (prefix + "-wire-" + label + "-" + op + ".sql")).read_text()
+               for label, op, value, width, expected in cases]
+    control = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                             input="SET SESSION sql_mode='NO_BACKSLASH_ESCAPES';\n"+";\n".join(queries)+";\n",
+                             text=True, capture_output=True, env=env, check=True)
+    observed = control.stdout.splitlines()
+    assert len(observed) == len(cases), (len(observed), len(cases))
+    for actual, (label, operation, _, _, expected) in zip(observed, cases):
+        assert actual == ("NULL" if expected is None else expected.encode().hex().upper()), (prefix,label,operation,actual,expected)
+    return len(cases)
+
+
 def verify_column_filters(client, directory, prefix, env):
     # Each expected array was selected by PostgreSQL 18.7 JSON_QUERY over these same rows.
     documents = [
@@ -687,7 +731,7 @@ def verify_object_members(execute, client, family, env):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (
             ("{}", "missing", "missing"),
-            (source, expected_number, expected_number),
+            (source, "12345678901234567890123", expected_number),
             ("null", on_non_object, on_non_object),
             ('{"n":null}', "NULL", "null"),
             ('{"n":[3]}', "invalid", "[3]"),

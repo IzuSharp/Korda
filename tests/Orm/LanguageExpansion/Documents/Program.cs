@@ -135,6 +135,7 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
         {
             case ParameterNode p when documentParameter is not null: documentParameter(p); Write("?"); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue number }: text.Append(number.Value); break;
+            case LiteralNode { Value: TypedLiteral.BooleanValue boolean }: Write(boolean.Value ? "TRUE" : "FALSE"); break;
             case LiteralNode { Value: TypedLiteral.DoubleValue number }: text.Append(number.Value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); break;
             case LiteralNode { Value: TypedLiteral.TextValue str }: text.Append("'").Append(str.Value.Replace("'", "''")).Append("'"); break;
             case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
