@@ -236,15 +236,12 @@ def verify(client, family, directory, env):
             executed += 1
         if not mysql and shape == "wrapped":
             many = json.dumps([{"n": i} for i in range(2051)], separators=(",", ":"))
-            result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
-                         "INSERT INTO member_source VALUES (400," + literal(many) + ",'$.n'); " +
-                         prepared(selected("id=400")))
-            assert result.returncode == 0 and json.loads(result.stdout) == list(range(2051)), (prefix, result)
-            result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
-                         "INSERT INTO member_source VALUES (400," + literal(many) + ",'$[*].n'); " +
-                         prepared(selected("id=400")))
-            assert result.returncode == 0 and json.loads(result.stdout) == list(range(2051)), (prefix, result)
-            executed += 2
+            for selector, ordered in (("$.n", range(2051)), ("$[*].n", range(2051)), ("$[1 to last-1].n", range(1, 2050))):
+                result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
+                             "INSERT INTO member_source VALUES (400," + literal(many) + "," + literal(selector) + "); " +
+                             prepared(selected("id=400")))
+                assert result.returncode == 0 and json.loads(result.stdout) == list(ordered), (prefix, selector, result)
+                executed += 1
     for capture_path in (False, True):
         shape = "path" if capture_path else "document"
         query = (directory / f"{prefix}-row-with-{shape}.sql").read_text()

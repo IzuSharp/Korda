@@ -145,7 +145,8 @@ def verify(client, family, directory, env=None):
         if int(limit.stdout.strip()) == 65536:
             executed += verify_maria_column_wrapper_packet(client, directory, env)
             executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True)
-            executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True, path="$.n[*].k")
+            for selector in ("$.n[*].k", "$.n[0 to last].k"):
+                executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True, path=selector)
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
                "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "
