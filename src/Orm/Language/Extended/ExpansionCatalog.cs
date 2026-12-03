@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "ba75d62023fc86b41859e3f5fd5a1570f4e55676338876be385e5913f52453d8";
+    internal const string Hash = "5dfe5e6dcbee0a67aec55e5568fb5949cf5145987021751432668a84ed77956c";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17232,6 +17232,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.constructed-scalar.boolean", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.json-table-path.required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.root-ascii-member", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-subscripts.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
@@ -25021,6 +25023,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.constructed-scalar.boolean", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.json-table-path.required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.root-ascii-member", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-subscripts.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,

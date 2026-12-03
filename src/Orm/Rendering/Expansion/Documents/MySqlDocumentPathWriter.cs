@@ -6,14 +6,21 @@ namespace Korda.Orm;
 // explicit outcomes, JSON_TABLE retains the empty/error distinction instead of dropping it.
 internal static class MySqlDocumentPathWriter
 {
+    // SQL NULL reaches the ordinary result reader even for a required CLR result.
+    // Keep the original node in the query tree and use the same wire spelling
+    // for the required and nullable forms of these two built-in result types.
+    internal static SqlTypeDescriptor WireType(SqlTypeDescriptor type) =>
+        type == SqlTypes.Text.Descriptor ? SqlTypes.NullableText.Descriptor :
+        type == Sql.JsonType.Descriptor ? Sql.NullableJsonType.Descriptor : type;
+
     internal static bool CheckedOrigin(SqlNode value) => value is JsonConstructionNode node &&
         node.Operation is FunctionId.JsonQuery or FunctionId.JsonValue &&
         (node.Returning is not null || node.Wrapper != JsonWrapper.Default || node.OnEmpty.Policy != DocumentOnOutcome.Default || node.OnError.Policy != DocumentOnOutcome.Default) &&
-        (node.ResultType == Sql.NullableJsonType.Descriptor || node.ResultType == SqlTypes.NullableText.Descriptor);
+        (WireType(node.ResultType) == Sql.NullableJsonType.Descriptor || WireType(node.ResultType) == SqlTypes.NullableText.Descriptor);
 
     internal static bool TextualJson(SqlNode value) => value is JsonConstructionNode
         { Operation: FunctionId.JsonQuery, Arguments: [ParameterNode or LiteralNode, var path] } query &&
-        CheckedOrigin(query) && (query.Returning ?? query.ResultType) == Sql.NullableJsonType.Descriptor &&
+        CheckedOrigin(query) && WireType(query.Returning ?? query.ResultType) == Sql.NullableJsonType.Descriptor &&
         (path is ParameterNode || path is LiteralNode { Value: TypedLiteral.TextValue literal } &&
          MySqlJsonMemberChain.Parse(literal.Value)?.Steps.Any(step => step is MySqlJsonMemberChain.ItemMethod) != true);
 
@@ -28,6 +35,16 @@ internal static class MySqlDocumentPathWriter
         if (node.Arguments is [_, LiteralNode { Value: TypedLiteral.TextValue selector }] &&
             selector.Value.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
+        if (node.Returning is { } required && WireType(required) != required)
+        {
+            var profile = writer.Profile;
+            var capabilities = writer is RenderContext context ? context.Capabilities :
+                profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+            if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-path.required-text-or-json",
+                    "document.json-table-path.required-result", ExpansionPhase.Dialect))
+                throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
+            node = node with { Returning = WireType(required), ResultType = WireType(required) };
+        }
         MySqlJsonOutcomePolicy.Validate(node, writer);
         bool query = node.Operation == FunctionId.JsonQuery;
         var type = node.Returning ?? node.ResultType;

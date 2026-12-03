@@ -21987,6 +21987,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.required-text-or-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.required-result",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.root-ascii-member.bound-or-literal.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
