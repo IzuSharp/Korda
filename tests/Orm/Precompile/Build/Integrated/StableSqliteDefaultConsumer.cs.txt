@@ -27,6 +27,16 @@ internal static class StableSqliteDefaultConsumer
             (actual,"unused","actual"), (nullItem,"unused",null), (many,"unused",null) })
             Equal(result, StableSqliteDefaultQueries.SingleValue(session, document, fallback),
                 OrdinaryStableSqliteDefaultQueries.SingleValue(session, document, fallback));
+        foreach (var (token, expected) in new[] {
+            ("true", "t"), ("false", "f"), ("\"t\"", "t"), ("\"true\"", "true"),
+            ("1.20", "1.20"), ("1.2300e-5", "0.000012300"), ("-0.00e1", "0.0"),
+            ("1.2e4", "12000"), ("1e-9", "0.000000001"),
+            ("9007199254740993123456789", "9007199254740993123456789") })
+        {
+            var source = Sql.Json("{\"n\":" + token + "}");
+            Equal(expected, StableSqliteDefaultQueries.SingleValue(session, source, "unused"),
+                OrdinaryStableSqliteDefaultQueries.SingleValue(session, source, "unused"));
+        }
         foreach (var (source, pattern, expected) in new (JsonText?, string, string?)[] {
             (missing, "a%", "matched"), (missing, "b%", "other"), (actual, "b%", "actual"),
             (many, "a%", null), (nullItem, "a%", null), (null, "a%", null) })
