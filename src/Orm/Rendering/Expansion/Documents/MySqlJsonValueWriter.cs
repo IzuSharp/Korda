@@ -35,7 +35,12 @@ internal static class MySqlJsonValueWriter
 
         if (MySqlJsonMemberChain.ForInput(document, path.Value) is { } chain)
         {
-            MySqlJsonScalarOutcomeWriter.Write(node, document, "$", result, bounded, writer, chain);
+            // Tagging changes a JSON number's internal type until extraction.
+            // Type methods and predicates must see their native input kinds.
+            var rawNumber = document is (ParameterNode or LiteralNode) && type is not null &&
+                chain.Steps.All(step => step is not (MySqlJsonMemberChain.Filter or MySqlJsonMemberChain.ItemMethod))
+                ? JsonNumberTarget.ForReturnType(type) : null;
+            MySqlJsonScalarOutcomeWriter.Write(node, document, "$", result, bounded, writer, chain, rawNumber);
             return;
         }
         if (document is (ParameterNode or LiteralNode) && type is not null && JsonNumberTarget.ForReturnType(type) is { } numberTarget &&

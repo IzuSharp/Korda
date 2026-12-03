@@ -22124,6 +22124,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.fixed-path.exact-number",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.serialized-number",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.member-chain.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [

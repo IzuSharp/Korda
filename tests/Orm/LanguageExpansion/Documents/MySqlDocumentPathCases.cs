@@ -17,6 +17,7 @@ internal static class MySqlDocumentPathCases
                 caps.Require("document.json-value", "json-value.singular-path.correlated-default").ReasonId != "document.json-table-path.default-scope")
                 throw new Exception("Missing JSON path representation or effect-specific capability.");
             MySqlOutcomeRuleCases.Run(profile);
+            JsonQueryNumberCases.Write(directory, profile);
             MySqlConstructedWireCases.Write(directory, family, profile);
             MySqlJsonCharacterCases.Write(directory, family, profile);
             MySqlJsonQueryCharacterCases.Write(directory, family, profile);
@@ -472,7 +473,12 @@ internal static class MySqlDocumentPathCases
             Emit("sequence-nested", Sql.JsonArray(carried));
             Emit("sequence-error", arrayQuery.WithoutWrapper().ErrorOnError());
             Reject(Sql.JsonQuery(input, Sql.Literal("$[*].unknown()", SqlTypes.Text)).WithConditionalWrapper(), "document.json-table-path.path-cardinality");
-            Reject(query.Returning(SqlTypes.NullableInt32), "document.json-table-path.returning");
+            Emit("numeric-query-int32", query.Returning(SqlTypes.NullableInt32));
+            Reject(Sql.JsonQuery(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+                "document.json-table-path.path-parameter");
+            Reject(Sql.JsonQuery(input, Sql.Literal("$.n.unknown()")).Returning(SqlTypes.NullableInt32),
+                "document.json-table-path.path-cardinality");
+            Reject(query.Returning(SqlTypes.NullableDecimal), "document.json-table-path.returning");
             var scalar = Sql.JsonValue(input, path);
             Emit("scalar", scalar.NullOnEmpty().NullOnError());
             Emit("scalar-error", scalar.ErrorOnError());

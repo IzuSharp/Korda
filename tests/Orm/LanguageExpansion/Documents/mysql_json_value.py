@@ -172,6 +172,19 @@ def verify(client, directory, env=None):
         ("double-bound", b'{"n":', "3141 (22032)"),
     ])
 
+    cases.extend([
+        ("chain-member-decimal", b'{"inner":{"amount":18446744073709551615}}', "18446744073709551615.0000"),
+        ("chain-member-decimal", b'{"inner":[{"amount":1234567890123456789012.56785}],"unused":1e309}', "1234567890123456789012.5679"),
+        ("chain-member-float", b'{"inner":{"amount":1e309}}', "-7.25"),
+        ("chain-member-float", {"inner": {"amount": "~17"}}, "-7.25"),
+        ("chain-index-decimal", b'{"items":[{"amount":-1234567890123456789012.56785}]}', "-1234567890123456789012.5679"),
+        ("chain-index-float", b'{"items":[{"amount":7},{"amount":1e309}]}', "7"),
+        ("chain-index-float", {"items": []}, "-7.25"),
+        ("chain-all-decimal", {"items": [{"amount": 7}, {"amount": 7}]}, "-7.2500"),
+        ("chain-all-decimal", {"items": []}, "-5.5000"),
+        ("chain-all-decimal", {"items": [{"amount": None}]}, "NULL"),
+    ])
+
     values_by_type = temporal | integers | decimals | floating
 
     def parameters(label):
