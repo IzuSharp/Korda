@@ -44,8 +44,8 @@ internal static class MySqlJsonScalarOutcomeWriter
         if (wideTemporal is not null)
             writer.Write(", JSON_VALUE(" + extracted + ".v, '$' RETURNING " + wideTemporal + " NULL ON EMPTY NULL ON ERROR) AS full_value");
         writer.Write(" FROM ");
-        if (chain is not null) chain.WriteScalarInput(document, writer);
-        else if (numberInput is { } numeric) MySqlJsonNumberInput.Write(document, path, literal, numeric, writer);
+        if (numberInput is { } numeric) MySqlJsonNumberInput.Write(document, path, literal, numeric, chain, writer);
+        else if (chain is not null) chain.WriteScalarInput(document, writer);
         else
         {
             writer.Write("JSON_TABLE(CAST(");

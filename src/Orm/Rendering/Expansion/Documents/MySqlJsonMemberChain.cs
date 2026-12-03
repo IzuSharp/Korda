@@ -107,11 +107,11 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
 
     // A non-scalar JSON item enters the existing checked numeric conversion's ON ERROR
     // arm. A missing item and a present JSON null keep their distinct presence flags.
-    internal void WriteScalarInput(SqlNode document, ISqlWriter writer)
+    internal void WriteScalarInput(SqlNode document, ISqlWriter writer, bool keepNumberText = false)
     {
         writer.Write("(SELECT CASE WHEN matched.present=0 THEN 0 ELSE 1 END AS present, " +
             "CASE WHEN matched.present IN (0,1) THEN matched.v ELSE JSON_ARRAY() END AS v FROM ");
-        Write(document, false, writer);
+        Write(document, false, writer, keepNumberText);
         writer.Write(" AS matched)");
     }
 
@@ -133,7 +133,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
         writer.Write("d AS (SELECT doc ");
-        string? firstMember = Steps[0] is Member first ? MySqlJsonObjectInput.Name(first.Selection.Name) : null;
+        string? firstMember = Steps.FirstOrDefault() is Member first ? MySqlJsonObjectInput.Name(first.Selection.Name) : null;
         MySqlJsonScalarText.StartTable(document, writer, keepNumberText, firstMember);
         writer.Write(", '$' COLUMNS(doc JSON PATH '$')) AS source)," +
             "s0 AS (SELECT 1 AS pos,doc AS v,0 AS bad FROM d)");
