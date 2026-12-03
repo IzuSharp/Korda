@@ -99,6 +99,8 @@ def changing_range_cases():
         ("[3,2,1]", "$[last-2147483647 to 0]", "3", [3]),
         ("[3,2,1]", "$[1 to 2147483647]", "invalid", [2, 1]),
         ("[3,2,1]", "$[-2 to +0]", "3", [3]),
+        ("[3,2,1]", "$[0 to+1]", "invalid", [3, 2]),
+        ("[3,2,1]", "$[last to- 0]", "missing", None),
         ("[3,2,1]", "$[2 to 0]", "missing", None),
         ("[3,2,1]", "strict $[2 to 0]", "invalid", None),
         ("[3,2,1]", "strict $[-1 to 0]", "invalid", None),
@@ -175,7 +177,7 @@ def verify(client, family, directory, env):
     cases.extend(changing_range_cases())
     invalid = ["$.items[**]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
                "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a", r'$."\u0000"', r'$."\ud800"',
-               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"', "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,0]", "$[0 to]", "$[last to last+1]", "$[0too1]"]
+               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"', "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,0]", "$[0 to]", "$[last to last+1]", "$[0too1]", "$[1to-2]", "$[0 to2]"]
     def literal(value):
         return "NULL" if value is None else "CONVERT(0x" + value.encode().hex() + " USING utf8mb4)"
 

@@ -42,7 +42,7 @@ internal static class SqlJsonSubscripts
         if (!ReadBound(ref source, out _)) return false;
         var separator = TrimStart(source);
         if (separator.Length == source.Length || !separator.StartsWith("to", StringComparison.OrdinalIgnoreCase) ||
-            separator.Length < 4 || separator[2] is not (' ' or '\t' or '\r' or '\n')) return false;
+            separator.Length < 4 || separator[2] is not (' ' or '\t' or '\r' or '\n' or '+' or '-')) return false;
         source = separator[2..];
         return ReadBound(ref source, out _) && TrimStart(source).IsEmpty;
     }
