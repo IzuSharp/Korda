@@ -3,7 +3,7 @@ namespace Korda.Orm;
 internal static class MySqlJsonScalarOutcomeWriter
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, string store, JsonNumberTarget? bounded, ISqlWriter writer,
-        MySqlJsonMemberChain? chain = null)
+        MySqlJsonMemberChain? chain = null, JsonNumberTarget? numberInput = null)
     {
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported);
         string extracted = prefix + "s", converted = prefix + "j";
@@ -45,6 +45,7 @@ internal static class MySqlJsonScalarOutcomeWriter
             writer.Write(", JSON_VALUE(" + extracted + ".v, '$' RETURNING " + wideTemporal + " NULL ON EMPTY NULL ON ERROR) AS full_value");
         writer.Write(" FROM ");
         if (chain is not null) chain.WriteScalarInput(document, writer);
+        else if (numberInput is { } numeric) MySqlJsonNumberInput.Write(document, path, literal, numeric, writer);
         else
         {
             writer.Write("JSON_TABLE(CAST(");

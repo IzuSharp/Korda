@@ -72,7 +72,7 @@ def verify(client, directory, env=None):
         ("double", {"n": "-1e-99999999999999"}, "-0"),
         ("double", {"n": "5e-324"}, "5e-324"), ("double", {"n": "1_5"}, "-7.25"),
         ("double", {}, "-1.5"), ("double", None, "NULL"), ("double", {"n": None}, "NULL"),
-        ("double", b'{"n":1e309}', "3141 (22032)"),
+        ("double", b'{"n":1e309}', "-7.25"),
         ("double-null", {"n": str(upper)}, "NULL"), ("double-error", {"n": str(upper)}, "1690 (22003)"),
         ("double-error", {}, "3966 (22035)"), ("double-multiple", [], "3966 (22035)"),
         ("double-multiple", ["2", "3"], "3967 (22034)"), ("double-multiple", ["2"], "2"),
@@ -158,6 +158,20 @@ def verify(client, directory, env=None):
                   ("single-bound", {"n": "1.401298464324817e-45"}, "1.401298464324817e-45"),
                   ("single-bound", {"n": "-1e-999999999999999"}, "-0")])
 
+    # Raw JSON digits and a JSON string with the same characters have different
+    # integer conversion rules. An unrelated large exponent must not prevent a hit.
+    cases.extend([
+        ("ordinary", b'{"n":1.5}', "2"), ("ordinary", {"n": "1.5"}, "NULL"),
+        ("uint64-bound", b'{"n":18446744073709551615}', "18446744073709551615"),
+        ("dec28", b'{"n":18446744073709551615}', "18446744073709551615.0000"),
+        ("dec28-bound", b'{"n":1234567890123456789012.56785}', "1234567890123456789012.5679"),
+        ("dec28-bound", b'{"n":-1234567890123456789012.56785}', "-1234567890123456789012.5679"),
+        ("dec5-bound", b'{"n":1e-999}', "0.00"),
+        ("double-bound", b'{"n":1e309}', "-7.25"), ("double-null", b'{"n":1e309}', "NULL"),
+        ("double-bound", b'{"other":1e309,"n":7}', "7"), ("double-bound", {"n": "~1e309"}, "-7.25"),
+        ("double-bound", b'{"n":', "3141 (22032)"),
+    ])
+
     values_by_type = temporal | integers | decimals | floating
 
     def parameters(label):
@@ -211,11 +225,16 @@ def verify(client, directory, env=None):
 
     assert prepared("SELECT CAST((" + single + ") AS SIGNED)", {"n": 16777217}) == "16777216"
     # Resolve the input against an enclosing relation even if its alias matches the writer's local alias.
-    correlated = "SELECT (" + single.replace("CAST(? AS JSON)", "CAST(j.doc AS JSON)", 1) + ") FROM (SELECT CAST(? AS JSON) AS doc) AS j"
+    def outer_number(sql, reference):
+        source = "CONVERT(? USING utf8mb4)"
+        assert sql.count(source) == 1
+        return sql.replace(source, f"CONVERT({reference} USING utf8mb4)")
+
+    correlated = "SELECT (" + outer_number(single, "j.doc") + ") FROM (SELECT CAST(? AS JSON) AS doc) AS j"
     assert prepared(correlated, {"n": 3.5}) == "3.5"
     wide = (directory / "mysql-json-value-double.sql").read_text()
     for alias, column in (("d", "doc"), ("j", "v"), ("s", "sig")):
-        parent = f"SELECT (" + wide.replace("CAST(? AS JSON)", f"CAST(`{alias}`.`{column}` AS JSON)", 1) + f") FROM (SELECT CAST(? AS JSON) AS `{column}`) AS `{alias}`"
+        parent = f"SELECT (" + outer_number(wide, f"`{alias}`.`{column}`") + f") FROM (SELECT CAST(? AS JSON) AS `{column}`) AS `{alias}`"
         value = prepared(parent, {"n": str(upper)})
         assert value == "-7.25", (alias, column, value)
     # ALLOW_INVALID_DATES is compatible with the pinned profile. A literal calendar error
@@ -231,6 +250,11 @@ def verify(client, directory, env=None):
         temporal_sql = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         correlated = "SELECT (" + temporal_sql.replace("CAST(? AS JSON)", "CAST(j.v AS JSON)", 1) + ") FROM (SELECT CAST(? AS JSON) AS v) AS j"
         assert prepared(correlated, {"n": token}) == expected
+    # MySQL binary JSON rejects this syntactically valid number before reading $.n.
+    # The Korda text-input conversion above assigns the requested ON ERROR outcome.
+    native_doc = subprocess.run([*client, "--batch", "-e", """SELECT CAST('{"n":1e309}' AS JSON)"""],
+                                text=True, capture_output=True, env=env)
+    assert native_doc.returncode and "3141 (22032)" in native_doc.stderr, native_doc.stderr
     # MySQL's native FLOAT conversion silently substitutes zero at this boundary.
     native = "SELECT JSON_VALUE(CAST(? AS JSON), '$.n' RETURNING FLOAT DEFAULT '7.25' ON ERROR)"
     assert prepared(native, {"n": 1e39}) == "0"

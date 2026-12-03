@@ -58,7 +58,7 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
             _ => null
         };
 
-    internal static JsonNumberTarget? ForMariaDb(SqlTypeDescriptor type)
+    internal static JsonNumberTarget? ForReturnType(SqlTypeDescriptor type)
     {
         if (type == SqlTypes.NullableFloat64.Descriptor) return new("DOUBLE", "-1.7976931348623157e308", "1.7976931348623157e308");
         if (type == SqlTypes.NullableFloat32.Descriptor) return new("DOUBLE", "-" + MaximumSingle, MaximumSingle);

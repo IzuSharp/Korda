@@ -38,6 +38,12 @@ internal static class MySqlJsonValueWriter
             MySqlJsonScalarOutcomeWriter.Write(node, document, "$", result, bounded, writer, chain);
             return;
         }
+        if (document is (ParameterNode or LiteralNode) && type is not null && JsonNumberTarget.ForReturnType(type) is { } numberTarget &&
+            SingleTargetJsonPath.Normalize(path.Value, DatabaseFamily.MySql) is { } numericPath)
+        {
+            MySqlJsonScalarOutcomeWriter.Write(node, document, numericPath, result, bounded, writer, numberInput: numberTarget);
+            return;
+        }
         bool temporal = result is "DATE" or "TIME(6)" or "DATETIME(6)";
         if (MySqlJsonTemporal.WiderTemporal(result) is not null ||
             node.OnEmpty.DefaultValue is ParameterNode or ColumnNode || node.OnError.DefaultValue is ParameterNode or ColumnNode)
