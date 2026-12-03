@@ -77,20 +77,63 @@ def installed_catalog(run, build_receipt):
 
 def check_sites(run, catalog, receipt):
     manifest = run / "manifest.json"
-    coverage = {s["logicalPath"]: s["sourceChecksum"] for s in read(manifest)["sourceCoverage"]}
+    data = read(manifest)
+    coverage = {s["logicalPath"]: s["sourceChecksum"] for s in data["sourceCoverage"]}
     # The CLR method for a staged Value default differs from the direct Query
     # convenience method even though their emitted operation IDs are identical.
     with TemporaryDirectory() as tmp:
         expected = Path(tmp)
         policies.write(expected)
         for name in ("CompiledPathPolicies.cs", "OriginalPathPolicies.cs", "PathPolicyCases.cs",
-                     "Program.cs", "PathPolicyChecks.cs", "CompiledColumnPath.cs", "OriginalColumnPath.cs"):
+                     "Program.cs", "PathPolicyChecks.cs", "CompiledColumnPath.cs", "OriginalColumnPath.cs",
+                     "CompiledStagedDefaults.cs", "OriginalStagedDefaults.cs"):
             source = run / "consumer" / name
             if digest(source) != coverage.get(name) or source.read_bytes() != (expected / name).read_bytes():
                 raise ValueError(f"Consumer fixture and manifest disagree at {name}")
     measured = policies.check_manifest(manifest, run / "consumer/CompiledPathPolicies.cs", catalog / "profiles")
     if measured != (receipt["compiled"], receipt["templates"], receipt["off"]):
         raise ValueError("The manifest and consumer receipt disagree on the emitted sites.")
+
+    # The main 189 calls all capture the document. Their successful templates
+    # cannot establish that the separate stored and mixed sites compiled.
+    control = next(s for s in data["sites"] if s["source"]["logicalPath"] == "CompiledPathPolicies.cs")
+    profiles = {(c["profileIdentity"], c["provenance"]) for c in control["candidates"]}
+    return {key: extra_sites(data["sites"], run / "consumer", profiles, name)
+            for key, name in (("storedSites", "ColumnPath"), ("stagedSites", "StagedDefaults"))}
+
+
+def extra_sites(sites, consumer, profiles, suffix):
+    totals = {"compiled": 0, "templates": 0, "off": 0}
+    for original in (False, True):
+        name = ("Original" if original else "Compiled") + suffix + ".cs"
+        terminals = {}
+        method = None
+        for i, code in enumerate((consumer / name).read_text().splitlines(), 1):
+            if "internal static string?" in code:
+                method = code.split("internal static string? ", 1)[1].split("(", 1)[0]
+            if "Sql.Select(" in code:
+                if suffix == "StagedDefaults":
+                    terminals[i] = {"OnEmpty": "document.default-on-empty", "OnError": "document.default-on-error"}[method]
+                else:
+                    terminals[i] = "document.null-on-error"
+        selected = [s for s in sites if s["source"]["logicalPath"] == name]
+        if not terminals or len(selected) != len(terminals) or {s["source"]["startLine"] for s in selected} != terminals.keys():
+            raise ValueError(f"Missing or duplicate terminal in {name}")
+        for site in selected:
+            if original:
+                if site["classification"] != "RuntimeExplicit" or site["templates"]:
+                    raise ValueError(f"{name} must use the explicit runtime path.")
+                totals["off"] += 1
+                continue
+            actual = {(c["profileIdentity"], c["provenance"]) for c in site["candidates"] if c["rejectionReason"] is None}
+            identities = {t["profileIdentity"] for t in site["templates"]}
+            if (site["classification"] != "Compiled" or actual != profiles or len(site["candidates"]) != len(profiles) or
+                    identities != {identity for identity, _ in profiles} or len(site["templates"]) != len(identities) or
+                    not {"document.json-value", "document.returning", terminals[site["source"]["startLine"]]} <= set(site["bindingIds"])):
+                raise ValueError(f"Incomplete bindings or profile templates in {name}")
+            totals["compiled"] += 1
+            totals["templates"] += len(identities)
+    return totals
 
 
 def engine_results(run):
@@ -110,7 +153,9 @@ def engine_results(run):
         versions = {"PostgreSql": "18", "Sqlite": "3.45", "MySql": "8.4", "MariaDb": "11.8"}
         complete = re.compile(re.escape(family + " " + versions[family]) +
                               r"(?:[.\-][^ ]+)? dynamic=False JSON path policies verified")
-        if dispatch != expected or not any(complete.fullmatch(line) for line in lines):
+        if (dispatch != expected or f"stored-path\t{family}\tverified" not in lines or
+                f"staged-defaults\t{family}\tverified" not in lines or
+                not any(complete.fullmatch(line) for line in lines)):
             raise ValueError(f"Incomplete {family} Native AOT run or unexpected dispatch counts.")
         actual, _ = policies.outcomes(log)
         _, differences, _ = policies.check_database(pg, log, family)
@@ -125,14 +170,14 @@ def engine_results(run):
 
 def audit(run, build_receipt):
     catalog, receipt = installed_catalog(run, build_receipt)
-    check_sites(run, catalog, receipt)
+    extras = check_sites(run, catalog, receipt)
     results = engine_results(run)
     exact = {family for family, (_, differences) in results.items() if not differences}
     if exact != set(receipt["verified"]):
         raise ValueError("The four physical comparisons disagree with the verified engine list.")
     rows = declarations(catalog, results)
     return {"candidate": receipt["commit"], "sha256": receipt["sha256"], "compiled": receipt["compiled"],
-            "templates": receipt["templates"], "off": receipt["off"], "declarations": rows}
+            "templates": receipt["templates"], "off": receipt["off"], **extras, "declarations": rows}
 
 
 def declarations(catalog, results):

@@ -82,9 +82,53 @@ internal static partial class PathPolicyChecks
         foreach (var (group, count) in counts)
             Console.WriteLine($"dispatch{group}\t{record}\t{count.Hits}\t{count.Misses}");
         VerifyChangingPath(session, family);
+        VerifyStagedDefaults(session, family);
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             PreparePath(db, family);
         VerifyColumnPath(db, session, family);
+    }
+
+    private delegate string? StagedDefault(Func<JsonText?> document, Func<string> path, Func<string?> fallback, Func<OrmSession> session);
+
+    private static void VerifyStagedDefaults(OrmSession session, DatabaseFamily family)
+    {
+        foreach (var (onEmpty, read) in new (bool, StagedDefault)[] {
+            (true, CompiledStagedDefaults.OnEmpty), (true, OriginalStagedDefaults.OnEmpty),
+            (false, CompiledStagedDefaults.OnError), (false, OriginalStagedDefaults.OnError) })
+        {
+            foreach (var (input, expected) in new (string?, string?)[] {
+                ("""{"v":"hit"}""", "hit"), ("""{"v":null}""", null), (null, null),
+                ("{}", onEmpty ? "fallback" : null), ("""{"v":[1,2]}""", onEmpty ? null : "fallback") })
+            {
+                var trace = new List<string>();
+                string? actual = read(() => { trace.Add("doc"); return input is null ? null : JsonText.Parse(input); },
+                    () => { trace.Add("path"); return "$.v"; }, () => { trace.Add("fallback"); return "fallback"; },
+                    () => { trace.Add("session"); return session; });
+                if (actual != expected || !trace.SequenceEqual(["doc", "path", "fallback", "session"]))
+                    throw new InvalidDataException($"Staged DEFAULT returned {actual} after {string.Join(",", trace)} on {family}.");
+            }
+
+            // A present item makes the SQL fallback unnecessary. Its C# argument
+            // still evaluates before the terminal's session getter.
+            string[] order = ["doc", "path", "fallback", "session"];
+            for (int i = 0; i < order.Length; i++)
+            {
+                var trace = new List<string>();
+                T Visit<T>(string name, T result)
+                {
+                    trace.Add(name);
+                    return name == order[i] ? throw new FormatException(name) : result;
+                }
+                try
+                {
+                    read(() => Visit("doc", JsonText.Parse("""{"v":"hit"}""")), () => Visit("path", "$.v"),
+                        () => Visit("fallback", "unused"), () => Visit("session", session));
+                    throw new InvalidDataException("A staged DEFAULT swallowed a capture exception.");
+                }
+                catch (FormatException ex) when (ex.Message == order[i] && trace.SequenceEqual(order.Take(i + 1))) { }
+            }
+        }
+        Console.WriteLine($"staged-defaults\t{family}\tverified");
     }
 
     private static void VerifyColumnPath(DbConnection db, OrmSession session, DatabaseFamily family)
