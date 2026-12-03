@@ -48,14 +48,15 @@ internal static partial class MariaJsonColumnMembers
             id + "overflow WHERE " + present + ">1))");
     }
 
-    internal static void WriteFold(string id, string budget, bool perDocument, ISqlWriter writer)
+    internal static void WriteFold(string id, string budget, bool perDocument, ISqlWriter writer, bool retainSelector = false)
     {
         const string needed = "SUM(needed)+COUNT(*)-1";
         for (int level = 1; level <= 30; level++)
         {
             string next = id + level.ToString(CultureInfo.InvariantCulture);
             string previous = id + (level - 1).ToString(CultureInfo.InvariantCulture);
-            writer.Write("," + next + " AS (SELECT " + (perDocument ? "id,MAX(original) AS original," : "") + "pos DIV 2 AS pos," + needed +
+            writer.Write("," + next + " AS (SELECT " + (perDocument ? "id,MAX(original) AS original," : "") +
+                (retainSelector ? "MAX(selector) AS selector," : "") + "pos DIV 2 AS pos," + needed +
                 " AS needed,CASE WHEN COUNT(raw)=COUNT(*) AND " + needed + "<=" + budget +
                 " THEN CONCAT_WS(',',MAX(CASE WHEN MOD(pos,2)=0 THEN raw END)," +
                 "MAX(CASE WHEN MOD(pos,2)=1 THEN raw END)) END AS raw FROM " +

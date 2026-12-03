@@ -14,6 +14,8 @@ def verify(client, family, directory, env=None):
     if int(limit.stdout.strip()) == 4096:
         return verify_packet(client, family, directory, env)
     executed = verify_column_filters(client, directory, prefix, env)
+    from mysql_stored_paths import verify as verify_stored
+    executed += verify_stored(client, family, directory, env)
 
     # Rebind a single prepared statement to different paths. Its JSON_TABLE
     # declarations remain constant even as member names, indices and mode change.
@@ -115,6 +117,7 @@ def verify(client, family, directory, env=None):
         executed += verify_maria_column_wrappers(client, directory, env)
         if int(limit.stdout.strip()) == 65536:
             executed += verify_maria_column_wrapper_packet(client, directory, env)
+            executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True)
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
                "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "
@@ -920,11 +923,12 @@ def verify_maria_column_wrappers(client, directory, env):
     assert json.loads(array) == [1] * 2050 + [2]
     return 4
 
-def verify_maria_column_wrapper_packet(client, directory, env):
+def verify_maria_column_wrapper_packet(client, directory, env, stored_path=False):
     # Run on the isolated 64 KiB packet profile. The stored source documents are
     # larger than the connection packet, including when their selected values fit.
     packet = 65536
-    selection = (directory / "MariaDb-column-chain-wrapped.sql").read_text()
+    name = "row-path-wrapped" if stored_path else "wrapped"
+    selection = (directory / f"MariaDb-column-chain-{name}.sql").read_text()
     order = " ORDER BY `j`.`id` ASC"
     assert selection.endswith(order)
     with tempfile.TemporaryDirectory() as temp:
@@ -933,9 +937,10 @@ def verify_maria_column_wrapper_packet(client, directory, env):
             for delta in (-1, 0, 1):
                 stream.write(f'{delta}\t{{"n":[{{"k":"' + "x" * (packet - 7 + delta) + '"},{"k":7}]}\n')
         file = str(data).replace("'", "''")
-        setup = ("SET group_concat_max_len=4; CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT); "
+        selector = ",selector VARCHAR(255) DEFAULT '$.n.k'" if stored_path else ""
+        setup = (f"SET group_concat_max_len=4; CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT{selector}); "
                  f"LOAD DATA LOCAL INFILE '{file}' INTO TABLE member_source FIELDS TERMINATED BY 0x09 "
-                 "ESCAPED BY '' LINES TERMINATED BY 0x0A; ")
+                 "ESCAPED BY '' LINES TERMINATED BY 0x0A (id,payload); ")
         def execute(sql):
             return subprocess.run([*client, "--local-infile=1", "--database=mysql", "--batch", "--skip-column-names"],
                                   input=setup + sql, env=env, text=True, capture_output=True)
