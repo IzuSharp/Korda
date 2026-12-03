@@ -25,7 +25,7 @@ def verify(client, family, directory, env=None):
         fixture = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
                    """INSERT INTO member_source VALUES(1,'[{"n":{"k":1}},{"n":{"k":3}}]'),"""
                    """(2,'{"n":{"k":8}}'),(3,'{}'),(4,NULL); """)
-        run = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        run = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                              input=fixture + selection, text=True, capture_output=True, env=env)
         assert run.returncode == 0 and run.stdout.splitlines() == expected, (shape, run)
         executed += 1
@@ -34,7 +34,7 @@ def verify(client, family, directory, env=None):
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
                "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "
                "SELECT v FROM d) FROM member_source AS j")
-        run = subprocess.run([*client, "--database=mysql", "--batch"], input=sql, text=True, capture_output=True, env=env)
+        run = subprocess.run([*client, "--batch"], input=sql, text=True, capture_output=True, env=env)
         assert run.returncode != 0 and "1054" in run.stderr and "j.payload" in run.stderr, run
         executed += 1
 
