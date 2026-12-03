@@ -22041,6 +22041,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.scalar.uuid",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.uuid",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.strict-root-ascii-member.bound-or-literal.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [

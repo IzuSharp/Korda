@@ -100,7 +100,7 @@ internal static class MySqlJsonScalarText
         else writer.Visit(document, 0);
     }
 
-    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false, int? characterWidth = null)
+    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false, int? characterWidth = null, bool uuidResult = false)
     {
         string value = "JSON_UNQUOTE(" + item + ")";
         const string numericJson = "v.kind IN ('INTEGER','DOUBLE','DECIMAL','UNSIGNED INTEGER')";
@@ -110,7 +110,8 @@ internal static class MySqlJsonScalarText
         string text = encoded ? "IF(RIGHT(v.raw,1)='~',LEFT(v.raw,CHAR_LENGTH(v.raw)-1),v.raw)" : "v.raw";
         string coefficient = "TRIM(LEADING '0' FROM REPLACE(m.mantissa,'.',''))";
         string sign = "IF(LEFT(" + number + ",1)='-',-1,1)";
-        if (booleanResult)
+        if (uuidResult) writer.Write("(SELECT " + MySqlJsonUuid.Canonical);
+        else if (booleanResult)
         {
             // Numeric text is scale sensitive: 1e0 is true, while 1.0 selects ON ERROR.
             // Resolve zero and one from the digits without expanding a large exponent.
@@ -148,7 +149,8 @@ internal static class MySqlJsonScalarText
             }
             writer.Write(" ELSE " + text);
         }
-        writer.Write(" END FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +
+        if (!uuidResult) writer.Write(" END");
+        writer.Write(" FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +
             "'$' COLUMNS(raw LONGTEXT PATH '$[0]',kind VARCHAR(32) PATH '$[1]')) AS v " +
             "CROSS JOIN JSON_TABLE(JSON_ARRAY(IF(" + numeric + ",LOWER(" + number + "),'0'))," +
             "'$' COLUMNS(n LONGTEXT PATH '$[0]')) AS input " +
@@ -159,6 +161,8 @@ internal static class MySqlJsonScalarText
             "CROSS JOIN JSON_TABLE(JSON_ARRAY(" + coefficient + ",IF(LOCATE('.',m.mantissa)=0,0,CHAR_LENGTH(m.mantissa)-LOCATE('.',m.mantissa)))," +
             "'$' COLUMNS(digits LONGTEXT PATH '$[0]',fraction BIGINT PATH '$[1]')) AS c " +
             "CROSS JOIN JSON_TABLE(JSON_ARRAY(CAST(CHAR_LENGTH(c.digits) AS SIGNED)+m.exp10-c.fraction,GREATEST(c.fraction-m.exp10,0))," +
-            "'$' COLUMNS(point BIGINT PATH '$[0]',scale_digits BIGINT PATH '$[1]')) AS p)");
+            "'$' COLUMNS(point BIGINT PATH '$[0]',scale_digits BIGINT PATH '$[1]')) AS p");
+        if (uuidResult) MySqlJsonUuid.WriteInput(numeric, text, query, writer);
+        writer.Write(")");
     }
 }

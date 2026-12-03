@@ -31,6 +31,20 @@ internal static class MySqlOutcomeRuleCases
                 error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
             throw new Exception($"An invalid required-result rule executed on {profile.Family}.");
         }
+        var uuidRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-path.scalar.uuid");
+        foreach (var node in new[] { Sql.JsonValue(document, path).Returning(SqlTypes.Uuid).Node,
+                                    Sql.JsonQuery(document, path).Returning(SqlTypes.NullableUuid).Node })
+        {
+            foreach (var wrong in new[] { uuidRule with { Phase = ExpansionPhase.AfterDialect },
+                uuidRule with { LoweringRuleId = "document.json-table-path.boolean" } })
+            {
+                var changed = profile with { Rules = new WrongRule(wrong) };
+                try { _ = new TestWriter(changed, _ => throw new Exception("Rejected UUID rule visited an operand.")).Render(node); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+                throw new Exception("Typed UUID RETURNING accepted an invalid rule.");
+            }
+        }
         var widthCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.bound-or-literal.varchar");
         var capturedText = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText.Length(2));
         foreach (var wrong in new[] { widthCell with { Phase = ExpansionPhase.AfterDialect },
