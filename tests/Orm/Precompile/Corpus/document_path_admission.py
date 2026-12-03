@@ -35,8 +35,9 @@ def installed_catalog(run, build_receipt):
     receipt = read(run / "receipt.json")
     build = read(build_receipt)
     commit = build["commit"]
+    completed = receipt.get("completedEngines", receipt["verified"])
     if (not re.fullmatch("[a-f0-9]{40}", commit) or commit != receipt["commit"] or
-            receipt["sha256"] != build["sha256"] or sorted(receipt["verified"]) != sorted(PROFILES)):
+            receipt["sha256"] != build["sha256"] or sorted(completed) != sorted(PROFILES)):
         raise ValueError("The build and four-engine receipts must identify the same candidate.")
     restored, = (run / "restore/korda.orm").glob("*/*.nupkg")
     config = ET.parse(run / "consumer/NuGet.Config")
@@ -126,6 +127,9 @@ def audit(run, build_receipt):
     catalog, receipt = installed_catalog(run, build_receipt)
     check_sites(run, catalog, receipt)
     results = engine_results(run)
+    exact = {family for family, (_, differences) in results.items() if not differences}
+    if exact != set(receipt["verified"]):
+        raise ValueError("The four physical comparisons disagree with the verified engine list.")
     rows = declarations(catalog, results)
     return {"candidate": receipt["commit"], "sha256": receipt["sha256"], "compiled": receipt["compiled"],
             "templates": receipt["templates"], "off": receipt["off"], "declarations": rows}
