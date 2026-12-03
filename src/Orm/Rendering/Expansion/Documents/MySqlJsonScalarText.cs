@@ -18,7 +18,13 @@ internal static class MySqlJsonScalarText
     internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText)
     {
         if (keepNumberText) writer.Write("REGEXP_REPLACE(REGEXP_REPLACE(CONVERT(");
-        writer.Visit(document, 0);
+        // FormatParameter and DocumentLiteralWriter normally cast the input to native
+        // JSON. Here the marker must receive the original text before that cast.
+        if (keepNumberText && document is ParameterNode p && writer is RenderContext context)
+            writer.Write(context.CollectParameter(p.Slot, -1, p.Type, p.Constraint));
+        else if (keepNumberText && document is LiteralNode literal)
+            writer.Visit(new LiteralNode(literal.Value, SqlTypes.Text.Descriptor), 0);
+        else writer.Visit(document, 0);
         if (keepNumberText) writer.Write(" USING utf8mb4)," + Tokens + "," + Mark + ")," + Keys + "," + Restore + ")");
     }
 
