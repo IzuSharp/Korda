@@ -39,7 +39,7 @@ internal static class SqliteFloatingReturnQueries
             Sql.Literal("$.n")).Returning(SqlTypes.NullableFloat32).NullOnError()).Single(session);
 
     internal static double? NestedDocument(OrmSession session, int pick, JsonText? left, JsonText? right) =>
-        Sql.Select(Sql.JsonQuery(Sql.Coalesce(Sql.Case(Sql.Value(pick), Sql.NullableJsonType)
+        Sql.Select(Sql.JsonQuery(Sql.Coalesce(Sql.Case(Sql.Value(pick))
             .When(Sql.Literal(1), Sql.Value(left)).Else(Sql.Value(right)), Sql.Value(right)), Sql.Literal("$.n"))
             .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
 
