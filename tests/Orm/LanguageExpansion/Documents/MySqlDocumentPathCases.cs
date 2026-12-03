@@ -485,8 +485,6 @@ internal static class MySqlDocumentPathCases
                 File.WriteAllText(Path.Combine(directory, family + "-path-indexed-captured-empty.sql"), "SELECT " + indexedDefault);
                 var unproved = Sql.JsonValue(input, Sql.Literal("$.nested[*].unknown()")).Returning(SqlTypes.NullableText);
                 Reject(unproved.DefaultOnEmpty(Sql.Value(fallback)), "document.json-table-path.path-cardinality");
-                if (family == DatabaseFamily.MariaDb)
-                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float64), "document.maria.json-value.conversion-warning");
             }
             if (family == DatabaseFamily.MariaDb)
             {
@@ -502,7 +500,6 @@ internal static class MySqlDocumentPathCases
                     if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.SequenceEqual(["values.float32.exact"]))
                         throw new Exception("Missing checked MariaDB FLOAT result " + operation);
                 }
-                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float32), "document.maria.json-value.conversion-warning");
                 var wideFloat = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64);
                 Emit("double", wideFloat.DefaultOnEmpty(Sql.Literal((double?)-1.5, SqlTypes.NullableFloat64))
                     .DefaultOnError(Sql.Literal((double?)-7.25, SqlTypes.NullableFloat64)));
@@ -562,7 +559,9 @@ internal static class MySqlDocumentPathCases
                     "document.json-table-path.path-parameter");
                 Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                     "document.json-table-path.path-cardinality");
-                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.maria.json-value.conversion-warning");
+                var domain = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Facets = new(Domain: "rating") });
+                Reject(Sql.JsonValue(input, path).Returning(domain), "document.maria.json-value.conversion-warning");
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Decimal.Precision(29, 2)), "document.maria.json-value.decimal-facets");
 
                 void CheckedScalar<T>(SqlType<T?> type, T missing, T invalid, string group = "integer", string? label = null) where T : struct
                 {

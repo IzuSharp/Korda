@@ -141,8 +141,9 @@ internal static class MySqlJsonValueCases
         Reject(value.DefaultOnError(Sql.Coalesce(longParameter, longParameter)), "document.mysql.json-value.default");
         Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt64).DefaultOnError(longParameter),
             "document.mysql.json-value.path-cardinality");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.mysql.json-value.returning");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "document.mysql.json-value.returning");
+        var domain = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Facets = new(Domain: "rating") });
+        Reject(Sql.JsonValue(input, path).Returning(domain), "document.mysql.json-value.returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Decimal.Precision(29, 2)), "document.mysql.json-value.decimal-facets");
 
         void EmitBound<T>(string name, string category, Field<T> value)
         {

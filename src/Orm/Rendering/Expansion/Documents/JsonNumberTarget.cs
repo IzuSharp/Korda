@@ -6,6 +6,42 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
 {
     internal const string MaximumSingle = "3.4028234663852886e38";
 
+    private static readonly Dictionary<SqlTypeDescriptor, SqlTypeDescriptor> RequiredNumbers = new()
+    {
+        [SqlTypes.Int8.Descriptor] = SqlTypes.NullableInt8.Descriptor,
+        [SqlTypes.UInt8.Descriptor] = SqlTypes.NullableUInt8.Descriptor,
+        [SqlTypes.Int16.Descriptor] = SqlTypes.NullableInt16.Descriptor,
+        [SqlTypes.UInt16.Descriptor] = SqlTypes.NullableUInt16.Descriptor,
+        [SqlTypes.Int32.Descriptor] = SqlTypes.NullableInt32.Descriptor,
+        [SqlTypes.UInt32.Descriptor] = SqlTypes.NullableUInt32.Descriptor,
+        [SqlTypes.Int64.Descriptor] = SqlTypes.NullableInt64.Descriptor,
+        [SqlTypes.UInt64.Descriptor] = SqlTypes.NullableUInt64.Descriptor,
+        [SqlTypes.Float32.Descriptor] = SqlTypes.NullableFloat32.Descriptor,
+        [SqlTypes.Float64.Descriptor] = SqlTypes.NullableFloat64.Descriptor
+    };
+
+    // The JSON extraction and its exceptional outcomes can return SQL NULL.
+    // Only the physical expression uses the nullable form. The requested logical
+    // type stays on the original projection and its ordinary or compiled reader.
+    internal static JsonConstructionNode RequiredWire(JsonConstructionNode node, ISqlWriter writer)
+    {
+        if (node.Returning is not { Nullability: SqlNullability.NonNull } required) return node;
+        if (!RequiredNumbers.TryGetValue(required, out var optional))
+        {
+            if (required.Id.Value != "decimal" ||
+                required != (SqlTypes.Decimal.Descriptor with { Facets = required.Facets })) return node;
+            optional = SqlTypes.NullableDecimal.Descriptor with { Facets = required.Facets };
+            if (FacetedDecimal(optional) is null) return node;
+        }
+        var profile = writer.Profile;
+        var capabilities = writer is RenderContext context ? context.Capabilities :
+            profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-value.required-number",
+                "document.mysql-family.required-number", ExpansionPhase.Dialect))
+            throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
+        return node with { Returning = optional, ResultType = optional };
+    }
+
     internal string? WideDecimal => Store.StartsWith("DECIMAL(", StringComparison.Ordinal)
         ? FormattableString.Invariant($"DECIMAL(65,{Scale})") : null;
 

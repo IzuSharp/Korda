@@ -73,6 +73,8 @@ internal static class JsonFunctionWriter
             return;
         }
         if (pg && options && PostgresJsonPathDefaults.TryWrite(node, writer)) return;
+        if (options && op == FunctionId.JsonValue && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            node = JsonNumberTarget.RequiredWire(node, writer);
         var pathResult = MySqlDocumentPathWriter.WireType(node.Returning ?? node.ResultType);
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
             op is FunctionId.JsonValue or FunctionId.JsonQuery && MySqlJsonScalarWire.TryWrite(node, writer)) return;
