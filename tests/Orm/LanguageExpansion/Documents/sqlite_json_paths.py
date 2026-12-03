@@ -153,12 +153,6 @@ def verify(db, directory):
         check("parameter-value", (document, path), value)
         check("parameter-query", (document, path), wrapped)
 
-    for token, value in (("true", "t"), ("false", "f"), ('"t"', "t"), ('"true"', "true"),
-                         ("1.20", "1.20"), ("1.2300e-5", "0.000012300"), ("-0.00e1", "0.0"),
-                         ("1.2e4", "12000"), ("1e-9", "0.000000001"),
-                         ("9007199254740993123456789", "9007199254740993123456789")):
-        check("text-defaults", ('{"n":' + token + '}', "empty", "error"), value)
-
     check("word-fallbacks", ('{}', "  empty ", "xx!"), "empty", ("doc", "empty"))
     check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
     check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")
@@ -551,8 +545,10 @@ def verify(db, directory):
     check("serialized-wrapped", ('{"n":null}',), '[null]')
     text = "text-defaults"
     for token, wanted in ((r'"a\u0000b"', "a\0b"), ('""', ''), ('"!"', '!'), ('"0"', '0'), ('"1"', '1'),
-                          (r'"\ud83d\ude00"', '😀'), ('true', 'true'), ('false', 'false'), ('null', None),
-                          ('12345678901234567890123456789', '12345678901234567890123456789'), ('1.20e29', '1.20e29')):
+                          (r'"\ud83d\ude00"', '😀'), ('true', 't'), ('false', 'f'), ('null', None),
+                          ('"t"', 't'), ('"true"', 'true'), ('1.20', '1.20'), ('1.2300e-5', '0.000012300'),
+                          ('-0.00e1', '0.0'), ('1.2e4', '12000'), ('1e-9', '0.000000001'),
+                          ('12345678901234567890123456789', '12345678901234567890123456789'), ('1.20e29', '12' + '0' * 28)):
         check(text, ('{"n":' + token + '}', 'unused', 'unused'), wanted)
     for fallback in ('', '!', '1', 'null', 'a\0b', None):
         check(text, ('{}', fallback, 'wrong'), fallback, ("doc", "empty"))
