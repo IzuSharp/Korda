@@ -61,9 +61,22 @@ def verify(client, directory, family, env):
                 cases.append((name, path, doc, result, len(statements)))
         statements.append("DEALLOCATE PREPARE q;")
 
+    # Both engines must fail when the recursion budget cannot serialize the
+    # selected value. MariaDB reports only a warning for unchecked recursion.
+    depth = "cte_max_recursion_depth" if family == "MySql" else "max_recursive_iterations"
+    sql = (directory / f"{family}-varchar-query-80-without-fixed-null.sql").read_text()
+    statements.extend(["SET @stmt=" + arg(sql) + "; PREPARE q FROM @stmt;",
+                       f"SET SESSION {depth}=2; SET @doc='{{\"s\":[[[[1]]]]}}';",
+                       "EXECUTE q USING @doc;"])
+    depth_line = len(statements)
+    statements.extend([f"SET SESSION {depth}=DEFAULT;", "DEALLOCATE PREPARE q;"])
     run = subprocess.run([*client, "--force", "--batch", "--skip-column-names"], input="\n".join(statements),
                          env=env, text=True, capture_output=True)
     errors = [value for value in run.stderr.splitlines() if value.startswith("ERROR ")]
+    depth_error = "3636" if family == "MySql" else "1242"
+    depth_errors = [value for value in errors if value.startswith(f"ERROR {depth_error} ") and f"at line {depth_line}:" in value]
+    assert len(depth_errors) == 1, (family, depth_line, errors[-2:])
+    errors.remove(depth_errors[0])
     output = iter(run.stdout.splitlines())
     for i, (name, path, doc, expected, line) in enumerate(cases):
         assert next(output) == f"#{i}", (name, path, doc, run.stderr[:500])

@@ -43,7 +43,11 @@ internal static class MySqlJsonQueryCharacter
             // MariaDB preserves the written order and duplicate names. Select the
             // last equal key first, then order surviving siblings as PostgreSQL does.
             writer.Write(",tree(id,parent,n,name,flag,raw) AS (SELECT seed.ord,seed.absent,0,NULLIF(seed.txt,seed.txt)," + rootFlag + "," + rootValue + " " +
-                "FROM selected s" + seed + "UNION ALL " +
+                // MariaDB otherwise silently truncates the traversal and returns a
+                // balanced but incomplete JSON value with only warning 1931.
+                "FROM selected s" + seed + "WHERE CASE WHEN s.raw IS NULL OR LEFT(s.raw,1)='@' THEN TRUE " +
+                "WHEN JSON_DEPTH(s.raw)<=@@max_recursive_iterations THEN TRUE ELSE " +
+                "(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS depth_limit WHERE s.raw IS NOT NULL) END UNION ALL " +
                 "SELECT CONCAT(t.id,UNHEX(LPAD(HEX(e.n),8,'0'))),t.id,e.n," +
                 "CASE WHEN JSON_TYPE(t.raw)='OBJECT' THEN JSON_UNQUOTE(JSON_EXTRACT(e.raw,'$[0]')) END,0," +
                 "COALESCE(CASE WHEN JSON_TYPE(t.raw)='OBJECT' THEN JSON_EXTRACT(e.raw,'$[1]') ELSE e.raw END,'null') " +
