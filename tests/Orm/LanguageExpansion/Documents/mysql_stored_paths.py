@@ -26,8 +26,20 @@ def wildcard_cases():
     ]
 
 
-def type_cases():
+def item_method_cases():
     return [
+        (None, "$.size()", None, None),
+        ("null", "lax $.size()", "1", [1]),
+        ("null", "strict $.size()", "invalid", None),
+        ("[]", "strict $.SiZe( )", "0", [0]),
+        ('[3,{"v":4}]', "$.size()", "2", [2]),
+        ('{"size()":[3]}', '$."size()".size()', "1", [1]),
+        ('"~27"', "$.size().type()", "number", ["number"]),
+        ("[]", "$.type().size()", "1", [1]),
+        ("[]", "strict $.size().size()", "invalid", None),
+        ("[]", "$[*].size()", "missing", None),
+        ('[[],[1,2],{},null]', "$[*].size()", "invalid", [0, 2, 1, 1]),
+        ('[[],[1,2],{},null]', "strict $[*].size()", "invalid", None),
         ("null", "$.type()", "null", ["null"]),
         (None, "$.type()", None, None),
         ("12345678901234567890123", "$.TyPe()", "number", ["number"]),
@@ -54,7 +66,7 @@ def verify_postgres(psql):
             return "NULL"
         return "convert_from(decode('" + value.encode().hex() + "','hex'),'UTF8')"
 
-    cases = wildcard_cases() + type_cases()
+    cases = wildcard_cases() + item_method_cases()
     source = ",".join(f"({i},{text(doc)}::json,{text(selector)}::jsonpath)"
                       for i, (doc, selector, _, _) in enumerate(cases))
     query = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
@@ -105,7 +117,7 @@ def verify(client, family, directory, env):
         (r'{"a.b":[{"q\"r":{"🚀":7}}]}', r'strict $."a.b"[0]."q\"r".🚀', "7", [7]),
     ]
     cases.extend(wildcard_cases())
-    cases.extend(type_cases())
+    cases.extend(item_method_cases())
     invalid = ["$.items[**]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
                "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a", r'$."\u0000"', r'$."\ud800"',
                r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"']

@@ -17,7 +17,18 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             return TypeResult(item, false);
         }
 
-        internal static string TypeResult(string item, bool encoded)
+        internal static string BoundResult(string item, string argument, string strict, bool encoded)
+        {
+            // PostgreSQL treats scalars as singleton arrays in lax mode. A strict
+            // size() error must survive the walk until the receiver applies ON ERROR.
+            string count = "CASE WHEN JSON_TYPE(" + item + ")='ARRAY' THEN JSON_LENGTH(" + item +
+                ") WHEN NOT " + strict + " THEN 1 END";
+            string number = encoded ? "JSON_QUOTE(CONCAT('~'," + count + "))" : count;
+            return "CASE WHEN LOCATE('size',LOWER(" + argument + "))>0 THEN " + number +
+                " ELSE " + TypeResult(item, encoded) + " END";
+        }
+
+        private static string TypeResult(string item, bool encoded)
         {
             // A captured MySQL document tags its numeric lexemes and strings before extraction.
             // Return the method's text result using the same internal representation.
