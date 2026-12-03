@@ -19,9 +19,8 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
 
     internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
-        SqlNode? value = JsonConstructedItem.Select(document, steps);
-        if (value is not (ParameterNode or LiteralNode) || SqlSemanticBuilder.RelationalFieldType(value) is not { } type)
-            return false;
+        if (SqliteJsonFixedInput.Select(document, steps) is not { } value ||
+            SqlSemanticBuilder.RelationalFieldType(value) is not { } type) return false;
         return Kind switch
         {
             "date" => type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor,

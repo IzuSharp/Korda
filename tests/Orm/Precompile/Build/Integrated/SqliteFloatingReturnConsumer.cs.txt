@@ -1,0 +1,26 @@
+#nullable enable
+using Korda.Orm.Execution;
+
+internal static class SqliteFloatingReturnConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        static void Equal(double? expected, double? compiled, double? ordinary)
+        {
+            long? Bits(double? value) => value is double number ? BitConverter.DoubleToInt64Bits(number) : null;
+            if (Bits(expected) != Bits(compiled) || Bits(expected) != Bits(ordinary))
+                throw new InvalidDataException($"Expected SQLite Float64 bits {Bits(expected)}, got {Bits(compiled)} / {Bits(ordinary)}.");
+        }
+        Equal(0.5, SqliteFloatingReturnQueries.Half(session), OrdinarySqliteFloatingReturnQueries.Half(session));
+        foreach (double? fallback in new double?[] { null, 0d, -0.0, 1d, 1.0000000000000002 })
+            Equal(fallback, SqliteFloatingReturnQueries.Missing(session, fallback), OrdinarySqliteFloatingReturnQueries.Missing(session, fallback));
+        foreach (long? number in new long?[] { null,0,1,-1,9007199254740993L,long.MinValue,long.MaxValue })
+        foreach (double? fallback in new double?[] { null,0d,-0.0,1d,-0.25,1.0000000000000002,double.NegativeInfinity,double.PositiveInfinity })
+        {
+            double? expected = number.HasValue ? (double)number.Value : fallback;
+            Equal(number.HasValue ? (double)number.Value : null, SqliteFloatingReturnQueries.Value(session, number, fallback), OrdinarySqliteFloatingReturnQueries.Value(session, number, fallback));
+            Equal(expected, SqliteFloatingReturnQueries.Query(session, number, fallback), OrdinarySqliteFloatingReturnQueries.Query(session, number, fallback));
+            Equal(fallback, SqliteFloatingReturnQueries.Wrapped(session, number, fallback), OrdinarySqliteFloatingReturnQueries.Wrapped(session, number, fallback));
+        }
+    }
+}

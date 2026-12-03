@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace Korda.Orm;
 
-internal static class JsonConstructedItem
+internal static class SqliteJsonFixedInput
 {
     internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
@@ -20,11 +20,11 @@ internal static class JsonConstructedItem
                 _ => null
             };
         }
-        return value;
+        return value is ParameterNode or LiteralNode ? value : null;
     }
 
-    // Unselected siblings are evaluated when the engine constructs the document.
-    // Prove the result type only for trees made entirely of fixed inputs.
+    // An unselected sibling still runs while SQLite builds the document. Only
+    // skip the per-row evaluation check for a tree made entirely of fixed inputs.
     private static bool FixedDocument(SqlNode node) => node switch
     {
         LiteralNode or ParameterNode => true,
@@ -66,4 +66,5 @@ internal static class JsonConstructedItem
         int index = fromEnd ? length - offset : offset;
         return index >= 0 && index < length ? constructor.Arguments[index] : null;
     }
+
 }

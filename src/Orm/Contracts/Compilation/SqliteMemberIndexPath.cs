@@ -1,4 +1,7 @@
+using System.Buffers;
 using System.Globalization;
+using System.Text;
+using System.Text.Json;
 
 namespace Korda.Orm;
 
@@ -23,8 +26,11 @@ internal static class SqliteMemberIndexPath
         {
             if (text[i++] == '.')
             {
-                if (i == text.Length || !(char.IsAsciiLetter(text[i]) || text[i] == '_')) return false;
-                do { i++; } while (i < text.Length && (char.IsAsciiLetterOrDigit(text[i]) || text[i] == '_'));
+                if (i < text.Length && text[i] == '"')
+                {
+                    if (!ReadQuoted(text, ref i)) return false;
+                }
+                else if (!ReadName(text, ref i)) return false;
                 continue;
             }
             if (text[i - 1] != '[') return false;
@@ -36,5 +42,53 @@ internal static class SqliteMemberIndexPath
                 !int.TryParse(index, NumberStyles.None, CultureInfo.InvariantCulture, out _)) return false;
         }
         return true;
+    }
+
+    internal static bool ReadName(ReadOnlySpan<char> path, ref int position)
+    {
+        int start = position;
+        while (position < path.Length)
+        {
+            char c = path[position];
+            if (char.IsAscii(c))
+            {
+                if (!(char.IsAsciiLetter(c) || c == '_' || (position > start && char.IsAsciiDigit(c)))) break;
+                position++;
+            }
+            else
+            {
+                if (Rune.DecodeFromUtf16(path[position..], out _, out int width) != OperationStatus.Done) return false;
+                position += width;
+            }
+        }
+        return position > start;
+    }
+
+    private static bool ReadQuoted(ReadOnlySpan<char> path, ref int position)
+    {
+        int start = position++;
+        while (position < path.Length)
+        {
+            char c = path[position++];
+            if (c == '\\')
+            {
+                if (position == path.Length) return false;
+                position++;
+            }
+            else if (c == '"')
+            {
+                try
+                {
+                    using var member = JsonDocument.Parse(path[start..position].ToString());
+                    _ = member.RootElement.GetString();
+                    return true;
+                }
+                catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException)
+                {
+                    return false;
+                }
+            }
+        }
+        return false;
     }
 }

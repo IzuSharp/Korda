@@ -15,7 +15,7 @@ internal static class MySqlJsonScalarWire
             node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
-            JsonConstructedItem.Select(document, steps) is not { } item ||
+            SqliteJsonFixedInput.Select(document, steps) is not { } item ||
             SqlSemanticBuilder.RelationalFieldType(item) is not { } source)
             return false;
         bool text = source.Id.Value == "text";

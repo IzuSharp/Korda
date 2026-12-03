@@ -20,7 +20,21 @@ def verify(directory):
             sql = "SELECT " + expression + " FROM path_rows ORDER BY id"
             want = ["[1]","[2]"] if case.name.endswith("-wrapper.sql") else ["1","2"]
             assert [value for value, in db.execute(sql)] == want, case.name
-            for path in ("$[","$[]","$[00]","$.0","$[2147483648]","$.a!","strictX $","$.*","$.items[*]","$[0] ? (@ > 0)"):
+            selected = "[9]" if case.name.endswith("-wrapper.sql") else "9"
+            for name in ('', 'a.b', 'a[0]', 'a"b', 'a\\b', '\U0001f43e', 'a\0b'):
+                # A single quoted path step can contain path separators. The last
+                # duplicate member wins for both escaped and literal spellings.
+                spelled = json.dumps(name, ensure_ascii=False)
+                escaped = json.dumps(name, ensure_ascii=True)
+                document = '{"items":[{' + spelled + ':4,' + escaped + ':9}]}'
+                for key in (spelled, escaped):
+                    db.execute("UPDATE path_rows SET doc=?,p=? WHERE id=1", (document, '$.items[0].' + key))
+                    assert [v for v, in db.execute(sql)] == [selected, want[1]], (case, name, key)
+            name = "\u00e9\U0001f43e"
+            db.execute("UPDATE path_rows SET doc=?,p=? WHERE id=1", (json.dumps({name: 9}), "$." + name))
+            assert [v for v, in db.execute(sql)] == [selected, want[1]], (case, name)
+            for path in ("$[","$[]","$[00]","$.0","$[2147483648]","$.a!","strictX $","$.*","$.items[*]","$[0] ? (@ > 0)",
+                         '$."unterminated', r'$."\uD800"', r'$."\uDC00"', r'$."\uD800\uD801"', r'$."\q"', '$."a"stray'):
                 for value in (doc,None):
                     db.execute("UPDATE path_rows SET p=?, doc=? WHERE id=1",(path,value))
                     try:
@@ -68,6 +82,9 @@ def verify_oracle(directory, run):
     paths = [None, "$", "$.items", "$.items[0]", "$.items[1]", "$.items[0].v",
              "$.items[1].v", "$.items[0].v[1]", "$[0].items[0]", "$[2147483647]",
              "strict$.items[0]", "strict $.items[0].v", "lax$.items[0].v", "strict $.missing", " $.items[0] "]
+    docs += ['{"items":[{"display.name":1,"display.name":2}]}', json.dumps({"\u00e9\U0001f43e": 42})]
+    paths += ['$.items[0]."display.name"', r'$.items[0]."display\u002ename"', '$.\u00e9\U0001f43e',
+              r'$."\u00e9\ud83d\udc3e"']
     rows = [(i,doc,path,"17","19") for i,(doc,path) in enumerate((d,p) for d in docs for p in paths)]
     def parsed(value):
         return None if value is None else ("json", json.loads(value))
