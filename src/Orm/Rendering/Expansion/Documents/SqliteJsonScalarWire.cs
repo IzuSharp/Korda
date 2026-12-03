@@ -24,9 +24,9 @@ internal static class SqliteJsonScalarWire
 
     internal static void WriteQuery(string item, int? width, bool binary, ISqlWriter writer)
     {
-        writer.Write("(WITH RECURSIVE scalar(value) AS MATERIALIZED (SELECT ");
-        SqliteJsonQueryText.Write(item, writer);
-        writer.Write(")");
+        writer.Write("(WITH RECURSIVE ");
+        SqliteJsonQueryText.WriteTree(item, writer);
+        writer.Write(", scalar(value) AS MATERIALIZED (" + SqliteJsonQueryText.SelectText + ")");
         WriteResult(width, binary, writer);
     }
 
