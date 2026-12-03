@@ -2,6 +2,7 @@
 from decimal import Decimal
 import json
 import sqlite3
+import struct
 
 
 def verify(directory, run):
@@ -12,6 +13,27 @@ def verify(directory, run):
               '"1.2"', '"NaN"', "null", "true", "[]", "{}"]
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+        filtered_docs = ['{"n":' + w + '}' for w in ["12.50", "-0.01", "9007199254740993", "null", '"NaN"',
+            '"12.50"', "true", "[]", "[null,2.50]", "[1,2]", "{}", "1.000000059604644775390625000000001"]] + ["{}", None]
+        for label, path in (("strict", 'strict $.n ? (@.type() == "number")'),
+                            ("lax", '$.n ? (!(@.type() != "number")) ? (exists (@))')):
+            for target, pg_type in (("decimal", "numeric"), ("float32", "real"), ("float64", "double precision")):
+                db.execute("DELETE FROM decimal_inputs")
+                db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, "3", "-7") for doc in filtered_docs])
+                sql = (directory / f"sqlite-json-number-filter-{label}-{target}.sql").read_text()
+                ins = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(filtered_docs))
+                expression = f"JSON_VALUE(d::json,'{path}' RETURNING {pg_type} DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)"
+                output = f"({expression})::text" if target == "decimal" else f"encode(float{4 if target == 'float32' else 8}send({expression}),'hex')"
+                reference = json.loads(run(f"SELECT json_agg({output} ORDER BY i) FROM (VALUES {ins}) v(i,d)"))
+                for doc, (value,), wanted in zip(filtered_docs, db.execute(sql + " ORDER BY rowid"), reference, strict=True):
+                    if wanted is None:
+                        assert value is None, (label, target, doc, value)
+                    elif target == "decimal":
+                        assert Decimal(value) == Decimal(wanted), (label, doc, value, wanted)
+                    else:
+                        assert isinstance(value, float), (label, target, doc, value)
+                        assert struct.pack(">f" if target == "float32" else ">d", value).hex() == wanted, (label, target, doc, value, wanted)
+        db.execute("DELETE FROM decimal_inputs")
         unbounded = (directory / "sqlite-json-decimal-unbounded.sql").read_text()
         integer_scale = (directory / "sqlite-json-decimal-default-scale.sql").read_text()
         extra = ["79228162514264337593543950335", "79228162514264337593543950335.0", "79228162514264337593543950336",

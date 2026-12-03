@@ -2,10 +2,19 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonFloatingResult
 {
-    // Each of these path methods produces a JSON number or signals an outcome.
-    // A string such as "NaN" cannot become an SQL floating result through it.
-    internal static bool EndsInNumber(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps) =>
-        steps is [.., { Kind: 's' or 'a' or 'f' or 'c' or 'i' or 'l' }];
+    // A numeric item method and a positive type filter can only retain numbers.
+    // Further filters may discard those items. A new selector or method can
+    // change their type, so a proof before that operation no longer applies.
+    internal static bool EndsInNumber(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    {
+        for (int i = steps.Count - 1; i >= 0; i--)
+        {
+            var step = steps[i];
+            if (step.Kind is 's' or 'a' or 'f' or 'c' or 'i' or 'l' || step is { Kind: '=', Path: "number" }) return true;
+            if (!SqliteJsonFilter.IsFilter(step)) return false;
+        }
+        return false;
+    }
 
     internal static bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
