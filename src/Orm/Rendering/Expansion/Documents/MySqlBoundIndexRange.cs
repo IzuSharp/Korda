@@ -23,6 +23,20 @@ internal static class MySqlBoundIndexRange
         "CONCAT(w.ord,IF(rb.is_list=1,UNHEX(LPAD(HEX(li.n),8,'0')),''),IF(" +
         expand + ",UNHEX(LPAD(HEX(e.n),8,'0')),''))";
 
+    // A CHAR cast with a binary character set pads the empty seed on MariaDB.
+    // A typed JSON_TABLE column supplies an empty variable-length binary value.
+    internal const string OrderSeed = """ CROSS JOIN JSON_TABLE('[""]','$[*]' COLUMNS(ord LONGBLOB PATH '$')) AS order_seed """;
+
+    internal static string OrderBy(string rows, bool stored)
+    {
+        // MariaDB filesort may compare only the first max_sort_length bytes of a
+        // BLOB. Break ties beyond this prefix by comparing the complete keys.
+        string sameInput = stored ? "CONVERT(b.original USING binary)=CONVERT(f.original USING binary) AND " +
+            "CONVERT(b.selector USING binary)=CONVERT(f.selector USING binary) AND " : "";
+        return "f.ord,CASE WHEN OCTET_LENGTH(f.ord)>@@max_sort_length THEN (SELECT COUNT(*) FROM " + rows +
+            " AS b WHERE " + sameInput + "LEFT(b.ord,@@max_sort_length)=LEFT(f.ord,@@max_sort_length) AND b.ord<f.ord) ELSE 0 END";
+    }
+
     internal static string Join(string argument, string bracket)
     {
         const string length = "CASE WHEN JSON_TYPE(w.v)='ARRAY' THEN CAST(JSON_LENGTH(w.v) AS SIGNED) ELSE 1 END";

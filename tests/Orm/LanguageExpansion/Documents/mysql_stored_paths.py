@@ -272,6 +272,30 @@ def verify(client, family, directory, env):
                              prepared(selected("id=400")))
                 assert result.returncode == 0 and json.loads(result.stdout) == list(ordered), (prefix, selector, result)
                 executed += 1
+    # Recursive list ordinals can share a longer prefix than MariaDB uses
+    # for sorting a BLOB. Distinct final branches must keep their input order.
+    deep = "$" + "[9,0]" * 310
+    ordinal_cases = [
+        ('{"n":[3,1,2]}', deep + ".n[*]", "wrapped", [3, 1, 2]),
+        ('{"n":[3,1,2]}', deep + "[0,0].n[*]", "wrapped", [3, 1, 2, 3, 1, 2]),
+        ("[1]", "$[" + ",".join(["0"] * 2047) + "]", "value", "invalid"),
+    ]
+    for doc, path, shape, expected in ordinal_cases:
+        for stored in (False, True):
+            suffix = "-column-chain-row-path-" if stored else "-path-bound-"
+            sql = (directory / (prefix + suffix + shape + ".sql")).read_text()
+            script = ("SET SESSION max_sort_length=4,sql_mode='STRICT_TRANS_TABLES'; SET @doc=" + literal(doc) +
+                      ",@path=" + literal(path) + ";")
+            if stored:
+                script += ("CREATE TEMPORARY TABLE member_source(id INT,payload JSON,selector TEXT); "
+                           "INSERT INTO member_source VALUES (1,@doc,@path);")
+            script += "SET @query=" + literal(sql) + "; PREPARE p FROM @query; "
+            script += "EXECUTE p;" if stored else "EXECUTE p USING @doc,@path;"
+            result = subprocess.run(execute, input=script, capture_output=True, text=True, env=env)
+            assert result.returncode == 0, (prefix, shape, stored, result.stderr)
+            observed = json.loads(result.stdout) if shape == "wrapped" else result.stdout.strip()
+            assert observed == expected, (prefix, shape, stored, observed, expected)
+            executed += 1
     for capture_path in (False, True):
         shape = "path" if capture_path else "document"
         query = (directory / f"{prefix}-row-with-{shape}.sql").read_text()
