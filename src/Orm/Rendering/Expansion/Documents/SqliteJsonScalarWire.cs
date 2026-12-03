@@ -19,37 +19,58 @@ internal static class SqliteJsonScalarWire
                  WHEN 'real' THEN coalesce((SELECT value FROM numeric_text),1) ELSE 1 END FROM item_input
              )
             """);
+        writer.Write(CharacterTokens);
         if (width is int length)
         {
             string limit = length.ToString(CultureInfo.InvariantCulture);
-            // SQL varchar(n) accepts excess ASCII spaces and counts Unicode scalars.
-            writer.Write(" SELECT CASE WHEN typeof(value)<>'text' THEN value WHEN length(rtrim(value,' '))>" +
-                limit + " THEN 1 ELSE substr(value,1," + limit + ") END FROM scalar)");
+            // SQLite length() and substr() stop at a decoded NUL. Use complete JSON
+            // character tokens for that input so varchar(n) counts the whole string.
+            writer.Write($$"""
+                 SELECT CASE WHEN typeof(value)<>'text' THEN value WHEN instr(value,char(0))=0 THEN
+                   CASE WHEN length(rtrim(value,' '))>{{limit}} THEN 1 ELSE substr(value,1,{{limit}}) END
+                   WHEN EXISTS(SELECT 1 FROM units WHERE k>{{limit}} AND token<>' ') THEN 1
+                   ELSE (SELECT json_extract('"'||coalesce(group_concat(token,'' ORDER BY k),'')||'"','$')
+                         FROM units WHERE k<={{limit}}) END FROM scalar)
+                """);
             return;
         }
         writer.Write(BinaryInput);
     }
 
-    // A backslash-x prefix consumes hexadecimal pairs, allowing whitespace between
-    // octets. Ordinary bytea input accepts doubled backslashes and three octal digits.
-    // Encode unescaped Unicode scalars explicitly, also in UTF-16 SQLite databases.
+    // json_quote escapes every control character but leaves supplementary Unicode
+    // scalars as characters. Read each escape as one token, including a doubled
+    // backslash followed by the literal letters and digits of an apparent escape.
+    private const string TokenLength = "CASE substr(q,p,1) WHEN char(92) THEN CASE substr(q,p+1,1) WHEN 'u' THEN 6 ELSE 2 END ELSE 1 END";
+    private const string CharacterTokens = $$"""
+        , quoted(q) AS MATERIALIZED (SELECT json_quote(value) FROM scalar WHERE typeof(value)='text'),
+          positions(k,p) AS (
+            SELECT 1,2 UNION ALL SELECT k+1,p+{{TokenLength}} FROM positions,quoted WHERE p<length(q)
+          ), units(k,token) AS MATERIALIZED (
+            SELECT k,substr(q,p,{{TokenLength}}) FROM positions,quoted WHERE p<length(q)
+          )
+        """;
+
+    // The character codes also distinguish U+0000 from a missing lookahead.
     private static readonly string BinaryInput = $$"""
-        , word(value,n,hexadecimal) AS MATERIALIZED (
-          SELECT value,length(value),substr(value,1,2)=char(92)||'x' FROM scalar WHERE typeof(value)='text'
-        ), bytes(i,octets) AS (
-          SELECT CASE WHEN hexadecimal THEN 3 ELSE 1 END,'' FROM word
-          UNION ALL
-          SELECT i+CASE WHEN hexadecimal THEN CASE WHEN instr(char(9,10,13,32),substr(value,i,1))>0 THEN 1 ELSE 2 END
-              WHEN substr(value,i,1)<>char(92) THEN 1 WHEN substr(value,i+1,1)=char(92) THEN 2 ELSE 4 END,
-            CASE WHEN hexadecimal THEN CASE
-              WHEN instr(char(9,10,13,32),substr(value,i,1))>0 THEN ''
-              WHEN length(substr(value,i,2))=2 AND substr(value,i,2) NOT GLOB '*[^0-9a-fA-F]*' THEN substr(value,i,2) END
-            WHEN substr(value,i,1)=char(92) THEN CASE
-              WHEN substr(value,i+1,1)=char(92) THEN '5C'
-              WHEN substr(value,i+1,3) GLOB '[0-3][0-7][0-7]' THEN printf('%02X',64*substr(value,i+1,1)+8*substr(value,i+2,1)+substr(value,i+3,1)) END
-            ELSE {{SerializedJsonWriter.Utf8Hex("unicode(substr(value,i,1))")}} END
-          FROM bytes,word WHERE octets IS NOT NULL AND i<=n
-        )
+        , letters(k,cp) AS MATERIALIZED (
+            SELECT k,coalesce(unicode(json_extract('"'||token||'"','$')),0) FROM units
+          ), mode(hexadecimal) AS MATERIALIZED (
+            SELECT substr(value,1,2)=char(92)||'x' FROM scalar WHERE typeof(value)='text'
+          ), bytes(i,octets) AS (
+            SELECT CASE WHEN hexadecimal THEN 3 ELSE 1 END,'' FROM mode
+            UNION ALL
+            SELECT i+CASE WHEN hexadecimal THEN CASE WHEN s.cp IN (9,10,13,32) THEN 1 ELSE 2 END
+                WHEN s.cp<>92 THEN 1 WHEN a.cp=92 THEN 2 ELSE 4 END,
+              CASE WHEN hexadecimal THEN CASE WHEN s.cp IN (9,10,13,32) THEN ''
+                WHEN char(s.cp) GLOB '[0-9A-Fa-f]' AND char(a.cp) GLOB '[0-9A-Fa-f]' THEN char(s.cp,a.cp) END
+              WHEN s.cp=92 THEN CASE WHEN a.cp=92 THEN '5C'
+                WHEN a.cp BETWEEN 48 AND 51 AND b.cp BETWEEN 48 AND 55 AND c.cp BETWEEN 48 AND 55 THEN
+                  printf('%02X',64*(a.cp-48)+8*(b.cp-48)+c.cp-48) END
+              ELSE {{SerializedJsonWriter.Utf8Hex("s.cp")}} END
+            FROM bytes JOIN letters s ON s.k=i LEFT JOIN letters a ON a.k=i+1
+              LEFT JOIN letters b ON b.k=i+2 LEFT JOIN letters c ON c.k=i+3 CROSS JOIN mode
+            WHERE octets IS NOT NULL
+          )
         SELECT CASE WHEN typeof(value)<>'text' THEN value
           WHEN instr(value,char(92))=0 AND hex(CAST('A' AS BLOB))='41' THEN CAST(value AS BLOB)
           WHEN EXISTS(SELECT 1 FROM bytes WHERE octets IS NULL) THEN 1

@@ -115,6 +115,12 @@ internal static partial class ArrayQueryCases
                 System.Guid? Read(OrmSession session, JsonText? document, System.Guid? alternate) =>
                     Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableUuid)
                         .WithConditionalWrapper().DefaultOnError(Sql.Value(alternate))).Single(session);
+                JsonText? ConstructedValue(OrmSession s, string path) =>
+                    Sql.Select(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(Sql.Literal(7)))),
+                        Sql.Value(path,SqlTypes.Text)).ErrorOnEmpty()).Single(s);
+                JsonText? Getter(OrmSession s, JsonText? doc) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(doc),Sql.Literal("$.n"))
+                        .Default(Sql.JsonGetAttribute(Sql.Value(doc),Sql.Literal("answer"))).OnEmpty()).Single(s);
                 System.Collections.Generic.List<JsonText?> Concat(OrmSession s) {
                     var t = Table.Define(Sql.Name("path_rows"));
                     return Sql.Select(Sql.JsonValue(t.Column("doc",Sql.GetDataType<JsonText?>()),
@@ -135,7 +141,7 @@ internal static partial class ArrayQueryCases
         var sqliteSites = FluentFrontend.Analyze(sqliteCompilation, sqliteTree, sqliteTree.FilePath,
             Convert.ToHexStringLower(sqliteSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
             MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
-        if (sqliteSites.Length != 3) throw new InvalidDataException("Expected the UUID and both computed-path sites.");
+        if (sqliteSites.Length != 5) throw new InvalidDataException("Expected the UUID, constructed input, JSON getter and computed-path sites.");
         foreach (var site in sqliteSites)
         {
             if (site.Plan is null || site.Plan.Variants.Single().Templates.Count != 1 ||
