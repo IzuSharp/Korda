@@ -27,6 +27,30 @@ internal static class StableSqliteDefaultConsumer
             (actual,"unused","actual"), (nullItem,"unused",null), (many,"unused",null) })
             Equal(result, StableSqliteDefaultQueries.SingleValue(session, document, fallback),
                 OrdinaryStableSqliteDefaultQueries.SingleValue(session, document, fallback));
+        foreach (var (source, pattern, expected) in new (JsonText?, string, string?)[] {
+            (missing, "a%", "matched"), (missing, "b%", "other"), (actual, "b%", "actual"),
+            (many, "a%", null), (nullItem, "a%", null), (null, "a%", null) })
+        {
+            string? Run(Func<OrmSession, JsonText?, Func<string>, Func<string>, string?> query)
+            {
+                var calls = new List<string>();
+                var result = query(session, source, () => { calls.Add("value"); return "abc"; },
+                    () => { calls.Add("pattern"); return pattern; });
+                if (!calls.SequenceEqual(["value", "pattern"])) throw new InvalidDataException("Pattern capture order changed.");
+                return result;
+            }
+            Equal(expected, Run(StableSqliteDefaultQueries.PatternOnEmpty), Run(OrdinaryStableSqliteDefaultQueries.PatternOnEmpty));
+        }
+        foreach (var (source, minimum, expected) in new (JsonText?, int, string?)[] {
+            (many, 1, "found"), (many, 6, "none"), (actual, 6, "actual"), (missing, 1, null),
+            (nullItem, 1, null), (null, 1, null) })
+        {
+            int calls = 0;
+            int Capture() { calls++; return minimum; }
+            Equal(expected, StableSqliteDefaultQueries.ExistsOnError(session, source, Capture),
+                OrdinaryStableSqliteDefaultQueries.ExistsOnError(session, source, Capture));
+            if (calls != 2) throw new InvalidDataException("The staged EXISTS operand must be captured once per call.");
+        }
         void Lookup(JsonText? document, int id, string? expected) =>
             Equal(expected, StableSqliteDefaultQueries.KeyLookup(session, document, id),
                 OrdinaryStableSqliteDefaultQueries.KeyLookup(session, document, id));
