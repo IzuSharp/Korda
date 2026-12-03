@@ -16,7 +16,7 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = verify_column_filters(client, directory, prefix, env)
     executed += verify_constructed_wire(client, directory, prefix, env)
-    from mysql_stored_paths import verify as verify_stored, wildcard_cases, type_cases
+    from mysql_stored_paths import verify as verify_stored, wildcard_cases, item_method_cases, relative_index_cases, changing_range_cases
     executed += verify_stored(client, family, directory, env)
 
     # Rebind a single prepared statement to different paths. Its JSON_TABLE
@@ -51,7 +51,9 @@ def verify(client, family, directory, env=None):
             (r'{"λ":4,"\u03bb":7}', r'$."\u03bb"', "7", [7]),
         ])
         cases.extend(wildcard_cases())
-        cases.extend(type_cases())
+        cases.extend(item_method_cases())
+        cases.extend(relative_index_cases())
+        cases.extend(changing_range_cases())
         punctuated_case = next(i for i, row in enumerate(cases) if row[1] == '$."a.b[0]"')
         statement = ["SET NAMES utf8mb4; SET @code=CONVERT(0x" + selection.encode().hex() + " USING utf8mb4); PREPARE q FROM @code;"]
         for document, path, _, _ in cases:
@@ -143,7 +145,8 @@ def verify(client, family, directory, env=None):
         if int(limit.stdout.strip()) == 65536:
             executed += verify_maria_column_wrapper_packet(client, directory, env)
             executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True)
-            executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True, path="$.n[*].k")
+            for selector in ("$.n[*].k", "$.n[0 to last].k"):
+                executed += verify_maria_column_wrapper_packet(client, directory, env, stored_path=True, path=selector)
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
                "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "

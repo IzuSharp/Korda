@@ -26,8 +26,20 @@ def wildcard_cases():
     ]
 
 
-def type_cases():
+def item_method_cases():
     return [
+        (None, "$.size()", None, None),
+        ("null", "lax $.size()", "1", [1]),
+        ("null", "strict $.size()", "invalid", None),
+        ("[]", "strict $.SiZe( )", "0", [0]),
+        ('[3,{"v":4}]', "$.size()", "2", [2]),
+        ('{"size()":[3]}', '$."size()".size()', "1", [1]),
+        ('"~27"', "$.size().type()", "number", ["number"]),
+        ("[]", "$.type().size()", "1", [1]),
+        ("[]", "strict $.size().size()", "invalid", None),
+        ("[]", "$[*].size()", "missing", None),
+        ('[[],[1,2],{},null]', "$[*].size()", "invalid", [0, 2, 1, 1]),
+        ('[[],[1,2],{},null]', "strict $[*].size()", "invalid", None),
         ("null", "$.type()", "null", ["null"]),
         (None, "$.type()", None, None),
         ("12345678901234567890123", "$.TyPe()", "number", ["number"]),
@@ -50,13 +62,68 @@ def type_cases():
     ]
 
 
+def relative_index_cases():
+    return [
+        ("[]", "$[last]", "missing", None),
+        ("[]", "strict $[last]", "invalid", None),
+        ("[null]", "$[last]", None, [None]),
+        ("[1,2,3]", "$[last]", "3", [3]),
+        ("[1,2,3]", "strict $[last-1]", "2", [2]),
+        ("[1,2,3]", "$[ LAST\t-\n2 ]", "1", [1]),
+        ("[1,2,3]", "$[LaSt-2147483647]", "missing", None),
+        ("[1,2,3]", "strict $[last - 3]", "invalid", None),
+        ("3", "lax $[last-0]", "3", [3]),
+        ("3", "$[last-1]", "missing", None),
+        ("3", "strict $[last]", "invalid", None),
+        ("null", "$[last]", None, [None]),
+        ('{"a.b":[{"x":1},{"x":3}]}', '$."a.b"[last].x', "3", [3]),
+        ("[[1,2],[],[3,4]]", "$[*][last]", "invalid", [2, 4]),
+        ("[[1,2],[],[3,4]]", "strict $[*][last-1]", "invalid", None),
+        ("[[1,2],[]]", "$[last].size()", "0", [0]),
+        ("[[1,2],[]]", "$[last-1].size()", "2", [2]),
+        ("[3]", "strict $[last].size()", "invalid", None),
+        ('["x",{}]', "$[last].type()", "object", ["object"]),
+        ('{"last":[null,true]}', '$."last"[last].type()', "boolean", ["boolean"]),
+        ("[2,1,3]", "$.size()[last]", "3", [3]),
+        ("[[],[2,3],[]]", "$[*].size()[last]", "invalid", [0, 2, 0]),
+        ("[[1,3],null,[]]", "strict $[*][last].type()", "invalid", None),
+        (None, "$[last]", None, None),
+    ]
+
+
+def changing_range_cases():
+    return [
+        ("[]", "$[0 to last]", "missing", None),
+        ("[]", "strict $[0 to last]", "invalid", None),
+        ("[null]", "strict $[last to last]", None, [None]),
+        ("[3,2,1]", "$[last - 1 to last]", "invalid", [2, 1]),
+        ("[3,2,1]", "$[LAST\t-\n1 To\r last-1]", "2", [2]),
+        ("[3,2,1]", "$[last-2147483647 to 0]", "3", [3]),
+        ("[3,2,1]", "$[1 to 2147483647]", "invalid", [2, 1]),
+        ("[3,2,1]", "$[-2 to +0]", "3", [3]),
+        ("[3,2,1]", "$[0 to+1]", "invalid", [3, 2]),
+        ("[3,2,1]", "$[last to- 0]", "missing", None),
+        ("[3,2,1]", "$[2 to 0]", "missing", None),
+        ("[3,2,1]", "strict $[2 to 0]", "invalid", None),
+        ("[3,2,1]", "strict $[-1 to 0]", "invalid", None),
+        ("[3,2,1]", "strict $[0 to 3]", "invalid", None),
+        ("3", "$[0 to 2]", "3", [3]),
+        ("3", "strict $[0 to 0]", "invalid", None),
+        ("null", "$[last to last]", None, [None]),
+        ('{"a.b":[{"x":3},{"x":2}]}', '$."a.b"[0 to last].x', "invalid", [3, 2]),
+        ("[[3,2],[],[1]]", "$[*][0 to last]", "invalid", [3, 2, 1]),
+        ("[[3,2],[],[1]]", "strict $[*][0 to last]", "invalid", None),
+        (None, "strict $[0 to last]", None, None),
+    ]
+
+
 def verify_postgres(psql):
     def text(value):
         if value is None:
             return "NULL"
         return "convert_from(decode('" + value.encode().hex() + "','hex'),'UTF8')"
 
-    cases = wildcard_cases() + type_cases()
+    cases = wildcard_cases() + item_method_cases() + relative_index_cases() + changing_range_cases()
     source = ",".join(f"({i},{text(doc)}::json,{text(selector)}::jsonpath)"
                       for i, (doc, selector, _, _) in enumerate(cases))
     query = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
@@ -107,10 +174,12 @@ def verify(client, family, directory, env):
         (r'{"a.b":[{"q\"r":{"🚀":7}}]}', r'strict $."a.b"[0]."q\"r".🚀', "7", [7]),
     ]
     cases.extend(wildcard_cases())
-    cases.extend(type_cases())
+    cases.extend(item_method_cases())
+    cases.extend(relative_index_cases())
+    cases.extend(changing_range_cases())
     invalid = ["$.items[**]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
                "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a", r'$."\u0000"', r'$."\ud800"',
-               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"']
+               r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"', "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,0]", "$[0 to]", "$[last to last+1]", "$[0too1]", "$[1to-2]", "$[0 to2]"]
     def literal(value):
         return "NULL" if value is None else "CONVERT(0x" + value.encode().hex() + " USING utf8mb4)"
 
@@ -171,15 +240,12 @@ def verify(client, family, directory, env):
             executed += 1
         if not mysql and shape == "wrapped":
             many = json.dumps([{"n": i} for i in range(2051)], separators=(",", ":"))
-            result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
-                         "INSERT INTO member_source VALUES (400," + literal(many) + ",'$.n'); " +
-                         prepared(selected("id=400")))
-            assert result.returncode == 0 and json.loads(result.stdout) == list(range(2051)), (prefix, result)
-            result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
-                         "INSERT INTO member_source VALUES (400," + literal(many) + ",'$[*].n'); " +
-                         prepared(selected("id=400")))
-            assert result.returncode == 0 and json.loads(result.stdout) == list(range(2051)), (prefix, result)
-            executed += 2
+            for selector, ordered in (("$.n", range(2051)), ("$[*].n", range(2051)), ("$[1 to last-1].n", range(1, 2050))):
+                result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
+                             "INSERT INTO member_source VALUES (400," + literal(many) + "," + literal(selector) + "); " +
+                             prepared(selected("id=400")))
+                assert result.returncode == 0 and json.loads(result.stdout) == list(ordered), (prefix, selector, result)
+                executed += 1
     for capture_path in (False, True):
         shape = "path" if capture_path else "document"
         query = (directory / f"{prefix}-row-with-{shape}.sql").read_text()

@@ -16,6 +16,19 @@ PATHS = {
     "RootIndex": "$[0]",
     "TerminalSequence": "$.items[*]",
 }
+WILDCARD_INPUTS = (
+    (None, "$[*]"), ("null", "$[*]"), ("[]", "$[*]"), ('["one"]', "$[*]"),
+    ("[3,2]", "$[*]"), ("3", "strict $[*]"), ("[[7],[]]", "strict $[*][*]"),
+    ('[{"n":3},{}]', "strict $[*].n[*]"), ('{"a.b":[{"v":"ok"}]}', '$."a.b"[*].v'),
+    ("[null]", "strict $[*]"),
+)
+RANGE_INPUTS = (
+    (None, "$[0 to last]"), ("null", "$[last to last]"), ("[]", "$[0 to last]"),
+    ('["one"]', "$[0 to last]"), ("[3,2]", "$[0 to last]"), ("3", "strict $[0 to 0]"),
+    ("[3,2,1]", "$[-2 to +0]"), ("[3,2,1]", "strict $[2 to 0]"),
+    ("[[3,2],[],[1]]", "$[*][0 to last]"), ("[null]", "strict $[last to last]"),
+)
+CHANGING_INPUTS = {"-wildcard": WILDCARD_INPUTS, "-range": RANGE_INPUTS}
 RECEIVERS = ("Value", "Query", "WrappedQuery")
 POLICIES = ("NullOnEmpty", "ErrorOnEmpty", "NullOnError", "ErrorOnError", "DefaultOnEmpty", "DefaultOnError", "Returning")
 
@@ -90,7 +103,10 @@ def write(app, paths=PATHS):
     documents = ",\n".join("        " + json.dumps(value) for value in DOCUMENTS)
     (app / "PathPolicyCases.cs").write_text(
         "#nullable enable\ninternal static partial class PathPolicyChecks\n{\n    private static readonly PathCase[] Cases = [\n"
-        + "\n".join(cases) + "\n    ];\n    private static readonly string?[] Documents = [\n" + documents + "\n    ];\n}\n")
+        + "\n".join(cases) + "\n    ];\n    private static readonly string?[] Documents = [\n" + documents + "\n    ];\n"
+        + "".join("    private static readonly (string? Document, string Path)[] " + name + " = [\n"
+                  + "\n".join(f"        ({json.dumps(doc)}, {json.dumps(path)})," for doc, path in samples) + "\n    ];\n"
+                  for name, samples in (("ChangingWildcards", WILDCARD_INPUTS), ("ChangingRanges", RANGE_INPUTS))) + "}\n")
     (app / "Program.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyProgram.cs.txt").read_bytes())
     write_column_path(app, original=True)
     write_column_path(app)
@@ -203,7 +219,8 @@ def outcomes(log, record="policy"):
             assert rows.setdefault(key, value) == value, key
         elif fields[0] == "prepared":
             prepared.add(tuple(fields[1:]))
-    assert len(rows) == len(RECEIVERS) * len(POLICIES) * len(PATHS) * len(DOCUMENTS), log
+    inputs = next((len(samples) for group, samples in CHANGING_INPUTS.items() if record.endswith(group)), len(PATHS) * len(DOCUMENTS))
+    assert len(rows) == len(RECEIVERS) * len(POLICIES) * inputs, log
     return rows, prepared
 
 
@@ -225,8 +242,8 @@ def equivalent_value(actual, expected):
     return actual == expected
 
 
-def check_database(pg, log, family):
-    actual, prepared = outcomes(log)
+def check_database(pg, log, family, group=""):
+    actual, prepared = outcomes(log, "policy" + group)
     errors = {("db/21000/1242", code) for code in ("db/22034", "db/22035", "db/2203F")}
     if family == "MySql":
         errors.update({("db/22035/3665", "db/22035"), ("db/2203F/3666", "db/2203F"), ("db/2203F/3666", "db/22034")})
@@ -235,8 +252,11 @@ def check_database(pg, log, family):
     elif family == "Sqlite":
         errors.update(("db/sqlite/1/malformed-json", code) for code in
                       ("db/22033", "db/22034", "db/22035", "db/22039", "db/2203A", "db/2203F"))
-        replay, _ = outcomes(log, "replay")
+        replay, _ = outcomes(log, "replay" + group)
         assert replay == actual, "Changing the SQLite profile changed the observable results."
+        if group:
+            assert actual.keys() == pg.keys() and set(actual.values()) == {"korda/KORM-DIALECT-001/document.sqlite.json-path.path"}
+            return Counter({"parameter rejection": len(actual)}), [], prepared
     elif family != "PostgreSql":
         raise ValueError(family)
     if family in ("PostgreSql", "Sqlite"):
@@ -258,7 +278,8 @@ def check_database(pg, log, family):
     assert actual.keys() == pg.keys()
     for key, result in actual.items():
         expected = pg[key]
-        if (family in ("MySql", "MariaDb") and key[1:3] == ("ErrorOnError", "StrictMembersAtIndex") and
+        if (family in ("MySql", "MariaDb") and key[1] == "ErrorOnError" and
+              (key[2] == "StrictMembersAtIndex" or group and CHANGING_INPUTS[group][key[3]][1].startswith("strict ")) and
               expected in ("db/22033", "db/22039", "db/2203A") and
               result == ("db/2203F/3666" if family == "MySql" else "db/HY000/4178")):
             # PostgreSQL identifies the invalid subscript, missing array or missing member.
@@ -293,6 +314,7 @@ if __name__ == "__main__":
         assert not equivalent_value('json/[true,{"x":false}]', 'json/[1,{"x":0}]')
         assert not equivalent_value("json/9007199254740992.0", "json/9007199254740993.0")
         pg, _ = outcomes(args.check_logs / "PostgreSql.log", "reference")
+        references = {group: outcomes(args.check_logs / "PostgreSql.log", "reference" + group)[0] for group in CHANGING_INPUTS}
         differences = []
         for family in ("PostgreSql", "Sqlite", "MySql", "MariaDb"):
             counts, different, prepared = check_database(pg, args.check_logs / (family + ".log"), family)
@@ -300,6 +322,12 @@ if __name__ == "__main__":
             for diff in different:
                 print(family, json.dumps(diff))
             differences.extend(different)
+            for group, reference in references.items():
+                counts, different, _ = check_database(reference, args.check_logs / (family + ".log"), family, group)
+                print(family, "changing " + group[1:], dict(counts), "different", len(different))
+                for diff in different:
+                    print(family, group, json.dumps(diff))
+                differences.extend(different)
         if differences:
             raise SystemExit("SQL/JSON results differ from the direct PostgreSQL reference.")
     if not (args.write or args.check_logs or args.manifest):
