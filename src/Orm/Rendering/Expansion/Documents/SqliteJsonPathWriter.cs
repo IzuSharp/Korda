@@ -54,18 +54,18 @@ internal static class SqliteJsonPathWriter
         if (!query && node.Wrapper != JsonWrapper.Default)
             throw Reject("wrapper", "A JSON_VALUE result cannot have an array wrapper.");
 
-        string? emptyRule = PolicyOperation(node.OnEmpty.Policy, "empty");
-        string? errorRule = PolicyOperation(node.OnError.Policy, "error");
+        var emptyRule = PolicyRule(node.OnEmpty.Policy, "empty");
+        var errorRule = PolicyRule(node.OnError.Policy, "error");
         if (emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
             RequireRule(emptyRule);
             RequireRule(errorRule);
 
-            void RequireRule(string? operation)
+            void RequireRule((string Operation, string Rule)? selected)
             {
-                if (operation is not null && !ExpansionLowering.Emulated(capabilities, operation, "default",
-                        "document.sqlite.json1-path-outcome", ExpansionPhase.Dialect))
+                if (selected is { } entry && !ExpansionLowering.Emulated(capabilities, entry.Operation, "default",
+                        entry.Rule, ExpansionPhase.Dialect))
                     throw Reject("profile", "The SQLite profile does not declare the requested SQL/JSON outcome rule.");
             }
         }
@@ -216,10 +216,11 @@ internal static class SqliteJsonPathWriter
         END
         """;
 
-    private static string? PolicyOperation(DocumentOnOutcome policy, string role) => policy switch
+    private static (string Operation, string Rule)? PolicyRule(DocumentOnOutcome policy, string role) => policy switch
     {
-        DocumentOnOutcome.Null => "document.null-on-" + role,
-        DocumentOnOutcome.Error => "document.error-on-" + role,
+        DocumentOnOutcome.Null => ("document.null-on-" + role, "document.sqlite.json1-path-outcome"),
+        DocumentOnOutcome.Error => ("document.error-on-" + role, "document.sqlite.json1-path-outcome"),
+        DocumentOnOutcome.Value => ("document.default-on-" + role, "document.sqlite.json1-lazy-default"),
         _ => null
     };
 
@@ -283,7 +284,11 @@ internal static class SqliteJsonPathWriter
     {
         LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
         AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
-            NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
+            NotNode or JunctionNode or ArithmeticNode or BetweenNode or LikeNode or PredicateNode =>
+            QueryExpressions.Children(node).All(Scalar),
+        // EXISTS has a query-local result even if the subquery yields many rows.
+        // The enclosing CASE evaluates the whole subquery only in its selected arm.
+        ExistsNode => true,
         FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar && call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         ScalarSubqueryNode { Query: SelectNode { From: null or TableNode, Projection.Length: 1,
