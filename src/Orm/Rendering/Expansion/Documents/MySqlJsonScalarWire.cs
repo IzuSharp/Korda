@@ -11,7 +11,7 @@ internal static class MySqlJsonScalarWire
         var type = node.Returning ?? node.ResultType;
         int? width = JsonConstructorResult.CharacterLimit(type);
         bool binary = type == SqlTypes.NullableBinary.Descriptor;
-        bool booleanResult = type == SqlTypes.NullableBoolean.Descriptor || type == SqlTypes.Boolean.Descriptor;
+        bool booleanResult = MySqlJsonBoolean.Accepts(type);
         if (!(booleanResult || binary || width.HasValue && type.Nullability == SqlNullability.Nullable) ||
             node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
@@ -33,15 +33,7 @@ internal static class MySqlJsonScalarWire
         if (!Fallback(node.OnEmpty) || !Fallback(node.OnError)) return false;
 
         MySqlJsonOutcomePolicy.Validate(node, writer);
-        if (booleanResult)
-        {
-            var profile = writer.Profile;
-            var rules = writer is RenderContext context ? context.Capabilities :
-                profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-            if (!ExpansionLowering.Emulated(rules, "document.returning", "json-path.constructed-scalar.boolean",
-                    "document.json-table-path.boolean", ExpansionPhase.Dialect))
-                throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
-        }
+        if (booleanResult) MySqlJsonBoolean.Require(writer, "json-path.constructed-scalar.boolean");
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, () => new KordaOrmException("KORM-DIALECT-001",
             "document.json-table-path.default-scope", "A path fallback needs a visible column or a closed SQL value."));
         string alias = prefix + "j";
@@ -57,17 +49,15 @@ internal static class MySqlJsonScalarWire
             if (!(query && (text || node.Wrapper == JsonWrapper.Unconditional)))
             {
                 string word = "JSON_UNQUOTE(" + v + ")";
-                if (text)
-                {
-                    const string whitespace = "CHAR(9,10,11,12,13,32 USING utf8mb4)";
-                    word = "LOWER(REGEXP_REPLACE(" + word + ",CONCAT('^['," + whitespace + ",']+|['," + whitespace + ",']+$'),''))";
-                }
-                word = "BINARY " + word;
-                writer.Write(" WHEN " + word + " IN ('1','t','tr','tru','true','y','ye','yes','on') THEN 1" +
-                    " WHEN " + word + " IN ('0','f','fa','fal','fals','false','n','no','of','off') THEN 0");
+                writer.Write(" ELSE COALESCE(" + MySqlJsonBoolean.Word(word) + ",");
+                Outcome(node.OnError, false);
+                writer.Write(")");
             }
-            writer.Write(" ELSE ");
-            Outcome(node.OnError, false);
+            else
+            {
+                writer.Write(" ELSE ");
+                Outcome(node.OnError, false);
+            }
             writer.Write(" END AS SIGNED)");
         }
         else
