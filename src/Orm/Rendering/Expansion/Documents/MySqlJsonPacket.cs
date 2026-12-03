@@ -17,7 +17,7 @@ internal static class MySqlJsonPacket
             child=SqlSemanticBuilder.Unalias(nested.Arguments[0]);
         }
         bool path = MySqlDocumentPathWriter.CheckedOrigin(child) && child is JsonConstructionNode typed &&
-            typed.ResultType == Sql.NullableJsonType.Descriptor;
+            MySqlDocumentPathWriter.WireType(typed.ResultType) == Sql.NullableJsonType.Descriptor;
         if (!path && (!mysql || !MariaJsonAggregateWriter.RequiresCheckedMySqlArray(child))) return false;
         if (mysql && MySqlDocumentPathWriter.TextualJson(child))
         {

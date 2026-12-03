@@ -12,14 +12,15 @@ def verify(directory, run):
               "1e-300", "1e2000", "9007199254740993", "9999999999999999999999999999",
               '"1.2"', '"NaN"', "null", "true", "[]", "{}"]
     with sqlite3.connect(":memory:") as db:
-        db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+        db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
         filtered_docs = ['{"n":' + w + '}' for w in ["12.50", "-0.01", "9007199254740993", "null", '"NaN"',
             '"12.50"', "true", "[]", "[null,2.50]", "[1,2]", "{}", "1.000000059604644775390625000000001"]] + ["{}", None]
         for label, path in (("strict", 'strict $.n ? (@.type() == "number")'),
                             ("lax", '$.n ? (!(@.type() != "number")) ? (exists (@))')):
             for target, pg_type in (("decimal", "numeric"), ("float32", "real"), ("float64", "double precision")):
                 db.execute("DELETE FROM decimal_inputs")
-                db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, "3", "-7") for doc in filtered_docs])
+                empty, error = ("3", "-7") if target == "decimal" else (3.0, -7.0)
+                db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, empty, error) for doc in filtered_docs])
                 sql = (directory / f"sqlite-json-number-filter-{label}-{target}.sql").read_text()
                 ins = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(filtered_docs))
                 expression = f"JSON_VALUE(d::json,'{path}' RETURNING {pg_type} DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)"
@@ -33,6 +34,34 @@ def verify(directory, run):
                     else:
                         assert isinstance(value, float), (label, target, doc, value)
                         assert struct.pack(">f" if target == "float32" else ">d", value).hex() == wanted, (label, target, doc, value, wanted)
+        db.execute("DELETE FROM decimal_inputs")
+        called = []
+        for role in ("empty", "error"):
+            db.create_function("decimal_" + role, 1, lambda value, role=role: called.append(role) or value)
+        for receiver in ("value", "query"):
+            query = (directory / f"sqlite-json-decimal-default-{receiver}.sql").read_text()
+            for doc, selected in [("{}", "empty"), ('{"n":"bad"}', "error"), ('{"n":12.50}', None), (None, None)]:
+                for fallback in ["1.245", "-1.245", "9999.994", "9999.995", None]:
+                    db.execute("DELETE FROM decimal_inputs")
+                    db.execute("INSERT INTO decimal_inputs VALUES(?,?,?)", (doc, fallback, fallback))
+                    called.clear()
+                    if selected and fallback == "9999.995":
+                        try:
+                            db.execute(query).fetchone()
+                        except sqlite3.OperationalError as exc:
+                            assert "malformed JSON" in str(exc), exc
+                        else:
+                            raise AssertionError((receiver, doc, "selected default overflow"))
+                    else:
+                        item = db.execute(query).fetchone()[0]
+                        actual = Decimal(item) if item is not None else None
+                        if selected:
+                            expected = {None: None, "1.245": Decimal("1.25"), "-1.245": Decimal("-1.25"),
+                                        "9999.994": Decimal("9999.99")}[fallback]
+                        else:
+                            expected = None if doc is None else Decimal("12.50")
+                        assert actual == expected, (receiver, doc, fallback, actual, expected)
+                    assert called == ([selected] if selected else []), (receiver, doc, fallback, called)
         db.execute("DELETE FROM decimal_inputs")
         unbounded = (directory / "sqlite-json-decimal-unbounded.sql").read_text()
         integer_scale = (directory / "sqlite-json-decimal-default-scale.sql").read_text()
@@ -125,7 +154,7 @@ def verify(directory, run):
 
 def verify_local(directory):
     with sqlite3.connect(":memory:") as db:
-        db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+        db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
         db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [
             ('{"n":-12.345}', "1", "-1"), ('{"n":9999.995}', "1", "-1"), ('{"n":"NaN"}', "1", "-1"),
             ("{}", "1", "-1"), (None,"1","-1")])
