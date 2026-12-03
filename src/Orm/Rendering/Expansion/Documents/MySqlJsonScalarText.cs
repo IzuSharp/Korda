@@ -100,7 +100,7 @@ internal static class MySqlJsonScalarText
         else writer.Visit(document, 0);
     }
 
-    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false, int? characterWidth = null)
+    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false, int? characterWidth = null, bool serialize = false)
     {
         string value = "JSON_UNQUOTE(" + item + ")";
         const string numericJson = "v.kind IN ('INTEGER','DOUBLE','DECIMAL','UNSIGNED INTEGER')";
@@ -121,7 +121,8 @@ internal static class MySqlJsonScalarText
         }
         else
         {
-            writer.Write("(SELECT CASE WHEN v.kind='BOOLEAN' THEN IF(v.raw='true','t','f') WHEN v.kind='NULL' THEN NULL " +
+            writer.Write("(SELECT CASE WHEN v.kind='BOOLEAN' THEN " + (serialize ? "v.raw" : "IF(v.raw='true','t','f')") +
+                " WHEN v.kind='NULL' THEN " + (serialize ? "'null'" : "NULL") + " " +
                 "WHEN " + numeric + " THEN CASE WHEN p.scale_digits>16383 OR p.point>131072 AND c.digits<>'' OR m.exp10>1073741823 THEN ");
             invalidNumber();
             const string numberLength = "IF(c.digits='',1,GREATEST(1,p.point))+IF(p.scale_digits=0,0,1+p.scale_digits)+IF(m.signum=-1 AND c.digits<>'',1,0)";
@@ -146,7 +147,7 @@ internal static class MySqlJsonScalarText
                 invalidNumber();
                 text = "LEFT(" + text + "," + width + ")";
             }
-            writer.Write(" ELSE " + text);
+            writer.Write(" ELSE " + (serialize ? MySqlJsonQueryCharacter.Quote(text, writer.Profile.Family == DatabaseFamily.MySql) : text));
         }
         writer.Write(" END FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +
             "'$' COLUMNS(raw LONGTEXT PATH '$[0]',kind VARCHAR(32) PATH '$[1]')) AS v " +

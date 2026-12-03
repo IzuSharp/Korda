@@ -6,19 +6,19 @@ internal static class MySqlJsonCharacter
 {
     internal static int? Width(JsonConstructionNode node)
     {
-        if (node is not { Operation: FunctionId.JsonValue, Arguments: [ParameterNode or LiteralNode, _] })
+        if (node is not { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Arguments: [ParameterNode or LiteralNode, _] })
             return null;
         var type = node.Returning ?? node.ResultType;
         return type.Nullability == SqlNullability.Nullable && JsonConstructorResult.CharacterLimit(type) is int width and <= 10485760
             ? width : null;
     }
 
-    internal static void Require(ISqlWriter writer)
+    internal static void Require(ISqlWriter writer, bool query)
     {
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-value.bound-or-literal.varchar",
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", query ? "json-query.bound-or-literal.varchar" : "json-value.bound-or-literal.varchar",
                 "document.json-table-path.varchar", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
     }

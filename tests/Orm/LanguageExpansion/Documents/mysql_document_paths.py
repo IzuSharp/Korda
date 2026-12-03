@@ -19,6 +19,8 @@ def verify(client, family, directory, env=None):
     executed += verify_boolean_paths(client, directory, prefix, env)
     from mysql_json_character import verify as verify_character
     executed += verify_character(client, directory, prefix, env)
+    from mysql_json_query_character import verify as verify_query_character
+    executed += verify_query_character(client, directory, prefix, env)
     from mysql_stored_paths import verify as verify_stored, wildcard_cases, item_method_cases, relative_index_cases, changing_range_cases, changing_list_cases
     executed += verify_stored(client, family, directory, env)
 

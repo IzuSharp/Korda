@@ -51,7 +51,7 @@ internal static class MySqlDocumentPathWriter
         bool boolean = MySqlJsonBoolean.Accepts(type);
         if (boolean) MySqlJsonBoolean.Require(writer, "json-path.scalar.boolean");
         int? width = MySqlJsonCharacter.Width(node);
-        if (width.HasValue) MySqlJsonCharacter.Require(writer);
+        if (width.HasValue) MySqlJsonCharacter.Require(writer, query);
         bool pathResult = width.HasValue || boolean || type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor;
         bool serializedText = query && type == SqlTypes.NullableText.Descriptor;
         bool scalarJson = !query && type == Sql.NullableJsonType.Descriptor;
