@@ -17,6 +17,27 @@ internal static class JsonNumberDigits
             $"({exponent}=308 AND BINARY RPAD({prefix}s.sig,309,'0')>=BINARY '{DoubleOverflowBoundary}')))";
     }
 
+    internal static void WriteRoundedDecimal(JsonNumberTarget target, string prefix, ISqlWriter writer)
+    {
+        // DECIMAL(65,0) truncates the mantissa before applying a large opposing exponent.
+        // Keep all target digits and one rounding digit, then normalize the short coefficient before conversion.
+        int integerDigits = target.Precision - target.Scale;
+        string highest = (integerDigits - 1).ToString(CultureInfo.InvariantCulture);
+        string lowest = (-target.Scale - 1).ToString(CultureInfo.InvariantCulture);
+        string overflowExponent = integerDigits.ToString(CultureInfo.InvariantCulture);
+        string scale = target.Scale.ToString(CultureInfo.InvariantCulture);
+        Write(prefix, target.Precision + 1, writer);
+        // MySQL parses an unquoted scientific JSON number through binary64.
+        // Its decimal reader takes an exact scientific string as well.
+        bool quote = writer.Profile.Family == DatabaseFamily.MySql;
+        writer.Write(" CROSS JOIN JSON_TABLE(" + (quote ? "JSON_QUOTE(" : "") +
+            $"CASE WHEN JSON_TYPE({prefix}j.v)='BOOLEAN' THEN {prefix}j.v WHEN {prefix}s.sig IS NULL THEN 'null'" +
+            $" WHEN {prefix}s.sig='' OR {prefix}s.dot_pos+{prefix}s.exp10 < " + lowest + $" THEN '0' WHEN {prefix}s.dot_pos+{prefix}s.exp10 > " + highest + " THEN '1e" + overflowExponent + "'" +
+            $" ELSE CONCAT(IF({prefix}s.neg,'-',''),LEFT({prefix}s.sig,1),'.',COALESCE(NULLIF(SUBSTRING({prefix}s.sig,2),''),'0')," +
+            $"'e',{prefix}s.dot_pos+{prefix}s.exp10) END" + (quote ? ")" : "") +
+            ", '$' COLUMNS(n DECIMAL(65," + scale + $") PATH '$' NULL ON ERROR)) AS {prefix}k");
+    }
+
     // Retain the digits needed by the target, the decimal point's position and its signed exponent.
     internal static void Write(string prefix, int count, ISqlWriter writer, string? condition = null)
     {

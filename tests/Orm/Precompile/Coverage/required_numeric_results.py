@@ -79,8 +79,11 @@ def check(directory, profiles):
                 expected[("checked-number", family, name, sample, outcome, "DER")] = 2
             for effect, trace in (("D", "D"), ("E", "DE"), ("R", "DER")):
                 expected[("checked-number-throw", family, name, effect, trace)] = 2
+        for label, trace in (("unused-empty-scale", "DE"), ("unused-error-width", "DER"),
+                             ("selected-empty-width", "DE"), ("selected-error-scale", "DER")):
+            expected[("checked-decimal-facet", family, label, trace)] = 2
         lines = (directory / (family + ".log")).read_text().splitlines()
-        actual = Counter(tuple(line.split("\t")) for line in lines if line.startswith(("checked-number\t", "checked-number-throw\t")))
+        actual = Counter(tuple(line.split("\t")) for line in lines if line.startswith(("checked-number\t", "checked-number-throw\t", "checked-decimal-facet\t")))
         if actual != expected or not any(line.startswith(family + " ") and line.endswith(" dynamic=False JSON path policies verified") for line in lines):
             raise ValueError(f"{family} did not complete every result and capture-order case through both readers.")
         print(f"{family} passed {actual.total()} typed result, SQL NULL and capture-order observations.")

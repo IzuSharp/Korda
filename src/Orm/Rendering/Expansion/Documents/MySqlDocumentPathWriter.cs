@@ -55,7 +55,7 @@ internal static class MySqlDocumentPathWriter
         bool pathResult = width.HasValue || boolean || type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor;
         bool serializedText = query && type == SqlTypes.NullableText.Descriptor;
         bool scalarJson = !query && type == Sql.NullableJsonType.Descriptor;
-        var number = !mysql && !query ? JsonNumberTarget.ForMariaDb(type) : null;
+        var number = !mysql && !query ? JsonNumberTarget.ForReturnType(type) : null;
         var temporal = !mysql && !query ? MySqlJsonTemporal.Store(type) : null;
         if (!mysql && !query && number is null && type.Id.Value == "decimal")
             throw new KordaOrmException("KORM-DIALECT-001", "document.maria.json-value.decimal-facets",
