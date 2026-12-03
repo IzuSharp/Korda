@@ -39,19 +39,36 @@ def verify(client, family, directory, env=None):
             (None, "$.items[0].v", None, None),
             ('{"items":[[{"v":"changed"}]]}', "$.items[0].v", "changed", ["changed"]),
         ]
-        statement = ["SET @code=CONVERT(0x" + selection.encode().hex() + " USING utf8mb4); PREPARE q FROM @code;"]
+        labels = ["a.b[0]", 'q"r', "a\\b", "λ", "é", "é", "🚀", "", "with space"]
+        labeled = json.dumps({k: i for i, k in enumerate(labels)}, ensure_ascii=False)
+        for i, key in enumerate(labels):
+            for spelling in sorted({json.dumps(key, ensure_ascii=False), json.dumps(key, ensure_ascii=True)}):
+                cases.append((labeled, "$." + spelling, str(i), [i]))
+        cases.extend([
+            (labeled, "$.🚀", "6", [6]),
+            (r'{"λ":4,"\u03bb":7}', r'$."\u03bb"', "7", [7]),
+        ])
+        punctuated_case = next(i for i, row in enumerate(cases) if row[1] == '$."a.b[0]"')
+        statement = ["SET NAMES utf8mb4; SET @code=CONVERT(0x" + selection.encode().hex() + " USING utf8mb4); PREPARE q FROM @code;"]
         for document, path, _, _ in cases:
             arg = "NULL" if document is None else "CONVERT(0x" + document.encode().hex() + " USING utf8mb4)"
             statement.append("SET @doc=" + arg + ", @path=CONVERT(0x" + path.encode().hex() +
                              " USING utf8mb4); EXECUTE q USING @doc,@path;")
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
-                                input="\n".join(statement), text=True, capture_output=True, env=env)
-        assert result.returncode == 0, (prefix, shape, result.stderr)
-        actual = [None if v == "NULL" else json.loads(v) if shape == "wrapped" else v
-                  for v in result.stdout.splitlines()]
-        assert actual == [row[3 if shape == "wrapped" else 2] for row in cases], (prefix, shape, actual)
-        executed += len(cases)
         recursion_limit = "cte_max_recursion_depth" if mysql else "max_recursive_iterations"
+        for mode in ("", "SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY';"):
+            result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                                    input=mode + "\n".join(statement), text=True, capture_output=True, env=env)
+            assert result.returncode == 0, (prefix, shape, mode, result.stderr)
+            actual = [None if v == "NULL" else json.loads(v) if shape == "wrapped" else v
+                      for v in result.stdout.splitlines()]
+            assert actual == [row[3 if shape == "wrapped" else 2] for row in cases], (prefix, shape, mode, actual)
+            executed += len(cases)
+        # Brackets and dots within the quoted key consume a single step.
+        limited_key = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                                     input="SET SESSION " + recursion_limit + "=2;" + statement[0] + statement[1 + punctuated_case],
+                                     text=True, capture_output=True, env=env)
+        assert limited_key.returncode == 0 and limited_key.stdout.strip() == ("[0]" if shape == "wrapped" else "0"), (prefix, shape, limited_key)
+        executed += 1
         limited = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
                                  input="SET SESSION " + recursion_limit + "=1; " + statement[0] + statement[1],
                                  text=True, capture_output=True, env=env)

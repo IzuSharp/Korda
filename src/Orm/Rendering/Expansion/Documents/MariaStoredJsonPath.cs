@@ -29,8 +29,9 @@ internal static class MariaStoredJsonPath
         string selector = storedPath is null ? ns + "input.path" : source + "." + writer.Identifier(storedPath.Name);
         string clean = "REGEXP_REPLACE(" + selector + ",'^[[:space:]]+|[[:space:]]+$','')";
         string raw = ns + "raw", walk = ns + "walk", done = ns + "done", chosen = ns + "chosen";
-        string budget = "1+LENGTH(" + selector + ")-LENGTH(REPLACE(REPLACE(" + selector + ",'.',''),'[',''))<=@@max_recursive_iterations";
-        writer.Write("(WITH RECURSIVE " + raw + " AS (SELECT ROW_NUMBER() OVER() AS id," + doc + " AS original," +
+        string budget = MySqlMemberIndexTokens.Depth(selector) + "<=@@max_recursive_iterations";
+        string original = field is null ? doc : "CASE WHEN JSON_VALID(" + doc + ") THEN " + doc + " END";
+        writer.Write("(WITH RECURSIVE " + raw + " AS (SELECT ROW_NUMBER() OVER() AS id," + original + " AS original," +
             selector + " AS selector," + clean + " AS path FROM " + writer.Identifier(table.Name) + " AS " + source);
         if (field is null || storedPath is null)
         {
@@ -39,20 +40,19 @@ internal static class MariaStoredJsonPath
             else MySqlStoredJsonPath.WritePath(path, writer);
             writer.Write((field is null ? " AS doc" : " AS path") + " LIMIT 1) AS " + ns + "input");
         }
-        writer.Write(" WHERE " + doc + " IS NOT NULL AND " + MySqlStoredJsonPath.Valid(selector, false) + " AND " + budget + ")," +
+        writer.Write(" WHERE " + original + " IS NOT NULL AND " + MySqlMemberIndexTokens.Valid(selector, false) + " AND " + budget + ")," +
             walk + "(id,original,selector,v,tail,strict_mode,ord) AS (SELECT id,original,selector,original," +
             "SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict',CAST('' AS CHAR(1024) CHARACTER SET ascii) FROM " + raw);
 
         // Read one token and descend one level in the same recursive row. Independent
         // reads of the base table are never joined on an unordered row number.
-        const string size = "CASE WHEN LEFT(w.tail,1)='[' THEN LOCATE(']',w.tail) ELSE " +
-            "LENGTH(SUBSTRING_INDEX(REPLACE(SUBSTRING(w.tail,2),'[','.'),'.',1))+1 END";
-        const string arg = "SUBSTRING(w.tail,2,(" + size + ")-IF(LEFT(w.tail,1)='[',2,1))";
+        string size = MySqlMemberIndexTokens.Width("w.tail");
+        string arg = "SUBSTRING(w.tail,2,(" + size + ")-IF(LEFT(w.tail,1)='[',2,1))";
         const string unwrap = "LEFT(w.tail,1)='.' AND NOT w.strict_mode AND JSON_TYPE(w.v)='ARRAY'";
         writer.Write(" UNION ALL SELECT w.id,w.original,w.selector,CASE WHEN LEFT(w.tail,1)='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " +
             "(SELECT COALESCE(k.v,'null') FROM JSON_TABLE(CASE WHEN JSON_TYPE(h.obj)='OBJECT' AND JSON_LENGTH(h.obj)>0 " +
             "THEN JSON_OBJECT_TO_ARRAY(h.obj) ELSE '[]' END,'$[*]' COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
-            "WHERE CONVERT(k.label USING binary)=CONVERT(" + arg + " USING binary) ORDER BY k.n DESC LIMIT 1) " +
+            "WHERE CONVERT(k.label USING binary)=CONVERT(" + MySqlMemberIndexTokens.NameValue(arg) + " USING binary) ORDER BY k.n DESC LIMIT 1) " +
             "WHEN LEFT(w.tail,1)='[' AND JSON_TYPE(w.v)='ARRAY' THEN JSON_EXTRACT(w.v,CONCAT('$['," + arg + ",']')) " +
             "WHEN LEFT(w.tail,1)='[' AND NOT w.strict_mode AND " + arg + "='0' THEN w.v END," +
             "SUBSTRING(w.tail,(" + size + ")+1),w.strict_mode,CASE WHEN " + unwrap +

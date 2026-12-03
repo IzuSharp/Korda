@@ -55,9 +55,9 @@ internal static class ParameterConstraintValidator
         }
         if (occurrence.Constraint == ParameterValueConstraint.MySqlJsonMemberIndexPath && value is string mysqlPath)
         {
-            if (!SqliteMemberIndexPath.Accepts(mysqlPath) || !PortableMemberIndexTokens(mysqlPath))
+            if (!SqliteMemberIndexPath.Accepts(mysqlPath, allowNullCharacter: false))
                 throw new KordaOrmException("KORM-DIALECT-001", "document.json-table-path.path-parameter",
-                    "The bound MySQL-family SQL/JSON path requires ASCII member names and nonnegative Int32 array indices.");
+                    "The bound MySQL-family SQL/JSON path requires member names without a null character and nonnegative Int32 array indices.");
             return;
         }
         bool negative = occurrence.Constraint switch
@@ -68,22 +68,5 @@ internal static class ParameterConstraintValidator
         };
         if (negative)
             throw new KordaOrmException("KORM-BIND-005", "Bind", "The parameter must be nonnegative.");
-    }
-
-    private static bool PortableMemberIndexTokens(string path)
-    {
-        for (int i = 0; i < path.Length; i++)
-        {
-            char token = path[i];
-            if (token == '[')
-            {
-                int start = ++i;
-                while (i < path.Length && char.IsAsciiDigit(path[i])) i++;
-                if (i == start || i == path.Length || path[i] != ']') return false;
-            }
-            else if (!char.IsAsciiLetterOrDigit(token) && token is not ('_' or '$' or '.' or ' ' or '\t' or '\r' or '\n'))
-                return false;
-        }
-        return true;
     }
 }

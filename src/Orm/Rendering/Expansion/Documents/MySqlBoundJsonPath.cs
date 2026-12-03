@@ -15,11 +15,10 @@ internal static class MySqlBoundJsonPath
         // MariaDB can truncate a recursive result and report only warning 1931.
         // Include the terminating pass so a partial walk cannot select ON EMPTY.
         writer.Write(" AS path LIMIT 1),d AS (SELECT j.doc,REGEXP_REPLACE(raw.path,'^[[:space:]]+|[[:space:]]+$','') AS path " +
-            "FROM raw JOIN JSON_TABLE(raw.doc,'$' COLUMNS(doc JSON PATH '$')) AS j WHERE CASE WHEN 1+LENGTH(raw.path)-" +
-            "LENGTH(REPLACE(REPLACE(raw.path,'.',''),'[',''))<=" + limit + " THEN TRUE ELSE " +
+            "FROM raw JOIN JSON_TABLE(raw.doc,'$' COLUMNS(doc JSON PATH '$')) AS j WHERE CASE WHEN " +
+            MySqlMemberIndexTokens.Depth("raw.path") + "<=" + limit + " THEN TRUE ELSE " +
             "(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS depth_limit WHERE raw.path IS NOT NULL) END),");
-        const string length = "CASE WHEN LEFT(tail,1)='[' THEN LOCATE(']',tail) " +
-            "ELSE LENGTH(SUBSTRING_INDEX(REPLACE(SUBSTRING(tail,2),'[','.'),'.',1))+1 END";
+        string length = MySqlMemberIndexTokens.Width("tail");
         writer.Write("tokens(i,tail,strict_mode) AS (SELECT 0,SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict' FROM d " +
             "UNION ALL SELECT i+1,SUBSTRING(tail,(" + length + ")+1),strict_mode FROM tokens WHERE tail<>'')," +
             "steps AS (SELECT i,LEFT(tail,1) AS kind,SUBSTRING(tail,2,(" + length + ")-IF(LEFT(tail,1)='[',2,1)) AS arg," +
@@ -27,11 +26,11 @@ internal static class MySqlBoundJsonPath
         const string unwrap = "s.kind='.' AND NOT s.strict_mode AND JSON_TYPE(w.v)='ARRAY'";
         // MariaDB may evaluate a correlated JSON_OBJECT_TO_ARRAY on the empty
         // object during recursion and raise 4038. An empty object has no members.
-        string member = mysql ? "JSON_EXTRACT(h.obj,CONCAT('$.',s.arg))" :
+        string member = mysql ? "JSON_EXTRACT(h.obj," + MySqlMemberIndexTokens.NativeMemberPath("s.arg") + ")" :
             "(SELECT COALESCE(k.v,'null') FROM JSON_TABLE(CASE WHEN JSON_TYPE(h.obj)='OBJECT' AND JSON_LENGTH(h.obj)>0 " +
             "THEN JSON_OBJECT_TO_ARRAY(h.obj) ELSE '[]' END,'$[*]' " +
             "COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
-            "WHERE CONVERT(k.label USING binary)=CONVERT(s.arg USING binary) ORDER BY k.n DESC LIMIT 1)";
+            "WHERE CONVERT(k.label USING binary)=CONVERT(" + MySqlMemberIndexTokens.NameValue("s.arg") + " USING binary) ORDER BY k.n DESC LIMIT 1)";
         // Append an ordinal only while descending an array. Eight hexadecimal digits
         // cover any index in a legal packet, and a MySQL JSON document has at most 100 levels.
         writer.Write("walk(i,v,ord) AS (SELECT 0,COALESCE(d.doc,'null'),CAST('' AS CHAR(1024) CHARACTER SET ascii) FROM d " +

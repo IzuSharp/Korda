@@ -9,7 +9,7 @@ namespace Korda.Orm;
 // tokens as data and keeps the original text available at every other occurrence.
 internal static class SqliteMemberIndexPath
 {
-    internal static bool Accepts(string path)
+    internal static bool Accepts(string path, bool allowNullCharacter = true)
     {
         var text = path.AsSpan().Trim(" \t\r\n".AsSpan());
         int root = text.IndexOf('$');
@@ -28,7 +28,7 @@ internal static class SqliteMemberIndexPath
             {
                 if (i < text.Length && text[i] == '"')
                 {
-                    if (!ReadQuoted(text, ref i)) return false;
+                    if (!ReadQuoted(text, ref i, allowNullCharacter)) return false;
                 }
                 else if (!ReadName(text, ref i)) return false;
                 continue;
@@ -64,7 +64,7 @@ internal static class SqliteMemberIndexPath
         return position > start;
     }
 
-    private static bool ReadQuoted(ReadOnlySpan<char> path, ref int position)
+    private static bool ReadQuoted(ReadOnlySpan<char> path, ref int position, bool allowNullCharacter)
     {
         int start = position++;
         while (position < path.Length)
@@ -80,8 +80,8 @@ internal static class SqliteMemberIndexPath
                 try
                 {
                     using var member = JsonDocument.Parse(path[start..position].ToString());
-                    _ = member.RootElement.GetString();
-                    return true;
+                    string name = member.RootElement.GetString()!;
+                    return allowNullCharacter || !name.Contains('\0');
                 }
                 catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException)
                 {
