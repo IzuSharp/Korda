@@ -107,13 +107,13 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             columns + ")) AS decoded) AS " + prefix + "j");
     }
 
-    internal void Write(SqlNode document, bool wrapped, ISqlWriter writer)
+    internal void Write(SqlNode document, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
         writer.Write("d AS (SELECT doc FROM JSON_TABLE(");
         if (mysql) writer.Write("CAST(");
-        writer.Visit(document, 0);
+        MySqlJsonScalarText.Input(document, writer, keepNumberText);
         if (mysql) writer.Write(" AS JSON)");
         writer.Write(", '$' COLUMNS(doc JSON PATH '$')) AS source)," +
             "s0 AS (SELECT 1 AS pos,doc AS v,0 AS bad FROM d)");

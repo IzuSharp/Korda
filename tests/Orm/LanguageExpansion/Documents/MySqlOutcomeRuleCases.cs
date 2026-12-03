@@ -1,0 +1,52 @@
+using Korda.Orm;
+
+internal static class MySqlOutcomeRuleCases
+{
+    internal static void Run(SqlProfile profile)
+    {
+        var document = Sql.Value(Sql.Param("doc", Sql.NullableJsonType));
+        var path = Sql.Literal("$.v");
+        var scalar = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText);
+        var query = Sql.JsonQuery(document, path).Returning(Sql.NullableJsonType);
+        var integer = Sql.JsonValue(document, path).Returning(SqlTypes.NullableInt32);
+        var bounded = Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Literal("word"))), path)
+            .Returning(SqlTypes.NullableText.Length(2));
+        foreach (var selection in new (string Operation, SqlNode[] Nodes)[] {
+            ("document.null-on-empty", [scalar.NullOnEmpty().Node, query.NullOnEmpty().Node,
+                integer.NullOnEmpty().Node, bounded.NullOnEmpty().Node, Sql.JsonArray(query.NullOnEmpty()).Node]),
+            ("document.error-on-empty", [scalar.ErrorOnEmpty().Node, query.ErrorOnEmpty().Node,
+                integer.ErrorOnEmpty().Node, bounded.ErrorOnEmpty().Node, Sql.JsonArray(query.ErrorOnEmpty()).Node]),
+            ("document.null-on-error", [scalar.NullOnError().Node, query.NullOnError().Node,
+                integer.NullOnError().Node, bounded.NullOnError().Node, Sql.JsonArray(query.NullOnError()).Node]),
+            ("document.error-on-error", [scalar.ErrorOnError().Node, query.ErrorOnError().Node,
+                integer.ErrorOnError().Node, bounded.ErrorOnError().Node, Sql.JsonArray(query.ErrorOnError()).Node])
+        })
+        {
+            var source = ExpansionCatalog.Describe(profile).Require(selection.Operation, "default");
+            if (source is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect,
+                    LoweringRuleId: "document.mysql-family.path-outcome" })
+                throw new Exception(selection.Operation);
+            foreach (var node in selection.Nodes)
+            {
+                _ = new TestWriter(profile, _ => { }).Render(node);
+                foreach (var wrong in new[] { source with { Phase = ExpansionPhase.AfterDialect },
+                    source with { LoweringRuleId = "document.json-table-path.root-subscripts" } })
+                {
+                    var changed = profile with { Rules = new WrongRule(wrong) };
+                    try { _ = new TestWriter(changed, _ => throw new Exception("Rejected policy visited an argument")).Render(node); }
+                    catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                        error.Operation == selection.Operation + ".unimplemented-or-invalid-rule") { continue; }
+                    throw new Exception($"Invalid {selection.Operation} executed on {profile.Family}.");
+                }
+            }
+        }
+    }
+
+    private sealed class WrongRule(DialectCapability replacement) : IDialectRules
+    {
+        public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) =>
+            new("test", ExpansionCatalog.RulesVersion, profile, [replacement]);
+        public SqlNode Lower(SqlNode root, SqlProfile profile) => root;
+        public void Write(SqlNode node, ISqlWriter writer, int precedence) => writer.VisitCore(node, precedence);
+    }
+}

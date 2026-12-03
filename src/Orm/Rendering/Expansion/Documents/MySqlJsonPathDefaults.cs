@@ -17,6 +17,8 @@ internal static class MySqlJsonPathDefaults
             Reject("default-scope", "The document fallback column must have a visible qualifier and its declared value type."));
         string alias = prefix + "j";
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        bool encodeNumbers = mysql && !query && text && document is (ParameterNode or LiteralNode) &&
+            memberChain?.Steps.Any(step => step is MySqlJsonMemberChain.ItemMethod) != true;
         bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null || boundPath is not null;
         bool mariaColumn = !mysql && memberChain is not null && document is ColumnNode;
         bool mariaStored = !mysql && boundPath is not null && (document is ColumnNode || boundPath is ColumnNode);
@@ -77,7 +79,8 @@ internal static class MySqlJsonPathDefaults
         else
         {
             writer.Write("CASE WHEN JSON_TYPE(" + item + ")='NULL' THEN NULL ELSE ");
-            Checked(text ? "JSON_UNQUOTE(" + item + ")" : item, false, !text);
+            if (text) MySqlJsonScalarText.Write(item, encodeNumbers, enclosingBytes, writer, Error, () => Fallback(node.OnError));
+            else Checked(item, false, true);
             writer.Write(" END");
         }
         writer.Write(" END");
@@ -86,7 +89,7 @@ internal static class MySqlJsonPathDefaults
         {
             writer.Write(" FROM JSON_TABLE(");
             if (mysql) writer.Write("CAST(");
-            writer.Visit(document, 0);
+            MySqlJsonScalarText.Input(document, writer, encodeNumbers);
             if (mysql) writer.Write(" AS JSON)");
             writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
                 "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
@@ -99,9 +102,9 @@ internal static class MySqlJsonPathDefaults
             else if (mariaColumn) MariaJsonColumnMembers.WriteSources((ColumnNode)document, memberChain!, prefix, writer);
             else
             {
-                if (boundPath is not null) MySqlBoundJsonPath.Write(document, boundPath, wrapped, writer);
-                else if (objectWildcardStrict is bool strict) MySqlJsonObjectWildcard.Write(document, strict, wrapped, writer);
-                else if (memberChain is not null) memberChain.Write(document, wrapped, writer);
+                if (boundPath is not null) MySqlBoundJsonPath.Write(document, boundPath, wrapped, writer, encodeNumbers);
+                else if (objectWildcardStrict is bool strict) MySqlJsonObjectWildcard.Write(document, strict, wrapped, writer, encodeNumbers);
+                else if (memberChain is not null) memberChain.Write(document, wrapped, writer, encodeNumbers);
                 else MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
                 writer.Write(" AS " + alias);
             }
@@ -112,8 +115,8 @@ internal static class MySqlJsonPathDefaults
             // A computed range is already a JSON array. MySQL does not accept a scalar
             // subquery as a JSON_TABLE argument. Keep SQL NULL documents as zero input rows.
             writer.Write(" FROM (SELECT 1 AS present, d.a AS v FROM (SELECT ");
-            if (member is not null) MySqlJsonMemberWriter.WriteMySql(document, member, writer);
-            else MySqlJsonSubscriptWriter.Write(document, ranges!, wrapped, writer);
+            if (member is not null) MySqlJsonMemberWriter.WriteMySql(document, member, writer, encodeNumbers);
+            else MySqlJsonSubscriptWriter.Write(document, ranges!, wrapped, writer, encodeNumbers);
             writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
         }
         if (!text) writer.Write(", '$')");

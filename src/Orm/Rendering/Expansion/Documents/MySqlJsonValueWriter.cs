@@ -10,6 +10,7 @@ internal static class MySqlJsonValueWriter
             throw Unsupported("document.mysql.json-value.version", "The supported MySQL JSON_VALUE profile is 8.4.");
 
         // A JSON null or SQL NULL can return SQL NULL even with ERROR on both exceptional outcomes.
+        MySqlJsonOutcomePolicy.Validate(node, writer);
         var type = node.Returning;
         bool single = type == SqlTypes.NullableFloat32.Descriptor;
         var bounded = JsonNumberTarget.NarrowInteger(type) ?? JsonNumberTarget.FacetedDecimal(type);
