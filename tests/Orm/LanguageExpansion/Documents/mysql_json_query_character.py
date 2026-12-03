@@ -1,4 +1,4 @@
-"""Exercise bounded JSON_QUERY serialization using server-side prepared statements."""
+"""Exercise SQL/JSON query text serialization using server-side prepared statements."""
 
 import subprocess
 
@@ -90,4 +90,45 @@ def verify(client, directory, family, env):
             actual = None if value == "NULL" else bytes.fromhex(value).decode()
             assert actual == expected, (name, path, doc, actual, expected)
     assert not errors and next(output, None) is None, (errors[:2], family)
-    return len(cases)
+    return len(cases) + stored_rows(client, directory, family, env)
+
+def stored_rows(client, directory, family, env):
+    # Use a physical table so the MariaDB recursive CTE's scope, a filtered
+    # malformed document, and each duplicate row's own fallback are observable.
+    documents = [
+        (None, "$.s", "nil"), ("{}", "$.s", "missing"),
+        ('{"s":{"b":2,"a":1,"b":1.20}}', "$.s", "a"),
+        ('{"s":{"b":2,"a":1,"b":1.20}}', "$.s", "b"),
+        ('{"s":true}', "$.s", "bool"), ('{"s":null}', "$.s", "null"),
+        ('{"s":12345678901234567890123}', "$.s", "number"),
+        ('{"s":[1,1.2300e-5]}', "$.s[*]", "array"),
+        ('{"s":"z"}', "$.missing", "first"), ('{"s":"z"}', "$.missing", "second"),
+        ("invalid", "$.s", "excluded"),
+    ]
+    def literal(text):
+        return "NULL" if text is None else "CONVERT(0x" + text.encode().hex() + " USING utf8mb4)"
+
+    setup = ("CREATE DATABASE IF NOT EXISTS korda_json_query_output; USE korda_json_query_output; "
+             "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload LONGTEXT,selector VARCHAR(120),fallback VARCHAR(25)); "
+             "INSERT INTO member_source VALUES " + ",".join(
+                 "(" + str(i) + "," + ",".join(literal(a) for a in doc) + ")" for i, doc in enumerate(documents)) + "; ")
+    number = "12345678901234567890123"
+    obj = '{"a": 1, "b": 1.20}'
+    base = ["NULL", "missing", obj, obj, "true", "null", number, "NULL", "first", "second"]
+    expected = {
+        "query-serialized": base,
+        "query-serialized-wrapped": ["NULL", "NULL", "["+obj+"]", "["+obj+"]", "[true]", "[null]",
+                                     "["+number+"]", "[1, 0.000012300]", "NULL", "NULL"],
+        "query-serialized-fixed": base[:7] + ["[1, 0.000012300]", '"z"', '"z"'],
+    }
+    for name in [*expected, "query-serialized-invalid", "query-serialized-fixed-invalid"]:
+        stmt = (directory / f"{family}-column-chain-{name}.sql").read_text()
+        sql = setup + "SET @stmt=" + literal(stmt) + "; PREPARE statement FROM @stmt; EXECUTE statement;"
+        result = subprocess.run([*client,"--batch","--raw","--skip-column-names"],input=sql,
+                                text=True,capture_output=True,env=env)
+        if name in expected:
+            assert not result.returncode and result.stdout.splitlines() == expected[name], (family, name, result)
+        else:
+            code = "3140" if family == "MySql" else "4038"
+            assert result.returncode and ("ERROR " + code + " ") in result.stderr, (family, name, result)
+    return sum(map(len, expected.values())) + 2
