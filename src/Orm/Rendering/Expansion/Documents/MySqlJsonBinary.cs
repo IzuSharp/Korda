@@ -21,10 +21,15 @@ internal static class MySqlJsonBinary
         string octets = "CONVERT(" + word + " USING binary)";
         const string spaces = "CHAR(9,10,13,32 USING utf8mb4)";
         string hex = "SUBSTRING(" + word + ",3) COLLATE utf8mb4_bin";
+        // Literal replacement stays within the packet when the entire hex input
+        // contains whitespace. ICU's replacement buffer can exceed that limit.
+        string digits = hex;
+        foreach (var space in new[] { 9, 10, 13, 32 })
+            digits = $"REPLACE({digits},CHAR({space} USING utf8mb4),'')";
         writer.Write("CASE WHEN BINARY LEFT(" + word + ",2)=X'5C78' THEN CASE WHEN " + hex +
             " NOT REGEXP CONCAT('[^0-9a-fA-F'," + spaces + ",']') AND " + hex +
             " REGEXP CONCAT('^['," + spaces + ",']*([0-9a-fA-F]{2}['," + spaces + ",']*)*$') THEN " +
-            "UNHEX(REGEXP_REPLACE(" + hex + ",CONCAT('['," + spaces + ",']'),'')) END " +
+            "UNHEX(" + digits + ") END " +
             "WHEN LOCATE(CHAR(92)," + word + ")=0 THEN CONVERT(" + word + " USING binary) " +
             "WHEN OCTET_LENGTH(" + word + ")<=@@max_allowed_packet DIV 6 THEN " + DecodeEscapes(word, mysql) +
             " ELSE CONCAT(");
