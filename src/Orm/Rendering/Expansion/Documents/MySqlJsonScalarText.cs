@@ -23,16 +23,27 @@ internal static class MySqlJsonScalarText
 
     // Match complete keys before their values. A literal key or string can itself
     // contain the number marker, escaped quotes or a colon.
-    internal static string RestoredDocument(string item) =>
-        "REGEXP_REPLACE(REGEXP_REPLACE(CAST(" + item + " AS CHAR CHARACTER SET utf8mb4)," + MarkedNumbers + "," + Restore + ")," +
-        MarkedStrings + "," + Unmark + ")";
+    internal static string RestoredDocument(string item)
+    {
+        string raw = "CAST(" + item + " AS CHAR CHARACTER SET utf8mb4)";
+        return "CASE WHEN LOCATE('~'," + raw + ")>0 THEN REGEXP_REPLACE(REGEXP_REPLACE(" + raw + "," +
+            MarkedNumbers + "," + Restore + ")," + MarkedStrings + "," + Unmark + ") ELSE " + raw + " END";
+    }
 
     internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText)
     {
-        if (keepNumberText) writer.Write("REGEXP_REPLACE(REGEXP_REPLACE(CONVERT(");
-        if (keepNumberText) WriteDocumentText(document, writer);
-        else writer.Visit(document, 0);
-        if (keepNumberText) writer.Write(" USING utf8mb4)," + Tokens + "," + Mark + ")," + Keys + "," + Restore + ")");
+        if (!keepNumberText)
+        {
+            writer.Visit(document, 0);
+            return;
+        }
+        // MySQL's ICU replacement buffer holds at most max_allowed_packet/2 UTF-16 units.
+        // Unescaped strings and small integer tokens need no marker or buffer copy.
+        writer.Write("(SELECT CASE WHEN LOCATE('~',src.raw)>0 OR LOCATE(CHAR(92),src.raw)>0 OR " +
+            "REGEXP_LIKE(src.raw,'[0-9]{16}|[0-9][.eE]') THEN REGEXP_REPLACE(REGEXP_REPLACE(src.raw," +
+            Tokens + "," + Mark + ")," + Keys + "," + Restore + ") ELSE src.raw END FROM (SELECT CONVERT(");
+        WriteDocumentText(document, writer);
+        writer.Write(" USING utf8mb4) AS raw LIMIT 1) AS src)");
     }
 
     internal static void WriteDocumentText(SqlNode document, ISqlWriter writer)
@@ -49,11 +60,13 @@ internal static class MySqlJsonScalarText
     internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber)
     {
         string value = "JSON_UNQUOTE(" + item + ")";
-        string numeric = encoded ? "RIGHT(v.raw,1)<>'~'" : "v.kind IN ('INTEGER','DOUBLE','DECIMAL','UNSIGNED INTEGER')";
-        string text = encoded ? "LEFT(v.raw,CHAR_LENGTH(v.raw)-1)" : "v.raw";
+        const string numericJson = "v.kind IN ('INTEGER','DOUBLE','DECIMAL','UNSIGNED INTEGER')";
+        string tagged = "v.kind='STRING' AND LEFT(v.raw,1)='~' AND RIGHT(v.raw,1)<>'~'";
+        string numeric = encoded ? "(" + numericJson + " OR (" + tagged + "))" : numericJson;
+        string number = encoded ? "IF(" + tagged + ",SUBSTR(v.raw,2),v.raw)" : "v.raw";
+        string text = encoded ? "IF(RIGHT(v.raw,1)='~',LEFT(v.raw,CHAR_LENGTH(v.raw)-1),v.raw)" : "v.raw";
         string coefficient = "TRIM(LEADING '0' FROM REPLACE(m.mantissa,'.',''))";
-        string sign = "IF(LEFT(v.raw,1)='-',-1,1)";
-        if (encoded) sign = "IF(LEFT(SUBSTR(v.raw,2),1)='-',-1,1)";
+        string sign = "IF(LEFT(" + number + ",1)='-',-1,1)";
         writer.Write("(SELECT CASE WHEN v.kind='BOOLEAN' THEN IF(v.raw='true','t','f') WHEN v.kind='NULL' THEN NULL " +
             "WHEN " + numeric + " THEN CASE WHEN p.scale_digits>16383 OR p.point>131072 AND c.digits<>'' OR m.exp10>1073741823 THEN ");
         invalidNumber();
@@ -68,7 +81,7 @@ internal static class MySqlJsonScalarText
         error();
         writer.Write(" ELSE " + text + " END FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +
             "'$' COLUMNS(raw LONGTEXT PATH '$[0]',kind VARCHAR(32) PATH '$[1]')) AS v " +
-            "CROSS JOIN JSON_TABLE(JSON_ARRAY(IF(" + numeric + ",LOWER(" + (encoded ? "SUBSTR(v.raw,2)" : "v.raw") + "),'0'))," +
+            "CROSS JOIN JSON_TABLE(JSON_ARRAY(IF(" + numeric + ",LOWER(" + number + "),'0'))," +
             "'$' COLUMNS(n LONGTEXT PATH '$[0]')) AS input " +
             "CROSS JOIN JSON_TABLE(JSON_ARRAY(TRIM(LEADING '-' FROM SUBSTRING_INDEX(input.n,'e',1))," + sign + "," +
             "CASE WHEN LOCATE('e',input.n)=0 THEN 0 ELSE IF(SUBSTRING_INDEX(input.n,'e',-1) LIKE '-%',-1,1)*" +
