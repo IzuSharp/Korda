@@ -1,34 +1,40 @@
-using System.Text;
-
 namespace Korda.Orm;
 
 internal static class MySqlJsonScalarText
 {
-    // MySQL binary JSON drops insignificant decimal digits during extraction. In a
-    // text document keep raw numbers distinguishable from strings through the path walk.
-    // The second pass restores the member names after marking the value tokens.
+    // MySQL binary JSON normalizes decimal text. Tag only numbers whose original
+    // lexeme matters and escape strings that may resemble a tag after unquoting.
     private const string StringBody = """(?:[^"\\]++|\\.)*""";
-    private static readonly string Tokens = SqlText("\"(" + StringBody + ")\"|(-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?)");
-    private static readonly string Keys = SqlText("(\"(?:[^\"\\\\]|\\\\.)*?)~(\"\\s*:)|(\"" + StringBody + "\")");
-    private static readonly string Mark = SqlText("\"$1~$2\"");
-    private static readonly string Restore = SqlText("$1$2$3");
+    private const string OutsideString = "(?=(?:[^\"\\\\]++|\\\\.|\"" + StringBody + "\")*+\\z)";
+    private const string ValueString = "(?<!\\\\)\"[^\"\\\\~]*+(?:~|\\\\.)" + StringBody + "\"(?![[:space:]]*:)";
+    private const string PreciseNumber = """(?<![0-9.eE+-])-?(?:(?:0|[1-9][0-9]*)(?:[.][0-9]+(?:[eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+)|[1-9][0-9]{15,})(?![0-9.eE+-])""";
+    private static readonly string ToMark = SqlPattern("(?:" + ValueString + "|" + PreciseNumber + ")" + OutsideString);
+    private static readonly string ToRestore = SqlPattern("""(?<!\\)"(?:~""" + StringBody + "|" + StringBody +
+        """(?<=~))"(?![[:space:]]*:)""" + OutsideString);
 
-    private static string SqlText(string value) => "CONVERT(0x" + Convert.ToHexString(Encoding.ASCII.GetBytes(value)) + " USING utf8mb4)";
+    // Keep backslash spelling independent of the session's NO_BACKSLASH_ESCAPES.
+    private static string SqlPattern(string pattern) => "REPLACE('" + pattern.Replace('\\', '#') + "','#',CHAR(92))";
 
-    private const string KeyToken = "(\"" + StringBody + "\"[[:space:]]*:)";
-    private const string StringToken = "(\"" + StringBody + "\")";
-    private static readonly string MarkedNumbers = SqlText(KeyToken + "|\"~(-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?)\"|" + StringToken);
-    private static readonly string MarkedStrings = SqlText(KeyToken + "|(\"(?:[^\"\\\\]|\\\\.)*?)~(\")|" + StringToken);
-    private static readonly string Unmark = SqlText("$1$2$3$4");
+    private const string Tag = """IF(LEFT(h.t,1)='"',INSERT(h.t,CHAR_LENGTH(h.t),0,'~'),CONCAT('"~',h.t,'"'))""";
+    private const string Untag = """IF(RIGHT(h.t,2)='~"',INSERT(h.t,CHAR_LENGTH(h.t)-1,1,''),SUBSTR(h.t,3,CHAR_LENGTH(h.t)-3))""";
 
-    // Match complete keys before their values. A literal key or string can itself
-    // contain the number marker, escaped quotes or a colon.
-    internal static string RestoredDocument(string item)
+    private const string StartScan = "(WITH RECURSIVE s(v,p) AS (SELECT CONCAT(CONVERT(";
+
+    private static string FinishScan(string pattern, string replacement)
     {
-        string raw = "CAST(" + item + " AS CHAR CHARACTER SET utf8mb4)";
-        return "CASE WHEN LOCATE('~'," + raw + ")>0 THEN REGEXP_REPLACE(REGEXP_REPLACE(" + raw + "," +
-            MarkedNumbers + "," + Restore + ")," + MarkedStrings + "," + Unmark + ") ELSE " + raw + " END";
+        // ICU's replacement buffer can overflow with a valid packet even for a
+        // one-byte edit. Take only the token from ICU and edit the UTF-8 text in SQL.
+        // The seed is a long text expression also when the input is a short literal.
+        return " USING utf8mb4),REPEAT('',@@max_allowed_packet)),1 UNION ALL " +
+            "SELECT INSERT(s.v,h.n,CHAR_LENGTH(h.t),r.v),h.n+CHAR_LENGTH(r.v) " +
+            "FROM s JOIN (SELECT " + pattern + " rx) AS pat JOIN LATERAL " +
+            "(SELECT LEAST(s.p,GREATEST(1,CHAR_LENGTH(s.v))) i LIMIT 1) AS off " +
+            "JOIN LATERAL (SELECT REGEXP_INSTR(s.v,pat.rx,off.i) n,REGEXP_SUBSTR(s.v,pat.rx,off.i) t LIMIT 1) AS h " +
+            "JOIN LATERAL (SELECT " + replacement + " v LIMIT 1) AS r ON TRUE " +
+            "WHERE h.n>0 AND s.p<=CHAR_LENGTH(s.v)) SELECT v FROM s ORDER BY p DESC LIMIT 1)";
     }
+
+    internal static string RestoredDocument(string item) => StartScan + item + FinishScan(ToRestore, Untag);
 
     internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText)
     {
@@ -37,13 +43,9 @@ internal static class MySqlJsonScalarText
             writer.Visit(document, 0);
             return;
         }
-        // MySQL's ICU replacement buffer holds at most max_allowed_packet/2 UTF-16 units.
-        // Unescaped strings and small integer tokens need no marker or buffer copy.
-        writer.Write("(SELECT CASE WHEN LOCATE('~',src.raw)>0 OR LOCATE(CHAR(92),src.raw)>0 OR " +
-            "REGEXP_LIKE(src.raw,'[0-9]{16}|[0-9][.eE]') THEN REGEXP_REPLACE(REGEXP_REPLACE(src.raw," +
-            Tokens + "," + Mark + ")," + Keys + "," + Restore + ") ELSE src.raw END FROM (SELECT CONVERT(");
+        writer.Write(StartScan);
         WriteDocumentText(document, writer);
-        writer.Write(" USING utf8mb4) AS raw LIMIT 1) AS src)");
+        writer.Write(FinishScan(ToMark, Tag));
     }
 
     internal static void StartTable(SqlNode document, ISqlWriter writer, bool keepNumberText)
