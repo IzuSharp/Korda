@@ -58,6 +58,14 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.bigint()"))
             .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
 
+    internal static string? SerializedText(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).WithConditionalWrapper()
+            .Returning(SqlTypes.NullableText.Length(7)).DefaultOnError(Sql.Literal("bad", SqlTypes.NullableText.Length(7)))).Single(session);
+
+    internal static byte[]? SerializedBytes(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).WithConditionalWrapper()
+            .Returning(SqlTypes.NullableBinary)).Single(session);
+
     internal static JsonText Token(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(Sql.GetDataType<JsonText>())).Single(session);
 }

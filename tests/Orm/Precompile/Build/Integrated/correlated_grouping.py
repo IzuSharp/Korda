@@ -73,7 +73,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     stable = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "StableSqliteDefaultQueries.cs"]
     assert len(stable) == 9 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
     required = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteRequiredJsonQueries.cs"]
-    assert len(required) == 15 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
+    assert len(required) == 17 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
     floating = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteFloatingReturnQueries.cs"]
     assert len(floating) == 10 and all(site["classification"] == "Compiled" and site["templates"] for site in floating), floating
     prepare_json(app)

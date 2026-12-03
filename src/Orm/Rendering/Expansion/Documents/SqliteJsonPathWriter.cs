@@ -13,8 +13,8 @@ internal static class SqliteJsonPathWriter
         // SQL may still yield NULL for a required CLR target. Preserve the declared
         // descriptor so the ordinary result codec enforces that boundary on read.
         bool text = node.ResultType == SqlTypes.NullableText.Descriptor || node.ResultType == SqlTypes.Text.Descriptor;
-        int? width = !query ? JsonConstructorResult.CharacterLimit(node.ResultType) : null;
-        bool binary = !query && JsonConstructorResult.Binary(node.ResultType);
+        int? width = JsonConstructorResult.CharacterLimit(node.ResultType);
+        bool binary = JsonConstructorResult.Binary(node.ResultType);
         bool scalarWire = !query && text || width.HasValue || binary;
         bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor || node.ResultType == SqlTypes.Boolean.Descriptor;
         bool bigInteger = node.ResultType == SqlTypes.DecimalInteger.Descriptor || node.ResultType == SqlTypes.NullableDecimalInteger.Descriptor;
@@ -69,10 +69,13 @@ internal static class SqliteJsonPathWriter
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (requiredResult || utcResult || narrowInteger || bigInteger || decimalResult is not null || emptyRule is not null || errorRule is not null)
+        if (requiredResult || utcResult || narrowInteger || bigInteger || decimalResult is not null || query && scalarWire ||
+            emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
+            if (query && width.HasValue) RequireResult("serialized-bounded-text", "document.sqlite.json1-serialized-result");
+            if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
             if (decimalResult is not null) RequireResult(query ? "bounded-decimal" : "numeric-bounded-decimal", "document.sqlite.json1-bounded-decimal");
             if (bigInteger) RequireResult("bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
             if (narrowInteger) RequireResult("checked-" + node.ResultType.Id.Value, "document.sqlite.json1-checked-integer");
@@ -114,13 +117,18 @@ internal static class SqliteJsonPathWriter
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);
         if (dynamicPath || strict || methods.NeedsErrors) writer.Write($"WHEN failed THEN {failure} ");
-        bool serializeText = query && text;
+        bool serializeText = query && (text || width.HasValue || binary);
         if (wrapsMany && serializeText) writer.Write("WHEN many IS NULL AND j IS NULL THEN NULL ELSE ");
         else writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : $"WHEN many IS NOT NULL THEN {failure} ELSE ");
         if (query && !typedScalar)
         {
             string item = node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j";
-            if (serializeText) SqliteJsonQueryText.Write(wrapsMany ? $"coalesce(many,{item})" : item, writer);
+            if (serializeText)
+            {
+                string selected = wrapsMany ? $"coalesce(many,{item})" : item;
+                if (width.HasValue || binary) SqliteJsonScalarWire.WriteQuery(selected, width, binary, writer);
+                else SqliteJsonQueryText.Write(selected, writer);
+            }
             else writer.Write(item);
         }
         else if (scalarWire)
@@ -184,6 +192,7 @@ internal static class SqliteJsonPathWriter
                 case DocumentOnOutcome.Default:
                 case DocumentOnOutcome.Null: writer.Write("NULL"); break;
                 case DocumentOnOutcome.Value:
+                    if (query && width is int limit) { SqliteJsonScalarWire.WriteWidthFallback(outcome.DefaultValue!, limit, writer); break; }
                     if (temporal is not null) { temporal.WriteFallback(outcome.DefaultValue!, writer); break; }
                     if (integral) writer.Write("CAST(");
                     writer.Visit(outcome.DefaultValue!, 0);
@@ -195,8 +204,12 @@ internal static class SqliteJsonPathWriter
                     // only when this selected branch is evaluated.
                     writer.Write("json('JSON path " + role + "')");
                     break;
-                case DocumentOnOutcome.EmptyArray when query: writer.Write("'[]'"); break;
-                case DocumentOnOutcome.EmptyObject when query: writer.Write("'{}'"); break;
+                case DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject when query:
+                    string emptyContainer = outcome.Policy == DocumentOnOutcome.EmptyArray ? "[]" : "{}";
+                    if (width is < 2) writer.Write("json('JSON path " + role + "')");
+                    else if (binary) writer.Write(emptyContainer == "[]" ? "X'5B5D'" : "X'7B7D'");
+                    else writer.Write("'" + emptyContainer + "'");
+                    break;
                 default: throw Reject("outcome", "This outcome is not defined for the selected JSON operation.");
             }
         }
