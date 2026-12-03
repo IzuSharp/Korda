@@ -15,7 +15,7 @@ internal static class MySqlMemberIndexTokens
         "214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|" +
         "2147483[0-5][0-9]{2}|21474836[0-3][0-9]|214748364[0-7])";
     private static readonly string Grammar = Pattern(@"\A[ \t\n\r]*(?:(?:[sS][tT][rR][iI][cC][tT]|[lL][aA][xX])[ \t\n\r]*)?" +
-        @"\$(?:\.(?:" + Name + "|" + Quoted + @")|\[" + Index + @"\])*[ \t\n\r]*\z");
+        @"\$(?:\.(?:" + Name + "|" + Quoted + @")|\[(?:" + Index + @"|[ \t\n\r]*\*[ \t\n\r]*)\])*[ \t\n\r]*\z");
     private static readonly string QuotedLexeme = Pattern("\"" + @"(?:[^""\\]|\\.)*" + "\"");
 
     private static string Pattern(string regex) =>

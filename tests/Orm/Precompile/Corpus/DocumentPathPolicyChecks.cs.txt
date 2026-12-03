@@ -145,8 +145,15 @@ internal static partial class PathPolicyChecks
             catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["path"])) { }
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             {
+                foreach (var (wildcard, expected) in new[] { ("$.items[0].v[*]", "present"), ("strict $.items[0].v[*]", (string?)null) })
+                {
+                    trace.Clear();
+                    selector = wildcard;
+                    if (read(Path, Open) != expected || !trace.SequenceEqual(["path", "session"]))
+                        throw new InvalidDataException("The stored document lost the captured wildcard or its strictness.");
+                }
                 trace.Clear();
-                selector = "$[*]";
+                selector = "$[**]";
                 try
                 {
                     _ = read(Path, Open);
@@ -158,7 +165,7 @@ internal static partial class PathPolicyChecks
         }
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
-            cmd.CommandText = "UPDATE korda_path_rows SET payload=NULL,selector='$[*]'";
+            cmd.CommandText = "UPDATE korda_path_rows SET payload=NULL,selector='$[**]'";
             cmd.ExecuteNonQuery();
             foreach (var read in new Func<OrmSession, string?>[] { OriginalColumnPath.Read, CompiledColumnPath.Read })
             {
@@ -223,7 +230,19 @@ internal static partial class PathPolicyChecks
                 if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
                     throw new InvalidDataException("A changing escaped member lost its exact key, value or evaluation order.");
             }
-            foreach (string unsupported in new[] { "$[*]", "$.a ? (@ > 1)", "$.a.type()", "$[-1]", "$[01]",
+            foreach (var (json, path, expected) in new (string, string, string?)[] {
+                ("[3]", "$[*]", "3"), ("[[7],[]]", "strict $[*][*]", "7"),
+                ("[3,4]", "$[*]", null), ("3", "lax $[ * ]", "3"), ("3", "strict $[*]", null),
+                ("""{"a.b":[{"v":"selected"}]}""", """$."a.b"[*].v""", "selected") })
+            {
+                trace.Clear();
+                currentPath = path;
+                var observed = read(() => { trace.Add("doc"); return JsonText.Parse(json); }, sameGetter,
+                    () => { trace.Add("session"); return session; });
+                if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException("A changing array wildcard lost an element, cardinality or evaluation order.");
+            }
+            foreach (string unsupported in new[] { "$[**]", "$.a ? (@ > 1)", "$.a.type()", "$[-1]", "$[01]",
                 "$[2147483648]", "$.\"unfinished", """$."\u0000" """, """$."\ud800" """, """$."\udc00" """, "$.n\0tail" })
             {
                 trace.Clear();

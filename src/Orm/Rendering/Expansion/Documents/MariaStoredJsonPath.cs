@@ -48,17 +48,19 @@ internal static class MariaStoredJsonPath
         // reads of the base table are never joined on an unordered row number.
         string size = MySqlMemberIndexTokens.Width("w.tail");
         string arg = "SUBSTRING(w.tail,2,(" + size + ")-IF(LEFT(w.tail,1)='[',2,1))";
-        const string unwrap = "LEFT(w.tail,1)='.' AND NOT w.strict_mode AND JSON_TYPE(w.v)='ARRAY'";
+        const string wildcard = "(LEFT(w.tail,1)='[' AND LOCATE('*',SUBSTRING_INDEX(w.tail,']',1))>0)";
+        const string expand = "(JSON_TYPE(w.v)='ARRAY' AND ((LEFT(w.tail,1)='.' AND NOT w.strict_mode) OR " + wildcard + "))";
         writer.Write(" UNION ALL SELECT w.id,w.original,w.selector,CASE WHEN LEFT(w.tail,1)='.' AND JSON_TYPE(h.obj)='OBJECT' THEN " +
             "(SELECT COALESCE(k.v,'null') FROM JSON_TABLE(CASE WHEN JSON_TYPE(h.obj)='OBJECT' AND JSON_LENGTH(h.obj)>0 " +
             "THEN JSON_OBJECT_TO_ARRAY(h.obj) ELSE '[]' END,'$[*]' COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
             "WHERE CONVERT(k.label USING binary)=CONVERT(" + MySqlMemberIndexTokens.NameValue(arg) + " USING binary) ORDER BY k.n DESC LIMIT 1) " +
+            "WHEN " + wildcard + " THEN CASE WHEN JSON_TYPE(w.v)='ARRAY' THEN COALESCE(e.element,'null') WHEN NOT w.strict_mode THEN w.v END " +
             "WHEN LEFT(w.tail,1)='[' AND JSON_TYPE(w.v)='ARRAY' THEN JSON_EXTRACT(w.v,CONCAT('$['," + arg + ",']')) " +
             "WHEN LEFT(w.tail,1)='[' AND NOT w.strict_mode AND " + arg + "='0' THEN w.v END," +
-            "SUBSTRING(w.tail,(" + size + ")+1),w.strict_mode,CASE WHEN " + unwrap +
+            "SUBSTRING(w.tail,(" + size + ")+1),w.strict_mode,CASE WHEN " + expand +
             " THEN CONCAT(w.ord,LPAD(HEX(e.n),8,'0')) ELSE w.ord END FROM " + walk + " AS w JOIN JSON_TABLE(CASE WHEN " +
-            unwrap + " THEN w.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,element JSON PATH '$')) AS e " +
-            "JOIN JSON_TABLE(COALESCE(CASE WHEN " + unwrap + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
+            expand + " THEN w.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,element JSON PATH '$')) AS e " +
+            "JOIN JSON_TABLE(COALESCE(CASE WHEN " + expand + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
             "WHERE w.tail<>'' AND w.v IS NOT NULL)," + done + " AS (SELECT id,original,selector,v," +
             "ROW_NUMBER() OVER(PARTITION BY id ORDER BY ord) AS pos,COUNT(*) OVER(PARTITION BY id) AS n," +
             "MAX(v IS NULL) OVER(PARTITION BY id) AS bad FROM " + walk + " WHERE (tail='' AND v IS NOT NULL) OR (strict_mode AND v IS NULL))");

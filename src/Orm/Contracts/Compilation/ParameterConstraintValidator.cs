@@ -55,9 +55,9 @@ internal static class ParameterConstraintValidator
         }
         if (occurrence.Constraint == ParameterValueConstraint.MySqlJsonMemberIndexPath && value is string mysqlPath)
         {
-            if (!SqliteMemberIndexPath.Accepts(mysqlPath, allowNullCharacter: false))
+            if (!SqliteMemberIndexPath.Accepts(mysqlPath, allowNullCharacter: false, allowArrayWildcard: true))
                 throw new KordaOrmException("KORM-DIALECT-001", "document.json-table-path.path-parameter",
-                    "The bound MySQL-family SQL/JSON path requires member names without a null character and nonnegative Int32 array indices.");
+                    "The bound MySQL-family SQL/JSON path requires member names without a null character, nonnegative Int32 array indices or array wildcards.");
             return;
         }
         bool negative = occurrence.Constraint switch

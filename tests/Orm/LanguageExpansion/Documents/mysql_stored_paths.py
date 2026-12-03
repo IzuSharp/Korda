@@ -3,6 +3,46 @@ import json
 import subprocess
 
 
+def wildcard_cases():
+    # Each tuple contains the JSON_VALUE text and the unconditional JSON_QUERY results.
+    return [
+        ("[]", "$[*]", "missing", None),
+        ("[null]", "strict $[*]", None, [None]),
+        ("null", "lax $[ * ]", None, [None]),
+        ("null", "strict $[*]", "invalid", None),
+        ("3", "$[*]", "3", [3]),
+        ("3", "strict $[*]", "invalid", None),
+        ('"one"', "lax $[*]", "one", ["one"]),
+        ("{}", "$[*]", "invalid", [{}]),
+        ("{}", "strict $[*]", "invalid", None),
+        ("[3,2,1]", "$[*]", "invalid", [3, 2, 1]),
+        ("[[3,2],[],[null],5]", "$[*][*]", "invalid", [3, 2, None, 5]),
+        ("[[3,2],[],[null],5]", "strict $[*][*]", "invalid", None),
+        ('[{"n":[2,1]},{"n":[4]}]', "strict $[*].n[*]", "invalid", [2, 1, 4]),
+        ('{"a.b":[{"n":7}]}', '$."a.b"[*].n', "7", [7]),
+        ('[{"n":3},{}]', "$[*].n[*]", "3", [3]),
+        ('[{"n":3},{}]', "strict $[*].n[*]", "invalid", None),
+        (None, "$[*]", None, None),
+    ]
+
+
+def verify_postgres(psql):
+    def text(value):
+        if value is None:
+            return "NULL"
+        return "convert_from(decode('" + value.encode().hex() + "','hex'),'UTF8')"
+
+    cases = wildcard_cases()
+    source = ",".join(f"({i},{text(doc)}::json,{text(selector)}::jsonpath)"
+                      for i, (doc, selector, _, _) in enumerate(cases))
+    query = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
+             "JSON_QUERY(d,p WITH UNCONDITIONAL ARRAY WRAPPER NULL ON EMPTY NULL ON ERROR)) "
+             "FROM (VALUES " + source + ") AS inputs(i,d,p) ORDER BY i")
+    result = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=query + ";",
+                            text=True, capture_output=True, check=True)
+    assert [json.loads(row) for row in result.stdout.splitlines()] == [[scalar, wrapped] for _, _, scalar, wrapped in cases]
+
+
 def verify(client, family, directory, env):
     mysql = family == "mysql"
     prefix = "MySql" if mysql else "MariaDb"
@@ -42,7 +82,8 @@ def verify(client, family, directory, env):
         (r'{"λ":"first","\u03bb":"last"}', r'$."\u03bb"', "last", ["last"]),
         (r'{"a.b":[{"q\"r":{"🚀":7}}]}', r'strict $."a.b"[0]."q\"r".🚀', "7", [7]),
     ]
-    invalid = ["$.items[*]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
+    cases.extend(wildcard_cases())
+    invalid = ["$.items[**]", "$.x ? (@.n)", "$.name()", '$."unfinished', '$."x"junk', "$.n\0tail",
                "$[000]", "$[2147483648]", "$.a\nBAD", "X\n$.a", r'$."\u0000"', r'$."\ud800"',
                r'$."\udc00"', r'$."\ud800\u0041"', r'$."bad\x"']
     def literal(value):
@@ -88,7 +129,7 @@ def verify(client, family, directory, env):
         # A selected malformed document still produces the engine's original error.
         damaged = ("CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT,selector TEXT); "
                    """INSERT INTO member_source VALUES (1,'{"n":7}','$.n'),(2,'invalid','$.n'),"""
-                   """(3,'invalid','$.n[*]'),(4,'invalid',NULL); """)
+                   """(3,'invalid','$.n[**]'),(4,'invalid',NULL); """)
         for key in (1, 2, 3, 4):
             result = subprocess.run(execute, input=damaged + prepared(selected("id=" + str(key))),
                                     capture_output=True, text=True, env=env)
@@ -109,7 +150,11 @@ def verify(client, family, directory, env):
                          "INSERT INTO member_source VALUES (400," + literal(many) + ",'$.n'); " +
                          prepared(selected("id=400")))
             assert result.returncode == 0 and json.loads(result.stdout) == list(range(2051)), (prefix, result)
-            executed += 1
+            result = run("SET SESSION group_concat_max_len=4, max_recursive_iterations=3; " +
+                         "INSERT INTO member_source VALUES (400," + literal(many) + ",'$[*].n'); " +
+                         prepared(selected("id=400")))
+            assert result.returncode == 0 and json.loads(result.stdout) == list(range(2051)), (prefix, result)
+            executed += 2
     for capture_path in (False, True):
         shape = "path" if capture_path else "document"
         query = (directory / f"{prefix}-row-with-{shape}.sql").read_text()
@@ -118,7 +163,8 @@ def verify(client, family, directory, env):
         # Bind the same captured handle to all physical occurrences in statement order.
         bind = "SET @sql=" + literal(query) + "; PREPARE p FROM @sql;"
         using = " EXECUTE p USING " + ",".join("@input" for _ in range(query.count("?"))) + ";"
-        inputs = [("$.Name", ["upper", "upper", "missing"]), ("$.name", ["new", "new", "missing"])] if capture_path else [
+        inputs = [("$.Name", ["upper", "upper", "missing"]), ("$.name", ["new", "new", "missing"]),
+                  ("$.items[*].v", ["invalid", "invalid", "missing"])] if capture_path else [
             ('{"Name":"A","name":"B","items":[{"v":7}]}', ["B", "A", "7"]),
             ('{"Name":"C","name":"D"}', ["D", "C", "missing"]), (None, ["NULL"] * 3)]
         for value, expected in inputs:
