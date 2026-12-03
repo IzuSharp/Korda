@@ -19,6 +19,16 @@ internal static class MySqlConstructedWireCases
         Emit("boolean-bytes", Sql.Literal((bool?)false), SqlTypes.NullableBinary);
         Emit("null", Sql.Literal((string?)null, SqlTypes.NullableText), SqlTypes.NullableText.Length(3));
 
+        string[] booleanWords = ["t", " TRu ", "ye", "on", "1", "OFF", "n", "0", "o", "１", "falſe", "true.", "true\t", "true\u00a0"];
+        for (int i = 0; i < booleanWords.Length; i++)
+            Emit("boolean-word" + i, Sql.Literal(booleanWords[i], SqlTypes.NullableText), SqlTypes.NullableBoolean);
+        Emit("boolean-one", Sql.Literal((long?)1), SqlTypes.NullableBoolean);
+        Emit("boolean-zero", Sql.Literal((long?)0), SqlTypes.NullableBoolean);
+        Emit("boolean-two", Sql.Literal((int?)2), SqlTypes.NullableBoolean);
+        Emit("boolean-native-true", Sql.Literal((bool?)true), SqlTypes.NullableBoolean);
+        Emit("boolean-native-false", Sql.Literal((bool?)false), SqlTypes.NullableBoolean);
+        Emit("boolean-null", Sql.Literal((string?)null, SqlTypes.NullableText), SqlTypes.NullableBoolean);
+
         void Emit<TSource, TResult>(string label, Field<TSource> source, SqlType<TResult> target)
         {
             var path = Sql.Literal("$.v[0]");
@@ -31,7 +41,7 @@ internal static class MySqlConstructedWireCases
                 var field = expression.NullOnEmpty().NullOnError();
                 var writer = new TestWriter(profile, _ => throw new Exception("Literal wire fixture introduced a parameter."));
                 string sql = writer.Render(field.Node);
-                File.WriteAllText(Path.Combine(directory, family + "-wire-" + label + "-" + operation + ".sql"), "SELECT HEX(" + sql + ")");
+                File.WriteAllText(Path.Combine(directory, family + "-wire-" + label + "-" + operation + ".sql"), target.Descriptor.Id.Value == "boolean" ? "SELECT " + sql : "SELECT HEX(" + sql + ")");
             }
         }
     }

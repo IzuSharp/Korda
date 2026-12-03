@@ -14,6 +14,17 @@ internal static class MySqlOutcomeRuleCases
         var textDefault = Sql.Value(Sql.Param("text_default", SqlTypes.NullableText));
         var intDefault = Sql.Value(Sql.Param("int_default", SqlTypes.NullableInt32));
         var jsonDefault = Sql.Value(Sql.Param("json_default", Sql.NullableJsonType));
+        var boolCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-path.constructed-scalar.boolean");
+        var constructed = Sql.JsonArray(Sql.Literal("yes"));
+        foreach (var node in new[] { Sql.JsonValue(constructed, Sql.Literal("$[0]")).Returning(SqlTypes.NullableBoolean).Node,
+                                     Sql.JsonQuery(constructed, Sql.Literal("$[0]")).Returning(SqlTypes.NullableBoolean).Node })
+        {
+            var wrong = profile with { Rules = new WrongRule(boolCell with { Phase = ExpansionPhase.AfterDialect }) };
+            try { _ = new TestWriter(wrong, _ => throw new Exception("Rejected RETURNING visited an argument")).Render(node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+            throw new Exception("Typed boolean RETURNING accepted an incorrect phase.");
+        }
         foreach (var selection in new (string Operation, SqlNode[] Nodes)[] {
             ("document.null-on-empty", [scalar.NullOnEmpty().Node, query.NullOnEmpty().Node,
                 integer.NullOnEmpty().Node, bounded.NullOnEmpty().Node, Sql.JsonArray(query.NullOnEmpty()).Node]),

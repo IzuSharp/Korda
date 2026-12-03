@@ -703,7 +703,21 @@ def verify_constructed_wire(client, directory, prefix, env):
     assert len(observed) == len(cases), (len(observed), len(cases))
     for actual, (label, operation, _, _, expected) in zip(observed, cases):
         assert actual == ("NULL" if expected is None else expected.encode().hex().upper()), (prefix,label,operation,actual,expected)
-    return len(cases)
+    # PostgreSQL boolean input accepts unambiguous prefixes and ASCII whitespace.
+    # JSON_QUERY keeps the quotes around strings. A wrapped array cannot convert.
+    words = ["1", "1", "1", "1", "1", "0", "0", "0", None, None, None, None, "1", None]
+    boolean_cases = [("boolean-word" + str(i), value, None) for i, value in enumerate(words)]
+    boolean_cases += [("boolean-one", "1", "1"), ("boolean-zero", "0", "0"), ("boolean-two", None, None),
+                      ("boolean-native-true", "1", "1"), ("boolean-native-false", "0", "0"), ("boolean-null", None, None)]
+    expectations = [(label, op, value if op == "value" else None if op == "wrapped" else query)
+                    for label, value, query in boolean_cases for op in ("value", "query", "conditional", "wrapped")]
+    statements = [(directory / f"{prefix}-wire-{label}-{op}.sql").read_text() for label, op, _ in expectations]
+    with_booleans = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                                   input="SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES';\n" +
+                                   ";\n".join(statements) + ";\n", text=True, capture_output=True, env=env, check=True)
+    for (label, op, expected), actual in zip(expectations, with_booleans.stdout.splitlines(), strict=True):
+        assert actual == ("NULL" if expected is None else expected), (prefix, label, op, actual, expected)
+    return len(cases) + len(expectations)
 
 
 def verify_column_filters(client, directory, prefix, env):
