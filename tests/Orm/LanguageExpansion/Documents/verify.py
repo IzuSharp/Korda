@@ -7,13 +7,18 @@ import ordered_json_arrays
 import mysql_json_value
 import sqlite_json_paths
 import sqlite_json_regex
+import sqlite_json_column_paths
 import postgres_json_value_defaults
 import mysql_document_paths
+import mysql_stored_paths
 import mysql_temporal_precision
 import os
 import platform
 import shlex
 import sqlite3
+import sqlite_json_scalar_wire
+import sqlite_json_query_wire
+import sqlite_json_decimal
 import subprocess
 import sys
 import tempfile
@@ -55,6 +60,8 @@ def aggregate_profiles(family, row):
 
 def verify_sqlite(directory):
     sqlite_json_regex.verify_local(directory)
+    sqlite_json_decimal.verify_local(directory)
+    sqlite_json_column_paths.verify(directory)
     with sqlite3.connect(":memory:") as db:
         assert db.execute((directory / "Sqlite-inspection.sql").read_text()).fetchone() == (17, 23, "<r/>", 29)
         result = db.execute((directory / "sqlite.sql").read_text()).fetchone()
@@ -82,9 +89,16 @@ def verify_postgres(psql, directory):
                               stdout=subprocess.PIPE, input=sql).stdout.strip()
 
     assert run((directory / "PostgreSql-inspection.sql").read_text()) == "17|23|<r/>|29"
+    sqlite_json_scalar_wire.verify(directory, run)
+    sqlite_json_query_wire.verify(directory, run)
+    sqlite_json_paths.verify_utc_oracle(run)
+    sqlite_json_paths.verify_narrow_oracle(directory, run)
+    sqlite_json_decimal.verify(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
     postgres_json_value_defaults.verify(directory, run)
+    mysql_stored_paths.verify_postgres(psql)
     sqlite_json_regex.verify_oracle(directory, run)
+    sqlite_json_column_paths.verify_oracle(directory, run)
     row = json.loads(run((directory / "postgres.sql").read_text()))
     assert row[:10] == [None, None, None, "A", "B", True, 3, None, False, None], row
     assert row[10:] == [[1], "[null, 1]", [1], '<r id="1">&lt;&amp;</r>', True, "&lt;&amp;", True,
@@ -184,6 +198,9 @@ def main():
                         "-p:PublishAot=true", "-o", out], check=True)
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql], check=True)
         verify_sqlite(sql)
+        if not sys.argv[1:]:
+            sqlite_json_scalar_wire.verify(sql)
+            sqlite_json_query_wire.verify(sql)
         if low_packet := os.environ.get("KORDA_DOCUMENT_MYSQL_LOW_PACKET_CLIENT"):
             ordered_json_arrays.verify_low_packet(shlex.split(low_packet),sql)
         if sys.argv[1:]:

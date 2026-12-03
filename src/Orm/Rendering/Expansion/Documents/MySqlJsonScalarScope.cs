@@ -51,6 +51,8 @@ internal static class MySqlJsonScalarScope
         if (node.Arguments.Length != 0 && node.Arguments[0] is ColumnNode input && writer is RenderContext context &&
             context.Scope.UnqualifiedTarget != input.Relation)
             (qualifiers ??= new(StringComparer.OrdinalIgnoreCase)).Add(context.Scope.Relation(input.Relation).Segments[0]);
+        if (node.Arguments.Length == 2 && node.Arguments[1] is ColumnNode path)
+            Visit(path);
         if (IsColumnExpression(node.OnEmpty.DefaultValue)) Visit(node.OnEmpty.DefaultValue!);
         if (IsColumnExpression(node.OnError.DefaultValue)) Visit(node.OnError.DefaultValue!);
         if (qualifiers is null) return "";

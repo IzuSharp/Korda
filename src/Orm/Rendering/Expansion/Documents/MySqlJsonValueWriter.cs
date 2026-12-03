@@ -10,6 +10,7 @@ internal static class MySqlJsonValueWriter
             throw Unsupported("document.mysql.json-value.version", "The supported MySQL JSON_VALUE profile is 8.4.");
 
         // A JSON null or SQL NULL can return SQL NULL even with ERROR on both exceptional outcomes.
+        MySqlJsonOutcomePolicy.Validate(node, writer);
         var type = node.Returning;
         bool single = type == SqlTypes.NullableFloat32.Descriptor;
         var bounded = JsonNumberTarget.NarrowInteger(type) ?? JsonNumberTarget.FacetedDecimal(type);
@@ -32,7 +33,7 @@ internal static class MySqlJsonValueWriter
         if (path.Value.IndexOf((char)0) >= 0 || (!noBackslashEscapes && path.Value.Contains((char)92)))
             throw Unsupported("document.mysql.json-value.path-spelling", "This path requires the declared NO_BACKSLASH_ESCAPES mode.");
 
-        if (MySqlJsonMemberChain.SignedInput(type, document, path.Value) is { } chain)
+        if (MySqlJsonMemberChain.ForInput(document, path.Value) is { } chain)
         {
             MySqlJsonScalarOutcomeWriter.Write(node, document, "$", result, bounded, writer, chain);
             return;

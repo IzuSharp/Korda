@@ -34,7 +34,15 @@ internal sealed partial class StructuralSqlOperand
         else
         {
             var args = new object?[method.Parameters.Length];
-            foreach (var argument in call.Arguments) args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
+            bool hasDefault = DocumentOption.StartsDefault(method) ||
+                binding.OperationId is "document.default-on-empty" or "document.default-on-error";
+            foreach (var argument in call.Arguments)
+            {
+                var parameter = argument.Parameter!;
+                args[parameter.Ordinal] = hasDefault && parameter.Ordinal == 1
+                    ? ReadOperatorOperand(argument.Value, parameter.Type)
+                    : Read(argument.Value, parameter.Type);
+            }
             value = StructuralDocumentConstructor.Outcome(method.Name, args, input);
             if (model || binding.OperationId == "document.returning")
                 RecordReceiverOperation(binding, input, StructuralDocumentConstructor.ReceiverKind(args[0], input));

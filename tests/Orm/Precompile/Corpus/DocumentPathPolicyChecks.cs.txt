@@ -1,0 +1,415 @@
+#nullable enable
+using System.Data.Common;
+using System.Diagnostics.Metrics;
+using System.Text.Json;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static partial class PathPolicyChecks
+{
+    private delegate string? Read(Func<JsonText?> document, Func<string> path, Func<OrmSession> session);
+    private sealed record PathCase(string Receiver, string Policy, string Source, string Path, Read Compiled, Read Original);
+
+    private static IEnumerable<(PathCase Site, int Index, string? Document, string Group)> Inputs()
+    {
+        foreach (var site in Cases)
+        {
+            for (int i = 0; i < Documents.Length; i++)
+                yield return (site, i, Documents[i], "");
+            if (site.Source != "Runtime") continue;
+            foreach (var (label, samples) in new[] { ("-wildcard", ChangingWildcards), ("-range", ChangingRanges), ("-list", ChangingLists) })
+                for (int i = 0; i < samples.Length; i++)
+                    yield return (site with { Path = samples[i].Path }, i, samples[i].Document, label);
+        }
+    }
+
+    internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family, string record = "policy")
+    {
+        if (family == DatabaseFamily.PostgreSql)
+            Reference(db);
+        using var meter = new MeterListener();
+        long hits = 0, misses = 0;
+        meter.InstrumentPublished = (instrument, listener) =>
+        {
+            if (instrument.Meter.Name == "Korda.Orm" && instrument.Name == "korda.orm.precompile.dispatches")
+                listener.EnableMeasurementEvents(instrument);
+        };
+        meter.SetMeasurementEventCallback<long>((instrument, value, tags, state) =>
+        {
+            foreach (var tag in tags)
+                if (tag.Value is "CompiledHit") hits += value;
+                else if (tag.Value is "RuntimeProfileMiss") misses += value;
+        });
+        meter.Start();
+        var counts = new Dictionary<string, (long Hits, long Misses)> { [""] = default, ["-wildcard"] = default, ["-range"] = default, ["-list"] = default };
+        foreach (var (path, index, input, group) in Inputs())
+        {
+            string? original = null;
+            foreach (var execute in new[] { path.Original, path.Compiled })
+            {
+                long previousHits = hits, previousMisses = misses;
+                var events = new List<string>();
+                string result;
+                try
+                {
+                    var value = execute(() => { events.Add("doc"); return input is null ? null : JsonText.Parse(input); },
+                        () => { events.Add("path"); return path.Path; }, () => { events.Add("session"); return session; });
+                    result = Observed(value, path.Receiver);
+                }
+                catch (KordaOrmException error) { result = "korda/" + error.Code + "/" + error.Operation; }
+                catch (MySqlConnector.MySqlException error) { result = $"db/{error.SqlState}/{error.Number}"; }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1 &&
+                    error.SqliteExtendedErrorCode == 1 && error.Message.Contains("malformed JSON", StringComparison.Ordinal))
+                {
+                    result = "db/sqlite/1/malformed-json";
+                }
+                catch (DbException error) { result = "db/" + error.SqlState; }
+                if (!events.SequenceEqual(path.Source == "Runtime" ? ["doc", "path", "session"] : ["doc", "session"]))
+                    throw new InvalidDataException("The document and path getters moved for " + path);
+                bool compiled = original is not null;
+                bool matched = record == "policy";
+                if (hits - previousHits != (compiled && matched ? 1 : 0) ||
+                    misses - previousMisses != (compiled && !matched ? 1 : 0))
+                    throw new InvalidDataException($"Unexpected dispatch for {family} {path.Receiver}/{path.Policy}/{path.Source} {record}.");
+                var count = counts[group];
+                counts[group] = (count.Hits + hits - previousHits, count.Misses + misses - previousMisses);
+                if (original is not null && result != original) throw new InvalidDataException($"Original {original}, Auto {result} for {path} document {index}.");
+                original = result;
+            }
+            string label = record + group;
+            Console.WriteLine($"{label}\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{index}\t{original}");
+        }
+        foreach (var (group, count) in counts)
+            Console.WriteLine($"dispatch{group}\t{record}\t{count.Hits}\t{count.Misses}");
+        VerifyChangingPath(session, family);
+        VerifyStagedDefaults(session, family);
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            PreparePath(db, family);
+        VerifyColumnPath(db, session, family);
+    }
+
+    private delegate string? StagedDefault(Func<JsonText?> document, Func<string> path, Func<string?> fallback, Func<OrmSession> session);
+
+    private static void VerifyStagedDefaults(OrmSession session, DatabaseFamily family)
+    {
+        foreach (var (onEmpty, read) in new (bool, StagedDefault)[] {
+            (true, CompiledStagedDefaults.OnEmpty), (true, OriginalStagedDefaults.OnEmpty),
+            (false, CompiledStagedDefaults.OnError), (false, OriginalStagedDefaults.OnError) })
+        {
+            foreach (var (input, expected) in new (string?, string?)[] {
+                ("""{"v":"hit"}""", "hit"), ("""{"v":null}""", null), (null, null),
+                ("{}", onEmpty ? "fallback" : null), ("""{"v":[1,2]}""", onEmpty ? null : "fallback") })
+            {
+                var trace = new List<string>();
+                string? actual = read(() => { trace.Add("doc"); return input is null ? null : JsonText.Parse(input); },
+                    () => { trace.Add("path"); return "$.v"; }, () => { trace.Add("fallback"); return "fallback"; },
+                    () => { trace.Add("session"); return session; });
+                if (actual != expected || !trace.SequenceEqual(["doc", "path", "fallback", "session"]))
+                    throw new InvalidDataException($"Staged DEFAULT returned {actual} after {string.Join(",", trace)} on {family}.");
+            }
+
+            // A present item makes the SQL fallback unnecessary. Its C# argument
+            // still evaluates before the terminal's session getter.
+            string[] order = ["doc", "path", "fallback", "session"];
+            for (int i = 0; i < order.Length; i++)
+            {
+                var trace = new List<string>();
+                T Visit<T>(string name, T result)
+                {
+                    trace.Add(name);
+                    return name == order[i] ? throw new FormatException(name) : result;
+                }
+                try
+                {
+                    read(() => Visit("doc", JsonText.Parse("""{"v":"hit"}""")), () => Visit("path", "$.v"),
+                        () => Visit("fallback", "unused"), () => Visit("session", session));
+                    throw new InvalidDataException("A staged DEFAULT swallowed a capture exception.");
+                }
+                catch (FormatException ex) when (ex.Message == order[i] && trace.SequenceEqual(order.Take(i + 1))) { }
+            }
+        }
+        Console.WriteLine($"staged-defaults\t{family}\tverified");
+    }
+
+    private static void VerifyColumnPath(DbConnection db, OrmSession session, DatabaseFamily family)
+    {
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS korda_path_rows(payload JSON,selector VARCHAR(100))";
+        cmd.ExecuteNonQuery();
+        cmd.CommandText = "DELETE FROM korda_path_rows";
+        cmd.ExecuteNonQuery();
+        cmd.CommandText = """INSERT INTO korda_path_rows VALUES ('{"items":[{"v":"present"},{"v":"next"}]}','$.items[0].v')""";
+        cmd.ExecuteNonQuery();
+        foreach (var (path, expected) in new[] { ("$.items[0].v", "present"), ("$.items[1].v", "next"), ("$.absent", (string?)null) })
+        {
+            cmd.CommandText = $"UPDATE korda_path_rows SET selector='{path}'";
+            cmd.ExecuteNonQuery();
+            string? original = OriginalColumnPath.Read(session);
+            string? compiled = CompiledColumnPath.Read(session);
+            if (original != expected || compiled != original)
+                throw new InvalidDataException($"Stored path {path} expected {expected}, got {original} and {compiled}.");
+        }
+        cmd.CommandText = "UPDATE korda_path_rows SET selector='$.slot'";
+        cmd.ExecuteNonQuery();
+        foreach (var read in new Func<Func<JsonText?>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithDocument, CompiledColumnPath.WithDocument })
+        {
+            string? source = null;
+            var trace = new List<string>();
+            JsonText? Document() { trace.Add("document"); return source is null ? null : JsonText.Parse(source); }
+            OrmSession Open() { trace.Add("session"); return session; }
+            foreach (var (json, value) in new (string?, string?)[] {
+                ("""{"slot":"first"}""", "first"), (null, null), ("""{"slot":"next"}""", "next") })
+            {
+                trace.Clear();
+                source = json;
+                if (read(Document, Open) != value || !trace.SequenceEqual(["document", "session"]))
+                    throw new InvalidDataException("The row selector lost its current document or moved its getter.");
+            }
+            trace.Clear();
+            try
+            {
+                read(() => { trace.Add("document"); throw new FormatException("capture"); }, Open);
+                throw new InvalidDataException("The row selector swallowed its source exception.");
+            }
+            catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["document"])) { }
+        }
+        foreach (var read in new Func<Func<string>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithPath, CompiledColumnPath.WithPath })
+        {
+            string selector = "";
+            var trace = new List<string>();
+            string Path() { trace.Add("path"); return selector; }
+            OrmSession Open() { trace.Add("session"); return session; }
+            foreach (var (input, expected) in new[] { ("$.items[1].v", "next"), ("$.items[0].v", "present") })
+            {
+                trace.Clear();
+                selector = input;
+                if (read(Path, Open) != expected || !trace.SequenceEqual(["path", "session"]))
+                    throw new InvalidDataException("The stored document lost or duplicated its captured selector.");
+            }
+            trace.Clear();
+            try
+            {
+                read(() => { trace.Add("path"); throw new FormatException("capture"); }, Open);
+                throw new InvalidDataException("The stored document swallowed its path exception.");
+            }
+            catch (FormatException error) when (error.Message == "capture" && trace.SequenceEqual(["path"])) { }
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                foreach (var (wildcard, expected) in new[] { ("$.items[0].v[*]", "present"), ("strict $.items[0].v[*]", (string?)null),
+                    ("$.items[0].v.type()", "string"), ("$.items.type()", "array") })
+                {
+                    trace.Clear();
+                    selector = wildcard;
+                    if (read(Path, Open) != expected || !trace.SequenceEqual(["path", "session"]))
+                        throw new InvalidDataException("The stored document lost the captured wildcard or its strictness.");
+                }
+                trace.Clear();
+                selector = "$[**]";
+                try
+                {
+                    _ = read(Path, Open);
+                    throw new InvalidDataException("An unproved captured selector reached the stored document.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["path", "session"])) { }
+            }
+        }
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+        {
+            cmd.CommandText = "UPDATE korda_path_rows SET payload=NULL,selector='$[**]'";
+            cmd.ExecuteNonQuery();
+            foreach (var read in new Func<OrmSession, string?>[] { OriginalColumnPath.Read, CompiledColumnPath.Read })
+            {
+                try
+                {
+                    _ = read(session);
+                    throw new InvalidDataException("A SQL NULL document hid the invalid stored selector.");
+                }
+                catch (MySqlConnector.MySqlException error) when (
+                    error.Number == (family == DatabaseFamily.MySql ? 3665 : 4176) &&
+                    error.Message.Contains("KORDA_JSON_COLUMN_PATH", StringComparison.Ordinal)) { }
+            }
+            cmd.CommandText = "DELETE FROM korda_path_rows";
+            cmd.ExecuteNonQuery();
+            foreach (var read in new Func<Func<string>, Func<OrmSession>, string?>[] { OriginalColumnPath.WithPath, CompiledColumnPath.WithPath })
+            {
+                var trace = new List<string>();
+                try
+                {
+                    _ = read(() => { trace.Add("path"); return "$[01]"; },
+                        () => { trace.Add("session"); return session; });
+                    throw new InvalidDataException("An empty relation hid the invalid captured selector.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["path", "session"])) { }
+            }
+        }
+        Console.WriteLine($"stored-path\t{family}\tverified");
+    }
+
+    private static void VerifyChangingPath(OrmSession session, DatabaseFamily family)
+    {
+        var site = Cases.SingleOrDefault(c => c.Receiver == "Value" && c.Policy == "NullOnError" && c.Source == "Runtime");
+        if (site is null) return;
+        const string source = """{"items":[{"v":"first"},{"v":"second"}],"name":"old","name":"new"}""";
+        foreach (var read in new[] { site.Original, site.Compiled })
+        {
+            var trace = new List<string>();
+            string currentPath = "";
+            string ReadPath() { trace.Add("path"); return currentPath; }
+            Func<string> sameGetter = ReadPath;
+            foreach (var (path, expected) in new[] { ("$.items[0].v", "first"), ("$.items[1].v", "second"),
+                ("strict $.items[2].v", null), (" lax $.name ", "new"), ("$.items[0].v", "first") })
+            {
+                trace.Clear();
+                currentPath = path;
+                string? result = read(() => { trace.Add("doc"); return JsonText.Parse(source); },
+                    sameGetter, () => { trace.Add("session"); return session; });
+                if (result != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException($"Changing path {path} returned {result} on {family}.");
+            }
+            if (family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) continue;
+            const string quotedKeys = """{"a.b":[{"q\"r":{"🚀":"selected"}}],"\u03bb":"old","λ":"last","":"empty","🚀":"rocket"}""";
+            foreach (var (selector, expected) in new[] {
+                ("""strict $."a.b"[0]."q\"r".🚀""", "selected"), ("""$."\ud83d\ude80" """, "rocket"),
+                ("$.λ", "last"), ("""$."\u03bb" """, "last"), ("$.\"\"", "empty") })
+            {
+                trace.Clear();
+                currentPath = selector;
+                var observed = read(() => { trace.Add("doc"); return JsonText.Parse(quotedKeys); }, sameGetter,
+                    () => { trace.Add("session"); return session; });
+                if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException("A changing escaped member lost its exact key, value or evaluation order.");
+            }
+            foreach (var (json, path, expected) in new (string, string, string?)[] {
+                ("12345678901234567890123", "$.type()", "number"), ("\"~123\"", "$.type()", "string"),
+                ("[]", "strict $.SiZe()", "0"), ("[1,2]", "$.size()", "2"),
+                ("true", "$.size().type()", "number"), ("true", "strict $.size()", null),
+                ("[]", "$.TYPE().type( )", "string"), ("null", "$.type()", "null"),
+                ("[3]", "$[*]", "3"), ("[[7],[]]", "strict $[*][*]", "7"),
+                ("[3,4]", "$[*]", null), ("3", "lax $[ * ]", "3"), ("3", "strict $[*]", null),
+                ("""{"a.b":[{"v":"selected"}]}""", """$."a.b"[*].v""", "selected") })
+            {
+                trace.Clear();
+                currentPath = path;
+                var observed = read(() => { trace.Add("doc"); return JsonText.Parse(json); }, sameGetter,
+                    () => { trace.Add("session"); return session; });
+                if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException("A changing selector returned the wrong value or changed the getter order.");
+            }
+            foreach (var (json, path, expected) in new (string, string, string?)[] {
+                ("[1,3,7]", "$[LaSt]", "7"), ("[1,3,7]", "$[ last\t-\n1 ]", "3"),
+                ("[1]", "$[last-2147483647]", null), ("9", "lax $[last-0]", "9"),
+                ("9", "strict $[last]", null), ("""{"a.b":[1,2]}""", """$."a.b"[last]""", "2"),
+                ("[[1,2],[]]", "$[last-1].size()", "2"), ("""["x",{}]""", "$[last].type()", "object"),
+                ("[2,1,3]", "$.size()[last]", "3"),
+                ("[1,3,7]", "$[last to last]", "7"), ("[1,3,7]", "$[-2 to +0]", "1"), ("[3,2,1]", "$[0 to+0]", "3"),
+                ("[1,3,7]", "$[1 to last]", null), ("[1]", "strict $[0 to 2]", null),
+                ("null", "$[0 to 0].type()", "null"), ("[1,3,7]", "$[9,1,9]", "3"),
+                ("[1,3,7]", "$[0,0]", null), ("[1,3,7]", "strict $[99,1]", null), ("3", "$[-1,0].type()", "number") })
+            {
+                trace.Clear();
+                currentPath = path;
+                var observed = read(() => { trace.Add("doc"); return JsonText.Parse(json); }, sameGetter,
+                    () => { trace.Add("session"); return session; });
+                if (observed != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException("The changing subscript selected unexpected items or changed the getter order.");
+            }
+            foreach (string unsupported in new[] { "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to last,,0]", "$[0,]", "$[,1]", "$[1,01]", "$[*,0]", "$[0 to]", "$[last to last+1]", "$[0too1]", "$[1to-2]", "$[0 to2]", "$[**]", "$.a ? (@ > 1)", "$.a.type(1)", "$.a.size(1)", "$[-1]", "$[01]",
+                "$[2147483648]", "$.\"unfinished", """$."\u0000" """, """$."\ud800" """, """$."\udc00" """, "$.n\0tail" })
+            {
+                trace.Clear();
+                currentPath = unsupported;
+                try
+                {
+                    read(() => { trace.Add("doc"); return null; }, sameGetter,
+                        () => { trace.Add("session"); return session; });
+                    throw new InvalidDataException($"A SQL NULL document hid the unsupported selector {unsupported}.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["doc", "path", "session"])) { }
+            }
+        }
+    }
+
+    private static string Observed(string? value, string receiver)
+    {
+        if (value is null) return "null";
+        if (receiver == "Value") return "text/" + value;
+        using var dom = JsonDocument.Parse(value);
+        using var bytes = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(bytes)) dom.RootElement.WriteTo(writer);
+        return "json/" + System.Text.Encoding.UTF8.GetString(bytes.ToArray());
+    }
+
+    private static void Reference(DbConnection db)
+    {
+        foreach (var (path, i, input, group) in Inputs())
+        {
+            string policy = "";
+            if (path.Policy != "Returning")
+            {
+                string sentinel = path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? "empty" : "error";
+                string fallback = path.Receiver == "Value" ? sentinel : ("\"" + sentinel + "\"");
+                policy = path.Policy.StartsWith("Default", StringComparison.Ordinal) ? "DEFAULT '" + fallback + "'"
+                    : path.Policy.StartsWith("Error", StringComparison.Ordinal) ? "ERROR" : "NULL";
+                policy += path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? " ON EMPTY" : " ON ERROR";
+            }
+            string operation = path.Receiver == "Value" ? "JSON_VALUE" : "JSON_QUERY";
+            string target = path.Receiver switch { "Value" => "text", "Query" => "json WITHOUT WRAPPER", _ => "json WITH UNCONDITIONAL WRAPPER" };
+            using var command = db.CreateCommand();
+            command.CommandText = $"SELECT {operation}(CAST(@d AS json), '{path.Path.Replace("'", "''")}' RETURNING {target} {policy})::text";
+            var parameter = command.CreateParameter();
+            parameter.ParameterName = "d";
+            parameter.DbType = System.Data.DbType.String;
+            parameter.Value = (object?)input ?? DBNull.Value;
+            command.Parameters.Add(parameter);
+            string result;
+            try { result = Observed(command.ExecuteScalar() as string, path.Receiver); }
+            catch (DbException error) { result = "db/" + error.SqlState; }
+            string label = "reference" + group;
+            Console.WriteLine($"{label}\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{i}\t{result}");
+        }
+    }
+
+    private static void PreparePath(DbConnection db, DatabaseFamily family)
+    {
+        foreach (bool parameterized in new[] { false, true })
+        {
+            string path = parameterized ? "@path" : "'$[0]'";
+            Probe("table-row", $"SELECT v FROM JSON_TABLE('[7]', {path} COLUMNS(v INT PATH '$')) AS jt");
+            Probe("table-column", $"SELECT v FROM JSON_TABLE('[7]', '$' COLUMNS(v INT PATH {path})) AS jt");
+            if (family == DatabaseFamily.MySql)
+                Probe("native-value-policies", $"SELECT JSON_VALUE('[7]', {path} RETURNING SIGNED NULL ON EMPTY NULL ON ERROR)");
+            else
+            {
+                Probe("native-value", $"SELECT JSON_VALUE('[7]', {path})");
+                Probe("native-query", $"SELECT JSON_QUERY('[[7]]', {path})");
+                Probe("native-value-policies", $"SELECT JSON_VALUE('[7]', {path} RETURNING SIGNED NULL ON EMPTY NULL ON ERROR)");
+            }
+
+            void Probe(string name, string sql)
+            {
+                using var command = db.CreateCommand();
+                command.CommandText = sql;
+                if (parameterized)
+                {
+                    var argument = command.CreateParameter();
+                    argument.ParameterName = "path";
+                    argument.Value = "$[0]";
+                    command.Parameters.Add(argument);
+                }
+                string stage = "prepare";
+                string observed;
+                try
+                {
+                    command.Prepare();
+                    stage = "execute";
+                    observed = "value/" + Convert.ToString(command.ExecuteScalar(), System.Globalization.CultureInfo.InvariantCulture);
+                }
+                catch (MySqlConnector.MySqlException error) { observed = $"{stage}/{error.SqlState}/{error.Number}"; }
+                Console.WriteLine($"prepared\t{name}\t{parameterized}\t{observed}");
+            }
+        }
+    }
+}

@@ -30,11 +30,22 @@ internal static class RoutineValueInputs
         (matcher.Match(field.TargetMethod).Binding?.OperationId is "atom.a02.literal" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" ||
          RetainedColumn(field));
 
-    private static bool RetainedColumn(IInvocationOperation field) =>
+    internal static bool RetainedColumn(IInvocationOperation field) =>
         field.Instance is ILocalReferenceOperation && field.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(Table).Assembly.FullName &&
         field.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
             "M:Korda.Orm.Table.Column``1(System.String,Korda.Orm.SqlType{``0})" &&
         field.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value.ConstantValue is { HasValue: true, Value: string };
+
+    private static SqlTypeDescriptor? CaptureDescriptor(ScalarValueType? scalar, SqlTypeDescriptor captured)
+    {
+        if (scalar is null) return null;
+        if (captured == scalar.Descriptor) return scalar.Descriptor;
+        if (captured == scalar.InferredDescriptor) return scalar.InferredDescriptor;
+        if (scalar.Carrier != SpecialType.System_String || captured.Facets.Length is not { } width) return null;
+        var text = captured.Nullability == SqlNullability.Nullable ? SqlTypes.NullableText.Descriptor : SqlTypes.Text.Descriptor;
+        var bounded = SqlTypeInspection.SetLength(text, width);
+        return bounded == captured ? bounded : null;
+    }
 
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
         SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null)
@@ -93,8 +104,7 @@ internal static class RoutineValueInputs
                     raw = call.Arguments.Single(a => a.Parameter!.Ordinal == capture.ParameterOrdinal);
                     var scalar = ScalarValueType.Find(raw.Parameter!.Type) ?? DocumentScalar.Find(raw.Parameter.Type);
                     // Compare portable descriptor identity, then use the ordinary compiler-host SQL type.
-                    descriptor = scalar is null ? null : capture.Descriptor == scalar.Descriptor ? scalar.Descriptor :
-                        scalar.Member == nameof(SqlTypes.Text) && capture.Descriptor == SqlTypes.NullableText.Descriptor ? SqlTypes.NullableText.Descriptor : null;
+                    descriptor = CaptureDescriptor(scalar, capture.Descriptor);
                 }
                 if (descriptor is null)
                 {

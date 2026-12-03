@@ -35,6 +35,33 @@ internal static partial class Program
         foreach (var invalid in new[] { -limit, limit })
             Reject("KORM-BIND-005", () => services.ValidateValue(wideType, invalid, new(default, -1, 0, "", wideType.Descriptor)));
 
+        var path = Sql.Literal("$.n");
+        var json = Sql.Value(Sql.Json("""{"n":1.245}"""));
+        Check(await Sql.Select(Sql.JsonValue(json, path).Returning(SqlTypes.Decimal)).SingleAsync(session) == 1.245m);
+        Check(await Sql.Select(Sql.JsonQuery(json, path).Returning(SqlTypes.Decimal.Precision(6, 2))).SingleAsync(session) == 1.25m);
+        Check(await Sql.Select(Sql.JsonValue(Sql.Value(Sql.Json("""{"n":-1.5}""")), path)
+            .Returning(SqlTypes.NullableDecimal.Precision(3))).SingleAsync(session) == -2m);
+        var wide = (BigInteger.One << 111) + 1;
+        var document = Sql.Value(Sql.Json("{\"n\":" + wide.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}"));
+        Check(await Sql.Select(Sql.JsonQuery(document, path).Returning(wideType)).SingleAsync(session) == wide);
+        Reject("KORM-TYPE-005", () => Sql.Select(Sql.JsonValue(json, path).Returning(wideType)).Single(session));
+
+        foreach (var number in new[] { "79228162514264337593543950335.0", "-79228162514264337593543950335.0" })
+        {
+            var payload = Sql.Value(Sql.Json("{\"n\":" + number + "}"));
+            Reject("KORM-TYPE-005", () => Sql.Select(Sql.JsonQuery(payload, path).Returning(SqlTypes.Decimal)).Single(session));
+        }
+        Check(await Sql.Select(Sql.JsonQuery(Sql.Value(Sql.Json("79228162514264337593543950335")), Sql.Literal("$"))
+            .Returning(SqlTypes.Decimal)).SingleAsync(session) == decimal.MaxValue);
+
+        foreach (var (number, expected) in new[] {
+            ("7922816251426433759354395100.0", 7922816251426433759354395100m),
+            ("-7922.8162514264337593544011590", -7922.816251426433759354401159m) })
+        {
+            var payload = Sql.Value(Sql.Json("{\"n\":" + number + "}"));
+            Check(await Sql.Select(Sql.JsonQuery(payload, path).Returning(SqlTypes.Decimal)).SingleAsync(session) == expected);
+        }
+
         await using var wires = connection.CreateCommand();
         wires.CommandText = """
             SELECT 7::int2,7::int4,7::int8,(-129)::int8,128::int8,(-1)::int2,

@@ -37,7 +37,8 @@ internal static class MySqlResultConversions
             }
             if (
                 typeId is not ("int16" or "int32" or "uint64" or "float32" or "uuid" or "timestamptz") &&
-                !(family == DatabaseFamily.MariaDb && typeId is "int64" or "interval-day-second")) continue;
+                !(family == DatabaseFamily.MariaDb && typeId is "int64" or "interval-day-second") &&
+                !(family == DatabaseFamily.MySql && typeId == "json")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
@@ -46,6 +47,7 @@ internal static class MySqlResultConversions
             {
                 ConversionId = typeId switch
                 {
+                    "json" => "mysql.json-query.text",
                     "int64" => "mariadb.signed.int64",
                     "interval-day-second" => "mariadb.literal.interval-micros",
                     "uint64" => "mysql.expression.uint64",
@@ -63,6 +65,7 @@ internal static class MySqlResultConversions
         bool Carries(SqlNode node)
         {
             node = SqlSemanticBuilder.Unalias(node);
+            if (typeId == "json" && MySqlJsonPacket.TextualJson(node)) return true;
             if (typeId is "int16" or "int32" && WindowFunction(node) is { Arguments: [var first], Function:
                     FunctionId.FirstValue or FunctionId.LastValue or FunctionId.NthValue or FunctionId.Lead or FunctionId.Lag })
                 return family == DatabaseFamily.MySql || Carries(first);

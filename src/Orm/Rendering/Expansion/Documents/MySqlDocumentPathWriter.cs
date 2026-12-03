@@ -6,10 +6,23 @@ namespace Korda.Orm;
 // explicit outcomes, JSON_TABLE retains the empty/error distinction instead of dropping it.
 internal static class MySqlDocumentPathWriter
 {
+    // SQL NULL reaches the ordinary result reader even for a required CLR result.
+    // Keep the original node in the query tree and use the same wire spelling
+    // for the required and nullable forms of these two built-in result types.
+    internal static SqlTypeDescriptor WireType(SqlTypeDescriptor type) =>
+        type == SqlTypes.Text.Descriptor ? SqlTypes.NullableText.Descriptor :
+        type == Sql.JsonType.Descriptor ? Sql.NullableJsonType.Descriptor : type;
+
     internal static bool CheckedOrigin(SqlNode value) => value is JsonConstructionNode node &&
         node.Operation is FunctionId.JsonQuery or FunctionId.JsonValue &&
         (node.Returning is not null || node.Wrapper != JsonWrapper.Default || node.OnEmpty.Policy != DocumentOnOutcome.Default || node.OnError.Policy != DocumentOnOutcome.Default) &&
-        (node.ResultType == Sql.NullableJsonType.Descriptor || node.ResultType == SqlTypes.NullableText.Descriptor);
+        (WireType(node.ResultType) == Sql.NullableJsonType.Descriptor || WireType(node.ResultType) == SqlTypes.NullableText.Descriptor);
+
+    internal static bool TextualJson(SqlNode value) => value is JsonConstructionNode
+        { Operation: FunctionId.JsonQuery, Arguments: [ParameterNode or LiteralNode, var path] } query &&
+        CheckedOrigin(query) && WireType(query.Returning ?? query.ResultType) == Sql.NullableJsonType.Descriptor &&
+        (path is ParameterNode || path is LiteralNode { Value: TypedLiteral.TextValue literal } &&
+         MySqlJsonMemberChain.Parse(literal.Value)?.Steps.Any(step => step is MySqlJsonMemberChain.ItemMethod) != true);
 
     internal static void Write(JsonConstructionNode node, ISqlWriter writer, int enclosingBytes = 0)
     {
@@ -19,8 +32,27 @@ internal static class MySqlDocumentPathWriter
             writer.Profile.MaximumExclusive > new Version(version.Major, version.Minor + 1, 0, 0))
             throw Guard("version", "Unverified JSON_TABLE path profile.");
 
+        if (node.Arguments is [_, LiteralNode { Value: TypedLiteral.TextValue selector }] &&
+            selector.Value.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+            throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
+        if (node.Returning is { } required && WireType(required) != required)
+        {
+            var profile = writer.Profile;
+            var capabilities = writer is RenderContext context ? context.Capabilities :
+                profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+            if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-path.required-text-or-json",
+                    "document.json-table-path.required-result", ExpansionPhase.Dialect))
+                throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
+            node = node with { Returning = WireType(required), ResultType = WireType(required) };
+        }
+        MySqlJsonOutcomePolicy.Validate(node, writer);
         bool query = node.Operation == FunctionId.JsonQuery;
         var type = node.Returning ?? node.ResultType;
+        bool boolean = MySqlJsonBoolean.Accepts(type);
+        if (boolean) MySqlJsonBoolean.Require(writer, "json-path.scalar.boolean");
+        int? width = MySqlJsonCharacter.Width(node);
+        if (width.HasValue) MySqlJsonCharacter.Require(writer);
+        bool pathResult = width.HasValue || boolean || type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor;
         bool serializedText = query && type == SqlTypes.NullableText.Descriptor;
         bool scalarJson = !query && type == Sql.NullableJsonType.Descriptor;
         var number = !mysql && !query ? JsonNumberTarget.ForMariaDb(type) : null;
@@ -31,17 +63,31 @@ internal static class MySqlDocumentPathWriter
         if (!mysql && !query && number is null && type.Id.Value is "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64" or "uint64" or "float32" or "float64")
             throw new KordaOrmException("KORM-DIALECT-001", "document.maria.json-value.conversion-warning",
                 "MariaDB JSON_TABLE issues conversion warnings with a substituted number instead of applying the declared ON ERROR policy.");
-        if (query && !serializedText && type != Sql.NullableJsonType.Descriptor || !query && !scalarJson && number is null && temporal is null && type != SqlTypes.NullableText.Descriptor)
-            throw Guard("returning", "The path requires a registered nullable JSON or SQL text result.");
+        if (!pathResult && (query || number is null && temporal is null))
+            throw Guard("returning", "The path requires a registered SQL/JSON result type.");
+        if (node.Arguments is [LiteralNode or ParameterNode, ParameterNode boundPath] &&
+            boundPath.Type == SqlTypes.Text.Descriptor &&
+            pathResult)
+        {
+            MySqlJsonPathDefaults.Write(node, node.Arguments[0], "$", true, writer, enclosingBytes, boundPath: boundPath);
+            return;
+        }
+        if (node.Arguments is [var input, var columnPath] &&
+            pathResult &&
+            MySqlStoredJsonPath.Table(input, columnPath, writer) is not null)
+        {
+            MySqlStoredJsonPath.Write(node, input, columnPath, writer, enclosingBytes);
+            return;
+        }
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
-        if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+        if (pathResult &&
             document is LiteralNode or ParameterNode && MySqlJsonSubscriptWriter.RootSelection(path.Value) is { } ranges)
         {
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, ranges);
             return;
         }
-        if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+        if (pathResult &&
             document is ParameterNode or LiteralNode && MySqlJsonMemberWriter.RootMember(path.Value) is { } member)
         {
             if (member.PathToken.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
@@ -49,25 +95,26 @@ internal static class MySqlDocumentPathWriter
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, member: member);
             return;
         }
-        if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+        if (pathResult &&
             document is ParameterNode or LiteralNode && MySqlJsonObjectWildcard.Root(path.Value) is bool strict)
         {
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, objectWildcardStrict: strict);
             return;
         }
-        if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+        if (pathResult &&
             MySqlJsonMemberChain.ForInput(document, path.Value) is { } chain)
         {
-            if (chain.Steps.Any(step => step.PathToken.Contains('\\')) && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+            if (chain.HasEscapedMember && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
                 throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, memberChain: chain);
             return;
         }
-        if (number is { } signed && MySqlJsonMemberChain.SignedInput(type, document, path.Value) is { } numericChain)
+        if ((number.HasValue || temporal is not null) && MySqlJsonMemberChain.ForInput(document, path.Value) is { } typedChain)
         {
-            if (numericChain.Steps.Any(step => step.PathToken.Contains('\\')) && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+            if (typedChain.HasEscapedMember && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
                 throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
-            MariaJsonNumberWriter.Write(node, document, "$", signed, writer, numericChain);
+            if (number is { } targetNumber) MariaJsonNumberWriter.Write(node, document, "$", targetNumber, writer, typedChain);
+            else MariaJsonTemporalWriter.Write(node, document, "$", temporal!, writer, typedChain);
             return;
         }
         bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
@@ -76,9 +123,12 @@ internal static class MySqlDocumentPathWriter
         if (normalized.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
         string sqlPath = normalized.Replace("'", "''", StringComparison.Ordinal);
-        bool correlated = MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
+        // JSON_TABLE accepts only literal DEFAULT syntax. Keep SQL parameters and
+        // outer fields in the selected CASE arm with the separate presence flag.
+        bool sqlFallback = node.OnEmpty.DefaultValue is ParameterNode || node.OnError.DefaultValue is ParameterNode ||
+            MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnError.DefaultValue);
-        if (sequence || correlated && (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
+        if (width.HasValue || boolean || sequence || !query && type == SqlTypes.NullableText.Descriptor || mysql && TextualJson(node) || sqlFallback && pathResult)
         {
             MySqlJsonPathDefaults.Write(node, document, sqlPath, sequence, writer, enclosingBytes);
             return;

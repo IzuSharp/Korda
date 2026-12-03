@@ -1,0 +1,99 @@
+using Korda.Orm;
+
+internal static class MySqlOutcomeRuleCases
+{
+    internal static void Run(SqlProfile profile)
+    {
+        var document = Sql.Value(Sql.Param("doc", Sql.NullableJsonType));
+        var path = Sql.Literal("$.v");
+        var scalar = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText);
+        var query = Sql.JsonQuery(document, path).Returning(Sql.NullableJsonType);
+        var integer = Sql.JsonValue(document, path).Returning(SqlTypes.NullableInt32);
+        var bounded = Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Literal("word"))), path)
+            .Returning(SqlTypes.NullableText.Length(2));
+        var textDefault = Sql.Value(Sql.Param("text_default", SqlTypes.NullableText));
+        var intDefault = Sql.Value(Sql.Param("int_default", SqlTypes.NullableInt32));
+        var jsonDefault = Sql.Value(Sql.Param("json_default", Sql.NullableJsonType));
+        var requiredText = Sql.JsonValue(document, path).Returning(SqlTypes.Text).NullOnError();
+        var requiredJson = Sql.JsonQuery(document, path).Returning(Sql.JsonType).NullOnError();
+        var requiredRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-path.required-text-or-json");
+        foreach (var pair in new (SqlNode Required, SqlNode Optional)[] {
+            (requiredText.Node, scalar.NullOnError().Node),
+            (requiredJson.Node, query.NullOnError().Node),
+            (Sql.JsonArray(requiredJson).Node, Sql.JsonArray(query.NullOnError()).Node) })
+        {
+            var renderer = new TestWriter(profile, _ => { });
+            if (renderer.Render(pair.Required) != renderer.Render(pair.Optional))
+                throw new Exception($"A required SQL/JSON result changed the SQL wire representation on {profile.Family}.");
+            var invalid = profile with { Rules = new WrongRule(requiredRule with { Phase = ExpansionPhase.AfterDialect }) };
+            try { _ = new TestWriter(invalid, _ => throw new Exception("Rejected result visited an operand")).Render(pair.Required); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+            throw new Exception($"An invalid required-result rule executed on {profile.Family}.");
+        }
+        var widthCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.bound-or-literal.varchar");
+        var capturedText = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText.Length(2));
+        foreach (var wrong in new[] { widthCell with { Phase = ExpansionPhase.AfterDialect },
+            widthCell with { LoweringRuleId = "document.json-table-path.boolean" } })
+        {
+            var changed = profile with { Rules = new WrongRule(wrong) };
+            try { _ = new TestWriter(changed, _ => throw new Exception("Rejected width visited an argument.")).Render(capturedText.Node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+            throw new Exception("Typed varchar RETURNING accepted an invalid rule.");
+        }
+        var boolCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-path.constructed-scalar.boolean");
+        var constructed = Sql.JsonArray(Sql.Literal("yes"));
+        foreach (var node in new[] { Sql.JsonValue(constructed, Sql.Literal("$[0]")).Returning(SqlTypes.NullableBoolean).Node,
+                                     Sql.JsonQuery(constructed, Sql.Literal("$[0]")).Returning(SqlTypes.NullableBoolean).Node })
+        {
+            var wrong = profile with { Rules = new WrongRule(boolCell with { Phase = ExpansionPhase.AfterDialect }) };
+            try { _ = new TestWriter(wrong, _ => throw new Exception("Rejected RETURNING visited an argument")).Render(node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+            throw new Exception("Typed boolean RETURNING accepted an incorrect phase.");
+        }
+        foreach (var selection in new (string Operation, SqlNode[] Nodes)[] {
+            ("document.null-on-empty", [scalar.NullOnEmpty().Node, query.NullOnEmpty().Node,
+                integer.NullOnEmpty().Node, bounded.NullOnEmpty().Node, Sql.JsonArray(query.NullOnEmpty()).Node]),
+            ("document.error-on-empty", [scalar.ErrorOnEmpty().Node, query.ErrorOnEmpty().Node,
+                integer.ErrorOnEmpty().Node, bounded.ErrorOnEmpty().Node, Sql.JsonArray(query.ErrorOnEmpty()).Node]),
+            ("document.null-on-error", [scalar.NullOnError().Node, query.NullOnError().Node,
+                integer.NullOnError().Node, bounded.NullOnError().Node, Sql.JsonArray(query.NullOnError()).Node]),
+            ("document.error-on-error", [scalar.ErrorOnError().Node, query.ErrorOnError().Node,
+                integer.ErrorOnError().Node, bounded.ErrorOnError().Node, Sql.JsonArray(query.ErrorOnError()).Node]),
+            ("document.default-on-empty", [scalar.Default(textDefault).OnEmpty().Node, integer.Default(intDefault).OnEmpty().Node,
+                query.DefaultOnEmpty(jsonDefault).Node, Sql.JsonArray(query.DefaultOnEmpty(jsonDefault)).Node]),
+            ("document.default-on-error", [scalar.Default(textDefault).OnError().Node, integer.Default(intDefault).OnError().Node,
+                query.DefaultOnError(jsonDefault).Node, Sql.JsonArray(query.DefaultOnError(jsonDefault)).Node])
+        })
+        {
+            var source = ExpansionCatalog.Describe(profile).Require(selection.Operation, "default");
+            string rule = selection.Operation is "document.default-on-empty" or "document.default-on-error"
+                ? "document.mysql-family.lazy-default" : "document.mysql-family.path-outcome";
+            if (source is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect } || source.LoweringRuleId != rule)
+                throw new Exception(selection.Operation);
+            foreach (var node in selection.Nodes)
+            {
+                _ = new TestWriter(profile, _ => { }).Render(node);
+                foreach (var wrong in new[] { source with { Phase = ExpansionPhase.AfterDialect },
+                    source with { LoweringRuleId = "document.json-table-path.root-subscripts" } })
+                {
+                    var changed = profile with { Rules = new WrongRule(wrong) };
+                    try { _ = new TestWriter(changed, _ => throw new Exception("Rejected policy visited an argument")).Render(node); }
+                    catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                        error.Operation == selection.Operation + ".unimplemented-or-invalid-rule") { continue; }
+                    throw new Exception($"Invalid {selection.Operation} executed on {profile.Family}.");
+                }
+            }
+        }
+    }
+
+    private sealed class WrongRule(DialectCapability replacement) : IDialectRules
+    {
+        public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) =>
+            new("test", ExpansionCatalog.RulesVersion, profile, [replacement]);
+        public SqlNode Lower(SqlNode root, SqlProfile profile) => root;
+        public void Write(SqlNode node, ISqlWriter writer, int precedence) => writer.VisitCore(node, precedence);
+    }
+}

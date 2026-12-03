@@ -20,6 +20,15 @@ internal sealed partial class StructuralSqlOperand
     private static Query<object>? Projection(IField first, IField? second) => first switch
     {
         Field<byte[]> f => Select(f, second),
+        Field<sbyte> f => Select(f, second),
+        Field<sbyte?> f => Select(f, second),
+        Field<byte> f => Select(f, second),
+        Field<byte?> f => Select(f, second),
+        Field<ushort> f => Select(f, second),
+        Field<ushort?> f => Select(f, second),
+        Field<uint> f => Select(f, second),
+        Field<uint?> f => Select(f, second),
+        Field<ulong?> f => Select(f, second),
         Field<int> f => Select(f, second),
         Field<short> f => Select(f, second),
         Field<short?> f => Select(f, second),
@@ -35,9 +44,11 @@ internal sealed partial class StructuralSqlOperand
         Field<Guid?> f => Select(f, second),
         Field<DateOnly> f => Select(f, second),
         Field<DateOnly?> f => Select(f, second),
+        Field<TimeOnly> f => Select(f, second),
         Field<TimeOnly?> f => Select(f, second),
         Field<DateTime> f => Select(f, second),
         Field<DateTime?> f => Select(f, second),
+        Field<DateTimeOffset> f => Select(f, second),
         Field<DateTimeOffset?> f => Select(f, second),
         Field<SqlTupleId> f => Select(f, second),
         Field<SqlOffsetTime> f => Select(f, second),
@@ -159,6 +170,10 @@ internal sealed partial class StructuralSqlOperand
             TypeArguments: [var underlying] } ? underlying.SpecialType switch
         {
             SpecialType.System_Boolean => Sql.Literal((bool?)argumentValue),
+            SpecialType.System_SByte => Sql.Literal((sbyte?)argumentValue),
+            SpecialType.System_Byte => Sql.Literal((byte?)argumentValue),
+            SpecialType.System_UInt16 => Sql.Literal((ushort?)argumentValue),
+            SpecialType.System_UInt32 => Sql.Literal((uint?)argumentValue),
             SpecialType.System_Int16 => Sql.Literal((short?)argumentValue),
             SpecialType.System_Int32 => Sql.Literal((int?)argumentValue),
             SpecialType.System_Int64 => Sql.Literal((long?)argumentValue),
@@ -168,6 +183,10 @@ internal sealed partial class StructuralSqlOperand
             _ => null
         } : (parameter.Type.SpecialType, argumentValue) switch
         {
+            (SpecialType.System_SByte, sbyte n) => Sql.Literal(n),
+            (SpecialType.System_Byte, byte n) => Sql.Literal(n),
+            (SpecialType.System_UInt16, ushort n) => Sql.Literal(n),
+            (SpecialType.System_UInt32, uint n) => Sql.Literal(n),
             (SpecialType.System_Int16, short n) => Sql.Literal(n),
             (SpecialType.System_Int32, int n) => Sql.Literal(n),
             (SpecialType.System_Int64, long n) => Sql.Literal(n),

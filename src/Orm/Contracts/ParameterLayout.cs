@@ -18,7 +18,9 @@ public enum ParameterValueConstraint
     /// <summary>A direct Int32 percentage must be between zero and one hundred inclusive.</summary>
     PercentageInt32 = 3,
     /// <summary>A SQLite SQL/JSON path composed of a root, named members and nonnegative array indices.</summary>
-    SqliteJsonMemberIndexPath = 4
+    SqliteJsonMemberIndexPath = 4,
+    /// <summary>A MySQL-family bound JSON path with ASCII members and nonnegative array indices.</summary>
+    MySqlJsonMemberIndexPath = 5
 }
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>

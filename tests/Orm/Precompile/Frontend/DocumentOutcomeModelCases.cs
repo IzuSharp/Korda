@@ -93,24 +93,62 @@ internal static partial class ArrayQueryCases
                 throw new InvalidDataException("The retained document column did not produce a plan: " + site.Diagnostic);
             Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(compiledColumns, [edit]);
         }
-        const string uuidQuery = """
+        string[] integerTargets = ["Int8", "UInt8", "UInt16", "UInt32", "UInt64"];
+        var methods = integerTargets.Select(target =>
+            $"object? {target}(OrmSession s, JsonText? input) => Sql.Select(Sql.JsonValue(Sql.Value(input), Sql.Literal(\"$.n.k\")).Returning(SqlTypes.Nullable{target}).NullOnEmpty().ErrorOnError()).Single(s);");
+        var integerSource = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class IntegerResults {" +
+            string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var integerTree = CSharpSyntaxTree.ParseText(integerSource, path: Path.GetFullPath("IntegerResults.cs"));
+        var integerCompilation = basis.AddSyntaxTrees(integerTree);
+        var mysqlProfiles = profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb).ToImmutableArray();
+        var integerSites = FluentFrontend.Analyze(integerCompilation, integerTree, integerTree.FilePath,
+            Convert.ToHexStringLower(integerSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, mysqlProfiles,
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
+        if (integerSites.Length != integerTargets.Length || integerSites.Any(site => site.Plan is not { } plan ||
+            plan.Variants.Single().Templates.Count != mysqlProfiles.Length ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(integerCompilation, plan, out _, out _)))
+            throw new InvalidDataException("Unsigned and Int8 JSON results must retain their typed field through the outcome chain.");
+
+        const string sqliteCases = """
             using Korda.Orm; using Korda.Orm.Execution;
-            class UuidOutcome {
+            class SqliteDocumentOutcomes {
                 System.Guid? Read(OrmSession session, JsonText? document, System.Guid? alternate) =>
                     Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableUuid)
                         .WithConditionalWrapper().DefaultOnError(Sql.Value(alternate))).Single(session);
+                JsonText? ConstructedValue(OrmSession s, string path) =>
+                    Sql.Select(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(Sql.Literal(7)))),
+                        Sql.Value(path,SqlTypes.Text)).ErrorOnEmpty()).Single(s);
+                JsonText? Getter(OrmSession s, JsonText? doc) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(doc),Sql.Literal("$.n"))
+                        .Default(Sql.JsonGetAttribute(Sql.Value(doc),Sql.Literal("answer"))).OnEmpty()).Single(s);
+                System.Collections.Generic.List<JsonText?> Concat(OrmSession s) {
+                    var t = Table.Define(Sql.Name("path_rows"));
+                    return Sql.Select(Sql.JsonValue(t.Column("doc",Sql.GetDataType<JsonText?>()),
+                        Sql.Concat(t.Column("p",SqlTypes.Text), Sql.Literal("",SqlTypes.Text))).NullOnError()).From(t).ToList(s);
+                }
+                System.Collections.Generic.List<JsonText?> Coalesce(OrmSession s) {
+                    var t = Table.Define(Sql.Name("path_rows"));
+                    return Sql.Select(Sql.JsonQuery(t.Column("doc",Sql.GetDataType<JsonText?>()),
+                        Sql.Coalesce(t.Column("p",SqlTypes.Text), Sql.Literal("$",SqlTypes.Text)))
+                        .DefaultOnEmpty(t.Column("replacement",Sql.GetDataType<JsonText?>()))).From(t).ToList(s);
+                }
             }
             """;
-        var uuidSource = SourceText.From(uuidQuery, Encoding.UTF8, SourceHashAlgorithm.Sha256);
-        var uuidTree = CSharpSyntaxTree.ParseText(uuidSource, path: Path.GetFullPath("UuidOutcome.cs"));
+        var sqliteSource = SourceText.From(sqliteCases, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var sqliteTree = CSharpSyntaxTree.ParseText(sqliteSource, path: Path.GetFullPath("SqliteDocumentOutcomes.cs"));
         var sqlite = profiles.Single(candidate => candidate.Profile.Family == DatabaseFamily.Sqlite);
-        var uuidCompilation = basis.AddSyntaxTrees(uuidTree);
-        var uuid = FluentFrontend.Analyze(uuidCompilation, uuidTree, uuidTree.FilePath,
-            Convert.ToHexStringLower(uuidSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
-            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).Single();
-        if (uuid.Plan is null || uuid.Plan.Variants.Single().Templates.Count != 1 ||
-            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(uuidCompilation, uuid.Plan, out _, out _))
-            throw new InvalidDataException("A captured nullable UUID default must retain its SQL/JSON result and wrapper: " + uuid.Diagnostic);
+        var sqliteCompilation = basis.AddSyntaxTrees(sqliteTree);
+        var sqliteSites = FluentFrontend.Analyze(sqliteCompilation, sqliteTree, sqliteTree.FilePath,
+            Convert.ToHexStringLower(sqliteSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
+        if (sqliteSites.Length != 5) throw new InvalidDataException("Expected the UUID, constructed input, JSON getter and computed-path sites.");
+        foreach (var site in sqliteSites)
+        {
+            if (site.Plan is null || site.Plan.Variants.Single().Templates.Count != 1 ||
+                !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(sqliteCompilation, site.Plan, out var edit, out _))
+                throw new InvalidDataException("The SQLite document outcome did not produce a typed template: " + site.Diagnostic);
+            Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(sqliteCompilation, [edit]);
+        }
         const string composed = """
             #nullable enable
             using Korda.Orm; using Korda.Orm.Execution;

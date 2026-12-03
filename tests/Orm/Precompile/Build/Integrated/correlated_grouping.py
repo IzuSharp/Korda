@@ -18,6 +18,16 @@ def prepare_stable_defaults(app):
     (app / "OrdinaryStableSqliteDefaultQueries.cs").write_text(queries.replace("internal static class StableSqliteDefaultQueries",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare SQLite scalar defaults.")] internal static class OrdinaryStableSqliteDefaultQueries'))
     shutil.copyfile(Path(__file__).with_name("StableSqliteDefaultConsumer.cs.txt"), app / "StableSqliteDefaultConsumer.cs")
+    required = Path(__file__).with_name("SqliteRequiredJsonQueries.cs.txt").read_text()
+    (app / "SqliteRequiredJsonQueries.cs").write_text(required)
+    (app / "OrdinarySqliteRequiredJsonQueries.cs").write_text(required.replace("internal static class SqliteRequiredJsonQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare required JSON result codecs.")] internal static class OrdinarySqliteRequiredJsonQueries'))
+    shutil.copyfile(Path(__file__).with_name("SqliteRequiredJsonConsumer.cs.txt"), app / "SqliteRequiredJsonConsumer.cs")
+    floating = Path(__file__).with_name("SqliteFloatingReturnQueries.cs.txt").read_text()
+    (app / "SqliteFloatingReturnQueries.cs").write_text(floating)
+    (app / "OrdinarySqliteFloatingReturnQueries.cs").write_text(floating.replace("internal static class SqliteFloatingReturnQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare ordinary SQLite floating JSON results.")] internal static class OrdinarySqliteFloatingReturnQueries'))
+    shutil.copyfile(Path(__file__).with_name("SqliteFloatingReturnConsumer.cs.txt"), app / "SqliteFloatingReturnConsumer.cs")
 
 
 def prepare_json(app):
@@ -61,7 +71,11 @@ foreach (int limit in new[] { 32766, 41 }) {
     manifest = json.loads((folder / "manifest.json").read_bytes())
     check_manifest(manifest)
     stable = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "StableSqliteDefaultQueries.cs"]
-    assert len(stable) == 5 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
+    assert len(stable) == 9 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
+    required = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteRequiredJsonQueries.cs"]
+    assert len(required) == 24 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
+    floating = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteFloatingReturnQueries.cs"]
+    assert len(floating) == 10 and all(site["classification"] == "Compiled" and site["templates"] for site in floating), floating
     prepare_json(app)
     custom = Path(__file__).with_name("CorrelatedColumnCopy.cs.txt").read_text()
     (app / "CorrelatedColumnCopy.cs").write_text(custom)
