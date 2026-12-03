@@ -94,7 +94,24 @@ def write(app, paths=PATHS):
     (app / "Program.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyProgram.cs.txt").read_bytes())
     write_column_path(app, original=True)
     write_column_path(app)
+    write_staged_defaults(app)
     (app / "PathPolicyChecks.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyChecks.cs.txt").read_bytes())
+
+
+def write_staged_defaults(app):
+    for original in (False, True):
+        name = ("Original" if original else "Compiled") + "StagedDefaults"
+        source = ["#nullable enable", "using Korda.Orm; using Korda.Orm.Execution;"]
+        if original:
+            source.append('[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Check staged argument evaluation.")]')
+        source.extend(["internal static class " + name, "{"])
+        for policy in ("OnEmpty", "OnError"):
+            source.extend([
+                "    internal static string? " + policy + "(Func<JsonText?> doc, Func<string> path, Func<string?> fallback, Func<OrmSession> session) =>",
+                "        Sql.Select(Sql.JsonValue(Sql.Value(doc()), Sql.Value(path(), SqlTypes.Text)).Returning(SqlTypes.NullableText)",
+                "            .Default(Sql.Value(fallback(), SqlTypes.NullableText))." + policy + "()).Single(session());",
+            ])
+        (app / (name + ".cs")).write_text("\n".join([*source, "}", ""]))
 
 
 def write_column_path(app, original=False):

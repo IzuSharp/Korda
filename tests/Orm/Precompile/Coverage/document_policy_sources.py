@@ -50,11 +50,11 @@ def verify(catalog):
                               "candidates": [{"profileIdentity": ident, "provenance": value, "rejectionReason": None}
                                              for ident, value in profiles],
                               "bindingIds": ["document.json-value", "document.null-on-error", "document.returning"]})
-        assert admission.column_sites(sites, consumer, profiles) == {"compiled": 3, "templates": 6, "off": 3}
+        assert admission.extra_sites(sites, consumer, profiles, "ColumnPath") == {"compiled": 3, "templates": 6, "off": 3}
         sites[1]["templates"].pop()
         try:
-            admission.column_sites(sites, consumer, profiles)
+            admission.extra_sites(sites, consumer, profiles, "ColumnPath")
         except ValueError as error:
-            assert "stored selector" in str(error)
+            assert "CompiledColumnPath.cs" in str(error)
         else:
             raise AssertionError("A missing mixed-site profile template passed the source audit")
