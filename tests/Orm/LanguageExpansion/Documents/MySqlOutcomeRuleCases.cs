@@ -14,6 +14,23 @@ internal static class MySqlOutcomeRuleCases
         var textDefault = Sql.Value(Sql.Param("text_default", SqlTypes.NullableText));
         var intDefault = Sql.Value(Sql.Param("int_default", SqlTypes.NullableInt32));
         var jsonDefault = Sql.Value(Sql.Param("json_default", Sql.NullableJsonType));
+        var requiredText = Sql.JsonValue(document, path).Returning(SqlTypes.Text).NullOnError();
+        var requiredJson = Sql.JsonQuery(document, path).Returning(Sql.JsonType).NullOnError();
+        var requiredRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-path.required-text-or-json");
+        foreach (var pair in new (SqlNode Required, SqlNode Optional)[] {
+            (requiredText.Node, scalar.NullOnError().Node),
+            (requiredJson.Node, query.NullOnError().Node),
+            (Sql.JsonArray(requiredJson).Node, Sql.JsonArray(query.NullOnError()).Node) })
+        {
+            var renderer = new TestWriter(profile, _ => { });
+            if (renderer.Render(pair.Required) != renderer.Render(pair.Optional))
+                throw new Exception($"A required SQL/JSON result changed the SQL wire representation on {profile.Family}.");
+            var invalid = profile with { Rules = new WrongRule(requiredRule with { Phase = ExpansionPhase.AfterDialect }) };
+            try { _ = new TestWriter(invalid, _ => throw new Exception("Rejected result visited an operand")).Render(pair.Required); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+            throw new Exception($"An invalid required-result rule executed on {profile.Family}.");
+        }
         var widthCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.bound-or-literal.varchar");
         var capturedText = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText.Length(2));
         foreach (var wrong in new[] { widthCell with { Phase = ExpansionPhase.AfterDialect },
