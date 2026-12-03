@@ -896,24 +896,21 @@ def verify_object_members(execute, client, family, env):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (
             ("{}", "missing", "missing"),
-            (source, "12345678901234567890123", expected_number),
+            (source, "12345678901234567890123", "12345678901234567890123"),
             ("null", on_non_object, on_non_object),
             ('{"n":null}', "NULL", "null"),
             ('{"n":[3]}', "invalid", "[3]"),
-            ('{"bb":2,"z":1,"ab":3}', "invalid", "[1,3,2]"),
-            ('{"ab":7,"aa":1,"ab":18,"z":2}', "invalid", "[2,1,18]"),
-            (r'{"q":1,"q":7,"\u0071":9,"é":16,"ab":15,"z":14}', "invalid", "[9,14,15,16]"),
-            ('[{"bb":2,"z":1},{"b":4,"a":5},true,[{"n":100}]]', "invalid", "[1,2,5,4]" if mode == "lax" else "invalid"),
+            ('{"bb":2,"z":1,"ab":3}', "invalid", "[1, 3, 2]"),
+            ('{"ab":7,"aa":1,"ab":18,"z":2}', "invalid", "[2, 1, 18]"),
+            (r'{"q":1,"q":7,"\u0071":9,"é":16,"ab":15,"z":14}', "invalid", "[9, 14, 15, 16]"),
+            ('[{"bb":2,"z":1},{"b":4,"a":5},true,[{"n":100}]]', "invalid", "[1, 2, 5, 4]" if mode == "lax" else "invalid"),
             ('[null,{"n":7},[]]', "7" if mode == "lax" else "invalid", "7" if mode == "lax" else "invalid"),
         ):
             for name, expected in (("values", value), ("members", query)):
                 result = execute("object-" + name + "-" + mode, document, raw=True)
                 assert result.returncode == 0, (mode, document, result.stderr)
                 actual = result.stdout.rstrip("\n")
-                if expected.startswith("["):
-                    assert json.loads(actual) == json.loads(expected), (mode, document, expected, actual)
-                else:
-                    assert actual == expected, (mode, document, expected, actual)
+                assert actual == expected, (mode, document, expected, actual)
 
 
 def verify_root_subscripts(execute):
