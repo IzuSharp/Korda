@@ -56,13 +56,13 @@ internal static class SqliteJsonDecimalCases
             ("lax", "$.n ? (!(@.type() != \"number\")) ? (exists (@))") })
         {
             var filtered = Sql.JsonValue(document, Sql.Literal(selected));
-            EmitFiltered("decimal", SqlTypes.NullableDecimal, (decimal?)3m, (decimal?)-7m);
-            EmitFiltered("float32", SqlTypes.NullableFloat32, (float?)3f, (float?)-7f);
-            EmitFiltered("float64", SqlTypes.NullableFloat64, (double?)3d, (double?)-7d);
-            void EmitFiltered<T>(string type, SqlType<T> descriptor, T empty, T error)
+            EmitFiltered("decimal", SqlTypes.NullableDecimal);
+            EmitFiltered("float32", SqlTypes.NullableFloat32);
+            EmitFiltered("float64", SqlTypes.NullableFloat64);
+            void EmitFiltered<T>(string type, SqlType<T> descriptor)
             {
-                var result = filtered.Returning(descriptor).DefaultOnEmpty(Sql.Literal(empty, descriptor))
-                    .DefaultOnError(Sql.Literal(error, descriptor));
+                var result = filtered.Returning(descriptor).DefaultOnEmpty(rows.Column("e", descriptor))
+                    .DefaultOnError(rows.Column("r", descriptor));
                 File.WriteAllText(Path.Combine(directory, $"sqlite-json-number-filter-{label}-{type}.sql"),
                     "SELECT " + writer.Render(result.Node) + " FROM decimal_inputs");
             }

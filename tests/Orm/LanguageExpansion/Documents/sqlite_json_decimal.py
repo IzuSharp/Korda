@@ -12,14 +12,15 @@ def verify(directory, run):
               "1e-300", "1e2000", "9007199254740993", "9999999999999999999999999999",
               '"1.2"', '"NaN"', "null", "true", "[]", "{}"]
     with sqlite3.connect(":memory:") as db:
-        db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+        db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
         filtered_docs = ['{"n":' + w + '}' for w in ["12.50", "-0.01", "9007199254740993", "null", '"NaN"',
             '"12.50"', "true", "[]", "[null,2.50]", "[1,2]", "{}", "1.000000059604644775390625000000001"]] + ["{}", None]
         for label, path in (("strict", 'strict $.n ? (@.type() == "number")'),
                             ("lax", '$.n ? (!(@.type() != "number")) ? (exists (@))')):
             for target, pg_type in (("decimal", "numeric"), ("float32", "real"), ("float64", "double precision")):
                 db.execute("DELETE FROM decimal_inputs")
-                db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, "3", "-7") for doc in filtered_docs])
+                empty, error = ("3", "-7") if target == "decimal" else (3.0, -7.0)
+                db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, empty, error) for doc in filtered_docs])
                 sql = (directory / f"sqlite-json-number-filter-{label}-{target}.sql").read_text()
                 ins = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(filtered_docs))
                 expression = f"JSON_VALUE(d::json,'{path}' RETURNING {pg_type} DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)"
@@ -125,7 +126,7 @@ def verify(directory, run):
 
 def verify_local(directory):
     with sqlite3.connect(":memory:") as db:
-        db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+        db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
         db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [
             ('{"n":-12.345}', "1", "-1"), ('{"n":9999.995}', "1", "-1"), ('{"n":"NaN"}', "1", "-1"),
             ("{}", "1", "-1"), (None,"1","-1")])
