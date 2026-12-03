@@ -46,6 +46,24 @@ internal static class MySqlJsonScalarText
         writer.Write(" USING utf8mb4) AS raw LIMIT 1) AS src)");
     }
 
+    internal static void StartTable(SqlNode document, ISqlWriter writer, bool keepNumberText)
+    {
+        if (keepNumberText)
+        {
+            // MySQL JSON_TABLE accepts a derived column and rejects a scalar
+            // SELECT in its argument. Preserve the document's single occurrence.
+            writer.Write("FROM (SELECT ");
+            Input(document, writer, true);
+            writer.Write(" AS doc LIMIT 1) AS k_input CROSS JOIN JSON_TABLE(k_input.doc");
+            return;
+        }
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        writer.Write("FROM JSON_TABLE(");
+        if (mysql) writer.Write("CAST(");
+        writer.Visit(document, 0);
+        if (mysql) writer.Write(" AS JSON)");
+    }
+
     internal static void WriteDocumentText(SqlNode document, ISqlWriter writer)
     {
         // The normal formatters cast a parameter or literal to binary JSON. Its

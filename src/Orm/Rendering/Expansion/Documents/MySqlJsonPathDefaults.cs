@@ -88,10 +88,8 @@ internal static class MySqlJsonPathDefaults
         if (text || textualJson) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
         if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null && boundPath is null)
         {
-            writer.Write(" FROM JSON_TABLE(");
-            if (mysql) writer.Write("CAST(");
-            MySqlJsonScalarText.Input(document, writer, encodeNumbers);
-            if (mysql) writer.Write(" AS JSON)");
+            writer.Write(" ");
+            MySqlJsonScalarText.StartTable(document, writer, encodeNumbers);
             writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
                 "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
         }

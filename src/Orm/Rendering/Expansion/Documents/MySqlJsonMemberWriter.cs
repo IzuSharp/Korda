@@ -68,9 +68,9 @@ internal static class MySqlJsonMemberWriter
         if (member.Strict) StrictError(member, writer);
         else writer.Write("WHEN JSON_TYPE(d.v)='ARRAY' THEN COALESCE(JSON_EXTRACT(d.v,'$[*]." + key + "'),JSON_ARRAY()) ");
         writer.Write("WHEN JSON_CONTAINS_PATH(d.v,'one','$." + key + "') THEN JSON_ARRAY(JSON_EXTRACT(d.v,'$." + key +
-            "')) ELSE JSON_ARRAY() END FROM JSON_TABLE(CAST(");
-        MySqlJsonScalarText.Input(document, writer, keepNumberText);
-        writer.Write(" AS JSON), '$' COLUMNS(v JSON PATH '$')) AS d)");
+            "')) ELSE JSON_ARRAY() END ");
+        MySqlJsonScalarText.StartTable(document, writer, keepNumberText);
+        writer.Write(", '$' COLUMNS(v JSON PATH '$')) AS d)");
     }
 
     private static void StrictError(Selection member, ISqlWriter writer) =>

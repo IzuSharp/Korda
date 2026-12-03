@@ -16,10 +16,8 @@ internal static class MySqlJsonObjectWildcard
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
-        writer.Write("d AS (SELECT doc FROM JSON_TABLE(");
-        if (mysql) writer.Write("CAST(");
-        MySqlJsonScalarText.Input(document, writer, keepNumberText);
-        if (mysql) writer.Write(" AS JSON)");
+        writer.Write("d AS (SELECT doc ");
+        MySqlJsonScalarText.StartTable(document, writer, keepNumberText);
         writer.Write(", '$' COLUMNS(doc JSON PATH '$')) AS j), objects AS (" +
             "SELECT 0 AS i,doc AS v FROM d WHERE JSON_TYPE(doc)='OBJECT'");
         if (!strict)
