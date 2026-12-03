@@ -17,6 +17,7 @@ internal static class JsonFunctionWriter
     internal static string? PathNumericType(SqlTypeDescriptor type)
     {
         if (type == SqlTypes.DecimalInteger.Descriptor || type == SqlTypes.NullableDecimalInteger.Descriptor) return "numeric";
+        if (type.Id.Value != "decimal") return null;
         var plain = type with { Facets = type.Facets with { Precision = null, Scale = null } };
         if (plain != SqlTypes.Decimal.Descriptor && plain != SqlTypes.NullableDecimal.Descriptor) return null;
         if (type.Facets.Precision is not int precision) return type.Facets.Scale.HasValue ? null : "numeric";

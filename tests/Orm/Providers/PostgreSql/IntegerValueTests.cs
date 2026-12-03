@@ -46,6 +46,14 @@ internal static partial class Program
         Check(await Sql.Select(Sql.JsonQuery(document, path).Returning(wideType)).SingleAsync(session) == wide);
         Reject("KORM-TYPE-005", () => Sql.Select(Sql.JsonValue(json, path).Returning(wideType)).Single(session));
 
+        foreach (var number in new[] { "79228162514264337593543950335.0", "-79228162514264337593543950335.0" })
+        {
+            var payload = Sql.Value(Sql.Json("{\"n\":" + number + "}"));
+            Reject("KORM-TYPE-005", () => Sql.Select(Sql.JsonQuery(payload, path).Returning(SqlTypes.Decimal)).Single(session));
+        }
+        Check(await Sql.Select(Sql.JsonQuery(Sql.Value(Sql.Json("79228162514264337593543950335")), Sql.Literal("$"))
+            .Returning(SqlTypes.Decimal)).SingleAsync(session) == decimal.MaxValue);
+
         await using var wires = connection.CreateCommand();
         wires.CommandText = """
             SELECT 7::int2,7::int4,7::int8,(-129)::int8,128::int8,(-1)::int2,
