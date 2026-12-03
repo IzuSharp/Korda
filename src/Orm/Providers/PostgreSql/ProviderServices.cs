@@ -46,8 +46,12 @@ public sealed class PostgreSqlServices : ProviderServices
     /// <inheritdoc/>
     public override void ValidateConnection(DbConnection connection, DbTransaction? transaction)
     {
-        if (connection is not NpgsqlConnection || transaction is not null &&
+        if (connection is not NpgsqlConnection pg || transaction is not null &&
             (transaction is not NpgsqlTransaction || transaction.Connection != connection)) throw OrmSession.Incompatible();
+        // Npgsql refreshes server ParameterStatus after SET and transaction rollback.
+        if (Profile.Settings.ContainsKey(SqlProfile.PostgreSqlTimeZone) &&
+            (pg.State != ConnectionState.Open || pg.PostgresParameters.GetValueOrDefault(SqlProfile.PostgreSqlTimeZone) != "UTC"))
+            throw OrmSession.Incompatible();
     }
     /// <inheritdoc/>
     public override void ValidateParameter(SqlTypeDescriptor type) => codecs.GetWrite(type).ValidateDescriptor(type);

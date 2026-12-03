@@ -137,7 +137,7 @@ internal static partial class StructuralDocumentConstructor
     {
         public object? Run<T>(Field<T> field)
         {
-            Query<T> query = new(new(Body.Projection.Shape, Body.Projection.Fields), Body.Node, Body.Captured);
+            Query<T> query = new(Body.Projection.WithCarrier<T>(), Body.Node, Body.Captured);
             if (Result is not null) return WithType(Result, new SubqueryEntry<T>(Name, query, Key, At), At);
             return Name switch
             {

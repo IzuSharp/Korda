@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -29,11 +30,38 @@ internal sealed partial class StructuralSqlOperand
         var method = call.TargetMethod;
         var owner = method.ContainingType.Name;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
-        if (binding.DocumentationId == "M:Korda.Orm.Sql.CharLength(Korda.Orm.Field{System.String})" &&
-            call.Arguments is [var inputText])
+        if (call.Arguments is [var inputText] && binding.DocumentationId is
+            "M:Korda.Orm.Sql.CharLength(Korda.Orm.Field{System.String})" or
+            "M:Korda.Orm.Sql.UpperNullable(Korda.Orm.Field{System.String})" or
+            "M:Korda.Orm.Sql.LowerNullable(Korda.Orm.Field{System.String})")
         {
-            var text = Read(inputText.Value, inputText.Parameter!.Type) as Field<string> ?? throw UnknownText(inputText.Value);
-            result = Sql.CharLength(text);
+            var text = Read(inputText.Value, inputText.Parameter!.Type) as Field<string?> ?? throw UnknownText(inputText.Value);
+            result = method.Name switch
+            {
+                nameof(Sql.UpperNullable) => Sql.UpperNullable(text),
+                nameof(Sql.LowerNullable) => Sql.LowerNullable(text),
+                _ => Sql.CharLength(text!)
+            };
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
+        if (binding.OperationId == "atom.a07.coalesce" && binding.ResultRuleId == "scalar.field-list" &&
+            method.TypeArguments is [{ SpecialType: SpecialType.System_String }])
+        {
+            var argsByPosition = new object?[method.Parameters.Length];
+            foreach (var argument in call.Arguments)
+            {
+                var parameter = argument.Parameter!;
+                argsByPosition[parameter.Ordinal] = parameter.Type is IArrayTypeSymbol
+                    ? ReadTextFields(argument.Value) : Read(argument.Value, parameter.Type);
+            }
+            result = (owner, argsByPosition) switch
+            {
+                (nameof(Sql), [Field<string?>[] fields]) => Sql.Coalesce(fields),
+                (nameof(Sql), [Field<string?> first, Field<string?> second, Field<string?>[] rest]) => Sql.Coalesce(first, second, rest),
+                (nameof(FieldOperations), [Field<string?> first, Field<string?> second, Field<string?>[] rest]) => first.Coalesce(second, rest),
+                _ => throw UnknownText(input)
+            };
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
@@ -47,7 +75,12 @@ internal sealed partial class StructuralSqlOperand
             nameof(PatternModel.GetPattern) or nameof(PatternModel.GetPatternValue) or
             nameof(PatternModel.WithPattern) or nameof(PatternModel.WithPatternValue) or nameof(PatternModel.WithPatternEscape);
         bool escaped = owner == nameof(PatternPredicates) && binding.OperationId == "atom.a06.escape";
-        if (!escaped && !patternProducer && !patternOperand && binding.ResultRuleId != "text.closed-model" &&
+        bool textCast = binding.DocumentationId == "M:Korda.Orm.FieldOperations.Cast``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})" &&
+            method.TypeArguments is [_, { SpecialType: SpecialType.System_String }] && call.SemanticModel is { } model &&
+            call.Arguments.Any(a => a.Parameter!.Ordinal == 1 &&
+                (ScalarExpressionPlanner.KnownDescriptor(model, a.Value, nameof(SqlTypes.Text)) ||
+                 ScalarExpressionPlanner.KnownDescriptor(model, a.Value, nameof(SqlTypes.NullableText))));
+        if (!textCast && !escaped && !patternProducer && !patternOperand && binding.ResultRuleId != "text.closed-model" &&
             !(binding.ResultRuleId == "text.parameter" && windowHandles is not null)) return false;
         var args = new object?[method.Parameters.Length];
         foreach (var arg in call.Arguments)
@@ -67,6 +100,9 @@ internal sealed partial class StructuralSqlOperand
         }
         result = (owner, method.Name, args) switch
         {
+            (nameof(FieldOperations), nameof(FieldOperations.Cast), [IField field, SqlTypeDescriptor target])
+                when textCast && (target == SqlTypes.Text.Descriptor || target == SqlTypes.NullableText.Descriptor) =>
+                    StructuralFieldDispatch.Visit(field, new CastText(target == SqlTypes.NullableText.Descriptor), call),
             (nameof(Sql), nameof(Sql.Concat), []) => Sql.Concat(),
             (nameof(Sql), nameof(Sql.Concat), [Field<string?>[] fields]) => Sql.Concat(fields),
             (nameof(Sql), nameof(Sql.Concat), [Field<string?> first, Field<string?>[] rest]) => Sql.Concat(first, rest),
@@ -124,6 +160,11 @@ internal sealed partial class StructuralSqlOperand
     private Field<string?>[] ReadTextFields(IOperation source) =>
         Parts<Field<string?>>(CollectionElements(source), source)?.ToArray()!;
 
+    private sealed record CastText(bool Nullable) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => Nullable ? field.Cast(SqlTypes.NullableText) : (object)field.Cast(SqlTypes.Text);
+    }
+
     private sealed record ReplaceSeparator(Field<string?> Original) : IStructuralFieldOperation
     {
         public object Run<T>(Field<T> field) => Original.WithConcatWsSeparator(field);
@@ -142,7 +183,7 @@ internal sealed partial class StructuralSqlOperand
     private static QuantifiedQuery<T> QuantifiedAs<T>(QuantifiedQuery<object> pattern)
     {
         var source = pattern.GetQuery();
-        var typed = new Query<T>(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
+        var typed = new Query<T>(source.Projection.WithCarrier<T>(), source.Node, source.Captured);
         return pattern.GetQuantifier() == Quantifier.Any ? Sql.Any(typed) : Sql.All(typed);
     }
 

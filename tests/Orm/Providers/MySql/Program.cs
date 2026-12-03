@@ -27,6 +27,8 @@ await using (var settings = db.CreateCommand())
 }
 var services = new MySqlServices(profile,MySqlServices.DefaultCodecs(family));
 await JsonSingleTests.Run(session, family);
+JsonSequenceColumnTests.Prepare(db);
+JsonSequenceColumnTests.Run(session);
 if (family == DatabaseFamily.MariaDb)
 {
     await JsonDecimalTests.Run(session);
@@ -140,6 +142,7 @@ try
     var catalogOptions = new SchemaReadOptions(profile,[new("*",db.Database,"korda_driver_*")],[],
         new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record);
     var snapshot = await reader.ReadAsync(db,catalogOptions);
+    await CatalogTests.CheckTemporaryTables(db, catalogOptions);
     await CatalogTests.CheckCoherence(db,endpoint,catalogOptions);
     try
     {

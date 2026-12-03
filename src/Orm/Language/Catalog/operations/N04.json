@@ -60,7 +60,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -194,7 +197,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -237,7 +243,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -525,7 +534,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -687,7 +699,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -720,7 +735,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -753,7 +771,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -786,7 +807,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -819,7 +843,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -852,7 +879,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -885,7 +915,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -928,7 +961,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -961,7 +997,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -994,7 +1033,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -1027,7 +1069,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -1060,7 +1105,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -1093,7 +1141,10 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -1130,7 +1181,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -1166,7 +1220,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -1293,7 +1350,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -1329,7 +1389,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -1389,7 +1452,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -2138,7 +2204,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
     {
@@ -2157,7 +2223,7 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
     {
@@ -2176,7 +2242,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
     {
@@ -2195,7 +2261,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Sequence.getCache.d9a88e296c84655872cb408d",
@@ -2213,7 +2279,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Sequence.getCycle.9f1e593fada3c687ac328be1",
@@ -2231,7 +2297,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Sequence.getIncrementBy.86a21cacb00210448394f2b9",
@@ -2249,7 +2315,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Sequence.getMaxvalue.23774307843227551aaecfd5",
@@ -2267,7 +2333,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Sequence.getMinvalue.282d30fb0bfefec3aa006d82",
@@ -2285,7 +2351,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Sequence.getStartWith.6f6da94ef25f4a46b7b5b392",
@@ -2303,7 +2369,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Sequence.nextval.70fc6f4e21f73b211401f238",
@@ -2321,7 +2387,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Sequence.nextvals.81d8263478feb28ac3199891",
@@ -2347,7 +2413,7 @@
           "ReturnType": "Korda.Orm.Query`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableRecord.getTable.9e2470f32aac158e05e33933",
@@ -2365,7 +2431,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
     {
@@ -2392,7 +2458,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDT.getSubtypes.3864661fd878c4bec488d013",
@@ -2418,7 +2484,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlCompositeDeclaration>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDT.getSupertype.6de16cb1f273ec5de27752a8",
@@ -2444,7 +2510,7 @@
           "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDT.isAssignableFrom.d104d1f6fc9fe572d86ceaae",
@@ -2477,7 +2543,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDT.isSQLUsable.69cc69a68af14b2f174c385d",
@@ -2495,7 +2561,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDT.isSynthetic.606c5e53ff41cdc8c06954a6",
@@ -2513,7 +2579,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDTField.getUDT.a5968f75a6a816e18dc0de8d",
@@ -2531,7 +2597,7 @@
           "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDTPathField.asQualifier.d0fe42e2b7d58d4cef1d7d28",
@@ -2557,7 +2623,7 @@
           "ReturnType": "Korda.Orm.SqlCompositeQualifier"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDTPathField.getParentField.ed5b97061eafac00d0573628",
@@ -2575,7 +2641,7 @@
           "ReturnType": "Korda.Orm.SqlCompositePath"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDTPathField.getQualifier.04e8f16dd159d4171683284d",
@@ -2593,7 +2659,7 @@
           "ReturnType": "Korda.Orm.SqlCompositeQualifier"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDTPathField.getTableField.11259cfc6e80401b6277e9d5",
@@ -2611,7 +2677,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDTPathTableField.getQualifier.04e8f16dd159d4171683284d",
@@ -2629,7 +2695,7 @@
           "ReturnType": "Korda.Orm.SqlCompositeQualifier"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UDTRecord.getUDT.a5968f75a6a816e18dc0de8d",
@@ -2647,7 +2713,7 @@
           "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared UDT type identity."
     },
     {
@@ -2666,7 +2732,7 @@
           "ReturnType": "Korda.Orm.SqlRowRecord`1<Korda.Orm.RowExpressionN>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
     },
     {
@@ -2685,7 +2751,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2704,7 +2770,7 @@
           "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -2738,7 +2804,7 @@
           "ReturnType": "System.Nullable`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.enumType.c32e553d495eeeb53f13e0db",
@@ -2771,7 +2837,7 @@
           "ReturnType": "System.Nullable`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     }
   ],
   "SourceEntries": [

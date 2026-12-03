@@ -1,0 +1,159 @@
+namespace Korda.Orm;
+
+// JSON_TABLE reads a fixed path once. A terminal lax [*] additionally exposes array elements.
+internal static class MySqlJsonPathDefaults
+{
+    internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes,
+        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null, bool? objectWildcardStrict = null, MySqlJsonMemberChain? memberChain = null)
+    {
+        bool query = node.Operation == FunctionId.JsonQuery;
+        bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
+        if (!text && (node.Returning ?? node.ResultType) != Sql.NullableJsonType.Descriptor)
+            throw Reject("path-cardinality", "A typed JSON_VALUE conversion is only verified on a single-target path.");
+        if (!Allowed(node.OnEmpty) || !Allowed(node.OnError))
+            throw Reject("default-scope", "The document fallback requires a literal, parameter or qualified outer column.");
+
+        string prefix = MySqlJsonScalarScope.Prefix(node, writer, () =>
+            Reject("default-scope", "The document fallback column must have a visible qualifier and its declared value type."));
+        string alias = prefix + "j";
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null;
+        bool mariaColumn = !mysql && memberChain is not null && document is ColumnNode;
+        string present = (mariaColumn ? prefix + "status" : alias) + ".present";
+        string parent = alias + ".v";
+        string isArray = $"JSON_TYPE({parent})='ARRAY'";
+        string multiple = counted ? present + ">1" : $"({isArray} AND JSON_LENGTH({parent})>1)";
+        string item = sequence && !counted
+            ? $"(CASE WHEN {isArray} THEN JSON_EXTRACT({parent},'$[0]') ELSE COALESCE({parent},'null') END)"
+            : $"COALESCE({parent},'null')";
+
+        bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
+        if (mariaColumn && wrapped)
+            throw Reject("member-column-wrapper", "MariaDB cannot correlate the recursive JSON wrapper of this member sequence to its outer table.");
+        if (!text) writer.Write("JSON_EXTRACT(");
+        writer.Write("(SELECT ");
+        if (text) writer.Write("CAST(");
+        writer.Write("CASE");
+        if (ranges?.Strict == true || member?.Strict == true || objectWildcardStrict == true || memberChain?.Strict == true)
+        {
+            writer.Write(counted ? " WHEN " + present + "<0 THEN " : " WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
+            Fallback(node.OnError);
+        }
+        if (objectWildcardStrict.HasValue)
+        {
+            // A multi-item wrapper must carry an actual array. MySQL JSON_EXTRACT also
+            // distinguishes a single JSON null from SQL NULL caused by a packet overflow.
+            string count = mysql ? present + "=1" : "FALSE";
+            if (wrapped) count += " OR " + present + ">1";
+            writer.Write(" WHEN (" + count + ") AND " + parent + " IS NULL THEN ");
+            Error();
+        }
+        writer.Write($" WHEN {present}=0");
+        if (sequence && !counted) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
+        writer.Write(" THEN ");
+        Fallback(node.OnEmpty, empty: true);
+        if (!wrapped && (sequence || !query))
+        {
+            writer.Write(" WHEN ");
+            if (sequence) writer.Write(multiple);
+            if (sequence && !query) writer.Write(" OR ");
+            if (!query) writer.Write("JSON_TYPE(" + item + ") IN ('OBJECT','ARRAY')");
+            writer.Write(" THEN ");
+            Fallback(node.OnError);
+        }
+        if (wrapped && sequence)
+        {
+            writer.Write(" WHEN " + multiple + " THEN ");
+            Checked(parent, false, true);
+        }
+        writer.Write(" ELSE ");
+        if (query)
+            Checked(item, node.Wrapper == JsonWrapper.Unconditional, true);
+        else
+        {
+            writer.Write("CASE WHEN JSON_TYPE(" + item + ")='NULL' THEN NULL ELSE ");
+            Checked(text ? "JSON_UNQUOTE(" + item + ")" : item, false, !text);
+            writer.Write(" END");
+        }
+        writer.Write(" END");
+        if (text) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
+        if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null)
+        {
+            writer.Write(" FROM JSON_TABLE(");
+            if (mysql) writer.Write("CAST(");
+            writer.Visit(document, 0);
+            if (mysql) writer.Write(" AS JSON)");
+            writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
+                "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
+        }
+        else if (counted)
+        {
+            writer.Write(" FROM ");
+            if (mariaColumn) MariaJsonColumnMembers.WriteSources((ColumnNode)document, memberChain!, prefix, writer);
+            else
+            {
+                if (objectWildcardStrict is bool strict) MySqlJsonObjectWildcard.Write(document, strict, wrapped, writer);
+                else if (memberChain is not null) memberChain.Write(document, wrapped, writer);
+                else MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
+                writer.Write(" AS " + alias);
+            }
+            writer.Write(")");
+        }
+        else
+        {
+            // A computed range is already a JSON array. MySQL does not accept a scalar
+            // subquery as a JSON_TABLE argument. Keep SQL NULL documents as zero input rows.
+            writer.Write(" FROM (SELECT 1 AS present, d.a AS v FROM (SELECT ");
+            if (member is not null) MySqlJsonMemberWriter.WriteMySql(document, member, writer);
+            else MySqlJsonSubscriptWriter.Write(document, ranges!, wrapped, writer);
+            writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
+        }
+        if (!text) writer.Write(", '$')");
+
+        void Checked(string value, bool wrap, bool json)
+        {
+            int reserve = checked(enclosingBytes + (wrap ? 2 : 0));
+            string expanded = "JSON_EXTRACT(" + value + ",'$')";
+            string measured = json && (mysql || reserve > 0) ? expanded : value;
+            string width = "OCTET_LENGTH(" + measured + ")";
+            // Both drivers can return an empty or NULL serialization when expansion
+            // exceeds max_allowed_packet. A valid JSON lexeme occupies at least one byte.
+            writer.Write("CASE WHEN " + width + " IS NULL OR " + width + " NOT BETWEEN " +
+                (json ? "1" : "0") + " AND @@max_allowed_packet-" +
+                reserve.ToString(System.Globalization.CultureInfo.InvariantCulture) + " THEN ");
+            Error();
+            writer.Write(" ELSE " + (wrap ? "JSON_ARRAY(JSON_EXTRACT(" + value + ",'$'))" : value) + " END");
+        }
+
+        void Error() => writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS k_error WHERE " + present + ">=0)");
+
+        void Fallback(DocumentOutcome outcome, bool empty = false)
+        {
+            switch (outcome.Policy)
+            {
+                case DocumentOnOutcome.Default or DocumentOnOutcome.Null: writer.Write("NULL"); break;
+                case DocumentOnOutcome.Error when member is not null || objectWildcardStrict.HasValue || memberChain is not null:
+                    // Ask the engine to raise its native missing-member or non-scalar
+                    // JSON_TABLE error. Correlation keeps evaluation in the selected arm.
+                    string pathClause = empty ? "PATH '$.missing' ERROR ON EMPTY" : "PATH '$' ERROR ON ERROR";
+                    writer.Write("(SELECT v FROM JSON_TABLE(JSON_ARRAY(" + present + "), '$' COLUMNS(v LONGTEXT " +
+                        pathClause + ")) AS j)");
+                    break;
+                case DocumentOnOutcome.Error: Error(); break;
+                case DocumentOnOutcome.Value:
+                    if (text) writer.Visit(outcome.DefaultValue!, 0);
+                    else MySqlDocumentPathWriter.WriteFallback(outcome, mysql, writer, enclosingBytes, prefix + "f");
+                    break;
+                case DocumentOnOutcome.EmptyArray when query: writer.Write("JSON_ARRAY()"); break;
+                case DocumentOnOutcome.EmptyObject when query: writer.Write("JSON_OBJECT()"); break;
+                default: throw Reject("default", "This outcome is not available for this JSON operation.");
+            }
+        }
+    }
+
+    private static bool Allowed(DocumentOutcome outcome) =>
+        outcome.Policy != DocumentOnOutcome.Value || outcome.DefaultValue is LiteralNode or ParameterNode ||
+        MySqlJsonScalarScope.IsColumnExpression(outcome.DefaultValue);
+
+    private static KordaOrmException Reject(string role, string reason) => new("KORM-DIALECT-001", "document.json-table-path." + role, reason);
+}

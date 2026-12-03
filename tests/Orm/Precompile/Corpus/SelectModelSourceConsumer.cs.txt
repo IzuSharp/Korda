@@ -1,0 +1,80 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class SelectModelSourceConsumer(DbConnection db, OrmSession session, DatabaseFamily family, bool matchingProfile)
+{
+    private object? Sql(string sql)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = sql;
+        return command.ExecuteScalar();
+    }
+
+    internal void Prepare()
+    {
+        var table = Table.Define(Korda.Orm.Sql.Name("model_rows"));
+        var key = table.Column("k", SqlTypes.Int32);
+        var label = table.Column("label", SqlTypes.Text);
+        var star = table.Asterisk(key, label);
+        ISelectFieldOrAsterisk[] declared = [star, Korda.Orm.Sql.One().As("one")];
+        var query = Korda.Orm.Sql.Select(declared).From(table);
+        var original = query.GetSelectParts();
+        declared[0] = label;
+        if (original.Length != 2 || !ReferenceEquals(original[0], star) || query.GetSelect().Length != 3 ||
+            query.WithSelect(new ISelectFieldOrAsterisk[] { key }).GetSelectParts() is not [var field] || !ReferenceEquals(field, key))
+            throw new InvalidDataException("SELECT declaration order, star identity or immutable replacement changed.");
+        Sql("DROP VIEW IF EXISTS model_view");
+        Sql("DROP TABLE IF EXISTS model_rows");
+        Sql("DROP TABLE IF EXISTS model_witness");
+        Sql("CREATE TABLE model_rows (k INTEGER NOT NULL, label VARCHAR(20) DEFAULT 'new')");
+        Sql("CREATE TABLE model_witness (w INTEGER NOT NULL)");
+        Sql("INSERT INTO model_rows VALUES (31,'a'),(31,'b'),(73,'c')");
+        Sql("INSERT INTO model_witness VALUES (2),(5)");
+    }
+
+    internal void Check(string source, object expected, string policy, Func<OrmSession,object> compiled, Func<OrmSession,object> ordinary)
+    {
+        foreach (var query in new[] { ordinary, compiled })
+        {
+            if (!matchingProfile && policy is "fragment" or "hint" or "option")
+            {
+                string reason = policy == "fragment" ? "Sql.Fragment" : "select.fixed-text-profile";
+                try { query(session); }
+                catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" && ex.Operation == reason) { continue; }
+                throw new InvalidDataException(source + " accepted a changed fixed profile.");
+            }
+            if (policy == "create") Sql("DROP TABLE IF EXISTS model_dest");
+            if (policy is "read-only" or "check-option") Sql("DROP VIEW IF EXISTS model_view");
+            object actual;
+            try { actual = query(session); }
+            catch (KordaOrmException ex) when (policy == "check-option" && family == DatabaseFamily.Sqlite &&
+                ex.Code == "KORM-DIALECT-004" && ex.Operation == "view.check-option.sqlite") { continue; }
+            if (policy == "create")
+            {
+                actual = Convert.ToInt32(Sql("SELECT SUM(k) FROM model_dest"));
+                Sql("DROP TABLE model_dest");
+            }
+            if (policy is "read-only" or "check-option")
+            {
+                actual = Convert.ToInt32(Sql("SELECT SUM(k) FROM model_view"));
+                int rejected = policy == "read-only" ? 17 : -17;
+                try
+                {
+                    Sql("INSERT INTO model_view(k) VALUES (" + rejected + ")");
+                    throw new InvalidDataException(source + " permitted the write to a constrained view.");
+                }
+                catch (DbException) { }
+                if (policy == "check-option")
+                {
+                    Sql("INSERT INTO model_view(k) VALUES (17)");
+                    if (Convert.ToInt32(Sql("SELECT COUNT(*) FROM model_rows WHERE k=17")) != 1)
+                        throw new InvalidDataException(source + " lost the permitted write.");
+                    Sql("DELETE FROM model_rows WHERE k=17");
+                }
+                Sql("DROP VIEW model_view");
+            }
+            if (!Equals(actual, expected)) throw new InvalidDataException($"{source} ({policy}) returned {actual}, expected {expected}.");
+        }
+    }
+}

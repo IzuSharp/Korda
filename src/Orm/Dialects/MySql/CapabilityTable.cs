@@ -28,7 +28,7 @@ internal sealed class MySqlRules : IDialectRules
             type.Facets.Domain is not null))
             throw new KordaOrmException("KORM-DIALECT-001", "mysql.type",
                 $"MySQL cannot preserve SQL type '{type.Id.Value}'.") { Profile = writer.Profile };
-        if (node is CastNode { ValuesParameterType: false } cast && SqlTypeSpellings.Cast(cast.ResultType, DatabaseFamily.MySql) is null)
+        if (node is CastNode { ValuesParameterType: false, SerializeJsonResult: false } cast && SqlTypeSpellings.Cast(cast.ResultType, DatabaseFamily.MySql) is null)
             throw new KordaOrmException("KORM-DIALECT-001", "mysql.cast",
                 $"MySQL has no CAST target for '{cast.ResultType.Id.Value}'.") { Profile = writer.Profile };
         if (node is ParameterNode { Type.Id.Value: "json" })

@@ -16,7 +16,9 @@ public enum ParameterValueConstraint
     /// <summary>A direct Int32 row count must be nonnegative.</summary>
     NonNegativeInt32 = 2,
     /// <summary>A direct Int32 percentage must be between zero and one hundred inclusive.</summary>
-    PercentageInt32 = 3
+    PercentageInt32 = 3,
+    /// <summary>A SQLite SQL/JSON path composed of a root, named members and nonnegative array indices.</summary>
+    SqliteJsonMemberIndexPath = 4
 }
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>

@@ -119,6 +119,7 @@ internal sealed record CastNode(SqlNode Value, SqlTypeDescriptor ResultType,
     string? ConversionId) : SqlNode(NodeKind.Cast)
 {
     internal bool ValuesParameterType { get; init; }
+    internal bool SerializeJsonResult { get; init; }
 }
 internal sealed record NullabilityNode(SqlNode Value, SqlTypeDescriptor ResultType,
     string? ConversionId) : SqlNode(NodeKind.Nullability);

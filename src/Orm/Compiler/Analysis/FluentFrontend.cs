@@ -240,12 +240,21 @@ internal static class FluentFrontend
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The query with captured operands needs a proved scalar result.");
-            var inputs = capturedCalls.All(c => matcher.Match(c.TargetMethod).Binding is { OperationId: "atom.a02.value", SemanticRecipeId: "Korda.Orm.Sql.Value" })
+            var inputs = capturedCalls.All(call => RoutineValueInputs.IsInput(call, matcher))
                 ? RoutineValueInputs.Prove(select, capturedCalls, matcher, model, site, token, out var problem)
                 : StructuralInputPlanner.Prove(select, capturedCalls, matcher, model, out problem);
-            if (inputs is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
-            return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
-                inputs, matcher, profiles, rejected, token), select);
+            if (inputs is not null)
+                return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                    inputs, matcher, profiles, rejected, token), select);
+            // A string path is captured by the public document call itself. Its
+            // document and DEFAULT operand can have distinct, ordered captures.
+            // The scalar planner checks every argument at its own C# evaluation site.
+            if (projection!.OperationId != "select.projection" || select.Arguments.Length != 1 ||
+                !select.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding is
+                    { OperationId: "document.json-value" or "document.json-query" or "document.jsonb-value" or "document.jsonb-query",
+                      ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.RuntimeValue }] }))
+                return Reject(site, problem!.Origin, problem.Code, problem.Reason);
+            structuralQuery = false;
         }
         if (structuralQuery) return LowerStructural(select);
         if (projection!.OperationId == "cte.append")
@@ -277,6 +286,8 @@ internal static class FluentFrontend
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             var schema = SchemaProjectionCompiler.Prove(select, projection, matcher, schemas, out var reason);
+            if (schema is null && reason == "ORMPC003" && StructuralQueryCompiler.Prove(select, matcher, out _) is { } declaredFrom)
+                return LowerStructural(select, declaredFrom);
             if (schema is null) return Reject(site, select, reason, "The FROM and projected column require one verified generated schema relation.");
             return Lower(rejected => SchemaProjectionCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, schema,
                 profiles, rejected, token), select);

@@ -25,6 +25,12 @@ internal static class AggregateSqlWriter
         }
         if (node is OverNode { Function: AggregateCallNode aggregate } windowed)
         {
+            if (writer.Profile.Family == DatabaseFamily.Sqlite &&
+                aggregate.Operation is AggregateId.JsonArrayAgg or AggregateId.JsonObjectAgg)
+            {
+                DocumentAggregateWriter.Write(aggregate, writer, windowed);
+                return true;
+            }
             if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
                 SqlSemanticBuilder.Concatenating(aggregate.Operation))
                 throw Unsupported(aggregate.Operation,writer,"group-concat.window");
@@ -47,6 +53,16 @@ internal static class AggregateSqlWriter
         {
             if (call.WindowName is null && call.InlineWindow is null) throw SqlSemanticBuilder.InvalidWindow("OVER is required.");
             Window(call, fn, writer);
+            return true;
+        }
+        // PostgreSQL ntile(integer) returns int4. The public window function returns Int64.
+        if (writer.Profile.Family == DatabaseFamily.PostgreSql &&
+            node is OverNode { Function: FunctionNode { Function: FunctionId.Ntile } tiles } ranked)
+        {
+            writer.Write("CAST(");
+            WriteFunction(tiles, null, null, writer);
+            Over(ranked.WindowName, ranked.InlineWindow, writer);
+            writer.Write(" AS bigint)");
             return true;
         }
         if (node is OverNode { Function: FunctionNode { Function: FunctionId.RatioToReport } ratio } over)

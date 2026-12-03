@@ -130,7 +130,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -190,7 +193,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures"
+        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     }
   ],
@@ -211,7 +217,8 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlStatement>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.begin.0bfb815d80665959b050e384",
@@ -237,7 +244,8 @@
           "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.begin.fd87b77ff2959ef15484ce10",
@@ -263,7 +271,8 @@
           "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.begin.0bfb815d80665959b050e384. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.begin.0bfb815d80665959b050e384",
@@ -289,7 +298,8 @@
           "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.begin.0bfb815d80665959b050e384. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.begin.fd87b77ff2959ef15484ce10",
@@ -315,7 +325,8 @@
           "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.impl.DSL.begin.0bfb815d80665959b050e384. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     }
   ],
   "SourceEntries": [

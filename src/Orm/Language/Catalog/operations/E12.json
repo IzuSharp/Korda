@@ -134,7 +134,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -231,7 +234,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -272,7 +278,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     }
   ],
@@ -301,7 +310,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Lambda1.$result.c8330ed04cd9f264d0bc16d1",
@@ -327,7 +336,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lambda.091f1bacf5330726f534f070",
@@ -383,7 +392,7 @@
           "ReturnType": "Korda.Orm.SqlLambda`2<!!0,!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     }
   ],
   "SourceEntries": [

@@ -44,6 +44,17 @@ internal sealed partial class StructuralSqlOperand
             result = RetainedRowSource(local, document: false);
             return true;
         }
+        if (source is IPropertyReferenceOperation item && IsRowsFromItem(item, matcher))
+        {
+            if (item.Arguments is not [{ Value.ConstantValue: { HasValue: true, Value: int index } }])
+                throw new Unproved(item, "ORMPC004", "The selected table-function position must be a constant.");
+            if (Read(item.Instance!, item.Instance!.Type!) is not ImmutableArray<TableFunction> tables)
+                throw UnknownFunctionOutput(item);
+            if ((uint)index >= (uint)tables.Length)
+                throw new Unproved(item, "ORMPC008", "The table-function index is outside the declared ROWS FROM sources.");
+            result = tables[index];
+            return true;
+        }
         var (member, instance) = source switch
         {
             IInvocationOperation call => (call.TargetMethod, call.Instance),
@@ -69,6 +80,11 @@ internal sealed partial class StructuralSqlOperand
         recipes.Add(recipe);
         return true;
     }
+
+    internal static bool IsRowsFromItem(IPropertyReferenceOperation item, KnownMethodMatcher matcher) =>
+        item is { Property.IsIndexer: true, Instance: IInvocationOperation list } &&
+        SymbolEqualityComparer.Default.Equals(item.Property.ContainingType, list.TargetMethod.ReturnType) &&
+        matcher.Match(list.TargetMethod).Binding?.OperationId == "relation.rows-from.get-tables";
 
     private sealed record JsonRowSource(string Method, Field<string>? Path) : IStructuralFieldOperation
     {

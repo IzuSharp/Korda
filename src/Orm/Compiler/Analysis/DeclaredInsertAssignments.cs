@@ -88,7 +88,7 @@ internal static partial class NameInspectionLiteral
             if (args[1].Type is INamedTypeSymbol { Name: "Query", TypeArguments: [var carrier] })
             {
                 var query = ClosedProjection(args[1], matcher, bindings, allowScalarFields: true);
-                Query<T> Typed<T>() => new(new(query.Projection.Shape, query.Projection.Fields), query.Node, query.Captured);
+                Query<T> Typed<T>() => new(query.Projection.WithCarrier<T>(), query.Node, query.Captured);
                 IField scalar = carrier switch
                 {
                     { SpecialType: SpecialType.System_Int32 } => Sql.Scalar(Typed<int>()),

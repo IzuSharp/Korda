@@ -15,6 +15,15 @@ internal static class DocumentCases
         var frozen = Sql.JsonObject(entries);
         entries[0] = Sql.JsonEntry(Str("changed"), two);
         Check(((JsonConstructionNode)frozen.Node).Members[0].Key is LiteralNode { Value: TypedLiteral.TextValue { Value: "keep" } }, "frozen object members");
+        foreach (var field in new[] { Sql.JsonArray(one).Returning(SqlTypes.Int32),
+            Sql.JsonArray(Sql.Select(one)).Returning(SqlTypes.Int32), document.Returning(SqlTypes.Int32),
+            Sql.JsonArrayAgg(one).Returning(SqlTypes.Int32), Sql.JsonObjectAgg(Str("k"), one).Returning(SqlTypes.Int32) })
+        {
+            try { new TestWriter(pg).Render(field.Node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "json.constructor.returning-type" && error.Profile == pg) { continue; }
+            throw new InvalidOperationException("An SQL/JSON constructor accepted an integer RETURNING target.");
+        }
         var path = Sql.JsonQuery(document, Str("$.unknown")).ErrorOnEmpty().NullOnError().WithConditionalWrapper();
         Check(path.Node is JsonConstructionNode { OnEmpty.Policy: DocumentOnOutcome.Error, OnError.Policy: DocumentOnOutcome.Null, Wrapper: JsonWrapper.Conditional },
             "independent path policy and wrapper state");

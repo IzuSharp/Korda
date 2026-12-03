@@ -9,7 +9,7 @@ internal sealed partial class StructuralSqlOperand
 {
     // View and table bodies retain the original projection fields, result shape and captures.
     internal static Query<object> PreserveShape<T>(Query<T> source) =>
-        new(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
+        new(source.Projection.WithCarrier<object>(), source.Node, source.Captured);
 
     private sealed class ArrayProjection : IStructuralFieldOperation
     {
@@ -31,6 +31,8 @@ internal sealed partial class StructuralSqlOperand
         Field<double?> f => Select(f, second),
         Field<decimal> f => Select(f, second),
         Field<decimal?> f => Select(f, second),
+        Field<Guid> f => Select(f, second),
+        Field<Guid?> f => Select(f, second),
         Field<DateOnly> f => Select(f, second),
         Field<DateOnly?> f => Select(f, second),
         Field<TimeOnly?> f => Select(f, second),
@@ -76,11 +78,14 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(random.ReplayRecipeId);
             return Sql.Rand();
         }
-        if ((windowHandles is not null || readingFrozenValues) && method.ContainingType.Name == nameof(NumericFields) &&
+        if (method.ContainingType.Name == nameof(NumericFields) &&
             matcher.Match(method).Binding is { ReplayRecipeId: { } recipe } bindingRow &&
-            (bindingRow.ResultRuleId == "arithmetic.parameter" ||
+            (bindingRow.ResultRuleId == "arithmetic.parameter" && (windowHandles is not null || readingFrozenValues) ||
              bindingRow.ResultRuleId?.StartsWith("arithmetic.promote.", StringComparison.Ordinal) == true &&
-             method.Parameters is [{ Type.Name: nameof(Field<int>) }, { Type.Name: nameof(Field<int>) }]) &&
+             method.Parameters is [{ Type.Name: nameof(Field<int>) }, { Type.Name: nameof(Field<int>) }] &&
+             (windowHandles is not null || readingFrozenValues || call.Arguments.Any(a => a.Value is IInvocationOperation window &&
+                 window.TargetMethod.Name == nameof(RelationalOperations.Over) &&
+                 matcher.Match(window.TargetMethod).Binding?.ResultRuleId == "window.closed"))) &&
             recipe == bindingRow.SemanticRecipeId && recipe == $"Korda.Orm.NumericFields.{method.Name}" &&
             ArithmeticRecipe.Kind(bindingRow) is { } kind && method.ReturnType is INamedTypeSymbol { TypeArguments: [var carrier] } &&
             ScalarValueType.Find(carrier) is { } output)

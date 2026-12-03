@@ -90,7 +90,13 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             (readRoutineValues ??= []).Add(input.Syntax.Span);
             RelationsBeforeRoutineValue = RoutineRelationScope?.Used ?? 0;
             recipes.Add("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured");
-            return capturedRoutineValue.Field;
+            if (!capturedRoutineValue.Comparison) return capturedRoutineValue.Field;
+            var left = valueCall.Arguments.Single(argument => argument.Parameter!.Ordinal == 0);
+            if (Read(left.Value, left.Parameter!.Type) is not IField subject || subject.TypeDescriptor != capturedRoutineValue.Field.TypeDescriptor)
+                throw ComparisonFailure(valueCall);
+            recipes.Add(matcher.Match(valueCall.TargetMethod).Binding!.ReplayRecipeId!);
+            return StructuralFieldDispatch.Visit(subject,
+                new ClosedComparison(valueCall.TargetMethod.Name, [subject, capturedRoutineValue.Field], null, valueCall), valueCall);
         }
         if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] })
         {
@@ -173,6 +179,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadNumericModel(input, out var numericModel)) return numericModel;
         if (TryReadModelCollection(input, out var collectionPart)) return collectionPart;
         if (TryReadOperatorPosition(input, out var position)) return position;
+        if (TryReadTableRoutine(input, out var tableRoutine)) return tableRoutine;
         if (TryReadRoutine(input, out var routineValue)) return routineValue;
         if (TryReadSample(input, out var sampled)) return sampled;
         if (TryReadLocator(input, out var physical)) return physical;
@@ -319,6 +326,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 sql.Arguments is [var supplied] && Read(supplied.Value, supplied.Parameter!.Type) is IField[] dynamicFields)
             {
                 recipes.Add(operation.ReplayRecipeId);
+                IncludesStructuralQuery = true;
                 return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
             if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is >= 1 and <= 22)

@@ -28,7 +28,7 @@ internal sealed partial class StructuralSqlOperand
         if (binding.OperationId == "query.asterisk" && args is [Asterisk star])
         {
             var query = Sql.Select(star);
-            value = new Query<object>(new(query.Projection.Shape, query.Projection.Fields), query.Node, query.Captured);
+            value = new Query<object>(query.Projection.WithCarrier<object>(), query.Node, query.Captured);
         }
         else if (method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Field))
         {

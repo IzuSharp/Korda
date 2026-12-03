@@ -86,5 +86,5 @@ internal sealed partial class StructuralSqlOperand
     }
 
     private static ReturningMutation<object> Erase<T>(ReturningMutation<T> command) =>
-        new(command.Node, command.Captured, new(command.Projection.Shape, command.Projection.Fields));
+        new(command.Node, command.Captured, command.Projection.WithCarrier<object>());
 }

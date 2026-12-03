@@ -6,6 +6,38 @@ using MySqlConnector;
 
 internal static class CatalogTests
 {
+    internal static async Task CheckTemporaryTables(MySqlConnection connection, SchemaReadOptions options)
+    {
+        await using var command = connection.CreateCommand();
+        var catalog = new MySqlCatalogReader();
+        command.CommandText = "CREATE TEMPORARY TABLE korda_driver_temporary_only(t INT PRIMARY KEY)";
+        await command.ExecuteNonQueryAsync();
+        try
+        {
+            var snapshot = await catalog.ReadAsync(connection, options);
+            if (snapshot.Relations.Any(r => r.Name.Name == "korda_driver_temporary_only"))
+                throw new InvalidDataException("The persistent snapshot included a session temporary table.");
+            command.CommandText = "CREATE TEMPORARY TABLE korda_driver_parent(a INT NOT NULL, b SMALLINT NOT NULL, PRIMARY KEY (a,b))";
+            await command.ExecuteNonQueryAsync();
+            try
+            {
+                await catalog.ReadAsync(connection, options);
+                throw new InvalidDataException("Catalog acquisition combined a persistent relation with temporary SHOW CREATE metadata.");
+            }
+            catch (SchemaValidationException error) when (error.Diagnostics.Any(d => d.Code == "ORMSCHEMA007" && d.Message.Contains("shadows", StringComparison.Ordinal))) { }
+            finally
+            {
+                command.CommandText = "DROP TEMPORARY TABLE korda_driver_parent";
+                await command.ExecuteNonQueryAsync();
+            }
+        }
+        finally
+        {
+            command.CommandText = "DROP TEMPORARY TABLE korda_driver_temporary_only";
+            await command.ExecuteNonQueryAsync();
+        }
+    }
+
     internal static async Task CheckCoherence(MySqlConnection connection, string endpoint, SchemaReadOptions options)
     {
         // Use the pinned driver's command-completion event to place a real write

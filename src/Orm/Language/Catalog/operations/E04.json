@@ -2963,7 +2963,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -6805,7 +6808,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -7022,7 +7028,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -7118,7 +7127,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -7334,7 +7346,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -7614,7 +7629,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -7894,7 +7912,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -8110,7 +8131,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -8269,7 +8293,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -8427,7 +8454,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -8826,7 +8856,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E04"
+        "SCALAR-E04",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -8922,7 +8955,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     },
     {
@@ -9018,7 +9054,10 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E04",
-        "SCALAR-VENDOR-BINARY-ABI-33"
+        "SCALAR-VENDOR-BINARY-ABI-33",
+        "tests/Orm/Precompile/Corpus/vendor_binary_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/vendor_binary.py#verify"
       ]
     }
   ],
@@ -9679,7 +9718,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryMd5.963b02beee9bbdaef670e575",
@@ -9721,7 +9760,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binaryOctetLength.956fc2aca64bee1df99db3e5",
@@ -13135,7 +13174,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.aesDecrypt.6a5e62eb29c872c0f72ee65f."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.aesDecrypt.6a5e62eb29c872c0f72ee65f",
@@ -13191,7 +13231,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.aesEncrypt.8118cfdea5f3ee59526f4abc",
@@ -13247,7 +13287,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.aesEncrypt.90d0a4d5691ac6a02708e0fc."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.aesEncrypt.90d0a4d5691ac6a02708e0fc",
@@ -13303,7 +13344,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.compress.a5844fc321e6c46d2208aa05",
@@ -13345,7 +13386,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.compress.c526e5cecee46b8ff62021ac."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.compress.c526e5cecee46b8ff62021ac",
@@ -13387,7 +13429,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.decode.403036b4e39367ea603e6e46",
@@ -13443,7 +13485,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.decode.c9effb28791c4b091482b9e4."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.decode.c9effb28791c4b091482b9e4",
@@ -13499,7 +13542,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.desDecrypt.6771d74e84a3bf102f0c2492",
@@ -13555,7 +13598,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.desDecrypt.87f66431172ddc22554c7278",
@@ -13597,7 +13640,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.desDecrypt.f8b6ebc88ec7efaf77d1242b."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.desDecrypt.ca240d5efedb9140b0e3d195",
@@ -13653,7 +13697,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.desDecrypt.6771d74e84a3bf102f0c2492."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.desDecrypt.f8b6ebc88ec7efaf77d1242b",
@@ -13695,7 +13740,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.desEncrypt.6d3130077bebcec99ebffa92",
@@ -13751,7 +13796,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.desEncrypt.95d249e6c55e4d4c220985de."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.desEncrypt.951817e83ce829ea4388a5c7",
@@ -13793,7 +13839,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.desEncrypt.c13f686ea5545f1d65449826."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.desEncrypt.95d249e6c55e4d4c220985de",
@@ -13849,7 +13896,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.desEncrypt.c13f686ea5545f1d65449826",
@@ -13891,7 +13938,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.encode.52df67f73bb8d49ec3683c88",
@@ -13947,7 +13994,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.encode.c4c6e9703e418d0e3ac74884",
@@ -14003,7 +14050,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.encode.52df67f73bb8d49ec3683c88."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.password.4f689e882021de2d30084699",
@@ -14045,7 +14093,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.password.d0a92432f33f02297b13c4a7."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.password.d0a92432f33f02297b13c4a7",
@@ -14087,7 +14136,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.sha1.5ade39b3dcd5b49db9173839",
@@ -14129,7 +14178,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.sha1.67241f003cc7503eb4c9e7e8."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.sha1.67241f003cc7503eb4c9e7e8",
@@ -14171,7 +14221,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.uncompress.2b34ddbe530be7aa7295bbd3",
@@ -14213,7 +14263,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.uncompress.5bbdbddae441e805ef98fcdc",
@@ -14255,7 +14305,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.uncompress.2b34ddbe530be7aa7295bbd3."
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.uncompressedLength.960a97ff14ed7cbff33f9732",
@@ -14297,7 +14348,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.uncompressedLength.b66fbef13f407090dea3469e",
@@ -14339,7 +14390,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mariadb.MariaDBDSL.uncompressedLength.960a97ff14ed7cbff33f9732."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.aesDecrypt.4688f0161685c8e75dd147c9",
@@ -14395,7 +14447,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.aesDecrypt.eaf61b596dc8fee65f8ab6a3."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.aesDecrypt.bfa88b59015a9db5a4a00a34",
@@ -14451,7 +14504,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.aesDecrypt.eaf61b596dc8fee65f8ab6a3."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.aesDecrypt.eaf61b596dc8fee65f8ab6a3",
@@ -14507,7 +14561,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.aesEncrypt.8118cfdea5f3ee59526f4abc",
@@ -14563,7 +14617,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.aesEncrypt.9841cb839c061a7e018d974f."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.aesEncrypt.8ecc247e11af4c158a7d6bd5",
@@ -14619,7 +14674,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.aesEncrypt.9841cb839c061a7e018d974f."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.aesEncrypt.9841cb839c061a7e018d974f",
@@ -14675,7 +14731,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.compress.4e7422713871f309eac67b11",
@@ -14717,7 +14773,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.compress.69f5d5db8cdc673247e2f47e."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.compress.69f5d5db8cdc673247e2f47e",
@@ -14759,7 +14816,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.compress.a5844fc321e6c46d2208aa05",
@@ -14801,7 +14858,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.compress.69f5d5db8cdc673247e2f47e."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.decode.24f58e9b7fad4110270bc47a",
@@ -14857,7 +14915,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.decode.cd8a9b97c2253c36ffc1eae0."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.decode.403036b4e39367ea603e6e46",
@@ -14913,7 +14972,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.decode.cd8a9b97c2253c36ffc1eae0."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.decode.cd8a9b97c2253c36ffc1eae0",
@@ -14969,7 +15029,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desDecrypt.2a56fba68e72451d81b64fcc",
@@ -15011,7 +15071,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.desDecrypt.8459b7df6af7193f105405c2."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desDecrypt.66626af61aa2ed043f00c75c",
@@ -15067,7 +15128,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.desDecrypt.fed0bb62441eee70375153b4."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desDecrypt.8459b7df6af7193f105405c2",
@@ -15109,7 +15171,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desDecrypt.87f66431172ddc22554c7278",
@@ -15151,7 +15213,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.desDecrypt.8459b7df6af7193f105405c2."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desDecrypt.ca240d5efedb9140b0e3d195",
@@ -15207,7 +15270,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.desDecrypt.fed0bb62441eee70375153b4."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desDecrypt.fed0bb62441eee70375153b4",
@@ -15263,7 +15327,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desEncrypt.1150a55f43b7d883f56a1c20",
@@ -15305,7 +15369,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desEncrypt.4bca406fa9e79ecdb2c90224",
@@ -15347,7 +15411,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.desEncrypt.1150a55f43b7d883f56a1c20."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desEncrypt.6d3130077bebcec99ebffa92",
@@ -15403,7 +15468,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.desEncrypt.8c083f87ec6525cc300415f2."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desEncrypt.8c083f87ec6525cc300415f2",
@@ -15459,7 +15525,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desEncrypt.951817e83ce829ea4388a5c7",
@@ -15501,7 +15567,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.desEncrypt.1150a55f43b7d883f56a1c20."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.desEncrypt.bd0f6c0128251d51ca5316da",
@@ -15557,7 +15624,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.desEncrypt.8c083f87ec6525cc300415f2."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.encode.b9cc12fef36dd9f8a9abae82",
@@ -15613,7 +15681,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.encode.ee651716db4f838cb8a1c9cd."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.encode.c4c6e9703e418d0e3ac74884",
@@ -15669,7 +15738,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.encode.ee651716db4f838cb8a1c9cd."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.encode.ee651716db4f838cb8a1c9cd",
@@ -15725,7 +15795,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.password.408126edb6d69c3ec27701d9",
@@ -15799,7 +15869,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.password.4f689e882021de2d30084699",
@@ -15841,7 +15911,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.password.408126edb6d69c3ec27701d9."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.password.96c764df59ef0d37ff2a911e",
@@ -15883,7 +15954,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.password.408126edb6d69c3ec27701d9."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.sha1.01f97244d4adcf596d0db10d",
@@ -15925,7 +15997,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.sha1.5703a187149b05fea5c11a91."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.sha1.5703a187149b05fea5c11a91",
@@ -15999,7 +16072,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.sha1.5ade39b3dcd5b49db9173839",
@@ -16041,7 +16114,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.sha1.5703a187149b05fea5c11a91."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.sha2.2c37b1cf1781beeaab3b4d48",
@@ -16097,7 +16171,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.sha2.bb9d5890cf264dd459213a90."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.sha2.bb9d5890cf264dd459213a90",
@@ -16199,7 +16274,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.sha2.ee5027dc5be52dbeeec96bf7",
@@ -16255,7 +16330,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.sha2.bb9d5890cf264dd459213a90."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.uncompress.34444bfc29e14b8d2641a465",
@@ -16297,7 +16373,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.uncompress.5bbdbddae441e805ef98fcdc",
@@ -16339,7 +16415,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.uncompress.34444bfc29e14b8d2641a465."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.uncompress.b9ffc0b5877f1ac8dcf9975b",
@@ -16381,7 +16458,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.uncompress.34444bfc29e14b8d2641a465."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.uncompressedLength.5aa03c166ba44174c4bc84c3",
@@ -16423,7 +16501,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.uncompressedLength.b1d80c65bd19f742dc7e4394."
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.uncompressedLength.b1d80c65bd19f742dc7e4394",
@@ -16465,7 +16544,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.mysql.MySQLDSL.uncompressedLength.b66fbef13f407090dea3469e",
@@ -16507,7 +16586,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation wraps its values with val in argument order and delegates to org.jooq.util.mysql.MySQLDSL.uncompressedLength.b1d80c65bd19f742dc7e4394."
     }
   ],
   "SourceEntries": [

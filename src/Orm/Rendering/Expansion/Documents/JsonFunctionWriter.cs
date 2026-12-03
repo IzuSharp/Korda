@@ -12,8 +12,10 @@ internal static class JsonFunctionWriter
         _ => throw new KordaOrmException("KORM-DIALECT-001", "json.returning.type", "The SQL/JSON RETURNING type has no implemented profile spelling.")
     };
 
-    private static string ValueReturningType(SqlTypeDescriptor type)
+    internal static string PathReturningType(SqlTypeDescriptor type)
     {
+        if (JsonConstructorResult.Binary(type)) return "bytea";
+        if (JsonConstructorResult.CharacterLimit(type) is { } length) return FormattableString.Invariant($"varchar({length})");
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "date";
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "uuid";
@@ -56,6 +58,7 @@ internal static class JsonFunctionWriter
             SqliteJsonPathWriter.Write(node, writer);
             return;
         }
+        if (pg && options && PostgresJsonPathDefaults.TryWrite(node, writer)) return;
         var pathResult = node.Returning ?? node.ResultType;
         if (options && mysql && op == FunctionId.JsonValue &&
             pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor)
@@ -206,7 +209,17 @@ internal static class JsonFunctionWriter
         }
         void JsonArgument(SqlNode value)
         {
-            bool json = SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value is "json" or "pg.jsonb";
+            var type = SqlSemanticBuilder.RelationalFieldType(value);
+            // MariaDB derives the JSON wire charset from its operands. A nullable text
+            // parameter can arrive with binary metadata when its current value is SQL NULL.
+            if (family == DatabaseFamily.MariaDb && type is { Id.Value: "text", Nullability: SqlNullability.Nullable })
+            {
+                writer.Write("CONVERT(");
+                writer.Visit(value, 0);
+                writer.Write(" USING utf8mb4)");
+                return;
+            }
+            bool json = type?.Id.Value is "json" or "pg.jsonb";
             if (json && !pg) writer.Write(sqlite ? "json(" : mysql ? "CAST(" : "JSON_EXTRACT(");
             writer.Visit(value, 0);
             if (json && !pg) writer.Write(sqlite ? ")" : mysql ? " AS JSON)" : ", '$')");
@@ -231,7 +244,7 @@ internal static class JsonFunctionWriter
             {
                 if (node.NullPolicy == DocumentNullPolicy.Absent) writer.Write(" ABSENT ON NULL");
                 else writer.Write(" NULL ON NULL");
-                ReturnType(node.Returning ?? node.ResultType);
+                writer.Write(" RETURNING " + JsonConstructorResult.PostgresType(node.Returning ?? node.ResultType, writer.Profile));
             }
             writer.Write(")");
         }
@@ -258,6 +271,7 @@ internal static class JsonFunctionWriter
                         "timestamp" or "timestamptz" => ("((", ") OPERATOR(pg_catalog.+) INTERVAL '0')"),
                         "boolean" => ("((", ") = TRUE)"),
                         "text" => ("((", ") || ''::text)"),
+                        "binary" => ("((", ") || ''::bytea)"),
                         "json" => ("pg_catalog.json_in(pg_catalog.json_out(", "))"),
                         "pg.jsonb" => ("pg_catalog.jsonb_in(pg_catalog.jsonb_out(", "))"),
                         _ => throw Unsupported("json.returning.type")
@@ -273,8 +287,7 @@ internal static class JsonFunctionWriter
         }
         void ReturnType(SqlTypeDescriptor type)
         {
-            string name = op is FunctionId.JsonValue or FunctionId.JsonbValue ? ValueReturningType(type) : ReturningType(type);
-            writer.Write(" RETURNING " + name);
+            writer.Write(" RETURNING " + PathReturningType(type));
         }
         KordaOrmException Unsupported(string reason) => new("KORM-DIALECT-001", reason,
             "This profile has no implemented SQL/JSON form for the requested operation and options.") { Profile = writer.Profile };
