@@ -36,7 +36,7 @@ internal static class MySqlOutcomeRuleCases
                                     Sql.JsonQuery(document, path).Returning(SqlTypes.NullableUuid).Node })
         {
             foreach (var wrong in new[] { uuidRule with { Phase = ExpansionPhase.AfterDialect },
-                uuidRule with { LoweringRuleId = "document.json-table-path.boolean" } })
+                uuidRule with { LoweringRuleId = "document.json-table-path.boolean" }, uuidRule with { RequiredCodecIds = [] } })
             {
                 var changed = profile with { Rules = new WrongRule(wrong) };
                 try { _ = new TestWriter(changed, _ => throw new Exception("Rejected UUID rule visited an operand.")).Render(node); }
