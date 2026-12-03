@@ -74,6 +74,16 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
             .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal.Precision(6, 2)))).Single(session);
 
+    internal static decimal? FilteredDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n ? (@.type() == \"number\") ? (exists (@))"))
+            .Returning(SqlTypes.NullableDecimal).DefaultOnEmpty(Sql.Literal((decimal?)3m, SqlTypes.NullableDecimal))
+            .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal))).Single(session);
+
+    internal static float? StrictFilteredSingle(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("strict $.n ? (@.type() == \"number\")"))
+            .Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)3f, SqlTypes.NullableFloat32))
+            .DefaultOnError(Sql.Literal((float?)-7f, SqlTypes.NullableFloat32))).Single(session);
+
     internal static decimal? IntegralPrecision(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n.abs()"))
             .Returning(SqlTypes.NullableDecimal.Precision(3))).Single(session);

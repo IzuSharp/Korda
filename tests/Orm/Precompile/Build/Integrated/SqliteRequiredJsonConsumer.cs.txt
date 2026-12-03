@@ -97,6 +97,16 @@ internal static class SqliteRequiredJsonConsumer
             catch (KordaOrmException e) when (e.Code == "KORM-TYPE-005" && e.Operation == "Read") { continue; }
             throw new InvalidDataException("The selected SQL NUMERIC NaN did not reach the decimal reader.");
         }
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.FilteredDecimal, OrdinarySqliteRequiredJsonQueries.FilteredDecimal })
+            if (read(session, Sql.Json("""{"n":[null,2.50]}""")) != 2.50m ||
+                read(session, Sql.Json("""{"n":[1,2]}""")) != -7m ||
+                read(session, Sql.Json("""{"n":"NaN"}""")) != 3m || read(session, null) is not null)
+                throw new InvalidDataException("The filtered Decimal changed the retained sequence or its defaults.");
+        foreach (var read in new Func<OrmSession, JsonText?, float?>[] { SqliteRequiredJsonQueries.StrictFilteredSingle, OrdinarySqliteRequiredJsonQueries.StrictFilteredSingle })
+            if (read(session, Sql.Json("""{"n":1.000000059604644775390625000000001}""")) != float.BitIncrement(1f) ||
+                read(session, Sql.Json("{}")) != -7f || read(session, Sql.Json("""{"n":[1,2]}""")) != 3f ||
+                read(session, Sql.Json("""{"n":"NaN"}""")) != 3f || read(session, null) is not null)
+                throw new InvalidDataException("The strict numeric filter changed Single rounding or the empty/error distinction.");
         var time = new TimeOnly(1, 2, 3, 456, 789);
         foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
             if (read(session, time) != new TimeOnly(1, 2, 3, 457))

@@ -52,6 +52,28 @@ internal static class SqliteJsonDecimalCases
         var precisionOnly = Sql.JsonValue(document, Sql.Literal("$.n.abs()")).Returning(SqlTypes.NullableDecimal.Precision(3));
         File.WriteAllText(Path.Combine(directory, "sqlite-json-decimal-default-scale.sql"),
             "SELECT " + writer.Render(precisionOnly.Node) + " FROM decimal_inputs");
+        foreach (var (label, selected) in new[] { ("strict", "strict $.n ? (@.type() == \"number\")"),
+            ("lax", "$.n ? (!(@.type() != \"number\")) ? (exists (@))") })
+        {
+            var filtered = Sql.JsonValue(document, Sql.Literal(selected));
+            EmitFiltered("decimal", SqlTypes.NullableDecimal, (decimal?)3m, (decimal?)-7m);
+            EmitFiltered("float32", SqlTypes.NullableFloat32, (float?)3f, (float?)-7f);
+            EmitFiltered("float64", SqlTypes.NullableFloat64, (double?)3d, (double?)-7d);
+            void EmitFiltered<T>(string type, SqlType<T> descriptor, T empty, T error)
+            {
+                var result = filtered.Returning(descriptor).DefaultOnEmpty(Sql.Literal(empty, descriptor))
+                    .DefaultOnError(Sql.Literal(error, descriptor));
+                File.WriteAllText(Path.Combine(directory, $"sqlite-json-number-filter-{label}-{type}.sql"),
+                    "SELECT " + writer.Render(result.Node) + " FROM decimal_inputs");
+            }
+        }
+        foreach (var resets in new[] { "$.n ? (@.type() != \"number\")", "$.n ? (@.type() == \"number\").type()",
+            "$.n ? (@.type() == \"number\").value", "$.n ? ((@.value > 0) is unknown)" })
+        {
+            var opaque = Sql.JsonValue(document, Sql.Literal(resets));
+            Reject(opaque.Returning(SqlTypes.NullableDecimal), "decimal-domain");
+            Reject(opaque.Returning(SqlTypes.NullableFloat64), "floating-domain");
+        }
         Reject(query.Returning(SqlTypes.NullableDecimal.Precision(29, 2)), "returning");
         Reject(Sql.JsonValue(document, path).Returning(SqlTypes.NullableDecimal), "decimal-domain");
 
