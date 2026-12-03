@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "c8eba384e6034bbe54e3462eae528f0e2542e5403efc06d2fb2d53c46d1f4577";
+    internal const string Hash = "b2aef2c081be95d5c1e7e990258a02d227a362073c2a106b6ccd3d5cd0832fd9";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17248,6 +17248,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.unproved-enclosing-width", SqlCapabilityState.Unsupported,
             ["document.json-options"], null, ExpansionPhase.None, "document.json-table-path.enclosing-packet", [], CommandTransportRequirement.Any),
+        new("document.returning", "json-query.bound-or-literal.varchar", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.json-table-path.varchar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.member-chain.bound-or-literal.nullable-text", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.member-chain", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.multiple-or-unverified-path", SqlCapabilityState.Unsupported,
@@ -25041,6 +25043,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.unproved-enclosing-width", SqlCapabilityState.Unsupported,
             ["document.json-options"], null, ExpansionPhase.None, "document.json-table-path.enclosing-packet", [], CommandTransportRequirement.Any),
+        new("document.returning", "json-query.bound-or-literal.varchar", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.json-table-path.varchar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.member-chain.bound-or-literal.nullable-text", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.member-chain", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.multiple-or-unverified-path", SqlCapabilityState.Unsupported,
