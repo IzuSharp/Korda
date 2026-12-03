@@ -6,7 +6,7 @@ import subprocess
 def verify(client, family, directory, env):
     mysql = family == "mysql"
     prefix = "MySql" if mysql else "MariaDb"
-    execute = [*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"]
+    execute = [*client, "--batch", "--raw", "--skip-column-names"]
     source = '{"items":[[{"v":"first"},{"v":"second"}],{"v":4}],"Name":"upper","name":"old","name":"new","z":null}'
     # Identical documents with different selectors, identical selectors with different
     # documents, and duplicate complete pairs must remain independent outer rows.

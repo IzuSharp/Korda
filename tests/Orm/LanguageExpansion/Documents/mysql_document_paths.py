@@ -44,7 +44,7 @@ def verify(client, family, directory, env=None):
             arg = "NULL" if document is None else "CONVERT(0x" + document.encode().hex() + " USING utf8mb4)"
             statement.append("SET @doc=" + arg + ", @path=CONVERT(0x" + path.encode().hex() +
                              " USING utf8mb4); EXECUTE q USING @doc,@path;")
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input="\n".join(statement), text=True, capture_output=True, env=env)
         assert result.returncode == 0, (prefix, shape, result.stderr)
         actual = [None if v == "NULL" else json.loads(v) if shape == "wrapped" else v
@@ -52,7 +52,7 @@ def verify(client, family, directory, env=None):
         assert actual == [row[3 if shape == "wrapped" else 2] for row in cases], (prefix, shape, actual)
         executed += len(cases)
         recursion_limit = "cte_max_recursion_depth" if mysql else "max_recursive_iterations"
-        limited = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        limited = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                  input="SET SESSION " + recursion_limit + "=1; " + statement[0] + statement[1],
                                  text=True, capture_output=True, env=env)
         assert limited.returncode and "1242" in limited.stderr, (prefix, shape, limited)
@@ -61,7 +61,7 @@ def verify(client, family, directory, env=None):
             large = """[{"n":1}""" + ',{"n":1}' * 2050 + "]"
             prepared = ("SET SESSION max_recursive_iterations=3; SET SESSION group_concat_max_len=4; " + statement[0] +
                         "SET @doc=CONVERT(0x" + large.encode().hex() + " USING utf8mb4),@path='$.n'; EXECUTE q USING @doc,@path;")
-            result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+            result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                     input=prepared, text=True, capture_output=True, env=env)
             assert result.returncode == 0 and json.loads(result.stdout) == [1] * 2051, result
             executed += 1
@@ -77,7 +77,7 @@ def verify(client, family, directory, env=None):
         fixture = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
                    """INSERT INTO member_source VALUES(1,'[{"n":{"k":1}},{"n":{"k":3}}]'),"""
                    """(2,'{"n":{"k":8}}'),(3,'{}'),(4,NULL); """)
-        run = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        run = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                              input=fixture + selection, text=True, capture_output=True, env=env)
         assert run.returncode == 0 and run.stdout.splitlines() == expected, (shape, run)
         executed += 1
@@ -91,7 +91,7 @@ def verify(client, family, directory, env=None):
         selection = (directory / (prefix + "-column-chain-wrapped-" + path + ".sql")).read_text()
         query = ("CREATE TEMPORARY TABLE member_source(id INT,payload JSON); "
                  f"INSERT INTO member_source VALUES (1,'{nested}'); " + selection)
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=query, text=True, capture_output=True, env=env, check=True)
         actual = result.stdout.strip()
         assert (None if actual == "NULL" else json.loads(actual)) == values, (path, actual, values)
@@ -101,7 +101,7 @@ def verify(client, family, directory, env=None):
         selection = (directory / (prefix + "-column-chain-" + shape + ".sql")).read_text()
         values = ",".join(f"({row},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for row, doc in physical_inputs)
         fixture = "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); INSERT INTO member_source VALUES " + values + "; "
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=fixture + selection, text=True, capture_output=True, env=env)
         assert result.returncode == 0 and result.stdout.splitlines() == expected, (shape, result)
         executed += 1
@@ -109,7 +109,7 @@ def verify(client, family, directory, env=None):
     selection = (directory / (prefix + "-column-chain-strict-wildcard.sql")).read_text()
     values = ",".join(f"({idx},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for idx, doc in enumerate(strict_inputs))
     sql = "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); INSERT INTO member_source VALUES " + values + "; " + selection
-    real = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+    real = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                           input=sql, text=True, capture_output=True, env=env)
     assert real.returncode == 0 and real.stdout.splitlines() == ["missing", "4", "invalid", "invalid", "invalid"], real
     executed += 1
@@ -122,7 +122,7 @@ def verify(client, family, directory, env=None):
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
                "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "
                "SELECT v FROM d) FROM member_source AS j")
-        run = subprocess.run([*client, "--database=mysql", "--batch"], input=sql, text=True, capture_output=True, env=env)
+        run = subprocess.run([*client, "--batch"], input=sql, text=True, capture_output=True, env=env)
         assert run.returncode != 0 and "1054" in run.stderr and "j.payload" in run.stderr, run
         executed += 1
 
@@ -666,7 +666,7 @@ def verify_column_filters(client, directory, prefix, env):
              "INSERT INTO member_source VALUES " + rows + "; ")
     for shape, values in expected.items():
         sql = (directory / (prefix + "-column-chain-filter-" + shape + ".sql")).read_text()
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=setup + sql, text=True, capture_output=True, env=env, check=True)
         actual = [None if line == "NULL" else json.loads(line) for line in result.stdout.splitlines()]
         assert actual == values, (prefix, shape, actual, values)
@@ -910,7 +910,7 @@ def verify_maria_column_wrappers(client, directory, env):
     prefix = "CREATE TEMPORARY TABLE member_source(id INT, payload LONGTEXT); INSERT INTO member_source VALUES "
     clean = ",".join(f"({i},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for i, (doc, _) in enumerate(inputs))
     def rows(sql):
-        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 input=sql, text=True, capture_output=True, env=env, check=True)
         return result.stdout.splitlines()
     for limit in ("DEFAULT", 4, 5):
@@ -942,7 +942,7 @@ def verify_maria_column_wrapper_packet(client, directory, env, stored_path=False
                  f"LOAD DATA LOCAL INFILE '{file}' INTO TABLE member_source FIELDS TERMINATED BY 0x09 "
                  "ESCAPED BY '' LINES TERMINATED BY 0x0A (id,payload); ")
         def execute(sql):
-            return subprocess.run([*client, "--local-infile=1", "--database=mysql", "--batch", "--skip-column-names"],
+            return subprocess.run([*client, "--local-infile=1", "--batch", "--skip-column-names"],
                                   input=setup + sql, env=env, text=True, capture_output=True)
         sizes = execute("SELECT @@max_allowed_packet,id,OCTET_LENGTH(payload),"
                         "OCTET_LENGTH(JSON_VALUE(payload,'$.n[0].k')) FROM member_source ORDER BY id")
