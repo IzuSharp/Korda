@@ -30,6 +30,19 @@ internal static class SqliteFloatingReturnQueries
             .Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))
             .DefaultOnError(Sql.Literal((float?)-17, SqlTypes.NullableFloat32))).Single(session);
 
+    internal static double? CoalescedDocument(OrmSession session, JsonText? left, JsonText? right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Coalesce(Sql.Value(left), Sql.Value(right)), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
+
+    internal static float? SearchedDocument(OrmSession session, int pick, JsonText? left, JsonText? right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Case().When(Sql.Value(pick).Eq(Sql.Literal(1)), Sql.Value(left)).Else(Sql.Value(right)),
+            Sql.Literal("$.n")).Returning(SqlTypes.NullableFloat32).NullOnError()).Single(session);
+
+    internal static double? NestedDocument(OrmSession session, int pick, JsonText? left, JsonText? right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Coalesce(Sql.Case(Sql.Value(pick), Sql.NullableJsonType)
+            .When(Sql.Literal(1), Sql.Value(left)).Else(Sql.Value(right)), Sql.Value(right)), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
+
     internal static double? ItemType(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.type()"))
             .Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
