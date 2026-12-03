@@ -143,13 +143,21 @@ def engine_results(run):
                      for path in policies.PATHS for i in range(len(policies.DOCUMENTS))}
     if pg.keys() != expected_keys:
         raise ValueError("Incomplete PostgreSQL reference outcomes.")
+    references = {"": pg}
+    for group, samples in policies.CHANGING_INPUTS.items():
+        reference, _ = policies.outcomes(run / "PostgreSql.log", "reference" + group)
+        keys = {(receiver, policy, "Runtime", i) for receiver in policies.RECEIVERS
+                for policy in policies.POLICIES for i in range(len(samples))}
+        if reference.keys() != keys:
+            raise ValueError(f"Incomplete PostgreSQL {group} reference.")
+        references[group] = reference
     for family in PROFILES:
         log = run / (family + ".log")
         lines = set(log.read_text().splitlines())
-        dispatch = {line for line in lines if line.startswith("dispatch\t")}
-        expected = {f"dispatch\tpolicy\t{len(pg)}\t0"}
+        dispatch = {line for line in lines if line.startswith("dispatch") and "\t" in line}
+        expected = {f"dispatch{group}\tpolicy\t{len(reference)}\t0" for group, reference in references.items()}
         if family == "Sqlite":
-            expected.add(f"dispatch\treplay\t0\t{len(pg)}")
+            expected.update(f"dispatch{group}\treplay\t0\t{len(reference)}" for group, reference in references.items())
         versions = {"PostgreSql": "18", "Sqlite": "3.45", "MySql": "8.4", "MariaDb": "11.8"}
         complete = re.compile(re.escape(family + " " + versions[family]) +
                               r"(?:[.\-][^ ]+)? dynamic=False JSON path policies verified")
@@ -157,13 +165,23 @@ def engine_results(run):
                 f"staged-defaults\t{family}\tverified" not in lines or
                 not any(complete.fullmatch(line) for line in lines)):
             raise ValueError(f"Incomplete {family} Native AOT run or unexpected dispatch counts.")
-        actual, _ = policies.outcomes(log)
-        _, differences, _ = policies.check_database(pg, log, family)
-        different = {tuple(row[:4]): row[4:] for row in differences}
-        counts = {}
-        for key, result in actual.items():
-            kind = ("difference" if key in different else "error" if result.startswith("db/") else "value")
-            counts.setdefault((key[0], key[1]), Counter())[kind] += 1
+        counts, differences = {}, []
+        for group, reference in references.items():
+            actual, _ = policies.outcomes(log, "policy" + group)
+            _, mismatches, _ = policies.check_database(reference, log, family, group)
+            different = {tuple(row[:4]) for row in mismatches}
+            differences.extend([receiver, policy, path + group, i, observed, expected]
+                               for receiver, policy, path, i, observed, expected in mismatches)
+            for key, result in actual.items():
+                if key in different:
+                    kind = "difference"
+                elif result.startswith("db/"):
+                    kind = "error"
+                elif result.startswith("korda/"):
+                    kind = "parameter rejection"
+                else:
+                    kind = "value"
+                counts.setdefault((key[0], key[1]), Counter())[kind] += 1
         results[family] = counts, differences
     return results
 
