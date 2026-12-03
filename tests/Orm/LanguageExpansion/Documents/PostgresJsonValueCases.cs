@@ -32,6 +32,11 @@ internal static class PostgresJsonValueCases
             SaveTyped("i16", SqlTypes.NullableInt16);
             SaveTyped("i32", SqlTypes.NullableInt32);
             SaveTyped("i64", SqlTypes.NullableInt64);
+            SaveTyped("decimal", SqlTypes.NullableDecimal);
+            SaveTyped("decimal3", SqlTypes.NullableDecimal.Precision(3));
+            SaveTyped("decimal6s2", SqlTypes.NullableDecimal.Precision(6, 2));
+            SaveTyped("decimal38s23", SqlTypes.NullableDecimal.Precision(38, 23));
+            SaveTyped("decimalint", SqlTypes.DecimalInteger);
             SaveTyped("f32", SqlTypes.NullableFloat32);
             SaveTyped("f64", SqlTypes.NullableFloat64);
             SaveTyped("uuid", SqlTypes.NullableUuid);
