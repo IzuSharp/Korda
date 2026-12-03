@@ -9,16 +9,6 @@ internal static partial class PathPolicyChecks
 {
     private delegate string? Read(Func<JsonText?> document, Func<string> path, Func<OrmSession> session);
     private sealed record PathCase(string Receiver, string Policy, string Source, string Path, Read Compiled, Read Original);
-    private static readonly string?[] Documents = [
-        null, "null", "{}", """{"v":"direct"}""", """{"v":null}""", """{"v":[1,2]}""", "[]", "[1,2]",
-        """{"items":[]}""", """{"items":{"v":"object"}}""", """{"items":[{"v":"a","ok":true}]}""",
-        """{"items":[{"v":null,"ok":true},{"v":"b","ok":false}]}""",
-        """{"items":[{"v":"a","ok":true},{"v":"b","ok":true}]}""", """{"items":[{"v":[1,2],"ok":true}]}""",
-        """{"items":[[{"v":"nested"}]]}""", """{"items":[[{"v":"left"},{"v":"right"}]]}""",
-        """{"items":[[[],{"v":"last"}]]}""", """[{"v":"one"},{"v":"two"}]""",
-        """{"items":[{"ok":false,"v":"wrong"},{"ok":true,"v":"right"}]}""", """{"items":null}""",
-        """{"items":[1]}""", """{"items":[[{"v":null},{"other":2}]]}"""
-    ];
 
     internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family, string record = "policy")
     {
