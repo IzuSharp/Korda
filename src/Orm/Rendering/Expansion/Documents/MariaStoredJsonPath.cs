@@ -42,7 +42,7 @@ internal static class MariaStoredJsonPath
         }
         writer.Write(" WHERE " + original + " IS NOT NULL AND " + MySqlMemberIndexTokens.Valid(selector, false) + " AND " + budget + ")," +
             walk + "(id,original,selector,v,tail,strict_mode,ord) AS (SELECT id,original,selector,original," +
-            "SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict',CAST('' AS CHAR(1024) CHARACTER SET ascii) FROM " + raw);
+            "SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict',CAST('' AS CHAR(1024) CHARACTER SET binary) FROM " + raw);
 
         // Read one token and descend one level in the same recursive row. Independent
         // reads of the base table are never joined on an unordered row number.
@@ -61,8 +61,8 @@ internal static class MariaStoredJsonPath
             " WHEN " + wildcard + " THEN CASE WHEN JSON_TYPE(w.v)='ARRAY' THEN COALESCE(e.element,'null') WHEN NOT w.strict_mode THEN w.v END " +
             "WHEN LEFT(w.tail,1)='[' AND JSON_TYPE(w.v)='ARRAY' THEN JSON_EXTRACT(w.v,CONCAT('$['," + index + ",']')) " +
             "WHEN LEFT(w.tail,1)='[' AND NOT w.strict_mode AND (" + index + ") IN ('0','last','last-0') THEN w.v END," +
-            "SUBSTRING(w.tail,(" + size + ")+1),w.strict_mode,CASE WHEN " + expand +
-            " THEN CONCAT(w.ord,LPAD(HEX(e.n),8,'0')) ELSE w.ord END FROM " + walk + " AS w" +
+            "SUBSTRING(w.tail,(" + size + ")+1),w.strict_mode," + MySqlBoundIndexRange.Ordinal(expand) +
+            " FROM " + walk + " AS w" +
             MySqlBoundIndexRange.Join("SUBSTRING_INDEX(SUBSTRING(w.tail,2),']',1)", "LEFT(w.tail,1)='['") + "JOIN JSON_TABLE(CASE WHEN " +
             expand + " THEN w.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,element JSON PATH '$')) AS e " +
             "JOIN JSON_TABLE(COALESCE(CASE WHEN " + expand + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
