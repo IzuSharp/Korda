@@ -6,11 +6,11 @@ internal static class MySqlJsonQueryCharacterCases
     {
         var document = Sql.Param("document", Sql.NullableJsonType);
         var path = Sql.Param("path", SqlTypes.Text);
-        foreach (var width in new[] { 1, 2, 4, 12, 80, 2048 })
+        foreach (var width in new[] { 0, 1, 2, 4, 12, 80, 2048 })
         foreach (var wrapper in new[] { "without", "conditional", "unconditional" })
         foreach (var selector in new[] { "fixed", "array", "bound" })
         {
-            var type = SqlTypes.NullableText.Length(width);
+            var type = width == 0 ? SqlTypes.NullableText : SqlTypes.NullableText.Length(width);
             var missing = Sql.Param("empty", type);
             var invalid = Sql.Param("error", type);
             var selected = selector == "bound" ? Sql.Value(path) : Sql.Literal(selector == "array" ? "$.s[*]" : "$.s");

@@ -148,7 +148,7 @@ internal static class MySqlJsonScalarText
                 invalidNumber();
                 text = "LEFT(" + text + "," + width + ")";
             }
-            writer.Write(" ELSE " + (serialize ? MySqlJsonQueryCharacter.Quote(text, writer.Profile.Family == DatabaseFamily.MySql) : text));
+            writer.Write(" ELSE " + (serialize ? MySqlJsonQueryText.Quote(text, writer.Profile.Family == DatabaseFamily.MySql) : text));
         }
         if (!uuidResult) writer.Write(" END");
         writer.Write(" FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +

@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Korda.Orm;
 
-internal static class MySqlJsonQueryCharacter
+internal static class MySqlJsonQueryText
 {
     internal static string Quote(string text, bool mysql)
     {
@@ -19,10 +19,10 @@ internal static class MySqlJsonQueryCharacter
         return quoted;
     }
 
-    internal static void Write(JsonConstructionNode node, int width, bool encoded, ISqlWriter writer)
+    internal static void WriteRows(int? width, bool encoded, ISqlWriter writer)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        string limit = width.ToString(CultureInfo.InvariantCulture);
+        string? limit = width?.ToString(CultureInfo.InvariantCulture);
         const string seed = """ CROSS JOIN JSON_TABLE('[""]','$[*]' COLUMNS(ord LONGBLOB PATH '$',txt LONGTEXT PATH '$',absent LONGBLOB PATH '$.missing')) AS seed """;
         const string rootFlag = "CASE WHEN s.raw IS NULL THEN -3 WHEN BINARY s.raw='@empty' THEN -1 WHEN BINARY s.raw='@error' THEN -2 ELSE 0 END";
         const string rootValue = "CASE WHEN s.raw IS NULL OR LEFT(s.raw,1)='@' THEN 'null' ELSE s.raw END";
@@ -75,20 +75,28 @@ internal static class MySqlJsonQueryCharacter
         // Every JSON punctuation or payload token contributes at least one
         // character. Once a group spans the declared width, any further group
         // proves overflow. Pairwise concatenation is independent of group_concat_max_len.
-        int levels = width == 1 ? 0 : System.Numerics.BitOperations.Log2((uint)(width - 1)) + 1;
+        // A transferable result fits in a 1 GiB MySQL/MariaDB packet.
+        int levels = width is int max ? max == 1 ? 0 : System.Numerics.BitOperations.Log2((uint)(max - 1)) + 1 : 30;
+        string fits = limit is null ? "" : " AND SUM(chars)<=" + limit;
         for (int level = 1; level <= levels; level++)
         {
             string previous = (level - 1).ToString(CultureInfo.InvariantCulture);
             string next = level.ToString(CultureInfo.InvariantCulture);
-            writer.Write(",qfold" + next + " AS (SELECT pos DIV 2 AS pos,CASE WHEN COUNT(raw)=COUNT(*) AND SUM(chars)<=" +
-                limit + " AND SUM(bytes)<=@@max_allowed_packet THEN CONCAT_WS('',MAX(CASE WHEN MOD(pos,2)=0 THEN raw END)," +
+            writer.Write(",qfold" + next + " AS (SELECT pos DIV 2 AS pos,CASE WHEN COUNT(raw)=COUNT(*)" + fits + " AND SUM(bytes)<=@@max_allowed_packet THEN CONCAT_WS('',MAX(CASE WHEN MOD(pos,2)=0 THEN raw END)," +
                 "MAX(CASE WHEN MOD(pos,2)=1 THEN raw END)) END AS raw,MIN(flag) AS flag,SUM(chars) AS chars,SUM(bytes) AS bytes," +
                 "MAX(bad) AS bad FROM qfold" + previous + " GROUP BY pos DIV 2)");
         }
         writer.Write(",totals AS (SELECT MIN(flag) AS flag,MAX(bad) AS bad,SUM(chars) AS chars,SUM(bytes) AS bytes,MAX(raw) AS raw " +
-            "FROM qfold" + levels.ToString(CultureInfo.InvariantCulture) + ") SELECT CASE WHEN flag IS NULL OR flag=-3 THEN NULL WHEN flag=-1 THEN ");
+            "FROM qfold" + levels.ToString(CultureInfo.InvariantCulture) + ")");
+    }
+
+    internal static void Write(JsonConstructionNode node, int? width, bool encoded, ISqlWriter writer)
+    {
+        WriteRows(width, encoded, writer);
+        string tooLong = width is int max ? " OR chars>" + max.ToString(CultureInfo.InvariantCulture) : "";
+        writer.Write(" SELECT CASE WHEN flag IS NULL OR flag=-3 THEN NULL WHEN flag=-1 THEN ");
         Outcome(node.OnEmpty);
-        writer.Write(" WHEN flag=-2 OR bad OR chars>" + limit + " THEN ");
+        writer.Write(" WHEN flag=-2 OR bad" + tooLong + " THEN ");
         Outcome(node.OnError);
         writer.Write(" WHEN bytes>@@max_allowed_packet THEN ");
         Error();
@@ -101,9 +109,12 @@ internal static class MySqlJsonQueryCharacter
             switch (outcome.Policy)
             {
                 case DocumentOnOutcome.Null or DocumentOnOutcome.Default: writer.Write("NULL"); break;
-                case DocumentOnOutcome.Value: MySqlJsonCharacter.Default(outcome.DefaultValue!, width, "width_default", writer); break;
-                case DocumentOnOutcome.EmptyArray when width >= 2: writer.Write("'[]'"); break;
-                case DocumentOnOutcome.EmptyObject when width >= 2: writer.Write("'{}'"); break;
+                case DocumentOnOutcome.Value:
+                    if (width is int limit) MySqlJsonCharacter.Default(outcome.DefaultValue!, limit, "width_default", writer);
+                    else writer.Visit(outcome.DefaultValue!, 0);
+                    break;
+                case DocumentOnOutcome.EmptyArray when width is null or >= 2: writer.Write("'[]'"); break;
+                case DocumentOnOutcome.EmptyObject when width is null or >= 2: writer.Write("'{}'"); break;
                 default: Error(); break;
             }
         }

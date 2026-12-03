@@ -189,7 +189,7 @@ internal static class MySqlDocumentPathCases
             var boundEmpty = serialized.DefaultOnEmpty(Sql.Value(textEmpty)).ErrorOnError();
             var textSlots = new List<SlotId>();
             var textSql = new TestWriter(profile, parameter => textSlots.Add(parameter.Slot)).Render(boundEmpty.Node);
-            if (!textSlots.SequenceEqual(new[] { textEmpty.Id, document.Id }))
+            if (!textSlots.SequenceEqual(new[] { document.Id, textEmpty.Id }))
                 throw new Exception("The text fallback and document must have one ordered physical bind each.");
             File.WriteAllText(Path.Combine(directory, family + "-path-serialized-default.sql"), "SELECT " + textSql);
             foreach (string option in new[] { "json-query", "returning", "error-on-empty", "error-on-error", "null-on-empty", "null-on-error", "default-on-empty" })

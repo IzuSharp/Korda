@@ -24,7 +24,8 @@ def verify(client, directory, family, env):
     large = ['0'] * 450
     rows.append(('{"s":[' + ','.join(large) + ']}', '[' + ', '.join(large) + ']', large))
     batches = [
-        (2, "without", "fixed", "null"), (2, "unconditional", "array", "containers"),
+        (0, "without", "fixed", "null"), (0, "conditional", "bound", "value"),
+        (0, "unconditional", "array", "raise"), (2, "without", "fixed", "null"), (2, "unconditional", "array", "containers"),
         (1, "without", "fixed", "containers"), (4, "conditional", "array", "raise"),
         (12, "unconditional", "bound", "value"), (80, "without", "bound", "null"),
         (2048, "conditional", "fixed", "value"), (2048, "unconditional", "array", "null"),
@@ -48,11 +49,11 @@ def verify(client, directory, family, env):
                 result = None
                 if match and not failed:
                     result = ("[" + ", ".join(match) + "]" if wrapper == "unconditional" or len(match) > 1 else match[0])
-                    failed = len(result) > width
+                    failed = width > 0 and len(result) > width
                 if empty or failed:
                     result = {"null": None, "raise": "ERROR", "containers": "[]" if empty else "{}",
                               "value": "missing" if empty else "invalid"}[policy]
-                    if result is not None and len(result) > width:
+                    if result is not None and width > 0 and len(result) > width:
                         result = "ERROR"
                 if doc is None:
                     result = None
