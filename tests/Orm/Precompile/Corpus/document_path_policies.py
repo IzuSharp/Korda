@@ -20,6 +20,39 @@ RECEIVERS = ("Value", "Query", "WrappedQuery")
 POLICIES = ("NullOnEmpty", "ErrorOnEmpty", "NullOnError", "ErrorOnError", "DefaultOnEmpty", "DefaultOnError", "Returning")
 
 
+# Keep the numeric lexemes intact. JSON_VALUE returns their SQL text form and
+# JSON_QUERY must preserve the numeric value without an intermediate double.
+SELECTED_SCALARS = (
+    'true', 'false', '"true"', '"false"', '"1.20"', '"001"', '1.20', '-0.000',
+    '1.2300e-5', '1e+2', '12345678901234567890123', '"12345678901234567890123"',
+)
+DOCUMENTS = (
+    None,
+    'null',
+    '{}',
+    '{"v":"direct"}',
+    '{"v":null}',
+    '{"v":[1,2]}',
+    '[]',
+    '[1,2]',
+    '{"items":[]}',
+    '{"items":{"v":"object"}}',
+    '{"items":[{"v":"a","ok":true}]}',
+    '{"items":[{"v":null,"ok":true},{"v":"b","ok":false}]}',
+    '{"items":[{"v":"a","ok":true},{"v":"b","ok":true}]}',
+    '{"items":[{"v":[1,2],"ok":true}]}',
+    '{"items":[[{"v":"nested"}]]}',
+    '{"items":[[{"v":"left"},{"v":"right"}]]}',
+    '{"items":[[[],{"v":"last"}]]}',
+    '[{"v":"one"},{"v":"two"}]',
+    '{"items":[{"ok":false,"v":"wrong"},{"ok":true,"v":"right"}]}',
+    '{"items":null}',
+    '{"items":[1]}',
+    '{"items":[[{"v":null},{"other":2}]]}',
+    *('{"v":' + value + ',"items":[{"v":' + value + ',"ok":true}]}' for value in SELECTED_SCALARS),
+)
+
+
 def write(app, paths=PATHS):
     methods, cases = [], []
     for receiver in RECEIVERS:
@@ -54,9 +87,10 @@ def write(app, paths=PATHS):
         if original:
             preamble.append('[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Run the original SQL/JSON expression.")]')
         (app / (name + ".cs")).write_text("\n".join([*preamble, "internal static class " + name, "{", *methods, "}"]) + "\n")
+    documents = ",\n".join("        " + json.dumps(value) for value in DOCUMENTS)
     (app / "PathPolicyCases.cs").write_text(
         "#nullable enable\ninternal static partial class PathPolicyChecks\n{\n    private static readonly PathCase[] Cases = [\n"
-        + "\n".join(cases) + "\n    ];\n}\n")
+        + "\n".join(cases) + "\n    ];\n    private static readonly string?[] Documents = [\n" + documents + "\n    ];\n}\n")
     (app / "Program.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyProgram.cs.txt").read_bytes())
     write_column_path(app, original=True)
     write_column_path(app)
@@ -148,7 +182,7 @@ def outcomes(log, record="policy"):
             assert rows.setdefault(key, value) == value, key
         elif fields[0] == "prepared":
             prepared.add(tuple(fields[1:]))
-    assert len(rows) == len(RECEIVERS) * len(POLICIES) * len(PATHS) * 22, log
+    assert len(rows) == len(RECEIVERS) * len(POLICIES) * len(PATHS) * len(DOCUMENTS), log
     return rows, prepared
 
 

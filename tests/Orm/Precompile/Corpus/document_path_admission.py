@@ -96,7 +96,7 @@ def engine_results(run):
     pg, _ = policies.outcomes(run / "PostgreSql.log", "reference")
     results = {}
     expected_keys = {(r, policy, path, i) for r in policies.RECEIVERS for policy in policies.POLICIES
-                     for path in policies.PATHS for i in range(22)}
+                     for path in policies.PATHS for i in range(len(policies.DOCUMENTS))}
     if pg.keys() != expected_keys:
         raise ValueError("Incomplete PostgreSQL reference outcomes.")
     for family in PROFILES:
