@@ -4,8 +4,6 @@ internal static class MySqlJsonOutcomePolicy
 {
     internal static void Validate(JsonConstructionNode node, ISqlWriter writer)
     {
-        // MySQL still uses its individually declared path and target capabilities.
-        if (writer.Profile.Family != DatabaseFamily.MariaDb) return;
         var empty = Rule(node.OnEmpty.Policy, "empty");
         var error = Rule(node.OnError.Policy, "error");
         if (empty is null && error is null) return;

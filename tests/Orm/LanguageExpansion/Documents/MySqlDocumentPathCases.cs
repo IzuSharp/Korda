@@ -16,7 +16,7 @@ internal static class MySqlDocumentPathCases
                 caps.Require("document.default-on-empty", "json-value.singular-path.bound-json-default").State != SqlCapabilityState.Emulated ||
                 caps.Require("document.json-value", "json-value.singular-path.correlated-default").ReasonId != "document.json-table-path.default-scope")
                 throw new Exception("Missing JSON path representation or effect-specific capability.");
-            if (profile.Family == DatabaseFamily.MariaDb) MySqlOutcomeRuleCases.Run(profile);
+            MySqlOutcomeRuleCases.Run(profile);
             MySqlConstructedWireCases.Write(directory, family, profile);
             var document = Sql.Param("payload", Sql.NullableJsonType);
             var input = Sql.Value(document);
