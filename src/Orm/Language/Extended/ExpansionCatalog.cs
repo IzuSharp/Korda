@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "716c4b8551d042dd5fb94bf7ceafa0a3fa85f98304de4b47cabc97ca9d8dc0ef";
+    internal const string Hash = "c76905bcce67da8e1cd5ebb7e43470aa24d5f6136468e451d4946daaf0fc635b";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -23871,8 +23871,8 @@ internal static class ExpansionCatalog
             ["document.aggregate-options", "document.aggregate.stored-argument", "document.aggregate.exact-payload-octets", "document.aggregate.null-or-empty", "document.aggregate.scalar-encoding", "document.aggregate.full-sort"], "document.aggregate.guarded-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.aggregate-order", "ordered.signed-integer-distinct", SqlCapabilityState.Emulated,
             ["document.aggregate-options", "document.aggregate.stored-argument", "document.aggregate.exact-payload-octets", "document.aggregate.null-or-empty", "document.aggregate.signed-int16-int32-int64", "document.aggregate.same-value-order"], "document.aggregate.distinct-integer-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("document.default-on-empty", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "default", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.input", "document.json-table-path.packet-width", "document.json-table-path.default-scope"], "document.mysql-family.lazy-default", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "json-path.terminal-array.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "json-query.member-chain.bound-or-literal.nullable-text", SqlCapabilityState.Emulated,
@@ -24061,8 +24061,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "maria.json-value.checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "maria.json-value.singular-path.uint8.outer-column-default", SqlCapabilityState.Emulated,
             ["document.json-options"], "maria.json-value.checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("document.default-on-error", "default", SqlCapabilityState.Unimplemented,
-            ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
+        new("document.default-on-error", "default", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.input", "document.json-table-path.packet-width", "document.json-table-path.default-scope"], "document.mysql-family.lazy-default", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "json-path.terminal-array.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "json-query.member-chain.bound-or-literal.nullable-text", SqlCapabilityState.Emulated,

@@ -11,6 +11,9 @@ internal static class MySqlOutcomeRuleCases
         var integer = Sql.JsonValue(document, path).Returning(SqlTypes.NullableInt32);
         var bounded = Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Literal("word"))), path)
             .Returning(SqlTypes.NullableText.Length(2));
+        var textDefault = Sql.Value(Sql.Param("text_default", SqlTypes.NullableText));
+        var intDefault = Sql.Value(Sql.Param("int_default", SqlTypes.NullableInt32));
+        var jsonDefault = Sql.Value(Sql.Param("json_default", Sql.NullableJsonType));
         foreach (var selection in new (string Operation, SqlNode[] Nodes)[] {
             ("document.null-on-empty", [scalar.NullOnEmpty().Node, query.NullOnEmpty().Node,
                 integer.NullOnEmpty().Node, bounded.NullOnEmpty().Node, Sql.JsonArray(query.NullOnEmpty()).Node]),
@@ -19,12 +22,17 @@ internal static class MySqlOutcomeRuleCases
             ("document.null-on-error", [scalar.NullOnError().Node, query.NullOnError().Node,
                 integer.NullOnError().Node, bounded.NullOnError().Node, Sql.JsonArray(query.NullOnError()).Node]),
             ("document.error-on-error", [scalar.ErrorOnError().Node, query.ErrorOnError().Node,
-                integer.ErrorOnError().Node, bounded.ErrorOnError().Node, Sql.JsonArray(query.ErrorOnError()).Node])
+                integer.ErrorOnError().Node, bounded.ErrorOnError().Node, Sql.JsonArray(query.ErrorOnError()).Node]),
+            ("document.default-on-empty", [scalar.Default(textDefault).OnEmpty().Node, integer.Default(intDefault).OnEmpty().Node,
+                query.DefaultOnEmpty(jsonDefault).Node, Sql.JsonArray(query.DefaultOnEmpty(jsonDefault)).Node]),
+            ("document.default-on-error", [scalar.Default(textDefault).OnError().Node, integer.Default(intDefault).OnError().Node,
+                query.DefaultOnError(jsonDefault).Node, Sql.JsonArray(query.DefaultOnError(jsonDefault)).Node])
         })
         {
             var source = ExpansionCatalog.Describe(profile).Require(selection.Operation, "default");
-            if (source is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect,
-                    LoweringRuleId: "document.mysql-family.path-outcome" })
+            string rule = selection.Operation is "document.default-on-empty" or "document.default-on-error"
+                ? "document.mysql-family.lazy-default" : "document.mysql-family.path-outcome";
+            if (source is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect } || source.LoweringRuleId != rule)
                 throw new Exception(selection.Operation);
             foreach (var node in selection.Nodes)
             {
