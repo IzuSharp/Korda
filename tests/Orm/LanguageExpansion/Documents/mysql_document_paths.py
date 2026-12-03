@@ -1,6 +1,7 @@
 """Replay SQL from the native emitter using the real MySQL/MariaDB text prepare protocol."""
 
 import json
+from decimal import Decimal
 import subprocess
 import tempfile
 from pathlib import Path
@@ -727,11 +728,19 @@ def verify_object_members(execute, client, family, env):
     # MariaDB retains its decimal digits in the JSON column.
     expected_number = "1.2345678901234568e22" if family == "mysql" else "12345678901234567890123"
     assert physical == ["DOUBLE" if family == "mysql" else "INTEGER", expected_number], physical
+    # A captured JSON document has its full decimal coefficient before storage.
+    # Exercise the JSON-typed result separately from the explicit text conversion.
+    for value in ("12345678901234567890123", "1.2300e-5", "0.123456789012345678901234567890",
+                  '{"~1":[12345678901234567890123,"~1","tail~"]}'):
+        result = execute("query", '{"n":' + value + '}', raw=True)
+        assert result.returncode == 0, result.stderr
+        actual = json.loads(result.stdout, parse_int=Decimal, parse_float=Decimal)
+        assert actual == json.loads(value, parse_int=Decimal, parse_float=Decimal), (value, actual)
     for mode in ("lax", "strict"):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (
             ("{}", "missing", "missing"),
-            (source, "12345678901234567890123", "12345678901234567890123"),
+            (source, "12345678901234567890123", expected_number),
             ("null", on_non_object, on_non_object),
             ('{"n":null}', "NULL", "null"),
             ('{"n":[3]}', "invalid", "[3]"),
