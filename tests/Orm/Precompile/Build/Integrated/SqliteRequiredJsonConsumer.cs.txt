@@ -64,6 +64,22 @@ internal static class SqliteRequiredJsonConsumer
                 !bytes.AsSpan().SequenceEqual("""{"z": 1.20, "long": 0}"""u8) ||
                 read(session, Sql.Json("""{"n":["a\nb"]}""")) is not null || read(session, null) is not null)
                 throw new InvalidDataException("The serialized bytea result changed its bytes, escape failure, or SQL NULL.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.UnboundedDecimal, OrdinarySqliteRequiredJsonQueries.UnboundedDecimal })
+        {
+            if (read(session, Sql.Json("""{"n":79228162514264337593543950335}""")) != decimal.MaxValue ||
+                read(session, Sql.Json("""{"n":-1e-28}""")) != -0.0000000000000000000000000001m ||
+                read(session, Sql.Json("""{"n":"NaN"}""")) != -7m || read(session, Sql.Json("{}")) is not null)
+                throw new InvalidDataException("A decimal result changed its digits, input kind or selected outcome.");
+            foreach (string payload in new[] { "79228162514264337593543950336", "79228162514264337593543950335.0", "0e-250", "1e-29" })
+            {
+                try { read(session, Sql.Json("{\"n\":" + payload + "}")); }
+                catch (KordaOrmException e) when (e.Code == "KORM-TYPE-005" && e.Operation == "Read") { continue; }
+                throw new InvalidDataException("An unrepresentable decimal bypassed its read boundary.");
+            }
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.IntegralPrecision, OrdinarySqliteRequiredJsonQueries.IntegralPrecision })
+            if (read(session, Sql.Json("""{"n":-1.5}""")) != 2m || read(session, Sql.Json("""{"n":999.5}""")) is not null)
+                throw new InvalidDataException("A precision-only decimal did not use scale zero.");
         var time = new TimeOnly(1, 2, 3, 456, 789);
         foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
             if (read(session, time) != new TimeOnly(1, 2, 3, 457))

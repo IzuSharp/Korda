@@ -12,6 +12,23 @@ def verify(directory, run):
               '"1.2"', '"NaN"', "null", "true", "[]", "{}"]
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+        unbounded = (directory / "sqlite-json-decimal-unbounded.sql").read_text()
+        integer_scale = (directory / "sqlite-json-decimal-default-scale.sql").read_text()
+        extra = ["79228162514264337593543950335", "79228162514264337593543950335.0", "79228162514264337593543950336",
+                 "-3e-29", "0e-250", "1.230000000000000000000000000000000", "999.5"]
+        docs = ['{"n":' + token + '}' for token in tokens + extra] + ["{}", None]
+        db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(d, "3", "-7") for d in docs])
+        inputs = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(docs))
+        for sql, expression in [(unbounded, "JSON_QUERY(d::json,'$.n' RETURNING numeric DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)"),
+                                (integer_scale, "JSON_VALUE(d::json,'$.n.abs()' RETURNING numeric(3))")]:
+            reference = json.loads(run(f"SELECT json_agg(({expression})::text ORDER BY i) FROM (VALUES {inputs}) v(i,d)"))
+            result = db.execute(sql + " ORDER BY rowid").fetchall()
+            for d, (item,), wanted in zip(docs, result, reference, strict=True):
+                if wanted is None:
+                    assert item is None, (d, item)
+                else:
+                    assert isinstance(item, str) and Decimal(item) == Decimal(wanted), (d, item, wanted)
+        db.execute("DELETE FROM decimal_inputs")
         integer_sources = ['{"n":' + token + '}' for token in
                            ["-9223372036854775808", "9223372036854775807", "-9223372036854775809",
                             "9223372036854775808", '"-17"', '"NaN"', "null", "true", "[]", "{}"]] + ["{}", None]

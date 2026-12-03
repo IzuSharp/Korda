@@ -66,6 +66,14 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).WithConditionalWrapper()
             .Returning(SqlTypes.NullableBinary)).Single(session);
 
+    internal static decimal? UnboundedDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal))).Single(session);
+
+    internal static decimal? IntegralPrecision(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n.abs()"))
+            .Returning(SqlTypes.NullableDecimal.Precision(3))).Single(session);
+
     internal static JsonText Token(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(Sql.GetDataType<JsonText>())).Single(session);
 }

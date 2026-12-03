@@ -76,7 +76,12 @@ internal static class SqliteJsonPathWriter
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
             if (query && width.HasValue) RequireResult("serialized-bounded-text", "document.sqlite.json1-serialized-result");
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
-            if (decimalResult is not null) RequireResult(query ? "bounded-decimal" : "numeric-bounded-decimal", "document.sqlite.json1-bounded-decimal");
+            if (decimalResult is not null)
+            {
+                string shape = decimalResult.Precision.HasValue ? "bounded-decimal" : "unbounded-decimal";
+                RequireResult(query ? shape : "numeric-" + shape, decimalResult.Precision.HasValue ?
+                    "document.sqlite.json1-bounded-decimal" : "document.sqlite.json1-unbounded-decimal");
+            }
             if (bigInteger) RequireResult("bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
             if (narrowInteger) RequireResult("checked-" + node.ResultType.Id.Value, "document.sqlite.json1-checked-integer");
             if (utcResult) RequireResult("typed-utc-timestamp", "document.sqlite.json1-typed-temporal");

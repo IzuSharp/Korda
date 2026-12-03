@@ -1,11 +1,16 @@
 namespace Korda.Orm;
 
-internal sealed record SqliteJsonDecimalResult(int Precision, int Scale)
+internal sealed record SqliteJsonDecimalResult(int? Precision, int Scale)
 {
     internal static SqliteJsonDecimalResult? For(SqlTypeDescriptor type)
     {
-        if (type.Id.Value != "decimal" || type.Facets.Precision is not int precision ||
-            type.Facets.Scale is not int scale || precision is < 1 or > 28 || scale < 0 || scale > precision) return null;
+        if (type.Id.Value != "decimal") return null;
+        if (type == SqlTypes.Decimal.Descriptor || type == SqlTypes.NullableDecimal.Descriptor) return new(null, 0);
+        if (type.Facets.Precision is not int precision || precision is < 1 or > 28) return null;
+        if (type.Facets.Scale is not int scale)
+            return type == SqlTypes.Decimal.Precision(precision).Descriptor ||
+                   type == SqlTypes.NullableDecimal.Precision(precision).Descriptor ? new(precision, 0) : null;
+        if (scale < 0 || scale > precision) return null;
         return type == SqlTypes.Decimal.Precision(precision, scale).Descriptor ||
                type == SqlTypes.NullableDecimal.Precision(precision, scale).Descriptor ? new(precision, scale) : null;
     }
@@ -15,7 +20,12 @@ internal sealed record SqliteJsonDecimalResult(int Precision, int Scale)
     // A proven numeric JSON_VALUE preserves an SQL NULL for a selected null.
     internal void Write(bool query, ISqlWriter writer)
     {
-        string precision = Precision.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        if (Precision is not int limit)
+        {
+            WriteUnbounded(query, writer);
+            return;
+        }
+        string precision = limit.ToString(System.Globalization.CultureInfo.InvariantCulture);
         string scale = Scale.ToString(System.Globalization.CultureInfo.InvariantCulture);
         writer.Write($$"""
             CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? 1 : 0)}}
@@ -40,14 +50,37 @@ internal sealed record SqliteJsonDecimalResult(int Precision, int Scale)
                 SELECT negative,rtrim(magnitude,'0'),length(magnitude)-{{scale}} FROM rounded
                 WHERE length(magnitude)<={{precision}}
               )
-              SELECT CASE WHEN negative AND digits<>'' THEN '-' ELSE '' END||
-                 CASE WHEN digits='' THEN '0'
-                      WHEN point<=-4 THEN substr(digits,1,1)||
-                        CASE WHEN length(digits)>1 THEN '.'||substr(digits,2) ELSE '' END||
-                        'E-'||printf('%02d',1-point)
-                      WHEN point<=0 THEN '0.'||replace(hex(zeroblob(-point)),'00','0')||digits
-                      WHEN point<length(digits) THEN substr(digits,1,point)||'.'||substr(digits,point+1)
-                      ELSE digits||replace(hex(zeroblob(point-length(digits))),'00','0') END FROM result),1) END
+              SELECT {{CanonicalValue}} FROM result),1) END
             """);
     }
+
+    // NUMERIC's original display scale is part of the PostgreSQL CLR reader's
+    // range check. Preserve out-of-range numeric text so the SQLite codec
+    // rejects it on Read, after SQL/JSON has selected a valid numeric result.
+    private static void WriteUnbounded(bool query, ISqlWriter writer) => writer.Write($$"""
+        CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? 1 : 0)}}
+          WHEN json_type(j) NOT IN ('integer','real') THEN 1 ELSE
+          coalesce((WITH item_input(j) AS (SELECT j),
+            {{SqliteJsonNumericStep.SplitDecimal}},
+            wire(negative,whole,tail,coefficient) AS (
+              SELECT negative,whole,tail,ltrim(whole||tail,'0') FROM split
+            ), result(negative,whole,tail,coefficient,digits,point) AS (
+              SELECT negative,whole,tail,coefficient,rtrim(coefficient,'0'),length(coefficient)-length(tail) FROM wire
+            )
+            SELECT CASE WHEN length(tail)<=28 AND (length(coefficient)<29 OR
+                length(coefficient)=29 AND coefficient COLLATE BINARY<='79228162514264337593543950335')
+              THEN {{CanonicalValue}} ELSE CASE WHEN negative AND digits<>'' THEN '-' ELSE '' END||
+                whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END END FROM result),1) END
+        """);
+
+    private const string CanonicalValue = """
+        CASE WHEN negative AND digits<>'' THEN '-' ELSE '' END ||
+        CASE WHEN digits='' THEN '0'
+             WHEN point<=-4 THEN substr(digits,1,1) ||
+               CASE WHEN length(digits)>1 THEN '.'||substr(digits,2) ELSE '' END ||
+               'E-'||printf('%02d',1-point)
+             WHEN point<=0 THEN '0.'||replace(hex(zeroblob(-point)),'00','0')||digits
+             WHEN point<length(digits) THEN substr(digits,1,point)||'.'||substr(digits,point+1)
+             ELSE digits||replace(hex(zeroblob(point-length(digits))),'00','0') END
+        """;
 }
