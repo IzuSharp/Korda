@@ -75,6 +75,17 @@ internal static class MySqlOutcomeRuleCases
                 throw new Exception("Typed UUID RETURNING accepted an invalid rule.");
             }
         }
+        var binaryRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.scalar.binary");
+        var binary = Sql.JsonValue(document, path).Returning(SqlTypes.NullableBinary);
+        foreach (var invalidRule in new[] { binaryRule with { Phase = ExpansionPhase.AfterDialect },
+                                            binaryRule with { LoweringRuleId = "document.json-table-path.uuid" } })
+        {
+            var changed = profile with { Rules = new WrongRule(invalidRule) };
+            try { _ = new TestWriter(changed, _ => throw new Exception("Rejected binary result visited an operand.")).Render(binary.Node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+            throw new Exception("Binary JSON_VALUE accepted an invalid rule.");
+        }
         var widthCell = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.bound-or-literal.varchar");
         var capturedText = Sql.JsonValue(document, path).Returning(SqlTypes.NullableText.Length(2));
         foreach (var wrong in new[] { widthCell with { Phase = ExpansionPhase.AfterDialect },

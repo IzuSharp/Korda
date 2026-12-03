@@ -100,7 +100,7 @@ internal static class MySqlJsonScalarText
         else writer.Visit(document, 0);
     }
 
-    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false, int? characterWidth = null, bool serialize = false, bool uuidResult = false)
+    internal static void Write(string item, bool encoded, int enclosingBytes, ISqlWriter writer, Action error, Action invalidNumber, bool booleanResult = false, bool query = false, int? characterWidth = null, bool serialize = false, bool uuidResult = false, bool binaryResult = false)
     {
         string value = "JSON_UNQUOTE(" + item + ")";
         const string numericJson = "v.kind IN ('INTEGER','DOUBLE','DECIMAL','UNSIGNED INTEGER')";
@@ -148,7 +148,9 @@ internal static class MySqlJsonScalarText
                 invalidNumber();
                 text = "LEFT(" + text + "," + width + ")";
             }
-            writer.Write(" ELSE " + (serialize ? MySqlJsonQueryCharacter.Quote(text, writer.Profile.Family == DatabaseFamily.MySql) : text));
+            writer.Write(" ELSE ");
+            if (binaryResult) MySqlJsonBinary.WriteWord(text, writer);
+            else writer.Write(serialize ? MySqlJsonQueryCharacter.Quote(text, writer.Profile.Family == DatabaseFamily.MySql) : text);
         }
         if (!uuidResult) writer.Write(" END");
         writer.Write(" FROM JSON_TABLE(JSON_ARRAY(" + value + ",JSON_TYPE(" + item + "))," +
@@ -164,6 +166,7 @@ internal static class MySqlJsonScalarText
             "CROSS JOIN JSON_TABLE(JSON_ARRAY(CAST(CHAR_LENGTH(c.digits) AS SIGNED)+m.exp10-c.fraction,GREATEST(c.fraction-m.exp10,0))," +
             "'$' COLUMNS(point BIGINT PATH '$[0]',scale_digits BIGINT PATH '$[1]')) AS p");
         if (uuidResult) MySqlJsonUuid.WriteInput(numeric, text, query, writer);
+        if (binaryResult) MySqlJsonBinary.WriteCuts(text, writer);
         writer.Write(")");
     }
 }

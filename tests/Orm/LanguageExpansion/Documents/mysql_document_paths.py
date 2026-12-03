@@ -21,6 +21,8 @@ def verify(client, family, directory, env=None):
     executed += verify_character(client, directory, prefix, env)
     from mysql_json_query_character import verify as verify_query_character
     executed += verify_query_character(client, directory, prefix, env)
+    from mysql_json_binary import verify as verify_binary
+    executed += verify_binary(client, directory, prefix, env)
     from mysql_json_uuid import verify as verify_uuid
     executed += verify_uuid(client, directory, prefix, env)
     from mysql_stored_paths import verify as verify_stored, wildcard_cases, item_method_cases, relative_index_cases, changing_range_cases, changing_list_cases

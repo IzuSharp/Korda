@@ -22513,6 +22513,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-value.scalar.binary",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.binary",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-value.singular-path.outer-column.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
