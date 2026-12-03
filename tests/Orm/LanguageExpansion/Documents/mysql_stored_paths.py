@@ -44,6 +44,8 @@ def item_method_cases():
         (None, "$.type()", None, None),
         ("12345678901234567890123", "$.TyPe()", "number", ["number"]),
         ('"~123"', "$.type()", "string", ["string"]),
+        ('"ordinary"', "$.type()", "string", ["string"]),
+        (json.dumps({"padding": "x" * 5150, "v": "ordinary"}), "$.v.type()", "string", ["string"]),
         ('"7~"', "$.type()", "string", ["string"]),
         ("true", "$.type()", "boolean", ["boolean"]),
         ("[]", "lax $.type()", "array", ["array"]),
@@ -227,7 +229,7 @@ def verify(client, family, directory, env):
         query = query[:order] + " WHERE id IN (6,7,10)" + query[order:]
         # Bind the same captured handle to all physical occurrences in statement order.
         bind = "SET @sql=" + literal(query) + "; PREPARE p FROM @sql;"
-        using = " EXECUTE p USING " + ",".join("@input" for _ in range(query.count("?"))) + ";"
+        using = " EXECUTE p USING " + ",".join("@input" for _ in range(int((directory / f"{prefix}-row-with-{shape}.parameters").read_text()))) + ";"
         inputs = [("$.Name", ["upper", "upper", "missing"]), ("$.name", ["new", "new", "missing"]),
                   ("$.items[*].v", ["invalid", "invalid", "missing"])] if capture_path else [
             ('{"Name":"A","name":"B","items":[{"v":7}]}', ["B", "A", "7"]),

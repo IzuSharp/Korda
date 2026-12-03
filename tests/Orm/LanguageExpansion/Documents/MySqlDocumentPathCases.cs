@@ -55,7 +55,9 @@ internal static class MySqlDocumentPathCases
                 string sql = rendered.Sql;
                 foreach (var occurrence in occurrences.Reverse())
                     sql = sql.Replace("@" + occurrence.Name, "?", StringComparison.Ordinal);
-                File.WriteAllText(Path.Combine(directory, family + "-row-with-" + (capturePath ? "path" : "document") + ".sql"), sql);
+                string name = Path.Combine(directory, family + "-row-with-" + (capturePath ? "path" : "document"));
+                File.WriteAllText(name + ".sql", sql);
+                File.WriteAllText(name + ".parameters", occurrences.Length.ToString(System.Globalization.CultureInfo.InvariantCulture));
             }
 
             var mixedColumnPath = Sql.Literal("$.items[0].v");
