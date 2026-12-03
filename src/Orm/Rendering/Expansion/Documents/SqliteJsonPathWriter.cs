@@ -45,8 +45,6 @@ internal static class SqliteJsonPathWriter
             throw Reject("integer-domain", "The SQLite arbitrary integer codec requires an input proven to fit its signed 64-bit storage.");
         bool decimalStrings = decimalResult is not null && !query && (dynamicPath ||
             !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps));
-        if (decimalStrings && decimalResult!.Precision is null)
-            throw Reject("decimal-domain", "SQLite needs a proven numeric input to preserve decimal width and unsupported numeric strings.");
         if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
         bool storedFloat = floating && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)

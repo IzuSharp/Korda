@@ -13,6 +13,7 @@ def verify(directory, run):
               '"1.2"', '"NaN"', "null", "true", "[]", "{}"]
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
+        verify_unbounded_strings(directory, run, db)
         filtered_docs = ['{"n":' + w + '}' for w in ["12.50", "-0.01", "9007199254740993", "null", '"NaN"',
             '"12.50"', "true", "[]", "[null,2.50]", "[1,2]", "{}", "1.000000059604644775390625000000001"]] + ["{}", None]
         for label, path in (("strict", 'strict $.n ? (@.type() == "number")'),
@@ -162,3 +163,25 @@ def verify_local(directory):
         absolute = (directory / "sqlite-json-decimal-6-2-abs.sql").read_text()
         assert db.execute(query + " ORDER BY rowid").fetchall() == [("-12.35",),("-1",),("-1",),("1",),(None,)]
         assert db.execute(absolute + " ORDER BY rowid").fetchall() == [("12.35",),("-1",),("-1",),("1",),(None,)]
+
+def verify_unbounded_strings(directory, run, db):
+    words = ["  -.5e+2 ", "+1.e3", "+0x_ff", "-0b_0101", "0o7_0", "nan", "-Nan", "+nan", "INF",
+             "+Inf", "-INFINITY", "  Infinity ", "10e-16383", "1e-16384", "0e1073741823", "0e1073741824",
+             "1e131071", "1e131072", "1__2", "0x_", "1._2", "1e_2", "1e+", "１２", "",
+             "7922816251426433759354395100.0", "-7922.8162514264337593544011590"]
+    for bits in [93, 94, 95, 96, 97, 127, 256, 1024]:
+        magnitude = (1 << bits) - 1
+        for form in (bin, oct, hex):
+            words.extend([form(magnitude), "-" + form(magnitude - 1), form(0)[:2] + "0" * 5 + form(magnitude)[2:]])
+    docs = [json.dumps({"n": word}, ensure_ascii=False) for word in words] + ["{}", '{"n":null}', '{"n":[1,2]}', None]
+    expression = (directory / "sqlite-json-decimal-stored-string.sql").read_text()
+    values = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(docs))
+    oracle = run(f"""SELECT json_agg((JSON_VALUE(d::json,'$.n' RETURNING numeric DEFAULT 3 ON EMPTY
+        DEFAULT -7 ON ERROR))::text ORDER BY i) FROM (VALUES {values}) v(i,d)""")
+    db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, "3", "-7") for doc in docs])
+    for doc, (got,), expected in zip(docs, db.execute(expression + " ORDER BY rowid"), json.loads(oracle), strict=True):
+        if expected in (None, "NaN", "Infinity", "-Infinity"):
+            assert got == expected, (doc, got, expected)
+        else:
+            assert isinstance(got, str) and Decimal(got) == Decimal(expected), (doc, got, expected)
+    db.execute("DELETE FROM decimal_inputs")

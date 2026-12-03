@@ -6,7 +6,7 @@ internal static class SqliteJsonDecimalString
     // signed binary, octal and hex integers. Each supported p is at most 28.
     // Two base-10^14 limbs hold all significant radix inputs in that range.
     // Their multiplication and carry stay below the SQLite signed INTEGER limit.
-    internal static readonly string FiniteInput = $$"""
+    private static readonly string ParseWord = $$"""
         atom(kind,word) AS (
           SELECT json_type(j),lower(trim(j ->> '$',char(9,10,11,12,13,32))) WHERE json_type(j)='text'
         ),
@@ -41,13 +41,19 @@ internal static class SqliteJsonDecimalString
             CASE WHEN instr(mantissa,'.')<>0 THEN substr(mantissa,instr(mantissa,'.')+1) END,exponent FROM exponent_digits
           WHERE mantissa GLOB '*[0-9]*' AND mantissa NOT GLOB '*[^0-9.]*' AND mantissa NOT GLOB '*.*.*' AND
             (exponent IS NULL OR unsigned_exponent GLOB '[0-9]*' AND unsigned_exponent NOT GLOB '*[^0-9]*')
-        ),
-        item_input(j) AS (
+        )
+        """;
+
+    private const string ShortInputs = """
           SELECT j WHERE json_type(j) IN ('real','integer')
           UNION ALL SELECT CASE WHEN negative THEN '-' ELSE '' END||head||CASE WHEN tail IS NULL OR tail='' THEN '' ELSE '.'||tail END||
             CASE WHEN exponent IS NULL THEN '' ELSE 'e'||exponent END FROM finite
           UNION ALL SELECT CASE WHEN negative THEN '-' ELSE '' END||coalesce(nullif(ltrim(printf('%d%014d',high,low),'0'),''),'0')
             FROM radix_scan WHERE pos>length(digits)
-        )
         """;
+
+    internal static readonly string FiniteInput = ParseWord + ", item_input(j) AS (" + ShortInputs + ")";
+
+    internal static readonly string UnboundedInput = ParseWord + ", " + SqliteJsonDecimalRadix.Wide +
+        ", item_input(j) AS (" + ShortInputs + " UNION ALL SELECT value FROM expanded_radix)";
 }

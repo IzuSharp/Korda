@@ -107,6 +107,21 @@ internal static class SqliteRequiredJsonConsumer
                 read(session, Sql.Json("{}")) != -7f || read(session, Sql.Json("""{"n":[1,2]}""")) != 3f ||
                 read(session, Sql.Json("""{"n":"NaN"}""")) != 3f || read(session, null) is not null)
                 throw new InvalidDataException("The strict numeric filter changed Single rounding or the empty/error distinction.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.StoredDecimal, OrdinarySqliteRequiredJsonQueries.StoredDecimal })
+        {
+            if (read(session, Sql.Json("""{"n":"+0x_ff"}""")) != 255m ||
+                read(session, Sql.Json("""{"n":"-0xffffffffffffffffffffffff"}""")) != decimal.MinValue ||
+                read(session, Sql.Json("""{"n":" -.5e+2 "}""")) != -50m ||
+                read(session, Sql.Json("""{"n":"+NaN"}""")) != -7m || read(session, Sql.Json("""{"n":"1e-16384"}""")) != -7m ||
+                read(session, Sql.Json("{}")) != 3m || read(session, null) is not null)
+                throw new InvalidDataException("A stored NUMERIC spelling changed the selected value or SQL/JSON outcome.");
+            foreach (var document in new[] { """{"n":"NaN"}""", """{"n":"-inf"}""", """{"n":"0x1000000000000000000000000"}""" })
+            {
+                try { read(session, Sql.Json(document)); }
+                catch (KordaOrmException e) when (e.Code == "KORM-TYPE-005" && e.Operation == "Read") { continue; }
+                throw new InvalidDataException("A successful NUMERIC outside System.Decimal failed in the wrong phase.");
+            }
+        }
         using var setup = connection.CreateCommand();
         setup.CommandText = "CREATE TEMP TABLE IF NOT EXISTS json_typed_defaults(v TEXT)";
         setup.ExecuteNonQuery();
