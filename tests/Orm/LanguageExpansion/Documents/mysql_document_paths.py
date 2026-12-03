@@ -760,6 +760,12 @@ def verify_object_members(execute, client, family, env):
         assert result.returncode == 0, result.stderr
         actual = json.loads(result.stdout, parse_int=Decimal, parse_float=Decimal)
         assert actual == json.loads(value, parse_int=Decimal, parse_float=Decimal), (value, actual)
+    if family == "mysql":
+        # Buffer-sized documents need no recursive step per fractional token.
+        # The selected value still keeps its original decimal coefficient.
+        crowded = '{"siblings":[' + '1.20,' * 2000 + '0.33],"n":12345678901234567890123}'
+        dense = execute("query", crowded, raw=True)
+        assert dense.returncode == 0 and dense.stdout.strip() == "12345678901234567890123", dense
     for mode in ("lax", "strict"):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (

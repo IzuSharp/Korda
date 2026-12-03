@@ -32,6 +32,8 @@ def type_cases():
         (None, "$.type()", None, None),
         ("12345678901234567890123", "$.TyPe()", "number", ["number"]),
         ('"~123"', "$.type()", "string", ["string"]),
+        ('"ordinary"', "$.type()", "string", ["string"]),
+        (json.dumps({"padding": "x" * 5150, "v": "ordinary"}), "$.v.type()", "string", ["string"]),
         ('"7~"', "$.type()", "string", ["string"]),
         ("true", "$.type()", "boolean", ["boolean"]),
         ("[]", "lax $.type()", "array", ["array"]),

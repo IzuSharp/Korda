@@ -22,7 +22,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             // A captured MySQL document tags its numeric lexemes and strings before extraction.
             // Return the method's text result using the same internal representation.
             string scalar = encoded
-                ? "IF(RIGHT(JSON_UNQUOTE(" + item + "),1)='~','string','number')"
+                ? "IF(LEFT(JSON_UNQUOTE(" + item + "),1)='~' AND RIGHT(JSON_UNQUOTE(" + item + "),1)<>'~','number','string')"
                 : "'string'";
             string name = "CASE COALESCE(JSON_TYPE(" + item + "),'NULL') WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' " +
                 "WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN 'boolean' WHEN 'INTEGER' THEN 'number' " +

@@ -18,23 +18,39 @@ internal static class MySqlJsonScalarText
     private const string Tag = """IF(LEFT(h.t,1)='"',INSERT(h.t,CHAR_LENGTH(h.t),0,'~'),CONCAT('"~',h.t,'"'))""";
     private const string Untag = """IF(RIGHT(h.t,2)='~"',INSERT(h.t,CHAR_LENGTH(h.t)-1,1,''),SUBSTR(h.t,3,CHAR_LENGTH(h.t)-3))""";
 
-    private const string StartScan = "(WITH RECURSIVE s(v,p) AS (SELECT CONCAT(CONVERT(";
+    private const string NumberBody = "-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?";
+    private const string Quoted = "\"" + StringBody + "\"";
+    private static readonly string AllTokens = SqlPattern("\"(" + StringBody + ")\"|(" + NumberBody + ")");
+    private static readonly string MarkedKeys = SqlPattern("(\"(?:[^\"\\\\]|\\\\.)*?)~(\"[[:space:]]*:)|(" + Quoted + ")");
+    private static readonly string Key = "(" + Quoted + "[[:space:]]*:)";
+    private static readonly string NumberValues = SqlPattern(Key + "|\"~(" + NumberBody + ")\"|(" + Quoted + ")");
+    private static readonly string StringValues = SqlPattern(Key + "|(\"(?:[^\"\\\\]|\\\\.)*?)~(\")|(" + Quoted + ")");
 
-    private static string FinishScan(string pattern, string replacement)
+    private const string StartScan = "(WITH RECURSIVE input_data(raw) AS (SELECT CONCAT(CONVERT(";
+
+    private static string FinishScan(string pattern, string replacement, bool restore)
     {
+        // Short documents can be transformed in two nonrecursive passes, even
+        // when a session permits fewer recursive steps than there are numbers.
+        // Reserve room for three extra bytes per token and ICU's UTF-16 buffer.
+        const string fits = "OCTET_LENGTH(raw)<=@@max_allowed_packet DIV 6";
+        string bulk = restore
+            ? "REGEXP_REPLACE(REGEXP_REPLACE(raw," + NumberValues + ",'$1$2$3')," + StringValues + ",'$1$2$3$4')"
+            : "REGEXP_REPLACE(REGEXP_REPLACE(raw," + AllTokens + ",'\"$1~$2\"')," + MarkedKeys + ",'$1$2$3')";
         // ICU's replacement buffer can overflow with a valid packet even for a
         // one-byte edit. Take only the token from ICU and edit the UTF-8 text in SQL.
         // The seed is a long text expression also when the input is a short literal.
-        return " USING utf8mb4),REPEAT('',@@max_allowed_packet)),1 UNION ALL " +
+        return " USING utf8mb4),REPEAT('',@@max_allowed_packet))),s(v,p) AS (SELECT CONCAT(IF(" + fits + "," + bulk + ",raw),REPEAT('',@@max_allowed_packet))," +
+            "IF(" + fits + ",0,1) FROM input_data UNION ALL " +
             "SELECT INSERT(s.v,h.n,CHAR_LENGTH(h.t),r.v),h.n+CHAR_LENGTH(r.v) " +
             "FROM s JOIN (SELECT " + pattern + " rx) AS pat JOIN LATERAL " +
-            "(SELECT LEAST(s.p,GREATEST(1,CHAR_LENGTH(s.v))) i LIMIT 1) AS off " +
+            "(SELECT GREATEST(1,LEAST(s.p,CHAR_LENGTH(s.v))) i LIMIT 1) AS off " +
             "JOIN LATERAL (SELECT REGEXP_INSTR(s.v,pat.rx,off.i) n,REGEXP_SUBSTR(s.v,pat.rx,off.i) t LIMIT 1) AS h " +
             "JOIN LATERAL (SELECT " + replacement + " v LIMIT 1) AS r ON TRUE " +
-            "WHERE h.n>0 AND s.p<=CHAR_LENGTH(s.v)) SELECT v FROM s ORDER BY p DESC LIMIT 1)";
+            "WHERE h.n>0 AND s.p BETWEEN 1 AND CHAR_LENGTH(s.v)) SELECT v FROM s ORDER BY p DESC LIMIT 1)";
     }
 
-    internal static string RestoredDocument(string item) => StartScan + item + FinishScan(ToRestore, Untag);
+    internal static string RestoredDocument(string item) => StartScan + item + FinishScan(ToRestore, Untag, true);
 
     internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText)
     {
@@ -45,7 +61,7 @@ internal static class MySqlJsonScalarText
         }
         writer.Write(StartScan);
         WriteDocumentText(document, writer);
-        writer.Write(FinishScan(ToMark, Tag));
+        writer.Write(FinishScan(ToMark, Tag, false));
     }
 
     internal static void StartTable(SqlNode document, ISqlWriter writer, bool keepNumberText)
