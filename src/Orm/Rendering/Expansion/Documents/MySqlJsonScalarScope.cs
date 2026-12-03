@@ -59,7 +59,8 @@ internal static class MySqlJsonScalarScope
 
         string prefix = "";
         for (int i = 0; qualifiers.Contains(prefix + "j") || qualifiers.Contains(prefix + "f") ||
-             qualifiers.Contains(prefix + "s") || qualifiers.Contains(prefix + "k") || qualifiers.Contains(prefix + "status"); i++)
+             qualifiers.Contains(prefix + "s") || qualifiers.Contains(prefix + "k") || qualifiers.Contains(prefix + "status") ||
+             qualifiers.Contains(prefix + "bytequarters") || qualifiers.Contains(prefix + "byteoffsets") || qualifiers.Contains(prefix + "byteedges"); i++)
             prefix = "q" + i.ToString(CultureInfo.InvariantCulture);
         return prefix;
 

@@ -21,6 +21,11 @@ def verify(client, family, directory, env=None):
     executed += verify_character(client, directory, prefix, env)
     from mysql_json_query_character import verify as verify_query_character
     executed += verify_query_character(client, directory, prefix, env)
+    import mysql_json_binary
+    executed += mysql_json_binary.verify(client, directory, prefix, env)
+    executed += mysql_json_binary.verify_query(client, directory, prefix, env)
+    if int(limit.stdout.strip()) == 65536:
+        executed += mysql_json_binary.verify_packet(client, directory, prefix, env)
     from mysql_json_uuid import verify as verify_uuid
     executed += verify_uuid(client, directory, prefix, env)
     from mysql_stored_paths import verify as verify_stored, wildcard_cases, item_method_cases, relative_index_cases, changing_range_cases, changing_list_cases
@@ -185,7 +190,9 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
-        if case in ("serialized-default", "text-captured-missing", "chain-captured-empty", "indexed-captured-empty"):
+        if case == "serialized-default":
+            arguments = "@doc,@e"
+        if case in ("text-captured-missing", "chain-captured-empty", "indexed-captured-empty"):
             arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +

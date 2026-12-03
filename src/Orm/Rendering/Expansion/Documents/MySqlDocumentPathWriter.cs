@@ -52,9 +52,11 @@ internal static class MySqlDocumentPathWriter
         if (boolean) MySqlJsonBoolean.Require(writer, "json-path.scalar.boolean");
         bool uuid = MySqlJsonUuid.Accepts(type);
         if (uuid) MySqlJsonUuid.Require(writer);
+        bool binary = JsonConstructorResult.Binary(type);
+        if (binary) MySqlJsonBinary.Require(writer, query);
         int? width = MySqlJsonCharacter.Width(node);
         if (width.HasValue) MySqlJsonCharacter.Require(writer, query);
-        bool pathResult = width.HasValue || uuid || boolean || type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor;
+        bool pathResult = width.HasValue || binary || uuid || boolean || type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor;
         bool serializedText = query && type == SqlTypes.NullableText.Descriptor;
         bool scalarJson = !query && type == Sql.NullableJsonType.Descriptor;
         var number = !mysql && !query ? JsonNumberTarget.ForReturnType(type) : null;
@@ -130,7 +132,7 @@ internal static class MySqlDocumentPathWriter
         bool sqlFallback = node.OnEmpty.DefaultValue is ParameterNode || node.OnError.DefaultValue is ParameterNode ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnError.DefaultValue);
-        if (width.HasValue || uuid || boolean || sequence || !query && type == SqlTypes.NullableText.Descriptor || mysql && TextualJson(node) || sqlFallback && pathResult)
+        if (width.HasValue || serializedText || uuid || boolean || sequence || !query && type == SqlTypes.NullableText.Descriptor || mysql && TextualJson(node) || sqlFallback && pathResult)
         {
             MySqlJsonPathDefaults.Write(node, document, sqlPath, sequence, writer, enclosingBytes);
             return;
