@@ -33,7 +33,9 @@ internal static class MySqlDocumentPathWriter
         var type = node.Returning ?? node.ResultType;
         bool boolean = MySqlJsonBoolean.Accepts(type);
         if (boolean) MySqlJsonBoolean.Require(writer, "json-path.scalar.boolean");
-        bool pathResult = boolean || type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor;
+        int? width = MySqlJsonCharacter.Width(node);
+        if (width.HasValue) MySqlJsonCharacter.Require(writer);
+        bool pathResult = width.HasValue || boolean || type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor;
         bool serializedText = query && type == SqlTypes.NullableText.Descriptor;
         bool scalarJson = !query && type == Sql.NullableJsonType.Descriptor;
         var number = !mysql && !query ? JsonNumberTarget.ForMariaDb(type) : null;
@@ -109,7 +111,7 @@ internal static class MySqlDocumentPathWriter
         bool sqlFallback = node.OnEmpty.DefaultValue is ParameterNode || node.OnError.DefaultValue is ParameterNode ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
             MySqlJsonScalarScope.IsColumnExpression(node.OnError.DefaultValue);
-        if (boolean || sequence || !query && type == SqlTypes.NullableText.Descriptor || mysql && TextualJson(node) || sqlFallback && pathResult)
+        if (width.HasValue || boolean || sequence || !query && type == SqlTypes.NullableText.Descriptor || mysql && TextualJson(node) || sqlFallback && pathResult)
         {
             MySqlJsonPathDefaults.Write(node, document, sqlPath, sequence, writer, enclosingBytes);
             return;

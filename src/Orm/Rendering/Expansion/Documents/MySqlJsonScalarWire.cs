@@ -90,7 +90,9 @@ internal static class MySqlJsonScalarWire
 
         void Outcome(DocumentOutcome outcome, bool empty)
         {
-            if (outcome.Policy == DocumentOnOutcome.Value)
+            if (outcome.Policy == DocumentOnOutcome.Value && width is int length)
+                MySqlJsonCharacter.Default(outcome.DefaultValue!, length, prefix + "w", writer);
+            else if (outcome.Policy == DocumentOnOutcome.Value)
                 writer.Visit(outcome.DefaultValue!, 0);
             else if (outcome.Policy == DocumentOnOutcome.Error)
                 writer.Write("(SELECT v FROM JSON_TABLE(JSON_ARRAY(" + found + "), '$' COLUMNS(v LONGTEXT " +

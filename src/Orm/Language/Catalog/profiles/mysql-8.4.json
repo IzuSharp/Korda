@@ -21824,6 +21824,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-value.bound-or-literal.varchar",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.varchar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-value.member-chain.bound-or-literal.nullable-int16",
       "State": "Emulated",
       "ValidatorIds": [
