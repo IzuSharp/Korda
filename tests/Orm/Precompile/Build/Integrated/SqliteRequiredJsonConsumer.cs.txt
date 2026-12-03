@@ -108,11 +108,11 @@ internal static class SqliteRequiredJsonConsumer
                 read(session, Sql.Json("""{"n":"NaN"}""")) != 3f || read(session, null) is not null)
                 throw new InvalidDataException("The strict numeric filter changed Single rounding or the empty/error distinction.");
         using var setup = connection.CreateCommand();
-        setup.CommandText = "CREATE TEMP TABLE IF NOT EXISTS json_decimal_defaults(v TEXT)";
+        setup.CommandText = "CREATE TEMP TABLE IF NOT EXISTS json_typed_defaults(v TEXT)";
         setup.ExecuteNonQuery();
-        setup.CommandText = "DELETE FROM json_decimal_defaults";
+        setup.CommandText = "DELETE FROM json_typed_defaults";
         using var insert = connection.CreateCommand();
-        insert.CommandText = "INSERT INTO json_decimal_defaults VALUES(@value)";
+        insert.CommandText = "INSERT INTO json_typed_defaults VALUES(@value)";
         var parameter = insert.CreateParameter();
         parameter.ParameterName = "@value";
         insert.Parameters.Add(parameter);
@@ -138,6 +138,24 @@ internal static class SqliteRequiredJsonConsumer
             if (read(session, item) != 12.50m || read(session, null) is not null) throw new InvalidDataException("An unused decimal default ran.");
             Store(null);
             if (read(session, empty) is not null || read(session, error) is not null) throw new InvalidDataException("A SQL NULL default became a value.");
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, string?>[] { SqliteRequiredJsonQueries.BoundedTextDefault, OrdinarySqliteRequiredJsonQueries.BoundedTextDefault })
+        {
+            var empty = Sql.Json("{}");
+            var error = Sql.Json("""{"n":123}""");
+            Store("🐾x  ");
+            if (read(session, empty) != "🐾x" || read(session, error) != "🐾x") throw new InvalidDataException("A width-2 fallback lost Unicode or retained excess spaces.");
+            Store("abc");
+            foreach (var doc in new[] { empty, error })
+            {
+                try { read(session, doc); }
+                catch (Microsoft.Data.Sqlite.SqliteException e) when (e.SqliteErrorCode == 1 && e.Message.Contains("malformed JSON")) { continue; }
+                throw new InvalidDataException("The selected text default exceeded its declared width.");
+            }
+            if (read(session, Sql.Json("""{"n":"ok"}""")) != "ok" || read(session, null) is not null)
+                throw new InvalidDataException("An unused text default ran.");
+            Store(null);
+            if (read(session, empty) is not null) throw new InvalidDataException("A SQL NULL default became text.");
         }
         void Store(string? value)
         {

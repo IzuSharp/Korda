@@ -198,7 +198,7 @@ internal static class SqliteJsonPathWriter
                 case DocumentOnOutcome.Default:
                 case DocumentOnOutcome.Null: writer.Write("NULL"); break;
                 case DocumentOnOutcome.Value:
-                    if (query && width is int limit) { SqliteJsonScalarWire.WriteWidthFallback(outcome.DefaultValue!, limit, writer); break; }
+                    if (width is int limit) { SqliteJsonScalarWire.WriteWidthFallback(outcome.DefaultValue!, limit, writer); break; }
                     if (temporal is not null) { temporal.WriteFallback(outcome.DefaultValue!, writer); break; }
                     if (decimalResult is not null) { decimalResult.WriteFallback(outcome.DefaultValue!, writer); break; }
                     if (integral) writer.Write("CAST(");
