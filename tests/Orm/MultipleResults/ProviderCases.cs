@@ -61,6 +61,24 @@ public static class ResultProviderCases
         Require(!incomplete.IsCompleted && connection.State == ConnectionState.Open);
         probe.CommandText = "select count(*) from grid_rollback";
         Require(Convert.ToInt64(await probe.ExecuteScalarAsync()) == 0);
+        await using (var transaction = await connection.BeginTransactionAsync())
+        {
+            await using var borrowed = await borrow(transaction);
+            foreach (bool complete in new[] { false, true })
+            {
+                var callerWrite = SqlTemplates.DeclareMutation("insert into grid_rollback values(53)", profile, [])
+                    .Bind(ParameterValues.Empty).AsCommand();
+                await using var grid = await BatchPlan.Create(callerWrite, Select(41), Select(42)).QueryMultipleAsync(borrowed);
+                Require(await grid.ReadFirstAsync<long>() == 41);
+                if (complete) await grid.CompleteAsync(); else await grid.DisposeAsync();
+                Require(grid.IsCompleted == complete && connection.State == ConnectionState.Open);
+            }
+            probe.Transaction = transaction;
+            Require(Convert.ToInt64(await probe.ExecuteScalarAsync()) == 2);
+            await transaction.RollbackAsync();
+            probe.Transaction = null;
+        }
+        Require(Convert.ToInt64(await probe.ExecuteScalarAsync()) == 0);
         using var final = Select(43).QueryMultiple(session);
         Require(final.ReadSingle<long>() == 43);
         final.Complete();

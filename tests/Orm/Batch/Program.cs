@@ -246,6 +246,14 @@ internal static class Program
         var template = SqlTemplates.DeclareMutation("update example set n=@p0", services.Profile,
             [new(value.Id, -1, 0, "p0", value.Type.Descriptor)]);
         ExecutionCommand Entry(long n) => template.Bind(ParameterValues.Empty.With(value, n)).AsCommand();
+        var optionsProbe = SqlTemplates.DeclareMutation("select 1", services.Profile, []);
+        var valid = optionsProbe.Bind(ParameterValues.Empty).AsCommand();
+        Code("KORM-BATCH-ENTRY", () => BatchPlan.Create(valid, null!));
+        var plan = BatchPlan.Create(valid);
+        Code("KORM-BATCH-OPTIONS", () => plan.Execute(session, new(TimeoutSeconds: -1)));
+        Require(connection.Batches == 0 && connection.State == ConnectionState.Closed);
+        Require(plan.Execute(session, new(BatchTransport.Sequential)).Kind == BatchExecutionKind.Sequential);
+        Require(connection.Batches == 0 && connection.State == ConnectionState.Closed);
         using var cts = new CancellationTokenSource();
         connection.OnExecute = (batch, token) =>
         {
@@ -292,7 +300,9 @@ internal static class Program
         catch (InvalidOperationException error) when (ReferenceEquals(error, disposing)) { }
         Require(!delayed.IsAvailable && connection.State == ConnectionState.Closed);
         connection.OnBatchDispose = null;
-        BatchPlan.Create(Entry(2)).Execute(session);
+        connection.OnExecute = (batch, _) => Require(batch.Timeout == 0);
+        var unlimited = BatchPlan.Create(Entry(2)).Execute(session, new(BatchTransport.NativeRequired, TimeoutSeconds: 0));
+        Require(unlimited.Kind == BatchExecutionKind.ProviderBatch && connection.State == ConnectionState.Closed);
         await session.DisposeAsync();
     }
 }
