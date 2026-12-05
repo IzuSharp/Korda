@@ -4,7 +4,7 @@ internal static class MySqlJsonExactNumberResult
 {
     internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
     {
-        if (node.Operation == FunctionId.JsonQuery && node.Arguments is [ColumnNode document, ColumnNode pathColumn])
+        if (node.Operation is FunctionId.JsonQuery or FunctionId.JsonValue && node.Arguments is [ColumnNode document, ColumnNode pathColumn])
             return MariaStoredJsonInteger.TryWrite(node, document, pathColumn, writer);
         if (node.Operation is not (FunctionId.JsonValue or FunctionId.JsonQuery) ||
             node.Arguments is not [ParameterNode or LiteralNode, var selector])

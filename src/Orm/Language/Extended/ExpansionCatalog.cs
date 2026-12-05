@@ -25771,6 +25771,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.singular-path.scalar-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.stored-document-path-integer", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.checked-numeric-value", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.strict-member-chain.bound-or-literal.nullable-int16", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.strict-member-chain", ExpansionPhase.Dialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.strict-member-chain.bound-or-literal.nullable-int32", SqlCapabilityState.Emulated,

@@ -15,7 +15,11 @@ internal static class MariaStoredJsonPath
             (includeScalarText ? ",t LONGTEXT PATH '$' NULL ON ERROR" : "") + ")) AS " + prefix + "j");
     }
 
-    private static void WriteSelection(TableNode table, SqlNode document, SqlNode path, bool value, bool wrapped, ISqlWriter writer)
+    internal static void WriteIntegerValue(TableNode table, ColumnNode document, ColumnNode path, ISqlWriter writer) =>
+        WriteSelection(table, document, path, true, false, writer, integerValue: true);
+
+    private static void WriteSelection(TableNode table, SqlNode document, SqlNode path, bool value, bool wrapped, ISqlWriter writer,
+        bool integerValue = false)
     {
         // No outer references inside WITH on MariaDB. Carry the original document and
         // selector through each walk. Equal rows always yield the same ordered sequence.
@@ -73,7 +77,25 @@ internal static class MariaStoredJsonPath
             MySqlBoundIndexRange.OrderBy(rows, true) + ") AS pos,COUNT(*) OVER(PARTITION BY f.id) AS n," +
             "MAX(f.v IS NULL) OVER(PARTITION BY f.id) AS bad FROM " + rows + " AS f)");
 
-        if (value && wrapped)
+        if (integerValue)
+        {
+            string digits = ns + "s";
+            string position = ns + "f";
+            string token = ns + "j";
+            string whole = MariaJsonNumericDigits.WholeDigits(position);
+            string fraction = "IF(" + position + ".dot=0,0," + position + ".width-" + position + ".dot)";
+            string numbers = ns + "numbers";
+            MySqlJsonNumericValueInput.WriteStoredRows(done, numbers, writer);
+            writer.Write("," + chosen + " AS (SELECT " + token + ".original," + token + ".selector,CASE WHEN " +
+                digits + ".sig IS NULL THEN NULL WHEN " + position + ".exp10>1073741823 OR " + fraction + ">" + position +
+                ".exp10+16383 OR " + digits + ".sig<>'' AND " + whole + ">131072 THEN IF(" + token + ".raw_number,'overflow',NULL) " +
+                "WHEN " + digits + ".sig<>'' AND (" + digits + ".more<>0 OR " + whole + ">65 OR " + whole +
+                "<CHAR_LENGTH(TRIM(TRAILING '0' FROM " + digits + ".sig))) THEN 'overflow' ELSE " +
+                MySqlJsonExactLiteral.DecimalText(ns) + " END AS result FROM " + numbers + " AS " + token);
+            MariaJsonNumericDigits.WriteSelected(ns, writer, numericText: true);
+            writer.Write(")");
+        }
+        else if (value && wrapped)
         {
             string fold = ns + "fold";
             const string item = "JSON_COMPACT(COALESCE(v,'null'))";
