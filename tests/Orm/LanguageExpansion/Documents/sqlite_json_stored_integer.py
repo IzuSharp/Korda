@@ -86,6 +86,12 @@ def verify_document_conversion(directory, run):
         ('{"n":7,"hidden":"1e131072"}', "7"), ('{"n":7,"hidden":1e131071}', "7"),
         ('{"n":7,"hidden":1e-16383}', "7"), ('{"n":7,"hidden":0e1073741823}', "7"),
     ]
+    for padding in (125, 126, 127, 128, 129):
+        # Put an escape, a quoted numeric-looking token and real input on both
+        # sides of the scanner's block boundary, including UTF-16 databases.
+        prefix = "ab雪" * padding + '\\"123e131072'
+        inputs.append((json.dumps({"n": 7, "x": prefix, "tail": "0e-16384"}, ensure_ascii=False), "7"))
+        inputs.append(('{"text":' + json.dumps(prefix, ensure_ascii=False) + ',"tail":1e131072,"n":7}', "22003"))
     sql_inputs = ",".join(f"({i},'{doc}')" for i, (doc, _) in enumerate(inputs))
     for receiver in ("value", "query"):
         oracle = f"""
