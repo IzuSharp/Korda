@@ -28,6 +28,40 @@ internal static class Checks
         var empty = JsonText.Parse("{}");
         var jsonNull = JsonText.Parse("{\"v\":null}");
         // SQL/JSON result cases
+        if (profile.Family == DatabaseFamily.PostgreSql)
+        {
+            // PostgreSQL interval and locator cases
+        }
+
+        void Wire(string method, JsonText document, object expected, bool nullable, Func<JsonText, object?> original, Func<JsonText, object?> compiled)
+        {
+            bool duration = method.EndsWith("DayToSecond", StringComparison.Ordinal);
+            CheckReader(original, 0);
+            CheckReader(compiled, duration ? 3 : 2);
+            Console.WriteLine($"pg-wire\t{method}");
+
+            void CheckReader(Func<JsonText, object?> read, int expectedHits)
+            {
+                long priorHits = hits, priorMisses = misses;
+                if (!Equals(read(document), expected)) throw new InvalidDataException($"Wrong PostgreSQL wire value for {method}.");
+                try
+                {
+                    if (read(empty) is not null || !nullable) throw new InvalidDataException($"Wrong empty outcome for {method}.");
+                }
+                catch (KordaOrmException error) when (!nullable && error.Code == "KORM-MAP-003") { }
+                if (duration)
+                {
+                    try
+                    {
+                        read(JsonText.Parse("""{"v":"1 month"}"""));
+                        throw new InvalidDataException($"A calendar month became elapsed time at {method}.");
+                    }
+                    catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
+                }
+                if (hits != priorHits + expectedHits || misses != priorMisses)
+                    throw new InvalidDataException($"Incorrect PostgreSQL wire dispatch at {method}.");
+            }
+        }
 
         void Check(string method, JsonText typed, Func<JsonText, object?> ordinary, Func<JsonText, object?> compiled)
         {

@@ -34,15 +34,23 @@ internal static class JsonFunctionWriter
     internal static string PathReturningType(SqlTypeDescriptor type)
     {
         if (PathNumericType(type) is { } numeric) return numeric;
+        if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "pg_catalog.tid";
         if (JsonConstructorResult.Binary(type)) return "bytea";
         if (JsonConstructorResult.CharacterLimit(type) is { } length) return FormattableString.Invariant($"varchar({length})");
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "date";
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "uuid";
+        if (type.Facets.Precision is null && type.Id.Value == "interval-day-second")
+        {
+            var standard = type with { Facets = type.Facets with { Precision = 6 } };
+            if (standard == SqlTypes.DayToSecond.Descriptor || standard == SqlTypes.NullableDayToSecond.Descriptor)
+                return "interval day to second";
+        }
         if (type.Facets.Precision is int precision and >= 0 and <= 6)
         {
             var full = type with { Facets = type.Facets with { Precision = 6 } };
             string digits = precision.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (full == SqlTypes.DayToSecond.Descriptor || full == SqlTypes.NullableDayToSecond.Descriptor) return $"interval day to second({digits})";
             if (full == SqlTypes.Time.Descriptor || full == SqlTypes.NullableTime.Descriptor) return $"time({digits})";
             if (full == SqlTypes.OffsetTime.Descriptor || full == SqlTypes.NullableOffsetTime.Descriptor) return $"time({digits}) with time zone";
             if (full == SqlTypes.Timestamp.Descriptor || full == SqlTypes.NullableTimestamp.Descriptor) return $"timestamp({digits})";
@@ -74,17 +82,31 @@ internal static class JsonFunctionWriter
             return;
         }
         if (op is FunctionId.JsonQuery or FunctionId.JsonValue or FunctionId.JsonbQuery or FunctionId.JsonbValue &&
-            node.Returning is { Id.Value: "timetz" } offsetTime)
+            node.Returning is { } returning && (returning.Id.Value == "timetz" ||
+                pg && returning.Id.Value is "interval-day-second" or "postgresql.tid"))
         {
             var profile = writer.Profile;
             var capabilities = writer is RenderContext context ? context.Capabilities :
                 profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-            var rule = capabilities.Require("document.returning", "json-path.timetz");
-            var full = offsetTime with { Facets = offsetTime.Facets with { Precision = 6 } };
+            var (shape, codec) = returning.Id.Value switch
+            {
+                "interval-day-second" => ("interval-day-second", "postgresql.interval-day-second.exact.v1"),
+                "postgresql.tid" => ("tid", "postgresql.tid.exact.v1"),
+                _ => ("timetz", "postgresql.timetz.exact.v1")
+            };
+            var rule = capabilities.Require("document.returning", "json-path." + shape);
             if (!pg || profile.MinimumVersion.Major != 18 || rule.State != SqlCapabilityState.Native ||
-                !rule.RequiredCodecIds.Contains("postgresql.timetz.exact.v1") || offsetTime.Facets.Precision is not (>= 0 and <= 6) ||
-                (full != SqlTypes.OffsetTime.Descriptor && full != SqlTypes.NullableOffsetTime.Descriptor))
-                throw ExpansionSelect.Unsupported(profile, rule.ReasonId ?? "document.returning.timetz");
+                !rule.RequiredCodecIds.Contains(codec))
+                throw ExpansionSelect.Unsupported(profile, rule.ReasonId ?? "document.returning." + shape);
+            // Reject mismatched carriers and facets before generating SQL. Retain
+            // the existing diagnostic for the time-with-time-zone profile.
+            if (shape == "timetz")
+            {
+                var full = returning with { Facets = returning.Facets with { Precision = 6 } };
+                if (returning.Facets.Precision is not (>= 0 and <= 6) ||
+                    full != SqlTypes.OffsetTime.Descriptor && full != SqlTypes.NullableOffsetTime.Descriptor)
+                    throw ExpansionSelect.Unsupported(profile, rule.ReasonId ?? "document.returning.timetz");
+            }
         }
         if (options && sqlite && op is FunctionId.JsonQuery or FunctionId.JsonValue)
         {
@@ -326,6 +348,8 @@ internal static class JsonFunctionWriter
                     {
                         _ when PathNumericType(pathResult) is not null => ("(+(", "))"),
                         "int16" or "int32" or "int64" or "float32" or "float64" => ("(+(", "))"),
+                        "postgresql.tid" => ("pg_catalog.tidin(pg_catalog.tidout(", "))"),
+                        "interval-day-second" => ("((", ") OPERATOR(pg_catalog.+) INTERVAL '0')"),
                         "uuid" => ("pg_catalog.uuid_in(pg_catalog.uuid_out(", "))"),
                         "date" => ("pg_catalog.date_in(pg_catalog.date_out(", "))"),
                         // Adding a zero interval would fold the valid timetz endpoint 24:00 to 00:00.

@@ -19,6 +19,8 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     private static readonly ScalarValueType[] Types =
     [
         Binary,
+        TupleId,
+        new(SpecialType.None, "global::Korda.Orm.SqlTupleId?", nameof(SqlTypes.NullableTupleId), SqlTypes.NullableTupleId.Descriptor),
         new(SpecialType.System_SByte, "sbyte", nameof(SqlTypes.Int8), SqlTypes.Int8.Descriptor),
         new(SpecialType.System_SByte, "sbyte?", nameof(SqlTypes.NullableInt8), SqlTypes.NullableInt8.Descriptor),
         new(SpecialType.System_Byte, "byte", nameof(SqlTypes.UInt8), SqlTypes.UInt8.Descriptor),
@@ -121,6 +123,10 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         var carrier = lifted ? nullable!.TypeArguments[0] : type;
         if (carrier.SpecialType == SpecialType.None)
         {
+            if (carrier.Name == nameof(SqlTupleId) &&
+                carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) == "global::Korda.Orm.SqlTupleId" &&
+                carrier.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlTupleId).Assembly.FullName)
+                return Of(lifted ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor);
             if (carrier.Name == nameof(SqlOffsetTime) &&
                 carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) == "global::Korda.Orm.SqlOffsetTime" &&
                 carrier.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlOffsetTime).Assembly.FullName)
@@ -155,7 +161,6 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
         (descriptor == SqlTypes.UInt64.Descriptor ? UInt64 : null) ??
-        (descriptor == SqlTypes.TupleId.Descriptor ? TupleId : null) ??
         Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??
         (descriptor.Id.Value == "xml" && descriptor.ClrIdentity == SqlXml.Type.Descriptor.ClrIdentity ? Xml : null) ??
         Array.Find(DocumentScalar.Carriers, entry => entry.Descriptor == descriptor) ??
