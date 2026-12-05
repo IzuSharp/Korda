@@ -478,7 +478,7 @@ internal static class MySqlDocumentPathCases
                 "document.json-table-path.path-parameter");
             Reject(Sql.JsonQuery(input, Sql.Literal("$.n.unknown()")).Returning(SqlTypes.NullableInt32),
                 "document.json-table-path.path-cardinality");
-            Reject(query.Returning(SqlTypes.NullableDecimal), "document.json-table-path.returning");
+            Emit("checked-decimal-query", query.Returning(SqlTypes.NullableDecimal));
             var scalar = Sql.JsonValue(input, path);
             Emit("scalar", scalar.NullOnEmpty().NullOnError());
             Emit("scalar-error", scalar.ErrorOnError());
@@ -552,7 +552,7 @@ internal static class MySqlDocumentPathCases
                 Emit("decimal-28-4-error", exact.ErrorOnError());
                 Emit("decimal-2-2", Sql.JsonValue(input, path).Returning(fractional));
                 Emit("decimal-3-0", Sql.JsonValue(input, path).Returning(whole));
-                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal), "document.maria.json-value.decimal-facets");
+                Emit("checked-decimal-value", Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal));
                 var wide = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 29, Scale: 4) });
                 Reject(Sql.JsonValue(input, path).Returning(wide), "document.maria.json-value.decimal-facets");
                 Reject(exact.DefaultOnError(Table.Define(Sql.Name("s")).Column("other", money)), "document.maria.json-value.decimal-default");
@@ -625,7 +625,7 @@ internal static class MySqlDocumentPathCases
             }
             if (family == DatabaseFamily.MySql)
             {
-                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal), "document.mysql.json-value.decimal-facets");
+                Emit("checked-decimal-value", Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal));
                 Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTimestampTz), "document.mysql.json-value.temporal-domain");
                 var amount = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 28, Scale: 4) });
                 var numeric = Sql.JsonValue(input, path).Returning(amount);

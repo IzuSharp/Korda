@@ -22,8 +22,9 @@ internal static class MySqlJsonExactNumberResult
         bool selection = bound is not null || chain is not null && chain.Steps.All(IsSelectionStep);
         bool literalNumber = !size && !wrapped && selection && node.Arguments[0] is LiteralNode &&
             MySqlJsonExactLiteral.Proves(node.Arguments[0], selector, integer, node.Operation == FunctionId.JsonQuery);
-        bool checkedNumber = node.Operation == FunctionId.JsonQuery && selection && !wrapped &&
-            node.Arguments[0] is ParameterNode;
+        bool checkedNumber = selection && !size && !wrapped && !literalNumber &&
+            (node.Arguments[0] is ParameterNode || SqliteJsonLiteralInput.PortableDocument(node.Arguments[0]));
+        bool checkedValue = checkedNumber && node.Operation == FunctionId.JsonValue;
         bool selectedNumber = literalNumber || checkedNumber;
         if (!size && !(selection && wrapped) && !selectedNumber)
             return false;
@@ -33,9 +34,9 @@ internal static class MySqlJsonExactNumberResult
             return false;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        string availability = (checkedNumber ? "json-query.checked-" : literalNumber ? "json-path.literal-" : size ? "json-path.size-" : "json-query.wrapped-") +
+        string availability = (checkedValue ? "json-value.checked-" : checkedNumber ? "json-query.checked-" : literalNumber ? "json-path.literal-" : size ? "json-path.size-" : "json-query.wrapped-") +
             (integer ? "integer" : "decimal");
-        string lowering = checkedNumber ? "document.mysql-family.checked-number" :
+        string lowering = checkedValue ? "document.mysql-family.checked-numeric-value" : checkedNumber ? "document.mysql-family.checked-number" :
             literalNumber ? "document.mysql-family.literal-number" : size ? "document.mysql-family.path-size" : "document.mysql-family.wrapped-number";
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
             integer && !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains(
@@ -48,10 +49,10 @@ internal static class MySqlJsonExactNumberResult
         string present = alias + ".present";
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty);
-        if (literalNumber && node.Operation == FunctionId.JsonValue)
+        if (selectedNumber && node.Operation == FunctionId.JsonValue)
             writer.Write(" WHEN " + present + "=1 AND (" + alias + ".v IS NULL OR JSON_TYPE(" + alias + ".v)='NULL') THEN NULL");
         writer.Write(wrapped ? " ELSE " : " WHEN " + present + "<>1" +
-            (selectedNumber ? " OR COALESCE(" + alias + ".number_item,0)=0" : "") + " THEN ");
+            (checkedValue ? " OR " + prefix + "s.sig IS NULL" : selectedNumber ? " OR COALESCE(" + alias + ".number_item,0)=0" : "") + " THEN ");
         Outcome(node.OnError);
         if (checkedNumber)
         {
@@ -65,7 +66,14 @@ internal static class MySqlJsonExactNumberResult
             // PostgreSQL checks the original NUMERIC input scale even for a zero coefficient.
             string mantissa = "SUBSTRING_INDEX(LOWER(" + alias + ".t),'e',1)";
             string fraction = "IF(LOCATE('.'," + mantissa + ")=0,0,CHAR_LENGTH(SUBSTRING_INDEX(" + mantissa + ",'.',-1)))";
-            writer.Write(" WHEN " + digits + ".exp10>1073741823 OR " + fraction + ">" + digits + ".exp10+16383 OR " +
+            string invalidNumeric = "(" + digits + ".exp10>1073741823 OR " + fraction + ">" + digits + ".exp10+16383 OR " +
+                digits + ".sig<>'' AND " + whole + ">131072)";
+            if (checkedValue)
+            {
+                writer.Write(" WHEN " + alias + ".raw_number=0 AND " + invalidNumeric + " THEN ");
+                Outcome(node.OnError);
+            }
+            writer.Write(" WHEN " + invalidNumeric + " OR " +
                 digits + ".sig<>'' AND (" + digits + ".more<>0 OR " + tooWide +
                 ") THEN ABS(CAST('-9223372036854775808' AS SIGNED)+IF(" + present + "=1,0,1))");
         }
@@ -75,7 +83,8 @@ internal static class MySqlJsonExactNumberResult
         bool preserveNumbers = profile.Family == DatabaseFamily.MySql;
         if (selectedNumber)
         {
-            MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], bound, chain, writer);
+            if (checkedValue) MySqlJsonNumericValueInput.Write(node.Arguments[0], bound, chain, writer);
+            else MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], bound, chain, writer);
             writer.Write(" AS " + alias);
             JsonNumberDigits.Write(prefix, 65, writer, trackTrailingDigits: true);
             writer.Write(")");

@@ -19,9 +19,12 @@ internal static class MySqlJsonScalarText
     private const string Untag = """IF(RIGHT(h.t,2)='~"',INSERT(h.t,CHAR_LENGTH(h.t)-1,1,''),SUBSTR(h.t,3,CHAR_LENGTH(h.t)-3))""";
 
     private const string NumberBody = "-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?";
-    private const string Quoted = "\"" + StringBody + "\"";
-    private static readonly string AllTokens = SqlPattern("\"(" + StringBody + ")\"|(" + NumberBody + ")");
-    private static readonly string MarkedKeys = SqlPattern("(\"(?:[^\"\\\\]|\\\\.)*?)~(\"[[:space:]]*:)|(" + Quoted + ")");
+    // A quoted token with long unescaped runs must fit the default ICU backtrack stack.
+    private const string BulkStringBody = """[^"\\]*(?:\\.[^"\\]*)*""";
+    private const string Quoted = "\"" + BulkStringBody + "\"";
+    private static readonly string AllTokens = SqlPattern("\"(" + BulkStringBody + ")\"|(" + NumberBody + ")");
+    // Consume a complete value string before testing for a marked object key.
+    private static readonly string MarkedKeys = SqlPattern("((?>" + Quoted + ")(?![[:space:]]*:))|(\"" + BulkStringBody + ")~(\"[[:space:]]*:)");
     private static readonly string Key = "(" + Quoted + "[[:space:]]*:)";
     private static readonly string NumberValues = SqlPattern(Key + "|\"~(" + NumberBody + ")\"|(" + Quoted + ")");
     private static readonly string StringValues = SqlPattern(Key + "|(\"(?:[^\"\\\\]|\\\\.)*?)~(\")|(" + Quoted + ")");
