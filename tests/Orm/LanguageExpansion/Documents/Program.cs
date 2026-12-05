@@ -90,6 +90,7 @@ JsonModelCases.Run(args[0], pg, sqlite);
 DocumentProfileCases.Run(args[0], pg);
 MySqlJsonValueCases.Run(args[0]);
 SqliteJsonPathCases.Run(args[0]);
+SqliteJsonDocumentChoiceCases.Run(args[0]);
 SqliteJsonDecimalCases.Run(args[0]);
 SqliteJsonRegexCases.Run(args[0]);
 SqliteJsonColumnPathCases.Run(args[0]);
@@ -166,6 +167,7 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
                 Visit(comparison.Right, 0); Write(")"); break;
             case CaseNode choice:
                 Write("CASE");
+                if (choice.Operand is { } operand) { Write(" "); Visit(operand, 0); }
                 foreach (var branch in choice.Branches) { Write(" WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); }
                 if (choice.Else != null) { Write(" ELSE "); Visit(choice.Else, 0); }
                 Write(" END"); break;

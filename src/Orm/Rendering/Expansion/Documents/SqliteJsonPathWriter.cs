@@ -49,7 +49,8 @@ internal static class SqliteJsonPathWriter
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
         // JSON_QUERY converts the serialized item. A selected JSON string still
         // has its quotes, including "NaN". Only a JSON number reaches the binary converter.
-        bool storedFloat = floating && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
+        bool chosenFloat = floating && query && SqliteJsonFloatingResult.StoredChoice(document);
+        bool storedFloat = chosenFloat || floating && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
             && (query || SqliteJsonFloatingResult.EndsInNumber(steps));
         bool filteredQueryFloat = storedFloat && query && !SqliteJsonFloatingResult.EndsInNumber(steps) &&
             steps.Any(step => step.Kind is not ('.' or '[' or '*' or 'o' or 'r'));
@@ -72,13 +73,15 @@ internal static class SqliteJsonPathWriter
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (requiredResult || utcResult || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || query && scalarWire ||
+        if (requiredResult || utcResult || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
             emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
             if (query && width.HasValue) RequireResult("serialized-bounded-text", "document.sqlite.json1-serialized-result");
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
+            if (chosenFloat) RequireResult(single ? "stored-choice.float32" : "stored-choice.float64",
+                single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (filteredQueryFloat) RequireResult(single ? "stored-filter-or-method.float32" : "stored-filter-or-method.float64",
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (decimalResult is not null)

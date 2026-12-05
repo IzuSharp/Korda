@@ -6,6 +6,7 @@ import maria_json
 import ordered_json_arrays
 import mysql_json_query_numbers
 import mysql_json_value
+import sqlite_json_doc_choice
 import sqlite_json_paths
 import sqlite_json_regex
 import sqlite_json_column_paths
@@ -95,6 +96,7 @@ def verify_postgres(psql, directory):
     sqlite_json_paths.verify_utc_oracle(run)
     sqlite_json_paths.verify_narrow_oracle(directory, run)
     sqlite_json_paths.verify_floating_query_paths(directory, run)
+    sqlite_json_doc_choice.verify(directory, run)
     sqlite_json_decimal.verify(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
     postgres_json_value_defaults.verify(directory, run)

@@ -16,6 +16,25 @@ internal static class SqliteJsonFloatingResult
         return false;
     }
 
+    // CASE and COALESCE forward one already stored document without converting
+    // any of its numbers to SQLite REAL. A JSON constructor can format a SQL
+    // floating input first, so it cannot supply the same original number token.
+    internal static bool StoredChoice(SqlNode node) => node switch
+    {
+        FunctionNode { Function: FunctionId.Coalesce, ConversionId: null, Distinct: false } choice =>
+            choice.Arguments.Length >= 2 && choice.Arguments.All(StoredBranch),
+        CaseNode { ConversionId: null } choice => !choice.Branches.IsEmpty &&
+            choice.Branches.All(branch => StoredBranch(branch.Result)) && (choice.Else is null || StoredBranch(choice.Else)),
+        _ => false
+    };
+
+    private static bool StoredBranch(SqlNode node)
+    {
+        var type = SqlSemanticBuilder.RelationalFieldType(node);
+        return (type == Sql.JsonType.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+            (node is LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode || StoredChoice(node));
+    }
+
     internal static bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
         // An empty array has no numeric input to convert. A strict subscript
