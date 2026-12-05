@@ -60,14 +60,23 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     {
         // Bind checked the selected lexical form. SQL distinguishes an invalid
         // calendar day, an input error, a missing member and a JSON null.
-        string valid = Kind == "time" ? "length(word)=15 AND substr(word,3,1)=':' AND substr(word,6,1)=':' AND substr(word,9,1)='.'" :
-            (Kind == "date" ? "length(word)=10" : "length(word)>=26") +
+        string valid = Kind == "time" ? "length(word)>=8 AND substr(word,3,1)=':' AND substr(word,6,1)=':'" :
+            (Kind == "date" ? "length(word)=10" : "length(word)>=19") +
                 " AND substr(word,5,1)='-' AND substr(word,8,1)='-' AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
 
         writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? "1" : "0")} " +
             $"WHEN json_type(j)='text' THEN (SELECT CASE WHEN {valid} THEN ");
         if (Kind == "timestamptz") WriteBoundInstant(writer);
-        else WriteRounded(Kind == "timestamp" ? "replace(word,' ','T')" : "word", writer);
+        else if (Kind == "date") writer.Write("word");
+        else
+        {
+            string canonical = Kind == "timestamp"
+                ? "substr(word,1,10)||'T'||substr(word,12,8)||'.'||substr(substr(word,21)||'000000',1,6)"
+                : "substr(word,1,8)||'.'||substr(substr(word,10)||'000000',1,6)";
+            writer.Write("(SELECT ");
+            WriteRounded("v", writer);
+            writer.Write(" FROM (SELECT " + canonical + " AS v LIMIT 1 OFFSET 0))");
+        }
         writer.Write(" ELSE 1 END FROM (SELECT word,CAST(substr(word,1,4) AS INTEGER) AS y," +
             "CAST(substr(word,6,2) AS INTEGER) AS m,CAST(substr(word,9,2) AS INTEGER) AS d " +
             "FROM (SELECT j ->> '$' AS word))) ELSE 1 END");
@@ -79,18 +88,21 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     private void WriteBoundInstant(ISqlWriter writer)
     {
         writer.Write("""
-            coalesce((WITH offset_parts(parts,compact,sign) AS (
-              SELECT replace(substr(word,28),':',''),instr(substr(word,28),':')=0,
-                CASE substr(word,27,1) WHEN '-' THEN -1 ELSE 1 END
-            ), offset_clock(h,mn,s,sign) AS (
+            coalesce((WITH suffix(tail) AS (SELECT substr(word,20)), zone(pos,tail) AS (
+              SELECT max(instr(tail,'+'),instr(tail,'-'),instr(lower(tail),'z')),tail FROM suffix
+            ), offset_parts(parts,compact,sign,frac) AS (
+              SELECT replace(substr(tail,pos+1),':',''),instr(substr(tail,pos+1),':')=0,
+                CASE substr(tail,pos,1) WHEN '-' THEN -1 ELSE 1 END,
+                CASE WHEN substr(tail,1,1)='.' THEN substr(substr(tail,2,pos-2)||'000000',1,6) ELSE '000000' END FROM zone
+            ), offset_clock(h,mn,s,sign,frac) AS (
               SELECT CAST(CASE WHEN compact AND length(parts)>2 THEN substr(parts,1,length(parts)-2) ELSE substr(parts,1,2) END AS INTEGER),
                 CAST(CASE WHEN compact AND length(parts)>2 THEN substr(parts,-2) ELSE substr(parts,3,2) END AS INTEGER),
-                CASE WHEN compact THEN 0 ELSE CAST(substr(parts,5,2) AS INTEGER) END,sign FROM offset_parts
-            ), utc_clock(n) AS (
+                CASE WHEN compact THEN 0 ELSE CAST(substr(parts,5,2) AS INTEGER) END,sign,frac FROM offset_parts
+            ), utc_clock(n,frac) AS (
               SELECT CAST(substr(word,12,2) AS INTEGER)*3600+CAST(substr(word,15,2) AS INTEGER)*60+
-                CAST(substr(word,18,2) AS INTEGER)-sign*(h*3600+mn*60+s)
+                CAST(substr(word,18,2) AS INTEGER)-sign*(h*3600+mn*60+s),frac
               FROM offset_clock WHERE h<=15 AND mn<=59 AND s<=59
-            ), utc_day(stamp,sec) AS (
+            ), utc_day(stamp,sec,frac) AS (
               SELECT CASE WHEN n<0 THEN CASE
                 WHEN d>1 THEN printf('%04d-%02d-%02d',y,m,d-1)
                 WHEN m>1 THEN printf('%04d-%02d-%02d',y,m-1,CASE
@@ -101,9 +113,9 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
             """ + DaysInMonth + """
                  THEN printf('%04d-%02d-%02d',y,m,d+1) WHEN m<12 THEN printf('%04d-%02d-01',y,m+1)
                 WHEN y<9999 THEN printf('%04d-01-01',y+1) ELSE abs(-9223372036854775808) END
-              ELSE substr(word,1,10) END,(n+86400)%86400 FROM utc_clock
+              ELSE substr(word,1,10) END,(n+86400)%86400,frac FROM utc_clock
             ), utc_value(v) AS MATERIALIZED (
-              SELECT stamp||printf('T%02d:%02d:%02d.',sec/3600,sec/60%60,sec%60)||substr(word,21,6)||'Z'
+              SELECT stamp||printf('T%02d:%02d:%02d.',sec/3600,sec/60%60,sec%60)||frac||'Z'
               FROM utc_day
             ) SELECT
             """ + " ");
