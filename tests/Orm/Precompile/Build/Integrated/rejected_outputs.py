@@ -1,5 +1,6 @@
 """Reject mixed cohorts before applying replacements or changing a retained generation."""
 import json
+from pathlib import Path
 import shutil
 import subprocess
 
@@ -46,7 +47,10 @@ class Queries {
 using Korda.Orm.Execution;
 class BadGrammar { public int Run(OrmSession s) => Sql.Queries(Sql.Select(Sql.One())).Block().Execute(s); }
 """
-    for source, code, detail in [(collision, "ORMPC017", "CS0101"), (bad_grammar, "ORMPC008", "A block entry must be a nonreturning mutation, DDL or control statement.")]:
+    invalid_order = Path(__file__).with_name("InvalidCollectionOrder.cs.txt").read_text()
+    for source, code, detail in [(collision, "ORMPC017", "CS0101"),
+                                 (bad_grammar, "ORMPC008", "A block entry must be a nonreturning mutation, DDL or control statement."),
+                                 (invalid_order, "ORMPC008", "KORM-NESTED-004 (collection.order-not-projectable)")]:
         companion.write_text(source)
         for mode in ["Auto", "Require"]:
             run = subprocess.run([*base, "--no-restore", "-p:KordaOrmPrecompileMode=" + mode],

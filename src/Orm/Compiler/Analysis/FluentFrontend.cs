@@ -217,11 +217,11 @@ internal static class FluentFrontend
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
         var orderedDto = OrderedDtoQuery.Mapping(select, scalarTerminal.RowType, model, matcher);
-        if (projection?.OperationId == "select.from" &&
-            ScopedOptionalQuery.Recognize(select, scalarTerminal.RowType, model, matcher) is { } optional)
+        if (projection?.OperationId is "select.from" or "query.order" &&
+            ScopedNestedQuery.Recognize(select, scalarTerminal.RowType, model, matcher) is { } nested)
         {
-            var closed = optional.Prove(select, matcher, out var problem);
-            return closed is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) : LowerStructural(select, closed, optional.Mapping);
+            var closed = nested.Prove(select, matcher, out var problem);
+            return closed is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) : LowerStructural(select, closed, nested.Mapping);
         }
         var multiset = orderedDto is null ? ScopedMultisetQuery.Recognize(select, scalarTerminal.RowType, model, matcher) : null;
         if (orderedDto is not null || multiset is not null)
@@ -447,6 +447,10 @@ internal static class FluentFrontend
             catch (ScalarValidationException invalid)
             {
                 return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+            }
+            catch (KordaOrmException invalid) when (invalid is { Code: "KORM-NESTED-004", Operation: "collection.order-not-projectable" })
+            {
+                return Reject(site, source ?? terminal, "ORMPC008", $"{invalid.Code} ({invalid.Operation}) {invalid.Message}");
             }
         }
     }

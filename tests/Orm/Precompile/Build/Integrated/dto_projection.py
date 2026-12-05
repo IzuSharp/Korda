@@ -10,6 +10,7 @@ import finite_queries
 import operator_positions
 import conditionals
 import schema_members
+import scoped_collections
 import record_navigation
 import text_patterns
 
@@ -84,6 +85,7 @@ def verify(root, config, version, env, run):
     shutil.copy2(Path(__file__).with_name("MixedIntegerProjection.cs.txt"), app / "MixedIntegerProjection.cs")
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
     prepare_nested_api(app)
+    scoped_collections.prepare(app)
     prepare_frontend_captures(app)
     prepare_ordered_dto(app)
     prepare_rebound_queries(app)
@@ -183,12 +185,14 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
+    scoped_collections.check(manifest)
     for filename, classification in (("NestedApiQueries.cs", "Compiled"), ("OrdinaryNestedApi.cs", "RuntimeExplicit")):
         nested = [s for s in manifest["sites"] if s["source"]["logicalPath"] == filename]
         assert len(nested) == 5 and all(s["classification"] == classification and
             len(s["templates"]) == (1 if classification == "Compiled" else 0) for s in nested)
     verified_sources = {
         "NestedApiQueries.cs",
+        "ScopedCollections.cs",
         "CompiledOperatorQueries.cs",
         "CompiledTextPatterns.cs",
         "CompiledConditionals.cs",

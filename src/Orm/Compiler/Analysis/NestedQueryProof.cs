@@ -42,7 +42,7 @@ internal static class NestedQueryProof
         return query;
     }
 
-    internal static bool Source(IInvocationOperation field, NestedMemberPlan nested, KnownMethodMatcher matcher, out string reason)
+    internal static bool Source(IInvocationOperation field, NestedMemberPlan nested, KnownMethodMatcher matcher, out string reason, bool scoped = false)
     {
         reason = "ORMPC003";
         if (nested.Kind != "Collection" || field.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation query)
@@ -51,6 +51,12 @@ internal static class NestedQueryProof
         {
             if (OriginalQuery(query, matcher) is { } recovered) { query = recovered; continue; }
             string? operation = matcher.Match(query.TargetMethod).Binding?.OperationId;
+            if (scoped && operation is "select.from" or "grouping.apply" or "select.having" &&
+                query.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation receiver)
+            {
+                query = receiver;
+                continue;
+            }
             if (!QueryOrderProof.Set(operation) && !QueryOrderProof.Page(operation) && operation is not ("select.where" or "query.order" or "query.seek")) break;
             if (query.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation source) return false;
             query = source;
@@ -58,6 +64,10 @@ internal static class NestedQueryProof
         var binding = matcher.Match(query.TargetMethod).Binding;
         if (binding is not { OperationId: "select.projection" or "select.distinct-projection" }) return false;
         reason = "ORMPC012";
+        if (scoped && binding.ResultRuleId == "projection.dto" && nested is { Positional: false, Row: { } row } &&
+            query.Arguments is [{ Value: IInvocationOperation project }] && project.Arguments is [var fields] &&
+            matcher.Match(project.TargetMethod).Binding?.OperationId == "select.projection-shape")
+            return DtoProjectionProof.ProjectMembers(fields, nested, row, matcher, out reason);
         return nested.Row is null ? binding.ResultRuleId == "projection.scalar" :
             nested.Positional && binding.ResultRuleId == "projection.row";
     }

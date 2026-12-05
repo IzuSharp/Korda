@@ -12,7 +12,7 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static class DtoProjectionProof
 {
     internal static DtoProjection? Prove(IInvocationOperation select, ITypeSymbol row, SemanticModel model,
-        KnownMethodMatcher matcher, out string reason)
+        KnownMethodMatcher matcher, out string reason, bool scopedCollections = false)
     {
         if (ProveFlat(select, row, model, matcher, out reason) is { } flat) return flat;
         reason = "ORMPC012";
@@ -79,7 +79,7 @@ internal static class DtoProjectionProof
                 }
                 else if (NestedQueryProof.Collection(field.TargetMethod))
                 {
-                    if (!NestedQueryProof.Source(field, nested, matcher, out reason)) return null;
+                    if (!NestedQueryProof.Source(field, nested, matcher, out reason, scopedCollections)) return null;
                 }
                 else if (RowMappingProof.Matches(field.TargetMethod) || RowMappingProof.Positional(field.TargetMethod) || RowMappingProof.RuntimeDegree(field.TargetMethod))
                 {
@@ -134,27 +134,34 @@ internal static class DtoProjectionProof
         foreach (var argument in field.Arguments.Where(a => a.Parameter?.Name is "mappingId" or "budget"))
             if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
             { reason = "ORMPC004"; return null; }
-        if (FixedRowComparison.SequenceElements(input.Value) is not { } fields) { reason = "ORMPC004"; return null; }
-        if (fields.Length != row.Members.Length) { reason = "ORMPC014"; return null; }
+        return ProjectMembers(input, nested, row, matcher, out reason) ? project : null;
+    }
+
+    internal static bool ProjectMembers(IArgumentOperation input, NestedMemberPlan nested,
+        RowPlan row, KnownMethodMatcher matcher, out string reason)
+    {
+        reason = "ORMPC012";
+        if (FixedRowComparison.SequenceElements(input.Value) is not { } fields) { reason = "ORMPC004"; return false; }
+        if (fields.Length != row.Members.Length) { reason = "ORMPC014"; return false; }
         var aliases = new HashSet<string>(StringComparer.Ordinal);
         for (int i = 0; i < fields.Length; i++)
         {
             if (FixedRowComparison.UnwrapField(fields[i]) is not IInvocationOperation value ||
-                value.Type is not INamedTypeSymbol { Name: "Field", TypeArguments: [var type] }) return null;
+                value.Type is not INamedTypeSymbol { Name: "Field", TypeArguments: [var type] }) return false;
             var member = row.Members[i];
             if (!nested.Positional)
             {
                 if (matcher.Match(value.TargetMethod).Binding?.OperationId != "metadata.a01.field.as" ||
                     value.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string alias })
-                    { reason = "ORMPC004"; return null; }
+                    { reason = "ORMPC004"; return false; }
                 var named = row.Members.SingleOrDefault(m => m.Alias == alias);
-                if (named is null || !aliases.Add(alias)) { reason = "ORMPC014"; return null; }
+                if (named is null || !aliases.Add(alias)) { reason = "ORMPC014"; return false; }
                 member = named;
             }
             if (member.Nested is not null || member.ConversionId is not null || member.ClrIdentity != PortableTypeIdentity.FromSymbol(type))
-                { reason = "ORMPC014"; return null; }
+                { reason = "ORMPC014"; return false; }
         }
-        return project;
+        return true;
     }
 
     internal static bool DeclaredNested(IMethodSymbol method) => method is
