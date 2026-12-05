@@ -8,7 +8,7 @@ internal static class MySqlJsonTemporal
     internal static bool TimestampFits(DateTime value) => value.Year >= 1000 && value <= LastTimestamp;
     internal static string LastTimestampText => LastTimestamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 
-    internal static (string Value, string Invalid) RoundConstructed(string item, string store, int precision)
+    internal static (string Value, string Invalid) RoundConstructed(string item, string store, int precision, bool utcInstant)
     {
         bool time = IsTime(store);
         int scale = 1;
@@ -24,10 +24,14 @@ internal static class MySqlJsonTemporal
         string bias = time ? half.ToString(CultureInfo.InvariantCulture) :
             FormattableString.Invariant($"IF(LEFT({item},4)<'2000',{half - 1},{half})");
         string rounded = FormattableString.Invariant($"((({micros}+{bias}) DIV {scale})*{scale})");
-        long maximum = time ? TimeSpan.TicksPerDay / 10 - 1 :
-            (LastTimestamp - new DateTime(1000, 1, 1)).Ticks / 10;
+        // The two drivers expose UTC instants through the common TIMESTAMP wire
+        // interval. DATETIME retains a wider range for an ordinary local timestamp.
+        var origin = new DateTime(1000, 1, 1);
+        long minimum = utcInstant ? (DateTime.UnixEpoch.AddSeconds(1) - origin).Ticks / 10 : 0;
+        var last = utcInstant ? new DateTime(2038, 1, 19, 3, 14, 7, 499, 999) : LastTimestamp;
+        long maximum = time ? TimeSpan.TicksPerDay / 10 - 1 : (last - origin).Ticks / 10;
         string invalid = FormattableString.Invariant(
-            $"{micros} IS NULL OR {micros} NOT BETWEEN 0 AND {maximum} OR {rounded} NOT BETWEEN 0 AND {maximum}");
+            $"{micros} IS NULL OR {micros} NOT BETWEEN {minimum} AND {maximum} OR {rounded} NOT BETWEEN {minimum} AND {maximum}");
         string value = time ? $"SEC_TO_TIME({rounded} * 0.000001)" : $"TIMESTAMPADD(MICROSECOND,{rounded},{epoch})";
         return (value, invalid);
     }

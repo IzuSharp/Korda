@@ -54,6 +54,27 @@ internal static class MySqlJsonQueryTemporalCases
                 SqlTypes.NullableTimestamp.Precision(digits), new DateTime(2001,2,3), new DateTime(2004,5,6), stampArg.Id);
         }
 
+        var instant = Sql.Param("instant", SqlTypes.NullableTimestampTz);
+        var utcDocument = Sql.JsonArray(Sql.Value(instant)).NullOnNull();
+        for (int digits = 0; digits < 6; digits++)
+        {
+            var target = SqlTypes.NullableTimestampTz.Precision(digits);
+            var empty = Sql.Param("utcEmpty", target);
+            var error = Sql.Param("utcError", target);
+            var path = Sql.Literal("$[0]");
+            var query = Sql.JsonQuery(utcDocument, path).Returning(target);
+            foreach (var (form, field) in new[] { ("without", query.WithoutWrapper()), ("conditional", query.WithConditionalWrapper()),
+                ("array", query.WithUnconditionalWrapper()), ("scalar", Sql.JsonValue(utcDocument, path).Returning(target)) })
+            {
+                var result = field.DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error));
+                var slots = new List<SlotId>();
+                string text = new TestWriter(profile, p => slots.Add(p.Slot)).Render(result.Node);
+                if (!slots.SequenceEqual([empty.Id, error.Id, instant.Id]))
+                    throw new InvalidOperationException("Unexpected UTC result or input bindings.");
+                File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-narrow-utc-{digits}-{form}.sql"), "SELECT " + text + " AS n");
+            }
+        }
+
         var errorClock = Sql.JsonQuery(Sql.JsonArray(Sql.Value(clockArg)), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableTime.Precision(0)).ErrorOnError();
         File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-narrow-error.sql"),

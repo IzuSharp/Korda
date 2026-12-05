@@ -91,6 +91,35 @@ def write(directory):
                     argument = f"new DateTime(9999,12,31,23,59,59).AddTicks(4995000), {fallback}"
                     compare(mysql, method, argument, fallback)
             compare(mysql, method, f"null, {fallback}", fallback)
+    utc_error = "new DateTimeOffset(2004,5,6,0,0,0,TimeSpan.Zero)"
+    utc_empty = "new DateTimeOffset(2001,2,3,0,0,0,TimeSpan.Zero)"
+    for digits in range(6):
+        facet = f"SqlTypes.NullableTimestampTz.Precision({digits})"
+        for receiver in ("Value", "Query"):
+            method = f"NarrowUtc{receiver}{digits}"
+            wrapper = ".WithUnconditionalWrapper()" if receiver == "Query" else ""
+            methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, DateTimeOffset? value, DateTimeOffset? error) => '
+                           f'Sql.Select(Sql.Json{receiver}(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestampTz)).NullOnNull(), '
+                           f'Sql.Literal("$[0]")){wrapper}.Returning({facet}).DefaultOnError(Sql.Value(error, {facet}))).Single(s);')
+            half = 10 ** (6 - digits) // 2
+            for year in (1999, 2000):
+                day = f"new DateTimeOffset({year},1,1,1,2,3,TimeSpan.Zero)"
+                for offset in (-1, 0, 1):
+                    rounded = 0 if offset < 0 or year < 2000 and offset == 0 else half * 2
+                    arg = f"{day}.AddTicks({(half + offset) * 10}), {utc_error}"
+                    compare(mysql, method, arg, f"{day}.AddTicks({rounded * 10})")
+            compare(mysql, method, f"null, {utc_error}", "(DateTimeOffset?)null" if receiver == "Value" else utc_error)
+            if digits == 3:
+                edge = "new DateTimeOffset(2038,1,19,3,14,7,TimeSpan.Zero)"
+                compare(mysql, method, f"{edge}.AddTicks(4994990), {utc_error}", f"{edge}.AddTicks(4990000)")
+                compare(mysql, method, f"{edge}.AddTicks(4995000), {utc_error}", utc_error)
+                absent = f"NarrowUtc{receiver}Absent"
+                methods.append(f'    internal static DateTimeOffset? {absent}(OrmSession s, DateTimeOffset? value, DateTimeOffset? empty, DateTimeOffset? error) => '
+                               f'Sql.Select(Sql.Json{receiver}(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestampTz)).AbsentOnNull(), '
+                               f'Sql.Literal("$[0]")){wrapper}.Returning({facet}).DefaultOnEmpty(Sql.Value(empty, {facet}))'
+                               f'.DefaultOnError(Sql.Value(error, {facet}))).Single(s);')
+                compare(mysql, absent, f"null, {utc_empty}, {utc_error}", utc_empty)
+                compare(mysql, absent, f"{edge}.AddTicks(4995000), {utc_empty}, {utc_error}", utc_error)
     for name, source, clr, target, result in (
         ("DayAsStamp", "Date", "DateOnly", "Timestamp.Precision(3)", "DateTime"),
         ("StampAsDay", "Timestamp", "DateTime", "Date", "DateOnly"),
