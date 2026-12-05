@@ -294,7 +294,7 @@ internal static class PrecisionChecks
         void OutOfRange(string name, Func<DateTimeOffset?> operation)
         {
             try { _ = operation(); }
-            catch (KordaOrmException error) when (error.Code == "KORM-MAP-002" && error.Operation == "Read" && error.ColumnOrdinal == 0)
+            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.Operation == "Read" && error.ColumnOrdinal == 0)
             {
                 observations++;
                 return;
