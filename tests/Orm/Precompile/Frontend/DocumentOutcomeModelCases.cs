@@ -85,7 +85,7 @@ internal static partial class ArrayQueryCases
     internal static void VerifyDocumentOutcomeModels(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyMySqlJsonResult(basis, profiles, "JsonChoiceResultTests.cs.txt", 3);
-        VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 7);
+        VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 9);
         foreach (var candidate in profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb))
         {
             foreach (Action render in new Action[]
@@ -97,7 +97,13 @@ internal static partial class ArrayQueryCases
                 () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("1e-29")), Sql.Literal("$"))
                     .Returning(SqlTypes.NullableDecimal)), candidate.Profile),
                 () => SqlRenderer.Render(Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("\"0xff\"")), Sql.Literal("$"))
-                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile)
+                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile),
+                () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("[1,1e-29]")), Sql.Value("$[0]", SqlTypes.Text))
+                    .Returning(SqlTypes.NullableDecimal)), candidate.Profile),
+                () => SqlRenderer.Render(Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("[1,1e65]")), Sql.Literal("$[last]"))
+                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile),
+                () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("[1,1e-29]")), Sql.Literal("$[*]"))
+                    .Returning(SqlTypes.NullableDecimal)), candidate.Profile)
             })
             {
                 try { render(); }

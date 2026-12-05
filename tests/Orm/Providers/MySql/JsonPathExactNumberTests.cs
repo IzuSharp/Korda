@@ -94,6 +94,8 @@ internal static class JsonPathExactNumberTests
             throw new InvalidDataException("A physical DECIMAL outside the CLR range was returned as a decimal.");
         }
         catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.ColumnOrdinal == 0) { }
+        if (MixedLiteralInteger(session) != -max || MixedLiteralDecimal(session) != 0.0000000000000000000000000001m)
+            throw new InvalidDataException("A different scalar in the same document changed the selected exact number.");
     }
 
     private static BigInteger? Size(OrmSession session, JsonText? document, BigInteger fallback) =>
@@ -133,4 +135,12 @@ internal static class JsonPathExactNumberTests
             Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDecimal)
             .DefaultOnEmpty(Sql.Literal((decimal?)17, SqlTypes.NullableDecimal))
             .DefaultOnError(Sql.Literal((decimal?)-23, SqlTypes.NullableDecimal))).Single(session);
+
+    private static BigInteger? MixedLiteralInteger(OrmSession session) =>
+        Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("""{"n":[1e309,-99999999999999999999999999999999999999999999999999999999999999999],"s":"0xff"}""")),
+            Sql.Literal("strict $.n[last]")).Returning(SqlTypes.NullableDecimalInteger)).Single(session);
+
+    private static decimal? MixedLiteralDecimal(OrmSession session) =>
+        Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("""{"q.n":[1e-28,1e-40],"n":1e309}""")),
+            Sql.Literal("strict $.\"q.n\"[0]")).Returning(SqlTypes.NullableDecimal)).Single(session);
 }

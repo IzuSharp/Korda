@@ -5,8 +5,11 @@ namespace Korda.Orm;
 
 internal static class MySqlJsonExactLiteral
 {
-    internal static bool Proves(SqlNode document, bool integer, bool query) =>
-        SqliteJsonLiteralInput.Proves(document, [], dynamicPath: true, item =>
+    internal static bool Proves(SqlNode document, SqlNode selector, bool integer, bool query)
+    {
+        var steps = selector is LiteralNode { Value: TypedLiteral.TextValue path }
+            ? SqliteJsonSequenceWriter.Parse(path.Value, out _) : null;
+        return SqliteJsonLiteralInput.Proves(document, steps ?? [], dynamicPath: steps is null, item =>
         {
             if (item.ValueKind != JsonValueKind.Number)
                 return item.ValueKind is JsonValueKind.True or JsonValueKind.False ||
@@ -26,6 +29,7 @@ internal static class MySqlJsonExactLiteral
             int scale = integer ? 0 : 28;
             return shift >= -scale && significant + shift <= 65 - scale;
         });
+    }
 
     // The selector preserves the raw digits before MySQL can round through binary64.
     // Reposition the decimal point before the DECIMAL cast so long coefficients with

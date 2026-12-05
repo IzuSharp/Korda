@@ -21,7 +21,7 @@ internal static class MySqlJsonExactNumberResult
         // No serialized JSON array is a SQL numeric, even a singleton number.
         bool selection = bound is not null || chain is not null && chain.Steps.All(IsSelectionStep);
         bool literalNumber = !size && !wrapped && selection && node.Arguments[0] is LiteralNode &&
-            MySqlJsonExactLiteral.Proves(node.Arguments[0], integer, node.Operation == FunctionId.JsonQuery);
+            MySqlJsonExactLiteral.Proves(node.Arguments[0], selector, integer, node.Operation == FunctionId.JsonQuery);
         if (!size && !(selection && wrapped) && !literalNumber)
             return false;
 
