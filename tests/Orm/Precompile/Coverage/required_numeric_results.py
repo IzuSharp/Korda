@@ -92,7 +92,7 @@ def check(directory, profiles):
         if code.encode() != actual or hashlib.sha256(actual).hexdigest() != coverage.get(name):
             raise ValueError(f"Unexpected source or manifest checksum for {name}.")
     candidates = []
-    for prefix, count in (("Number", len(tuple(calls())) + 2 * len(CASES)), ("Choice", 3), ("ExactNumber", 5)):
+    for prefix, count in (("Number", len(tuple(calls())) + 2 * len(CASES)), ("Choice", 3), ("ExactNumber", 7)):
         compiled = [s for s in manifest["sites"] if s["source"]["logicalPath"] == prefix + "Queries.cs"]
         controls = [s for s in manifest["sites"] if s["source"]["logicalPath"] == prefix + "Off.cs"]
         if len(compiled) != count or len(controls) != count or any(

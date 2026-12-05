@@ -22030,6 +22030,34 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.literal-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.literal-number",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-path.literal-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.literal-number",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mariadb.decimal-integer.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.required-text-or-json",
       "State": "Emulated",
       "ValidatorIds": [

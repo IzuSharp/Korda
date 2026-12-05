@@ -19,7 +19,10 @@ internal static class MySqlJsonExactNumberResult
         var bound = selector is ParameterNode parameter && parameter.Type == SqlTypes.Text.Descriptor ? parameter : null;
         // An unconditional wrapper serializes every nonempty result as an array.
         // No serialized JSON array is a SQL numeric, even a singleton number.
-        if (!size && !(wrapped && (bound is not null || chain is not null && chain.Steps.All(IsSelectionStep))))
+        bool selection = bound is not null || chain is not null && chain.Steps.All(IsSelectionStep);
+        bool literalNumber = !size && !wrapped && selection && node.Arguments[0] is LiteralNode &&
+            MySqlJsonExactLiteral.Proves(node.Arguments[0], integer, node.Operation == FunctionId.JsonQuery);
+        if (!size && !(selection && wrapped) && !literalNumber)
             return false;
 
         var profile = writer.Profile;
@@ -27,23 +30,37 @@ internal static class MySqlJsonExactNumberResult
             return false;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        string availability = (size ? "json-path.size-" : "json-query.wrapped-") + (integer ? "integer" : "decimal");
-        string lowering = size ? "document.mysql-family.path-size" : "document.mysql-family.wrapped-number";
+        string availability = (literalNumber ? "json-path.literal-" : size ? "json-path.size-" : "json-query.wrapped-") +
+            (integer ? "integer" : "decimal");
+        string lowering = literalNumber ? "document.mysql-family.literal-number" : size ? "document.mysql-family.path-size" : "document.mysql-family.wrapped-number";
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
             integer && !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains(
                 profile.Family == DatabaseFamily.MySql ? "mysql.decimal-integer.exact.v1" : "mariadb.decimal-integer.exact.v1"))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
         string store = integer ? "DECIMAL(65,0)" : "DECIMAL(65,28)";
-        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + "j";
+        string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported);
+        string alias = prefix + "j";
         string present = alias + ".present";
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty);
-        writer.Write(wrapped ? " ELSE " : " WHEN " + present + "<>1 THEN ");
+        if (literalNumber && node.Operation == FunctionId.JsonValue)
+            writer.Write(" WHEN " + present + "=1 AND (" + alias + ".v IS NULL OR JSON_TYPE(" + alias + ".v)='NULL') THEN NULL");
+        writer.Write(wrapped ? " ELSE " : " WHEN " + present + "<>1" +
+            (literalNumber ? " OR COALESCE(" + alias + ".number_item,0)=0" : "") + " THEN ");
         Outcome(node.OnError);
-        if (!wrapped) writer.Write(" ELSE " + alias + ".v");
+        if (literalNumber) writer.Write(" ELSE " + MySqlJsonExactLiteral.DecimalText(prefix));
+        else if (!wrapped) writer.Write(" ELSE " + alias + ".v");
         writer.Write(" END AS " + store + ") FROM ");
         bool preserveNumbers = profile.Family == DatabaseFamily.MySql;
+        if (literalNumber)
+        {
+            MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], bound, chain, writer);
+            writer.Write(" AS " + alias);
+            JsonNumberDigits.Write(prefix, 65, writer, trackTrailingDigits: true);
+            writer.Write(")");
+            return true;
+        }
         if (bound is not null)
             MySqlBoundJsonPath.Write(node.Arguments[0], bound, false, writer, keepNumberText: preserveNumbers);
         else

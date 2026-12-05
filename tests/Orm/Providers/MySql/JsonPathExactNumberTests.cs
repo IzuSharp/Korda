@@ -70,6 +70,30 @@ internal static class JsonPathExactNumberTests
         }
         catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
             error.Operation == "document.json-table-path.path-parameter") { }
+
+        var max = BigInteger.Pow(10, 65) - 1;
+        foreach (var (path, expected) in new (string, BigInteger?)[]
+        {
+            ("$.n", max), ("$.negative", -max), ("$.normalized", BigInteger.One), ("$.zeros", BigInteger.Zero),
+            ("$.missing", 17), ("strict $.missing", -23), ("$.nil", null), ("$.flag", -23), ("$", -23)
+        })
+            if (LiteralInteger(session, path, 17, -23) != expected)
+                throw new InvalidDataException($"A selected exact integer changed at {path}.");
+
+        foreach (var (path, expected) in new (string, decimal?)[]
+        {
+            ("$.n", decimal.MaxValue), ("$.tiny", 0.0000000000000000000000000001m),
+            ("$.negative", -1.25m), ("$.numericString", -23m), ("$.nil", -23m),
+            ("$.missing", 17m), ("strict $.missing", -23m), ("$.arr[*]", -23m)
+        })
+            if (LiteralDecimal(session, path) != expected)
+                throw new InvalidDataException($"A serialized JSON numeric changed at {path}.");
+        try
+        {
+            _ = LiteralDecimal(session, "$.tooBig");
+            throw new InvalidDataException("A physical DECIMAL outside the CLR range was returned as a decimal.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.ColumnOrdinal == 0) { }
     }
 
     private static BigInteger? Size(OrmSession session, JsonText? document, BigInteger fallback) =>
@@ -97,4 +121,16 @@ internal static class JsonPathExactNumberTests
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Value(selector, SqlTypes.Text)).WithUnconditionalWrapper()
             .Returning(SqlTypes.NullableDecimal).DefaultOnEmpty(Sql.Value((decimal?)empty, SqlTypes.NullableDecimal))
             .DefaultOnError(Sql.Value((decimal?)error, SqlTypes.NullableDecimal))).Single(session);
+
+    private static BigInteger? LiteralInteger(OrmSession session, string path, BigInteger empty, BigInteger error) =>
+        Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("""{"n":99999999999999999999999999999999999999999999999999999999999999999,"negative":-99999999999999999999999999999999999999999999999999999999999999999,"normalized":10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-100,"zeros":-0.000,"nil":null,"flag":true}""")),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnEmpty(Sql.Value((BigInteger?)empty, SqlTypes.NullableDecimalInteger))
+            .DefaultOnError(Sql.Value((BigInteger?)error, SqlTypes.NullableDecimalInteger))).Single(session);
+
+    private static decimal? LiteralDecimal(OrmSession session, string path) =>
+        Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("""{"n":79228162514264337593543950335,"tooBig":79228162514264337593543950336,"tiny":1e-28,"negative":-1.25,"numericString":"~1","nil":null,"arr":[1,2]}""")),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnEmpty(Sql.Literal((decimal?)17, SqlTypes.NullableDecimal))
+            .DefaultOnError(Sql.Literal((decimal?)-23, SqlTypes.NullableDecimal))).Single(session);
 }

@@ -85,7 +85,26 @@ internal static partial class ArrayQueryCases
     internal static void VerifyDocumentOutcomeModels(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyMySqlJsonResult(basis, profiles, "JsonChoiceResultTests.cs.txt", 3);
-        VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 5);
+        VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 7);
+        foreach (var candidate in profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb))
+        {
+            foreach (Action render in new Action[]
+            {
+                () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("1e65")), Sql.Literal("$"))
+                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile),
+                () => SqlRenderer.Render(Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("1.125")), Sql.Literal("$"))
+                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile),
+                () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("1e-29")), Sql.Literal("$"))
+                    .Returning(SqlTypes.NullableDecimal)), candidate.Profile),
+                () => SqlRenderer.Render(Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("\"0xff\"")), Sql.Literal("$"))
+                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile)
+            })
+            {
+                try { render(); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { continue; }
+                throw new InvalidDataException("An unproven JSON number reached an exact MySQL-family result.");
+            }
+        }
         VerifySqliteIntegralChoices(basis, profiles);
         VerifySqliteLiteralDocuments(basis, profiles);
         var cases = new Dictionary<ArrayCase, string[]>();
