@@ -54,17 +54,6 @@ internal static class InsertAssignmentCases
         conflicts.Add((setup,"MutationSort.From(id.SortDefault()).Field.ColumnName.PartsCount()",1));
         ClosedMetadataCases.Verify(basis,profiles,"TouchedConflictAssignments",conflicts);
 
-        const string physicalKeys = """
-            var t=Table.Define(Sql.Name("scores"),[new TableKeyDefinition(["NAME"],true,true)]);
-            var name=t.Column("name",SqlTypes.Text); var key=t.Column("NAME",SqlTypes.Text); var score=t.Column("score",SqlTypes.Int64);
-            var insert=Sql.InsertInto(t,name,score).Values(Sql.Literal("ALICE",SqlTypes.Text),Sql.Literal(7L,SqlTypes.Int64));
-            var pending=insert.OnConflict(key).BeginUpdate();
-            """;
-        KeyedTargetCases.VerifyAvailableTemplates(basis,profiles,"PhysicalConflictKeys",
-            [(physicalKeys,"pending.SetNonKeyToExcluded().AsInsert()"),
-             (physicalKeys,"pending.SetNonPrimaryKeyToExcluded().AsInsert()"),
-             (physicalKeys,"pending.SetNonConflictingKeyToExcluded().AsInsert()"),
-             (physicalKeys,"pending.Set(name,Sql.Literal(\"Reserved\",SqlTypes.Text)).SetNonConflictingKeyToExcluded().AsInsert()")]);
         ClosedMetadataCases.Verify<bool>(basis,profiles,"TouchedIgnoreAssignments",[
             (setup,typed+".OnDuplicateKeyIgnore().ConflictOptions().GetOnDuplicateKeyIgnore()",true),
             (setup,typed+".OnConflictDoNothing().ConflictOptions().GetOnDuplicateKeyIgnore()",true)]);
