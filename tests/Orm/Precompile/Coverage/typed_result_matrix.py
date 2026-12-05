@@ -88,8 +88,6 @@ def verify_admitted_results(family, active, observations, modes):
             restricted = {"UInt64"}
         elif family == "Sqlite":
             restricted = time_types | {"UInt64", "OffsetTime", "TimestampTz"}
-            if receiver == "Value":
-                restricted |= {"Float32", "Float64"}
         else:
             restricted = {"Decimal", "DecimalInteger", "OffsetTime", "TimestampTz"}
             if receiver == "Query":

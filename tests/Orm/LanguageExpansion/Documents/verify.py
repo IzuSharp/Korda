@@ -18,6 +18,7 @@ import os
 import platform
 import shlex
 import sqlite3
+import sqlite_json_stored_float
 import sqlite_json_scalar_wire
 import sqlite_json_query_wire
 import sqlite_json_decimal
@@ -98,6 +99,7 @@ def verify_postgres(psql, directory, env=None):
     sqlite_json_paths.verify_floating_query_paths(directory, run)
     sqlite_json_doc_choice.verify(directory, run)
     sqlite_json_decimal.verify(directory, run)
+    sqlite_json_stored_float.verify(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
     postgres_json_value_defaults.verify(directory, run)
     mysql_json_query_numbers.verify_postgres(run)

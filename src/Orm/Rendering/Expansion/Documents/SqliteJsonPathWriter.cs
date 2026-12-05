@@ -71,6 +71,9 @@ internal static class SqliteJsonPathWriter
         bool usesOriginalNumber = floating && (query || numericPath);
         bool chosenFloat = usesOriginalNumber && SqliteJsonFloatingResult.StoredChoice(document);
         bool storedFloat = chosenFloat || usesOriginalNumber && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode);
+        bool storedValueFloat = floating && !query && !numericPath && document is (ParameterNode { ConversionId: null } or ColumnNode) &&
+            (dynamicPath || steps.All(step => step.Kind is '.' or '['));
+        storedFloat |= storedValueFloat;
         bool filteredQueryFloat = storedFloat && query && !numericPath &&
             steps.Any(step => step.Kind is not ('.' or '[' or '*' or 'o' or 'r'));
         bool integerInput = floating && !storedFloat && SqliteJsonIntegerWriter.IntegralConstructor(document, steps, dynamicPath);
@@ -106,7 +109,7 @@ internal static class SqliteJsonPathWriter
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
+        if (requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || storedValueFloat || filteredQueryFloat || chosenFloat || query && scalarWire ||
             literalFloat || literalTemporal || integralFloat || emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
@@ -124,6 +127,8 @@ internal static class SqliteJsonPathWriter
                 RequireResult(shape + (single ? ".float32" : ".float64"),
                     single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             }
+            if (storedValueFloat) RequireResult(single ? "stored-scalar.float32" : "stored-scalar.float64",
+                single ? "document.sqlite.json1-stored-scalar-to-binary32" : "document.sqlite.json1-stored-scalar-to-binary64");
             if (filteredQueryFloat) RequireResult(single ? "stored-filter-or-method.float32" : "stored-filter-or-method.float64",
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (decimalResult is not null)
@@ -201,9 +206,10 @@ internal static class SqliteJsonPathWriter
         else if (decimalResult is not null) decimalResult.Write(query, decimalStrings, writer);
         else if (floating)
         {
-            string kinds = literalNumberText ? "'integer','real','text'" : "'integer','real'";
+            string kinds = storedValueFloat || literalNumberText ? "'integer','real','text'" : "'integer','real'";
             string number;
-            if (literalNumberText) number = single ? SqliteJsonFloatingNumber.ScalarSingle : SqliteJsonFloatingNumber.ScalarDouble;
+            if (storedValueFloat) number = single ? SqliteJsonFloatingNumber.StoredSingle : SqliteJsonFloatingNumber.StoredDouble;
+            else if (literalNumberText) number = single ? SqliteJsonFloatingNumber.ScalarSingle : SqliteJsonFloatingNumber.ScalarDouble;
             else if (single) number = integerInput ? SqliteJsonFloatingNumber.IntegralSingle : SqliteJsonFloatingNumber.Single;
             else number = storedFloat || literalFloat ? SqliteJsonFloatingNumber.Double : "CAST((j ->> '$') AS REAL)";
             writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? failure : jsonNull)} " +
