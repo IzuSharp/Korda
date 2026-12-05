@@ -19,7 +19,29 @@ internal static partial class Program
             """, profile, []).Bind(ParameterValues.Empty).Execute(session);
         var items = Table.Define(Sql.Name("temporal_value_items"));
         CheckConstructedCalendars(session, items);
-        var stored = items.Column("doc", Sql.NullableJsonType);
+        SqlTemplates.DeclareMutation("CREATE TEMP TABLE integer_dates (id INTEGER,doc TEXT)", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        SqlTemplates.DeclareMutation("""INSERT INTO integer_dates VALUES (1,'{"v":"240229"}'),(2,'{"v":691231}'),(3,'{"v":100000101}')""", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        var numbers = Table.Define(Sql.Name("integer_dates"));
+        var number = numbers.Column("doc", Sql.GetDataType<JsonText?>());
+        var numberId = numbers.Column("id", SqlTypes.Int32);
+        var integerPath = Sql.Literal("$.v.integer()");
+        foreach (var integerResult in new[] { Sql.JsonValue(number, integerPath).Returning(SqlTypes.NullableDate),
+            Sql.JsonQuery(number, integerPath).Returning(SqlTypes.NullableDate).WithoutWrapper() })
+        {
+            var integerDates = Sql.Select(integerResult.NullOnError()).From(numbers);
+            Check(integerDates.Where(numberId.Lt(Sql.Literal(3))).OrderBy(numberId.Asc()).ToList(session)
+                .SequenceEqual(new DateOnly?[] { new(2024, 2, 29), new(2069, 12, 31) }));
+            try
+            {
+                _ = integerDates.Where(numberId.Eq(Sql.Literal(3))).Single(session);
+                throw new InvalidOperationException("A PostgreSQL date beyond DateOnly was hidden by NULL ON ERROR.");
+            }
+            catch (SqliteException ex) when (ex.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { }
+        }
+
+        var stored = items.Column("doc", Sql.GetDataType<JsonText?>());
         foreach (var (selectorText, expected) in new (string, DateOnly?[])[]
         {
             ("$.v[*].type()", [null, empty, error, error, error, error]),

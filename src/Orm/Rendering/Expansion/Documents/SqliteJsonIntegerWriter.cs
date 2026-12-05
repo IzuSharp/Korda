@@ -14,16 +14,19 @@ internal static class SqliteJsonIntegerWriter
         return null;
     }
 
-    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath)
+    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath) =>
+        EndsInInteger(steps, includeInt64: true) || IntegralConstructor(document, steps, dynamicPath);
+
+    internal static bool EndsInInteger(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool includeInt64)
     {
-        // Filters keep their input item intact, including a signed range established
-        // by size(), integer() or bigint(). A later transformation starts a new proof.
+        // Filters retain the original item. The final transforming step fixes its range.
         for (int index = steps.Count - 1; index >= 0; index--)
         {
-            if (steps[index].Kind is 's' or 'i' or 'l') return true;
-            if (!SqliteJsonFilter.IsFilter(steps[index])) break;
+            var step = steps[index];
+            if (!SqliteJsonFilter.IsFilter(step))
+                return step.Kind is 's' or 'i' || includeInt64 && step.Kind == 'l';
         }
-        return IntegralConstructor(document, steps, dynamicPath);
+        return false;
     }
 
     internal static bool IntegralConstructor(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath)

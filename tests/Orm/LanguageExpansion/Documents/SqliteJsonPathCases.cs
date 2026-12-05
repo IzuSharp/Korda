@@ -328,7 +328,8 @@ internal static class SqliteJsonPathCases
                         (label == "column" ? " FROM paths ORDER BY id" : ""));
                 }
             }
-            Reject(Sql.JsonValue(calendar, Sql.Literal("$.v.size()")).Returning(result), "temporal-domain");
+            if (result.Descriptor != SqlTypes.NullableDate.Descriptor)
+                Reject(Sql.JsonValue(calendar, Sql.Literal("$.v.size()")).Returning(result), "temporal-domain");
             Reject(Sql.JsonQuery(Sql.JsonArray(field, field), parameterPath).Returning(result), "temporal-domain");
             Reject(Sql.JsonQuery(calendar, parameterPath).Returning(result), "temporal-domain");
             Reject(Sql.JsonValue(Sql.JsonArray(field, Sql.Literal("unverified")), parameterPath).Returning(result), "temporal-domain");

@@ -79,6 +79,7 @@ def verify(directory, run=None):
                     db.execute("DROP VIEW selected")
     assert next(expected, None) is None
     verify_input_errors(directory, run)
+    verify_integer_dates(directory, run)
 
 
 def verify_input_errors(directory, run):
@@ -125,3 +126,63 @@ def verify_input_errors(directory, run):
                         raise AssertionError((label, name, doc, code, value))
                     assert calls == ["doc"], (label, name, doc, calls)
                 db.execute("DROP VIEW selected")
+
+def verify_integer_dates(directory, run):
+    empty, error = "1991-01-01", "1992-01-01"
+    values = [-2147483648, -1, 0, 99999, 100101, 691231, 700101, 240229, 240230,
+              3000229, 4000229, 20000229, 99991231, 100000101, 2147480101, 2147483647]
+    documents = [None, {}, {"v": None}, {"v": "broken"}, {"v": [2024, 229]}, {"v": "240229"},
+                 {"v": 240228.6}, *({"v": n} for n in values)]
+    paths = {"size": "$.size()", "integer": "$.v.integer()", "filtered": "$.v[*].integer()?(@ > 0)",
+             "strict": "strict $.v.integer()"}
+    if run:
+        assert run("""SELECT JSON_QUERY('[2024,229]'::jsonb,'$[*].integer()' RETURNING date
+                      WITH UNCONDITIONAL WRAPPER ERROR ON ERROR)""") == "2024-08-16"
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE temporal_items(d TEXT,e TEXT,r TEXT)")
+        calls = []
+        for name in ("doc", "empty", "error"):
+            db.create_function("temporal_" + name, 1, lambda value, n=name: calls.append(n) or value)
+        for name, path in paths.items():
+            for kind, wrapper in (("value", ""), ("plain", ""), ("without", "WITHOUT WRAPPER"),
+                                  ("conditional", "WITH CONDITIONAL WRAPPER"), ("array", "WITH UNCONDITIONAL WRAPPER")):
+                if name != "size" and kind in ("conditional", "array"):
+                    continue
+                sql = (directory / f"sqlite-integer-date-{name}-{kind}.sql").read_text()
+                db.execute("CREATE TEMP VIEW selected_date AS " + sql)
+                inputs = list(documents) if run else [{"v": 240229}, {"v": 240230}]
+                if name == "size" and kind == "value":
+                    # A six-digit result from size() can be a valid date.
+                    inputs.append([None] * 100101)
+                if run:
+                    literals = []
+                    for i, doc in enumerate(inputs):
+                        literal = "NULL" if doc is None else "'" + json.dumps(doc, separators=(",", ":")) + "'"
+                        literals.append(f"({i},{literal}::jsonb)")
+                    receiver = "JSON_VALUE" if kind == "value" else "JSON_QUERY"
+                    expected = run(f"""SELECT coalesce({receiver}(d,'{path}' RETURNING date {wrapper}
+                        DEFAULT DATE '{empty}' ON EMPTY DEFAULT DATE '{error}' ON ERROR)::text,'null')
+                        FROM (VALUES {",".join(literals)}) docs(i,d) ORDER BY i""").splitlines()
+                else:
+                    expected = ([error, error] if name == "size" else ["2024-02-29", error])
+                    if len(inputs) == 3:
+                        expected.append("2010-01-01")
+                for doc, want in zip(inputs, expected, strict=True):
+                    db.execute("DELETE FROM temporal_items")
+                    db.execute("INSERT INTO temporal_items VALUES (?,?,?)",
+                               (None if doc is None else json.dumps(doc), empty, error))
+                    calls.clear()
+                    if len(want) > 10:
+                        # A valid DATE beyond DateOnly stays a checked conversion error, including in WHERE.
+                        try:
+                            db.execute("SELECT 1 FROM selected_date WHERE v IS NOT NULL").fetchall()
+                        except sqlite3.OperationalError as exc:
+                            assert str(exc) == "integer overflow"
+                        else:
+                            raise AssertionError((kind, path, doc, want))
+                        assert calls == ["doc"]
+                    else:
+                        result, = db.execute("SELECT v FROM selected_date").fetchone()
+                        assert (result or "null") == want, (kind, path, doc, result, want)
+                        assert calls == ["doc"] + (["empty"] if want == empty else ["error"] if want == error else [])
+                db.execute("DROP VIEW selected_date")
