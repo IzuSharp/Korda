@@ -88,3 +88,53 @@ def verify_explicit_offsets(directory, run):
                 sql = sql.replace("?", "'" + path + "'")
             db.execute("CREATE TEMP VIEW utc_result(v) AS " + sql)
             assert db.execute("SELECT v FROM utc_result WHERE v IS NOT NULL").fetchone() == (None if row[0] is None else row)
+
+
+def verify_local_clocks(directory, run):
+    times = ["12:34", "12:34:56.123", "00:00:00-14:00", "23:59:59.999500+14:00",
+             "12:34:56.000001-07:00", "12:34:56Z", None, "0405", "040506.000001", "04:05 PM",
+             "4:05 am", "12:00 AM", "12:00 PM", "1:23:45.1234 PM", "235959.999500"]
+    stamps = ["1999-12-31 23:59:59.999500", "2000-01-01T00:00:00.000500+14:00",
+              "0001-01-01T00:00:00+14:00", "2024-02-29", "2024-02-29T12:34",
+              "2024-02-29T23:59:59.999500Z", None, "2024-01-02T040506.123",
+              "2024-01-02 04:05 PM", "2024-01-02T12:00 AM", "2024-01-02 1:23:45.1234 PM"]
+    cases = []
+    queries = []
+    for precision in (0, 3, 6):
+        for kind, sql_type, value, singleton in [
+            ("time", "time", times, times[3]), ("stamp", "timestamp", stamps, "1999-12-31T23:59:59.999500-07:00")]:
+            for receiver, source, paths in [
+                ("value", value, [f"$[{i}]" for i in range(len(value))] + ["$", "$.missing", "strict $.missing"]),
+                ("query", [[singleton]], ["$", "$[0]", "$[0][0]", "$.missing", "strict $.missing"])]:
+                wrapper = " WITH UNCONDITIONAL WRAPPER" if receiver == "query" else ""
+                for mode in ("fixed", "row", "bound"):
+                    for path in (["$[0]"] if mode == "fixed" else paths):
+                        name = f"local-{precision}-{kind}-{receiver}-{mode}"
+                        cases.append((name, mode, path))
+                        project = (f"JSON_{receiver}('{json.dumps(source)}'::json,'{path}' RETURNING "
+                                   f"{sql_type}({precision}){wrapper} NULL ON EMPTY NULL ON ERROR)")
+                        formatted = ("split_part(v::text,'.',1)||'.'||rpad(split_part(v::text,'.',2),6,'0')"
+                                     if kind == "time" else """to_char(v,'YYYY-MM-DD"T"HH24:MI:SS.US')""")
+                        queries.append(f"SELECT coalesce({formatted},'null') FROM (SELECT {project} AS v) r")
+    expected = None
+    for style in ("ISO, MDY", "ISO, YMD"):
+        for zone in ("UTC", "Pacific/Honolulu", "Asia/Kathmandu"):
+            observed = run(f"SET DateStyle='{style}';SET TIME ZONE '{zone}';" + ";".join(queries)).splitlines()
+            assert len(observed) == len(cases)
+            if expected is None:
+                expected = observed
+            else:
+                assert observed == expected, (style, zone)
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER,p TEXT)")
+        for (name, mode, path), value in zip(cases, expected, strict=True):
+            db.execute("DELETE FROM paths")
+            db.execute("INSERT INTO paths VALUES(1,?)", (path,))
+            sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
+            row = db.execute("SELECT * FROM (" + sql + ")", (path,) if mode == "bound" else ()).fetchone()
+            assert row == (None if value == "null" else value,), (name, path, value, row)
+            db.execute("DROP VIEW IF EXISTS local_result")
+            if mode == "bound":
+                sql = sql.replace("?", "'" + path + "'")
+            db.execute("CREATE TEMP VIEW local_result(v) AS " + sql)
+            assert db.execute("SELECT v FROM local_result WHERE v IS NOT NULL").fetchone() == (None if row[0] is None else row)

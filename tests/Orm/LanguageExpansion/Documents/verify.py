@@ -107,6 +107,7 @@ def verify_postgres(psql, directory, env=None):
     sqlite_json_stored_float.verify(directory, run)
     sqlite_json_absolute_date.verify(directory, run)
     sqlite_json_absolute_date.verify_explicit_offsets(directory, run)
+    sqlite_json_absolute_date.verify_local_clocks(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
     mysql_json_query_temporals.verify_oracle(run)
     postgres_json_value_defaults.verify(directory, run)

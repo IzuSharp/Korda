@@ -62,6 +62,23 @@ internal static class SqliteJsonLiteralResultCases
                 Save("absolute-fixed-" + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-" + policy,
                     candidate.DefaultOnError(errorDate), "fixed");
         }
+        var times = Sql.Literal(Sql.Json("""["12:34","12:34:56.123","00:00:00-14:00","23:59:59.999500+14:00","12:34:56.000001-07:00","12:34:56Z",null,"0405","040506.000001","04:05 PM","4:05 am","12:00 AM","12:00 PM","1:23:45.1234 PM","235959.999500"]"""));
+        var stamps = Sql.Literal(Sql.Json("""["1999-12-31 23:59:59.999500","2000-01-01T00:00:00.000500+14:00","0001-01-01T00:00:00+14:00","2024-02-29","2024-02-29T12:34","2024-02-29T23:59:59.999500Z",null,"2024-01-02T040506.123","2024-01-02 04:05 PM","2024-01-02T12:00 AM","2024-01-02 1:23:45.1234 PM"]"""));
+        var oneTime = Sql.Literal(Sql.Json("""[["23:59:59.999500+14:00"]]"""));
+        var oneStamp = Sql.Literal(Sql.Json("""[["1999-12-31T23:59:59.999500-07:00"]]"""));
+        foreach (var (kind, path) in new[] { ("bound", bound), ("row", col), ("fixed", Sql.Literal("$[0]")) })
+        foreach (int precision in new[] { 0, 3, 6 })
+        {
+            var time = SqlTypes.NullableTime.Precision(precision);
+            var stamp = SqlTypes.NullableTimestamp.Precision(precision);
+            Save($"local-{precision}-time-value-{kind}", Sql.JsonValue(times, path).Returning(time).NullOnEmpty().NullOnError(), kind);
+            Save($"local-{precision}-stamp-value-{kind}", Sql.JsonValue(stamps, path).Returning(stamp).NullOnEmpty().NullOnError(), kind);
+            Save($"local-{precision}-time-query-{kind}", Sql.JsonQuery(oneTime, path).Returning(time).WithUnconditionalWrapper().NullOnEmpty().NullOnError(), kind);
+            Save($"local-{precision}-stamp-query-{kind}", Sql.JsonQuery(oneStamp, path).Returning(stamp).WithUnconditionalWrapper().NullOnEmpty().NullOnError(), kind);
+        }
+        Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""["now","12:30"]""")), bound).Returning(SqlTypes.NullableTime), "temporal-domain");
+        Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""["13:15 PM"]""")), bound).Returning(SqlTypes.NullableTime), "temporal-domain");
+        Refuse(Sql.JsonQuery(Sql.Literal(Sql.Json("""["01/02/03 11:12"]""")), bound).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         var instants = Sql.Literal(Sql.Json("""["2000-01-01T00:59:59.999500+01:00","2024-03-01T01:00:00.000499+01:00","0001-01-01T14:00:00+14:00","9999-12-31T09:59:59.999999-14:00","2024-02-28T23:30:45.123-02:15","2024-02-29T12:34:56Z",null]"""));
         var wrappedInstant = Sql.Literal(Sql.Json("""[["2000-01-01T00:59:59.999500+01:00"]]"""));
         var mixedInstant = Sql.Literal(Sql.Json("""{"else":"now","v":["2024-01-01T00:00:00+03:30"]}"""));
