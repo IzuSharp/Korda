@@ -42,6 +42,34 @@ def sites():
                     yield method, result, expression, value
 
 
+def postgres_wire_sites():
+    for target, clr, sample, expected in (
+            ("DayToSecond", "TimeSpan", "1 day 02:03:04.123456", "TimeSpan.FromTicks(937841234560)"),
+            ("TupleId", "SqlTupleId", "(65537,258)", "new SqlTupleId(65537, 258)")):
+        for receiver in ("Value", "Query"):
+            for nullable in (False, True):
+                method = receiver + ("Optional" if nullable else "Required") + target
+                result = clr + ("?" if nullable else "")
+                descriptor = "SqlTypes." + ("Nullable" if nullable else "") + target
+                path = 'Sql.Value(p, SqlTypes.Text)' if nullable else 'Sql.Literal("$.v")'
+                expression = f"Sql.Json{receiver}(Sql.Value(d), {path}).Returning({descriptor}).NullOnError()"
+                yield method, result, expression, sample, expected, nullable
+
+
+def write_postgres_wire(directory):
+    methods = []
+    checks = []
+    for method, result, expression, sample, expected, nullable in postgres_wire_sites():
+        methods.append(f"    internal static {result} {method}(OrmSession s, JsonText d, string p) => Sql.Select({expression}).Single(s);")
+        document = json.dumps(json.dumps({"v": sample}, separators=(",", ":")))
+        checks.append(f'            Wire("{method}", JsonText.Parse({document}), {expected}, {str(nullable).lower()}, '
+                      f'd => OriginalWire.{method}(session, d, "$.v"), d => CompiledWire.{method}(session, d, "$.v"));')
+    for cls in ("CompiledWire", "OriginalWire"):
+        attribute = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare PostgreSQL wire types with their ordinary reader.")]' if cls == "OriginalWire" else ""
+        (directory / (cls + ".cs")).write_text(HEADER + attribute + "\ninternal static class " + cls + "\n{\n" + "\n".join(methods) + "\n}\n")
+    return "\n".join(checks)
+
+
 def write(directory):
     directory.mkdir(exist_ok=True, parents=True)
     program = (CORPUS / "DocumentPathPolicyProgram.cs.txt").read_text()
@@ -65,7 +93,8 @@ def write(directory):
     for cls, attribute in (("Compiled", ""), ("Original", '[SqlPrecompile(SqlPrecompilePolicy.Off,Reason="Compare each SQL/JSON result type with its ordinary result reader.")]')):
         (directory / (cls + ".cs")).write_text(HEADER + attribute + "\ninternal static class " + cls + "\n{\n" + "\n".join(methods) + "\n}\n")
     template = Path(__file__).with_name("TypedResultChecks.cs.txt").read_text()
-    (directory / "Checks.cs").write_text(HEADER + template.replace("        // SQL/JSON result cases", "\n".join(cases)))
+    (directory / "Checks.cs").write_text(HEADER + template.replace("        // SQL/JSON result cases", "\n".join(cases))
+                                        .replace("            // PostgreSQL interval and locator cases", write_postgres_wire(directory)))
 
 
 def verify_admitted_results(family, active, observations, modes):
@@ -157,6 +186,23 @@ def check(directory, profiles):
     digests = {family: "catalog:" + hashlib.sha256((profiles / (profile + ".json")).read_bytes()).hexdigest()
                for family, profile in PROFILES.items()}
     catalog_sources = set(digests.values())
+    pg_methods = {method for method, *_ in postgres_wire_sites()}
+    for cls in ("CompiledWire", "OriginalWire"):
+        filename = cls + ".cs"
+        lines = (sources / filename).read_text().splitlines()
+        entries = [site for site in manifest["sites"] if site["source"]["logicalPath"] == filename]
+        methods = {lines[site["source"]["startLine"] - 1].split("(OrmSession")[0].split()[-1] for site in entries}
+        if len(entries) != len(pg_methods) or methods != pg_methods:
+            raise ValueError(f"{filename} lost a PostgreSQL wire site.")
+        for site in entries:
+            if cls == "OriginalWire":
+                if site["classification"] != "RuntimeExplicit" or site["templates"]:
+                    raise ValueError("A PostgreSQL ordinary wire control was rewritten.")
+            else:
+                pg = [c for c in site["candidates"] if c["provenance"] == digests["PostgreSql"]]
+                templates = {t["profileIdentity"] for t in site["templates"]}
+                if len(pg) != 1 or pg[0]["rejectionReason"] or pg[0]["profileIdentity"] not in templates:
+                    raise ValueError("A PostgreSQL RETURNING wire site lost its matching template.")
     for name, site in compiled.items():
         if {c["provenance"] for c in site["candidates"]} != (catalog_sources if site["candidates"] else set()):
             raise ValueError(f"{name} was analyzed against different installed profile catalogs.")
@@ -166,6 +212,10 @@ def check(directory, profiles):
     for family, digest in digests.items():
         lines = (directory / (family + ".log")).read_text().splitlines()
         modes = ("native", "replay") if family == "Sqlite" else ("native",)
+        if family == "PostgreSql":
+            completed = [line.split("\t")[1] for line in lines if line.startswith("pg-wire\t")]
+            if len(completed) != len(pg_methods) or set(completed) != pg_methods:
+                raise ValueError("The installed PostgreSQL wire consumer did not check all declared sites.")
         physical = {}
         dispatches = {}
         for line in lines:
