@@ -64,7 +64,9 @@ internal static class SqliteJsonLiteralInput
         }
     }
 
-    internal static bool PortableScalar(JsonElement item) => item.ValueKind switch
+    internal static bool PortableDocument(SqlNode document) => Proves(document, [], true, PortableScalar);
+
+    private static bool PortableScalar(JsonElement item) => item.ValueKind switch
     {
         JsonValueKind.Number => Number(item),
         JsonValueKind.String => !item.GetString()!.Contains('\0'),
