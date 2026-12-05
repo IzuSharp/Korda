@@ -9,7 +9,9 @@ internal static class ParameterConstraintValidator
     {
         if (occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.MySqlJsonTemporalMember)
         {
-            if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || (member.Name is null) != member.PathSlot.HasValue ||
+            if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || !member.HasSingleSelector ||
+                member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath,
+                    allowNullCharacter: occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember) ||
                 !SqliteJsonFrozenTemporal.Supports(result) ||
                 occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember && (!member.IsQuery || result.Id.Value == "timestamptz") ||
                 occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
