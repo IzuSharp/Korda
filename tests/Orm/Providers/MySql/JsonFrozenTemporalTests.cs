@@ -75,6 +75,37 @@ internal static class JsonFrozenTemporalTests
             if (plan.Bind(parameters).Single(session) != expected)
                 throw new InvalidDataException($"The fixed selector {path} changed its selected date or error branch.");
         }
+        foreach (bool capturedPath in new[] { false, true })
+        {
+            var path = capturedPath ? Sql.Value(selector) : Sql.Literal("$.v");
+            var time = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableTime);
+            var timestamp = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableTimestamp.Precision(3));
+            var timePlan = SqlRenderer.Render(Sql.Select(time), profile);
+            var timestampPlan = SqlRenderer.Render(Sql.Select(timestamp), profile);
+            var clock = new TimeOnly(12, 13, 14);
+            foreach (var (text, micros) in new[] { ("12:13:14", 0), ("12:13:14.1", 100000),
+                ("12:13:14.01", 10000), ("12:13:14.12345", 123450) })
+            {
+                if (timePlan.Bind(Parameters(text)).Single(session) != clock.Add(TimeSpan.FromMicroseconds(micros)))
+                    throw new InvalidDataException($"The JSON clock {text} lost fractional precision.");
+            }
+            foreach (var (text, expected) in new (string, DateTime?)[]
+            {
+                ("2024-02-29", new(2024, 2, 29)), ("2023-02-29", null),
+                ("1999-12-31T23:59:59.9995", new(1999, 12, 31, 23, 59, 59, 999)),
+                ("2000-01-01 00:00:00.0005", new(2000, 1, 1, 0, 0, 0, 1))
+            })
+            {
+                if (timestampPlan.Bind(Parameters(text)).Single(session) != expected)
+                    throw new InvalidDataException($"The JSON timestamp {text} changed its calendar or PostgreSQL rounding.");
+            }
+
+            ParameterValues Parameters(string text)
+            {
+                var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("{\"v\":\"" + text + "\"}"));
+                return capturedPath ? values.With(selector, "$.v") : values;
+            }
+        }
         var fractional = Sql.JsonQuery(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp.Precision(3));
         var rounded = SqlRenderer.Render(Sql.Select(fractional), profile);
         var midnight = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29 23:59:59.999500"}"""));

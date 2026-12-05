@@ -66,7 +66,8 @@ internal static class SqliteJsonFrozenTemporal
             if (constraint.IsQuery && SqlJsonTemporalContext.Missing(text, kind, true) is null &&
                 SqlJsonTemporalContext.Missing(text, kind, false) == "temporal-transaction-start") return;
         }
-        else if (CanonicalShape(text, kind)) return;
+        else if (CanonicalShape(text, kind) ||
+            mysql && kind == "timestamp" && CanonicalShape(text, "date")) return;
         if (SqlJsonTemporalContext.Missing(text, kind, constraint.IsQuery) is { } reason)
             throw new KordaOrmException("KORM-DIALECT-001", ProviderPrefix(mysql) + reason,
                 "The selected temporal value requires PostgreSQL context unavailable on this connection.");
