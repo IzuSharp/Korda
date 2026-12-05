@@ -21,7 +21,8 @@ internal static class FixedCteEmitter
         // Keep the reservation at the first of the two adjacent, pure declarations.
         // A surrounding expression may observe an identity before evaluating the terminal.
         // On a profile miss replay the actual projections, filters and materialization directives.
-        string source = $"() => {{ {Inline(proof.Definition)} {Inline(proof.Reference)} return {proof.With.Syntax}; }}";
+        var model = proof.With.SemanticModel!;
+        string source = $"() => {{ {Inline(proof.Definition, model)} {Inline(proof.Reference, model)} return {proof.With.Syntax}; }}";
         string helpers = $$"""
             internal readonly struct Args({{capture}} ids, global::System.Func<global::Korda.Orm.Query<int>> source)
             {
@@ -33,6 +34,15 @@ internal static class FixedCteEmitter
     }
 
     // The removed statements keep their original line breaks at the declaration sites.
-    private static string Inline(LocalDeclarationStatementSyntax statement) =>
-        statement.ReplaceTrivia(statement.DescendantTrivia(), (_, _) => default).NormalizeWhitespace("", " ").ToString();
+    private static string Inline(LocalDeclarationStatementSyntax statement, SemanticModel model)
+    {
+        // Raw, verbatim and constant interpolated strings may contain physical line breaks
+        // even when their evaluated identifier is a single line. Do not duplicate those breaks.
+        var strings = statement.DescendantNodes().OfType<ExpressionSyntax>()
+            .Where(expression => expression.IsKind(SyntaxKind.StringLiteralExpression) || expression is InterpolatedStringExpressionSyntax);
+        var compact = statement.ReplaceNodes(strings, (original, updated) =>
+            model.GetConstantValue(original) is { Value: string value }
+                ? SyntaxFactory.LiteralExpression(SyntaxKind.StringLiteralExpression, SyntaxFactory.Literal(value)) : updated);
+        return compact.ReplaceTrivia(compact.DescendantTrivia(), (_, _) => default).NormalizeWhitespace("", " ").ToString();
+    }
 }

@@ -70,9 +70,9 @@ internal static class RewriteVerifier
                 {
                     if (statement.SyntaxTree != tree || !site.Region.Contains(statement.Span) || statement.ContainsDirectives)
                         throw Invalid("Stale CTE declaration.");
-                    string breaks = new(statement.ToString().Where(c => c is '\r' or '\n').ToArray());
+                    string breaks = new(statement.ToString().Where(SyntaxFacts.IsNewLine).ToArray());
                     var updated = replacement.WithLeadingTrivia(statement.GetLeadingTrivia())
-                        .WithTrailingTrivia(SyntaxFactory.ParseTrailingTrivia(breaks).AddRange(statement.GetTrailingTrivia()));
+                        .WithTrailingTrivia(SyntaxFactory.ParseLeadingTrivia(breaks).AddRange(statement.GetTrailingTrivia()));
                     if (!replacements.TryAdd(statement, updated)) throw Invalid("Overlapping CTE declaration.");
                 }
                 foreach (var ancestor in site.Original.AncestorsAndSelf().OfType<ExpressionSyntax>())
