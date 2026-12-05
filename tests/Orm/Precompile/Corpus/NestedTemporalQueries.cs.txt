@@ -4,6 +4,38 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static DateOnly? StaticDateValue(OrmSession s, System.Func<string> path) => Sql.Select(
+        Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":["2024-02-29",null]}""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(s);
+
+    internal static DateOnly? StaticDateQuery(OrmSession s, System.Func<string> path) => Sql.Select(
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""[["2024-02-29"]]""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(s);
+
+    internal static TimeOnly? StaticTimeValue(OrmSession s, System.Func<string> path) => Sql.Select(
+        Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":["12:13:14.123500",null]}""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTime.Precision(3)).NullOnEmpty().NullOnError()).Single(s);
+
+    internal static TimeOnly? StaticTimeQuery(OrmSession s, System.Func<string> path) => Sql.Select(
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""[["12:13:14.123500"]]""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTime.Precision(3)).NullOnEmpty().NullOnError()).Single(s);
+
+    internal static DateTime? StaticTimestampValue(OrmSession s, System.Func<string> path) => Sql.Select(
+        Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":["1999-12-31T23:59:59.999500",null]}""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnEmpty().NullOnError()).Single(s);
+
+    internal static DateTime? StaticTimestampQuery(OrmSession s, System.Func<string> path) => Sql.Select(
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""[["1999-12-31T23:59:59.999500"]]""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnEmpty().NullOnError()).Single(s);
+
+    internal static DateTimeOffset? StaticTimestampTzValue(OrmSession s, System.Func<string> path) => Sql.Select(
+        Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":["2024-02-29T23:59:59.999500Z",null]}""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().NullOnError()).Single(s);
+
+    internal static DateTimeOffset? StaticTimestampTzQuery(OrmSession s, System.Func<string> path) => Sql.Select(
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""[["2024-02-29T23:59:59.999500Z"]]""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().NullOnError()).Single(s);
+
     internal static DateTime? LastTimestamp(OrmSession session, DateTime? stamp) => Sql.Select(
         Sql.JsonValue(Sql.JsonObject(
             Sql.JsonEntry(Sql.Literal("v.key"), Sql.JsonArray(Sql.Literal("other"), Sql.Value(stamp, SqlTypes.NullableTimestamp))),

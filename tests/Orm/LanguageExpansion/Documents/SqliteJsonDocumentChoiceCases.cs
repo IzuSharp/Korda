@@ -4,6 +4,7 @@ internal static class SqliteJsonDocumentChoiceCases
 {
     internal static void Run(string directory)
     {
+        SqliteJsonLiteralResultCases.Run(directory);
         var profile = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite);
         var table = Table.Define(Sql.Name("choice_docs"));
         var left = Watch("choice_a", table.Column("a", Sql.NullableJsonType));

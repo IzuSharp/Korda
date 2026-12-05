@@ -1,0 +1,58 @@
+using Korda.Orm;
+
+internal static class SqliteJsonLiteralResultCases
+{
+    internal static void Run(string directory)
+    {
+        var profile = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite);
+        var bound = Sql.Value(Sql.Param("path", SqlTypes.Text));
+        var col = Table.Define(Sql.Name("paths")).Column("p", SqlTypes.Text);
+        var numbers = Sql.Literal(Sql.Json("""{"\u006e":[1.0000000596046447753906250000000000001,9.75527957177886534878744040434e23,1e309,-0.0,null],"v.dot":[3.25]}"""));
+        foreach (var (kind, path) in new[] { ("bound", bound), ("row", col), ("fixed", Sql.Literal("$.n[1]")) })
+        {
+            var value = Sql.JsonValue(numbers, path);
+            Save("number-single-" + kind, value.Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))
+                .DefaultOnError(Sql.Literal((float?)-17, SqlTypes.NullableFloat32)), kind);
+            Save("number-double-" + kind, value.Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
+                .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64)), kind);
+        }
+        foreach (var (type, spelling) in new[] { ("date", "2024-02-29"), ("time", "23:59:59.999500"),
+            ("timestamp", "1999-12-31T23:59:59.999500"), ("utc", "2024-02-29T23:59:59.999500Z") })
+        foreach (var receiver in new[] { "value", "query" })
+        {
+            var source = Sql.Literal(Sql.Json(receiver == "value" ? "{\"v\":[\"" + spelling + "\",null]}" : "[[\"" + spelling + "\"]]"));
+            foreach (var (kind, path) in new[] { ("bound", bound), ("row", col), ("fixed", Sql.Literal(receiver == "value" ? "$.v[0]" : "$[0]")) })
+            {
+                var selected = receiver == "value" ? Sql.JsonValue(source, path) : Sql.JsonQuery(source, path);
+                string name = type + "-" + receiver + "-" + kind;
+                if (type == "date") Save(name, selected.Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError(), kind);
+                else if (type == "time") Save(name, selected.Returning(SqlTypes.NullableTime.Precision(3)).NullOnEmpty().NullOnError(), kind);
+                else if (type == "timestamp") Save(name, selected.Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnEmpty().NullOnError(), kind);
+                else Save(name, selected.Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().NullOnError(), kind);
+            }
+        }
+
+        foreach (var raw in new[] { """{"n":"NaN"}""", """{"n":1,"n":2}""", """{"n":1,"\u006e":2}""", """{"\u0000":1,"n":2}""", """{"n":1e131072}""" })
+            Refuse(Sql.JsonValue(Sql.Literal(Sql.Json(raw)), bound).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""["2024-02-30"]""")), bound).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Refuse(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"2024-02-29"}""")), bound).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Refuse(Sql.JsonValue(Sql.Value(Sql.Json("""["2024-02-29"]""")), bound).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Refuse(Sql.JsonValue(numbers, Sql.Literal("$.n[0].string()")).Returning(SqlTypes.NullableFloat64), "floating-domain");
+
+        void Save<T>(string name, Field<T> field, string kind)
+        {
+            var slots = new List<ParameterNode>();
+            var sql = new TestWriter(profile, slots.Add).Render(field.Node);
+            if (slots.Count != (kind == "bound" ? 1 : 0))
+                throw new InvalidOperationException("Unexpected static document parameter: " + name);
+            File.WriteAllText(Path.Combine(directory, "sqlite-literal-" + name + ".sql"), "SELECT " + sql + " FROM paths ORDER BY id");
+        }
+
+        void Refuse<T>(Field<T> field, string reason)
+        {
+            try { new TestWriter(profile, _ => throw new InvalidOperationException("A rejected literal document visited its path.")).Render(field.Node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "document.sqlite.json-path." + reason) { return; }
+            throw new InvalidOperationException("Expected a literal document " + reason + " rejection.");
+        }
+    }
+}

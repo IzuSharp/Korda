@@ -52,10 +52,41 @@ internal static partial class ArrayQueryCases
             throw new InvalidDataException("Missing integral CASE and COALESCE result plan: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
     }
 
+    private static void VerifySqliteLiteralDocuments(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var text = SourceText.From("""
+            #nullable enable
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            class LiteralDomains {
+                static double? Number(OrmSession s, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("[1.25]")),
+                    Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableFloat64)).Single(s);
+                static System.DateOnly? Date(OrmSession s, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("[\"2024-02-29\"]"),Sql.JsonType),
+                    Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableDate)).Single(s);
+                static double? Dynamic(OrmSession s, string raw, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json(raw)),
+                    Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableFloat64)).Single(s);
+                static double? Malformed(OrmSession s, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("[")),
+                    Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableFloat64)).Single(s);
+            }
+            """, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("LiteralDomains.cs"));
+        var compilation = basis.AddSyntaxTrees(tree);
+        var sqlite = profiles.Where(p => p.Profile.Family == DatabaseFamily.Sqlite).ToImmutableArray();
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, sqlite, catalog.Bindings, catalog.Matches, default);
+        if (sqlite.IsEmpty || sites.Length != 4 || sites.Take(2).Any(s => s.Plan is not { } plan ||
+            sqlite.Any(profile => !plan.Variants.Single().Templates.ContainsKey(profile.Name)) ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(compilation, plan, out _, out _)) ||
+            sites[2].Diagnostic?.Code != "ORMPC004" || sites[3].Diagnostic?.Code != "ORMPC008")
+            throw new InvalidDataException("Unexpected literal document sources: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
+    }
+
     internal static void VerifyDocumentOutcomeModels(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyMySqlJsonChoices(basis, profiles);
         VerifySqliteIntegralChoices(basis, profiles);
+        VerifySqliteLiteralDocuments(basis, profiles);
         var cases = new Dictionary<ArrayCase, string[]>();
         void Returning<T>(string kind, string source, Field<T> field, string descriptor, SqlType<T> type)
         {

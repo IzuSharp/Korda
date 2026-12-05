@@ -12,6 +12,17 @@ internal static class SqliteFloatingReturnConsumer
             if (Bits(expected) != Bits(compiled) || Bits(expected) != Bits(ordinary))
                 throw new InvalidDataException($"Expected SQLite floating result bits {Bits(expected)}, got {Bits(compiled)} / {Bits(ordinary)}.");
         }
+        foreach (var (path, single, wide) in new (string,float?,double?)[] {
+            ("$.n[0]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
+            ("$.n[1]", (float)9.755279571778865e23, BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            ("$.n[2]", -17, -17), ("$.n[3]", 0, 0), ("$.n[4]", null, null), ("$.absent", 19, 19), ("strict $.absent", -17, -17) })
+        {
+            int calls = 0;
+            string Path() { calls++; return path; }
+            Equal(single, SqliteFloatingReturnQueries.LiteralSingle(session, Path), OrdinarySqliteFloatingReturnQueries.LiteralSingle(session, Path));
+            Equal(wide, SqliteFloatingReturnQueries.LiteralDouble(session, Path), OrdinarySqliteFloatingReturnQueries.LiteralDouble(session, Path));
+            if (calls != 4) throw new InvalidDataException("A literal numeric document changed path capture count.");
+        }
         var decimalInput = Sql.Json("""{"n":9.75527957177886534878744040434e23}""");
         Equal(BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd),
             SqliteFloatingReturnQueries.StoredDouble(session, decimalInput, "$.n"),
