@@ -92,7 +92,9 @@ var captured = SqlRenderer.RenderAndBind(Sql.Select(Sql.Value("a'\\\0b", SqlType
 Check(captured.Template.Sql == "SELECT @p0 AS `s`", "captured text");
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")), profile));
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("pg", AdvancedTypeCatalog.Jsonb)).From(u), profile));
-Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
+var castError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
+Check(castError.Operation == "mysql.cast" && castError.Profile == profile && castError.ExpressionPath == "Cast.Type" &&
+    castError.Message == "Feature 'CAST(boolean)' is not supported by profile 'MySql'.", castError.Message);
 
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u), profile));
 var clockError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));

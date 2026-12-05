@@ -69,6 +69,9 @@ foreach (var (minimum, maximum) in new[] { (new Version(11, 8), new Version(11, 
 }
 var patchInterval = profile with { MinimumVersion = new Version(11, 8), MaximumExclusive = new Version(11, 8, 1) };
 Check(SqlRenderer.Render(projection, patchInterval).Sql == SqlRenderer.Render(projection, profile).Sql, "nonempty patch interval");
+var castError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
+Check(castError.Operation == "mariadb.cast" && castError.Profile == profile && castError.ExpressionPath == "Cast.Type" &&
+    castError.Message == "Feature 'CAST(boolean)' is not supported by profile 'MariaDb'.", castError.Message);
 var clockError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
 Check(clockError.Operation == "mariadb.type" && clockError.Profile == profile && clockError.ExpressionPath == "Parameter.Type" &&
     clockError.Message == "Feature 'timetz' is not supported by profile 'MariaDb'.", clockError.Message);
