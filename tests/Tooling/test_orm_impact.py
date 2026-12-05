@@ -650,6 +650,15 @@ class OrmImpactTests(unittest.TestCase):
             (["src/Orm/Rendering/Expansion/Scalar/PortableTextWriter.cs"], {"scalar"}),
             (["src/Orm/Rendering/Expansion/Documents/MySqlJsonValueWriter.cs"], {"documents", "documents.mysql"}),
             (["src/Orm/Rendering/Expansion/Documents/MySqlJsonScalarOutcomeWriter.cs"], {"documents", "documents.mysql"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonPathDefaults.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonScalarScope.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonMemberChain.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonMemberWriter.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonSubscriptWriter.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonObjectWildcard.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/SqlJsonSubscripts.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/SingleTargetJsonPath.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MariaJsonColumnMembers.cs"], {"documents", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/MySqlJsonTemporal.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/MySqlJsonOutcome.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/MariaJsonTemporalWriter.cs"], {"documents", "documents.mariadb"}),
@@ -715,6 +724,10 @@ class OrmImpactTests(unittest.TestCase):
         self.assertEqual(p["resources"]["orm.batch.contracts.native"], sorted(NATIVE))
         p = self.plan("tests/Orm/Batch/RecordingBatchConnection.cs")
         self.assertEqual(actions(p), {"orm.batch.contracts.native", "orm.multiresult.contracts.native"})
+        self.assertFalse(p["module_packages"] or p["packages"])
+        p = self.plan("tests/Orm/RawSql/Generator/External/ProducerA/ProducerA.cs")
+        self.assertEqual(actions(p), {"orm.rawsql.sqlite.native"})
+        self.profile(p, "sqlite")
         self.assertFalse(p["module_packages"] or p["packages"])
         for filename in ("NetworkChecks.cs", "WireCases.cs"):
             p = self.plan(f"tests/Orm/RawSql/Native/MySqlFamily/{filename}")

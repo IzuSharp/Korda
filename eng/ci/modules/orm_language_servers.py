@@ -169,6 +169,12 @@ _SOURCES = {
     _RENDER + "Documents/DocumentAggregateWriter.cs": (*_DOCUMENTS, _PG_DOC),
     _RENDER + "Documents/MySqlJsonPacket.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlDocumentPathWriter.cs": _DOCUMENTS,
+    **{_RENDER + "Documents/" + file: _DOCUMENTS for file in (
+        "MySqlJsonPathDefaults.cs", "MySqlJsonScalarScope.cs", "MySqlJsonMemberChain.cs",
+        "MySqlJsonMemberWriter.cs", "MySqlJsonSubscriptWriter.cs", "MySqlJsonObjectWildcard.cs",
+        "SqlJsonSubscripts.cs", "SingleTargetJsonPath.cs",
+    )},
+    _RENDER + "Documents/MariaJsonColumnMembers.cs": ("documents.mariadb",),
     _RENDER + "Documents/MySqlJsonValueWriter.cs": ("documents.mysql",),
     _RENDER + "Documents/MySqlJsonScalarOutcomeWriter.cs": ("documents.mysql",),
     _RENDER + "Documents/MySqlJsonTemporal.cs": _DOCUMENTS,
