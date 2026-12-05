@@ -74,13 +74,13 @@ def main():
         shutil.copyfile(task, private_task)
         fixture(app, private / "Korda.Orm.Compiler.dll", private_task)
 
-        def build(expected=0):
+        def build(expected=0, code="ORMPC001"):
             invocation = uuid.uuid4().hex
             result = run("dotnet", "build", str(app / "Consumer.csproj"), "-c", "Release", "-m:1",
                          "-p:_KordaOrmInvocationId=" + invocation, expected=expected)
             path = app / "obj/Release/net11.0/KordaOrm/requests" / invocation / "request.json"
             if expected:
-                if path.exists() or "ORMPC001" not in result:
+                if path.exists() or code not in result:
                     raise RuntimeError(result)
                 return None
             return json.loads(path.read_text())
@@ -102,6 +102,17 @@ def main():
         reference, = [r for r in first["references"] if r["assemblyIdentity"] == implementation["assemblyIdentity"]]
         assert reference["file"]["sha256"] != reference["implementation"]["sha256"]
         assert reference["implementation"]["sha256"] == implementation["hostImplementation"]["sha256"]
+        assert first["output"]["inputHash"] == build()["output"]["inputHash"]
+        project_file = app / "Consumer.csproj"
+        initial_project = project_file.read_bytes()
+        mapped = ET.parse(project_file)
+        other = app / "Other.cs"
+        other.write_text("class Other {}")
+        ET.SubElement(mapped.find("ItemGroup"), "Compile", Update=other.name, Link="Sources/linked.cs")
+        mapped.write(project_file, encoding="unicode")
+        build(expected=1, code="ORMPC023")
+        other.unlink()
+        project_file.write_bytes(initial_project)
         assert first["output"]["inputHash"] == build()["output"]["inputHash"]
         (app / "Notes.txt").write_text("v2")
         assert build()["output"]["inputHash"] != first["output"]["inputHash"]

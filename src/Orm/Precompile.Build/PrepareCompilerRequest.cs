@@ -86,8 +86,7 @@ public sealed class PrepareCompilerRequest : Microsoft.Build.Utilities.Task
             encoding = Encoding.GetEncoding(int.Parse(page, System.Globalization.CultureInfo.InvariantCulture)).WebName;
         }
         var sourceInputs = Sources.Select(item => new SourceInput(files.Item(item), encoding, RequestFiles.Metadata(item))).ToImmutableArray();
-        if (sourceInputs.GroupBy(s => s.File.LogicalPath, StringComparer.Ordinal).Any(g => g.Count() > 1))
-            throw new InvalidDataException("Duplicate logical source path.");
+        ProtocolInputs.VerifySourceProvenance(sourceInputs);
         var additional = ProviderCatalogInputs.Capture(files, AdditionalFiles, ProviderCatalogs);
         var schemas = OriginalSchemas.Select(item =>
         {

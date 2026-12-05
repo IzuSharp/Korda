@@ -47,7 +47,7 @@ catch (Exception error)
     if (trusted is not null)
     {
         var outcome = exit == 130 ? CompilerOutcome.Cancelled : CompilerOutcome.Failed;
-        if (code is "ORMPC006" or "ORMPC007") { outcome = CompilerOutcome.Rejected; exit = 1; }
+        if (code is "ORMPC006" or "ORMPC007" or "ORMPC023") { outcome = CompilerOutcome.Rejected; exit = 1; }
         try { CompilerProtocol.WriteResult(resultPath, CompilerHost.Empty(trusted, outcome, diagnostics: [diagnostic])); }
         catch (Exception io) when (io is IOException or UnauthorizedAccessException) { return 2; }
     }
