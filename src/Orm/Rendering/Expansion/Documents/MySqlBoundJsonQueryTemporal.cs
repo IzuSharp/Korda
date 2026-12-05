@@ -37,14 +37,16 @@ internal static class MySqlBoundJsonQueryTemporal
         var literalPath = (path as LiteralNode)?.Value as TypedLiteral.TextValue;
         var chain = literalPath is not null ? MySqlJsonMemberChain.Parse(literalPath.Value, includeSimplePaths: true) : null;
         var pathParameter = path as ParameterNode;
+        bool unwrapped = query && node.Wrapper is JsonWrapper.Default or JsonWrapper.Without;
         JsonTemporalMemberConstraint member;
         if (chain is { Strict: false, Steps: [MySqlJsonMemberChain.Member single] })
             member = new(single.Selection.Name, type, query);
-        else if (chain is not null && literalPath is not null && SqliteMemberIndexPath.Accepts(literalPath.Value, allowNullCharacter: false))
+        else if (chain is not null && literalPath is not null && SqliteMemberIndexPath.Accepts(literalPath.Value, allowNullCharacter: false, allowArrayWildcard: unwrapped))
             member = new(null, type, query) { LiteralPath = literalPath.Value };
         else if (pathParameter is { ConversionId: null, Constraint: ParameterValueConstraint.None })
             member = new(null, type, query) { PathSlot = pathParameter.Slot };
         else return false;
+        if (unwrapped) member = member with { UnwrappedQuery = true };
 
         bool calendar = type.Id.Value == "date";
         string availability = utc.HasValue ? "json-path.frozen-utc" : query ? "json-query.frozen-temporal" : "json-value.frozen-date";

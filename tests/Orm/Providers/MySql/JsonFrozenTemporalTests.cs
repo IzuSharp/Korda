@@ -56,6 +56,38 @@ internal static class JsonFrozenTemporalTests
             }
             catch (MySqlException ex) when (ex.SqlState == "22003") { }
         }
+        foreach (bool captured in new[] { false, true })
+        {
+            var path = captured ? Sql.Value(selector) : Sql.Literal("$.values[*]");
+            var query = Sql.JsonQuery(document, path);
+            foreach (var expression in new[] { query, query.WithoutWrapper() })
+            {
+                var field = expression.Returning(SqlTypes.NullableDate)
+                    .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+                var template = SqlRenderer.Render(Sql.Select(field), profile);
+                ParameterValues Bind(string json)
+                {
+                    var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json(json));
+                    return captured ? values.With(selector, "$.values[*]") : values;
+                }
+                foreach (var (json, expected) in new (string, DateOnly?)[]
+                {
+                    ("""{"values":[]}""", empty),
+                    ("""{"values":["2024-02-29"],"other":"now"}""", leap),
+                    ("""{"values":["now","2024-02-29"]}""", error),
+                    ("""{"values":["2024-02-29","now"]}""", error)
+                })
+                    if (template.Bind(Bind(json)).Single(session) != expected)
+                        throw new InvalidDataException("The unwrapped temporal wildcard changed its cardinality outcome.");
+                try
+                {
+                    template.Bind(Bind("""{"values":["now"]}"""));
+                    throw new InvalidDataException("A single relative date requires transaction-start context.");
+                }
+                catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
+                    ex.Operation == "document.mysql-family.json-path.temporal-transaction-start") { }
+            }
+        }
         foreach (var (text, path, expected) in new (string, string, DateOnly?)[]
         {
             ("""[{"v":"now"}]""", "strict $.v", error),
