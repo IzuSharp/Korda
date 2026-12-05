@@ -11,7 +11,7 @@ internal static class PostgresJsonPathDefaults
         if ((!query && !scalar) || !(RequiresOuterScope(node.OnEmpty.DefaultValue) || RequiresOuterScope(node.OnError.DefaultValue)))
             return false;
         if (node.Arguments is not [var document, var path] ||
-            !SqlSemanticBuilder.Effects(document).CanDuplicate || !SqlSemanticBuilder.Effects(path).CanDuplicate)
+            !CanProbeDocument(document) || !SqlSemanticBuilder.Effects(path).CanDuplicate)
             return false;
 
         bool enumLabel = SqlTypeInspection.PostgresEnumResultName(node.ResultType) is not null;
@@ -98,6 +98,17 @@ internal static class PostgresJsonPathDefaults
             }
             else writer.Write("NULL");
         }
+    }
+
+    private static bool CanProbeDocument(SqlNode document)
+    {
+        if (SqlSemanticBuilder.Effects(document).CanDuplicate) return true;
+        // A plain constructor visits these inputs once in the OFFSET 0 input query.
+        // A literal object key also rules out a per-row null-key exception.
+        return document is JsonConstructionNode { Returning: null } constructor &&
+            constructor.Operation is FunctionId.JsonObject or FunctionId.JsonbObject or FunctionId.JsonArray or FunctionId.JsonbArray &&
+            constructor.Members.All(member => member.Key is LiteralNode { Value: TypedLiteral.TextValue } &&
+                CanProbeDocument(member.Value)) && constructor.Arguments.All(CanProbeDocument);
     }
 
     private static string? ProbeDefault(SqlTypeDescriptor type)
