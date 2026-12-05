@@ -84,8 +84,9 @@ internal static class MySqlJsonConstructedResult
         ParameterNode selector, SqlTypeDescriptor target, bool query, ISqlWriter writer)
     {
         string? store = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(target) ?? target);
+        bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
         if (store is null ||
-            document.Returning is not null || node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without) ||
+            document.Returning is not null || !wrapped && node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without) ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
         // For QUERY, serializing an entire object can make its key part of PostgreSQL date input.
@@ -122,6 +123,7 @@ internal static class MySqlJsonConstructedResult
             "JSON_UNQUOTE(JSON_EXTRACT(JSON_ARRAY(CAST(" + sample + " AS " + sourceStore + ")),'$[0]'))";
         // Walk the two possible shapes independently so the recursive CTE never has to
         // see the outer row. MariaDB cannot correlate through that derived table.
+        bool countSizeItems = wrapped && !MySqlJsonTemporal.IsTime(store);
         writer.Write("(CASE WHEN " + source + " IS NULL THEN ");
         WriteSelected(false);
         writer.Write(" ELSE ");
@@ -133,6 +135,10 @@ internal static class MySqlJsonConstructedResult
         {
             writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
             MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, present, store, writer);
+            // A singleton constructor can yield repetitions of only one item. Of these
+            // sequences, PostgreSQL accepts three size() results of 1 as January 1, 2001.
+            if (countSizeItems)
+                writer.Write(" WHEN " + present + "=3 AND " + alias + ".unit_items=3 THEN '2001-01-01'");
             if (!query && !hasValue)
                 writer.Write(" WHEN " + present + "=1 AND (JSON_TYPE(" + value + ")='NULL' OR " + value + " IS NULL) THEN NULL");
             if (hasValue && converted is not null)
@@ -161,7 +167,7 @@ internal static class MySqlJsonConstructedResult
                 }
                 writer.Write(hasValue ? sample : "NULL");
                 writer.Write(")");
-            });
+            }, countUnitItems: countSizeItems);
             writer.Write(" AS " + alias + ")");
         }
     }
