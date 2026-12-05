@@ -77,12 +77,36 @@ internal static partial class Program
             VerifyScalarTarget(Fraction(SqlTypes.NullableOffsetTime), "\"12:23:34.123456+01:02:03\"",
                 new SqlOffsetTime(clock.Ticks * 100, 3723), "\"invalid clock\"", new SqlOffsetTime(86_400_000_000_000, -3599));
         }
+        var duration = TimeSpan.FromDays(1) + TimeSpan.FromMicroseconds(7_384_123_456);
+        VerifyScalarTarget(SqlTypes.NullableDayToSecond, "\"1 day 02:03:04.123456\"", duration,
+            "\"not an interval\"", TimeSpan.FromMicroseconds(-1));
+        VerifyScalarTarget(SqlTypes.NullableTupleId, "\"(65537,258)\"", new SqlTupleId(65537, 258),
+            "\"not a tid\"", new SqlTupleId(0, 1));
+        var wireDocument = Sql.Value(Sql.Json("""{"elapsed":"-00:00:01.123456","tid":"(65537,258)","calendar":"1 month"}"""));
+        foreach (var receiver in new[] { Sql.JsonValue(wireDocument, "$.elapsed"), Sql.JsonQuery(wireDocument, "$.elapsed") })
+        {
+            var precision = SqlTypes.Define(SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 3) },
+                SqlTypes.NullableDayToSecond);
+            Check(Sql.Select(receiver.Returning(precision)).Single(session) == TimeSpan.FromMilliseconds(-1123));
+        }
+        Check(Sql.Select(Sql.JsonQuery(wireDocument, "$.tid").Returning(SqlTypes.TupleId)).Single(session) == new SqlTupleId(65537, 258));
+        foreach (var receiver in new[] { Sql.JsonValue(wireDocument, "$.calendar"), Sql.JsonQuery(wireDocument, "$.calendar") })
+        {
+            try
+            {
+                Sql.Select(receiver.Returning(SqlTypes.NullableDayToSecond).NullOnError()).Single(session);
+                throw new InvalidDataException("A SQL interval with calendar months was read as a TimeSpan.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
+        }
         var selectedDate = Sql.Value(Sql.Json("""{"good":"2024-02-29","bad":"2023-02-29"}"""));
         Field<DateOnly?> QueryDate(string path) => Sql.JsonQuery(selectedDate, path).Returning(SqlTypes.NullableDate);
         Check(Sql.Select(QueryDate("$.good")).Single(session) == new DateOnly(2024, 2, 29));
         Check(Sql.Select(QueryDate("$.bad").DefaultOnError(Sql.Value((DateOnly?)new DateOnly(2000, 1, 1))))
             .Single(session) == new DateOnly(2000, 1, 1));
         Check(Sql.Select(QueryDate("$.absent")).Single(session) is null);
+        RequiredDefault(SqlTypes.TupleId, new SqlTupleId(0, 1), new SqlTupleId(42, 3));
+        RequiredDefault(SqlTypes.DayToSecond, TimeSpan.FromMicroseconds(1), TimeSpan.FromDays(-2));
         RequiredDefault(SqlTypes.Boolean, true, false);
         RequiredDefault(SqlTypes.Int32, int.MinValue, 0);
         RequiredDefault(SqlTypes.Float32, -1.25f, 0f);

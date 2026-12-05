@@ -29,6 +29,12 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(SqlTypes.NullableText).WithUnconditionalWrapper().NullOnEmpty().NullOnError())),
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(SqlTypes.NullableText).DefaultOnEmpty(Sql.Value(RuntimeKey, SqlTypes.NullableText)).DefaultOnError(Sql.Value(RuntimeKey, SqlTypes.NullableText))))
         ], [], "CapturedQueryDocument", ", JsonText? OptionalDocument, string RuntimeKey");
+        VerifyCases(basis, profiles, [
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(SqlTypes.NullableDayToSecond).NullOnError())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(SqlTypes.DayToSecond))),
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(SqlTypes.NullableTupleId).NullOnError())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(SqlTypes.TupleId)))
+        ], [], "PostgresJsonWireTypes", ", JsonText? OptionalDocument, string RuntimePath");
         const string methods = """
             #nullable enable
             using Korda.Orm; using Korda.Orm.Execution;

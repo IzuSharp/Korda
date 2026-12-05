@@ -103,10 +103,13 @@ internal static class PostgresJsonPathDefaults
             type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor ||
             type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
             type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor) return "0";
+        if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "'(0,1)'";
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "'00000000-0000-0000-0000-000000000000'";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "'2000-01-01'";
-        if (type.Facets.Precision is not (>= 0 and <= 6)) return null;
         var standard = type with { Facets = type.Facets with { Precision = 6 } };
+        if ((standard == SqlTypes.DayToSecond.Descriptor || standard == SqlTypes.NullableDayToSecond.Descriptor) &&
+            type.Facets.Precision is null or >= 0 and <= 6) return "'0 seconds'";
+        if (type.Facets.Precision is not (>= 0 and <= 6)) return null;
         if (standard == SqlTypes.Time.Descriptor || standard == SqlTypes.NullableTime.Descriptor) return "'12:00:00'";
         if (standard == SqlTypes.OffsetTime.Descriptor || standard == SqlTypes.NullableOffsetTime.Descriptor) return "'12:00:00+00'";
         if (standard == SqlTypes.Timestamp.Descriptor || standard == SqlTypes.NullableTimestamp.Descriptor) return "'2000-01-01 12:00:00'";

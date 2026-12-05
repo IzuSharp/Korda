@@ -206,6 +206,8 @@ internal static partial class StructuralDocumentConstructor
             ("timestamptz", SqlNullability.Nullable) => Apply(SqlTypes.NullableTimestampTz),
             ("timetz", SqlNullability.NonNull) => Apply(SqlTypes.OffsetTime),
             ("timetz", SqlNullability.Nullable) => Apply(SqlTypes.NullableOffsetTime),
+            ("postgresql.tid", SqlNullability.NonNull) => Apply(SqlTypes.TupleId),
+            ("postgresql.tid", SqlNullability.Nullable) => Apply(SqlTypes.NullableTupleId),
             ("interval-day-second", SqlNullability.NonNull) => Apply(SqlTypes.DayToSecond),
             ("interval-day-second", SqlNullability.Nullable) => Apply(SqlTypes.NullableDayToSecond),
             ("binary", SqlNullability.NonNull) => Apply(SqlTypes.Binary),
