@@ -43,7 +43,7 @@ internal static class MySqlJsonQueryTemporalWriter
     }
 
     internal static void WriteResult(JsonConstructionNode node, ISqlWriter writer, string store, string? wire,
-        SqlJsonFixedMatch match, MySqlJsonMemberChain? chain = null, bool rootTypeName = false)
+        SqlJsonFixedMatch match, MySqlJsonMemberChain? chain = null, bool validateRoot = false, Action<string>? writeValueBranch = null)
     {
         var profile = writer.Profile;
         var document = node.Arguments[0];
@@ -51,32 +51,33 @@ internal static class MySqlJsonQueryTemporalWriter
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + (mariaColumn is null ? "j" : "status");
         string present = alias + ".present";
         writer.Write("(SELECT CAST(CASE ");
-        if (rootTypeName)
+        if (validateRoot)
             writer.Write("WHEN " + present + "<-1 THEN ABS(" + present + ") ");
         writer.Write("WHEN " + present + "=0 THEN ");
         WriteOutcome(node.OnEmpty, true, present, store, writer);
+        writeValueBranch?.Invoke(present);
         if (wire is not null)
             writer.Write(" WHEN " + present + "=1 THEN '" + wire + "'");
-        if (match == SqlJsonFixedMatch.SqlNull || rootTypeName) writer.Write(" WHEN " + present + "=2 THEN NULL");
+        if (match == SqlJsonFixedMatch.SqlNull || validateRoot) writer.Write(" WHEN " + present + "=2 THEN NULL");
         writer.Write(" ELSE ");
         WriteOutcome(node.OnError, false, present, store, writer);
         writer.Write(" END AS " + store + ") FROM ");
         // A fixed literal and selector established the path outcome. Keep both
         // SQL defaults in their original lazy branches without sending a possibly
         // large or non-binary64 JSON sibling through MySQL's binary JSON parser.
-        if (rootTypeName && document is JsonConstructionNode)
+        if (validateRoot && document is JsonConstructionNode)
         {
             // A single fixed-width integer column produces a valid JSON array even for
-            // SQL NULL. Visit the caller's expression; its root has exactly one type name.
+            // SQL NULL. Visit the caller's expression so column scope is preserved.
             writer.Write("JSON_TABLE(");
             writer.Visit(document, 0);
             writer.Write(",'$' COLUMNS(present FOR ORDINALITY))");
         }
-        else if (rootTypeName && mariaColumn is not null)
+        else if (validateRoot && mariaColumn is not null)
             MySqlJsonNumericDocument.WriteMariaRootTypeSource(mariaColumn, alias, writer);
-        else if (rootTypeName)
+        else if (validateRoot)
         {
-            // A valid document has exactly one type name. Validate the entire input once, even when the fallback is NULL.
+            // Validate the entire incoming document before its item outcome, even with a NULL fallback.
             writer.Write("(SELECT ");
             MySqlJsonNumericDocument.Write(writer, () => MySqlJsonScalarText.WriteDocumentText(document, writer),
                 MySqlJsonNumericDocument.Result.RootTypeStatus);

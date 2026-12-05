@@ -22170,6 +22170,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.day-to-second-size",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.day-to-second-size",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mariadb.interval-day-second.micros.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.frozen-utc",
       "State": "Emulated",
       "ValidatorIds": [
@@ -22238,6 +22253,21 @@
       "ReasonId": null,
       "RequiredCodecIds": [
         "clock.utc-datetime"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-path.noninterval-item",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.noninterval-item",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mariadb.interval-day-second.micros.v1"
       ],
       "Transport": "Any"
     },

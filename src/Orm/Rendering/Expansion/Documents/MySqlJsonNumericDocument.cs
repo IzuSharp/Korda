@@ -4,6 +4,22 @@ internal static class MySqlJsonNumericDocument
 {
     internal enum Result { Document, DocumentOrNull, NumericStatus, RootTypeStatus }
 
+    internal static bool CanValidateRoot(SqlNode document, DatabaseFamily family)
+    {
+        var sourceType = document switch
+        {
+            ParameterNode { ConversionId: null } parameter => parameter.Type,
+            JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null,
+                Arguments: [ColumnNode { ConversionId: null } item] } when MySqlJsonConstructedResult.FixedWidthInteger(item.Type) =>
+                Sql.JsonType.Descriptor,
+            // MySQL can store binary JSON that exceeds the current connection's packet
+            // limit. Text conversion then loses the input, including NULs in keys or values.
+            ColumnNode { ConversionId: null } column when family == DatabaseFamily.MariaDb => column.Type,
+            _ => null
+        };
+        return sourceType == Sql.JsonType.Descriptor || sourceType == Sql.NullableJsonType.Descriptor;
+    }
+
     // PostgreSQL accepts JSON text and converts the complete input to JSONB before
     // evaluating a SQL/JSON path. Defer this check until the SQL expression runs.
     internal static void Write(ISqlWriter writer, Action writeInput, Result result)
