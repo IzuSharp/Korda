@@ -27,6 +27,13 @@ internal static class JsonFrozenUtcTests
                 ("""{"v":false}""", "$.v", error),
                 ("""{"v":"2000-02-29T05:45:00.123500+05:45"}""", "$.v", midnight.AddMilliseconds(124)),
                 ("""{"v":"2000-02-28 19:30:00.123499-0430"}""", "$.v", midnight.AddMilliseconds(123)),
+                ("""{"v":"2000-02-29T05:45:30.123500+05:45:30"}""", "$.v", midnight.AddMilliseconds(124)),
+                ("""{"v":"2000-02-28T19:29:45-04:30:15"}""", "$.v", midnight),
+                ("""{"v":"2000-02-29T15:59:59+15:59:59"}""", "$.v", midnight),
+                ("""{"v":"2000-02-29T00:42:00+000042"}""", "$.v", midnight),
+                ("""{"v":"1970-01-01T00:00:00-00:00:01"}""", "$.v", DateTimeOffset.UnixEpoch.AddSeconds(1)),
+                ("""{"v":"2000-02-29T00:00:00+054530"}""", "$.v", error),
+                ("""{"v":"2000-02-29T00:00:00-00:00:60"}""", "$.v", error),
                 ("""{"v":"1999-01-01T00:00:00.123500Z"}""", "$.v", new DateTimeOffset(1999,1,1,0,0,0,TimeSpan.Zero).AddMilliseconds(123)),
                 ("""{"v":"2020-02-30 12:13:14.123456+00"}""", "$.v", error),
                 ("""{"v":"now","v":"2000-02-29 00:00:00.000000+00"}""", "$.v", midnight),
@@ -48,7 +55,7 @@ internal static class JsonFrozenUtcTests
                 catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
                     ex.Operation == "document.mysql-family.json-path.temporal-" + reason) { }
             }
-            foreach (var token in new[] { "epoch", "2038-01-19T03:14:07.499999Z" })
+            foreach (var token in new[] { "epoch", "2038-01-19T03:14:07.499999Z", "2038-01-19T03:14:08.499999+00:00:01" })
             {
                 var command = plan.Bind(Values("{\"v\":\"" + token + "\"}", "$.v"));
                 try { command.Single(session); throw new InvalidDataException("A UTC result outside the wire was read."); }
