@@ -31,6 +31,7 @@ internal static partial class Program
             catch (KordaOrmException error) when (error.Code == "KORM-EXEC-001") { }
         }
         var tables = result.Relations.ToDictionary(t => t.Name.Name);
+        Check(tables["totals"].Kind == SchemaRelationKind.View && tables["totals"].Columns.Single().Name == "total");
         Check(tables["row_alias"].Columns[0].Options == new SchemaColumnOptions(true,true));
         var unique = tables["indexed_values"].Keys.Where(k => k.Kind == SchemaKeyKind.Unique).Single();
         Check(unique.Name == "unconditional" && unique.Columns.SequenceEqual([tables["indexed_values"].Columns[1].Id, tables["indexed_values"].Columns[0].Id]));
