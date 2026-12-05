@@ -195,7 +195,7 @@ internal sealed partial class ScalarExpressionEmitter
         var method = call.TargetMethod;
         if (call.Syntax is not InvocationExpressionSyntax syntax ||
             method.OriginalDefinition.GetDocumentationCommentId() != node.Binding.DocumentationId ||
-            method.ContainingAssembly.Name != "Korda.Orm.Language" || node.Binding.ReplayRecipeId is not { } recipe)
+            !method.ContainingAssembly.Identity.Equals(node.Binding.DeclaringAssembly) || node.Binding.ReplayRecipeId is not { } recipe)
             throw RewriteVerifier.Invalid("Unbound scalar expression.");
 
         // Rewrite only the original callee (and extension separator). All C# arguments, names,
