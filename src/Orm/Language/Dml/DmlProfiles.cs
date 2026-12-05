@@ -64,22 +64,25 @@ internal static partial class DmlValidator
 
         if (node is DeleteNode { Using.IsEmpty: false } && family == DatabaseFamily.Sqlite)
             throw Unsupported(profile, "KORM-DIALECT-001", "DeleteUsing");
-        if (node is InsertNode { Columns.Length: > 1 } values && family != DatabaseFamily.PostgreSql)
-            DistinctTargets(values.Columns.Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "InsertInto");
+        var names = PostgreSqlDmlNames.For(profile);
+        if (node is InsertNode { Columns.Length: > 1 } values)
+            DistinctTargets(values.Columns.Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "InsertInto", names);
         if (node is UpdateNode update && duplicateKey)
             CheckOldRowReferences(ScalarAssignments(update.Assignments, profile), profile, "Set");
-        if (node is UpdateNode { Assignments: not [AssignmentNode] } sqliteUpdate && family == DatabaseFamily.Sqlite)
-            DistinctTargets(sqliteUpdate.Assignments.SelectMany(AssignedColumns)
-                .Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "Set");
+        if (node is UpdateNode { Assignments: not [AssignmentNode] } namedUpdate && !duplicateKey)
+            DistinctTargets(namedUpdate.Assignments.SelectMany(AssignedColumns)
+                .Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "Set", names);
         if (node is InsertNode { Conflict: { } conflict } insert)
-            CheckConflictProfile(insert, conflict, profile);
+            CheckConflictProfile(insert, conflict, profile, names);
     }
 
-    private static void CheckConflictProfile(InsertNode insert, ConflictNode conflict, SqlProfile profile)
+    private static void CheckConflictProfile(InsertNode insert, ConflictNode conflict, SqlProfile profile,
+        IEqualityComparer<string> comparer)
     {
         var target = conflict.Target;
-        if (profile.Family == DatabaseFamily.Sqlite && conflict.Assignments.Length > 1)
-            DistinctTargets(conflict.Assignments.Select(a => DmlColumnNames.Key(a.Target.Name.Segments[0], profile.Family)), "OnConflict");
+        if (profile.Family is DatabaseFamily.Sqlite or DatabaseFamily.PostgreSql && conflict.Assignments.Length > 1)
+            DistinctTargets(conflict.Assignments.Select(a => DmlColumnNames.Key(a.Target.Name.Segments[0], profile.Family)),
+                "OnConflict", comparer);
         if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
             if (target.Kind != ConflictTargetKind.AnyUniqueKey || conflict.Action != ConflictAction.DoUpdate ||
@@ -98,10 +101,23 @@ internal static partial class DmlValidator
         if (target.Kind == ConflictTargetKind.Columns)
         {
             string Key(string name) => DmlColumnNames.Key(name, profile.Family);
-            var names = DistinctTargets(target.Columns.Select(column => Key(column.Name.Segments[0])), "OnConflict");
-            if (!insert.Target.Keys.IsEmpty && !insert.Target.Keys.Any(key =>
-                    names.SetEquals(key.Columns.Select(Key)) && (!key.IsPartial || target.Predicate is not null)))
-                throw Unsupported(profile, "KORM-DIALECT-004", "ConflictKey");
+            var names = DistinctTargets(target.Columns.Select(column => Key(column.Name.Segments[0])), "OnConflict", comparer);
+            if (insert.Target.Keys.IsEmpty) return;
+            KordaOrmException? unresolved = null;
+            foreach (var key in insert.Target.Keys)
+            {
+                if (key.Columns.Length != names.Count || key.IsPartial && target.Predicate is null) continue;
+                try
+                {
+                    if (names.SetEquals(key.Columns.Select(Key))) return;
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-003" && error.Operation == "IdentifierLength")
+                {
+                    // A later, independently matching unique key can admit this target.
+                    unresolved = error;
+                }
+            }
+            throw unresolved ?? Unsupported(profile, "KORM-DIALECT-004", "ConflictKey");
         }
     }
 
@@ -136,9 +152,10 @@ internal static partial class DmlValidator
         }
     }
 
-    private static HashSet<string> DistinctTargets(IEnumerable<string> names, string operation)
+    private static HashSet<string> DistinctTargets(IEnumerable<string> names, string operation,
+        IEqualityComparer<string>? comparer = null)
     {
-        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var seen = new HashSet<string>(comparer ?? StringComparer.Ordinal);
         foreach (var name in names)
             if (!seen.Add(name)) throw Invalid(operation, "Target column occurs more than once.");
         return seen;

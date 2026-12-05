@@ -17,6 +17,7 @@ internal static partial class Program
         InsertRows();
         OldRowAndFilters();
         AssignmentNames();
+        PostgreSqlIdentifiers();
         Conflicts();
         ReturningAndCtes();
         Console.WriteLine("Typed DML, capture order, query scopes and profile validation passed.");
