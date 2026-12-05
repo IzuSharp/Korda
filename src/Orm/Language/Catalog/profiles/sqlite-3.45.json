@@ -19934,6 +19934,40 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.literal-scalar-number.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-serialized-number-to-binary32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.literal-scalar-number.float64",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-serialized-number-to-binary64",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "sqlite.json-value.literal-temporal-path",
       "State": "Emulated",
       "ValidatorIds": [
@@ -25354,6 +25388,40 @@
     {
       "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-value.literal-number.float64",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-serialized-number-to-binary64",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.literal-scalar-number.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-serialized-number-to-binary32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.literal-scalar-number.float64",
       "State": "Emulated",
       "ValidatorIds": [
         "document.json-options",

@@ -8,6 +8,9 @@ internal static class SqliteJsonFloatingNumber
     internal static readonly string Double = Value(single: false);
     internal static readonly string Single = Value(single: true);
 
+    internal static readonly string ScalarDouble = Value(single: false, scalar: true);
+    internal static readonly string ScalarSingle = Value(single: true, scalar: true);
+
     // A JSON INTEGER holds the exact Int64. Casting through a double first can
     // round a value onto a binary32 midpoint. Shift the signed integer directly
     // and break ties on the retained mantissa, including Int64.MinValue.
@@ -25,15 +28,19 @@ internal static class SqliteJsonFloatingNumber
             THEN 1 ELSE 0 END AS REAL)*unit FROM retained)
         """;
 
-    private static string Value(bool single)
+    private static string Value(bool single, bool scalar = false)
     {
         int precision = single ? 24 : 53;
+        string lexeme = scalar ? "CASE json_type(j) WHEN 'text' THEN j ->> '$' ELSE j END" : "j";
+        // SQL/JSON parses a JSON number as NUMERIC, whose zero has no sign.
+        // A selected string is parsed by the floating input routine and retains -0.
+        string zero = scalar ? "CASE WHEN negative AND json_type(j)='text' THEN -0.0 ELSE 0.0 END" : "0.0";
         string integerRange = single ? " AND (j ->> '$') BETWEEN -16777216 AND 16777216" : "";
         string maxFinite = single ? "3.4028234663852886e38" : "1.7976931348623157e308";
         return FormattableString.Invariant($$"""
         CASE WHEN typeof(j ->> '$')='integer'{{integerRange}} THEN CAST((j ->> '$') AS REAL)
         ELSE coalesce((WITH RECURSIVE
-          item_input(j) AS (SELECT trim(j,char(9,10,13,32))),
+          item_input(j) AS (SELECT trim({{lexeme}},char(9,10,13,32))),
           {{SqliteJsonIntegerWriter.DecimalInput("item_input")}},
           normalized(digits,magnitude) AS (
             SELECT coefficient,length(coefficient)-1+min(1099511627776,max(-1099511627776,exponent))-fraction
@@ -99,7 +106,7 @@ internal static class SqliteJsonFloatingNumber
             SELECT CASE WHEN exponent<0 THEN value/(1<<min(-exponent,32)) ELSE value*(1<<min(exponent,32)) END,
               CASE WHEN exponent<0 THEN min(0,exponent+32) ELSE max(0,exponent-32) END FROM scaled WHERE exponent<>0
           )
-          SELECT CASE WHEN coefficient='' THEN 0.0 ELSE
+          SELECT CASE WHEN coefficient='' THEN {{zero}} ELSE
             (SELECT CASE WHEN negative THEN -value ELSE value END FROM scaled
              WHERE exponent=0 AND value>0 AND value<={{maxFinite}}) END FROM decimal_parts),X'01') END
         """);
