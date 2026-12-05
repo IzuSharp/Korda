@@ -14,14 +14,22 @@ internal static class MySqlFrozenJsonDate
             ? "CASE WHEN kind='STRING' AND LEFT(word,1)='~' AND RIGHT(word,1)<>'~' THEN SUBSTRING(word,2) END"
             : "CASE WHEN kind IN ('INTEGER','DOUBLE','DECIMAL','UNSIGNED INTEGER') THEN word END";
         string decoded = mysql ? "IF(RIGHT(word,1)='~',LEFT(word,CHAR_LENGTH(word)-1),word)" : "word";
-        writer.Write(", date_raw AS (SELECT present,kind," + decoded + " AS text_value," + number + " AS num FROM frozen_words)," +
+        // VALUE reads the decoded string. QUERY passes a quoted JSON string to PostgreSQL
+        // date_in, where escaped controls can select ON ERROR before calendar parsing.
+        string calendarText = query
+            ? "CASE WHEN word_text REGEXP CONCAT('[',CHAR(9,10,12,13 USING utf8mb4),']') THEN NULL " +
+              "WHEN LOCATE(CHAR(11 USING utf8mb4),word_text)=0 THEN word_text " +
+              "WHEN LOCATE(CHAR(11 USING utf8mb4),word_text)=CHAR_LENGTH(word_text) AND " +
+              "LOWER(TRIM(LEFT(word_text,CHAR_LENGTH(word_text)-1)))<>'epoch' THEN TRIM(LEFT(word_text,CHAR_LENGTH(word_text)-1)) END"
+            : "REGEXP_REPLACE(word_text,CONCAT('^[',CHAR(9,10,11,12,13,32 USING utf8mb4),']+|[',CHAR(9,10,11,12,13,32 USING utf8mb4),']+$'),'')";
+        writer.Write(", date_raw AS (SELECT present,kind,TRIM(" + decoded + ") AS word_text," + number + " AS num FROM frozen_words)," +
             "date_numbers AS (SELECT date_raw.*,SUBSTRING_INDEX(LOWER(num),'e',1) AS mantissa," +
             "IF(LOCATE('e',LOWER(num)),CAST(SUBSTRING_INDEX(LOWER(num),'e',-1) AS SIGNED),0) AS exponent FROM date_raw)," +
             "date_digits AS (SELECT date_numbers.*,TRIM(LEADING '0' FROM REPLACE(mantissa,'.','')) AS digits," +
             "IF(LOCATE('.',mantissa),CHAR_LENGTH(SUBSTRING_INDEX(mantissa,'.',-1)),0) AS frac FROM date_numbers)," +
             // PostgreSQL jsonb preserves the displayed scale, including written trailing zeros.
             // Only pad a six- or eight-digit integer. An oversized exponent cannot allocate a long string.
-            "date_tokens AS (SELECT present,IF(num IS NULL,kind,'STRING') AS kind,CASE WHEN num IS NULL THEN text_value " +
+            "date_tokens AS (SELECT present,IF(num IS NULL,kind,'STRING') AS kind,CASE WHEN num IS NULL THEN " + calendarText + " " +
             "WHEN LEFT(num,1)<>'-' AND exponent>=frac AND CHAR_LENGTH(digits)+exponent-frac IN (6,8) " +
             "THEN RPAD(digits,CHAR_LENGTH(digits)+exponent-frac,'0') " +
             "WHEN LEFT(num,1)<>'-' AND frac-exponent=3 AND CHAR_LENGTH(digits) IN (6,7) THEN INSERT(LPAD(digits,7,'0'),5,0,'.') END AS token FROM date_digits)," +
