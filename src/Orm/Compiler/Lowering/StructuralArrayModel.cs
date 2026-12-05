@@ -199,6 +199,8 @@ internal static class StructuralArrayModel
         IField Read<T>(SqlType<T> type) => operand.AsField(SqlTypes.Define(requested, type));
         return (requested.Id.Value, requested.Nullability) switch
         {
+            ("interval-day-second", SqlNullability.NonNull) => Read(SqlTypes.DayToSecond),
+            ("interval-day-second", SqlNullability.Nullable) => Read(SqlTypes.NullableDayToSecond),
             ("date", SqlNullability.NonNull) => Read(SqlTypes.Date),
             ("date", SqlNullability.Nullable) => Read(SqlTypes.NullableDate),
             ("time", SqlNullability.NonNull) => Read(SqlTypes.Time),

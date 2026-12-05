@@ -259,6 +259,21 @@ def write(directory):
                        '.DefaultOnError(Sql.Value(bad, SqlTypes.NullableDayToSecond))).Single(s);')
         compare(mysql, name, "TimeSpan.FromTicks(410), TimeSpan.FromTicks(430)", expected)
 
+    methods.append('    internal static TimeSpan RequiredIntervalFallback(OrmSession s, TimeSpan value) => '
+                   'Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("{}")), Sql.Literal("$.v")).Returning(SqlTypes.DayToSecond)'
+                   '.DefaultOnEmpty(Sql.Value(value, SqlTypes.DayToSecond))).Single(s);')
+    compare(mysql, "RequiredIntervalFallback", "TimeSpan.FromTicks(-410)", "TimeSpan.FromTicks(-410)")
+
+    outside_clr = ('Sql.JsonValue(Sql.Literal(Sql.Json("922337203685.477581")), Sql.Literal("$"))'
+                   '.Returning(SqlTypes.NullableDayToSecond).NullOnError()')
+    methods.append(f'    internal static TimeSpan? LargeInterval(OrmSession s) => Sql.Select({outside_clr}).Single(s);')
+    methods.append(f'    internal static int LargeIntervalPresent(OrmSession s) => '
+                   f'Sql.Select(Sql.One()).Where(({outside_clr}).IsNotNull()).Single(s);')
+    for cls in ("PrecisionOff", "PrecisionAuto"):
+        mysql.append(f'        OutOfRange("LargeInterval", () => {cls}.LargeInterval(s), "KORM-MAP-002");')
+    mysql.append('        Compare("LargeIntervalPresent", 1, () => PrecisionOff.LargeIntervalPresent(s), '
+                 '() => PrecisionAuto.LargeIntervalPresent(s));')
+
     for tag, doc, path, query, expected in (
         ("UtcOffset", '{"v":"2000-01-01T00:00:00.123456+05:45"}', "$.v", False, absolute),
         ("UtcNested", '{"v":[["2000-01-01T00:00:00.123456+05:45"]]}', "$.v", True, absolute),
@@ -390,15 +405,15 @@ internal static class PrecisionChecks
             if (calls != 1) throw new InvalidDataException($"Selector {path} was evaluated {calls} times.");
             return result;
         }
-        void OutOfRange(string name, Func<DateTimeOffset?> operation)
+        void OutOfRange<T>(string name, Func<T> operation, string code = "KORM-TYPE-005")
         {
             try { _ = operation(); }
-            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.Operation == "Read" && error.ColumnOrdinal == 0)
+            catch (KordaOrmException error) when (error.Code == code && error.Operation == "Read" && error.ColumnOrdinal == 0)
             {
                 observations++;
                 return;
             }
-            throw new InvalidDataException(name + " did not fail at the UTC result reader.");
+            throw new InvalidDataException(name + " did not fail at the result reader.");
         }
         void Missing(string name, string reason, Func<DateTimeOffset?> operation)
         {
