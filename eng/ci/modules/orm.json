@@ -117,6 +117,7 @@
       "orm.language.documents",
       "orm.language.documents.mariadb",
       "orm.language.documents.mysql",
+      "orm.language.documents.postgres",
       "orm.language.fetch",
       "orm.language.grouping",
       "orm.language.insert",

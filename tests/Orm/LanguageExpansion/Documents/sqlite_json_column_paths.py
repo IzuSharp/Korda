@@ -91,13 +91,15 @@ def verify_oracle(directory, run):
 
     def quoted(value):
         return "NULL" if value is None else "'" + value.replace("'","''") + "'"
-    inputs = ",".join(f"({i},{quoted(d)}::json,{quoted(p)}::jsonpath)" for i,d,p,_,_ in rows)
+    inputs = [f"(VALUES ({quoted(d)}::json,{quoted(path)}::jsonpath)) AS src(d,p)" for _,d,path,_,_ in rows]
     with closing(connection()) as db:
         db.executemany("INSERT INTO path_rows VALUES(?,?,?,?,?)",rows)
         for receiver,clause,suffix in [("value","","paired"),("query","","paired"),("query"," WITH UNCONDITIONAL WRAPPER","wrapper")]:
             case = directory / f"sqlite-column-{receiver}-{suffix}.sql"
             native = f"JSON_{receiver.upper()}(d,p RETURNING json{clause} DEFAULT '17'::json ON EMPTY DEFAULT '19'::json ON ERROR)"
-            expected = json.loads(run(f"SELECT json_agg(({native})::text ORDER BY i) FROM (VALUES {inputs}) src(i,d,p)"))
+            # Keep each PostgreSQL 18.0 oracle row independent of prior SQL NULLs and outcomes.
+            statements = ";".join(f"SELECT json_build_array(({native})::text) FROM {source}" for source in inputs)
+            expected = [json.loads(line)[0] for line in run(statements).splitlines()]
             values = [value for value, in db.execute("SELECT " + case.read_text() + " FROM path_rows ORDER BY id")]
             for (_,doc,path,*_), actual, want in zip(rows, values, expected, strict=True):
                 assert parsed(actual) == parsed(want), (case.name,doc,path,actual,want)
