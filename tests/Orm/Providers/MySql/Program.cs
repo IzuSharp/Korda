@@ -41,6 +41,7 @@ else
 }
 await JsonTemporalPrecisionTests.Run(session);
 JsonFrozenTemporalTests.Run(session, profile);
+JsonFrozenUtcTests.StoredTypeNames(db, session, profile);
 await JsonIntegerTests.Run(session, family);
 await JsonRequiredNumberTests.Run(session);
 JsonChoiceResultTests.Run(session);
