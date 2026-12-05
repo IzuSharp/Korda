@@ -10,14 +10,40 @@ internal static class MySqlJsonNumericDocument
         {
             ParameterNode { ConversionId: null } parameter => parameter.Type,
             JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null,
-                Arguments: [ColumnNode { ConversionId: null } item] } when MySqlJsonConstructedResult.FixedWidthInteger(item.Type) =>
-                Sql.JsonType.Descriptor,
+                NullPolicy: DocumentNullPolicy.Default or DocumentNullPolicy.Null } array when FitsIntegerArray(array, family) => Sql.JsonType.Descriptor,
             // MySQL can store binary JSON that exceeds the current connection's packet
             // limit. Text conversion then loses the input, including NULs in keys or values.
             ColumnNode { ConversionId: null } column when family == DatabaseFamily.MariaDb => column.Type,
             _ => null
         };
         return sourceType == Sql.JsonType.Descriptor || sourceType == Sql.NullableJsonType.Descriptor;
+    }
+
+    private static bool FitsIntegerArray(JsonConstructionNode array, DatabaseFamily family)
+    {
+        // Both servers admit a 1 KiB max_allowed_packet. Bound the complete JSON
+        // including MariaDB's quoted integral inputs, JSON null and comma plus space.
+        int bytes = 2;
+        for (int i = 0; i < array.Arguments.Length; i++)
+        {
+            var type = array.Arguments[i] switch
+            {
+                ParameterNode { ConversionId: null } parameter => parameter.Type,
+                ColumnNode { ConversionId: null } column => column.Type,
+                LiteralNode literal => literal.Type,
+                _ => null
+            };
+            if (type is null || !MySqlJsonConstructedResult.FixedWidthInteger(type)) return false;
+            int width = type.Id.Value switch
+            {
+                "int8" => 4, "uint8" => 3, "int16" => 6, "uint16" => 5,
+                "int32" => 11, "uint32" => 10, _ => 20
+            };
+            int token = width + (family == DatabaseFamily.MariaDb ? 2 : 0);
+            bytes += Math.Max(token, 4) + (i == 0 ? 0 : 2);
+            if (bytes > 1024) return false;
+        }
+        return true;
     }
 
     // PostgreSQL accepts JSON text and converts the complete input to JSONB before
