@@ -27,11 +27,10 @@ internal static class MySqlJsonIntervalCases
             })
             {
                 var result = field.Returning(target);
-                var choice = digits == 6 ? result.DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error)) :
-                    result.NullOnEmpty().NullOnError();
+                var choice = result.DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error));
                 var slots = new List<SlotId>();
                 string sql = new TestWriter(profile, p => slots.Add(p.Slot)).Render(choice.Node);
-                if (digits == 6 ? !slots.SequenceEqual([empty.Id, error.Id]) : slots.Count != 0)
+                if (!slots.SequenceEqual([empty.Id, error.Id]))
                     throw new InvalidOperationException("Interval fallback parameter order changed.");
                 File.WriteAllText(Path.Combine(directory, $"{family}-interval-{name}-{digits}-{mode}.sql"), "SELECT " + sql + " AS n");
             }

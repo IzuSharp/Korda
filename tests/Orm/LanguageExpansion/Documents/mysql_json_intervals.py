@@ -24,9 +24,9 @@ def cases():
             for mode, wrapper in WRAPPERS.items():
                 want = days * 86_400_000_000 + (-rounded if micros < 0 else rounded)
                 if name == "missing":
-                    want = 41 if digits == 6 else None
+                    want = 41 * unit
                 elif name in ("boolean", "strict-missing") or (name == "single" and mode == "value") or (name == "null" and mode != "value"):
-                    want = 43 if digits == 6 else None
+                    want = 43 * unit
                 elif name == "null":
                     want = None
                 yield name, item, digits, mode, wrapper, want
@@ -38,8 +38,8 @@ def verify_oracle(run):
         document = '{"v":' + item + '}' if item else '{}'
         path = "strict $.v" if name == "strict-missing" else "$.v"
         receiver = "JSON_VALUE" if mode == "value" else "JSON_QUERY"
-        policy = ("DEFAULT interval '41 microseconds' ON EMPTY DEFAULT interval '43 microseconds' ON ERROR"
-                  if digits == 6 else "NULL ON EMPTY NULL ON ERROR")
+        unit = 10 ** (6 - digits)
+        policy = f"DEFAULT interval '{41 * unit} microseconds' ON EMPTY DEFAULT interval '{43 * unit} microseconds' ON ERROR"
         sql = f"{receiver}('{document}'::jsonb,'{path}' RETURNING interval day to second({digits}) {wrapper} {policy})"
         queries.append(f"SELECT COALESCE(trunc(extract(epoch FROM ({sql})) * 1000000)::text,'NULL')")
         expected.append("NULL" if want is None else str(want))
@@ -50,12 +50,13 @@ def verify_oracle(run):
 
 def verify(client, family, directory, env=None):
     prefix = "MySql" if family == "mysql" else "MariaDb"
-    statements, expected = ["SET @absent=41,@invalid=43"], []
+    statements, expected = [], []
     for name, _, digits, mode, _, want in cases():
         sql = (directory / f"{prefix}-interval-{name}-{digits}-{mode}.sql").read_text()
         ddl = "CREATE TEMPORARY TABLE observed AS " + sql
-        statements.extend(["SET @q=CONVERT(0x" + ddl.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q",
-                           "EXECUTE q" + (" USING @absent,@invalid" if digits == 6 else ""), "DEALLOCATE PREPARE q",
+        unit = 10 ** (6 - digits)
+        statements.extend([f"SET @absent={41 * unit},@invalid={43 * unit}", "SET @q=CONVERT(0x" + ddl.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q",
+                           "EXECUTE q USING @absent,@invalid", "DEALLOCATE PREPARE q",
                            "SELECT n FROM observed", "SHOW COLUMNS FROM observed", "DROP TEMPORARY TABLE observed"])
         expected.append((name, digits, mode, want))
     result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
