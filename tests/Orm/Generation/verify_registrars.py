@@ -37,6 +37,17 @@ def main():
             "-o", output, check=True)
         run(Path(output) / "Consumer", check=True)
 
+    # The final application uses the row type, with no calls into either mapping producer.
+    # Separate build directories prevent a previous Native AOT image from satisfying the other mode.
+    external = HERE / "External/Consumer/Consumer.csproj"
+    for case, mode in (("LIBRARY_ONLY", "library-only"), ("CONSUMER_ROOTS", "consumer-roots")):
+        with tempfile.TemporaryDirectory(prefix="orm-unreferenced-producers-") as temporary:
+            root = Path(temporary)
+            run("dotnet", "publish", external, "-c", "Release", "-r", "linux-x64", "-p:PublishAot=true",
+                "-p:RestoreLockedMode=true", f"-p:RegistrarCase={case}", "--artifacts-path", root / "build",
+                "-o", root / "publish", check=True)
+            run(root / "publish/Consumer", mode, check=True)
+
 
 if __name__ == "__main__":
     main()
