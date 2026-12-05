@@ -666,7 +666,7 @@ internal static class MySqlDocumentPathCases
             }
         }
     }
-    private sealed class ColumnRules : IDialectRules
+    internal sealed class ColumnRules : IDialectRules
     {
         public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) => ExpansionCatalog.Describe(profile);
         public SqlNode Lower(SqlNode root, SqlProfile profile) => root;

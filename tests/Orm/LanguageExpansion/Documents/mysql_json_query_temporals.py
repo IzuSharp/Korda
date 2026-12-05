@@ -18,9 +18,10 @@ LITERALS = {
 TYPENAMES = {
     "date-type": ("$.v.type()", "date", "2001-02-03", "2004-05-06"),
     "strict-time-type": ("strict $.v.type()", "time(3)", "01:02:03.000", "04:05:06.000"),
+    "filtered-type": ("$.v[*] ? (@ == true).type()", "date", "2001-02-03", "2004-05-06"),
     "multiple-type": ("$.v[*].type()", "datetime(6)", "2001-02-03 01:02:03.000000", "2004-05-06 04:05:06.000000"),
 }
-DOCUMENTS = [None, {}, {"v": []}, {"v": None}, {"v": True}, {"v": [20241204, "now"]}]
+DOCUMENTS = [None, {}, {"v": []}, {"v": None}, {"v": True}, {"v": [20241204, "now"]}, {"v": [False, True]}]
 
 
 def typename_result(name, doc, empty, error):
@@ -28,9 +29,29 @@ def typename_result(name, doc, empty, error):
         return None
     if not doc:
         return error if name == "strict-time-type" else empty
+    if name == "filtered-type":
+        values = doc["v"] if isinstance(doc["v"], list) else [doc["v"]]
+        return error if any(value is True for value in values) else empty
     if doc["v"] == [] and name == "multiple-type":
         return empty
     return error
+
+
+ROW_PATHS = {"lax": "$.v[*].type()", "strict": "strict $.v[*].type()", "filtered": TYPENAMES["filtered-type"][0]}
+
+
+def row_results(mode):
+    for index, document in enumerate(DOCUMENTS, start=1):
+        empty, error = f"2001-02-{index:02d}", f"2004-05-{index:02d}"
+        if document is None:
+            expected = None
+        elif mode == "filtered":
+            expected = typename_result("filtered-type", document, empty, error)
+        elif document == {}:
+            expected = error if mode == "strict" else empty
+        else:
+            expected = empty if document["v"] == [] else error
+        yield index, document, empty, error, expected
 
 
 def canonical(wire, value):
@@ -57,6 +78,12 @@ def verify_oracle(run):
                 expressions.append(f"SELECT coalesce(JSON_QUERY({source},'{path}' RETURNING {wire.replace('datetime','timestamp')} "
                                    f"{wrapper} DEFAULT '{empty}' ON EMPTY DEFAULT '{error}' ON ERROR)::text, 'NULL')")
                 expected.append((name, wire, typename_result(name, doc, empty, error)))
+    for mode in ROW_PATHS:
+        for _, document, empty, error, wanted in row_results(mode):
+            source = "NULL::jsonb" if document is None else "'" + json.dumps(document) + "'::jsonb"
+            expressions.append(f"SELECT COALESCE(JSON_QUERY({source},'{ROW_PATHS[mode]}' RETURNING date "
+                               f"WITH UNCONDITIONAL WRAPPER DEFAULT '{empty}' ON EMPTY DEFAULT '{error}' ON ERROR)::text, 'NULL')")
+            expected.append((mode, "date", wanted))
     for (name, wire, wanted), value in zip(expected, run(";\n".join(expressions)).splitlines(), strict=True):
         assert canonical(wire, value) == canonical(wire, wanted), (name, value, wanted)
 
@@ -79,6 +106,13 @@ def verify(client, family, directory, env=None):
                 statements += ["SET @d=" + source, "EXECUTE q USING @d"]
                 expected.append(("value", wire, typename_result(name, doc, empty, error)))
             statements += ["DEALLOCATE PREPARE q"]
+    statements.append("CREATE TEMPORARY TABLE temporal_rows(id INT PRIMARY KEY,payload LONGTEXT,missing DATE,invalid DATE)")
+    for index, document, empty, error, _ in row_results("lax"):
+        source = "NULL" if document is None else "CONVERT(0x" + json.dumps(document).encode().hex() + " USING utf8mb4)"
+        statements.append(f"INSERT INTO temporal_rows VALUES({index},{source},'{empty}','{error}')")
+    for mode in ROW_PATHS:
+        statements.append((directory / f"{prefix}-query-temporal-row-{mode}.sql").read_text())
+        expected.extend(("value", "date", wanted) for *_, wanted in row_results(mode))
     rows = subprocess.run([*client, "--batch", "--skip-column-names"], input=";\n".join(statements) + ";", capture_output=True,
                           text=True, env=env, check=True).stdout.splitlines()
     for (kind, wire, wanted), row in zip(expected, rows, strict=True):

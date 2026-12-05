@@ -26,6 +26,23 @@ internal static class MySqlJsonQueryTemporalCases
         Write("multiple-type", Sql.JsonQuery(stored, Sql.Literal("$.v[*].type()")), SqlTypes.NullableTimestamp,
             new DateTime(2001,2,3,1,2,3), new DateTime(2004,5,6,4,5,6), raw.Id);
 
+        Write("filtered-type", Sql.JsonQuery(stored, Sql.Literal("$.v[*] ? (@ == true).type()")), SqlTypes.NullableDate,
+            new DateOnly(2001,2,3), new DateOnly(2004,5,6), raw.Id);
+
+        var rows = Table.Define(Sql.Name("temporal_rows")).As("j");
+        var input = rows.Column("payload", Sql.NullableJsonType);
+        var id = rows.Column("id", SqlTypes.Int32);
+        foreach (var (label, selector) in new[] { ("lax", "$.v[*].type()"), ("strict", "strict $.v[*].type()"),
+                ("filtered", "$.v[*] ? (@ == true).type()") })
+        {
+            var field = Sql.JsonQuery(input, Sql.Literal(selector)).WithUnconditionalWrapper().Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(rows.Column("missing", SqlTypes.NullableDate)).DefaultOnError(rows.Column("invalid", SqlTypes.NullableDate));
+            var selected = Sql.Select(field).From(rows).OrderBy(id.Asc());
+            var rendered = SqlRenderer.Render(selected, profile with { Rules = new MySqlDocumentPathCases.ColumnRules() });
+            if (!rendered.Parameters.IsEmpty) throw new InvalidOperationException("Stored JSON and date defaults introduced a parameter.");
+            File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-row-{label}.sql"), rendered.Sql);
+        }
+
         var checkedType = Sql.JsonQuery(stored, Sql.Literal("$.v.type()")).Returning(SqlTypes.NullableDate)
             .ErrorOnEmpty().ErrorOnError();
         File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-errors.sql"),

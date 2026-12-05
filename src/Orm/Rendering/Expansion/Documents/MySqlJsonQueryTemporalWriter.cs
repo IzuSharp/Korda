@@ -9,14 +9,14 @@ internal static class MySqlJsonQueryTemporalWriter
     {
         if (node.Returning is not { } target ||
             MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(target) ?? target) is not { } store ||
-            node.Arguments is not [LiteralNode or ParameterNode, LiteralNode { Value: TypedLiteral.TextValue path }] ||
+            node.Arguments is not [LiteralNode or ParameterNode or ColumnNode, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true) is not { } chain)
             return false;
 
         var document = node.Arguments[0];
         bool typeName = chain.Steps.LastOrDefault() is MySqlJsonMemberChain.ItemMethod { Size: false };
         if (typeName && !chain.Steps.SkipLast(1).All(step => step is MySqlJsonMemberChain.Member or
-                MySqlJsonMemberChain.Subscript or MySqlJsonMemberChain.ArrayElements)) return false;
+                MySqlJsonMemberChain.Subscript or MySqlJsonMemberChain.ArrayElements or MySqlJsonMemberChain.Filter)) return false;
         if (node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
         string? wire = null;
@@ -38,7 +38,8 @@ internal static class MySqlJsonQueryTemporalWriter
                 "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
 
-        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + "j";
+        var mariaColumn = profile.Family == DatabaseFamily.MariaDb ? document as ColumnNode : null;
+        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + (mariaColumn is null ? "j" : "status");
         string present = alias + ".present";
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty, empty: true);
@@ -51,6 +52,7 @@ internal static class MySqlJsonQueryTemporalWriter
         // SQL defaults in their original lazy branches without sending a possibly
         // large or non-binary64 JSON sibling through MySQL's binary JSON parser.
         if (wire is not null) writer.Write("(SELECT 1 AS present)");
+        else if (mariaColumn is not null) MariaJsonColumnMembers.WriteCardinalitySource(mariaColumn, chain, writer);
         else chain.Write(document, false, writer, keepNumberText: profile.Family == DatabaseFamily.MySql);
         writer.Write(" AS " + alias + ")");
         return true;
