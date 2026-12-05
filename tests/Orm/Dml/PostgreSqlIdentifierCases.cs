@@ -61,7 +61,8 @@ internal static partial class Program
         var conflict = Sql.InsertInto(guarded, inserted, score).Values(value, value)
             .OnConflict(guarded.Column("id", SqlTypes.Int64)).BeginUpdate();
         var omitted = (InsertNode)DmlValidator.ValidateProfile(conflict.SetNonKeyToExcluded().AsInsert().Node, unresolved);
-        Check(omitted.Conflict!.Assignments.Select(a => a.Target.Name.Segments[0]).SequenceEqual(["score"]));
+        Check(omitted.Conflict!.Assignments.Select(a => a.Target.Name.Segments[0]).SequenceEqual(["score"]),
+            "A later physical key match protects the incoming assignment.");
         Fails("KORM-DIALECT-003", () => DmlValidator.ValidateProfile(
             conflict.SetNonPrimaryKeyToExcluded().AsInsert().Node, unresolved));
     }
