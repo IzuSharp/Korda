@@ -109,7 +109,8 @@ internal static class MySqlJsonQueryTemporalCases
         Reject(Sql.JsonQuery(stored, Sql.Literal("$.v")).Returning(SqlTypes.NullableDate).Node);
         Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"01/02/03 04:05:06"}""")), Sql.Literal("$.v")).Returning(SqlTypes.NullableDate).Node);
         Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"2020-02-03T00:15:16+03:30"}""")), Sql.Literal("$.v")).Returning(SqlTypes.NullableTime).Node);
-        Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"2000-02-29 040506-04:30"}""")), Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp).Node);
+        Write("compact-invalid", Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"2000-02-29 040506-04:30"}""")), Sql.Literal("$.v")),
+            SqlTypes.NullableTimestamp, new DateTime(2001,2,3), new DateTime(2004,5,6));
 
         void Reject(SqlNode node)
         {
