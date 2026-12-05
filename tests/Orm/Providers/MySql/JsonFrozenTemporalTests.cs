@@ -53,6 +53,15 @@ internal static class JsonFrozenTemporalTests
             }
             catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
                 ex.Operation == "document.mysql-family.json-path.temporal-transaction-start") { }
+            var selected = Sql.Select(field);
+            var catalog = selected.From(Table.Define(Sql.Name("information_schema", "CHARACTER_SETS")));
+            foreach (var skipped in new[] { selected.Where(Sql.False()), selected.LimitLiteral(0), catalog.Where(Sql.False()), catalog.LimitLiteral(0) })
+            {
+                var noRows = SqlRenderer.Render(skipped, profile);
+                if (!noRows.Parameters.Any(parameter => parameter.Slot == source.Id) || noRows.Bind(relative).ToList(session).Count != 0 ||
+                    noRows.Bind(bad).ToList(session).Count != 0)
+                    throw new InvalidDataException("A skipped projection evaluated its frozen JSON input.");
+            }
             try
             {
                 template.Bind(relative);
