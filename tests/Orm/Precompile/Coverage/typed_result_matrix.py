@@ -117,16 +117,10 @@ def verify_admitted_results(family, active, observations, modes):
     })
     quoted = {"Text": 'value/"abc"', "Binary": "bytes/2261626322", "Varchar3": None, "Uuid": None}
     json_null = {"Text": "value/null", "Json": "value/null", "Binary": "bytes/6E756C6C"}
-    time_types = {"Date", "Time", "Time3", "Timestamp", "Timestamp3"}
+    # Only documented type/codec exclusions lack a physical template.
+    restricted = {"PostgreSql": {"UInt64"}, "Sqlite": {"UInt64", "OffsetTime"},
+                  "MySql": {"OffsetTime"}, "MariaDb": {"OffsetTime"}}[family]
     for receiver in ("Value", "Query"):
-        # Assert the already verified templates. A previously restricted shape can
-        # become available only with the same independent value and null checks.
-        if family == "PostgreSql":
-            restricted = {"UInt64"}
-        elif family == "Sqlite":
-            restricted = time_types | {"UInt64", "OffsetTime", "TimestampTz"}
-        else:
-            restricted = {"OffsetTime", "TimestampTz"}
         for target, value in values.items():
             for nullable in ("Optional", "Required"):
                 sql_null = "null" if nullable == "Optional" else "KORM-MAP-003/Read"
