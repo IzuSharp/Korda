@@ -71,6 +71,8 @@ internal static class SqliteJsonFrozenTemporal
                 throw MissingContext(mysql, needed);
             return;
         }
+        if (!mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.Number &&
+            UnscaledCompactDate(item.GetRawText())) return;
         if (item.ValueKind != JsonValueKind.String) throw Unproven(mysql);
 
         string text = item.GetString()!;
@@ -83,7 +85,7 @@ internal static class SqliteJsonFrozenTemporal
         }
         else if (CanonicalShape(text, kind) ||
             mysql && kind == "timestamp" && CanonicalShape(text, "date") ||
-            mysql && kind == "date" && EnglishOrCompactDate(text)) return;
+            kind == "date" && (EnglishOrCompactDate(text) || !mysql && text.Length == 6 && DigitsOnly(text))) return;
         if (SqlJsonTemporalContext.Missing(text, kind, constraint.IsQuery) is { } reason)
             throw MissingContext(mysql, reason);
         if (mysql) throw Unproven(mysql);
@@ -100,6 +102,30 @@ internal static class SqliteJsonFrozenTemporal
         throw Unproven(mysql);
     }
 
+    // PostgreSQL jsonb preserves the numeric display scale. 20240229 and
+    // 2.0240229e7 become the same date input, while 20240229.0 retains the dot.
+    private static bool UnscaledCompactDate(ReadOnlySpan<char> number)
+    {
+        if (number.IsEmpty || number[0] == '-') return false;
+        int e = number.IndexOfAny('e', 'E');
+        var mantissa = e < 0 ? number : number[..e];
+        int exponent = 0;
+        if (e >= 0 && !int.TryParse(number[(e + 1)..], NumberStyles.AllowLeadingSign,
+            CultureInfo.InvariantCulture, out exponent)) return false;
+        int point = mantissa.IndexOf('.');
+        int fraction = point < 0 ? 0 : mantissa.Length - point - 1;
+        if (exponent < fraction) return false;
+        bool nonzero = false;
+        int significant = 0;
+        foreach (char c in mantissa)
+        {
+            if (c == '.') continue;
+            nonzero |= c != '0';
+            if (nonzero) significant++;
+        }
+        return nonzero && (long)significant + exponent - fraction is 6 or 8;
+    }
+
     private static bool EnglishOrCompactDate(string text)
     {
         if (text.Equals("epoch", StringComparison.OrdinalIgnoreCase) || text.Length == 8 && DigitsOnly(text)) return true;
@@ -108,7 +134,7 @@ internal static class SqliteJsonFrozenTemporal
         if (fields.Length != 3 || fields[2].Length != 4 || !DigitsOnly(fields[2])) return false;
         bool dayFirst = char.IsAsciiDigit(text[0]);
         string month = fields[dayFirst ? 1 : 0], day = fields[dayFirst ? 0 : 1];
-        if (day.Length is < 1 or > 2 || !DigitsOnly(day)) return false;
+        if (day.Length is < 1 or > 2 || !DigitsOnly(day) || !month.All(char.IsAsciiLetter)) return false;
         var names = DateTimeFormatInfo.InvariantInfo;
         for (int i = 1; i <= 12; i++)
             if (month.Equals(names.GetMonthName(i), StringComparison.OrdinalIgnoreCase) ||

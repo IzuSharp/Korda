@@ -23,6 +23,11 @@ internal static partial class Program
                 (null, null), ("{}", empty), ("""{"calendar.day":null}""", query ? error : null),
                 ("""{"calendar.day":"2024-02-29","unused":"now"}""", leap),
                 ("""{"calendar.day":"now","calendar.day":"2024-02-29"}""", leap),
+                ("""{"calendar.day":20240229}""", leap), ("""{"calendar.day":2.0240229e7}""", leap),
+                ("""{"calendar.day":"Feb 29 2024"}""", leap), ("""{"calendar.day":"29 February 0300"}""", error),
+                ("""{"calendar.day":"epoch"}""", new DateOnly(1970, 1, 1)), ("""{"calendar.day":"00000101"}""", error),
+                ("""{"calendar.day":690101}""", new DateOnly(2069, 1, 1)),
+                ("""{"calendar.day":"700101"}""", new DateOnly(1970, 1, 1)),
                 ("""{"calendar.day":"0300-02-29"}""", error),
                 ("""{"calendar.day":"0400-02-29"}""", new DateOnly(400, 2, 29)),
                 ("""{"calendar.day":"2023-02-29"}""", error), ("""{"calendar.day":false}""", error)
@@ -30,6 +35,18 @@ internal static partial class Program
             {
                 JsonText? value = text is null ? null : JsonText.Parse(text);
                 Check(template.Bind(ParameterValues.Empty.With(input, value)).Single(session) == result);
+            }
+            // A stored jsonb numeric retains its written scale. PostgreSQL can
+            // parse 700101.001 as a date in year 700101, outside DateOnly's range.
+            foreach (var raw in new[] { "20240229.0", "700101.001", "2024.002" })
+            {
+                var otherForm = (JsonText?)JsonText.Parse("{\"calendar.day\":" + raw + "}");
+                try
+                {
+                    template.Bind(ParameterValues.Empty.With(input, otherForm));
+                    throw new InvalidOperationException("A scaled numeric bypassed its distinct calendar grammar.");
+                }
+                catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { }
             }
             var paddedNow = JsonText.Parse("""{"calendar.day":"\tNOW\n"}""");
             if (query)

@@ -64,10 +64,11 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
             (Kind == "date" ? "length(word)=10" : "length(word)>=19") +
                 " AND substr(word,5,1)='-' AND substr(word,8,1)='-' AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
 
+        string accepted = Kind == "date" ? "json_type(j) IN ('text','integer','real')" : "json_type(j)='text'";
         writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? "1" : "0")} " +
-            $"WHEN json_type(j)='text' THEN (SELECT CASE WHEN {valid} THEN ");
+            $"WHEN {accepted} THEN (SELECT CASE WHEN {valid} THEN ");
         if (Kind == "timestamptz") WriteBoundInstant(writer);
-        else if (Kind == "date") writer.Write("word");
+        else if (Kind == "date") writer.Write("CASE WHEN y>0 THEN word ELSE 1 END");
         else
         {
             string canonical = Kind == "timestamp"
@@ -79,7 +80,32 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         }
         writer.Write(" ELSE 1 END FROM (SELECT word,CAST(substr(word,1,4) AS INTEGER) AS y," +
             "CAST(substr(word,6,2) AS INTEGER) AS m,CAST(substr(word,9,2) AS INTEGER) AS d " +
-            "FROM (SELECT j ->> '$' AS word))) ELSE 1 END");
+            "FROM (");
+        if (Kind == "date") WriteFrozenDateWord(writer);
+        else writer.Write("SELECT j ->> '$' AS word");
+        writer.Write("))) ELSE 1 END");
+    }
+
+    private static void WriteFrozenDateWord(ISqlWriter writer)
+    {
+        // Bind proves each selected item. ISO input keeps its original month/day
+        // validation. An unscaled six-digit calendar follows PostgreSQL's 1970 pivot.
+        writer.Write("""
+            WITH date_word(w) AS (SELECT CASE json_type(j) WHEN 'text' THEN j ->> '$'
+              ELSE CAST(CAST(j ->> '$' AS INTEGER) AS TEXT) END),
+            pieces(w,a,b,y) AS (SELECT w,substr(w,1,instr(w,' ')-1),
+              substr(w,instr(w,' ')+1,length(w)-instr(w,' ')-5),substr(w,-4) FROM date_word),
+            fields(w,y,mon,day) AS (SELECT w,y,
+              CASE WHEN a GLOB '[0-9]*' THEN b ELSE a END,
+              CASE WHEN a GLOB '[0-9]*' THEN a ELSE b END FROM pieces)
+            SELECT CASE WHEN lower(w)='epoch' THEN '1970-01-01'
+              WHEN length(w) IN (6,8) AND w NOT GLOB '*[^0-9]*' THEN
+                CASE WHEN length(w)=8 THEN '' WHEN substr(w,1,2)<'70' THEN '20' ELSE '19' END ||
+                substr(w,1,length(w)-4)||'-'||substr(w,-4,2)||'-'||substr(w,-2)
+              WHEN instr(w,' ')>0 AND length(mon)>=3 THEN printf('%s-%02d-%02d',y,
+                (instr('janfebmaraprmayjunjulaugsepoctnovdec',lower(substr(mon,1,3)))+2)/3,CAST(day AS INTEGER))
+              ELSE w END AS word FROM fields
+            """);
     }
 
     // SQLite's built-in datetime modifiers lose microseconds and the 3.45
