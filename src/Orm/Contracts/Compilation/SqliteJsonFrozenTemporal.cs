@@ -78,8 +78,30 @@ internal static class SqliteJsonFrozenTemporal
                 date.Kind == SqlJsonNumericDateKind.CalendarDate && (!mysql || date.Year <= 9999)) return;
             throw Unproven(mysql);
         }
-        if (mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.String &&
-            UnprovedOrdinalDate(item.GetString()!)) throw Unproven(mysql);
+        if (mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.String)
+        {
+            string textValue = item.GetString()!;
+            var stripped = textValue.AsSpan().Trim(" \t\r\n\v\f");
+            if (UnprovedOrdinalDate(stripped)) throw Unproven(mysql);
+            if (stripped.Length != textValue.Length)
+            {
+                string calendar = stripped.ToString();
+                if (CanonicalShape(calendar, "date") || EnglishOrCompactDate(calendar, mysql)) return;
+                if (SqlJsonTemporalContext.Missing(calendar, "date", false) is { } needed)
+                {
+                    var serialized = textValue.AsSpan().Trim(' ');
+                    if (!constraint.IsQuery || serialized.SequenceEqual(stripped)) throw MissingContext(mysql, needed);
+                    // A trailing escaped vertical tab is accepted after a numeric date or a relative day, but not "now".
+                    // Other escaped padding on these individual words makes PostgreSQL take ON ERROR.
+                    if (!stripped.Contains(' '))
+                    {
+                        if (!stripped.Equals("now", StringComparison.OrdinalIgnoreCase) && serialized[^1] == '\v' &&
+                            serialized[..^1].TrimEnd(' ').SequenceEqual(stripped)) throw MissingContext(mysql, needed);
+                        return;
+                    }
+                }
+            }
+        }
         if (checkValueContext)
         {
             if (item.ValueKind == JsonValueKind.String &&

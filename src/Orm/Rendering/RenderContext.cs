@@ -56,13 +56,25 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
         return placeholder.Length == 0 ? placeholder : profile.Rules!.FormatParameter(placeholder, type, this);
     }
 
-    // Checking a document before opening the command requires an expression
-    // that executes even on otherwise empty inputs. A bare scalar SELECT has one row.
-    internal bool IsSingleProjection(SqlNode expression) => root is SelectNode
-        { Projection: [var projection], From: null or NoTableNode, Where: null or TruthNode { Value: true }, Having: null, Qualify: null,
-          Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true, OrderBy.IsEmpty: true, Ctes.IsEmpty: true,
-          Distinct.Kind: SelectDistinctKind.All, Hint: null, LockClause: null, Limit: null, Offset: null, Seek: null } &&
-        ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression);
+    // Bind can inspect the selected temporal member only when the projection is certain to execute.
+    // A known empty page still needs the original SQL, parameter slots and result metadata.
+    internal bool? FrozenProjectionRuns(SqlNode expression)
+    {
+        if (root is not SelectNode
+            { Projection: [var projection], From: null or NoTableNode or TableNode, Where: null or TruthNode,
+              Having: null, Qualify: null, Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true,
+              OrderBy.IsEmpty: true, Ctes.IsEmpty: true, Distinct.Kind: SelectDistinctKind.All, Hint: null,
+              LockClause: null, Seek: null, LimitPercent: false, LimitWithTies: false } select ||
+            !ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression))
+            return null;
+        if (select.Where is TruthNode { Value: false } || select.Limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } })
+            return false;
+        if (select.From is null or NoTableNode &&
+            select.Limit is null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: > 0 } } &&
+            select.Offset is null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } })
+            return true;
+        return null;
+    }
 
     internal void RequireTemporalContext(SlotId slot, JsonTemporalMemberConstraint member) =>
         frozenValueContext = (slot, member);

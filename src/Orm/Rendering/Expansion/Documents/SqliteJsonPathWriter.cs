@@ -53,8 +53,9 @@ internal static class SqliteJsonPathWriter
         bool temporalChoice = false;
         bool temporalDocument = false;
         JsonTemporalMemberConstraint? boundTemporalMember = null;
-        if (temporal is not null && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
-            writer is RenderContext ctx && ctx.IsSingleProjection(node))
+        bool? frozenProjection = temporal is not null && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
+            writer is RenderContext ctx ? ctx.FrozenProjectionRuns(node) : null;
+        if (frozenProjection.HasValue)
         {
             if (!dynamicPath && !strict && steps is [{ Kind: '.', Path: var memberPath }])
                 boundTemporalMember = new(SqliteJsonFixedInput.MemberName(memberPath), node.ResultType, query);
@@ -70,7 +71,7 @@ internal static class SqliteJsonPathWriter
         bool serializedDateWhitespace = false;
         bool invalidTemporal = false;
         SqlNode? normalizedTemporal = null;
-        bool nontemporalItem = temporal is not null && query && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
+        bool nontemporalItem = temporal is not null && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
         if (temporal is not null && boundTemporalMember is null && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice)))
         {
             // A literal root, container or missing member has the same outcome
@@ -264,6 +265,8 @@ internal static class SqliteJsonPathWriter
         else if (boundTemporalMember is not null) temporal!.WriteBoundMember(query, writer);
         else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, serializedDateWhitespace, writer);
         else if (temporal is not null && !nontemporalItem && !invalidTemporal) temporal.WriteValue(query, temporalDocument || literalTemporal || normalizedTemporal is not null, normalizedTemporal is not null, writer);
+        else if (nontemporalItem && !query)
+            writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {jsonNull} ELSE {failure} END");
         else if (nontemporalItem || invalidTemporal || query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (storedInteger) SqliteJsonStoredInteger.Write(query, writer);
@@ -300,7 +303,7 @@ internal static class SqliteJsonPathWriter
         if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
         else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer, arrayWildcard: boundTemporalMember?.PathSlot is not null);
         writer.Write(")) END FROM (SELECT ");
-        if (boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
+        if (frozenProjection == true && boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
             writer.Write(parameterWriter.NextParameter(sourceParameter.Slot, -1, sourceParameter.Type,
                 ParameterValueConstraint.SqliteJsonTemporalMember, boundTemporalMember));
         else writer.Visit(normalizedTemporal ?? document, 0);
@@ -309,8 +312,8 @@ internal static class SqliteJsonPathWriter
         {
             writer.Write(", ");
             writer.Visit(boundPath is null ? path :
-                boundPath with { Constraint = boundTemporalMember?.PathSlot is not null ? ParameterValueConstraint.SqliteJsonTemporalPath :
-                    ParameterValueConstraint.SqliteJsonMemberIndexPath }, 0);
+                boundPath with { Constraint = boundTemporalMember?.PathSlot is null ? ParameterValueConstraint.SqliteJsonMemberIndexPath :
+                    frozenProjection == true ? ParameterValueConstraint.SqliteJsonTemporalPath : ParameterValueConstraint.None }, 0);
             writer.Write(" AS bound_path");
         }
         writer.Write(" LIMIT 1 OFFSET 0)), coalesce(");

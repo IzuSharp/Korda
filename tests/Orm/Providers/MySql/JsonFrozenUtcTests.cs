@@ -72,4 +72,60 @@ internal static class JsonFrozenUtcTests
             }
         }
     }
+
+    internal static void StoredTypeNames(MySqlConnection connection, OrmSession session, SqlProfile profile)
+    {
+        using var setup = connection.CreateCommand();
+        setup.CommandText = "CREATE TEMPORARY TABLE stored_utc_types(id INT PRIMARY KEY, payload JSON, fallback DATETIME(6))";
+        setup.ExecuteNonQuery();
+        setup.CommandText = "INSERT INTO stored_utc_types VALUES (@id,@doc,DATE_ADD('2005-03-01',INTERVAL @id DAY))";
+        var index = setup.Parameters.Add("@id", MySqlDbType.Int32);
+        var value = setup.Parameters.Add("@doc", MySqlDbType.LongText);
+        var documents = new List<(string? Text, bool InvalidInput)>
+        {
+            (null, false), ("null", false), ("false", false), ("{}", false), ("\"2000-02-29T05:45:30Z\"", false),
+            ("""{"n":"1e999999"}""", false), ("""{"n":"\u0000"}""", true), ("""{"n":"\\u0000"}""", false),
+            ("{\"padding\":\"" + new string('x', 70_000) + "\",\"n\":\"\\u0000\"}", true)
+        };
+        if (profile.Family == DatabaseFamily.MariaDb)
+            documents.Add(("""{"n":1e131072}""", true));
+        for (int i = 0; i < documents.Count; i++)
+        {
+            index.Value = i;
+            value.Value = (object?)documents[i].Text ?? DBNull.Value;
+            setup.ExecuteNonQuery();
+        }
+
+        var table = Table.Define(Sql.Name("stored_utc_types")).As("status");
+        var id = table.Column("id", SqlTypes.Int32);
+        var doc = table.Column("payload", Sql.NullableJsonType);
+        var target = SqlTypes.NullableTimestampTz.Precision(3);
+        var fallback = table.Column("fallback", target);
+        var path = Sql.Literal("$.type()");
+        foreach (var field in new[] { Sql.JsonValue(doc, path), Sql.JsonQuery(doc, path),
+                     Sql.JsonQuery(doc, path).WithConditionalWrapper(), Sql.JsonQuery(doc, path).WithUnconditionalWrapper() })
+        {
+            var converted = field.Returning(target).ErrorOnEmpty().DefaultOnError(fallback);
+            var query = Sql.Select(converted).From(table);
+            for (int i = 0; i < documents.Count; i++)
+            {
+                var selected = query.Where(id.Eq(Sql.Literal(i)));
+                if (documents[i].InvalidInput)
+                {
+                    try { selected.Single(session); throw new InvalidDataException("Invalid stored JSONB input reached the UTC fallback."); }
+                    catch (MySqlException error) when (error.SqlState == "22003") { }
+                }
+                else
+                {
+                    DateTimeOffset? expected = i == 0 ? null : new DateTimeOffset(2005, 3, 1, 0, 0, 0, TimeSpan.Zero).AddDays(i);
+                    if (selected.Single(session) != expected)
+                        throw new InvalidDataException($"Incorrect stored type-name UTC fallback on row {i}.");
+                }
+            }
+            var fail = Sql.Select(field.Returning(target).NullOnEmpty().ErrorOnError()).From(table);
+            if (fail.Where(id.Eq(0)).Single(session) is not null) throw new InvalidDataException("SQL NULL evaluated the conversion error.");
+            try { fail.Where(id.Eq(1)).Single(session); throw new InvalidDataException("ERROR ON ERROR accepted JSON null's type name."); }
+            catch (MySqlException ex) when (ex.SqlState is "22003" or "21000") { }
+        }
+    }
 }

@@ -26,8 +26,9 @@ internal static class SqliteJsonTemporalItemCases
             var error = Watch("temporal_error", table.Column("r", target));
             foreach (var (kind, path) in paths)
             {
-                var query = Sql.JsonQuery(Watch("temporal_doc", document), Sql.Literal(path)).Returning(target);
-                foreach (var (wrapper, selected) in new[] { ("plain", query), ("conditional", query.WithConditionalWrapper()),
+                var source = Watch("temporal_doc", document);
+                var query = Sql.JsonQuery(source, Sql.Literal(path)).Returning(target);
+                foreach (var (wrapper, selected) in new[] { ("value", Sql.JsonValue(source, Sql.Literal(path)).Returning(target)), ("plain", query), ("conditional", query.WithConditionalWrapper()),
                         ("array", query.WithUnconditionalWrapper()) })
                 {
                     var writer = new TestWriter(profile, _ => throw new InvalidOperationException("Unexpected temporal capture."));

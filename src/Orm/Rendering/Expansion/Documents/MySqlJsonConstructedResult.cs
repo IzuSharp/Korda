@@ -8,6 +8,9 @@ internal static class MySqlJsonConstructedResult
         if ((!query && node.Operation != FunctionId.JsonValue) || node.Returning is not { } target)
             return false;
         var profile = writer.Profile;
+        if (node.Arguments is [JsonConstructionNode constructed, ParameterNode { ConversionId: null,
+                Constraint: ParameterValueConstraint.None } selector] && TryCapturedDate(node, constructed, selector, target, query, writer))
+            return true;
         if (node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
@@ -74,6 +77,87 @@ internal static class MySqlJsonConstructedResult
                 writer.Visit(outcome.DefaultValue, 0);
             else
                 MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, result.Store, Unsupported), outcome, result.Store);
+        }
+    }
+
+    private static bool TryCapturedDate(JsonConstructionNode node, JsonConstructionNode document,
+        ParameterNode selector, SqlTypeDescriptor target, bool query, ISqlWriter writer)
+    {
+        if (target != SqlTypes.Date.Descriptor && target != SqlTypes.NullableDate.Descriptor ||
+            document.Returning is not null || node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without) ||
+            node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
+            node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
+        // For QUERY, serializing an entire object can make its key part of PostgreSQL date input.
+        // A singleton array and both VALUE constructors have no such dependency.
+        var column = document switch
+        {
+            { Operation: FunctionId.JsonArray, Arguments: [ColumnNode c] } => c,
+            { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key }, Value: ColumnNode c }] }
+                when !query && !key.Value.Contains('\0') => c,
+            _ => null
+        };
+        if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null) return false;
+        string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(column.Type) ?? column.Type);
+        bool timestamp = sourceStore?.StartsWith("DATETIME(", StringComparison.Ordinal) == true;
+        if (sourceStore != "DATE" && !timestamp) return false;
+        var capabilities = writer is RenderContext context ? context.Capabilities :
+            writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-query.constructed-temporal",
+                "document.mysql-family.constructed-temporal", ExpansionPhase.Dialect))
+            throw ExpansionSelect.Unsupported(writer.Profile, "document.returning.unimplemented-or-invalid-rule");
+        MySqlJsonOutcomePolicy.Validate(node, writer);
+        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document) + "j";
+        string present = alias + ".present", value = alias + ".v";
+        string item = query ? "CASE WHEN JSON_TYPE(" + value + ")='ARRAY' AND JSON_LENGTH(" + value +
+            ")=1 THEN JSON_EXTRACT(" + value + ",'$[0]') ELSE " + value + " END" : value;
+        string source = MySqlStoredJsonPath.Column(column, writer);
+        string date = timestamp ? "DATE(" + source + ")" : source;
+        // Let each server serialize its declared DATETIME precision before using the
+        // string in the shape. DATE(column) extracts the day even at the last microsecond.
+        string sample = timestamp
+            ? "JSON_UNQUOTE(JSON_EXTRACT(JSON_ARRAY(CAST('2000-01-01 00:00:00' AS " + sourceStore + ")),'$[0]'))"
+            : "'2000-01-01'";
+        // The selector can navigate and inspect JSON kinds and lengths. Every non-null
+        // calendar leaf is a string, and neither type() nor size() can produce its date prefix.
+        // Walk the two possible shapes independently so the recursive CTE never has to
+        // see the outer row. MariaDB cannot correlate through that derived table.
+        writer.Write("(CASE WHEN " + source + " IS NULL THEN ");
+        WriteSelected(false);
+        writer.Write(" ELSE ");
+        WriteSelected(true);
+        writer.Write(" END)");
+        return true;
+
+        void WriteSelected(bool hasDate)
+        {
+            writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
+            MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, present, "DATE", writer);
+            if (!query && !hasDate)
+                writer.Write(" WHEN " + present + "=1 AND (JSON_TYPE(" + value + ")='NULL' OR " + value + " IS NULL) THEN NULL");
+            if (hasDate)
+                writer.Write(" WHEN " + present + "=1 AND JSON_TYPE(" + item + ")='STRING' AND LEFT(JSON_UNQUOTE(" +
+                    item + "),10)='2000-01-01' AND NOT (" + MySqlJsonTemporal.InvalidDate(date) + ") THEN " + date);
+            writer.Write(" ELSE ");
+            MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, present, "DATE", writer);
+            writer.Write(" END AS DATE) FROM ");
+            MySqlBoundJsonPath.Write(document, selector, false, writer, writeInput: () =>
+            {
+                bool array = document.Operation == FunctionId.JsonArray;
+                if (!hasDate && document.NullPolicy == DocumentNullPolicy.Absent)
+                {
+                    writer.Write(array ? "'[]'" : "'{}'");
+                    return;
+                }
+                writer.Write(array ? "JSON_ARRAY(" : "JSON_OBJECT(");
+                if (!array)
+                {
+                    writer.Visit(document.Members[0].Key, 0);
+                    writer.Write(",");
+                }
+                writer.Write(hasDate ? sample : "NULL");
+                writer.Write(")");
+            });
+            writer.Write(" AS " + alias + ")");
         }
     }
 

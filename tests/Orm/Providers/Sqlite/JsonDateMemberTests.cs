@@ -10,6 +10,26 @@ internal static partial class Program
         var document = Sql.Value(input);
         var path = Sql.Literal("$.\"calendar.day\"");
         DateOnly? empty = new(1991, 1, 1), error = new(1992, 1, 1), leap = new(2024, 2, 29);
+        SqlTemplates.DeclareMutation("CREATE TEMP TABLE temporal_value_items (id INTEGER, doc TEXT)", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        SqlTemplates.DeclareMutation("""
+            INSERT INTO temporal_value_items VALUES
+            (1,NULL), (2,'{}'), (3,'{"v":[true]}'), (4,'{"v":[null]}'),
+            (5,'{"v":["now"]}'), (6,'{"v":[null,null]}')
+            """, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        var items = Table.Define(Sql.Name("temporal_value_items"));
+        var stored = items.Column("doc", Sql.NullableJsonType);
+        foreach (var (selectorText, expected) in new (string, DateOnly?[])[]
+        {
+            ("$.v[*].type()", [null, empty, error, error, error, error]),
+            ("$.v[*]?(@.type() == \"null\")", [null, empty, empty, null, empty, error])
+        })
+        {
+            var result = Sql.JsonValue(stored, Sql.Literal(selectorText)).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var rows = Sql.Select(result).From(items).OrderBy(items.Column("id", SqlTypes.Int32).Asc()).ToList(session);
+            Check(rows.SequenceEqual(expected));
+        }
         var scalar = Sql.JsonValue(document, path).Returning(SqlTypes.NullableDate)
             .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
         var serialized = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableDate)
@@ -195,10 +215,32 @@ internal static partial class Program
         }
         catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { }
 
-        // The engine can skip a filtered projection entirely. Its temporal
-        // operator cannot use the eager document constraint.
-        try { SqlRenderer.Render(Sql.Select(scalar).Where(Sql.False()), profile); }
-        catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { return; }
-        throw new InvalidOperationException("A filtered projection installed an unconditional document constraint.");
+        var absolute = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"calendar.day":"2024-02-29"}"""));
+        var relative = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"calendar.day":"now"}"""));
+        foreach (var result in new[] { scalar, serialized })
+        {
+            var retained = SqlRenderer.Render(Sql.Select(result).LimitLiteral(1).Offset(Sql.Literal(0L)), profile);
+            Check(retained.Bind(absolute).Single(session) == leap);
+            try
+            {
+                retained.Bind(relative);
+                throw new InvalidOperationException("The retained projection lost its transaction clock check.");
+            }
+            catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start") { }
+        }
+        var selected = Sql.Select(scalar);
+        var catalog = selected.From(Table.Define(Sql.Name("sqlite_schema")));
+        foreach (var skipped in new[] { selected.Where(Sql.False()), selected.LimitLiteral(0), catalog.Where(Sql.False()), catalog.LimitLiteral(0) })
+        {
+            var template = SqlRenderer.Render(skipped, profile);
+            Check(template.Parameters.Any(parameter => parameter.Slot == input.Id));
+            Check(template.Bind(relative).ToList(session).Count == 0);
+        }
+        foreach (var uncertain in new[] { selected.LimitLiteral(1).Offset(Sql.Literal(1L)), selected.Limit(1) })
+        {
+            try { SqlRenderer.Render(uncertain, profile); }
+            catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
+            throw new InvalidOperationException("A potentially skipped projection installed an unconditional document constraint.");
+        }
     }
 }

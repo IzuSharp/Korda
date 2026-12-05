@@ -7,7 +7,7 @@ internal static class MySqlBoundJsonQueryTemporal
         if (node is not { Operation: FunctionId.JsonValue, Returning: { } target,
                 Arguments: [ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } document, var path] } ||
             target.Id.Value is not ("date" or "time" or "timestamp") || !SqliteJsonFrozenTemporal.Supports(target) ||
-            !context.IsSingleProjection(node)) return;
+            context.FrozenProjectionRuns(node) != true) return;
         // This query will evaluate its sole projection. Constrain just the physical uses of the
         // original document, preserving the provider's existing VALUE conversion and parameter order.
         JsonTemporalMemberConstraint? member = path switch
@@ -30,7 +30,7 @@ internal static class MySqlBoundJsonQueryTemporal
             MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(type) ?? type);
         if (store is null || utc.HasValue && writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00" ||
             node.Arguments is not [ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } document, var path] ||
-            writer is not RenderContext context || !context.IsSingleProjection(node) ||
+            writer is not RenderContext context || context.FrozenProjectionRuns(node) is not { } executes ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
             return false;
@@ -58,8 +58,16 @@ internal static class MySqlBoundJsonQueryTemporal
         // Retain the original document and validate all its JSONB tokens before selecting a member.
         // The bind restriction only establishes the selected string's lexical form.
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        void Document() => writer.Write(context.CollectParameter(document.Slot, -1, document.Type,
-            ParameterValueConstraint.MySqlJsonTemporalMember, member));
+        void Document() => WriteDocument(true);
+        void WriteDocument(bool inspectMember)
+        {
+            bool validate = executes && inspectMember;
+            var parameter = context.CollectParameter(document.Slot, -1, document.Type,
+                validate ? ParameterValueConstraint.MySqlJsonTemporalMember : ParameterValueConstraint.None, validate ? member : null);
+            // MariaDB can materialize JSON_TABLE even under LIMIT 0 on the outer query.
+            // Retain its typed parameter while keeping the unvisited document out of the input function.
+            writer.Write(executes ? parameter : "CASE WHEN FALSE THEN " + parameter + " ELSE NULL END");
+        }
         bool nestedDate = query && calendar;
         writer.Write(nestedDate ? "(WITH RECURSIVE " : "(WITH ");
         if (mysql)
@@ -101,7 +109,7 @@ internal static class MySqlBoundJsonQueryTemporal
         if (calendar) MySqlFrozenJsonDate.WriteSource(writer, query);
         writer.Write(" SELECT CAST(CASE WHEN ");
         if (mysql) writer.Write("(SELECT raw_doc FROM frozen_source)");
-        else writer.Write(context.CollectParameter(document.Slot, -1, document.Type, ParameterValueConstraint.None));
+        else WriteDocument(false);
         writer.Write(" IS NULL THEN NULL WHEN present=0 THEN ");
         MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, "frozen_item.present", store, writer);
         if (!query) writer.Write(" WHEN present=1 AND (kind='NULL' OR kind IS NULL) THEN NULL");
