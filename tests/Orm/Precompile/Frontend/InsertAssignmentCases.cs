@@ -53,7 +53,6 @@ internal static class InsertAssignmentCases
         conflicts.Add((setup,"(int)MutationSort.From(id.Asc(NullOrder.Last)).Nulls",(int)Korda.Orm.NullOrder.Last));
         conflicts.Add((setup,"MutationSort.From(id.SortDefault()).Field.ColumnName.PartsCount()",1));
         ClosedMetadataCases.Verify(basis,profiles,"TouchedConflictAssignments",conflicts);
-
         ClosedMetadataCases.Verify<bool>(basis,profiles,"TouchedIgnoreAssignments",[
             (setup,typed+".OnDuplicateKeyIgnore().ConflictOptions().GetOnDuplicateKeyIgnore()",true),
             (setup,typed+".OnConflictDoNothing().ConflictOptions().GetOnDuplicateKeyIgnore()",true)]);

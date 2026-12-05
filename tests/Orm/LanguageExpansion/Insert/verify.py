@@ -94,8 +94,10 @@ def run_servers(sql, args):
         for label in ("conflict-key", "unique-key", "primary-key", "previous"):
             db.execute("DELETE FROM scores")
             db.execute("INSERT INTO scores VALUES('Alice',1)")
-            values = ("ALICE","Reserved") if label == "previous" else ("ALICE",)
-            db.execute(read("Sqlite",label), values)
+            bindings = {"p0": "ALICE"}
+            if label == "previous":
+                bindings["p1"] = "Reserved"
+            db.execute(read("Sqlite",label), bindings)
             expected = "Reserved" if label == "previous" else "Alice"
             assert db.execute("SELECT name,score FROM scores").fetchone() == (expected,7),label
             assert db.execute("SELECT name FROM key_updates").fetchall() == ([("Reserved",)] if label == "previous" else []),label
