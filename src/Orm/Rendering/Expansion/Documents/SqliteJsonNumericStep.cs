@@ -29,13 +29,15 @@ internal static class SqliteJsonNumericStep
     internal static readonly string RoundedValue = SplitDecimal + """
          , rounding(negative,whole,tail,prefix,increment) AS (
            SELECT negative,whole,tail,rtrim(whole,'9'),CASE WHEN s.op IN ('i','l') THEN substr(tail,1,1)>='5' ELSE rtrim(tail,'0')<>'' AND ((s.op='f')=negative) END FROM split
-         ), rounded(j) AS (
-         SELECT CASE WHEN s.op='b' AND tail<>'' THEN NULL
-          WHEN s.op IN ('a','q') THEN CASE WHEN s.op='q' AND negative AND (whole<>'0' OR rtrim(tail,'0')<>'') THEN '-' ELSE '' END||whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END
-           ELSE CASE WHEN negative AND (whole<>'0' OR increment) THEN '-' ELSE '' END ||
-           CASE WHEN NOT increment THEN whole ELSE
+         ), rounded_magnitude(negative,whole,tail,increment,magnitude) AS (
+           SELECT negative,whole,tail,increment,CASE WHEN NOT increment THEN whole ELSE
              (CASE WHEN prefix='' THEN '1' ELSE substr(prefix,1,length(prefix)-1)||(CAST(substr(prefix,-1) AS INTEGER)+1) END)
              ||replace(hex(zeroblob(length(whole)-length(prefix))),'00','0')
-           END END FROM rounding)
+           END FROM rounding
+         ), rounded(j) AS (
+           SELECT CASE WHEN s.op='b' AND tail<>'' THEN NULL
+             WHEN s.op IN ('a','q') THEN CASE WHEN s.op='q' AND negative AND (whole<>'0' OR rtrim(tail,'0')<>'') THEN '-' ELSE '' END||whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END
+             ELSE CASE WHEN negative AND (whole<>'0' OR increment) THEN '-' ELSE '' END || magnitude
+           END FROM rounded_magnitude)
         """;
 }

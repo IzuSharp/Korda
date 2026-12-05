@@ -1,4 +1,5 @@
 """Compare SQLite's exact decimal wire text with PostgreSQL SQL/JSON coercion."""
+from collections import Counter
 from decimal import Decimal
 import json
 import sqlite3
@@ -150,7 +151,8 @@ def verify_bounded_integers(directory, run, db):
     db.execute("DELETE FROM decimal_inputs")
     integer_sources = ['{"n":' + token + '}' for token in
                        ["-9223372036854775808", "9223372036854775807", "-9223372036854775809",
-                        "9223372036854775808", '"-17"', '"NaN"', "null", "true", "[]", "{}"]] + ["{}", None]
+                        "9223372036854775808", "-9.5", "19.49", "99.5", "-999.5", "-0.49", "0.50",
+                        '"-17"', '"NaN"', "null", "true", "[]", "{}"]] + ["{}", None]
     db.executemany("INSERT INTO decimal_inputs(d) VALUES(?)", [(d,) for d in integer_sources])
     values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(integer_sources))
     for name, path in (("", "$.n.bigint()"), ("positive-", "$.n.bigint() ? (@ > 0)"),
@@ -160,6 +162,10 @@ def verify_bounded_integers(directory, run, db):
             sql = (directory / f"sqlite-json-bounded-bigint-{name}{receiver}.sql").read_text()
             expected = reference_rows(run, values, f"""(JSON_{receiver}(d::json, '{path}' RETURNING numeric))::text""")
             actual = db.execute(sql + " ORDER BY rowid").fetchall()
+            db.execute("CREATE TEMP VIEW converted(n) AS " + sql)
+            viewed = db.execute("SELECT n FROM converted").fetchall()
+            db.execute("DROP VIEW converted")
+            assert Counter(viewed) == Counter(actual), (path, receiver, viewed)
             for source, (value,), reference in zip(integer_sources, actual, expected, strict=True):
                 assert value == (int(reference) if reference is not None else None), (path, receiver, source, value, reference)
     db.execute("DELETE FROM decimal_inputs")
