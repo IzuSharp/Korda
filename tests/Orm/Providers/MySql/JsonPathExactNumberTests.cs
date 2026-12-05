@@ -250,8 +250,8 @@ internal static class JsonPathExactNumberTests
 
     private static BigInteger? MixedValueAt(OrmSession session, string path) =>
         Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse(MixedNumbers)), Sql.Value(path, SqlTypes.Text))
-            .Returning(SqlTypes.NullableDecimalInteger).DefaultOnEmpty(Sql.Literal((BigInteger?)17, SqlTypes.NullableDecimalInteger))
-            .DefaultOnError(Sql.Literal((BigInteger?)-23, SqlTypes.NullableDecimalInteger))).Single(session);
+            .Returning(SqlTypes.NullableDecimalInteger).DefaultOnEmpty(Sql.Value((BigInteger?)17, SqlTypes.NullableDecimalInteger))
+            .DefaultOnError(Sql.Value((BigInteger?)-23, SqlTypes.NullableDecimalInteger))).Single(session);
 
     private static decimal? MixedQueryAt(OrmSession session, string path) =>
         Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse(MixedNumbers)), Sql.Value(path, SqlTypes.Text))

@@ -85,7 +85,7 @@ internal static partial class ArrayQueryCases
     internal static void VerifyDocumentOutcomeModels(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyMySqlJsonResult(basis, profiles, "JsonChoiceResultTests.cs.txt", 3);
-        VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 14);
+        VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 16);
         foreach (var candidate in profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb))
         {
             foreach (Action render in new Action[]
