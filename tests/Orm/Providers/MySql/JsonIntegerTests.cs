@@ -100,5 +100,20 @@ internal static class JsonIntegerTests
             throw new Exception("A fractional JSON value was accepted as an exact integer.");
         }
         catch (KordaOrmException e) when (e.Code is "KORM-DIALECT-001" or "KORM-MAP-003") { }
+
+        var rows = Sql.Values(Sql.Row(Sql.Value((BigInteger?)null)), Sql.Row(Sql.Value((BigInteger?)(-limit))),
+            Sql.Row(Sql.Value((BigInteger?)limit)));
+        var inputs = Sql.Cte("integer_inputs", Sql.Select(rows.Column("c1", SqlTypes.NullableDecimalInteger).As("n")).From(rows));
+        var row = inputs.As("j");
+        var n = row.Column("n", SqlTypes.NullableDecimalInteger);
+        var fromRow = Sql.JsonArray(n);
+        var collected = await Sql.Select(Sql.JsonValue(fromRow, path).Returning(SqlTypes.NullableDecimalInteger))
+            .From(row).With(inputs).OrderBy(n.Asc()).ToListAsync(session);
+        var absentFromRow = await Sql.Select(Sql.JsonQuery(fromRow.AbsentOnNull(), path).Returning(SqlTypes.DecimalInteger)
+                .DefaultOnEmpty(Sql.Literal(BigInteger.One)))
+            .From(row).With(inputs).OrderBy(n.Asc()).ToListAsync(session);
+        if (!collected.SequenceEqual(new BigInteger?[] { null, -limit, limit }) ||
+            !absentFromRow.SequenceEqual(new[] { BigInteger.One, -limit, limit }))
+            throw new Exception("A JSON_TABLE alias hid its input row or lost its absent-on-null outcome.");
     }
 }
