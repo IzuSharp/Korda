@@ -82,6 +82,9 @@ def verify_dynamic_temporal(directory, run):
                     expected = [None if item == '<null>' else item for item in run("SET TIME ZONE 'UTC'; " + ";".join(oracle)).splitlines()]
                     actual = [db.execute(bound, (value, path, empty, error)).fetchone()[0] for path in paths]
                     assert actual == expected, (name, form, value, expected, actual)
+                    literal_results = [db.execute((directory / f"sqlite-temporal-dynamic-{name}-literal-{i}-{form}.sql").read_text(),
+                                                  (value, empty, error)).fetchone()[0] for i in range(len(paths))]
+                    assert literal_results == expected, (name, form, value, expected, literal_results)
                     db.executemany("INSERT INTO paths VALUES (?,?)", enumerate(paths))
                     calls.clear()
                     actual = [row[0] for row in db.execute(column, (value, empty, error))]

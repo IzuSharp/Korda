@@ -68,4 +68,20 @@ internal static class NestedTemporalQueries
     internal static DateTimeOffset? QueriedUtc(OrmSession session, DateTimeOffset? value, string path) => Sql.Select(
         Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestampTz)).NullOnNull()).NullOnNull(),
             Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? LiteralQueryRoot(OrmSession session, DateTime? value) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestamp)).NullOnNull()).NullOnNull(), Sql.Literal("$"))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).WithUnconditionalWrapper().NullOnError()).Single(session);
+
+    internal static DateTime? LiteralQueryMissing(OrmSession session, DateTime? value, DateTime? fallback) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestamp)), Sql.Literal("$[1]"))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).DefaultOnEmpty(Sql.Value(fallback, SqlTypes.NullableTimestamp.Precision(3)))).Single(session);
+
+    internal static DateTime? LiteralValueRoot(OrmSession session, DateTime? value, DateTime? fallback) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.Literal("v"), Sql.Value(value, SqlTypes.NullableTimestamp)), Sql.Literal("$"))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).DefaultOnError(Sql.Value(fallback, SqlTypes.NullableTimestamp.Precision(3)))).Single(session);
+
+    internal static DateTime? LiteralValueMissing(OrmSession session, DateTime? value, DateTime? fallback) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.Literal("v"), Sql.Value(value, SqlTypes.NullableTimestamp)), Sql.Literal("$.missing"))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).DefaultOnEmpty(Sql.Value(fallback, SqlTypes.NullableTimestamp.Precision(3)))).Single(session);
 }

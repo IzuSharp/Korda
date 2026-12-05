@@ -69,6 +69,16 @@ foreach (int limit in new[] { 32766, 41 })
         new DateTimeOffset(2024,2,29,23,59,59,999,TimeSpan.Zero).AddTicks(5000), new(2024,3,1,0,0,0,TimeSpan.Zero), true);
     var beforeEpoch = new DateTime(1999,12,31,23,59,59,999,500);
     var leapDay = new DateTime(2024,2,29,23,59,59,999,999);
+    foreach (var read in new Func<OrmSession,DateTime?,DateTime?>[] { NestedTemporalQueries.LiteralQueryRoot, OriginalNestedTemporalQueries.LiteralQueryRoot })
+        if (read(session, beforeEpoch) != new DateTime(1999,12,31,23,59,59,999) || read(session,null) is not null)
+            throw new InvalidDataException("Unexpected timestamp from a literal JSON_QUERY root.");
+    var sentinel = new DateTime(2018,4,1);
+    foreach (var read in new Func<OrmSession,DateTime?,DateTime?,DateTime?>[] {
+        NestedTemporalQueries.LiteralQueryMissing, OriginalNestedTemporalQueries.LiteralQueryMissing,
+        NestedTemporalQueries.LiteralValueRoot, OriginalNestedTemporalQueries.LiteralValueRoot,
+        NestedTemporalQueries.LiteralValueMissing, OriginalNestedTemporalQueries.LiteralValueMissing })
+        if (read(session,leapDay,sentinel) != sentinel || read(session,beforeEpoch,null) is not null)
+            throw new InvalidDataException("A literal temporal selector lost its appropriate outcome default.");
     foreach (var (read, coalescesField) in new (Func<OrmSession,int,Func<DateTime?>,Func<DateTime?>,DateTime?>, bool)[] {
         (NestedTemporalQueries.ChosenTimestamp,false), (OriginalNestedTemporalQueries.ChosenTimestamp,false),
         (NestedTemporalQueries.CoalescedTimestamp,false), (OriginalNestedTemporalQueries.CoalescedTimestamp,false),
@@ -108,5 +118,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 59 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 118 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 59
+    assert len(primary) == 63 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 126 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 63

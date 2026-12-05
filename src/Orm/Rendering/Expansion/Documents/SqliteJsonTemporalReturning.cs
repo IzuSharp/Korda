@@ -30,34 +30,34 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
             // precision. Each possible document and selected scalar has the same temporal kind.
             return SqlSemanticBuilder.RelationalFieldType(item) is { } type && Target(type)?.Kind == Kind;
         });
-        usesChoice = conditional;
+        usesChoice = proven && conditional;
         return proven;
     }
 
-    // A variable JSON_VALUE path may select a container and invoke ON ERROR.
+    // A member/index path may select a container and invoke ON ERROR for JSON_VALUE.
     // For JSON_QUERY, PostgreSQL's temporal input accepts the punctuation
     // around a single scalar. Only a chain of singleton arrays proves that form.
-    internal bool ProvesVariablePath(SqlNode node, bool query)
+    internal bool ProvesDocument(SqlNode node, bool query)
     {
         return SqliteJsonFixedInput.EveryBranch(node, Accepts);
 
         bool Accepts(SqlNode leaf) => leaf switch
         {
             JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
-                (!query || array.Arguments.Length <= 1) && array.Arguments.All(value => ProvesVariablePath(value, query)),
+                (!query || array.Arguments.Length <= 1) && array.Arguments.All(value => ProvesDocument(value, query)),
             JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj when !query =>
                 obj.Members.All(member => member.Key is LiteralNode { Value: TypedLiteral.TextValue } &&
-                    ProvesVariablePath(member.Value, query)),
+                    ProvesDocument(member.Value, query)),
             LiteralNode or ParameterNode => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind,
             _ => false
         };
     }
 
-    internal void WriteValue(bool query, bool variablePath, ISqlWriter writer)
+    internal void WriteValue(bool query, bool maySelectArray, ISqlWriter writer)
     {
         // A wrapper leaves a single ISO temporal input unchanged in PostgreSQL.
         // Selected JSON null uses ON ERROR for QUERY, and returns SQL NULL for VALUE.
-        if (query && variablePath)
+        if (query && maySelectArray)
         {
             writer.Write("CASE WHEN j IS NULL THEN NULL ELSE (WITH RECURSIVE temporal_item(v) AS (" +
                 "SELECT j UNION ALL SELECT v -> 0 FROM temporal_item WHERE json_type(v)='array' AND json_array_length(v)=1) " +

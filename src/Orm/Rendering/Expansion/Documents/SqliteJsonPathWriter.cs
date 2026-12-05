@@ -46,10 +46,16 @@ internal static class SqliteJsonPathWriter
         bool decimalStrings = decimalResult is not null && !query && (dynamicPath ||
             !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps));
         bool temporalChoice = false;
-        bool dynamicTemporal = temporal is not null && dynamicPath;
-        if (temporal is not null && (dynamicPath ? !temporal.ProvesVariablePath(document, query) :
-            !temporal.Proves(document, steps, out temporalChoice)))
-            throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
+        bool temporalDocument = false;
+        if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice)))
+        {
+            // A literal root, container or missing member has the same outcome
+            // as the identical bound selector. Methods may change the item type.
+            temporalDocument = (dynamicPath || steps.All(step => step.Kind is '.' or '[')) &&
+                temporal.ProvesDocument(document, query);
+            if (!temporalDocument)
+                throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
+        }
         // JSON_QUERY converts the serialized item. A selected JSON string still
         // has its quotes, including "NaN". Only a JSON number reaches the binary converter.
         bool numericPath = floating && SqliteJsonFloatingResult.EndsInNumber(steps);
@@ -77,7 +83,7 @@ internal static class SqliteJsonPathWriter
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (requiredResult || utcResult || dynamicTemporal || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
+        if (requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
             emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
@@ -100,7 +106,7 @@ internal static class SqliteJsonPathWriter
             }
             if (bigInteger) RequireResult("bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
             if (narrowInteger) RequireResult("checked-" + node.ResultType.Id.Value, "document.sqlite.json1-checked-integer");
-            if (dynamicTemporal) RequireResult(query ? "singleton-temporal-path" : "homogeneous-temporal-path", "document.sqlite.json1-typed-temporal");
+            if (temporalDocument) RequireResult(query ? "singleton-temporal-path" : "homogeneous-temporal-path", "document.sqlite.json1-typed-temporal");
             if (temporalChoice) RequireResult("typed-temporal-choice", "document.sqlite.json1-typed-temporal");
             if (utcResult) RequireResult("typed-utc-timestamp", "document.sqlite.json1-typed-temporal");
             void RequireResult(string shape, string rule)
@@ -160,7 +166,7 @@ internal static class SqliteJsonPathWriter
             SqliteJsonScalarWire.Write(width, binary, writer);
             writer.Write(" END");
         }
-        else if (temporal is not null) temporal.WriteValue(query, dynamicPath, writer);
+        else if (temporal is not null) temporal.WriteValue(query, temporalDocument, writer);
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (decimalResult is not null) decimalResult.Write(query, decimalStrings, writer);

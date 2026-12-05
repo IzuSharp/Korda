@@ -301,13 +301,22 @@ internal static class SqliteJsonPathCases
             var calendar = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(field).NullOnNull()));
             var emptyValue = Sql.Value(Sql.Param(name + "_empty", result));
             var errorValue = Sql.Value(Sql.Param(name + "_error", result));
-            foreach (var (label, selector) in new[] { ("bound", parameterPath), ("column", Tick("observed_path", pathColumn)) })
+            string[] valuePaths = ["$.v[0]", "$.\"v\"[0]", "$.missing", "strict $.missing", "$.v", "$", "$.v[1]"];
+            string[] queryPaths = ["$", "$[0]", "$[0][0]", "$[1]", "strict $[1]", "$.missing", "strict $.missing"];
+            var nestedArrays = Sql.JsonArray(Sql.JsonArray(field).NullOnNull()).NullOnNull();
+            foreach (var form in new[] { "value", "query", "conditional", "unconditional" })
             {
-                var nestedArrays = Sql.JsonArray(Sql.JsonArray(field).NullOnNull()).NullOnNull();
-                var temporalQuery = Sql.JsonQuery(nestedArrays, selector).Returning(result);
-                foreach (var (form, projection) in new[] { ("value", Sql.JsonValue(calendar, selector).Returning(result)),
-                    ("query", temporalQuery), ("conditional", temporalQuery.WithConditionalWrapper()), ("unconditional", temporalQuery.WithUnconditionalWrapper()) })
+                Write("bound", parameterPath);
+                Write("column", Tick("observed_path", pathColumn));
+                var literals = form == "value" ? valuePaths : queryPaths;
+                for (int i = 0; i < literals.Length; i++) Write("literal-" + i, Sql.Literal(literals[i]));
+
+                void Write(string label, Field<string> selector)
                 {
+                    var projection = form == "value" ? Sql.JsonValue(calendar, selector).Returning(result) :
+                        Sql.JsonQuery(nestedArrays, selector).Returning(result);
+                    if (form == "conditional") projection = projection.WithConditionalWrapper();
+                    if (form == "unconditional") projection = projection.WithUnconditionalWrapper();
                     var expression = projection.DefaultOnEmpty(emptyValue).DefaultOnError(errorValue);
                     var captures = new List<ParameterNode>();
                     string rendered = new TestWriter(profile, captures.Add).Render(expression.Node);
@@ -318,6 +327,7 @@ internal static class SqliteJsonPathCases
                         (label == "column" ? " FROM paths ORDER BY id" : ""));
                 }
             }
+            Reject(Sql.JsonValue(calendar, Sql.Literal("$.v.size()")).Returning(result), "temporal-domain");
             Reject(Sql.JsonQuery(Sql.JsonArray(field, field), parameterPath).Returning(result), "temporal-domain");
             Reject(Sql.JsonQuery(calendar, parameterPath).Returning(result), "temporal-domain");
             Reject(Sql.JsonValue(Sql.JsonArray(field, Sql.Literal("unverified")), parameterPath).Returning(result), "temporal-domain");
