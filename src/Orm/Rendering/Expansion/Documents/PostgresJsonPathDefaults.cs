@@ -14,7 +14,7 @@ internal static class PostgresJsonPathDefaults
             !SqlSemanticBuilder.Effects(document).CanDuplicate || !SqlSemanticBuilder.Effects(path).CanDuplicate)
             return false;
 
-        bool enumLabel = SqlTypeInspection.PostgresEnumLabelName(node.ResultType) is not null;
+        bool enumLabel = SqlTypeInspection.PostgresEnumResultName(node.ResultType) is not null;
         string? marker = enumLabel ? null : ProbeDefault(node.ResultType);
         if (!enumLabel && marker is null || scalar && node.Wrapper != JsonWrapper.Default) return false;
         string result = JsonFunctionWriter.PathReturningType(node.ResultType, writer);

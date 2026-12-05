@@ -34,10 +34,11 @@ internal static class SqlTypeInspection
     internal static bool IsLob(SqlTypeDescriptor type) => type.Id.Value is "blob" or "clob" or "nclob";
     internal static bool IsOther(SqlTypeDescriptor type) => type.ClrType == typeof(object);
     internal static bool IsEnum(SqlTypeDescriptor type) => type.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal);
-    internal static SqlName? PostgresEnumLabelName(SqlTypeDescriptor type)
+    internal static SqlName? PostgresEnumResultName(SqlTypeDescriptor type)
     {
         const string prefix = "pg.enum";
-        if (!IsEnum(type) || type.Facets != new TypeFacets() || type.ClrIdentity != SqlTypes.Text.Descriptor.ClrIdentity ||
+        if (!IsEnum(type) || type.Facets != new TypeFacets() || (type.ClrIdentity != SqlTypes.Text.Descriptor.ClrIdentity &&
+                (type.RuntimeClrType is not { } carrier || !(System.Nullable.GetUnderlyingType(carrier) ?? carrier).IsEnum)) ||
             SqlSemanticBuilder.DecodeQualifiedTypeName(type.Id.Value.AsSpan(prefix.Length)) is not { Segments.Length: 2 } name)
             return null;
         return name.Segments.All(segment => System.Text.Encoding.UTF8.GetByteCount(segment) <= 63) &&
