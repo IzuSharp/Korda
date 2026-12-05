@@ -161,6 +161,15 @@ def write(directory):
     }}''')
         compare(mysql, "Row" + name, f"1, {empty}, {error}", f"new {result}(2000,2,29)")
         compare(mysql, "Row" + name, f"2, {empty}, {error}", empty)
+    methods.append('    internal static DateOnly? WildcardValueDate(OrmSession s, JsonText? doc, DateOnly? absent, DateOnly? bad) => '
+                   'Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v[*]")).Returning(SqlTypes.NullableDate)'
+                   '.DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(bad))).Single(s);')
+    for payload, expected in (
+        ('{"v":["2024-02-29"]}', "new DateOnly(2024,2,29)"), ('{"v":[]}', "new DateOnly(1991,1,1)"),
+        ('{"v":[null]}', "(DateOnly?)null"), ('{"v":["now","2024-02-29"]}', "new DateOnly(1992,1,1)")
+    ):
+        argument = f'JsonText.Parse("""{payload}"""), new DateOnly(1991,1,1), new DateOnly(1992,1,1)'
+        compare(mysql, "WildcardValueDate", argument, expected)
     day = "new DateOnly(2000, 2, 29)"
     stamp = "new DateTime(2000, 3, 1)"
     for name, receiver, source, column, target, clr, outcomes in (

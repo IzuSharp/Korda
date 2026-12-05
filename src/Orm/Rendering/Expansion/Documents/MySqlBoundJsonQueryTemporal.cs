@@ -38,10 +38,13 @@ internal static class MySqlBoundJsonQueryTemporal
         var chain = literalPath is not null ? MySqlJsonMemberChain.Parse(literalPath.Value, includeSimplePaths: true) : null;
         var pathParameter = path as ParameterNode;
         bool unwrapped = query && node.Wrapper is JsonWrapper.Default or JsonWrapper.Without;
+        // VALUE checks the match count before consuming the selected date. MariaDB
+        // uses the same member walk as unwrapped QUERY for a fixed array wildcard.
+        bool wildcard = unwrapped || !query && type.Id.Value == "date" && writer.Profile.Family == DatabaseFamily.MariaDb;
         JsonTemporalMemberConstraint member;
         if (chain is { Strict: false, Steps: [MySqlJsonMemberChain.Member single] })
             member = new(single.Selection.Name, type, query);
-        else if (chain is not null && literalPath is not null && SqliteMemberIndexPath.Accepts(literalPath.Value, allowNullCharacter: false, allowArrayWildcard: unwrapped))
+        else if (chain is not null && literalPath is not null && SqliteMemberIndexPath.Accepts(literalPath.Value, allowNullCharacter: false, allowArrayWildcard: wildcard))
             member = new(null, type, query) { LiteralPath = literalPath.Value };
         else if (pathParameter is { ConversionId: null, Constraint: ParameterValueConstraint.None })
             member = new(null, type, query) { PathSlot = pathParameter.Slot };
