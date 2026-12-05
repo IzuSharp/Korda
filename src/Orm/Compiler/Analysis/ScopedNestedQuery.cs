@@ -7,7 +7,7 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
 
-internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperation From, MethodBinding FromMethod,
+internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperation? From, MethodBinding? FromMethod,
     IArgumentOperation? Sort, MethodBinding? SortMethod)
 {
     internal static ScopedNestedQuery? Recognize(IInvocationOperation root, ITypeSymbol row, SemanticModel model,
@@ -24,12 +24,20 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
         }
         if (root.Arguments is not [{ Parameter.Ordinal: 0, Value: IInvocationOperation select }, { Parameter.Ordinal: 1 } from] ||
             matcher.Match(root.TargetMethod).Binding is not { OperationId: "select.from", ReplayRecipeId: not null } source ||
-            matcher.Match(select.TargetMethod).Binding?.OperationId != "select.projection" ||
+            Projection(select, row, model, matcher, out _) is not { } projection) return null;
+        return projection with { From = from, FromMethod = source, Sort = sort, SortMethod = order };
+    }
+
+    internal static ScopedNestedQuery? Projection(IInvocationOperation select, ITypeSymbol row, SemanticModel model,
+        KnownMethodMatcher matcher, out string reason)
+    {
+        reason = "ORMPC012";
+        if (matcher.Match(select.TargetMethod).Binding?.OperationId != "select.projection" ||
             !select.Descendants().OfType<IInvocationOperation>().Any(call => call.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Nested") ||
-            DtoProjectionProof.Prove(select, row, model, matcher, out _, scopedCollections: true) is not { OutputFields.Length: > 0 } mapping ||
+            DtoProjectionProof.Prove(select, row, model, matcher, out reason, scopedCollections: true) is not { OutputFields.Length: > 0 } mapping ||
             mapping.OutputFields.Any(field => matcher.Match(field.Field.TargetMethod).Binding?.ReplayRecipeId is not
-                ("Korda.Orm.Nested.Optional" or "Korda.Orm.Nested.Collect" or "Korda.Orm.Nested.Multiset"))) return null;
-        return new(mapping, from, source, sort, order);
+                ("Korda.Orm.Nested.Row" or "Korda.Orm.Nested.Optional" or "Korda.Orm.Nested.Collect" or "Korda.Orm.Nested.Multiset"))) return null;
+        return new(mapping, null, null, null, null);
     }
 
     internal StructuralQuery? Prove(IInvocationOperation source, KnownMethodMatcher matcher, out ScalarProblem? problem)
@@ -45,13 +53,17 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
             {
                 var call = field.Field;
                 var binding = matcher.Match(call.TargetMethod).Binding!;
+                bool required = binding.OperationId == "nested.row";
                 bool optional = binding.OperationId == "nested.optional-row";
                 var carrier = ((INamedTypeSymbol)call.Type!).TypeArguments.Single();
-                var type = SqlTypeDescriptor.FromMetadata(new(optional ? "nested.optional" : "nested.collection"),
-                    ClrIdentityBuilder.FromSymbol(carrier, source.SemanticModel!.Compilation), SqlNullability.NonNull, new());
+                string typeId = required ? "nested.row" : optional ? "nested.optional" : "nested.collection";
+                var nullability = required && carrier.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T
+                    ? SqlNullability.Nullable : SqlNullability.NonNull;
+                var type = SqlTypeDescriptor.FromMetadata(new(typeId),
+                    ClrIdentityBuilder.FromSymbol(carrier, source.SemanticModel!.Compilation), nullability, new());
                 var mappingId = field.Member.Nested!.ElementIdentity;
                 SqlNode node;
-                if (optional)
+                if (required || optional)
                 {
                     ImmutableArray<ProjectionItem> children = default;
                     IField? key = null;
@@ -64,8 +76,12 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
                         children = QueryProjection.Items(QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: false));
                         recipes.Add(Mapping.ProjectBinding.ReplayRecipeId!);
                     }
-                    var payload = (IFieldPayload)key!;
-                    node = SqlSemanticBuilder.OptionalRow(children, type, (payload.ColumnSource as Table)?.Node, payload.Node, mappingId);
+                    if (required) node = SqlSemanticBuilder.NestedRow(children, mappingId, null);
+                    else
+                    {
+                        var payload = (IFieldPayload)key!;
+                        node = SqlSemanticBuilder.OptionalRow(children, type, (payload.ColumnSource as Table)?.Node, payload.Node, mappingId);
+                    }
                 }
                 else
                 {
@@ -88,10 +104,14 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
             }
             recipes.Add(Mapping.ProjectBinding.ReplayRecipeId!);
             recipes.Add(matcher.Match(Mapping.Select.TargetMethod).Binding!.ReplayRecipeId!);
-            var table = reader.Read(From.Value, From.Parameter!.Type) as TableLike;
-            if (table is null || !ReferenceEquals(table.Captured, ParameterValues.Empty)) throw Closed(From);
-            recipes.Add(FromMethod.ReplayRecipeId!);
-            QueryNode query = SqlSemanticBuilder.From(SqlSemanticBuilder.SelectProjection(items.MoveToImmutable()), table.Node);
+            QueryNode query = SqlSemanticBuilder.SelectProjection(items.MoveToImmutable());
+            if (From is not null)
+            {
+                var table = reader.Read(From.Value, From.Parameter!.Type) as TableLike;
+                if (table is null || !ReferenceEquals(table.Captured, ParameterValues.Empty)) throw Closed(From);
+                recipes.Add(FromMethod!.ReplayRecipeId!);
+                query = SqlSemanticBuilder.From(query, table.Node);
+            }
             var shape = ResultShape.Flat(columns.MoveToImmutable());
             if (Sort is not null)
             {

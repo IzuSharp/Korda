@@ -64,7 +64,7 @@ internal static class NestedQueryProof
         var binding = matcher.Match(query.TargetMethod).Binding;
         if (binding is not { OperationId: "select.projection" or "select.distinct-projection" }) return false;
         reason = "ORMPC012";
-        if (scoped && binding.ResultRuleId == "projection.dto" && nested is { Positional: false, Row: { } row } &&
+        if (scoped && binding.ResultRuleId == "projection.dto" && nested.Row is { } row &&
             query.Arguments is [{ Value: IInvocationOperation project }] && project.Arguments is [var fields] &&
             matcher.Match(project.TargetMethod).Binding?.OperationId == "select.projection-shape")
             return DtoProjectionProof.ProjectMembers(fields, nested, row, matcher, out reason);

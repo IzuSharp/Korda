@@ -303,7 +303,15 @@ internal static class FluentFrontend
         if (projection.ResultRuleId == "projection.dto" && projection.OperationId == "select.projection")
         {
             dto = DtoProjectionProof.Prove(select, scalarTerminal.RowType, model, matcher, out var reason);
-            if (dto is null) return Reject(site, select, reason, "The DTO requires exact mapped field types and constant aliases.");
+            if (dto is null)
+            {
+                var nestedProjection = ScopedNestedQuery.Projection(select, scalarTerminal.RowType, model, matcher, out var nestedReason);
+                if (nestedProjection is null) return Reject(site, select, nestedReason == "ORMPC014" ? nestedReason : reason,
+                    "The DTO requires exact mapped field types and constant aliases.");
+                var closed = nestedProjection.Prove(select, matcher, out var problem);
+                return closed is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) :
+                    LowerStructural(select, closed, nestedProjection.Mapping);
+            }
             expressionRoot = dto.ExpressionRoot;
         }
         else if (scopedRow || ScalarExpressionPlan.IsQueryLayer(projection.OperationId) || projection.OperationId == "select.where" || projection.OperationId == "select.distinct-projection" && select.Arguments.Length == 1) expressionRoot = select;
