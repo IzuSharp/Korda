@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="../../Providers/MySql/JsonChoiceResultTests.cs" Link="JsonChoiceResultTests.cs.txt" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="../../Providers/MySql/JsonPathSizeResultTests.cs" Link="JsonPathSizeResultTests.cs.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Providers/MySql/JsonPathExactNumberTests.cs" Link="JsonPathExactNumberTests.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/PostgreSql/OptionalNetworkQueries.cs" Link="OptionalNetworkQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/PostgreSql/NetworkCarriers.cs" Link="NetworkCarriers.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/PostgreSql/RegisteredNetworkQueries.cs" Link="RegisteredNetworkQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
