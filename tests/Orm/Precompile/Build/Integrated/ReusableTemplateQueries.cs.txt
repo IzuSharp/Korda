@@ -22,4 +22,31 @@ internal static class ReusableTemplateQueries
         first(input.First(session));
         _ = alias.Single(session);
     }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Auto)]
+    internal static async Task Streamed(BoundCommand<int> input, OrmSession session, Action<int> observe)
+    {
+        var alias = input;
+        try
+        {
+            _ = await input.FirstAsync(session, new CancellationToken(true));
+            throw new InvalidOperationException("A pre-cancelled command read a row.");
+        }
+        catch (OperationCanceledException) { }
+        await foreach (var row in alias.StreamAsync(session))
+        {
+            observe(row);
+            break;
+        }
+        _ = await input.SingleAsync(session);
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Auto)]
+    internal static async Task Transferred(BoundMutation input, OrmSession session, Action<int> observe)
+    {
+        var alias = input;
+        var entry = input.AsCommand();
+        observe(await entry.ExecuteAsync(session));
+        _ = alias.Execute(session);
+    }
 }
