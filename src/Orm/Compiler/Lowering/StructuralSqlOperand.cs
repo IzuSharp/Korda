@@ -206,6 +206,16 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadDocument(input, out var document)) return document;
         if (TryReadConvertedAtom(input, out var convertedAtom)) return convertedAtom;
         if (TryReadCheckedAtom(input, out var checkedAtom)) return checkedAtom;
+        if (input is IInvocationOperation rangeCall && matcher.Match(rangeCall.TargetMethod).Binding is
+            { ResultRuleId: "advanced.range-membership" } rangeBinding)
+        {
+            var fields = new IField[2];
+            foreach (var argument in rangeCall.Arguments)
+                fields[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type) as IField ?? throw UnprovedInput(argument);
+            recipes.Add(rangeBinding.ReplayRecipeId!);
+            IncludesStructuralQuery = true;
+            return SqlSemanticBuilder.RangeMembership(fields[0], fields[1]);
+        }
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
         if (TryReadStatements(input, out var statementsValue)) return statementsValue;
