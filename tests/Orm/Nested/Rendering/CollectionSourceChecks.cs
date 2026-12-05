@@ -77,7 +77,8 @@ internal static partial class CollectionSourceChecks
             Check(source.Distinct().OrderBy(seq.Asc()), true);
             throw new Exception("Unprojected DISTINCT ordering was accepted.");
         }
-        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "collection.order-not-projectable") { }
+        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "collection.order-not-projectable" &&
+            error.Profile == profile && error.Message == $"Nested query feature 'collection.order-not-projectable' has no accepted lowering for '{profile.Family}'.") { }
 
         var cte = Sql.Cte("visible_children", Sql.Select(value.As("v"), owner.As("p")).From(children));
         var named = cte.As("visible");

@@ -3,6 +3,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../../../src/Orm/Nested/Korda.Orm.Nested.csproj" />
     <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
   </ItemGroup>
 </Project>

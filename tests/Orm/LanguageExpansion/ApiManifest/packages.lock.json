@@ -2,6 +2,14 @@
   "version": 1,
   "dependencies": {
     "net11.0": {
+      "korda.orm.advancedtypes": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
       "korda.orm.contracts": {
         "type": "Project"
       },
@@ -9,6 +17,15 @@
         "type": "Project",
         "dependencies": {
           "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.nested": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.AdvancedTypes": "[0.1.0-preview.1, )",
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
           "Korda.Orm.Types": "[0.1.0-preview.1, )"
         }
       },

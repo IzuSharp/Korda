@@ -1,0 +1,65 @@
+using System.Collections.Immutable;
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow]
+internal sealed record ScopedPairs([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int,long>> Items);
+
+[DbRow] internal sealed record ScopedPair(int Id, long Metric);
+[DbRow] internal sealed record ScopedNamedPairs([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<ScopedPair> Items);
+[DbRow] internal sealed record ScopedNullablePair(int Id, long? Metric);
+[DbRow] internal sealed record ScopedNullablePairs([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<ScopedNullablePair> Items);
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Validate actual results of compiled and ordinary nested sources.")]
+internal static class ScopedCollectionConsumer
+{
+    internal static void Verify(OrmSession session, DbConnection connection, DatabaseFamily family)
+    {
+        using var command = connection.CreateCommand();
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        Execute("CREATE TABLE vector_parent (id INTEGER NOT NULL)");
+        Execute("CREATE TABLE vector_child (parent INTEGER NOT NULL, v INTEGER NOT NULL, seq BIGINT NOT NULL)");
+        Execute("INSERT INTO vector_parent VALUES (2),(1)");
+        Execute("INSERT INTO vector_child VALUES (1,3,0),(1,1,2),(1,1,1)");
+        foreach (bool ordinary in new[] { false, true })
+        {
+            Check(ordinary ? OrdinaryScopedCollections.Limit : ScopedCollections.Limit, [new(1,1), new(1,2)]);
+            Check(ordinary ? OrdinaryScopedCollections.Offset : ScopedCollections.Offset, [new(1,2)]);
+            Check(ordinary ? OrdinaryScopedCollections.Grouped : ScopedCollections.Grouped, [new(1,2)]);
+            Check(ordinary ? OrdinaryScopedCollections.Window : ScopedCollections.Window, [new(1,1), new(1,2), new(3,3)]);
+            Check(ordinary ? OrdinaryScopedCollections.Distinct : ScopedCollections.Distinct, [new(1,0), new(3,0)]);
+            Check(ordinary ? OrdinaryScopedCollections.UnionAll : ScopedCollections.UnionAll,
+                [new(1,1), new(1,2), new(3,0), new(3,0)], bag: true);
+            Check(ordinary ? OrdinaryScopedCollections.Union : ScopedCollections.Union,
+                [new(1,1), new(1,2), new(3,0)], bag: true);
+            Check(ordinary ? OrdinaryScopedCollections.Independent : ScopedCollections.Independent,
+                [new(1,1), new(1,2)], independent: true);
+            Check(s => (ordinary ? OrdinaryScopedCollections.Named(s) : ScopedCollections.Named(s))
+                .Select(row => new ScopedPairs([.. row.Items.Select(pair => new Row<int,long>(pair.Id, pair.Metric))])).ToList(),
+                [new(1,1), new(1,2)]);
+            Check(s => (ordinary ? OrdinaryScopedCollections.Scalar(s) : ScopedCollections.Scalar(s))
+                .Select(row => new ScopedPairs([.. row.Items.Select(pair => new Row<int,long>(pair.Id, pair.Metric!.Value))])).ToList(),
+                [new(1,2), new(1,2), new(3,1)], direct: true);
+        }
+        Execute("DROP TABLE vector_child");
+        Execute("DROP TABLE vector_parent");
+
+        void Check(Func<OrmSession,List<ScopedPairs>> read, Row<int,long>[] expected, bool bag = false,
+            bool independent = false, bool direct = false)
+        {
+            if (!(independent || direct) && family == DatabaseFamily.MariaDb)
+            {
+                try { read(session); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "collection.correlated-derived") { return; }
+                throw new InvalidDataException("MariaDB admitted a correlated derived collection source.");
+            }
+            var rows = read(session);
+            if (rows.Count != 2 || !rows[1].Items.SequenceEqual(independent ? expected : []))
+                throw new InvalidDataException("The second parent's nested collection changed.");
+            IEnumerable<Row<int,long>> first = rows[0].Items;
+            if (bag) first = first.OrderBy(pair => pair.Value1).ThenBy(pair => pair.Value2);
+            if (!first.SequenceEqual(expected)) throw new InvalidDataException("The nested source changed row order or multiplicity.");
+        }
+    }
+}

@@ -47,6 +47,7 @@ internal static partial class NameInspectionLiteral
                 SpecialType.System_Int32 => Sql.GetDataType<int>().Descriptor,
                 SpecialType.System_String => Sql.GetDataType<string>().Descriptor,
                 SpecialType.System_Boolean => Sql.GetDataType<bool>().Descriptor,
+                _ when binding.ReplayRecipeId == "Korda.Orm.Sql.GetDataType" && DocumentScalar.Find(carrier) is { } document => document.Descriptor,
                 _ => throw new UnprovenOperand()
             } : throw new UnprovenOperand();
         }

@@ -169,7 +169,7 @@ internal static class NestedRowFactoryWriter
                 {
                     Line("        var discriminator = state.Shape.Columns[start].Type with { Nullability = SqlNullability.NonNull };");
                     Line("        if (discriminator.Id.Value != \"int64\") throw ShapeError();");
-                    Line("        var present = Leaf<long>(state, start, discriminator, null, false, bind);");
+                    Line("        var present = Leaf<long>(state, start, discriminator, state.Shape.Columns[start].ConversionId, false, bind);");
                 }
                 if (rowReader != null)
                     Line($"        var child = {rowReader}(state, shape.RowMembers, start, bind, path);");
@@ -282,12 +282,12 @@ internal static class NestedRowFactoryWriter
                         Line($"                value{i} = {children[i]}(ref r, {context});");
                     else
                     {
-                        Line("                if (r.TokenType != global::System.Text.Json.JsonTokenType.StartArray || !r.Read()) throw Payload(ctx);");
+                        Line($"                if (r.TokenType != global::System.Text.Json.JsonTokenType.StartArray || !r.Read() || r.TokenType == global::System.Text.Json.JsonTokenType.EndArray) throw Payload({context});");
                         Line($"                bool present{i} = NestedJsonCells.Presence(r.TokenType == global::System.Text.Json.JsonTokenType.Number && r.TryGetInt64(out var bit{i}) ? bit{i} : null, {context}.Path);");
-                        Line("                if (!r.Read()) throw Payload(ctx);");
+                        Line($"                if (!r.Read()) throw Payload({context});");
                         Line($"                if (present{i}) value{i} = NestedRow<{child.ElementType}>.Some({children[i]}(ref r, {context}));");
-                        Line("                else if (r.TokenType != global::System.Text.Json.JsonTokenType.Null) throw Payload(ctx);");
-                        Line("                if (!r.Read() || r.TokenType != global::System.Text.Json.JsonTokenType.EndArray) throw Payload(ctx);");
+                        Line($"                else if (r.TokenType != global::System.Text.Json.JsonTokenType.Null) throw Payload({context});");
+                        Line($"                if (!r.Read() || r.TokenType != global::System.Text.Json.JsonTokenType.EndArray) throw Payload({context});");
                     }
                 }
                 else
@@ -306,7 +306,7 @@ internal static class NestedRowFactoryWriter
                     {
                         if (!nullable) read += " ?? throw Payload(ctx)";
                     }
-                    else if (nullable) read = "r.TokenType == global::System.Text.Json.JsonTokenType.Null ? default : " + read;
+                    else if (nullable) read = "r.TokenType == global::System.Text.Json.JsonTokenType.Null ? default(" + type + ") : " + read;
                     Line($"                value{i} = {read};");
                 }
                 if (m != null) Line("                break;");

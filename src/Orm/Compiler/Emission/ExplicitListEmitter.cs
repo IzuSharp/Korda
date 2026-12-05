@@ -25,7 +25,7 @@ internal static class ExplicitListEmitter
             boundary.RegionSpan != original.Span || boundary.Kind != (binding.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
             plan.ExplicitInputs.Count(i => i.SourceKind == ExplicitInputKind.ListShape) != list.Lists.Length || !plan.Captures.IsEmpty)
             throw RewriteVerifier.Invalid("The explicit membership binding changed before emission.");
-        string row = binding.ValueType.Keyword;
+        string row = binding.ValueType!.Keyword;
         string Carrier(ITypeSymbol type) => type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
         string template = $"{Orm}RenderedTemplate<{row}>";

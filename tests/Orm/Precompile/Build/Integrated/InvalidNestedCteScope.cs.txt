@@ -1,0 +1,18 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow] internal sealed record BadNestedCteResult([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Values);
+
+internal static class InvalidNestedCteScope
+{
+    internal static BadNestedCteResult Read(OrmSession session)
+    {
+        var first = Sql.Cte("duplicate_name", Sql.Select(Sql.One().As("v")));
+        var second = Sql.Cte("duplicate_name", Sql.Select(Sql.Two().As("v")));
+        var reference = first.As("visible");
+        return Sql.Select(Sql.Project<BadNestedCteResult>(Nested.Collect(
+            Sql.Select(reference.Column("v", SqlTypes.Int32)).From(reference)
+                .OrderBy(reference.Column("v", SqlTypes.Int32).Asc()).With(second)).As("Values"))).Single(session);
+    }
+}

@@ -10,7 +10,8 @@ internal static class StableSqliteDefaultConsumer
         SqliteFloatingReturnConsumer.Verify(session);
         SqliteRequiredJsonConsumer.Verify(connection, session);
         using var command = connection.CreateCommand();
-        command.CommandText = "CREATE TABLE IF NOT EXISTS stable_default_words(id INTEGER PRIMARY KEY, word TEXT)";
+        command.CommandText = "CREATE TABLE IF NOT EXISTS stable_default_words(" +
+            "id INT COLLATE NOCASE NOT NULL, word TEXT, PRIMARY KEY(id COLLATE BINARY))";
         command.ExecuteNonQuery();
         command.CommandText = "INSERT OR REPLACE INTO stable_default_words VALUES(1,'first'),(2,'second'),(3,NULL)";
         command.ExecuteNonQuery();
@@ -73,6 +74,24 @@ internal static class StableSqliteDefaultConsumer
         command.CommandText = "UPDATE stable_default_words SET word='updated' WHERE id=2";
         command.ExecuteNonQuery();
         Lookup(missing, 2, "updated");
+        command.CommandText = "SAVEPOINT mixed_scalar_keys";
+        command.ExecuteNonQuery();
+        try
+        {
+            command.CommandText = "DELETE FROM stable_default_words; " +
+                "INSERT INTO stable_default_words VALUES ('a','lower'),('A','upper')";
+            command.ExecuteNonQuery();
+            command.CommandText = "SELECT COUNT(*) FROM (SELECT rank() OVER (ORDER BY id) AS r " +
+                "FROM stable_default_words WHERE typeof(id)='text') WHERE r=1";
+            if (Convert.ToInt32(command.ExecuteScalar()) != 2)
+                throw new InvalidDataException("The non-STRICT integer key must admit two distinct tied text values.");
+            Lookup(many, 2, null);
+        }
+        finally
+        {
+            command.CommandText = "ROLLBACK TO mixed_scalar_keys; RELEASE mixed_scalar_keys";
+            command.ExecuteNonQuery();
+        }
         foreach (var (document, fallback, result) in new (JsonText?, string?, string?)[] {
             (null,"unused",null), (missing,"unused",null), (many,"multiple","multiple"),
             (many,null,null), (actual,"unused","\"actual\""), (nullItem,"unused","null"),

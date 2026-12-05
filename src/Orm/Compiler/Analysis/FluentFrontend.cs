@@ -217,6 +217,9 @@ internal static class FluentFrontend
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
         var orderedDto = OrderedDtoQuery.Mapping(select, scalarTerminal.RowType, model, matcher);
+        if (projection?.OperationId is "select.from" or "query.order" &&
+            ScopedNestedQuery.Recognize(select, scalarTerminal.RowType, model, matcher) is { } nested)
+            return LowerNested(nested);
         var multiset = orderedDto is null ? ScopedMultisetQuery.Recognize(select, scalarTerminal.RowType, model, matcher) : null;
         if (orderedDto is not null || multiset is not null)
         {
@@ -234,6 +237,9 @@ internal static class FluentFrontend
             }
         }
         bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var capturedCalls);
+        if (structuralQuery && projection!.ResultRuleId == "projection.dto" &&
+            ScopedNestedQuery.Projection(select, scalarTerminal.RowType, model, matcher, out _) is { } structuralNested)
+            return LowerNested(structuralNested);
         if (capturedCalls.Length != 0)
         {
             if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
@@ -298,7 +304,13 @@ internal static class FluentFrontend
         if (projection.ResultRuleId == "projection.dto" && projection.OperationId == "select.projection")
         {
             dto = DtoProjectionProof.Prove(select, scalarTerminal.RowType, model, matcher, out var reason);
-            if (dto is null) return Reject(site, select, reason, "The DTO requires exact mapped field types and constant aliases.");
+            if (dto is null)
+            {
+                var nestedProjection = ScopedNestedQuery.Projection(select, scalarTerminal.RowType, model, matcher, out var nestedReason);
+                if (nestedProjection is null) return Reject(site, select, nestedReason == "ORMPC014" ? nestedReason : reason,
+                    "The DTO requires exact mapped field types and constant aliases.");
+                return LowerNested(nestedProjection);
+            }
             expressionRoot = dto.ExpressionRoot;
         }
         else if (scopedRow || ScalarExpressionPlan.IsQueryLayer(projection.OperationId) || projection.OperationId == "select.where" || projection.OperationId == "select.distinct-projection" && select.Arguments.Length == 1) expressionRoot = select;
@@ -384,13 +396,31 @@ internal static class FluentFrontend
             return new(dto.ProjectBinding, dto.Project, null, null, operands.MoveToImmutable(), []);
         }
 
-        FrontendSite LowerStructural(IOperation source, StructuralQuery? proved = null)
+        FrontendSite LowerNested(ScopedNestedQuery nested)
+        {
+            var values = select.Descendants().OfType<IInvocationOperation>()
+                .Where(call => RoutineValueInputs.IsInput(call, matcher)).ToImmutableArray();
+            if (values.IsEmpty)
+            {
+                var closed = nested.Prove(select, matcher, out var failure);
+                return closed is null ? Reject(site, failure!.Origin, failure.Code, failure.Reason) : LowerStructural(select, closed, nested.Mapping);
+            }
+            if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var inputs = RoutineValueInputs.Prove(select, values, matcher, model, site, token, out var issue, nested: nested);
+            return inputs is null ? Reject(site, issue!.Origin, issue.Code, issue.Reason) :
+                Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                    inputs, matcher, profiles, rejected, token), select);
+        }
+
+        FrontendSite LowerStructural(IOperation source, StructuralQuery? proved = null, DtoProjection? nestedMapping = null)
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord && !scalarTerminal.IsTypedRow &&
-                !scalarTerminal.IsArrayRow)
+                !scalarTerminal.IsArrayRow && nestedMapping is null)
                 return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar or dynamic-record result.");
             if (source is IInvocationOperation from)
             {
@@ -410,7 +440,7 @@ internal static class FluentFrontend
             if (!MatchesResult(structural.Statement.DeclaredResult))
                 return Reject(site, source, "ORMPC012", "The positional row requires matching flat members and CLR carriers.");
             return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Statement,
-                structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, source);
+                structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural, DtoProjection = nestedMapping }, source);
         }
 
         bool MatchesResult(ResultShape? shape)
@@ -442,6 +472,10 @@ internal static class FluentFrontend
             catch (ScalarValidationException invalid)
             {
                 return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+            }
+            catch (KordaOrmException invalid) when (invalid is { Code: "KORM-NESTED-004", Operation: "collection.order-not-projectable" or "collection.stability" })
+            {
+                return Reject(site, source ?? terminal, "ORMPC008", $"{invalid.Code} ({invalid.Operation}) {invalid.Message}");
             }
         }
     }

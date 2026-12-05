@@ -13,9 +13,9 @@ internal static class MultisetQueryWriter
         if (node.Shape.JsonMembers.Length != items.Length)
             throw Error("KORM-NESTED-001", "collection.shape", "The source projection and logical collection shape have different arity.");
         if (node.Ordered && node.Order.IsEmpty)
-            throw Error("KORM-NESTED-004", "collection.order", "An ordered collection needs an ORDER BY.");
-        foreach (var field in items) CheckStable(field.Expression);
-        foreach (var key in node.Order) CheckStable(key.Expression);
+            throw UnsupportedFeature("collection.order", writer.Profile);
+        foreach (var field in items) CheckStable(field.Expression, writer.Profile);
+        foreach (var key in node.Order) CheckStable(key.Expression, writer.Profile);
         var names = new ExpansionNames(node);
         bool mysqlWindow = writer.Profile.Family == DatabaseFamily.MySql && !node.Order.IsEmpty;
         SelectNode outer;
@@ -24,13 +24,17 @@ internal static class MultisetQueryWriter
                 Qualify: null, Windows.IsEmpty: true, Limit: null, Offset: null, LockClause: null, Seek: null } simple &&
                 !items.Any(x => QueryExpressions.ContainsAggregate(x.Expression) || QueryExpressions.ContainsWindow(x.Expression)))
         {
+            // Emulating QUALIFY or DISTINCT ON can already have moved a correlated filter into a derived table.
+            if (writer.Profile.Family == DatabaseFamily.MariaDb && HasOuterRelation(query, insideDerivedOnly: true))
+                throw Error("KORM-DIALECT-001", "collection.correlated-derived", "This profile cannot correlate the complete derived collection source.");
             agg = Aggregate(items.Select(i => i.Expression).ToImmutableArray(), node.Order);
             outer = simple with { OrderBy = [] };
         }
         else
         {
             if (writer.Profile.Family == DatabaseFamily.MariaDb && HasOuterRelation(query))
-                throw Error("KORM-DIALECT-001", "collection.correlated-derived", "This profile cannot correlate the complete derived collection source.");
+                throw ExpansionSelect.Unsupported(writer.Profile, "collection.correlated-derived",
+                    node.Ordered ? "Collect.Query" : "Multiset.Query");
             var additional = items.ToBuilder();
             var derived = ExpansionSelect.Derived(query, names.Take("nested_input"));
             var order = ImmutableArray.CreateBuilder<SortNode>(node.Order.Length);
@@ -41,9 +45,9 @@ internal static class MultisetQueryWriter
                 if (rebind.Unbound)
                 {
                     if (query is not SelectNode { Distinct.Kind: SelectDistinctKind.All })
-                        throw Error("KORM-NESTED-004", "collection.order-not-projectable", "The collection sort key is unavailable in this distinct or compound output.");
+                        throw UnsupportedFeature("collection.order-not-projectable", writer.Profile);
                     var hidden = new ProjectionItem(key.Expression, names.Take("nested_order"), SqlSemanticBuilder.RelationalFieldType(key.Expression)
-                        ?? throw Error("KORM-NESTED-004", "collection.order-not-projectable", "The hidden sort key requires a known SQL type."));
+                        ?? throw UnsupportedFeature("collection.order-not-projectable", writer.Profile));
                     additional.Add(hidden); expression = ExpansionSelect.Column(derived.Relation, hidden);
                 }
                 order.Add(key with { Expression = expression });
@@ -82,7 +86,11 @@ internal static class MultisetQueryWriter
         return true;
     }
 
-    internal static void CheckStable(SqlNode value)
+    internal static KordaOrmException UnsupportedFeature(string feature, SqlProfile profile) =>
+        new("KORM-NESTED-004", feature, $"Nested query feature '{feature}' has no accepted lowering for '{profile.Family}'.")
+            { Profile = profile };
+
+    internal static void CheckStable(SqlNode value, SqlProfile profile)
     {
         var effects = SqlSemanticBuilder.Effects(value);
         if (effects.Volatility <= SqlVolatility.StablePerStatement) return;
@@ -90,27 +98,27 @@ internal static class MultisetQueryWriter
             ScalarSubqueryNode or QueryNode or AggregateCallNode or OverNode or WindowCallNode or WindowNode ||
             QueryExpressions.IsAggregate(value))
         {
-            foreach (var child in QueryExpressions.Children(value)) CheckStable(child);
+            foreach (var child in QueryExpressions.Children(value)) CheckStable(child, profile);
             return;
         }
         if (value is TableNode or CteReferenceNode or DerivedTableNode)
         {
-            foreach (var child in QueryExpressions.Children(value)) CheckStable(child);
+            foreach (var child in QueryExpressions.Children(value)) CheckStable(child, profile);
             return;
         }
-        throw new KordaOrmException("KORM-NESTED-004", "collection.stability", "The collection cell or sort expression has unknown or volatile evaluation.");
+        throw UnsupportedFeature("collection.stability", profile);
     }
 
-    internal static bool HasOuterRelation(SqlNode source)
+    internal static bool HasOuterRelation(SqlNode source, bool insideDerivedOnly = false)
     {
         var declared = new HashSet<RelationId>(); var referenced = new HashSet<RelationId>();
-        void Walk(SqlNode node)
+        void Walk(SqlNode node, bool insideDerived)
         {
             if (node is SelectNode s) declared.UnionWith(ExpansionSelect.Locals(s));
-            if (node is ColumnNode c) referenced.Add(c.Relation);
-            foreach (var child in QueryExpressions.Children(node)) Walk(child);
+            if (node is ColumnNode c && (!insideDerivedOnly || insideDerived)) referenced.Add(c.Relation);
+            foreach (var child in QueryExpressions.Children(node)) Walk(child, insideDerived || node is DerivedTableNode);
         }
-        Walk(source);
+        Walk(source, false);
         return !referenced.IsSubsetOf(declared);
     }
 

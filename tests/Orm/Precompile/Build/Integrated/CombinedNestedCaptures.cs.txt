@@ -1,0 +1,25 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+
+internal static class CombinedNestedCaptures
+{
+    internal static List<CombinedNestedRow> Read(int threshold, int sqliteParameterLimit, List<string> trace, Func<string, int, int> evaluate,
+        Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var parents = Table.Define(Sql.Name("combined_parents"));
+        var children = Table.Define(Sql.Name("combined_children"));
+        var parent = parents.Column("id", SqlTypes.Int32);
+        var owner = children.Column("parent", SqlTypes.Int32);
+        var score = children.Column("score", SqlTypes.NullableInt32);
+        var seq = children.Column("seq", SqlTypes.Int32);
+        var shared = Sql.Param("shared", SqlTypes.Int32);
+        var markerType = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, value => { trace.Add("outer snapshot"); return value; });
+        var scoreType = SqlTypes.Define<int?>(SqlTypes.NullableInt32.Descriptor, value => { trace.Add("nested snapshot"); return value == -1 ? throw new FormatException("snapshot") : value; });
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Project<CombinedNestedRow>(
+            Sql.Value(evaluate("outer value", 71), markerType).As("Marker"),
+            Nested.Collect(Sql.Select(Sql.Value(shared)).From(children).Where(owner.Eq(parent)
+                .And(score.Gt(Sql.Value((int?)evaluate("nested value", threshold), scoreType)))).OrderBy(seq.Asc())).As("Items")))
+            .From(parents).Where(parent.Gt(shared)).OrderBy(parent.Asc()), SqliteProfile.Create(sqliteParameterLimit), bind(shared)).ToList(open());
+    }
+}

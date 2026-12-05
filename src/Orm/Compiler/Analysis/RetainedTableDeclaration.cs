@@ -124,6 +124,8 @@ internal static partial class NameInspectionLiteral
         string? conversion = args.Length == 2 || Null(args[2]) ? null : Text(args[2]);
         string name = Text(args[0]);
         var descriptor = ClosedDescriptor(args[1], matcher, bindings);
+        if (descriptor.Id.Value is "json" or "pg.jsonb")
+            return (IField)StructuralDocumentConstructor.WithType(descriptor, new DocumentColumn(table, name, conversion), call);
         return descriptor.ClrType == typeof(int) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int32), conversion) :
             descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32), conversion) :
             descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64), conversion) :
@@ -133,6 +135,11 @@ internal static partial class NameInspectionLiteral
             descriptor.ClrType == typeof(decimal?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableDecimal), conversion) :
             descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text), conversion) :
             descriptor.ClrType == typeof(byte[]) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Binary), conversion) : throw new UnprovenOperand();
+    }
+
+    private sealed record DocumentColumn(Table Source, string Name, string? Conversion) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => Source.Column(Name, type, Conversion);
     }
 
     private static object TableMetadata(IOperation operand, MethodBinding binding, KnownMethodMatcher matcher,

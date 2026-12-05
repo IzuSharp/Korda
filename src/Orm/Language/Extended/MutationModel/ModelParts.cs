@@ -80,7 +80,7 @@ public sealed class MutationAssignment
         }
     }
     internal MutationAssignment(UpdateAssignment node, ParameterValues values) =>
-        (Node, Captured) = (node, MutationModel.Captures(node.Value, values));
+        (Node, Captured) = (node, MutationModel.Captures(node, values));
     /// <summary>Wraps a typed scalar assignment.</summary>
     public static MutationAssignment From(Assignment value) => new(value.Node, value.Captured);
 }
@@ -89,6 +89,9 @@ public sealed class MutationAssignment
 public static partial class MutationModel
 {
     internal static ParameterValues Captures(SqlNode node, ParameterValues values) => values.SelectCaptured(QueryExpressions.CapturedSlots(node));
+
+    internal static ParameterValues Captures(UpdateAssignment assignment, ParameterValues values) =>
+        values.SelectCaptured(QueryExpressions.AssignmentSlots(assignment));
 
     internal static ParameterValues ReplaceInputs(SqlNode retained, ParameterValues previous, IEnumerable<ParameterValues> added)
     {

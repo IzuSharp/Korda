@@ -250,8 +250,10 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod) ||
             id == "metadata.a01.row.field" && (RowMappingProof.Positional(call.TargetMethod) || RowMappingProof.RuntimeDegree(call.TargetMethod)))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
-        if (id is "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" && DtoProjectionProof.DeclaredNested(call.TargetMethod))
-            return Composite(call, binding, null, 3, false, parentGroup);
+        if (binding.ReplayRecipeId == "Korda.Orm.Nested.Optional")
+            return Reject(call, "ORMPC004", "A keyed optional row requires a proved FROM relation.");
+        if (id is "nested.row" or "nested.optional-row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" && DtoProjectionProof.DeclaredNested(call.TargetMethod))
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && FixedRowComparison.PositionalAggregate(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id == "row.collector") return Collector(call, binding, parentGroup);
@@ -1102,6 +1104,15 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                     return Reject(argument.Value, diagnostic, "A row mapping requires its generated closed target identity.");
                 structural = mapping;
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (parameter.Type.Name == nameof(NestedOptions) && NestedQueryProof.Collection(call.TargetMethod))
+            {
+                if (!NestedQueryProof.ReadOptions(argument, out var budget, out var diagnostic))
+                    return Reject(argument.Value, diagnostic, "A nested collection requires a valid static budget.");
+                structural = budget;
+                if (argument.ArgumentKind != ArgumentKind.DefaultValue)
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
             if ((DtoProjectionProof.DeclaredNested(call.TargetMethod) || QueryOrderProof.Collection(call.TargetMethod) && NestedQueryProof.Collection(call.TargetMethod)) && parameter.Ordinal is 1 or 2)

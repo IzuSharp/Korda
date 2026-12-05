@@ -45,6 +45,7 @@ internal static class ProfileLowering
 
     private static bool Unavailable(KordaOrmException error) => error.Code is "KORM-DIALECT-001" or "KORM-DIALECT-002" or "KORM-DIALECT-004" or "KORM-DIALECT-005" ||
         error is { Code: "KORM-DIALECT-006", Operation: "Scalar" or "Select.IsNull", Profile.Family: DatabaseFamily.Sqlite } or
+            { Code: "KORM-NESTED-004", Operation: "MultisetAgg", Profile.Family: DatabaseFamily.MariaDb } or
             { Code: "KORM-TYPE-005", Operation: "Literal.Text" or "Sqlite.Literal" } or
             { Code: "KORM-TYPE-006", Operation: "Cast.Type" or "Literal.Temporal" } or
             { Code: "KORM-TYPE-004", Operation: "Sqlite.Decimal" };

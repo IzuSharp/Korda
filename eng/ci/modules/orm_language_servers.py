@@ -3,6 +3,7 @@
 AGGREGATE_SERVERS = ("aggregates.postgres", "aggregates.mysql", "aggregates.mariadb")
 _AGGREGATE_MY = AGGREGATE_SERVERS[1:]
 ATOM_SERVERS = ("atoms.postgres", "atoms.mysql", "atoms.mariadb")
+INSERT_SERVERS = ("insert.postgres", "insert.mysql", "insert.mariadb")
 NESTED_SERVERS = ("nested.mysql", "nested.mariadb")
 
 DECLARED_SERVERS = ("declared.postgres", "declared.mysql", "declared.mariadb")
@@ -11,7 +12,7 @@ TABLE_SERVERS = ("tables.postgres", "tables.mysql", "tables.mariadb")
 
 SERVER_SUITES = {
     "ddl.postgres": "postgres",
-    **{suite: suite.partition(".")[2] for suite in (*TABLE_SERVERS, *AGGREGATE_SERVERS, *ATOM_SERVERS, *DECLARED_SERVERS)},
+    **{suite: suite.partition(".")[2] for suite in (*TABLE_SERVERS, *AGGREGATE_SERVERS, *ATOM_SERVERS, *DECLARED_SERVERS, *INSERT_SERVERS)},
     **{suite: suite.partition(".")[2] for suite in NESTED_SERVERS},
     "documents.mariadb": "mariadb",
     "documents.mysql": "mysql",
@@ -53,9 +54,14 @@ _FIXTURES = {
     **{"Nested/" + file: ("nested", *NESTED_SERVERS) for file in (
         "Program.cs", "Nested.csproj", "packages.linux-x64.aot.lock.json", "packages.lock.json", "CollectionCases.cs",
     )},
+    **{"Insert/" + file: ("insert", *INSERT_SERVERS) for file in (
+        "Program.cs", "Insert.csproj", "packages.linux-x64.aot.lock.json", "verify.py",
+    )},
+    "Insert/StoreReturning.cs": ("insert", "insert.mariadb"),
+    "Insert/server_cases.py": INSERT_SERVERS,
     "Nested/DistinctMultisetCases.cs": NESTED_SERVERS,
     "Nested/server_cases.py": NESTED_SERVERS,
-    "native_fixture.py": ("aggregates", "atoms", "ddl", "nested", "tables", *SERVER_SUITES),
+    "native_fixture.py": ("aggregates", "atoms", "ddl", "insert", "nested", "tables", *SERVER_SUITES),
     "verify_aggregates.py": ("aggregates", "aggregates.postgres"),
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
@@ -110,7 +116,14 @@ _SOURCES = {
     )},
     _LANG + "Sql.Values.cs": TABLE_SERVERS,
     _RENDER + "ValuesSqlWriter.cs": TABLE_SERVERS,
-    _RENDER + "ExpansionSqlWriter.cs": tuple(SERVER_SUITES),
+    _RENDER + "ExpansionSqlWriter.cs": tuple(suite for suite in SERVER_SUITES if suite not in INSERT_SERVERS),
+    _RENDER + "InsertStatementRenderer.cs": INSERT_SERVERS,
+    "src/Orm/Language/Dml/PostgreSqlDmlNames.cs": ("insert.postgres",),
+    _RENDER + "MutationStatementRenderer.cs": ("insert.mariadb",),
+    **{_LANG + name: INSERT_SERVERS for name in ("InsertConflict.cs", "InsertSet.cs", "InsertSetOperations.cs")},
+    **{"src/Orm/Language/Dml/" + name: INSERT_SERVERS for name in (
+        "DmlProfiles.cs", "DmlColumnNames.cs", "ConflictExcludedKeys.cs", "InsertBuilder.cs", "ConflictClause.cs", "InsertValues.cs",
+    )},
     "src/Orm/Language/Expressions/ExpressionValidator.cs": TABLE_SERVERS,
     **{_LANG + "Atoms/" + file: ATOM_SERVERS for file in (
         "Sql.CaseFunctions.cs", "Sql.TypeWitnesses.cs", "Sql.Conditions.cs",

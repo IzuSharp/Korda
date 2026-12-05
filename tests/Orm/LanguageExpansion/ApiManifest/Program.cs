@@ -4,7 +4,7 @@ using System.Text.Json;
 
 if (args.Length != 1) throw new ArgumentException("Expected an output JSON path.");
 ClrMetadataCases.Verify(IsClrMetadata);
-var names = new[] { "Korda.Orm.Contracts", "Korda.Orm.Types", "Korda.Orm.Language", "Korda.Orm.Rendering" };
+var names = new[] { "Korda.Orm.Contracts", "Korda.Orm.Types", "Korda.Orm.Language", "Korda.Orm.Rendering", "Korda.Orm.Nested" };
 var assemblies = names.Select(name => Assembly.Load(new AssemblyName(name))).ToArray();
 var methods = new List<object>();
 var graph = new CompiledCalls(assemblies);

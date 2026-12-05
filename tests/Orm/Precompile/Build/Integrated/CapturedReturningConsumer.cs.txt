@@ -1,0 +1,46 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+using System;
+
+internal static class CapturedReturning
+{
+    internal static int Ordered(Func<string, int> read, OrmSession session)
+    {
+        var target = Table.Define(Sql.Name("return_order"));
+        return Sql.Update(target)
+            .Set(target.Column("first", SqlTypes.Int32), Sql.Value(read("first")))
+            .Set(target.Column("second", SqlTypes.Int32), Sql.Value(read("second")))
+            .AllRows()
+            .Returning(Sql.Select(Sql.Value(read("returned"))).Projection)
+            .Single(session);
+    }
+
+    internal static int Reordered(Func<string, int> read, OrmSession session)
+    {
+        var target = Table.Define(Sql.Name("return_order"));
+        return DmlOperations.Returning(projection: Sql.Select(Sql.Value(read("returned"))).Projection,
+                command: Sql.Update(target).Set(target.Column("first", SqlTypes.Int32), Sql.Value(read("first")))
+                    .Set(target.Column("second", SqlTypes.Int32), Sql.Value(read("second"))).AllRows())
+            .Single(session);
+    }
+
+    internal static int RawOrdered(Func<string, int> read, OrmSession session)
+    {
+        var target = Table.Define(Sql.Name("return_order"));
+        return Sql.Update(target)
+            .Set(target.Column("first", SqlTypes.Int32), read("first"))
+            .Set(target.Column("second", SqlTypes.Int32), read("second"))
+            .AllRows()
+            .Returning(Sql.Select(Sql.Value(read("returned"))).Projection)
+            .Single(session);
+    }
+
+    internal static int RawReordered(Func<string, int> read, OrmSession session)
+    {
+        var target = Table.Define(Sql.Name("return_order"));
+        return DmlOperations.Returning(projection: Sql.Select(Sql.Value(read("returned"))).Projection,
+                command: Sql.Update(target).Set(target.Column("first", SqlTypes.Int32), read("first"))
+                    .Set(target.Column("second", SqlTypes.Int32), read("second")).AllRows())
+            .Single(session);
+    }
+}

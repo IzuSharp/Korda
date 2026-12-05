@@ -17,8 +17,53 @@ internal static class ReturningModelCases
     private static Fixture Case(Func<Table, Table, IStatementPart> build, [CallerArgumentExpression(nameof(build))] string expression = "")
         => new(build, expression[(expression.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim());
 
+    private static void VerifyCapturedUpdate(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var source = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "CapturedReturningConsumer.cs.txt"));
+        var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("CapturedReturning.cs"));
+        var catalog = MethodBindingCatalog.Core;
+        var compilation = basis.AddSyntaxTrees(tree);
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
+        if (sites.Length != 4) throw new InvalidDataException("Lost a captured UPDATE RETURNING terminal.");
+        var table = Table.Define(Sql.Name("return_order"));
+        var ordinary = Sql.Update(table).Set(table.Column("first", SqlTypes.Int32), Sql.Value(17))
+            .Set(table.Column("second", SqlTypes.Int32), Sql.Value(8)).AllRows().Returning(Sql.Select(Sql.Value(72)).Projection);
+        var edits = new List<SiteReplacement>();
+        for (int i = 0; i < sites.Length; i++)
+        {
+            var site = sites[i];
+            var plan = site.Plan ?? throw new InvalidDataException($"UPDATE RETURNING site {i}: {site.Diagnostic?.Code} {site.Diagnostic?.Message}");
+            int[] physicalOrder = i % 2 == 0 ? [0, 1, 2] : [1, 2, 0];
+            if (plan.Captures.Length != 3) throw new InvalidDataException("Changed the number of RETURNING captures.");
+            foreach (var profile in profiles)
+            {
+                try
+                {
+                    var rendered = SqlRenderer.Render(ordinary, profile.Profile);
+                    var template = plan.Variants.Single().Templates[profile.Name];
+                    var layout = plan.BindingBoundaries.Single().Layouts[new(0, profile.Name)];
+                    if (rendered.Id != template.TemplateId || rendered.Sql != template.Sql ||
+                        !rendered.Result.Columns.SequenceEqual(template.Result!.Columns) ||
+                        !physicalOrder.SequenceEqual(layout.OccurrenceTokenMap.Select(binding => binding.SourceId)))
+                        throw new InvalidDataException("Wrong UPDATE capture destinations on " + profile.Name);
+                }
+                catch (KordaOrmException error) when (error.Code.StartsWith("KORM-DIALECT-", StringComparison.Ordinal))
+                {
+                    if (!site.RejectedProfiles.Any(rejected => rejected.Candidate.Name == profile.Name && rejected.Reason == error.Operation))
+                        throw new InvalidDataException($"Lost {profile.Name} refusal for {error.Operation}.");
+                }
+            }
+            if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var reason)) throw new InvalidDataException(reason);
+            edits.Add(edit);
+        }
+        RewriteVerifier.Apply(compilation, edits);
+    }
+
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        VerifyCapturedUpdate(basis, profiles);
         Fixture[] fixtures = [
             Case((t, src) => Sql.InsertInto(t, new IField[] { t.Column("id", SqlTypes.Int32), t.Column("v", SqlTypes.Int32) }).Values(new IField[] { Sql.Literal(17), Sql.Literal(10) }).Returning()),
             Case((t, src) => Sql.InsertInto(t, new IField[] { t.Column("id", SqlTypes.Int32), t.Column("v", SqlTypes.Int32) }).Values(new IField[] { Sql.Literal(17), Sql.Literal(10) }).Returning(new IFieldOrAsterisk[] { t.Column("v", SqlTypes.Int32), t.Column("id", SqlTypes.Int32) })),
@@ -41,6 +86,10 @@ internal static class ReturningModelCases
             Case((t, src) => ((Mutation)Sql.InsertInto(t, new IField[] { t.Column("id", SqlTypes.Int32), t.Column("v", SqlTypes.Int32) }).Values(new IField[] { Sql.Literal(17), Sql.Literal(10) })).Returning()),
             Case((t, src) => ((Mutation)Sql.InsertInto(t, new IField[] { t.Column("id", SqlTypes.Int32), t.Column("v", SqlTypes.Int32) }).Values(new IField[] { Sql.Literal(17), Sql.Literal(10) })).Returning(new IFieldOrAsterisk[] { t.Column("v", SqlTypes.Int32), t.Column("id", SqlTypes.Int32) })),
             Case((t, src) => ((Mutation)Sql.InsertInto(t, new IField[] { t.Column("id", SqlTypes.Int32), t.Column("v", SqlTypes.Int32) }).Values(new IField[] { Sql.Literal(17), Sql.Literal(10) })).Returning((System.Collections.Generic.IEnumerable<IFieldOrAsterisk>)new IFieldOrAsterisk[] { t.Column("v", SqlTypes.Int32), t.Column("id", SqlTypes.Int32) })),
+            Case((t, src) => Sql.Update(t).Set(t.Column("v", SqlTypes.Int32), Sql.Literal(26)).AllRows().Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection)),
+            Case((t, src) => Sql.DeleteFrom(t).AllRows().Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection)),
+            Case((t, src) => Sql.InsertInto(t).DefaultValues().Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection)),
+            Case((t, src) => ((Mutation)Sql.InsertInto(t).DefaultValues()).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection)),
             Case((t, src) => Sql.MergeInto(t).Using(src).On(t.Column("id", SqlTypes.Int32).Eq(src.Column("id", SqlTypes.Int32))).WhenMatched().ThenUpdate(Sql.Set(t.Column("v", SqlTypes.Int32), Sql.Literal(29))).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection)),
             Case((t, src) => Sql.MergeInto(t).Using(src).On(t.Column("id", SqlTypes.Int32).Eq(src.Column("id", SqlTypes.Int32))).WhenMatched().ThenUpdate(Sql.Set(t.Column("v", SqlTypes.Int32), Sql.Literal(29))).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection).WithMerge(Sql.MergeInto(t).Using(src).On(t.Column("id", SqlTypes.Int32).Eq(src.Column("id", SqlTypes.Int32))).WhenMatched().ThenUpdate(Sql.Set(t.Column("v", SqlTypes.Int32), Sql.Literal(29))).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection).GetMerge())),
             Case((t, src) => Sql.InsertInto(t).NewRecord().Set(t.Column("id", SqlTypes.Int32), Sql.Literal(17)).Set(t.Column("v", SqlTypes.Int32), Sql.Literal(10)).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection)),
@@ -115,13 +164,19 @@ internal static class ReturningModelCases
                     var other = Table.Define(Sql.Name("another"));
                     return Sql.DeleteFrom(t).AllRows().Returning(other.Asterisk()).Single(s);
                 }
+                int UnprovenAssignment(OrmSession s, Field<int> destination, System.Func<int> get) {
+                    var t = Table.Define(Sql.Name("target"));
+                    return DmlOperations.Set(value: get(), command: Sql.Update(t).Set(t.Column("id", SqlTypes.Int32), get()),
+                            column: destination).AllRows()
+                        .Returning(Sql.Select(Sql.Value(get())).Projection).Single(s);
+                }
             }
             """;
         var invalidText = SourceText.From(invalid, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var invalidTree = CSharpSyntaxTree.ParseText(invalidText, path: Path.GetFullPath("InvalidReturning.cs"));
         var failures = FluentFrontend.Analyze(basis.AddSyntaxTrees(invalidTree), invalidTree, invalidTree.FilePath,
             Convert.ToHexStringLower(invalidText.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!failures.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008"]))
+        if (!failures.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004"]))
             throw new InvalidDataException("Incorrect RETURNING refusals: " + string.Join(", ", failures.Select(site => site.Diagnostic?.Code)));
 
         static (TemplateId Id, string Sql, ResultShape Result, ImmutableArray<ParameterOccurrence> Parameters, ImmutableArray<ListParameterShape> Lists) Read<T>(ReturningMutation<T> mutation, SqlProfile profile)

@@ -6,7 +6,7 @@ internal static class InsertStatementRenderer
 {
     internal static void Write(InsertNode command, ISqlWriter writer)
     {
-        DmlValidator.ValidateProfile(command, writer.Profile);
+        command = (InsertNode)DmlValidator.ValidateProfile(command, writer.Profile);
         var profile = writer.Profile;
         bool mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         if (command.Source is null) throw DmlValidator.Invalid("Insert", "INSERT requires a values or query source.");

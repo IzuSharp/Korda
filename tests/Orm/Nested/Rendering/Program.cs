@@ -43,13 +43,20 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
 
     if (family is DatabaseFamily.MariaDb)
     {
-        try
+        var bounded = children.LimitLiteral(2);
+        foreach (var (value, path) in new[] {
+            (Nested.Collect(bounded, options), "Collect.Query"),
+            (Nested.Multiset(bounded, options), "Multiset.Query")
+        })
         {
-            _ = SqlRenderer.Render(Sql.Select(Nested.Collect(children.LimitLiteral(2),options)).From(parent),profile);
+            try { _ = SqlRenderer.Render(Sql.Select(value).From(parent), profile); }
+            catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" && ex.Operation == "collection.correlated-derived" &&
+                ex.Profile == profile && ex.ExpressionPath == path &&
+                ex.Message == "Feature 'collection.correlated-derived' is not supported by profile 'MariaDb'.")
+            { continue; }
+            throw new InvalidOperationException("MariaDB must reject the correlated collection at " + path);
         }
-        catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" && ex.Operation == "collection.correlated-derived")
-        { continue; }
-        throw new InvalidOperationException("MariaDB must reject this correlated derived table.");
+        continue;
     }
     var limited = SqlRenderer.Render(Sql.Select(Nested.Collect(children.LimitLiteral(2),options)).From(parent),profile);
     Require(limited.Sql.Contains("LIMIT 2",StringComparison.OrdinalIgnoreCase), family + " complete correlated LIMIT source: " + limited.Sql);

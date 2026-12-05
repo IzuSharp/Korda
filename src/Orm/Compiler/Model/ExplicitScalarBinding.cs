@@ -13,19 +13,22 @@ internal sealed record BoundMembership(Query<object> Body, ImmutableArray<BoundL
     ImmutableArray<ILocalReferenceOperation> SourceReads, IOperation ShapeSource);
 internal abstract record BoundHandles(ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw)
 {
+    internal ImmutableArray<WindowRawInput> ValueCalls { get; init; } = [];
+    internal ImmutableArray<WindowRawInput> Captures => Raw is null ? ValueCalls : [Raw];
     internal ImmutableArray<ILocalReferenceOperation> Declarations { get; init; } = [];
 }
-internal sealed record BoundWindow(Query<object> Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw = null)
+internal sealed record BoundWindow(IStatementPart Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw = null)
     : BoundHandles(Parameters, Inputs, Raw);
 internal sealed record BoundMutationHandles(Mutation Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs) : BoundHandles(Parameters, Inputs, null);
 
 internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvocationOperation Bind, IInvocationOperation Query,
     ImmutableArray<ILocalReferenceOperation> Handles, IOperation Profile, IOperation Values,
-    MethodBinding BindMethod, ScalarValueType ValueType, ImmutableArray<string> Recipes)
+    MethodBinding BindMethod, ScalarValueType? ValueType, ImmutableArray<string> Recipes)
 {
     internal (ControlStatementKind Kind, SqlName Name)? Setting { get; init; }
     internal BoundMembership? Membership { get; init; }
     internal BoundWindow? Window { get; init; }
+    internal DtoProjection? NestedMapping { get; init; }
     internal BoundMutationHandles? Mutation { get; init; }
     internal BoundHandles? ParameterGroup => (BoundHandles?)Mutation ?? Window;
     internal bool IsCommand => Setting.HasValue || Mutation is not null;

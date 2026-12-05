@@ -16,8 +16,16 @@ internal static class RoutineValueInputs
         var binding = StructuralQueryCompiler.InputBinding(call, matcher);
         return binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs",
             SemanticRecipeId: "Korda.Orm.Sql.Value", ReplayRecipeId: "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured" } ||
-            IsRawComparison(call, binding, matcher);
+            IsRawComparison(call, binding, matcher) || AssignmentValue(call, binding) is not null;
     }
+
+    // The raw setter snapshots after every C# argument has been evaluated.
+    // A trailing value can therefore be frozen at its argument without crossing the receiver.
+    private static IArgumentOperation? AssignmentValue(IInvocationOperation call, MethodBinding? binding) =>
+        binding is { OperationId: "update.set", ResultRuleId: "mutation.captured-set", EvaluationRecipeId: "capture.after-inputs",
+            ParameterRoles: [_, _, { Role: ArgumentRole.RuntimeValue }] } && call.Arguments is [.., { Parameter.Ordinal: 2 } raw] &&
+        call.Arguments.Single(argument => argument.Parameter!.Ordinal == 1).Value is IInvocationOperation column && RetainedColumn(column)
+            ? raw : null;
 
     private static bool IsRawComparison(IInvocationOperation call, MethodBinding? binding, KnownMethodMatcher matcher) =>
         binding is { ResultRuleId: "condition.three-valued", EvaluationRecipeId: "capture.after-inputs",
@@ -58,7 +66,8 @@ internal static class RoutineValueInputs
     }
 
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
-        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null)
+        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null,
+        ScopedNestedQuery? nested = null)
     {
         problem = new(root, "ORMPC004", "The routine requires independently reached, ordered SQL value captures and a closed declaration.");
         var planner = new ScalarExpressionPlanner(model, site, matcher, token) { RetainsCaptureTypeAtSource = true };
@@ -66,11 +75,12 @@ internal static class RoutineValueInputs
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes)
         {
-            ReadProjectedColumns = mapping is not null || multiset is not null,
+            ReadProjectedColumns = mapping is not null || multiset is not null || nested is not null || StructuralSqlOperand.IsReturningCommand(root),
             RoutineRelationScope = ids
         };
         var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();
-        var ordered = values.OrderBy(v => v.Syntax.SpanStart).ToImmutableArray();
+        var ordered = values.OrderBy(v => AssignmentValue(v, matcher.Match(v.TargetMethod).Binding)?.Value.Syntax.SpanStart ??
+            v.Syntax.SpanStart).ToImmutableArray();
         try
         {
             int end = -1;
@@ -78,26 +88,29 @@ internal static class RoutineValueInputs
             {
                 var method = matcher.Match(call.TargetMethod).Binding;
                 bool comparison = IsRawComparison(call, method, matcher);
-                if (method is null || !IsInput(call, matcher) || call.Syntax.SpanStart < end ||
-                    !comparison && call.Arguments.Any(a => method.ParameterRoles[a.Parameter!.Ordinal].Role is not
+                var assignment = AssignmentValue(call, method);
+                var span = assignment?.Value.Syntax.Span ?? call.Syntax.Span;
+                if (method is null || !IsInput(call, matcher) || span.Start < end ||
+                    assignment is null && !comparison && call.Arguments.Any(a => method.ParameterRoles[a.Parameter!.Ordinal].Role is not
                         (ArgumentRole.RuntimeValue or ArgumentRole.SqlTypeReference)))
                 {
                     problem = new(call, "ORMPC004", "The routine value requires a scalar value and its exact SQL descriptor.");
                     return null;
                 }
-                end = call.Syntax.Span.End;
+                end = span.End;
                 IArgumentOperation raw;
                 SqlTypeDescriptor? descriptor;
                 var inputType = comparison ? StructuralInputType.RoutineComparison : StructuralInputType.RoutineValue;
-                if (comparison && call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is IInvocationOperation column && RetainedColumn(column))
+                int fieldOrdinal = assignment is null ? 0 : 1;
+                if ((comparison || assignment is not null) && call.Arguments.Single(a => a.Parameter!.Ordinal == fieldOrdinal).Value is IInvocationOperation column && RetainedColumn(column))
                 {
-                    raw = call.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+                    raw = assignment ?? call.Arguments.Single(a => a.Parameter!.Ordinal == 1);
                     var scalar = ScalarValueType.Find(raw.Parameter!.Type);
                     var witness = column.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value;
                     descriptor = scalar is null ? null : ScalarExpressionPlanner.UsesFixedDescriptor(model, witness, scalar.Member)
                         ? scalar.Descriptor : scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.UsesFixedDescriptor(model, witness, nameof(SqlTypes.NullableText))
                             ? SqlTypes.NullableText.Descriptor : null;
-                    inputType = StructuralInputType.RoutineColumnComparison;
+                    inputType = assignment is null ? StructuralInputType.RoutineColumnComparison : StructuralInputType.UpdateAssignment;
                 }
                 else
                 {
@@ -123,11 +136,13 @@ internal static class RoutineValueInputs
                 }
                 var parameter = SqlSemanticBuilder.Parameter(new SlotId(slots.Count + 1L), descriptor);
                 reader.AddRoutineValue(call, StructuralArrayModel.RecoverField(new SqlFieldOperand(parameter, ParameterValues.Empty, descriptor),
-                    descriptor, call), comparison);
+                    descriptor, call), comparison, assignment is not null);
                 slots.Add(new(slots.Count, raw, descriptor, inputType));
             }
-            IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as Query<object> : multiset.Read(reader, matcher, recipes);
-            if (body?.StatementNode is not QueryNode query || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
+            IStatementPart? body = nested?.Read(reader, matcher, recipes) ?? multiset?.Read(reader, matcher, recipes)
+                ?? (reader.Read(root, root.Type!) as IStatementPart);
+            if (body is not ({ StatementNode: QueryNode } or ReturningMutation<object>) || !reader.ReadAllRoutineValues ||
+                multiset is null && nested is null && mapping is null && !reader.IncludesStructuralQuery)
             {
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
@@ -145,7 +160,8 @@ internal static class RoutineValueInputs
                 problem = new(root, "ORMPC014", "The ordered projection is incompatible with its generated DTO mapping.");
                 return null;
             }
-            QueryValidator.Validate(query);
+            if (body.StatementNode is QueryNode query) QueryValidator.Validate(query);
+            else DmlValidator.Validate(((ReturningMutation<object>)body).Node, [], "Returning");
             problem = null;
             return new(root, ordered[0], matcher.Match(ordered[0].TargetMethod).Binding!, [], slots.ToImmutable(), body, recipes.ToImmutable())
                 {
@@ -154,8 +170,8 @@ internal static class RoutineValueInputs
                     RelationsBeforeRoutineValue = reader.RelationsBeforeRoutineValue,
                     ReceiverOperations = reader.ReceiverOperations.ToImmutable(),
                     SurroundingTables = [.. reader.TableReads],
-                    DtoResultType = multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,
-                    NestedMapping = multiset?.Mapping
+                    DtoResultType = nested?.Mapping.ResultTypeName ?? multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,
+                    NestedMapping = nested?.Mapping ?? multiset?.Mapping
                 };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }

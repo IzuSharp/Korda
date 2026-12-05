@@ -1,0 +1,110 @@
+using System.Collections.Immutable;
+using System.Data.Common;
+using System.Text.Json;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow] internal sealed record BudgetedItem(int Id, string Label);
+[DbRow] internal sealed record BudgetedDocument(JsonText? Payload);
+[DbRow] internal sealed record BudgetedDocuments([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<BudgetedDocument> Items);
+[DbRow] internal sealed record BudgetedRows([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<BudgetedItem> Items);
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Inspect independent row and transport outcomes.")]
+internal static class BudgetedCollectionConsumer
+{
+    internal static void Verify(OrmSession session, DbConnection db, DatabaseFamily family)
+    {
+        using var sql = db.CreateCommand();
+        void Execute(string statement) { sql.CommandText = statement; sql.ExecuteNonQuery(); }
+        Execute("CREATE TABLE budget_witness (id INTEGER PRIMARY KEY, label VARCHAR(80) NOT NULL)");
+        var small = new BudgetedItem[] { new(1, "alpha"), new(2, "1234567890123"), new(3, "猫") };
+        var escaped = new BudgetedItem[] { new(10, ""), new(11, "\""), new(12, "\\"), new(13, "\n"), new(14, "\0"), new(15, "😀猫"), new(100, "null") };
+        Fill(small);
+        foreach (bool ordinary in new[] { false, true })
+        {
+            Match(ordinary ? OrdinaryBudgetedCollections.Default(session) : BudgetedCollections.Default(session), small);
+            Match(ordinary ? OrdinaryBudgetedCollections.Dynamic(session, 1024) : BudgetedCollections.Dynamic(session, 1024), small);
+            Overflow(() => ordinary ? OrdinaryBudgetedCollections.Dynamic(session, 2) : BudgetedCollections.Dynamic(session, 2));
+            Overflow(() => ordinary ? OrdinaryBudgetedCollections.TwoItems(session) : BudgetedCollections.TwoItems(session));
+            Overflow(() => ordinary ? OrdinaryBudgetedCollections.OneLevel(session) : BudgetedCollections.OneLevel(session));
+        }
+        if (family == DatabaseFamily.MariaDb)
+        {
+            sql.CommandText = "SELECT @@session.group_concat_max_len";
+            long original = Convert.ToInt64(sql.ExecuteScalar());
+            try { Boundary(small, 46); Boundary(escaped, 88); }
+            finally { Execute($"SET SESSION group_concat_max_len={original}"); }
+        }
+        Execute("DROP TABLE budget_witness");
+
+        // SQLite assigns NUMERIC affinity to a column declared JSON. Use its text storage for JSON documents.
+        string documentType = family == DatabaseFamily.Sqlite ? "TEXT" : "JSON";
+        Execute($"CREATE TABLE budget_documents (seq INTEGER PRIMARY KEY, doc {documentType} NULL)");
+        Execute("""INSERT INTO budget_documents VALUES (1,NULL),(2,'null'),(3,'"null"'),(4,'{}'),(5,'{"present":null}')""");
+        VerifyDocuments(BudgetedCollections.Documents(session));
+        VerifyDocuments(OrdinaryBudgetedCollections.Documents(session));
+        Execute("DROP TABLE budget_documents");
+
+        void Boundary(BudgetedItem[] expected, int size)
+        {
+            Fill(expected);
+            foreach (bool ordinary in new[] { false, true })
+            {
+                Func<OrmSession, BudgetedRows> exact = (ordinary, size) switch
+                {
+                    (true, 46) => OrdinaryBudgetedCollections.Bytes46, (false, 46) => BudgetedCollections.Bytes46,
+                    (true, 88) => OrdinaryBudgetedCollections.Bytes88, _ => BudgetedCollections.Bytes88
+                };
+                Func<OrmSession, BudgetedRows> smaller = (ordinary, size) switch
+                {
+                    (true, 46) => OrdinaryBudgetedCollections.Bytes45, (false, 46) => BudgetedCollections.Bytes45,
+                    (true, 88) => OrdinaryBudgetedCollections.Bytes87, _ => BudgetedCollections.Bytes87
+                };
+                Execute($"SET SESSION group_concat_max_len={size}");
+                Match(exact(session), expected);
+                Overflow(() => smaller(session));
+                Execute($"SET SESSION group_concat_max_len={size - 1}");
+                Overflow(() => exact(session));
+                sql.CommandText = "SELECT @@session.group_concat_max_len";
+                if (Convert.ToInt32(sql.ExecuteScalar()) != size - 1) throw new InvalidDataException("Nested execution changed the session cap.");
+                Execute("SET SESSION group_concat_max_len=4");
+                Match(ordinary ? OrdinaryBudgetedCollections.Empty(session) : BudgetedCollections.Empty(session), []);
+            }
+        }
+
+        void Fill(BudgetedItem[] rows)
+        {
+            Execute("DELETE FROM budget_witness");
+            foreach (var row in rows)
+            {
+                using var insert = db.CreateCommand();
+                insert.CommandText = "INSERT INTO budget_witness VALUES (@id, @label)";
+                var key = insert.CreateParameter(); key.ParameterName = "id"; key.Value = row.Id; insert.Parameters.Add(key);
+                var text = insert.CreateParameter(); text.ParameterName = "label"; text.Value = row.Label; insert.Parameters.Add(text);
+                insert.ExecuteNonQuery();
+            }
+        }
+        static void VerifyDocuments(BudgetedDocuments rows)
+        {
+            if (rows.Items.Length != 5 || rows.Items[0].Payload.HasValue || rows.Items.Skip(1).Any(item => !item.Payload.HasValue))
+                throw new InvalidDataException("SQL NULL and JSON null became indistinguishable.");
+            using var literal = JsonDocument.Parse(rows.Items[1].Payload!.Value.Utf8);
+            using var text = JsonDocument.Parse(rows.Items[2].Payload!.Value.Utf8);
+            using var missing = JsonDocument.Parse(rows.Items[3].Payload!.Value.Utf8);
+            using var present = JsonDocument.Parse(rows.Items[4].Payload!.Value.Utf8);
+            if (literal.RootElement.ValueKind != JsonValueKind.Null || text.RootElement.GetString() != "null" ||
+                missing.RootElement.TryGetProperty("present", out _) || present.RootElement.GetProperty("present").ValueKind != JsonValueKind.Null)
+                throw new InvalidDataException("Decoded JSON changed a string, a missing property, or a present null.");
+        }
+        static void Match(BudgetedRows rows, BudgetedItem[] expected)
+        {
+            if (!rows.Items.SequenceEqual(expected)) throw new InvalidDataException("Nested budget or UTF-8 transport changed the rows.");
+        }
+        static void Overflow(Func<BudgetedRows> read)
+        {
+            try { read(); }
+            catch (KordaOrmException invalid) when (invalid.Code == "KORM-NESTED-005") { return; }
+            throw new InvalidDataException("An oversized nested payload was accepted.");
+        }
+    }
+}

@@ -18,6 +18,8 @@ internal static class NestedLoweringCarrierChecks
                 { ConversionId: "nested.payload.utf8" }] && portable.Result.Members is
                 [{ Kind: ResultMemberKind.OptionalRow, Width: 2 }, { Kind: ResultMemberKind.Collection, Width: 1 }],
                 family + " presence and collection physical cells");
+            Require(portable.Result.Columns[0].ConversionId == (family == DatabaseFamily.MariaDb ? "mariadb.signed.int64" : null),
+                family + " signed presence discriminator codec");
         }
 
         var sqlite = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite) with { Rules = new Rules() };

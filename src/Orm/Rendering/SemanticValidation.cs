@@ -4,7 +4,7 @@ namespace Korda.Orm;
 
 internal static class SemanticValidation
 {
-    internal static void Validate(SqlNode root, SqlProfile profile)
+    internal static SqlNode Validate(SqlNode root, SqlProfile profile)
     {
         switch (root)
         {
@@ -22,8 +22,9 @@ internal static class SemanticValidation
                 break;
         }
         RelationalValidator.ValidateProfile(root, profile);
-        DmlValidator.ValidateProfile(root, profile);
+        root = DmlValidator.ValidateProfile(root, profile);
         SqlFragmentWriter.ValidateProfiles(root, profile);
+        return root;
     }
 
     internal static ImmutableArray<ListParameterShape> Lists(SqlNode root, RenderShape shape)
