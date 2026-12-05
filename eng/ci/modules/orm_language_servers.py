@@ -184,6 +184,8 @@ _SOURCES = {
     _RENDER + "Documents/MySqlDocumentPathWriter.cs": _DOCUMENTS,
     **{_RENDER + "Documents/" + file: _DOCUMENTS for file in (
         "MySqlJsonPathDefaults.cs", "MySqlJsonScalarScope.cs", "MySqlJsonMemberChain.cs",
+        "MySqlJsonExactNumberResult.cs", "MySqlJsonNumericDocument.cs", "MySqlJsonNumericValueInput.cs",
+        "MySqlJsonNumericRadixLimit.cs",
         "MySqlJsonMemberWriter.cs", "MySqlJsonSubscriptWriter.cs", "MySqlJsonObjectWildcard.cs",
         "SqlJsonSubscripts.cs", "SingleTargetJsonPath.cs",
     )},
