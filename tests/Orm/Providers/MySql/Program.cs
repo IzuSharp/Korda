@@ -33,6 +33,7 @@ if (family == DatabaseFamily.MariaDb)
 {
     await JsonDecimalTests.Run(session);
     await MariaJsonTemporalTests.Run(session);
+    await MariaStoredJsonIntegerTests.Run(session, db);
 }
 else
 {

@@ -123,6 +123,17 @@ internal static partial class NameInspectionLiteral
         if (args.Length is not (2 or 3)) throw new UnprovenOperand();
         string? conversion = args.Length == 2 || Null(args[2]) ? null : Text(args[2]);
         string name = Text(args[0]);
+        if (args[1] is IInvocationOperation { Arguments: [], TargetMethod.TypeArguments: [var carrier] } witness &&
+            matcher.Match(witness.TargetMethod).Binding is { OperationId: "metadata.a01.type.closed", ReplayRecipeId: "Korda.Orm.Sql.GetDataType" } binding &&
+            DocumentScalar.Find(carrier) is { } document)
+        {
+            bindings.Add(binding);
+            if (document.Descriptor == Sql.JsonType.Descriptor) return table.Column(name, Sql.JsonType, conversion);
+            if (document.Descriptor == Sql.NullableJsonType.Descriptor) return table.Column(name, Sql.NullableJsonType, conversion);
+            if (document.Descriptor == Sql.JsonbType.Descriptor) return table.Column(name, Sql.JsonbType, conversion);
+            if (document.Descriptor == Sql.NullableJsonbType.Descriptor) return table.Column(name, Sql.NullableJsonbType, conversion);
+            throw new UnprovenOperand();
+        }
         var descriptor = ClosedDescriptor(args[1], matcher, bindings);
         return descriptor.ClrType == typeof(int) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int32), conversion) :
             descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32), conversion) :

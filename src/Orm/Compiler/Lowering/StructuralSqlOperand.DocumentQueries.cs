@@ -29,7 +29,7 @@ internal sealed partial class StructuralSqlOperand
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            args[parameter.Ordinal] = hasPath && parameter.Ordinal == 1
+            args[parameter.Ordinal] = hasPath && (parameter.Ordinal == 1 || argument.Value is ILocalReferenceOperation)
                 ? ReadDocumentField(argument.Value, parameter.Type) : Read(argument.Value, parameter.Type);
         }
         bool change = binding.ResultRuleId == "document.closed-change";

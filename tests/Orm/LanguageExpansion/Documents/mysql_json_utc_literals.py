@@ -186,6 +186,9 @@ def verify_stored_packet(client, directory, env):
     documents = [(numbers + "1]", False), (numbers + "1e131072]", True),
                  (numbers + "0e-16383]", False), (numbers + "0e-16384]", True),
                  (text + r'\u0000"}', True), (text + r'\\u0000"}', False)]
+    # A mantissa alone can exceed the packet. An opposing exponent can still yield one.
+    documents += [('{"x":0.' + '0' * 150000 + '1e150001}', False),
+                  ('{"x":1' + '0' * 132000 + '.0}', True)]
     selection = (directory / "MariaDb-utc-stored-type.sql").read_text()
     with tempfile.TemporaryDirectory() as work:
         data = Path(work) / "documents.tsv"
@@ -200,7 +203,7 @@ def verify_stored_packet(client, directory, env):
                                      "--batch", "--raw", "--skip-column-names"],
                                     input=setup + selection + f" WHERE `j`.`id`={i}", text=True, capture_output=True, env=env)
             rows = result.stdout.splitlines()
-            assert rows[:1] == ["4096\t6\t1"], (i, result)
+            assert rows[:1] == [f"4096\t{len(documents)}\t1"], (i, result)
             if invalid:
                 assert result.returncode and "(22003)" in result.stderr, (i, result)
             else:

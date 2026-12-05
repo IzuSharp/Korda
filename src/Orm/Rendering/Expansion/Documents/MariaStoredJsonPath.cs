@@ -2,7 +2,7 @@ namespace Korda.Orm;
 
 internal static class MariaStoredJsonPath
 {
-    internal static void WriteSources(SqlNode document, SqlNode path, bool wrapped, string prefix, ISqlWriter writer)
+    internal static void WriteSources(SqlNode document, SqlNode path, bool wrapped, string prefix, ISqlWriter writer, bool includeScalarText = false)
     {
         var table = MySqlStoredJsonPath.Table(document, path, writer)!;
         writer.Write("JSON_TABLE(CASE WHEN ");
@@ -11,7 +11,8 @@ internal static class MariaStoredJsonPath
         WriteSelection(table, document, path, false, false, writer);
         writer.Write(",0) END,'$' COLUMNS(present BIGINT PATH '$')) AS " + prefix + "status CROSS JOIN JSON_TABLE(COALESCE(");
         WriteSelection(table, document, path, true, wrapped, writer);
-        writer.Write(",'null'),'$' COLUMNS(v JSON PATH '$')) AS " + prefix + "j");
+        writer.Write(",'null'),'$' COLUMNS(v JSON PATH '$'" +
+            (includeScalarText ? ",t LONGTEXT PATH '$' NULL ON ERROR" : "") + ")) AS " + prefix + "j");
     }
 
     private static void WriteSelection(TableNode table, SqlNode document, SqlNode path, bool value, bool wrapped, ISqlWriter writer)

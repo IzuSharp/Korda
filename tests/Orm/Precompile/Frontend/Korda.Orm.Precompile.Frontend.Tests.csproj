@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="../../Providers/MySql/JsonChoiceResultTests.cs" Link="JsonChoiceResultTests.cs.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Providers/MySql/MariaDb/StoredJsonIntegerQuery.cs" Link="StoredJsonIntegerQuery.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/MySql/MySql/StoredExactNumberQueries.cs" Link="StoredExactNumberQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/MySql/JsonPathExactNumberTests.cs" Link="JsonPathExactNumberTests.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/PostgreSql/OptionalNetworkQueries.cs" Link="OptionalNetworkQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
