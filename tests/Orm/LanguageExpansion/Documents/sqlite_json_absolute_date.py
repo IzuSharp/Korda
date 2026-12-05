@@ -175,10 +175,15 @@ def verify_session_inputs(directory, run):
                          JSON_QUERY('"2024-02-30"'::json,'$' RETURNING date DEFAULT DATE '1999-02-28' ON ERROR);""")
     assert errors == "07:08:09|1999-02-28", errors
     with sqlite3.connect(":memory:") as db:
-        db.execute("CREATE TABLE paths(id INTEGER)")
-        db.execute("INSERT INTO paths VALUES(1)")
+        db.execute("CREATE TABLE defaults(id INTEGER, e_time TEXT, e_date TEXT)")
+        db.execute("INSERT INTO defaults VALUES(1,'07:08:09.000000','1999-02-28')")
+        calls = []
+        db.create_function("observed", 1, lambda value: calls.append(value) or value)
+        db.execute("CREATE VIEW paths AS SELECT id, observed(e_time) AS error_time, observed(e_date) AS error_date FROM defaults")
         assert db.in_transaction
         for name, value in (("invalid-relative-time", "07:08:09.000000"), ("invalid-calendar", "1999-02-28"),
                             ("epoch-instant", "1970-01-01T00:00:00.000000Z")):
             sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
+            calls.clear()
             assert db.execute(sql).fetchone() == (value,), name
+            assert calls == ([] if name == "epoch-instant" else [value]), (name, calls)

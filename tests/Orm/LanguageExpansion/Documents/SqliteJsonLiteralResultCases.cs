@@ -151,9 +151,9 @@ internal static class SqliteJsonLiteralResultCases
         Refuse(Sql.JsonQuery(context, Sql.Literal("$.w")).Returning(SqlTypes.NullableDate), "temporal-transaction-start");
         Refuse(Sql.JsonValue(context, Sql.Literal("$.w")).Returning(SqlTypes.NullableDate), "temporal-domain");
         Save("invalid-relative-time", Sql.JsonValue(context, Sql.Literal("$.time")).Returning(SqlTypes.NullableTime)
-            .DefaultOnError(Sql.Literal((TimeOnly?)new TimeOnly(7, 8, 9))), "fixed");
+            .DefaultOnError(Table.Define(Sql.Name("paths")).Column("error_time", SqlTypes.NullableTime)), "fixed");
         Save("invalid-calendar", Sql.JsonQuery(Sql.Literal(Sql.Json("\"2024-02-30\"")), Sql.Literal("$")).Returning(SqlTypes.NullableDate)
-            .DefaultOnError(Sql.Literal((DateOnly?)new DateOnly(1999, 2, 28))), "fixed");
+            .DefaultOnError(errorDate), "fixed");
         Save("epoch-instant", Sql.JsonValue(Sql.Literal(Sql.Json("\"epoch\"")), Sql.Literal("$")).Returning(SqlTypes.NullableTimestampTz)
             .ErrorOnError(), "fixed");
         Refuse(Sql.JsonQuery(context, Sql.Literal("$.invalid")).Returning(SqlTypes.NullableDate), "temporal-domain");
