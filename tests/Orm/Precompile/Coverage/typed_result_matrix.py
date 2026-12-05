@@ -125,6 +125,18 @@ def check(directory, profiles):
         if family == "Sqlite" and any(observations["replay", name, case] != observations["native", name, case]
                                     for _, name, case in keys):
             raise ValueError("Changing the SQLite profile changed a typed result.")
+        if family != "PostgreSql":
+            for receiver in ("Value", "Query"):
+                for nullable in ("Required", "Optional"):
+                    for spelling in ("Literal", "Captured"):
+                        name = receiver + "OffsetTime" + nullable + spelling
+                        candidates = [c for c in compiled[name]["candidates"] if c["provenance"] == digest]
+                        reason = "document.returning.timetz"
+                        if not candidates or any(c["rejectionReason"] != reason for c in candidates) or name in active:
+                            raise ValueError(f"{family} {name} must reject an unavailable offset-time codec.")
+                        if any(observations["native", name, case] != "KORM-DIALECT-001/" + reason
+                               for case in ("typed", "empty", "json-null")):
+                            raise ValueError(f"{family} {name} reached the database without its offset-time codec.")
         if family in ("MySql", "MariaDb"):
             for receiver in ("Value", "Query"):
                 for nullable in ("Required", "Optional"):

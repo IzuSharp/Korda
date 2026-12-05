@@ -73,6 +73,19 @@ internal static class JsonFunctionWriter
             else if (!MySqlJsonPacket.TryWriteUnary(node,writer)) WriteConstructor();
             return;
         }
+        if (op is FunctionId.JsonQuery or FunctionId.JsonValue or FunctionId.JsonbQuery or FunctionId.JsonbValue &&
+            node.Returning is { Id.Value: "timetz" } offsetTime)
+        {
+            var profile = writer.Profile;
+            var capabilities = writer is RenderContext context ? context.Capabilities :
+                profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+            var rule = capabilities.Require("document.returning", "json-path.timetz");
+            var full = offsetTime with { Facets = offsetTime.Facets with { Precision = 6 } };
+            if (!pg || profile.MinimumVersion.Major != 18 || rule.State != SqlCapabilityState.Native ||
+                !rule.RequiredCodecIds.Contains("postgresql.timetz.exact.v1") || offsetTime.Facets.Precision is not (>= 0 and <= 6) ||
+                (full != SqlTypes.OffsetTime.Descriptor && full != SqlTypes.NullableOffsetTime.Descriptor))
+                throw ExpansionSelect.Unsupported(profile, rule.ReasonId ?? "document.returning.timetz");
+        }
         if (options && sqlite && op is FunctionId.JsonQuery or FunctionId.JsonValue)
         {
             SqliteJsonPathWriter.Write(node, writer);

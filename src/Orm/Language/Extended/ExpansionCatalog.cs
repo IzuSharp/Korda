@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "f2792078f50825fa10fcc304534930fd6043e5d6ce2da535669d6d3ec2bf7ab6";
+    internal const string Hash = "ed2a09ad6de0aa2fa7846c65858b20bc74765d96c32ad1dfac9e0b1415e89413";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -1911,6 +1911,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.timetz", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.timetz.exact.v1"], CommandTransportRequirement.Any),
         new("document.xml-agg", "default", SqlCapabilityState.Native,
             ["document.aggregate-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.xml-aggregate-order", "default", SqlCapabilityState.Native,
@@ -9490,6 +9492,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.timetz", SqlCapabilityState.Unsupported,
+            ["document.json-options"], null, ExpansionPhase.None, "document.returning.timetz", [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-path.array-steps.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-lax-array-steps", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-path.array-subscripts.nullable-json", SqlCapabilityState.Emulated,
@@ -17316,6 +17320,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.strict-root-subscripts", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.terminal-array.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.timetz", SqlCapabilityState.Unsupported,
+            ["document.json-options"], null, ExpansionPhase.None, "document.returning.timetz", [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.unproved-enclosing-width", SqlCapabilityState.Unsupported,
             ["document.json-options"], null, ExpansionPhase.None, "document.json-table-path.enclosing-packet", [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.bound-or-literal.varchar", SqlCapabilityState.Emulated,
@@ -25133,6 +25139,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.strict-root-subscripts", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.terminal-array.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.timetz", SqlCapabilityState.Unsupported,
+            ["document.json-options"], null, ExpansionPhase.None, "document.returning.timetz", [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.unproved-enclosing-width", SqlCapabilityState.Unsupported,
             ["document.json-options"], null, ExpansionPhase.None, "document.json-table-path.enclosing-packet", [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.bound-or-literal.varchar", SqlCapabilityState.Emulated,

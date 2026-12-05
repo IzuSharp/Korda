@@ -22098,6 +22098,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.timetz",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.returning.timetz",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.unproved-enclosing-width",
       "State": "Unsupported",
       "ValidatorIds": [

@@ -23279,6 +23279,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.timetz",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.returning.timetz",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-path.array-steps.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
