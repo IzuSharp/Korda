@@ -144,6 +144,12 @@ internal static partial class ArrayQueryCases
                 DateOnly Query(OrmSession s, DateOnly? input, DateOnly fallback) =>
                     Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(input)), Sql.Literal("$[0]"))
                         .Returning(SqlTypes.Date).DefaultOnError(Sql.Value(fallback))).Single(s);
+                decimal FixedNumeric(OrmSession s, JsonText? doc, string path, decimal fallback) =>
+                    Sql.Select(Sql.JsonQuery(Sql.Value(doc), Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.Decimal.Precision(3))
+                        .DefaultOnError(Sql.Value(fallback, SqlTypes.Decimal.Precision(3)))).Single(s);
+                decimal ChangingNumeric(OrmSession s, JsonText? doc, decimal fallback, int digits) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v")).Returning(SqlTypes.Decimal.Precision(3))
+                        .DefaultOnEmpty(Sql.Value(fallback, SqlTypes.Decimal.Precision(digits)))).Single(s);
                 TimeOnly Changing(OrmSession s, JsonText? doc, TimeOnly fallback, int digits) =>
                     Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v")).Returning(SqlTypes.Time.Precision(3))
                         .DefaultOnError(Sql.Value(fallback, SqlTypes.Time.Precision(digits)))).Single(s);
@@ -154,9 +160,9 @@ internal static partial class ArrayQueryCases
         var temporalSites = FluentFrontend.Analyze(temporalCompilation, temporalTree, temporalTree.FilePath,
             Convert.ToHexStringLower(temporalSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, mysqlProfiles,
             MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).ToArray();
-        if (temporalSites.Length != 5 || temporalSites[4].Plan is not null || temporalSites[4].Diagnostic?.Code != "ORMPC012")
+        if (temporalSites.Length != 7 || temporalSites.Skip(5).Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC012"))
             throw new InvalidDataException("Unexpected temporal capture classification: " + string.Join(", ", temporalSites.Select(s => s.Diagnostic)));
-        foreach (var site in temporalSites.Take(4))
+        foreach (var site in temporalSites.Take(5))
         {
             if (site.Plan is not { } plan || plan.Variants.Single().Templates.Count != mysqlProfiles.Length ||
                 !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(temporalCompilation, plan, out var edit, out _))
