@@ -3,6 +3,8 @@ from decimal import Decimal
 import json
 import sqlite3
 
+from sqlite_json_paths import bound_path_view
+
 
 def verify(directory, run):
     verify_document_conversion(directory, run)
@@ -44,7 +46,7 @@ def verify(directory, run):
                 sql = (directory / f"sqlite-stored-integer-{kind}-{label}.sql").read_text()
                 # Exercise SQLite's native parser when the compiled projection is
                 # composed or stored as a view. Views cannot bind a parameter.
-                definition = sql if kind != "bound" else sql.replace("?", "'$.n'")
+                definition = sql if kind != "bound" else bound_path_view(sql, "$.n")
                 db.execute("DROP VIEW IF EXISTS stored_result")
                 db.execute("CREATE TEMP VIEW stored_result AS " + definition)
                 db.execute("DELETE FROM stored_integer")

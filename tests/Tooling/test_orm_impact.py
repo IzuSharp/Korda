@@ -677,7 +677,7 @@ class OrmImpactTests(unittest.TestCase):
             (["src/Orm/Rendering/Expansion/Documents/MySqlJsonPathDefaults.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
             *[(["src/Orm/Rendering/Expansion/Documents/" + name], {"documents", "documents.mysql", "documents.mariadb"})
               for name in ("MySqlJsonScalarScope.cs", "MySqlBoundJsonPath.cs", "MySqlJsonConstructedResult.cs",
-                           "MySqlJsonExactLiteral.cs", "MySqlJsonExactNumberResult.cs", "MySqlJsonNumericDocument.cs",
+                           "MySqlJsonExactLiteral.cs", "MySqlJsonExactNumberResult.cs", "MySqlJsonNumericDocument.cs", "MySqlJsonNumericRadixLimit.cs",
                            "MySqlJsonNumericValueInput.cs", "MySqlJsonQueryNumberWriter.cs", "MySqlJsonQueryTemporal.cs",
                            "MySqlJsonScalarText.cs")],
             (["src/Orm/Rendering/Expansion/Documents/MySqlJsonMemberChain.cs"], {"documents", "documents.mysql", "documents.mariadb"}),

@@ -3,6 +3,14 @@ import json
 import sqlite3
 
 
+def bound_path_view(sql, path):
+    # The template's one selector occupies this projection. Other '?' characters
+    # belong to SQLite GLOB patterns or to the serialized document.
+    slot = "? AS bound_path"
+    assert sql.count(slot) == 1
+    return sql.replace(slot, "'" + path.replace("'", "''") + "' AS bound_path")
+
+
 def verify(db, directory):
     # SQLite converts a bound IEEE NaN into SQL NULL. An unrestricted floating
     # JSON_VALUE target cannot preserve the two results in a REAL projection.

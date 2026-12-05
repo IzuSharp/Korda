@@ -2,6 +2,8 @@
 import json
 import sqlite3
 
+from sqlite_json_paths import bound_path_view
+
 
 def verify(directory, run):
     verify_session_inputs(directory, run)
@@ -50,7 +52,7 @@ def verify(directory, run):
             actual, = db.execute("SELECT * FROM (" + sql + ")", (path,) if kind == "bound" else ()).fetchone()
             assert (actual or "null") == expected, (name, doc, path, expected, actual)
             db.execute("DROP VIEW IF EXISTS absolute_result")
-            db.execute("CREATE TEMP VIEW absolute_result(v) AS " + (sql.replace("?", "'" + path + "'") if kind == "bound" else sql))
+            db.execute("CREATE TEMP VIEW absolute_result(v) AS " + (bound_path_view(sql, path) if kind == "bound" else sql))
             assert db.execute("SELECT v FROM absolute_result WHERE v IS NOT NULL").fetchone() == (None if actual is None else (actual,))
 
 
@@ -138,7 +140,7 @@ def verify_explicit_offsets(directory, run):
             assert row == (None if instant == "null" else instant,), (name, path, instant, row)
             db.execute("DROP VIEW IF EXISTS utc_result")
             if kind == "bound":
-                sql = sql.replace("?", "'" + path + "'")
+                sql = bound_path_view(sql, path)
             db.execute("CREATE TEMP VIEW utc_result(v) AS " + sql)
             assert db.execute("SELECT v FROM utc_result WHERE v IS NOT NULL").fetchone() == (None if row[0] is None else row)
 
@@ -189,7 +191,7 @@ def verify_local_clocks(directory, run):
             assert row == (None if value == "null" else value,), (name, path, value, row)
             db.execute("DROP VIEW IF EXISTS local_result")
             if mode == "bound":
-                sql = sql.replace("?", "'" + path + "'")
+                sql = bound_path_view(sql, path)
             db.execute("CREATE TEMP VIEW local_result(v) AS " + sql)
             assert db.execute("SELECT v FROM local_result WHERE v IS NOT NULL").fetchone() == (None if row[0] is None else row)
 
@@ -254,7 +256,7 @@ def verify_instant_bounds(directory, run):
         for case, value in zip(cases, expected, strict=True):
             sql = (directory / ("sqlite-literal-" + case + ".sql")).read_text()
             db.execute("DROP VIEW IF EXISTS checked_result")
-            db.execute("CREATE TEMP VIEW checked_result(v) AS " + sql.replace("?", "'$'"))
+            db.execute("CREATE TEMP VIEW checked_result(v) AS " + bound_path_view(sql, "$"))
             assert db.execute("SELECT v FROM checked_result WHERE 0").fetchall() == []
             assert db.execute("SELECT CASE WHEN 0 THEN v ELSE 17 END FROM checked_result").fetchone() == (17,)
             for statement in ("SELECT v FROM checked_result", "SELECT 1 FROM checked_result WHERE v IS NOT NULL"):
