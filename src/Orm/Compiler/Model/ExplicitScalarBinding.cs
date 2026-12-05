@@ -13,6 +13,8 @@ internal sealed record BoundMembership(Query<object> Body, ImmutableArray<BoundL
     ImmutableArray<ILocalReferenceOperation> SourceReads, IOperation ShapeSource);
 internal abstract record BoundHandles(ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw)
 {
+    internal ImmutableArray<WindowRawInput> ValueCalls { get; init; } = [];
+    internal ImmutableArray<WindowRawInput> Captures => Raw is null ? ValueCalls : [Raw];
     internal ImmutableArray<ILocalReferenceOperation> Declarations { get; init; } = [];
 }
 internal sealed record BoundWindow(IStatementPart Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw = null)

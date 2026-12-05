@@ -10,6 +10,9 @@ namespace Korda.Orm.Compiler.Analysis;
 internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperation? From, MethodBinding? FromMethod,
     IArgumentOperation? Sort, MethodBinding? SortMethod)
 {
+    private IArgumentOperation? Predicate { get; init; }
+    private MethodBinding? WhereMethod { get; init; }
+
     internal static ScopedNestedQuery? Recognize(IInvocationOperation root, ITypeSymbol row, SemanticModel model,
         KnownMethodMatcher matcher)
     {
@@ -22,10 +25,19 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
             sort = argument;
             order = binding;
         }
+        IArgumentOperation? predicate = null;
+        MethodBinding? where = null;
+        if (matcher.Match(root.TargetMethod).Binding is { OperationId: "select.where", ReplayRecipeId: "Korda.Orm.QueryOperations.Where" } filter &&
+            root.Arguments is [{ Parameter.Ordinal: 0, Value: IInvocationOperation fromQuery }, { Parameter.Ordinal: 1 } condition])
+        {
+            root = fromQuery;
+            predicate = condition;
+            where = filter;
+        }
         if (root.Arguments is not [{ Parameter.Ordinal: 0, Value: IInvocationOperation select }, { Parameter.Ordinal: 1 } from] ||
             matcher.Match(root.TargetMethod).Binding is not { OperationId: "select.from", ReplayRecipeId: not null } source ||
             Projection(select, row, model, matcher, out _) is not { } projection) return null;
-        return projection with { From = from, FromMethod = source, Sort = sort, SortMethod = order };
+        return projection with { From = from, FromMethod = source, Predicate = predicate, WhereMethod = where, Sort = sort, SortMethod = order };
     }
 
     internal static ScopedNestedQuery? Projection(IInvocationOperation select, ITypeSymbol row, SemanticModel model,
@@ -35,7 +47,7 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
         if (matcher.Match(select.TargetMethod).Binding?.OperationId != "select.projection" ||
             !select.Descendants().OfType<IInvocationOperation>().Any(call => call.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Nested") ||
             DtoProjectionProof.Prove(select, row, model, matcher, out reason, scopedCollections: true) is not { OutputFields.Length: > 0 } mapping ||
-            mapping.OutputFields.Any(field => matcher.Match(field.Field.TargetMethod).Binding?.ReplayRecipeId is not
+            mapping.OutputFields.Any(field => field.Member.Nested is not null && matcher.Match(field.Field.TargetMethod).Binding?.ReplayRecipeId is not
                 ("Korda.Orm.Nested.Row" or "Korda.Orm.Nested.Optional" or "Korda.Orm.Nested.Collect" or "Korda.Orm.Nested.Multiset"))) return null;
         return new(mapping, null, null, null, null);
     }
@@ -65,6 +77,15 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
         foreach (var field in Mapping.OutputFields)
         {
             var call = field.Field;
+            if (field.Member.Nested is null)
+            {
+                var scalar = ReadField(call);
+                var expression = QueryProjection.Payload(scalar).Node;
+                items.Add(new(expression, field.Alias, scalar.TypeDescriptor));
+                columns.Add(SqlSemanticBuilder.ProjectColumn(SqlSemanticBuilder.Alias(expression, field.Alias), scalar.TypeDescriptor, columns.Count, ordinalAliases: false));
+                recipes.Add(field.AliasBinding.ReplayRecipeId!);
+                continue;
+            }
             var binding = matcher.Match(call.TargetMethod).Binding!;
             bool required = binding.OperationId == "nested.row";
             bool optional = binding.OperationId == "nested.optional-row";
@@ -124,6 +145,13 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
             if (table is null || !ReferenceEquals(table.Captured, ParameterValues.Empty)) throw Closed(From);
             recipes.Add(FromMethod!.ReplayRecipeId!);
             query = SqlSemanticBuilder.From(query, table.Node);
+        }
+        if (Predicate is not null)
+        {
+            if (reader.Read(Predicate.Value, Predicate.Parameter!.Type) is not Condition condition ||
+                !ReferenceEquals(condition.Captured, ParameterValues.Empty)) throw Closed(Predicate);
+            query = SqlSemanticBuilder.Where(query, condition.Node);
+            recipes.Add(WhereMethod!.ReplayRecipeId!);
         }
         var shape = ResultShape.Flat(columns.MoveToImmutable());
         if (Sort is not null)

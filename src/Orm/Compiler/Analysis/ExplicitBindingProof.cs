@@ -54,7 +54,8 @@ internal static partial class ExplicitBindingProof
                 query = select;
             }
             if (retained is null && page is null && endpoint.ValueType is null &&
-                ScopedNestedQuery.Projection(query, endpoint.RowType, model, matcher, out _) is { } nested)
+                (ScopedNestedQuery.Projection(query, endpoint.RowType, model, matcher, out _) ??
+                    ScopedNestedQuery.Recognize(query, endpoint.RowType, model, matcher)) is { } nested)
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, null, model, matcher, token, nested);
             if (retained is null && page is null && endpoint.ValueType is { } expressionType && query.Descendants().OfType<IInvocationOperation>().Any(call =>
                 matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "window.parameter" or "text.parameter" or "conditional.parameter" or "conditional.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter" or "array.parameter"))

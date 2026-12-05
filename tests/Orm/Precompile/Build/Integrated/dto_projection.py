@@ -15,6 +15,7 @@ import wide_nested_projections
 import nested_budgets
 import nested_captures
 import nested_phases
+import combined_captures
 import record_navigation
 import text_patterns
 
@@ -94,6 +95,7 @@ def verify(root, config, version, env, run):
     nested_budgets.prepare(app)
     nested_captures.prepare(app)
     nested_phases.prepare(app)
+    combined_captures.prepare(app)
     prepare_frontend_captures(app)
     prepare_ordered_dto(app)
     prepare_rebound_queries(app)
@@ -171,7 +173,7 @@ def verify_membership(app, sites, profiles):
 
 def verify_published(app, env):
     native = app / "bin/Release/net11.0/linux-x64/publish/App"
-    runtime_id, row_identity = subprocess.check_output([native], env=env, text=True).splitlines()
+    runtime_id, combined_id, row_identity = subprocess.check_output([native], env=env, text=True).splitlines()
     obj = app / "obj/Release/net11.0/linux-x64"
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
@@ -198,6 +200,7 @@ def verify_published(app, env):
     nested_budgets.check(manifest)
     nested_captures.check(manifest)
     nested_phases.check(manifest)
+    combined_captures.check(manifest, runtime_ids={"Captures": combined_id})
     for filename, classification in (("NestedApiQueries.cs", "Compiled"), ("OrdinaryNestedApi.cs", "RuntimeExplicit")):
         nested = [s for s in manifest["sites"] if s["source"]["logicalPath"] == filename]
         assert len(nested) == 5 and all(s["classification"] == classification and
@@ -210,6 +213,7 @@ def verify_published(app, env):
         "CapturedNestedCollection.cs",
         "SharedNestedHandle.cs",
         "NestedPhaseQueries.cs",
+        "CombinedNestedCaptures.cs",
         "CompiledOperatorQueries.cs",
         "CompiledTextPatterns.cs",
         "CompiledConditionals.cs",

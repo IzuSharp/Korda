@@ -18,11 +18,31 @@ internal static class ExplicitQueryProof
             .Select(call => (Call: call, Binding: matcher.Match(call.TargetMethod).Binding))
             .Where(pair => pair.Binding?.ResultRuleId is "window.mixed" or "comparison.mixed" or "conditional.mixed").ToArray();
         bool combined = ReferenceEquals(render, bind);
-        if (mixedCalls.Length > 1) return null;
+        var valueCalls = ImmutableArray.CreateBuilder<WindowRawInput>();
+        if (nested is not null && combined)
+        {
+            foreach (var call in query.Descendants().OfType<IInvocationOperation>().OrderBy(c => c.Syntax.SpanStart))
+            {
+                if (matcher.Match(call.TargetMethod).Binding is not { OperationId: "atom.a02.value",
+                    EvaluationRecipeId: "capture.after-inputs", ReplayRecipeId: "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured" } method) continue;
+                if (call.Arguments.Length != 2 || method.ParameterRoles.Length != 2 ||
+                    method.ParameterRoles[0].Role != ArgumentRole.RuntimeValue || method.ParameterRoles[1].Role != ArgumentRole.SqlTypeReference) return null;
+                var rawValue = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+                if (ScalarValueType.Find(rawValue.Parameter!.Type) is not { } carrier) return null;
+                var type = call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value;
+                if (type is ILocalReferenceOperation local)
+                    type = NameInspectionLiteral.UnchangedLocalInitializer(local) ?? type;
+                if (!ScalarExpressionPlanner.UsesFixedDescriptor(model, type, carrier.Member) ||
+                    valueCalls.Any(value => value.Call.Syntax.Span.Contains(call.Syntax.Span))) return null;
+                valueCalls.Add(new(call, method, rawValue, carrier, carrier.Descriptor));
+            }
+        }
+        if (mixedCalls.Length > 1 || valueCalls.Count != 0 && mixedCalls.Length != 0) return null;
         bool mixed = mixedCalls.Length == 1;
         var rawArgument = mixed ? mixedCalls[0].Call.Arguments.Single(a =>
             mixedCalls[0].Binding!.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.RuntimeValue) : null;
-        bool Outer(IOperation value) => rawArgument is null || !rawArgument.Value.Syntax.Span.Contains(value.Syntax.Span);
+        bool Outer(IOperation value) => (rawArgument is null || !rawArgument.Value.Syntax.Span.Contains(value.Syntax.Span)) &&
+            !valueCalls.Any(input => input.Call.Syntax.Span.Contains(value.Syntax.Span));
         var locals = query.Descendants().Where(Outer).OfType<ILocalReferenceOperation>().OrderBy(r => r.Syntax.SpanStart).ToImmutableArray();
         var table = model.Compilation.GetTypeByMetadataName("Korda.Orm.Table");
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
@@ -34,7 +54,7 @@ internal static class ExplicitQueryProof
         if (handles.IsEmpty || query.DescendantsAndSelf().Where(Outer).Any(op => op is IInstanceReferenceOperation or IParameterReferenceOperation or IAnonymousFunctionOperation))
             return null;
         if (mixed && handles.Any(handle => !mixedCalls[0].Call.Syntax.Span.Contains(handle.Syntax.Span))) return null;
-        if (ReadParameters(handles, mixed ? 2 : 1, terminal, model, matcher, token) is not { } slots) return null;
+        if (ReadParameters(handles, mixed ? 2 : valueCalls.Count + 1, terminal, model, matcher, token) is not { } slots) return null;
         var (parameters, inputs, known) = slots;
 
         // The replacement keeps every immutable handle read. Only closed, allocation-free
@@ -68,14 +88,22 @@ internal static class ExplicitQueryProof
         var reader = new StructuralSqlOperand(matcher, recipes, known, symbolic) { ReadProjectedColumns = nested is not null };
         try
         {
+            for (int i = 0; i < valueCalls.Count; i++)
+            {
+                var input = valueCalls[i];
+                var placeholder = SqlSemanticBuilder.Parameter(new SlotId(i + 1), input.Descriptor);
+                var frozen = StructuralArrayModel.RecoverField(new SqlFieldOperand(placeholder, ParameterValues.Empty, input.Descriptor),
+                    input.Descriptor, input.Call);
+                reader.AddRoutineValue(input.Call, frozen, comparison: false);
+            }
             IStatementPart? body = nested is null ? reader.Read(query, query.Type!) as Query<object> : nested.Read(reader, matcher, recipes);
             if (body is null || nested is null && (!reader.IncludesStructuralQuery || body.DeclaredResult?.Columns.Length != 1) ||
-                ids.Used != 0 ||
+                ids.Used != 0 || valueCalls.Count != 0 && !reader.ReadAllRoutineValues ||
                 !tables.Select(r => r.Syntax.Span).ToHashSet().SetEquals(reader.TableReads.Select(r => r.Syntax.Span))) return null;
             recipes.Add(renderMethod.ReplayRecipeId!);
             if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
             return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 1].Value, bindMethod, result, recipes.ToImmutable())
-                { Window = new(body, parameters, inputs, raw) { Declarations = tables }, NestedMapping = nested?.Mapping };
+                { Window = new(body, parameters, inputs, raw) { Declarations = tables, ValueCalls = valueCalls.ToImmutable() }, NestedMapping = nested?.Mapping };
         }
         catch (Exception e) when (e is StructuralSqlOperand.Unproved or ArgumentException or KordaOrmException) { return null; }
     }

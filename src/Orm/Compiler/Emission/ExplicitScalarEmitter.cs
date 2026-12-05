@@ -30,7 +30,7 @@ internal static partial class ExplicitScalarEmitter
             plan.ExplicitInputs.Length != (binding.ParameterGroup?.Parameters.Length ?? 1) ||
             plan.BindingBoundaries is not [{ OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
             boundary.Kind != (combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
-            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Raw is null ? 0 : 1) ||
+            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Captures.Length ?? 0) ||
             plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
@@ -75,6 +75,16 @@ internal static partial class ExplicitScalarEmitter
                 var args = binding.Handles.Select(handle => (handle.Syntax.SpanStart, Text: handle.Syntax.ToString()))
                     .Append((raw.Argument.Value.Syntax.SpanStart, Text: RuntimeValuePlanner.SourceExpression(raw.Argument).ToString()));
                 handles = string.Join(", ", args.OrderBy(a => a.SpanStart).Select(a => a.Text));
+            }
+            else if (!captured.ValueCalls.IsEmpty)
+            {
+                var args = binding.Handles.Concat(captured.Declarations).Select(read => (read.Syntax.SpanStart, Text: read.Syntax.ToString()));
+                var values = captured.ValueCalls.Select((value, i) =>
+                {
+                    var original = (InvocationExpressionSyntax)value.Call.Syntax;
+                    return (original.SpanStart, Text: owner + ".Capture" + i + original.ArgumentList);
+                });
+                handles = string.Join(", ", args.Concat(values).OrderBy(a => a.SpanStart).Select(a => a.Text));
             }
             else if (!captured.Declarations.IsEmpty)
                 handles = string.Join(", ", binding.Handles.Concat(captured.Declarations).OrderBy(r => r.Syntax.SpanStart).Select(r => r.Syntax.ToString()));
@@ -129,7 +139,7 @@ internal static partial class ExplicitScalarEmitter
             profiles.AppendLine("        }");
             if (binding.ParameterGroup is not null)
             {
-                fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length + plan.Captures.Length));
+                fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length + plan.Captures.Length, !binding.ParameterGroup.ValueCalls.IsEmpty));
                 bind.AppendLine($"            case {i}: return new(Plan{i}, BindWindow{i}(handle, values), null);");
             }
             else bind.AppendLine($"            case {i}: Validate{i}(in args); return new(Plan{i}, args, null);");
