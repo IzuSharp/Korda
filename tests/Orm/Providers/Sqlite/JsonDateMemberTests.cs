@@ -63,12 +63,13 @@ internal static partial class Program
         Check(Sql.Select(indexed).From(numbers).Where(numberId.Eq(Sql.Literal(6))).Single(session) ==
             new DateTime(2024, 2, 29, 0, 0, 0, DateTimeKind.Unspecified));
 
+        var timestampType = SqlTypes.NullableTimestamp.Precision(3);
         DateTime? timestampError = new DateTime(1980, 1, 1);
         foreach (var op in new[] { Sql.JsonValue(document, path), Sql.JsonQuery(document, path),
             Sql.JsonQuery(document, path).WithUnconditionalWrapper() })
         {
-            var boundClock = SqlRenderer.Render(Sql.Select(op.Returning(SqlTypes.NullableTimestamp.Precision(3))
-                .DefaultOnError(Sql.Literal(timestampError))), profile);
+            var boundClock = SqlRenderer.Render(Sql.Select(op.Returning(timestampType)
+                .DefaultOnError(Sql.Literal(timestampError, timestampType))), profile);
             DateTime? FromNumber(string token) => boundClock.Bind(ParameterValues.Empty.With(input,
                 (JsonText?)Sql.Json("{\"calendar.day\":" + token + "}"))).Single(session);
             Check(FromNumber("2.0240229e7") == new DateTime(2024, 2, 29));
