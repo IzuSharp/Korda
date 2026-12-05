@@ -93,6 +93,26 @@ internal static class SqliteFloatingReturnConsumer
         var belowZero = Sql.Json("""{"n":-0.00000000000000000001}""");
         Equal(-1d, SqliteFloatingReturnQueries.FloorDouble(session, belowZero),
             OrdinarySqliteFloatingReturnQueries.FloorDouble(session, belowZero));
+        foreach (var (pick, a, b, path, value, query) in new (int, long?, long?, string, double?, float?)[] {
+            (1, 9007199254740993, 7, "$.v[0]", 9007199254740992d, 9007199254740992f),
+            (0, 7, -16777217, "$.v[0]", -16777217d, -16777216f), (1, null, 13, "$.v[0]", 13, 13),
+            (0, 1, null, "$.v[0]", null, -17), (1, 1, 2, "$.absent", 19, 19),
+            (0, 1, 2, "strict $.absent", -17, -17), (1, 1, 2, "$", -17, -17) })
+        {
+            double? Evaluate(Func<OrmSession, int, Func<long?>, Func<long?>, string, double?> read)
+            {
+                var trace = new List<string>();
+                long? Read(string name, long? n) { trace.Add(name); return n; }
+                var result = read(session, pick, () => Read("first", a), () => Read("second", b), path);
+                if (!trace.SequenceEqual(["first", "second"])) throw new InvalidDataException("Integral document capture order changed.");
+                return result;
+            }
+            Equal(value, Evaluate(SqliteFloatingReturnQueries.IntegralValue), Evaluate(OrdinarySqliteFloatingReturnQueries.IntegralValue));
+            Equal(query, SqliteFloatingReturnQueries.IntegralQuery(session, pick, a, b, path), OrdinarySqliteFloatingReturnQueries.IntegralQuery(session, pick, a, b, path));
+            var chosen = pick == 1 ? a : b;
+            Equal((float?)chosen, SqliteFloatingReturnQueries.MixedValue(session, pick, a, b), OrdinarySqliteFloatingReturnQueries.MixedValue(session, pick, a, b));
+            Equal((double?)chosen ?? -17, SqliteFloatingReturnQueries.MixedQuery(session, pick, a, b), OrdinarySqliteFloatingReturnQueries.MixedQuery(session, pick, a, b));
+        }
         const long aboveIntegerHalf = 4611686293305294849L;
         Equal(BitConverter.UInt32BitsToSingle(0x5e800001), SqliteFloatingReturnQueries.IntegerSingle(session, aboveIntegerHalf),
             OrdinarySqliteFloatingReturnQueries.IntegerSingle(session, aboveIntegerHalf));

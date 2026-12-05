@@ -29,9 +29,33 @@ internal static partial class ArrayQueryCases
                 string.Join(", ", sites.Select(s => s.Diagnostic?.Message + " " + s.Diagnostic?.OperationId)));
     }
 
+    private static void VerifySqliteIntegralChoices(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var methods = from pair in new[] { ("sbyte", "Int8"), ("byte", "UInt8"), ("short", "Int16"), ("ushort", "UInt16"),
+                                          ("int", "Int32"), ("uint", "UInt32"), ("long", "Int64") }
+                      from simple in new[] { true, false }
+                      let choice = simple ? "Sql.Case(Sql.Value(pick)).When(Sql.One()," : "Sql.Case().When(Sql.Value(pick).Eq(Sql.One()),"
+                      select $"object? {pair.Item2}{(simple ? "Simple" : "Searched")}(OrmSession s,int pick,{pair.Item1}? a,{pair.Item1}? b,string path) => " +
+                          $"Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Coalesce({choice}Sql.Value(a,SqlTypes.Nullable{pair.Item2})).End()," +
+                          $"Sql.Value(b,SqlTypes.Nullable{pair.Item2}))).NullOnNull(),Sql.Value(path,SqlTypes.Text)).Returning(SqlTypes.NullableFloat64)).Single(s);";
+        var text = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class IntegralChoices {" +
+            string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("IntegralChoices.cs"));
+        var compilation = basis.AddSyntaxTrees(tree);
+        var sqlite = profiles.Where(p => p.Profile.Family == DatabaseFamily.Sqlite).ToImmutableArray();
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, sqlite, catalog.Bindings, catalog.Matches, default);
+        if (sqlite.IsEmpty || sites.Length != 14 || sites.Any(s => s.Plan is not { } plan ||
+            !sqlite.All(p => plan.Variants.Single().Templates.ContainsKey(p.Name)) ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(compilation, plan, out _, out _)))
+            throw new InvalidDataException("Missing integral CASE and COALESCE result plan: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
+    }
+
     internal static void VerifyDocumentOutcomeModels(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyMySqlJsonChoices(basis, profiles);
+        VerifySqliteIntegralChoices(basis, profiles);
         var cases = new Dictionary<ArrayCase, string[]>();
         void Returning<T>(string kind, string source, Field<T> field, string descriptor, SqlType<T> type)
         {

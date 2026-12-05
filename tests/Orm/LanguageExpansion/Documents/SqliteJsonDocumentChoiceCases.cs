@@ -41,6 +41,41 @@ internal static class SqliteJsonDocumentChoiceCases
         Reject(Sql.JsonValue(choice, Sql.Literal("$.n ? (@.type() == \"number\").type()"))
             .Returning(SqlTypes.NullableFloat32), "floating-domain");
 
+        var a = Sql.Value(Sql.Param("a", SqlTypes.NullableInt64));
+        var b = Sql.Value(Sql.Param("b", SqlTypes.NullableInt64));
+        var pickRoutine = new SqlFunctionSignature<int>(Sql.Name("watch_pick"), SqlTypes.Int32, "fixture.tick",
+            RoutineVolatility.Volatile, SqlTypes.Int32.Descriptor);
+        Field<JsonText> Numbers(Field<int> pick) => Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"),
+            Sql.JsonArray(Sql.Coalesce(Sql.Case().When(pick.Eq(Sql.One()), a).End(), b)).NullOnNull()));
+        var numbers = Numbers(Sql.Function(pickRoutine, flag));
+        var bound = Sql.Value(Sql.Param("lookup", SqlTypes.Text));
+        var row = table.Column("path", SqlTypes.Text);
+        var nested = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(Sql.Case(flag).When(Sql.One(), a).Else(b)).NullOnNull()),
+            Sql.JsonEntry(Sql.Literal("other"), Sql.Literal("NaN")));
+        foreach (var (label, source, pathValue) in new[] { ("literal", numbers, Sql.Literal("$.v[0]")),
+            ("bound", numbers, bound), ("row", numbers, row), ("mixed", nested, Sql.Literal("$.v[0]")) })
+        foreach (var (receiver, projection) in new[] { ("value", Sql.JsonValue(source, pathValue)), ("query", Sql.JsonQuery(source, pathValue)) })
+        {
+            void EmitNumber<T>(string width, Field<T> output)
+            {
+                var captures = new List<ParameterNode>();
+                var sql = new TestWriter(profile, captures.Add).Render(output.Node);
+                if (captures.Count != (label == "bound" ? 3 : 2) || captures[0] != a.Node || captures[1] != b.Node)
+                    throw new InvalidOperationException("An integral floating document changed capture order.");
+                File.WriteAllText(Path.Combine(directory, $"sqlite-integral-float-{label}-{receiver}-{width}.sql"),
+                    "SELECT " + sql + " FROM choice_docs ORDER BY id");
+            }
+            EmitNumber("single", projection.Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))
+                .DefaultOnError(Sql.Literal((float?)-17, SqlTypes.NullableFloat32)));
+            EmitNumber("double", projection.Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
+                .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64)));
+        }
+        Reject(Sql.JsonValue(nested, bound).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Reject(Sql.JsonQuery(Numbers(Sql.Function(pickRoutine, Sql.One())), bound).Returning(SqlTypes.NullableFloat32), "evaluation");
+        Reject(Sql.JsonValue(numbers, Sql.Literal("$.v[0].string()")).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Reject(Sql.JsonValue(Sql.JsonArray(Sql.Value(Sql.Param("binary64", SqlTypes.Float64))), bound).Returning(SqlTypes.NullableFloat64),
+            "floating-domain");
+
         void Reject<T>(Field<T> field, string reason)
         {
             var rejecting = new TestWriter(profile, _ => throw new InvalidOperationException("Visited a rejected stored choice"));

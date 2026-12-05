@@ -102,7 +102,45 @@ def verify_dynamic_temporal(directory, run):
                 db.execute("DELETE FROM paths")
 
 
+def verify_integral_floats(directory, run):
+    samples = [(9007199254740993, -9007199254740993), (16777217, -16777217),
+               (9223372036854775807, -9223372036854775808), (None, 3), (7, None)]
+    rows = [(0, 1, "$.v[0]"), (1, 0, "$.v[0]"), (2, 1, "$.absent"), (3, 0, "strict $.absent"),
+            (4, 1, "$"), (5, 0, "$.v"), (6, 1, "$.v[1]")]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE choice_docs(id INTEGER PRIMARY KEY, pick INTEGER, path TEXT)")
+        calls = []
+        db.create_function("watch_pick", 1, lambda pick: calls.append(pick) or pick)
+        for width, target, send, fmt in (("single", "real", "float4send", ">f"), ("double", "double precision", "float8send", ">d")):
+            for receiver in ("value", "query"):
+                for label in ("literal", "bound", "row", "mixed"):
+                    sql = (directory / f"sqlite-integral-float-{label}-{receiver}-{width}.sql").read_text()
+                    for a, b in samples:
+                        left, right = ("NULL::bigint" if v is None else f"({v})::bigint" for v in (a, b))
+                        selected = (f"CASE pick WHEN 1 THEN {left} ELSE {right} END" if label == "mixed" else
+                                    f"COALESCE(CASE WHEN pick=1 THEN {left} END,{right})")
+                        doc = f"jsonb_build_object('v',jsonb_build_array({selected}))"
+                        if label == "mixed":
+                            doc = f"({doc} || jsonb_build_object('other','NaN'::text))"
+                        for bound_path in (["$.v[0]", "$.absent", "strict $.missing", "$"] if label == "bound" else [None]):
+                            oracle = []
+                            for _, pick, row_path in rows:
+                                path = row_path if label == "row" else bound_path or "$.v[0]"
+                                oracle.append(f"""SELECT coalesce(encode({send}(JSON_{receiver.upper()}({doc},'{path}' RETURNING {target}
+                                    DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex'),'null') FROM (VALUES ({pick})) input(pick)""")
+                            expected = run(";".join(oracle)).splitlines()
+                            args = (a, b, bound_path) if label == "bound" else (a, b)
+                            db.executemany("INSERT INTO choice_docs VALUES (?,?,?)", rows)
+                            calls.clear()
+                            actual = ["null" if v is None else struct.pack(fmt, v).hex() for v, in db.execute(sql, args)]
+                            assert actual == expected and calls == ([] if label == "mixed" else [r[1] for r in rows]), (label, receiver, width, a, b, actual, expected, calls)
+                            db.execute("DELETE FROM choice_docs")
+                            calls.clear()
+                            assert list(db.execute(sql, args)) == [] and not calls
+
+
 def verify(directory, run):
+    verify_integral_floats(directory, run)
     verify_temporal(directory, run)
     verify_dynamic_temporal(directory, run)
     cases = [

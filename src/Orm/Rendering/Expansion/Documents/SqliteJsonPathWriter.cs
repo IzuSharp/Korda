@@ -64,14 +64,19 @@ internal static class SqliteJsonPathWriter
         bool storedFloat = chosenFloat || usesOriginalNumber && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode);
         bool filteredQueryFloat = storedFloat && query && !numericPath &&
             steps.Any(step => step.Kind is not ('.' or '[' or '*' or 'o' or 'r'));
+        bool integralFloat = false;
         if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
-            throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
+        {
+            integralFloat = SqliteJsonFloatingResult.IntegralConstructor(document, steps, dynamicPath);
+            if (!integralFloat)
+                throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
+        }
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
         // A changing scalar requires a proven outer row. A fixed constructor
         // or repeatable scalar can be reused across rows without changing it.
-        if ((!floating || storedFloat) && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
+        if ((!floating || storedFloat || integralFloat) && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
@@ -84,12 +89,14 @@ internal static class SqliteJsonPathWriter
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
         if (requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
-            emptyRule is not null || errorRule is not null)
+            integralFloat || emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
             if (query && width.HasValue) RequireResult("serialized-bounded-text", "document.sqlite.json1-serialized-result");
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
+            if (integralFloat) RequireResult(single ? "integral-constructor.float32" : "integral-constructor.float64",
+                single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (chosenFloat)
             {
                 string shape = query ? "stored-choice" : "number-filtered-choice";

@@ -58,6 +58,31 @@ internal static class SqliteFloatingReturnQueries
             .Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
             .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64))).Single(session);
 
+    internal static double? IntegralValue(OrmSession session, int pick, System.Func<long?> first, System.Func<long?> second, string path) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(Sql.Coalesce(
+            Sql.Case().When(Sql.Value(pick).Eq(Sql.One()), Sql.Value(first(), SqlTypes.NullableInt64)).End(),
+            Sql.Value(second(), SqlTypes.NullableInt64))).NullOnNull())), Sql.Value(path, SqlTypes.Text))
+            .Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
+            .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64))).Single(session);
+
+    internal static float? IntegralQuery(OrmSession session, int pick, long? a, long? b, string path) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(Sql.Coalesce(
+            Sql.Case().When(Sql.Value(pick).Eq(Sql.One()), Sql.Value(a, SqlTypes.NullableInt64)).End(),
+            Sql.Value(b, SqlTypes.NullableInt64))).NullOnNull())), Sql.Value(path, SqlTypes.Text))
+            .Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))
+            .DefaultOnError(Sql.Literal((float?)-17, SqlTypes.NullableFloat32))).Single(session);
+
+    internal static float? MixedValue(OrmSession session, int pick, long? a, long? b) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"),
+            Sql.JsonArray(Sql.Case(Sql.Value(pick)).When(Sql.One(), Sql.Value(a, SqlTypes.NullableInt64)).Else(Sql.Value(b, SqlTypes.NullableInt64))).NullOnNull()),
+            Sql.JsonEntry(Sql.Literal("other"), Sql.Literal("NaN"))), Sql.Literal("$.v[0]")).Returning(SqlTypes.NullableFloat32)).Single(session);
+
+    internal static double? MixedQuery(OrmSession session, int pick, long? a, long? b) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"),
+            Sql.JsonArray(Sql.Case(Sql.Value(pick)).When(Sql.One(), Sql.Value(a, SqlTypes.NullableInt64)).Else(Sql.Value(b, SqlTypes.NullableInt64))).NullOnNull()),
+            Sql.JsonEntry(Sql.Literal("other"), Sql.Literal("NaN"))), Sql.Literal("$.v[0]")).Returning(SqlTypes.NullableFloat64)
+            .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64))).Single(session);
+
     internal static float? IntegerSingle(OrmSession session, long? number) =>
         Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).NullOnNull(), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableFloat32)).Single(session);
