@@ -22,6 +22,7 @@ internal static class ExplicitListEmitter
             plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal) ||
             plan.Variants is not [var variant] || plan.BindingBoundaries is not [{ OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
+            boundary.RequiresValidationMarker != variant.Templates.Values.Any(t => t.Parameters.IsEmpty) ||
             boundary.RegionSpan != original.Span || boundary.Kind != (binding.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
             plan.ExplicitInputs.Count(i => i.SourceKind == ExplicitInputKind.ListShape) != list.Lists.Length || !plan.Captures.IsEmpty)
             throw RewriteVerifier.Invalid("The explicit membership binding changed before emission.");
@@ -62,7 +63,8 @@ internal static class ExplicitListEmitter
             members.AppendLine($"private static readonly {Orm}SqlProfile Profile{n} = {StaticTemplateEmitter.Profile(candidate.Profile, false)};");
             members.AppendLine($"private static readonly {template} Template{n} = {StaticTemplateEmitter.Flat(physical, "Profile" + n, row, row)};");
             members.AppendLine($"private static readonly {compiled} Plan{n} = {ParameterFactoryEmitter.IdentityGuard(n, physical, layout)}new(Template{n}, Validate{n}, static s => new Factory{n}(s));");
-            members.AppendLine(ParameterFactoryEmitter.Write(n, physical, layout, [], plan.ExplicitInputs));
+            members.AppendLine(ParameterFactoryEmitter.Write(n, physical, layout, [], plan.ExplicitInputs,
+                requiresValidationMarker: physical.Parameters.IsEmpty));
             members.AppendLine($"private static Args Read{n}(Source source, {Orm}ParameterValues values) {{");
             foreach (var (shape, index) in physical.ListParameters.Select((shape, index) => (shape, index)))
             {
@@ -96,14 +98,14 @@ internal static class ExplicitListEmitter
         if (variant.Templates.Values.Any(t => t.Parameters.IsEmpty))
         {
             validation = elements.Length == 0 ? """
-                private readonly bool BindingValidated;
-                private Args(bool validated) { BindingValidated = validated; }
+                private readonly bool BindingValidated_0;
+                private Args(bool validated) { BindingValidated_0 = validated; }
                 internal static Args FromValidatedBinding() => new(true);
-                """ : "private readonly bool BindingValidated = true;";
+                """ : "private readonly bool BindingValidated_0 = true;";
             validation += $$"""
 
                 internal void ValidateBinding() {
-                    if (!BindingValidated) throw new {{Orm}}KordaOrmException("KORM-BIND-001", "Bind", "A required parameter is missing.");
+                    if (!BindingValidated_0) throw new {{Orm}}KordaOrmException("KORM-BIND-001", "Bind", "A required parameter is missing.");
                 }
                 """;
         }

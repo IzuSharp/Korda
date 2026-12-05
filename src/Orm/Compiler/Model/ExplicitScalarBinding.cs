@@ -21,17 +21,20 @@ internal sealed record BoundWindow(IStatementPart Body, ImmutableArray<WindowHan
     : BoundHandles(Parameters, Inputs, Raw);
 internal sealed record BoundMutationHandles(Mutation Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs) : BoundHandles(Parameters, Inputs, null);
 
+internal sealed record ClosedBoundCommand(IStatementPart Body, int RelationCount);
+
 internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvocationOperation Bind, IInvocationOperation Query,
     ImmutableArray<ILocalReferenceOperation> Handles, IOperation Profile, IOperation Values,
     MethodBinding BindMethod, ScalarValueType? ValueType, ImmutableArray<string> Recipes)
 {
     internal (ControlStatementKind Kind, SqlName Name)? Setting { get; init; }
+    internal ClosedBoundCommand? ClosedCommand { get; init; }
     internal BoundMembership? Membership { get; init; }
     internal BoundWindow? Window { get; init; }
     internal DtoProjection? NestedMapping { get; init; }
     internal BoundMutationHandles? Mutation { get; init; }
     internal BoundHandles? ParameterGroup => (BoundHandles?)Mutation ?? Window;
-    internal bool IsCommand => Setting.HasValue || Mutation is not null;
+    internal bool IsCommand => Setting.HasValue || Mutation is not null || ClosedCommand is not null;
     internal MethodBinding? Page { get; init; }
     internal bool Combined => ReferenceEquals(Render, Bind);
     internal int ProjectionReads => Handles.Length - (Page is null ? 0 : 1);

@@ -10,6 +10,7 @@
     <None Include="../../Providers/PostgreSql/ReferenceDomainQueries.cs" Link="ReferenceDomainQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/PostgreSql/DeclaredLabelQueries.cs" Link="DeclaredLabelQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../Build/Integrated/QualifiedExtensionQueries.cs.txt" Link="QualifiedExtensionQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Build/Integrated/BoundNoInputCommands.cs.txt" Link="BoundNoInputCommands.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../Build/Integrated/CorrelatedGroupQueries.cs.txt" Link="CorrelatedGroupQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Schema/Archive.korda-schema.json" Link="Archive.korda-schema.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../../src/Orm/Compiler/Korda.Orm.Compiler.csproj" />

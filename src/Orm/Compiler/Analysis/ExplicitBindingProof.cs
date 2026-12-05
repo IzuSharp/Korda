@@ -20,7 +20,8 @@ internal static partial class ExplicitBindingProof
         ScalarProblem? missing = null;
         var binding = (terminal.TargetMethod.ContainingType.Name == "MutationExecutionExtensions" ||
             terminal.TargetMethod.Name == "AsCommand" && terminal.TargetMethod.Parameters[0].Type.Name == nameof(BoundMutation))
-            ? RecognizeMutation(terminal, model, matcher, token) ?? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
+            ? RecognizeMutation(terminal, model, matcher, token) ?? RecognizeSetting(terminal, model, matcher, token, out missing)
+                ?? RecognizeClosedCommand(terminal, model, matcher, token) : Find();
         problem = binding is null ? missing : null;
         return binding;
 

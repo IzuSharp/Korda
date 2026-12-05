@@ -15,7 +15,12 @@ internal static class ExplicitScalarCompiler
     {
         if (source.Membership is { } membership)
             return ExplicitListCompiler.Compile(model, site, terminal, source, membership, profiles, rejected, token);
-        var row = source.IsCommand ? ((INamedTypeSymbol)source.Handles[0].Type!).TypeArguments.Single() : terminal.TargetMethod.TypeArguments.Single();
+        var row = source switch
+        {
+            { ClosedCommand: not null } => model.Compilation.GetSpecialType(SpecialType.System_Int32),
+            { IsCommand: true } => ((INamedTypeSymbol)source.Handles[0].Type!).TypeArguments.Single(),
+            _ => terminal.TargetMethod.TypeArguments.Single()
+        };
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
         var runtimeType = source.ParameterGroup?.Parameters[0].Descriptor ?? source.ValueType!.Descriptor;
         var descriptor = source.ParameterGroup is not null ? runtimeType :
@@ -25,7 +30,12 @@ internal static class ExplicitScalarCompiler
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
         ResultShape? shape;
         SqlNode node;
-        if (source.Setting is { } setting)
+        if (source.ClosedCommand is { } closed)
+        {
+            shape = null;
+            node = closed.Body.StatementNode;
+        }
+        else if (source.Setting is { } setting)
         {
             shape = null;
             node = new ControlStatementNode(setting.Kind, setting.Name, SqlSemanticBuilder.Parameter(new SlotId(1), descriptor));
@@ -52,10 +62,15 @@ internal static class ExplicitScalarCompiler
             var projection = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
             node = source.Page is { } page ? SqlSemanticBuilder.Page(projection, parameter, offset: page.OperationId == "query.offset") : projection;
         }
-        IStatementPart statement = source.Mutation is { } command ? command.Body :
-            shape is null ? new SqlStatement(node, ParameterValues.Empty) : new CompiledStatement(node, shape);
+        IStatementPart statement = source.ClosedCommand?.Body ?? (source.Mutation is { } command ? command.Body :
+            shape is null ? new SqlStatement(node, ParameterValues.Empty) : new CompiledStatement(node, shape));
         string resultIdentity = shape is null ? "nonquery" : identity.CanonicalName;
-        ImmutableArray<SqlTypeDescriptor> descriptors = source.ParameterGroup is { } declared ? [.. declared.Parameters.Select(p => p.Descriptor)] : [descriptor];
+        ImmutableArray<SqlTypeDescriptor> descriptors = source switch
+        {
+            { ClosedCommand: not null } => [],
+            { ParameterGroup: { } declared } => [.. declared.Parameters.Select(p => p.Descriptor)],
+            _ => [descriptor]
+        };
         var raw = source.Window?.Raw;
         var valueCalls = source.Window?.ValueCalls ?? [];
         var captures = source.Window?.Captures ?? [];
@@ -68,12 +83,12 @@ internal static class ExplicitScalarCompiler
                 return SqlRenderer.Compile(statement, p, null);
             }, rejected, token, knownSource: "render"))
         {
-            if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot.Value < 1 || p.Slot.Value > descriptors.Length ||
+            if (template.Parameters.IsEmpty != descriptors.IsEmpty || template.Parameters.Any(p => p.Slot.Value < 1 || p.Slot.Value > descriptors.Length ||
                     p.Type != descriptors[(int)p.Slot.Value - 1] || p.ElementIndex != -1) ||
                 template.Parameters.Select(p => p.Slot).Distinct().Count() != descriptors.Length)
                 throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
             templates.Add(profile.Name, new(template.Id, template.Sql, profile.Profile, template.Parameters,
-                template.Lists, template.Result) { AppliedRuleIds = template.AppliedRules, SessionRequirement = template.Requirement });
+                template.Lists, template.Result) { AppliedRuleIds = template.AppliedRules, SessionRequirement = template.Requirement, RequiresZeroRowsets = statement is DeclaredSqlCommand });
             layouts.Add(new(0, profile.Name), new(template.Id, [], [.. template.Parameters.Select(p =>
             {
                 int slot = (int)p.Slot.Value - 1;
@@ -129,7 +144,9 @@ internal static class ExplicitScalarCompiler
         // A later Bind reads the immutable template. Its factory and profile already ran
         // at the declaration, even if previous bindings failed or never ran.
         bool initializes = source.Retained is not { FirstUse: false };
-        int profileStep = initializes ? Step(EvaluationStepKind.Value, source.Profile, [.. frozen.Select(c => c.EvaluationStepOrdinal)]) :
+        int? queryStep = source.Combined ? Step(EvaluationStepKind.Value, source.Query, [.. steps.Select(step => step.Ordinal)]) : null;
+        int profileStep = initializes ? Step(EvaluationStepKind.Value, source.Profile,
+            queryStep is int queryInput ? [queryInput] : [.. frozen.Select(c => c.EvaluationStepOrdinal)]) :
             Step(EvaluationStepKind.Value, source.Retained!.Read);
         int renderStep, valuesStep;
         if (!source.Combined)
@@ -157,8 +174,8 @@ internal static class ExplicitScalarCompiler
         }
         var boundary = new BindingBoundaryPlan(0, source.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind,
             RuntimeValuePlanner.Describe(source.Bind, source.BindMethod, model, token), source.Bind.Syntax.Span,
-            [renderStep, valuesStep], bindStep, profileStep, valuesStep, [.. inputs.Select(i => i.InputId)], layouts.ToImmutable(), 0, site.SourceSpan,
-            site.SiteId, OwnershipProof.SingleUseRegion, false);
+            queryStep is int queryOrdinal ? [queryOrdinal, profileStep, valuesStep] : [renderStep, valuesStep], bindStep, profileStep, valuesStep, [.. inputs.Select(i => i.InputId)], layouts.ToImmutable(), 0, site.SourceSpan,
+            site.SiteId, OwnershipProof.SingleUseRegion, descriptors.IsEmpty);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes, [.. frozen.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [.. inputs.Select(i => new ReplayBinding(i.InputId, i.LogicalSlot, null, null))], [],
             [boundary], [.. steps.Select(step => step.Ordinal)], [renderStep], resultIdentity);
         return new(site, frozen, steps.ToImmutable(), groups, inputs.ToImmutable(), [boundary], [new([], 0, node, [.. frozen.Select(c => c.Ordinal)], templates.ToImmutable())],

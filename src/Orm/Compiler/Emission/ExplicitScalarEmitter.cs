@@ -20,17 +20,18 @@ internal static partial class ExplicitScalarEmitter
         if (binding.Membership is { } membership) return ExplicitListEmitter.Write(compilation, plan, binding, membership);
         var metrics = DispatchInstrumentation.For(compilation);
         bool setting = binding.Setting.HasValue;
+        bool closed = binding.ClosedCommand is not null;
         bool command = binding.IsCommand;
         bool combined = binding.Combined;
         if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||
             original.ContainsDirectives || plan.Site.Policy == SqlPrecompilePolicy.Off ||
             plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiHexDigitLower(c)) ||
-            plan.Site.SourceSpan != original.Span || plan.ExplicitInputs.IsEmpty ||
+            plan.Site.SourceSpan != original.Span || plan.ExplicitInputs.IsEmpty != closed ||
             plan.ExplicitInputs.Where((input, ordinal) => input.SourceKind != ExplicitInputKind.Scalar || input.InputId != ordinal).Any() ||
-            plan.ExplicitInputs.Length != (binding.ParameterGroup?.Parameters.Length ?? 1) ||
+            plan.ExplicitInputs.Length != (closed ? 0 : binding.ParameterGroup?.Parameters.Length ?? 1) ||
             plan.BindingBoundaries is not [{ OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
             boundary.Kind != (combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
-            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Captures.Length ?? 0) ||
+            boundary.RequiresValidationMarker != closed || boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Captures.Length ?? 0) ||
             plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
@@ -90,9 +91,14 @@ internal static partial class ExplicitScalarEmitter
                 handles = string.Join(", ", binding.Handles.Concat(captured.Declarations).OrderBy(r => r.Syntax.SpanStart).Select(r => r.Syntax.ToString()));
             handles += ", " + WindowReplay(compilation, query, binding, captured);
         }
+        string originalQuery = owner + ".Handles(" + handles + ")";
+        string closedSource = "";
+        if (binding.ClosedCommand is { } fixedCommand)
+            (originalQuery, closedSource) = StructuralReplayEmitter.ClosedSource(fixedCommand.RelationCount, query, owner,
+                binding.Query.Type!.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), "CommandSource");
         var changes = binding.Retained is { } retained
             ? new[] { Edit(retained.Read.Syntax.Span, $"{owner}.UseTemplate({retained.Read.Syntax}, {handles})") }
-            : new[] { Edit(render.Expression.Span, owner + (combined ? ".RenderAndBind" : ".Render")), Edit(query.Span, owner + ".Handles(" + handles + ")") };
+            : new[] { Edit(render.Expression.Span, owner + (combined ? ".RenderAndBind" : ".Render")), Edit(query.Span, originalQuery) };
         var replacement = (InvocationExpressionSyntax)SyntaxFactory.ParseExpression(originalText.WithChanges(changes).ToString(),
             options: (CSharpParseOptions)original.SyntaxTree.Options);
         var fields = new StringBuilder();
@@ -111,6 +117,23 @@ internal static partial class ExplicitScalarEmitter
             (snapshots, windowSource) = WindowTypes(binding, definition, row);
         }
         if (setting) origin = "StatementSource";
+        if (closed)
+        {
+            origin = "CommandSource";
+            fetchArguments = "var args = Args.FromBinding();";
+            snapshots = $$"""
+                internal readonly struct Args
+                {
+                    private readonly bool BindingValidated_0;
+                    private Args(bool validated) { BindingValidated_0 = validated; }
+                    internal static Args FromBinding() => new(true);
+                    internal void ValidateBinding()
+                    {
+                        if (!BindingValidated_0) throw new {{Orm}}KordaOrmException("KORM-BIND-001", "Bind", "A required parameter is missing.");
+                    }
+                }
+                """;
+        }
         string renderedHandleType = setting ? queryType : origin;
         string sourceHandle = setting ? "query.Handle" : "query";
         int i = 0;
@@ -118,7 +141,7 @@ internal static partial class ExplicitScalarEmitter
         {
             if (!variant.Templates.TryGetValue(profile.Name, out var template) ||
                 !boundary.Layouts.TryGetValue(new(0, profile.Name), out var layout) ||
-                profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
+                profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty != closed)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
             string profileField = "Profile" + i;
@@ -128,10 +151,12 @@ internal static partial class ExplicitScalarEmitter
                     binding.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = {ParameterFactoryEmitter.IdentityGuard(i, template, layout)}new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
-            fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
+            fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs, requiresValidationMarker: closed));
             profiles.AppendLine($"        if (profile == Profile{i}) {{ {metrics.Hit}");
             if (!combined)
                 profiles.AppendLine($"            return new({sourceHandle}, {i}, null);");
+            else if (closed)
+                profiles.AppendLine($"            return new(Plan{i}, Args.FromBinding(), null);");
             else if (binding.ParameterGroup is not null)
                 profiles.AppendLine($"            return new(Plan{i}, BindWindow{i}(query, values ?? {Orm}ParameterValues.Empty), null);");
             else
@@ -155,9 +180,10 @@ internal static partial class ExplicitScalarEmitter
         }
         string replayQuery = $"{Orm}Sql.Select({replay})";
         if (binding.Page is { } page) replayQuery = $"global::{page.ReplayRecipeId}({replayQuery}, query)";
-        string extra = string.Concat(Enumerable.Range(1, binding.Handles.Length - 1).Select(index => $", {Orm}Param<{row}> arg{index}"));
+        string extra = string.Concat(Enumerable.Range(0, binding.Handles.Length).Skip(1).Select(index => $", {Orm}Param<{row}> arg{index}"));
         string makeOrigin = binding.ParameterGroup is null ? $"internal static {queryType} Handles({receiverParameter}{queryType} first{extra}) => first;" : windowSource;
         if (binding.ParameterGroup is not null) replayQuery = "query.Replay(query.Handles)";
+        if (closed) { makeOrigin = closedSource; replayQuery = "query.Replay()"; }
         if (setting)
         {
             makeOrigin = $"internal readonly record struct StatementSource({queryType} Handle, global::System.Func<{queryType},{Orm}SqlStatement> Replay); internal static StatementSource Handles({queryType} handle, global::System.Func<{queryType},{Orm}SqlStatement> replay) => new(handle, replay);";

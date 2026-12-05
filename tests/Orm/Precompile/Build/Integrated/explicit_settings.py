@@ -41,7 +41,8 @@ def inspect(app):
             assert actual["classification"] == "RuntimeExplicit" and not actual["templates"], actual
         else:
             assert actual["classification"] == "Compiled" and actual["templates"], actual
-            assert {"execution.bind", "execution.render", "execution.execute"} <= set(actual["bindingIds"]), actual
+            required = {"execution.render-and-bind"} if row.get("combined") else {"execution.bind", "execution.render"}
+            assert required | {"execution.execute"} <= set(actual["bindingIds"]), actual
         totals[actual["classification"]] += 1
         totals["templates"] += len(actual["templates"])
         totals["Off"] += 1

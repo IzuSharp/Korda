@@ -37,7 +37,8 @@ internal static class ExplicitListCompiler
             lastHandleStep = Step(EvaluationStepKind.Value, reference, lastHandleStep < 0 ? [] : [lastHandleStep]);
             handleSteps.TryAdd(reference.Local, lastHandleStep);
         }
-        int profile = Step(EvaluationStepKind.Value, binding.Profile, lastHandleStep);
+        int query = binding.Combined ? Step(EvaluationStepKind.Value, binding.Query, lastHandleStep) : lastHandleStep;
+        int profile = Step(EvaluationStepKind.Value, binding.Profile, query);
         int extent = Step(EvaluationStepKind.Value, list.ShapeSource, profile);
         int rendered = Step(EvaluationStepKind.Guard, binding.Render, extent);
         int values = binding.Combined ? extent : Step(EvaluationStepKind.Value, binding.Values, rendered);
@@ -81,8 +82,9 @@ internal static class ExplicitListCompiler
             layouts.Add(new(0, candidate.Name), new(t.Id, [.. t.Lists.Select(l => shapeInputs[l.Slot].InputId)], occurrences.ToImmutable()));
         }
         var boundary = new BindingBoundaryPlan(0, binding.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind,
-            RuntimeValuePlanner.Describe(binding.Bind, binding.BindMethod, model, token), binding.Bind.Syntax.Span, [rendered, values],
-            bound, profile, values, [.. inputs.Select(i => i.InputId)], layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
+            RuntimeValuePlanner.Describe(binding.Bind, binding.BindMethod, model, token), binding.Bind.Syntax.Span,
+            binding.Combined ? [query, profile, values] : [rendered, values], bound, profile, values, [.. inputs.Select(i => i.InputId)],
+            layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, templates.Values.Any(t => t.Parameters.IsEmpty));
         string row = ClrIdentityBuilder.FromSymbol(terminal.TargetMethod.TypeArguments.Single(), model.Compilation).CanonicalName;
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, binding.Recipes, [],
             [.. inputs.Where(i => i.SourceKind == ExplicitInputKind.ListElement).Select(i => new ReplayBinding(i.LogicalSlot, i.InputId, i.ElementIndex, i.ExpectedCount))],

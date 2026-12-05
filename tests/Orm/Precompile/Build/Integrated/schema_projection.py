@@ -149,6 +149,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         shutil.copyfile(here / "SchemaCommandConsumer.cs.txt", app / "Commands.cs")
         shutil.copyfile(here / "CapturedReturningConsumer.cs.txt", app / "CapturedReturning.cs")
         shutil.copyfile(here / "BoundReturningQueries.cs.txt", app / "BoundReturning.cs")
+        shutil.copyfile(here / "BoundNoInputCommands.cs.txt", app / "BoundNoInput.cs")
         shutil.copyfile(here / "SchemaGetterConsumer.cs.txt", app / "Getters.cs")
         shutil.copyfile(here / "NullableSchemaColumns.cs.txt", app / "NullableColumns.cs")
         run("dotnet", "build", project, "-c", "Release", "-m:1")
@@ -165,13 +166,17 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         assert sorted(s["source"]["logicalPath"] for s in distinct) == ["NullableColumns.cs", "Program.cs", "Program.cs"], distinct
         assert all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in distinct), distinct
         assert compiled(manifest, include_pair=True) == row_id
-        commands = [site for site in manifest["sites"] if any(b in ("execution.execute", "execution.execute-async") for b in site["bindingIds"])]
+        commands = [site for site in manifest["sites"] if site["source"]["logicalPath"] != "BoundNoInput.cs" and
+            any(b in ("execution.execute", "execution.execute-async") for b in site["bindingIds"])]
         assert len(commands) == 7 and all(site["classification"] == "Compiled" and len(site["templates"]) == 1 for site in commands)
         assert sorted(sorted(b for b in site["bindingIds"] if b.startswith(("delete.", "insert.", "atom.", "update."))) for site in commands) == [
             ["atom.a04.false", "delete.target", "delete.where"], ["atom.a04.true", "delete.target", "delete.where"],
             ["atom.a05.eq", "delete.target", "delete.where"], ["atom.a05.ge", "delete.target", "delete.where"],
             ["insert.defaults", "insert.target", "insert.target-columns"], ["insert.defaults", "insert.target", "insert.target-columns"],
             ["update.confirm-all-rows", "update.set", "update.target"]]
+        empty_commands = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "BoundNoInput.cs"]
+        assert len(empty_commands) == 4 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1
+            for s in empty_commands), empty_commands
         bound = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "BoundReturning.cs"]
         assert len(bound) == 2 and all(s["classification"] == "Compiled" and s["templates"] for s in bound), bound
         captured = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CapturedReturning.cs"]

@@ -63,6 +63,62 @@ internal static class SchemaCommands
         return (row.Value1, row.Value22);
     }
 
+    private static void VerifyNoInputCommands(SqliteConnection db, OrmSession session, int limit)
+    {
+        using var sql = db.CreateCommand();
+        var calls = new List<string>();
+        foreach (var (run, name, drop, combined) in new (Func<int, Func<ParameterValues>, Func<OrmSession>, int>, string, bool, bool)[]
+        {
+            (BoundNoInputCommands.DropCombined, "bound_drop_combined", true, true),
+            (BoundNoInputCommands.DropSeparate, "bound_drop_separate", true, false),
+            (BoundNoInputCommands.DeleteCombined, "bound_delete_combined", false, true),
+            (BoundNoInputCommands.DeleteSeparate, "bound_delete_separate", false, false)
+        })
+        {
+            sql.CommandText = $"CREATE TABLE {name}(id INTEGER); INSERT INTO {name} VALUES (4), (9)";
+            sql.ExecuteNonQuery();
+            calls.Clear();
+            OrmSession Session() { calls.Add("session"); return session; }
+            ParameterValues Values() { calls.Add("values"); return combined ? null! : ParameterValues.Empty; }
+            if (!drop && limit != 32766)
+            {
+                try { run(limit, Values, Session); throw new Exception("The declared SQL accepted an incompatible profile"); }
+                catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" && ex.Operation == "Sql.Fragment") { }
+                if (!calls.SequenceEqual(combined ? ["values"] : Array.Empty<string>())) throw new Exception("The profile refusal moved an argument");
+                sql.CommandText = $"SELECT count(*) FROM {name}";
+                if (Convert.ToInt32(sql.ExecuteScalar()) != 2) throw new Exception("The rejected DELETE wrote rows");
+                sql.CommandText = $"DROP TABLE {name}";
+                sql.ExecuteNonQuery();
+                continue;
+            }
+            long before = Table.Define(Sql.Name("before_bound_arguments")).Id.Value;
+            try { run(limit, () => throw new ArithmeticException("values"), Session); throw new Exception("A throwing argument returned"); }
+            catch (ArithmeticException ex) when (ex.Message == "values") { }
+            long after = Table.Define(Sql.Name("after_bound_arguments")).Id.Value;
+            if (after - before != (drop ? 2 : 1)) throw new Exception("Command construction changed the relation IDs before the values callback");
+            if (calls.Count != 0) throw new Exception("Read the session before the binding argument");
+            if (!combined)
+            {
+                try { run(limit, () => null!, Session); throw new Exception("Bind accepted null"); }
+                catch (ArgumentNullException ex) when (ex.ParamName == "values") { }
+                if (calls.Count != 0) throw new Exception("Bound a null values object after reading the session");
+            }
+            before = Table.Define(Sql.Name("before_bound_execution")).Id.Value;
+            var affected = run(limit, Values, Session);
+            after = Table.Define(Sql.Name("after_bound_execution")).Id.Value;
+            if (after - before != (drop ? 2 : 1)) throw new Exception("The dispatch repeated or lost the command's relation identity");
+            if (!calls.SequenceEqual(["values", "session"])) throw new Exception("Unexpected bound command argument order");
+            sql.CommandText = drop ? $"SELECT count(*) FROM sqlite_schema WHERE type='table' AND name='{name}'" : $"SELECT id FROM {name}";
+            if (Convert.ToInt32(sql.ExecuteScalar()) != (drop ? 0 : 9) || !drop && affected != 1)
+                throw new Exception("The bound command changed the wrong table or rows");
+            if (!drop)
+            {
+                sql.CommandText = $"DROP TABLE {name}";
+                sql.ExecuteNonQuery();
+            }
+        }
+    }
+
     private static void VerifyCapturedReturning(SqliteConnection db, OrmSession session, int limit)
     {
         using var inspect = db.CreateCommand();
@@ -134,7 +190,9 @@ internal static class SchemaCommands
         {
             var profile = SqliteProfile.Create(limit);
             var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
-            VerifyCapturedReturning(db, OrmSession.Borrow(db, profile, services), limit);
+            var session = OrmSession.Borrow(db, profile, services);
+            VerifyNoInputCommands(db, session, limit);
+            VerifyCapturedReturning(db, session, limit);
             using var seed = db.CreateCommand();
             seed.CommandText = "INSERT INTO Archive(Id) VALUES(7100000001),(7100000002),(7100000003)";
             seed.ExecuteNonQuery();

@@ -15,7 +15,8 @@ internal static class ParameterFactoryEmitter
     }
 
     internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, System.Collections.Immutable.ImmutableArray<CaptureSlot> captures,
-        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default, bool sharedBranchToken = false)
+        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default, bool sharedBranchToken = false,
+        bool requiresValidationMarker = false)
     {
         string exec = "global::Korda.Orm.Execution.";
         string name = "Factory" + index;
@@ -26,9 +27,12 @@ internal static class ParameterFactoryEmitter
         if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || layout.ListShapeInputIds.Any(id =>
                 explicitInputs.IsDefault || (uint)id >= (uint)explicitInputs.Length || explicitInputs[id].SourceKind != ExplicitInputKind.ListShape))
             throw new ProtocolException("ORMPC022", "The generated factory has an inconsistent capture layout.");
-        // An explicit empty binding still has a shape obligation even though it has no writer tokens.
-        if (!layout.ListShapeInputIds.IsEmpty && plan.Parameters.IsEmpty)
+        // A successful explicit binding must be observable by the factory even when it produced no tokens.
+        if (requiresValidationMarker)
+        {
             pure.AppendLine("        args.ValidateBinding();");
+            validate.AppendLine("            args.ValidateBinding();");
+        }
         foreach (var occurrence in plan.Parameters)
         {
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];

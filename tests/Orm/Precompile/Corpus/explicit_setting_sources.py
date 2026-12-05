@@ -28,6 +28,7 @@ def write(directory, families, physical=False):
                 key = '"application_name"' if field and family == "PostgreSql" else '"sql_safe_updates"'
                 if operation == "WithValue" or method["Parameters"][0]["Type"] == "Korda.Orm.SqlName":
                     key = f"Sql.Name({key})"
+                combined = family in ("MySql", "MariaDb") and operation == "Set" and method["Parameters"][0]["Type"] == "Korda.Orm.SqlName"
                 if field:
                     expression = (f'Sql.Set({key}, Sql.Literal("discard")).WithValue(Sql.Literal("applied"))'
                                   if family == "PostgreSql" else f"Sql.Set({key}, Sql.Zero()).WithValue(Sql.One())")
@@ -37,8 +38,10 @@ def write(directory, families, physical=False):
                                   else f"Sql.{operation}({key}, p)")
                     if operation == "SetLocal":
                         expression += ".WithLocal(false)"
-                    body = ('var p = Sql.Param("input", SqlTypes.Int32); '
-                            + f"return SqlRenderer.Render({expression}, {FACTORIES[family]}).Bind(ParameterValues.Empty.With(p, 1)).Execute(s);")
+                    supplied = "ParameterValues.Empty.With(p, 1)"
+                    bound = (f"SqlRenderer.RenderAndBind({expression}, {FACTORIES[family]}, {supplied})" if combined else
+                             f"SqlRenderer.Render({expression}, {FACTORIES[family]}).Bind({supplied})")
+                    body = 'var p = Sql.Param("input", SqlTypes.Int32); ' + f"return {bound}.Execute(s);"
                 method_text = f"    internal static int {name}(OrmSession s) {{ {body} }}"
                 ordinary.append(method_text)
                 if physical and not field and family in ("Sqlite", "PostgreSql"):
@@ -48,6 +51,8 @@ def write(directory, families, physical=False):
                 calls.append(f'        check("{name}", {str(field).lower()}, {group}.{name}, Ordinary{group}.{name});')
                 row = dict(group=group, method=name, source=declaration["Id"], symbol=documentation_id(method),
                            scenario="field" if field else family)
+                if combined:
+                    row["combined"] = True
                 if not field and family in ("Sqlite", "PostgreSql"):
                     row["expectedDiagnostic"] = "ORMPC009"
                 rows.append(row)

@@ -1,0 +1,18 @@
+using System;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class BoundNoInputCommands
+{
+    internal static int DropCombined(int limit, Func<ParameterValues> values, Func<OrmSession> session) =>
+        SqlRenderer.RenderAndBind(Sql.DropTable("bound_drop_combined").ToCommand(), SqliteProfile.Create(limit), values()).Execute(session());
+
+    internal static int DropSeparate(int limit, Func<ParameterValues> values, Func<OrmSession> session) =>
+        SqlRenderer.Render(Sql.DropTable("bound_drop_separate").ToCommand(), SqliteProfile.Create(limit)).Bind(values()).Execute(session());
+
+    internal static int DeleteCombined(int limit, Func<ParameterValues> values, Func<OrmSession> session) =>
+        SqlRenderer.RenderAndBind(Sql.Command(SqliteProfile.Create(), "DELETE FROM bound_delete_combined WHERE id=4"), SqliteProfile.Create(limit), values()).Execute(session());
+
+    internal static int DeleteSeparate(int limit, Func<ParameterValues> values, Func<OrmSession> session) =>
+        SqlRenderer.Render(Sql.Command(SqliteProfile.Create(), "DELETE FROM bound_delete_separate WHERE id=4"), SqliteProfile.Create(limit)).Bind(values()).Execute(session());
+}

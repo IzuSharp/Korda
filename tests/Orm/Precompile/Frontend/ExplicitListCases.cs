@@ -54,6 +54,11 @@ internal static class ExplicitListCases
             if (site.Plan is not { } plan || plan.ExplicitInputs.Length != count + 1 || plan.ExplicitInputs[0].SourceKind != ExplicitInputKind.ListShape ||
                 plan.CaptureReplayPlan?.ListShapes is not [{ ExpectedCount: var shape }] || shape != count || plan.Variants is not [var variant])
                 throw new InvalidDataException("Missing logical list shape or explicit sources: " + site.Diagnostic);
+            var boundary = plan.BindingBoundaries.Single();
+            if (boundary.RequiresValidationMarker != (count == 0) ||
+                !boundary.InputStepOrdinals.SequenceEqual(boundary.InputStepOrdinals.Order()) ||
+                boundary.Kind == BindingBoundaryKind.ExplicitRenderAndBind && boundary.InputStepOrdinals is not [_, _, _])
+                throw new InvalidDataException("Explicit list arguments must precede binding in C# order and preserve empty binding validation.");
             foreach (var template in variant.Templates.Values)
                 if (template.ListParameters is not [{ Count: var size }] || size != count ||
                     !template.Parameters.Select(p => p.ElementIndex).SequenceEqual(Enumerable.Range(0, count)))

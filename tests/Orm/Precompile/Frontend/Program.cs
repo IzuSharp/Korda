@@ -221,7 +221,10 @@ if (suite is "all" or "semantics" or "assignment-inputs")
 if (suite is "all" or "semantics" or "command-entries")
     BoundCommandEntryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "explicit-mutations")
+{
     ExplicitMutationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    BoundNoInputCommandCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+}
 if (suite is "all" or "semantics" or "mutation-limits")
     MutationLimitCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "mutation-identity")

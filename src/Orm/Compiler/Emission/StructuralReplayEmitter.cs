@@ -19,13 +19,20 @@ internal static class StructuralReplayEmitter
         // A hit reserves ordinary relation identities without constructing any SQL nodes.
         if (!tableReads.IsEmpty || !inlineParameters.IsDefaultOrEmpty)
             return WithCaptures(relationCount, tableReads, inlineParameters.IsDefault ? [] : inlineParameters, query, qualified, resultType, recordInputs);
+        var source = ClosedSource(relationCount, query, qualified, resultType, "Args");
+        return ([new(query.Span, source.Expression)], source.Helpers);
+    }
+
+    internal static (string Expression, string Helpers) ClosedSource(int relationCount, ExpressionSyntax query,
+        string qualified, string resultType, string typeName)
+    {
         string replay = $"static () => {query}";
         bool reserve = relationCount != 0;
         string argument = reserve ? $"new {Capture}({relationCount}), {replay}" : replay;
         string ids = reserve ? $"{Capture} ids, " : "";
         string invoke = reserve ? "ids.Replay(source, static f => f())" : "source()";
-        string helpers = $"    internal readonly struct Args({ids}global::System.Func<{resultType}> source) {{ internal {resultType} Replay() => {invoke}; }}";
-        return ([new(query.Span, $"new {qualified}.Args({argument})")], helpers);
+        string helpers = $"    internal readonly struct {typeName}({ids}global::System.Func<{resultType}> source) {{ internal {resultType} Replay() => {invoke}; }}";
+        return ($"new {qualified}.{typeName}({argument})", helpers);
     }
 
     private static (IReadOnlyList<TextChange> Edits, string Helpers) WithCaptures(int relationCount, ImmutableArray<ILocalReferenceOperation> locals,
