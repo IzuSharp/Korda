@@ -139,7 +139,7 @@ internal static class RoutineValueInputs
                 slots.Add(new(slots.Count, raw, descriptor, inputType));
             }
             IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as IStatementPart : multiset.Read(reader, matcher, recipes);
-            if (body is not (Query<object> or ReturningMutation<object>) || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
+            if (body is not ({ StatementNode: QueryNode } or ReturningMutation<object>) || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
             {
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;

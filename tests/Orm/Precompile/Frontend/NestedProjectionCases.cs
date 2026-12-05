@@ -157,6 +157,7 @@ internal static class NestedProjectionCases
             public sealed record Single([property: DbNested(ResultMemberKind.RequiredRow)] Child Child);
             public sealed record Multiple([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Child> Items);
             public sealed record Bag([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
+            [DbRow] public sealed record ScopedPairs([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, int>> Items);
             public class Cases {
                 Single Valid(int n, string name, OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.RowAsField(
                     Sql.Project<Child>(Sql.Value(name, SqlTypes.Text).As("Name"), Sql.Value(n).As("Number"))).As("Child"))).Single(s);
@@ -245,6 +246,13 @@ internal static class NestedProjectionCases
                     var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
                     return Sql.Select(row.AsField().Field.GetRow().Field(1, SqlTypes.Int32)).From(row.AsField().Table).First(s);
                 }
+                ScopedPairs CapturedFilter(OrmSession session, int wanted)
+                {
+                    var table = Table.Define(Sql.Name("items"));
+                    return Sql.Select(Sql.Project<ScopedPairs>(Sql.MultisetAgg(
+                        table.Column("v", SqlTypes.Int32), table.Column("v", SqlTypes.Int32)).As("Items")))
+                        .From(table).Where(table.Column("v", SqlTypes.Int32).Eq(Sql.Value(wanted))).Single(session);
+                }
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -253,11 +261,16 @@ internal static class NestedProjectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 31 ||
+        if (sites.Length != 32 ||
             sites.Skip(27).Take(2).Any(site => site.Plan?.Variants.Single().Templates.Count != profiles.Length) ||
             sites[29].Diagnostic?.Code != "ORMPC003" || sites[30].Diagnostic?.Code != "ORMPC008")
             throw new InvalidOperationException("Scoped table rows must retain their physical relation, record predicate and component ordinal: " +
                 string.Join(", ", sites.Skip(27).Select(site => site.Diagnostic?.Code ?? "compiled")));
+        if (sites[31].Plan is not { Captures.Length: 1 } scoped ||
+            scoped.Variants.Single().Templates.Count != profiles.Length ||
+            scoped.Variants.Single().Templates.Values.Any(template => template.Parameters.Length != 1 ||
+                template.Result?.Members.Single().Nested?.RowColumns.Length != 2))
+            throw new InvalidOperationException("The scoped collection lost its captured predicate or pair shape: " + sites[31].Diagnostic);
         if (sites[25].Plan?.Captures.Length != 1 || sites[26].Diagnostic?.Code != "ORMPC003" || sites[22].Plan?.Variants.Single().Templates.Count != profiles.Length ||
             sites[23].Diagnostic?.Code != "ORMPC003" || sites[24].Diagnostic?.Code != "ORMPC004" || sites[20].Diagnostic?.Code != "ORMPC008" || sites[21].Diagnostic?.Code != "ORMPC004" || sites[17].Diagnostic?.Code != "ORMPC004" || sites[18].Diagnostic?.Code != "ORMPC008" || sites[19].Diagnostic?.Code != "ORMPC004" || sites[16].Diagnostic?.Code != "ORMPC008" || sites[14].Diagnostic?.Code != "ORMPC008" || sites[15].Diagnostic?.Code != "ORMPC003" || sites[13].Diagnostic?.Code != "ORMPC008" || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
             sites.Skip(4).Take(3).Append(sites[9]).Concat(sites.Skip(11).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC004"))
