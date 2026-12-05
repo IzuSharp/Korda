@@ -97,8 +97,11 @@ internal static class JsonFrozenTemporalTests
         var query = Sql.Select(field).From(table);
         var relative = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"now"}"""));
         if (SqlRenderer.Render(query.Where(Sql.False()), profile).Bind(relative).ToList(session).Count != 0 ||
-            SqlRenderer.Render(query.Limit(0), profile).Bind(relative).ToList(session).Count != 0)
+            SqlRenderer.Render(query.Limit(Sql.Literal(0)), profile).Bind(relative).ToList(session).Count != 0)
             throw new InvalidDataException("A skipped stored path evaluated its input.");
+        var dates = ParameterValues.Empty.With(source, (JsonText?)document);
+        if (SqlRenderer.Render(query.Limit(0), profile).Bind(dates).ToList(session).Count != 0)
+            throw new InvalidDataException("The captured zero row limit returned a DATE.");
         foreach (string json in new[] { """{"v":"now"}""", """{"v":0.001}""", """{"v":"0999-12-31"}""" })
         {
             try

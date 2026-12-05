@@ -60,7 +60,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     // A known empty page still needs the original SQL, parameter slots and result metadata.
     internal bool? FrozenProjectionRuns(SqlNode expression) => FrozenProjectionRuns(expression, out _);
 
-    internal bool? FrozenProjectionRuns(SqlNode expression, out bool fromTable)
+    internal bool? FrozenProjectionRuns(SqlNode expression, out bool fromTable, bool allowTablePagination = false)
     {
         fromTable = false;
         if (root is not SelectNode
@@ -72,7 +72,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
             return null;
         if (select.Where is TruthNode { Value: false } || select.Limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } })
             return false;
-        fromTable = select.From is TableNode && select.Limit is null && select.Offset is null;
+        fromTable = select.From is TableNode && (allowTablePagination || select.Limit is null && select.Offset is null);
         if (select.From is null or NoTableNode &&
             select.Limit is null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: > 0 } } &&
             select.Offset is null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } })
