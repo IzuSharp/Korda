@@ -19,7 +19,10 @@ internal static class SqliteJsonPathWriter
         bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor || node.ResultType == SqlTypes.Boolean.Descriptor;
         bool bigInteger = node.ResultType == SqlTypes.DecimalInteger.Descriptor || node.ResultType == SqlTypes.NullableDecimalInteger.Descriptor;
         var bounds = SqliteJsonIntegerWriter.Bounds(bigInteger ? SqlTypes.Int64.Descriptor : node.ResultType);
-        bool integral = boolean || bounds.HasValue;
+        var defaultPrecision = node.ResultType with { Facets = node.ResultType.Facets with { Precision = 6 } };
+        bool interval = (node.ResultType.Facets.Precision ?? 6) is >= 0 and <= 6 &&
+            (defaultPrecision == SqlTypes.NullableDayToSecond.Descriptor || defaultPrecision == SqlTypes.DayToSecond.Descriptor);
+        bool integral = boolean || bounds.HasValue || interval;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor || node.ResultType == SqlTypes.Uuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
         bool single = node.ResultType == SqlTypes.NullableFloat32.Descriptor || node.ResultType == SqlTypes.Float32.Descriptor;
@@ -74,11 +77,14 @@ internal static class SqliteJsonPathWriter
         SqlNode? normalizedTemporal = null;
         // Wrapping multiple numbers changes the text consumed by a temporal parser.
         // Strict member/index steps never implicitly unwrap an array.
-        bool integerTemporal = temporal?.Kind is ("date" or "timestamp" or "time") && !dynamicPath &&
-            SqliteJsonIntegerWriter.EndsInInteger(steps, includeInt64: false) &&
+        bool boundedIntegerItem = !dynamicPath && SqliteJsonIntegerWriter.EndsInInteger(steps, includeInt64: false);
+        bool integerTemporal = temporal?.Kind is ("date" or "timestamp" or "time") && boundedIntegerItem &&
             (!query || node.Wrapper is JsonWrapper.Default or JsonWrapper.Without || steps is [{ Kind: 's' }] ||
              strict && steps.All(step => step.Kind is '.' or '[' or 's' or 'i' || SqliteJsonFilter.IsFilter(step)));
-        bool nontemporalItem = temporal is not null && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
+        bool wideInterval = interval && !boundedIntegerItem && !dynamicPath && SqliteJsonIntegerWriter.EndsInInteger(steps, includeInt64: true);
+        bool nontemporalItem = (temporal is not null || interval) && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
+        if (interval && !boundedIntegerItem && !wideInterval && !nontemporalItem)
+            throw Reject("returning", "The selected item does not establish an elapsed-time result.");
         if (temporal is not null && boundTemporalMember is null && !integerTemporal && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice, out convertsCalendar)))
         {
             // A literal root, container or missing member has the same outcome
@@ -156,7 +162,7 @@ internal static class SqliteJsonPathWriter
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (integerTemporal || convertsCalendar || boundTemporalMember is not null || requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || storedValueFloat || filteredQueryFloat || chosenFloat || query && scalarWire ||
+        if (interval || integerTemporal || convertsCalendar || boundTemporalMember is not null || requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || storedValueFloat || filteredQueryFloat || chosenFloat || query && scalarWire ||
             literalFloat || literalTemporal || normalizedTemporal is not null || absoluteDate || invalidTemporal || nontemporalItem || integralFloat || emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
@@ -166,10 +172,12 @@ internal static class SqliteJsonPathWriter
             if (literalFloat) RequireResult((literalNumberText ? "literal-scalar-number." : "literal-number.") + (single ? "float32" : "float64"),
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (boundTemporalMember is not null) RequireResult((boundTemporalMember.Name is null ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
+            if (interval) RequireResult(nontemporalItem ? "noninterval-items" : wideInterval ? "bigint-interval-day-second" : "integer-interval-day-second",
+                nontemporalItem ? "document.sqlite.json1-interval-conversion-error" : "document.sqlite.json1-integer-interval");
             if (integerTemporal) RequireResult("integer-" + temporal!.Kind, "document.sqlite.json1-typed-temporal");
             if (convertsCalendar) RequireResult("constructed-calendar", "document.sqlite.json1-typed-temporal");
             if (invalidTemporal) RequireResult("invalid-temporal-literal", "document.sqlite.json1-typed-temporal");
-            if (nontemporalItem) RequireResult("nontemporal-item", "document.sqlite.json1-typed-temporal");
+            if (temporal is not null && nontemporalItem) RequireResult("nontemporal-item", "document.sqlite.json1-typed-temporal");
             if (normalizedTemporal is not null)
             {
                 if (SqliteJsonFixedInput.IsChoice(document)) RequireResult("literal-temporal-choice", "document.sqlite.json1-typed-temporal");
@@ -244,7 +252,7 @@ internal static class SqliteJsonPathWriter
         {
             bool numericItemAtRoot = !dynamicPath && steps.Count > 0 && SqliteJsonItemMethods.ConvertsNumericItem(steps[0].Kind);
             SqliteJsonInputDomain.WriteFailureCases(writer,
-                preserveEmbeddedNul: !floating && !bigInteger && decimalResult is null && temporal is null,
+                preserveEmbeddedNul: !floating && !bigInteger && decimalResult is null && temporal is null && !interval,
                 numericItemAtRoot);
         }
         if (!rowPath) writer.Write("ELSE (SELECT CASE ");
@@ -271,6 +279,16 @@ internal static class SqliteJsonPathWriter
             SqliteJsonScalarWire.Write(width, binary, writer);
             writer.Write(" END");
         }
+        else if (wideInterval)
+        {
+            // Beyond PostgreSQL's signed microsecond range the SQL conversion fails.
+            // An in-range SQL result outside TimeSpan still reaches the checked reader.
+            writer.Write("CASE WHEN j IS NULL THEN NULL WHEN CAST(j AS INTEGER) BETWEEN -9223372036854 AND 9223372036854 " +
+                "THEN CAST(CAST(j AS INTEGER) * 1000000 AS TEXT) ELSE 1 END");
+        }
+        // Each checked Int32 provides whole seconds and fits the microsecond codec.
+        // Several wrapped integers repeat the seconds field and follow ON ERROR.
+        else if (interval && !nontemporalItem) writer.Write("CASE WHEN j IS NULL THEN NULL ELSE CAST(CAST(j AS INTEGER) * 1000000 AS TEXT) END");
         else if (integerTemporal) temporal!.WriteInteger(writer);
         else if (boundTemporalMember is not null) temporal!.WriteBoundMember(query, writer);
         else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, serializedDateWhitespace, writer);

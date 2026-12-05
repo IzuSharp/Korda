@@ -27,6 +27,13 @@ internal static partial class Program
         var number = numbers.Column("doc", Sql.GetDataType<JsonText?>());
         var numberId = numbers.Column("id", SqlTypes.Int32);
         var integerPath = Sql.Literal("$.v.integer()");
+        foreach (var interval in new[] { Sql.JsonValue(number, integerPath).Returning(SqlTypes.NullableDayToSecond),
+            Sql.JsonQuery(number, integerPath).Returning(SqlTypes.NullableDayToSecond).WithoutWrapper() })
+        {
+            var durations = Sql.Select(interval.NullOnError()).From(numbers).OrderBy(numberId.Asc()).ToList(session);
+            Check(durations.SequenceEqual(new TimeSpan?[] { TimeSpan.FromSeconds(240229), TimeSpan.FromSeconds(691231),
+                TimeSpan.FromSeconds(100000101) }));
+        }
         foreach (var integerResult in new[] { Sql.JsonValue(number, integerPath).Returning(SqlTypes.NullableDate),
             Sql.JsonQuery(number, integerPath).Returning(SqlTypes.NullableDate).WithoutWrapper() })
         {
@@ -43,6 +50,23 @@ internal static partial class Program
 
         SqlTemplates.DeclareMutation("""INSERT INTO integer_dates VALUES (4,'{"v":105960}'),(5,'{"v":235960}'),(6,'{"v":[240229]}')""", profile, [])
             .Bind(ParameterValues.Empty).Execute(session);
+        SqlTemplates.DeclareMutation("""
+            INSERT INTO integer_dates VALUES (7,'{"v":922337203685}'), (8,'{"v":922337203686}'), (9,'{"v":9223372036855}')
+            """, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        var widePath = Sql.Literal("$.v.bigint()");
+        foreach (var interval in new[] { Sql.JsonValue(number, widePath).Returning(SqlTypes.NullableDayToSecond),
+            Sql.JsonQuery(number, widePath).Returning(SqlTypes.NullableDayToSecond).WithUnconditionalWrapper() })
+        {
+            var durations = Sql.Select(interval.DefaultOnError(Sql.Literal((TimeSpan?)TimeSpan.FromSeconds(7), SqlTypes.NullableDayToSecond))).From(numbers);
+            Check(durations.Where(numberId.Eq(Sql.Literal(7))).Single(session) == TimeSpan.FromTicks(9223372036850000000));
+            Check(durations.Where(numberId.Eq(Sql.Literal(9))).Single(session) == TimeSpan.FromSeconds(7));
+            try
+            {
+                _ = durations.Where(numberId.Eq(Sql.Literal(8))).Single(session);
+                throw new InvalidOperationException("A valid SQL interval exceeded the CLR result range without a mapping error.");
+            }
+            catch (KordaOrmException ex) when (ex.Code == "KORM-MAP-002" && ex.ColumnOrdinal == 0) { }
+        }
         var clock = Sql.JsonValue(number, integerPath).Returning(SqlTypes.NullableTime.Precision(3)).NullOnError();
         Check(Sql.Select(clock).From(numbers).Where(numberId.Eq(Sql.Literal(4))).Single(session) == new TimeOnly(11, 0));
         try
