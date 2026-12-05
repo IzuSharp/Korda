@@ -13,7 +13,7 @@ internal static class ParameterConstraintValidator
                 member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath,
                     allowNullCharacter: occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember) ||
                 !SqliteJsonFrozenTemporal.Supports(result) ||
-                occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember && (!member.IsQuery || result.Id.Value == "timestamptz") ||
+                occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember && !member.IsQuery && result.Id.Value != "timestamptz" ||
                 occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
                 occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
                 throw Diagnostics.Conflict();

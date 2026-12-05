@@ -97,6 +97,8 @@ internal static class JsonFunctionWriter
             node = MySqlDocumentPathWriter.RequiredTextWire(node, writer);
             if (op == FunctionId.JsonValue) node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
         }
+        if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && op is FunctionId.JsonValue or FunctionId.JsonQuery &&
+            node.Returning?.Id.Value == "timestamptz" && MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return;
         var pathResult = MySqlDocumentPathWriter.WireType(node.Returning ?? node.ResultType);
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
             op is FunctionId.JsonValue or FunctionId.JsonQuery && MySqlJsonScalarWire.TryWrite(node, writer)) return;

@@ -60,7 +60,13 @@ internal static class SqliteJsonFrozenTemporal
 
         string text = item.GetString()!;
         string kind = constraint.ResultType.Id.Value;
-        if (CanonicalShape(text, kind)) return;
+        if (mysql && kind == "timestamptz")
+        {
+            if (MySqlJsonBoundInstant.Supports(text, constraint.ResultType.Facets.Precision!.Value)) return;
+            if (constraint.IsQuery && SqlJsonTemporalContext.Missing(text, kind, true) is null &&
+                SqlJsonTemporalContext.Missing(text, kind, false) == "temporal-transaction-start") return;
+        }
+        else if (CanonicalShape(text, kind)) return;
         if (SqlJsonTemporalContext.Missing(text, kind, constraint.IsQuery) is { } reason)
             throw new KordaOrmException("KORM-DIALECT-001", ProviderPrefix(mysql) + reason,
                 "The selected temporal value requires PostgreSQL context unavailable on this connection.");
