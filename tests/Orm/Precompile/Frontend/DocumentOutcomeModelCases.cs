@@ -109,6 +109,26 @@ internal static partial class ArrayQueryCases
             !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(integerCompilation, plan, out _, out _)))
             throw new InvalidDataException("Unsigned and Int8 JSON results must retain their typed field through the outcome chain.");
 
+        var postgres = profiles.Where(p => p.Profile.Family == DatabaseFamily.PostgreSql).ToImmutableArray();
+        string[] resultTypes = ["DecimalInteger", "OffsetTime", "TimestampTz"];
+        var carrierMethods = from target in resultTypes
+                             from nullable in new[] { "", "Nullable" }
+                             from receiver in new[] { "Value", "Query" }
+                             select $"object? {receiver}{nullable}{target}(OrmSession s, JsonText? d, string path) => " +
+                                 $"Sql.Select(Sql.Json{receiver}(Sql.Value(d), Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.{nullable}{target})" +
+                                 ".NullOnEmpty().NullOnError()).Single(s);";
+        var carrierSource = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class TypedResults {" +
+            string.Join("\n", carrierMethods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var carrierTree = CSharpSyntaxTree.ParseText(carrierSource, path: Path.GetFullPath("TypedResults.cs"));
+        var carrierCompilation = basis.AddSyntaxTrees(carrierTree);
+        var carrierSites = FluentFrontend.Analyze(carrierCompilation, carrierTree, carrierTree.FilePath,
+            Convert.ToHexStringLower(carrierSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, postgres,
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
+        if (postgres.IsEmpty || carrierSites.Length != 12 || carrierSites.Any(site => site.Plan is not { } plan ||
+            plan.Variants.Single().Templates.Count != postgres.Length ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(carrierCompilation, plan, out _, out _)))
+            throw new InvalidDataException("Missing PostgreSQL SQL/JSON result carrier: " + string.Join(", ", carrierSites.Select(s => s.Diagnostic)));
+
         var temporalSource = SourceText.From("""
             using System; using Korda.Orm; using Korda.Orm.Execution;
             class TemporalDefaults {

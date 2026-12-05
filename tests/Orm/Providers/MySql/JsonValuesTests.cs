@@ -7,6 +7,7 @@ internal static class JsonValuesTests
 {
     internal static async Task Run(OrmSession session, MySqlConnection connection, SqlProfile profile)
     {
+        await RequiredWidth(session);
         var type = Sql.GetDataType<JsonText?>();
         var large = new string('λ', 40_000);
         var source = Sql.Values(
@@ -38,4 +39,29 @@ internal static class JsonValuesTests
         if (column.ProviderType != expected)
             throw new Exception($"Expected JSON VALUES wire {expected}, got {column.ProviderType} with size {column.ColumnSize}.");
     }
+    private static async Task RequiredWidth(OrmSession session)
+    {
+        var width = SqlTypes.Text.Length(2);
+        var document = Sql.Value(JsonText.Parse("""{"v":"😀a ","n":17,"long":"abc"}"""));
+        foreach (var path in new[] { Sql.Literal("$.v"), Sql.Value("$.v", SqlTypes.Text) })
+        {
+            var scalar = Sql.JsonValue(document, path).Returning(width);
+            if (await Sql.Select(scalar).SingleAsync(session) != "😀a")
+                throw new Exception("A required VARCHAR result lost a Unicode character or retained excess spaces.");
+            var serialized = Sql.JsonQuery(document, path).Returning(width).DefaultOnError(Sql.Value("e", width));
+            if (await Sql.Select(serialized).SingleAsync(session) != "e")
+                throw new Exception("JSON_QUERY did not count the serialized string delimiters against its width.");
+        }
+        var number = Sql.JsonQuery(document, Sql.Literal("$.n")).Returning(width);
+        var missing = Sql.JsonValue(document, Sql.Value("$.missing", SqlTypes.Text)).Returning(width).DefaultOnEmpty(Sql.Value("ok", width));
+        if (await Sql.Select(number).SingleAsync(session) != "17" || await Sql.Select(missing).SingleAsync(session) != "ok")
+            throw new Exception("A required VARCHAR result changed its numeric token or empty fallback.");
+        try
+        {
+            _ = await Sql.Select(Sql.JsonValue(document, Sql.Literal("$.long")).Returning(width).NullOnError()).SingleAsync(session);
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-MAP-003" && error.Operation == "Read") { return; }
+        throw new Exception("A required VARCHAR result accepted SQL NULL after a width error.");
+    }
+
 }

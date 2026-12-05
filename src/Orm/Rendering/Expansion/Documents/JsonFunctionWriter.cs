@@ -16,6 +16,12 @@ internal static class JsonFunctionWriter
     // existing CLR codecs independently validate the precision of a read.
     internal static string? PathNumericType(SqlTypeDescriptor type)
     {
+        // PostgreSQL supplies the same integer wire type used for an ordinary
+        // field. Its registered reader checks the narrower CLR range at Read.
+        if (type == SqlTypes.Int8.Descriptor || type == SqlTypes.NullableInt8.Descriptor ||
+            type == SqlTypes.UInt8.Descriptor || type == SqlTypes.NullableUInt8.Descriptor) return "smallint";
+        if (type == SqlTypes.UInt16.Descriptor || type == SqlTypes.NullableUInt16.Descriptor) return "integer";
+        if (type == SqlTypes.UInt32.Descriptor || type == SqlTypes.NullableUInt32.Descriptor) return "bigint";
         if (type == SqlTypes.DecimalInteger.Descriptor || type == SqlTypes.NullableDecimalInteger.Descriptor) return "numeric";
         if (type.Id.Value != "decimal") return null;
         var plain = type with { Facets = type.Facets with { Precision = null, Scale = null } };
@@ -73,8 +79,11 @@ internal static class JsonFunctionWriter
             return;
         }
         if (pg && options && PostgresJsonPathDefaults.TryWrite(node, writer)) return;
-        if (options && op == FunctionId.JsonValue && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-            node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
+        if (options && op is FunctionId.JsonValue or FunctionId.JsonQuery && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+        {
+            node = MySqlDocumentPathWriter.RequiredTextWire(node, writer);
+            if (op == FunctionId.JsonValue) node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
+        }
         var pathResult = MySqlDocumentPathWriter.WireType(node.Returning ?? node.ResultType);
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
             op is FunctionId.JsonValue or FunctionId.JsonQuery && MySqlJsonScalarWire.TryWrite(node, writer)) return;

@@ -45,6 +45,12 @@ def sites():
 def write(directory):
     directory.mkdir(exist_ok=True, parents=True)
     program = (CORPUS / "DocumentPathPolicyProgram.cs.txt").read_text()
+    # The ordinary provider fixture registers these two closed Npgsql readers.
+    # Include their real wire results in the typed RETURNING comparison.
+    builder = "new NpgsqlSlimDataSourceBuilder(dsn)"
+    if program.count(builder) != 1:
+        raise ValueError("Expected one PostgreSQL data source builder.")
+    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions()")
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
         raise ValueError("Expected one four-provider dispatch in the physical consumer.")
@@ -119,6 +125,30 @@ def check(directory, profiles):
         if family == "Sqlite" and any(observations["replay", name, case] != observations["native", name, case]
                                     for _, name, case in keys):
             raise ValueError("Changing the SQLite profile changed a typed result.")
+        if family in ("MySql", "MariaDb"):
+            for receiver in ("Value", "Query"):
+                for nullable in ("Required", "Optional"):
+                    for spelling in ("Literal", "Captured"):
+                        name = receiver + "Varchar3" + nullable + spelling
+                        # VALUE removes the string delimiters, QUERY counts both
+                        # when assigning the serialized value to VARCHAR(3).
+                        wanted = "value/abc" if receiver == "Value" else "KORM-MAP-003/Read" if nullable == "Required" else "null"
+                        if name not in active or observations["native", name, "typed"] != wanted:
+                            raise ValueError(f"{family} {name} needs a template and the correct width outcome.")
+        if family == "PostgreSql":
+            # A matching ordinary diagnostic can mask a missing converter in both routes.
+            # Check the installed provider read the selected wire values for every spelling.
+            exact = {"Int8": "value/-7", "UInt8": "value/7", "UInt16": "value/7", "UInt32": "value/7",
+                     "DecimalInteger": "value/7", "OffsetTime": "offset-time/43994123456000/0",
+                     "TimestampTz": "instant/2020-02-03T12:13:14.1234560+00:00"}
+            for base, value in exact.items():
+                for receiver in ("Value", "Query"):
+                    for nullable in ("Required", "Optional"):
+                        for spelling in ("Literal", "Captured"):
+                            method = receiver + base + nullable + spelling
+                            actual = observations["native", method, "typed"]
+                            if method not in active or actual != value:
+                                raise ValueError(f"{method} needs a PostgreSQL template and {value}, got {actual}.")
         kinds = Counter(observations["native", name, "typed"].split("/", 1)[0] for name in expected)
         result[family] = {"sites": len(expected), "withTemplate": len(active), "outsideTemplate": sorted(expected - set(active)),
                           "ordinaryCompiledComparisons": len(observations), "typedInputOutcomes": dict(sorted(kinds.items()))}

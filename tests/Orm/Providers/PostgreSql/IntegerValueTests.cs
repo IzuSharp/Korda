@@ -36,6 +36,22 @@ internal static partial class Program
             Reject("KORM-BIND-005", () => services.ValidateValue(wideType, invalid, new(default, -1, 0, "", wideType.Descriptor)));
 
         var path = Sql.Literal("$.n");
+        await CheckNarrowResult(SqlTypes.Int8, sbyte.MinValue, "-128", "128");
+        await CheckNarrowResult(SqlTypes.UInt8, byte.MaxValue, "255", "-1");
+        await CheckNarrowResult(SqlTypes.UInt16, ushort.MaxValue, "65535", "65536");
+        await CheckNarrowResult(SqlTypes.UInt32, uint.MaxValue, "4294967295", "4294967296");
+
+        async Task CheckNarrowResult<T>(SqlType<T> type, T expected, string accepted, string overflow) where T : struct
+        {
+            var good = Sql.Value(Sql.Json("{\"n\":" + accepted + "}"));
+            var bad = Sql.Value(Sql.Json("{\"n\":" + overflow + "}"));
+            var empty = Sql.Value(Sql.Json("{}"));
+            var fallback = Sql.Value(expected, type);
+            Check(EqualityComparer<T>.Default.Equals(await Sql.Select(Sql.JsonValue(good, path).Returning(type)).SingleAsync(session), expected));
+            Check(EqualityComparer<T>.Default.Equals(await Sql.Select(Sql.JsonQuery(empty, path).Returning(type).DefaultOnEmpty(fallback)).SingleAsync(session), expected));
+            Reject("KORM-TYPE-005", () => Sql.Select(Sql.JsonQuery(bad, path).Returning(type).DefaultOnError(fallback)).Single(session));
+        }
+
         var json = Sql.Value(Sql.Json("""{"n":1.245}"""));
         Check(await Sql.Select(Sql.JsonValue(json, path).Returning(SqlTypes.Decimal)).SingleAsync(session) == 1.245m);
         Check(await Sql.Select(Sql.JsonQuery(json, path).Returning(SqlTypes.Decimal.Precision(6, 2))).SingleAsync(session) == 1.25m);

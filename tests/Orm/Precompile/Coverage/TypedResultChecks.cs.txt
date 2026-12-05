@@ -34,6 +34,7 @@ internal static class Checks
                 byte[] bytes => "bytes/" + Convert.ToHexString(bytes),
                 DateTime timestamp => "date-time/" + timestamp.ToString("O", CultureInfo.InvariantCulture),
                 DateTimeOffset instant => "instant/" + instant.ToString("O", CultureInfo.InvariantCulture),
+                SqlOffsetTime offset => FormattableString.Invariant($"offset-time/{offset.NanosecondsOfDay}/{offset.OffsetSeconds}"),
                 TimeOnly time => "time/" + time.ToString("O", CultureInfo.InvariantCulture),
                 DateOnly date => "date/" + date.ToString("O", CultureInfo.InvariantCulture),
                 IFormattable value => "value/" + value.ToString(null, CultureInfo.InvariantCulture),
