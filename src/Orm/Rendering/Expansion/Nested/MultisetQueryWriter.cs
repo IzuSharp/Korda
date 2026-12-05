@@ -30,7 +30,8 @@ internal static class MultisetQueryWriter
         else
         {
             if (writer.Profile.Family == DatabaseFamily.MariaDb && HasOuterRelation(query))
-                throw Error("KORM-DIALECT-001", "collection.correlated-derived", "This profile cannot correlate the complete derived collection source.");
+                throw ExpansionSelect.Unsupported(writer.Profile, "collection.correlated-derived",
+                    node.Ordered ? "Collect.Query" : "Multiset.Query");
             var additional = items.ToBuilder();
             var derived = ExpansionSelect.Derived(query, names.Take("nested_input"));
             var order = ImmutableArray.CreateBuilder<SortNode>(node.Order.Length);
