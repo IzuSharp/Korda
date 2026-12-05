@@ -4,6 +4,7 @@ internal static class SqliteJsonTemporalItemCases
 {
     internal static void Run(string directory)
     {
+        SqliteJsonConstructedIntervalCases.Run(directory);
         var profile = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite);
         var table = Table.Define(Sql.Name("temporal_items"));
         var document = table.Column("d", Sql.NullableJsonType);
