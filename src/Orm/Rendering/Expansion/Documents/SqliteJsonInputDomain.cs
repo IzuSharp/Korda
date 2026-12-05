@@ -12,8 +12,8 @@ internal static class SqliteJsonInputDomain
         // A run of digits has one lexical role, as does an unescaped string
         // span containing neither a quote nor a backslash. Advance whole blocks
         // through long payloads, retaining byte offsets into the original encoding.
-        // SQLite JSON text, character and byte results retain escaped U+0000.
-        // Their existing wire codecs preserve the data in all database encodings.
+        // The original SQLite paths can read escaped U+0000, including for
+        // checked Boolean, integer and UUID syntax or a character/byte result.
         string nulProbe = preserveEmbeddedNul ? "" : "instr(d,char(92)||'u0000')>0 OR ";
         string nulFailure = preserveEmbeddedNul ? "" : "code='u0000' OR ";
         writer.Write($$"""

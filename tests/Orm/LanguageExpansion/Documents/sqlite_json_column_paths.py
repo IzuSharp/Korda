@@ -108,7 +108,7 @@ def verify_oracle(directory, run):
 
 def verify_typed_inputs(directory, run):
     # Compare the source error order with PostgreSQL and keep the SQLite
-    # text, JSON and binary codecs' established embedded-NUL results.
+    # JSON, string, byte, discrete integer, Boolean and UUID result domains.
     inputs = [
         ('{"n":"7","extra":1e131072}', "22003", "22003"),
         (r'{"n":"7","extra":"\u0000"}', "22P05", "ok"),
@@ -136,8 +136,7 @@ def verify_typed_inputs(directory, run):
                 assert observed == [code for _, code, _ in inputs], (receiver, kind, observed)
                 rendered = (directory / f"sqlite-path-input-{receiver}-{kind}.sql").read_text()
                 db.execute("CREATE TEMP VIEW selected AS " + rendered)
-                for doc, source_code, text_code in inputs:
-                    code = text_code if kind in ("text", "varchar", "binary", "json") else source_code
+                for doc, _, code in inputs:
                     db.execute("DELETE FROM path_rows")
                     db.execute("INSERT INTO path_rows VALUES(?,'$.missing')", (doc,))
                     assert db.execute("SELECT v FROM selected WHERE 0").fetchall() == []
