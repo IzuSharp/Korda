@@ -107,7 +107,7 @@ internal sealed partial class ScalarExpressionPlanner
             foreach (var slot in source.Slots)
             {
                 var value = source.RoutineValues[slot.Ordinal];
-                if (slot.TypeSource == StructuralInputType.RoutineColumnComparison)
+                if (slot.TypeSource is StructuralInputType.RoutineColumnComparison or StructuralInputType.UpdateAssignment)
                 {
                     // The structural reader already proved the immutable relation, physical column and canonical descriptor.
                     FreezeStructuralInputs(source with { Call = value, Method = matcher.Match(value.TargetMethod).Binding!,

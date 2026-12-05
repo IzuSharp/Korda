@@ -695,10 +695,11 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
         if row["ResultRuleId"] == "mutation.returning-model" and "ReceiverOperations" in row:
             source_ops = operations.get(key, set())
             kinds_by_op = {op: (op.split(".")[1] if op.startswith("returning.") else op.split(".")[0]) for op in source_ops}
-            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op}
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": "merge.pg18" if op == "merge.returning" else op}
                     for op, kind in sorted(kinds_by_op.items(), key=lambda pair: pair[1])]
             if (not arms or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or row["AvailabilityId"] is not None or
-                    row["ReceiverOperations"] != arms or any((op, op) not in cells for op in source_ops for cells in profile_cells.values())):
+                    row["ReceiverOperations"] != arms or any((arm["OperationId"], arm["AvailabilityId"]) not in cells
+                                                           for arm in arms for cells in profile_cells.values())):
                 raise ValueError(f"ORMPC026 incorrect RETURNING model receiver or availability {row['DocumentationId']}")
             continue
         if operations.get(key) == fixed_returning_operations or "ReceiverOperations" in row:
