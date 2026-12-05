@@ -41,7 +41,9 @@ internal static class SqliteJsonPathWriter
                 throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
         else if (!dynamicPath)
             throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
-        if (bigInteger && !SqliteJsonIntegerWriter.FitsSqliteInteger(document, steps, dynamicPath))
+        bool storedInteger = bigInteger && (document is LiteralNode or ColumnNode or ParameterNode { ConversionId: null }) &&
+            (dynamicPath || steps.All(step => step.Kind is '.' or '['));
+        if (bigInteger && !storedInteger && !SqliteJsonIntegerWriter.FitsSqliteInteger(document, steps, dynamicPath))
             throw Reject("integer-domain", "The SQLite arbitrary integer codec requires an input proven to fit its signed 64-bit storage.");
         bool decimalStrings = decimalResult is not null && !query && (dynamicPath ||
             !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps));
@@ -123,7 +125,7 @@ internal static class SqliteJsonPathWriter
                 RequireResult(query ? shape : (decimalStrings ? "scalar-" : "numeric-") + shape, decimalResult.Precision.HasValue ?
                     "document.sqlite.json1-bounded-decimal" : "document.sqlite.json1-unbounded-decimal");
             }
-            if (bigInteger) RequireResult("bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
+            if (bigInteger) RequireResult(storedInteger ? "stored-decimal-integer" : "bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
             if (narrowInteger) RequireResult("checked-" + node.ResultType.Id.Value, "document.sqlite.json1-checked-integer");
             if (temporalDocument) RequireResult(query ? "singleton-temporal-path" : "homogeneous-temporal-path", "document.sqlite.json1-typed-temporal");
             if (temporalChoice) RequireResult("typed-temporal-choice", "document.sqlite.json1-typed-temporal");
@@ -188,6 +190,7 @@ internal static class SqliteJsonPathWriter
         else if (temporal is not null) temporal.WriteValue(query, temporalDocument || literalTemporal, writer);
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
+        else if (storedInteger) SqliteJsonStoredInteger.Write(query, writer);
         else if (decimalResult is not null) decimalResult.Write(query, decimalStrings, writer);
         else if (floating)
         {
