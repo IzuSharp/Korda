@@ -13,7 +13,7 @@ internal static class StructuralCase
         if (type is not INamedTypeSymbol { Name: "Field", Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts",
                 TypeArguments: [var carrier] }) return null;
         var scalar = ScalarValueType.Find(carrier);
-        return scalar?.Descriptor.Id.Value is "date" or "time" or "timestamp" or "timestamptz" ? scalar : null;
+        return scalar?.Descriptor.Id.Value is "date" or "time" or "timestamp" or "timestamptz" or "decimal" ? scalar : null;
     }
 
     internal sealed record Pairs((object? First, object? Second)[] Items);

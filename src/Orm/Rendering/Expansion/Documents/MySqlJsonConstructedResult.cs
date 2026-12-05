@@ -11,7 +11,7 @@ internal static class MySqlJsonConstructedResult
         if (node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
-            SqliteJsonFixedInput.Select(document, steps, allowRowColumns: true) is not { } item ||
+            SqliteJsonFixedInput.Select(document, steps, allowRowColumns: true, allowScalarChoices: true) is not { } item ||
             SqlSemanticBuilder.RelationalFieldType(item) is not { } source ||
             Resolve(source, target, query, profile) is not { } result)
             return false;
