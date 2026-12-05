@@ -71,7 +71,10 @@ internal static class SqliteJsonFrozenTemporal
         if (!constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array) return;
         if (mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.Number)
         {
-            if (KnownCalendarNumber(item.GetRawText())) return;
+            var date = SqlJsonNumericDate.Classify(item.GetRawText());
+            if (date.Kind == SqlJsonNumericDateKind.NeedsDateOrder) throw MissingContext(true, "temporal-date-order");
+            if (date.Kind == SqlJsonNumericDateKind.ConversionError ||
+                date.Kind == SqlJsonNumericDateKind.CalendarDate && date.Year is >= 1000 and <= 9999) return;
             throw Unproven(mysql);
         }
         if (mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.String &&
@@ -138,37 +141,29 @@ internal static class SqliteJsonFrozenTemporal
         return nonzero && (long)significant + exponent - fraction is 6 or 8;
     }
 
-    private static bool KnownCalendarNumber(ReadOnlySpan<char> token)
-    {
-        if (token[0] == '-') return false;
-        int marker = token.IndexOfAny('e', 'E');
-        int exp = 0;
-        if (marker >= 0)
-        {
-            if (!int.TryParse(token[(marker + 1)..], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out exp)) return false;
-            token = token[..marker];
-        }
-        int dot = token.IndexOf('.');
-        var whole = dot < 0 ? token : token[..dot];
-        var fraction = dot < 0 ? default : token[(dot + 1)..];
-        int leading = whole.TrimStart('0').Length;
-        long width = leading == 0 ? (long)exp - (fraction.Length - fraction.TrimStart('0').Length) : (long)exp + leading;
-        // Other widths include ordinal dates and dates outside DateOnly's range.
-        return width == 8 || width is >= 1 and <= 6 && exp >= fraction.Length;
-    }
-
     // PostgreSQL can read six digits followed by a three-digit ordinal day as a large year.
     // Applying MySQL's compact calendar conversion would turn a valid date into ON ERROR.
     private static bool UnprovedOrdinalDate(ReadOnlySpan<char> text)
     {
         int dot = text.IndexOf('.');
+        if (PortableOrdinalDate(text)) return false;
         return dot >= 4 && text.Length - dot == 4 && DigitsOnly(text[..dot]) && DigitsOnly(text[(dot + 1)..]) &&
             (dot < 8 || text[0] == '0');
+    }
+
+    private static bool PortableOrdinalDate(ReadOnlySpan<char> text)
+    {
+        if (text.Length != 8 || text[0] is < '1' or > '9' || text[4] != '.' ||
+            !DigitsOnly(text[..4]) || !DigitsOnly(text[5..])) return false;
+        var date = SqlJsonNumericDate.Classify(text);
+        return date.Kind == SqlJsonNumericDateKind.ConversionError ||
+            date.Kind == SqlJsonNumericDateKind.CalendarDate && date.Year <= 9999;
     }
 
     private static bool EnglishOrCompactDate(string text, bool mysql)
     {
         if (text.Equals("epoch", StringComparison.OrdinalIgnoreCase)) return true;
+        if (mysql && PortableOrdinalDate(text)) return true;
         ReadOnlySpan<char> numeric = text;
         if (mysql && !numeric.IsEmpty && numeric[0] is '~' or '!' or '/') numeric = numeric[1..];
         if (numeric.Length is 6 or 8 && DigitsOnly(numeric)) return true;

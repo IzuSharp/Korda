@@ -141,6 +141,7 @@ internal static class JsonFrozenTemporalTests
                     ("Feb 29 2024", leap), ("29 FEBRUARY 2024", leap), ("3 mar 2000", new(2000, 3, 3)),
                     ("February 29 1900", error), ("Apr 31 2024", error), ("epoch", new(1970, 1, 1)),
                     ("20240229", leap), ("700101", new(1970, 1, 1)), ("~20240229", leap),
+                    ("2024.060", leap), ("2023.366", new(2024, 1, 1)), ("2024.000", error),
                     ("2024/2/29", leap), ("2024.2.30", error), ("20240229.0", error)
                 })
                 {
@@ -152,7 +153,8 @@ internal static class JsonFrozenTemporalTests
                 foreach (var (number, expected) in new (string, DateOnly?)[]
                 {
                     ("20240229", leap), ("2.0240229e7", leap), ("0.20240229e8", leap),
-                    ("24022.9e1", leap), ("690101", new(2069, 1, 1)), ("20230229", error),
+                    ("999.366", new(1000, 1, 1)), ("2024060e-3", leap), ("2.024060e3", leap), ("2023.366", new(2024, 1, 1)),
+                    ("2024.367", error), ("-240229", error), ("24022.9e1", leap), ("690101", new(2069, 1, 1)), ("20230229", error),
                     ("20240229.0", error), ("202402290e-1", error), ("2.02402290e7", error)
                 })
                 {
@@ -161,6 +163,15 @@ internal static class JsonFrozenTemporalTests
                     if (plan.Bind(values).Single(session) != expected)
                         throw new InvalidDataException($"The selected JSON number {number} lost its PostgreSQL display scale.");
                 }
+                var dependent = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":0.001}"""));
+                if (captured) dependent = dependent.With(selector, "$.v");
+                try
+                {
+                    plan.Bind(dependent);
+                    throw new InvalidDataException("An ordinal date depending on PostgreSQL date order was accepted.");
+                }
+                catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
+                    ex.Operation == "document.mysql-family.json-path.temporal-date-order") { }
             }
         }
         var fractional = Sql.JsonQuery(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp.Precision(3));
