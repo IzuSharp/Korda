@@ -184,12 +184,12 @@ internal static class SqliteJsonLiteralResultCases
         {
             string receiver = query ? "query" : "value";
             var dates = query ? Sql.JsonQuery(shortDateInput, bound) : Sql.JsonValue(shortDateInput, bound);
-            var stamps = query ? Sql.JsonQuery(shortStampInput, bound) : Sql.JsonValue(shortStampInput, bound);
+            var shortStamps = query ? Sql.JsonQuery(shortStampInput, bound) : Sql.JsonValue(shortStampInput, bound);
             var clocks = query ? Sql.JsonQuery(shortClockInput, bound) : Sql.JsonValue(shortClockInput, bound);
             Save("short-order-" + receiver + "-date", dates.Returning(SqlTypes.NullableDate).NullOnError(), "bound");
-            Save("short-order-" + receiver + "-time", stamps.Returning(SqlTypes.NullableTime.Precision(3)).NullOnError(), "bound");
+            Save("short-order-" + receiver + "-time", shortStamps.Returning(SqlTypes.NullableTime.Precision(3)).NullOnError(), "bound");
             Save("short-order-" + receiver + "-clock", clocks.Returning(SqlTypes.NullableTime.Precision(3)).NullOnError(), "bound");
-            Save("short-order-" + receiver + "-timestamp", stamps.Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError(), "bound");
+            Save("short-order-" + receiver + "-timestamp", shortStamps.Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError(), "bound");
             var changingOrder = Sql.Literal(Sql.Json("""{"v":"01/01/02"}"""));
             var selected = query ? Sql.JsonQuery(changingOrder, Sql.Literal("$.v")) : Sql.JsonValue(changingOrder, Sql.Literal("$.v"));
             Refuse(selected.Returning(SqlTypes.NullableDate).NullOnError(), "temporal-date-order");
