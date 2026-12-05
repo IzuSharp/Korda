@@ -19,6 +19,7 @@ internal static class SqliteJsonTemporalItemCases
         Write("time", SqlTypes.NullableTime.Precision(3));
         Write("stamp", SqlTypes.NullableTimestamp.Precision(3));
         Write("utc", SqlTypes.NullableTimestampTz.Precision(3));
+        Write("interval", SqlTypes.NullableDayToSecond);
 
         void Write<T>(string label, SqlType<T> target)
         {
@@ -51,8 +52,9 @@ internal static class SqliteJsonTemporalItemCases
             var error = Watch("temporal_error", table.Column("r", target));
             foreach (var (name, path) in new[] { ("size", "$.size()"), ("integer", "$.v.integer()"),
                 ("filtered", "$.v[*].integer()?(@ > 0)"), ("strict", "strict $.v.integer()"),
-                ("index", "strict $.v[0].integer()?(@ > 0)") })
+                ("index", "strict $.v[0].integer()?(@ > 0)"), ("bigint", "$.v.bigint()") })
             {
+                if (name == "bigint" && label != "interval") continue;
                 var value = Sql.JsonValue(stored, Sql.Literal(path)).Returning(target);
                 var query = Sql.JsonQuery(stored, Sql.Literal(path)).Returning(target);
                 foreach (var (kind, projection) in new[] { ("value", value), ("plain", query), ("without", query.WithoutWrapper()),
