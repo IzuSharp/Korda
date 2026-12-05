@@ -22150,6 +22150,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.constructed-temporal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.constructed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.fixed-path.binary-float",
       "State": "Emulated",
       "ValidatorIds": [
@@ -22444,6 +22457,32 @@
         "document.json-options"
       ],
       "LoweringRuleId": "document.json-table-path.varchar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-value.checked-path.number",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.selected-number",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-value.checked-path.temporal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.selected-temporal",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],

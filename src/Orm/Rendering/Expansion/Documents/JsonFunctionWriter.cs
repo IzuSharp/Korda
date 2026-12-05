@@ -78,6 +78,8 @@ internal static class JsonFunctionWriter
         var pathResult = MySqlDocumentPathWriter.WireType(node.Returning ?? node.ResultType);
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
             op is FunctionId.JsonValue or FunctionId.JsonQuery && MySqlJsonScalarWire.TryWrite(node, writer)) return;
+        if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+            MySqlJsonQueryTemporal.TryWrite(node, writer)) return;
         if (options && mysql && op == FunctionId.JsonValue &&
             pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor &&
             !JsonConstructorResult.Binary(pathResult) && !MySqlJsonBoolean.Accepts(pathResult) && !MySqlJsonUuid.Accepts(pathResult) && MySqlJsonCharacter.Width(node) is null)

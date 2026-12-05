@@ -13,7 +13,7 @@ internal static class MariaJsonTemporalWriter
     private const string DateTime = "(?:" + Date + "(?:" + Separator + Clock + ")?|[0-9]{12}(?:[0-9]{2})?(?:[.][0-9]+)?)";
 
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, string store, ISqlWriter writer,
-        MySqlJsonMemberChain? chain = null)
+        MySqlJsonSelection? chain = null)
     {
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, UnsupportedDefault);
         string alias = prefix + "j";

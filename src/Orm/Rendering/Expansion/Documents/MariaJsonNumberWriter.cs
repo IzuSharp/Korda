@@ -3,7 +3,7 @@ namespace Korda.Orm;
 internal static class MariaJsonNumberWriter
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string sqlPath,
-        JsonNumberTarget target, ISqlWriter writer, MySqlJsonMemberChain? chain = null)
+        JsonNumberTarget target, ISqlWriter writer, MySqlJsonSelection? chain = null)
     {
         // The enclosing SELECT has already bound each outer column. Keep the three private
         // JSON_TABLE aliases disjoint even when an outer table uses one of the same names.

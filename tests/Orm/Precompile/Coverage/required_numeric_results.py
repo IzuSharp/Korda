@@ -40,14 +40,16 @@ def sources():
         query = "true" if receiver == "Query" else "false"
         checks.append(f'        Check<{clr}>("{method}", {query}, "{raw}",{expected},"{overflow}",{empty},{error},'
                       f"NumberQueries.{method},NumberOff.{method});")
-    for name, clr, raw, expected, _, empty, error in CASES:
-        descriptor = "SqlTypes." + name + (".Precision(7,2)" if name == "Decimal" else "")
-        method = "Changing" + name
-        methods.append(f"    internal static {clr} {method}(OrmSession s, Func<JsonText?> doc, Func<string> selector, Func<{clr}> empty, Func<{clr}> error) => "
-                       f"Sql.Select(Sql.JsonQuery(Sql.Value(doc()),Sql.Value(selector(),SqlTypes.Text)).Returning({descriptor})"
-                       f".DefaultOnEmpty(Sql.Value(empty(),{descriptor})).DefaultOnError(Sql.Value(error(),{descriptor}))).Single(s);")
-        checks.append(f'        Changing<{clr}>(session, family, "{name}", "{raw}", {expected}, ({clr})1, {empty}, {error}, '
-                      f"NumberQueries.{method}, NumberOff.{method});")
+    for receiver in ("Value", "Query"):
+        for name, clr, raw, expected, _, empty, error in CASES:
+            descriptor = "SqlTypes." + name + (".Precision(7,2)" if name == "Decimal" else "")
+            method = "Changing" + receiver + name
+            query = "true" if receiver == "Query" else "false"
+            methods.append(f"    internal static {clr} {method}(OrmSession s, Func<JsonText?> doc, Func<string> selector, Func<{clr}> empty, Func<{clr}> error) => "
+                           f"Sql.Select(Sql.Json{receiver}(Sql.Value(doc()),Sql.Value(selector(),SqlTypes.Text)).Returning({descriptor})"
+                           f".DefaultOnEmpty(Sql.Value(empty(),{descriptor})).DefaultOnError(Sql.Value(error(),{descriptor}))).Single(s);")
+            checks.append(f'        Changing<{clr}>(session, family, "{receiver}{name}", {query}, "{raw}", {expected}, ({clr})1, {empty}, {error}, '
+                          f"NumberQueries.{method}, NumberOff.{method});")
     for name, policy in (("NumberQueries", "Require"), ("NumberOff", "Off")):
         yield name + ".cs", ('using Korda.Orm; using Korda.Orm.Execution;\n'
                              f'[SqlPrecompile(SqlPrecompilePolicy.{policy},Reason="Verify exact checked numeric results.")]\n'
@@ -77,7 +79,7 @@ def check(directory, profiles):
             raise ValueError(f"Unexpected source or manifest checksum for {name}.")
     candidates = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "NumberQueries.cs"]
     controls = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "NumberOff.cs"]
-    if len(candidates) != len(tuple(calls())) + len(CASES) or len(controls) != len(candidates) or any(
+    if len(candidates) != len(tuple(calls())) + 2 * len(CASES) or len(controls) != len(candidates) or any(
             site["classification"] != "RuntimeExplicit" or site["templates"] for site in controls):
         raise ValueError("Missing required numeric sites or rewritten ordinary controls.")
     for family in ("MySql", "MariaDb"):
@@ -99,11 +101,12 @@ def check(directory, profiles):
                 expected[("checked-number", family, name, sample, outcome, "DER")] = 2
             for effect, trace in (("D", "D"), ("E", "DE"), ("R", "DER")):
                 expected[("checked-number-throw", family, name, effect, trace)] = 2
-        for name, *_ in CASES:
-            for label in ("member", "quoted-index", "missing", "multiple", "size", "type", "sql-null", "invalid-path"):
-                expected[("checked-changing-number", family, name, label, "DPER")] = 2
-            for effect, trace in (("D", "D"), ("P", "DP"), ("E", "DPE"), ("R", "DPER")):
-                expected[("checked-changing-throw", family, name, effect, trace)] = 2
+        for receiver in ("Value", "Query"):
+            for name, *_ in CASES:
+                for label in ("member", "quoted-index", "missing", "multiple", "size", "type", "quoted-one", "json-null", "sql-null", "invalid-path"):
+                    expected[("checked-changing-number", family, receiver + name, label, "DPER")] = 2
+                for effect, trace in (("D", "D"), ("P", "DP"), ("E", "DPE"), ("R", "DPER")):
+                    expected[("checked-changing-throw", family, receiver + name, effect, trace)] = 2
         for label, trace in (("unused-empty-scale", "DE"), ("unused-error-width", "DER"),
                              ("selected-empty-width", "DE"), ("selected-error-scale", "DER")):
             expected[("checked-decimal-facet", family, label, trace)] = 2

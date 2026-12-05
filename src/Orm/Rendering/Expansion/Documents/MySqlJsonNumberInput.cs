@@ -7,7 +7,7 @@ internal static class MySqlJsonNumberInput
     // Preserve source digits for raw numbers. JSON strings keep MySQL's own
     // coercion rules (an integer target can distinguish "1.5" from 1.5).
     internal static void Write(SqlNode document, string path, string literal, JsonNumberTarget target,
-        MySqlJsonMemberChain? chain, ISqlWriter writer)
+        MySqlJsonSelection? chain, ISqlWriter writer)
     {
         bool floating = target.Store == "DOUBLE";
         string selected = floating ? "j.t" : "CAST(k.n AS CHAR)";

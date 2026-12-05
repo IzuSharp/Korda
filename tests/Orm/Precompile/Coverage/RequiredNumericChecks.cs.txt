@@ -78,12 +78,12 @@ internal static class RequiredChecks
         }
     }
 
-    private static void Changing<T>(OrmSession session, DatabaseFamily family, string name, string token,
+    private static void Changing<T>(OrmSession session, DatabaseFamily family, string name, bool query, string token,
         T found, T one, T empty, T error,
         params Func<OrmSession, Func<JsonText?>, Func<string>, Func<T>, Func<T>, T>[] methods)
         where T : struct, IEquatable<T>
     {
-        var document = JsonText.Parse("{\"n\":" + token + ",\"a.b\":[" + token + "],\"pair\":[1,2]}");
+        var document = JsonText.Parse("{\"n\":" + token + ",\"a.b\":[" + token + "],\"pair\":[1,2],\"quoted\":\"1\",\"nil\":null}");
         foreach (var method in methods)
         {
             string selector = "", effects = "";
@@ -98,6 +98,7 @@ internal static class RequiredChecks
                 ("member", "$.n", found), ("quoted-index", "$.\"a.b\"[last]", found),
                 ("missing", "$.absent", empty), ("multiple", "$.pair[*]", error),
                 ("size", "$.n.size()", one), ("type", "$.n.type()", error),
+                ("quoted-one", "$.quoted", query ? error : one), ("json-null", "$.nil", query ? error : null),
                 ("sql-null", "$.n", null), ("invalid-path", "$.n.unknown()", null)
             })
             {
@@ -110,7 +111,7 @@ internal static class RequiredChecks
                     if (expected is not { } value || !result.Equals(value))
                         throw new InvalidDataException($"{name}/{label} returned {result}.");
                 }
-                catch (KordaOrmException ex) when (label == "sql-null" && ex.Code == "KORM-MAP-003" && ex.Operation == "Read") { }
+                catch (KordaOrmException ex) when ((label == "sql-null" || label == "json-null" && !query) && ex.Code == "KORM-MAP-003" && ex.Operation == "Read") { }
                 catch (KordaOrmException ex) when (label == "invalid-path" && ex.Code == "KORM-DIALECT-001" &&
                     ex.Operation == "document.json-table-path.path-parameter") { }
                 if (effects != "DPER") throw new InvalidDataException($"{name}/{label} evaluated {effects}.");
