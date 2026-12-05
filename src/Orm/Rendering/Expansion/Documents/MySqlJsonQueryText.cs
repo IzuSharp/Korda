@@ -77,21 +77,26 @@ internal static class MySqlJsonQueryText
             "qfold0 AS (SELECT f.scope_id,ROW_NUMBER() OVER(PARTITION BY f.scope_id ORDER BY " +
             (mysql ? "CAST(f.ord AS BINARY(404))" : MySqlBoundIndexRange.OrderBy("query_parts", false, "b.scope_id=f.scope_id AND ")) + ")-1 AS pos," +
             "f.part AS raw,f.flag,CHAR_LENGTH(f.part) AS chars,OCTET_LENGTH(f.part) AS bytes,f.part IS NULL AS bad FROM query_parts f)");
-        // Every JSON punctuation or payload token contributes at least one
-        // character. Once a group spans the declared width, any further group
-        // proves overflow. Pairwise concatenation is independent of group_concat_max_len.
-        // A transferable result fits in a 1 GiB MySQL/MariaDB packet.
-        int levels = width is int max ? max == 1 ? 0 : System.Numerics.BitOperations.Log2((uint)(max - 1)) + 1 : 30;
+        // Eight adjacent pieces become one ordered group per level. At one
+        // character per piece, ten levels cover every result in a 1 GiB packet.
+        // The SQL stays small enough to prepare without relying on GROUP_CONCAT.
+        int bits = width is int max ? System.Numerics.BitOperations.Log2((uint)(max - 1)) + 1 : 30;
+        int levels = width == 1 ? 0 : (bits + 2) / 3;
+        string charColumn = width is null ? "" : "chars,";
+        string charSum = width is null ? "" : "SUM(chars),";
         string fits = limit is null ? "" : " AND SUM(chars)<=" + limit;
         for (int level = 1; level <= levels; level++)
         {
             string previous = (level - 1).ToString(CultureInfo.InvariantCulture);
             string next = level.ToString(CultureInfo.InvariantCulture);
-            writer.Write(",qfold" + next + " AS (SELECT scope_id,pos DIV 2 AS pos,CASE WHEN COUNT(raw)=COUNT(*)" + fits + " AND SUM(bytes)<=@@max_allowed_packet THEN CONCAT_WS('',MAX(CASE WHEN MOD(pos,2)=0 THEN raw END)," +
-                "MAX(CASE WHEN MOD(pos,2)=1 THEN raw END)) END AS raw,MIN(flag) AS flag,SUM(chars) AS chars,SUM(bytes) AS bytes," +
-                "MAX(bad) AS bad FROM qfold" + previous + " GROUP BY scope_id,pos DIV 2)");
+            writer.Write(",qfold" + next + "(scope_id,pos,raw,flag," + charColumn + "bytes,bad) AS (SELECT scope_id,pos DIV 8," +
+                "IF(COUNT(raw)=COUNT(*)" + fits + " AND SUM(bytes)<=@@max_allowed_packet,CONCAT_WS(''");
+            for (int position = 0; position < 8; position++)
+                writer.Write(",MAX(IF(pos%8=" + position.ToString(CultureInfo.InvariantCulture) + ",raw,NULL))");
+            writer.Write("),NULL),MIN(flag)," + charSum + "SUM(bytes),MAX(bad) FROM qfold" + previous + " GROUP BY scope_id,pos DIV 8)");
         }
-        writer.Write(",totals AS (SELECT scope_id,MIN(flag) AS flag,MAX(bad) AS bad,SUM(chars) AS chars,SUM(bytes) AS bytes,MAX(raw) AS raw " +
+        string totalChars = width is null ? "" : "SUM(chars) AS chars,";
+        writer.Write(",totals AS (SELECT scope_id,MIN(flag) AS flag,MAX(bad) AS bad," + totalChars + "SUM(bytes) AS bytes,MAX(raw) AS raw " +
             "FROM qfold" + levels.ToString(CultureInfo.InvariantCulture) + " GROUP BY scope_id)");
     }
 
