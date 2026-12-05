@@ -5,6 +5,7 @@ internal static class JsonRequiredNumberTests
 {
     internal static async Task Run(OrmSession session)
     {
+        await CheckNullDocuments(session);
         var path = Sql.Literal("$[0]");
         foreach (decimal exact in new[] { decimal.MaxValue, decimal.MinValue, 0.0000000000000000000000000001m, -1.25m })
         {
@@ -58,5 +59,31 @@ internal static class JsonRequiredNumberTests
                 !(await WithDefaults(Number(input))).Equals(expected))
                 throw new Exception($"Required {type.Descriptor.Id} changed the value or its selected fallback.");
         }
+    }
+
+    private static async Task CheckNullDocuments(OrmSession session)
+    {
+        var failures = new List<string>();
+        foreach (bool captured in new[] { false, true })
+        {
+            var path = captured ? Sql.Value("$.n", SqlTypes.Text) : Sql.Literal("$.n", SqlTypes.Text);
+            foreach (var (input, valueResult, queryResult) in new (string?, int?, int?)[]
+            {
+                (null, null, null), ("{}", 11, 11), ("{\"n\":null}", null, 13), ("{\"n\":17}", 17, 17)
+            })
+            {
+                var document = Sql.Value(input is null ? (JsonText?)null : JsonText.Parse(input), Sql.GetDataType<JsonText?>());
+                var onEmpty = Sql.Value<int?>(11);
+                var onError = Sql.Value<int?>(13);
+                var value = Sql.JsonValue(document, path).Returning(SqlTypes.NullableInt32).DefaultOnEmpty(onEmpty).DefaultOnError(onError);
+                var query = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableInt32).DefaultOnEmpty(onEmpty).DefaultOnError(onError);
+                var actualValue = await Sql.Select(value).SingleAsync(session);
+                var actualQuery = await Sql.Select(query).SingleAsync(session);
+                if (actualValue != valueResult || actualQuery != queryResult)
+                    failures.Add($"captured={captured}, document={input ?? "SQL NULL"}, VALUE={actualValue}, QUERY={actualQuery}");
+            }
+        }
+        if (failures.Count != 0)
+            throw new InvalidOperationException(string.Join(Environment.NewLine, failures));
     }
 }
