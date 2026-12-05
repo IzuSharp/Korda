@@ -185,7 +185,7 @@ def verify_published(app, env):
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
     for filename, classification in (("NestedApiQueries.cs", "Compiled"), ("OrdinaryNestedApi.cs", "RuntimeExplicit")):
         nested = [s for s in manifest["sites"] if s["source"]["logicalPath"] == filename]
-        assert len(nested) == 4 and all(s["classification"] == classification and
+        assert len(nested) == 5 and all(s["classification"] == classification and
             len(s["templates"]) == (1 if classification == "Compiled" else 0) for s in nested)
     verified_sources = {
         "NestedApiQueries.cs",

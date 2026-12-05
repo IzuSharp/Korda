@@ -22,7 +22,7 @@ internal static class NestedQueryProof
         if (argument.Value.ConstantValue is { HasValue: true, Value: null }) return true;
         if (argument.Value is not IObjectCreationOperation { Initializer: null, Constructor.ContainingType:
             { Name: nameof(NestedOptions), ContainingAssembly.Name: "Korda.Orm.Nested" } } creation ||
-            creation.Arguments.Length != 3 || creation.Arguments.Any(a => a.Value.ConstantValue.Value is not int)) return false;
+            creation.Arguments.Length != 3 || creation.Arguments.Any(a => a.Value.ConstantValue is not { HasValue: true, Value: int })) return false;
         var values = creation.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => (int)a.Value.ConstantValue.Value!).ToArray();
         try { budget = new(values[0], values[1], values[2]); }
         catch (ArgumentOutOfRangeException) { diagnostic = "ORMPC008"; return false; }

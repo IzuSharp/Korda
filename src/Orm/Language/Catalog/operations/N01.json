@@ -9290,6 +9290,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.NestedRow`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Nested",
+          "MethodName": "Optional",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "presenceKey",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<Korda.Orm.NestedRow`1<!!0>>"
         }
       ],
       "Fixtures": [

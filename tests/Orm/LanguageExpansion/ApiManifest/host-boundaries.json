@@ -926,5 +926,1176 @@
       "ReturnType": "Korda.Orm.CapturedParameter`1<!!1>"
     },
     "Reason": "Generated replay extracts an already frozen record-field parameter with its original descriptor and snapshot."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedDynamicRecords",
+      "MethodName": "Validate",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "shape",
+          "Type": "Korda.Orm.NestedShapeDescriptor",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "profile",
+          "Type": "Korda.Orm.SqlProfile",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Void"
+    },
+    "Reason": "Validates or decodes physical nested cells into an owned runtime DynamicRecord."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedDynamicRecords",
+      "MethodName": "Read",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "reader",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "context",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.DynamicRecord"
+    },
+    "Reason": "Validates or decodes physical nested cells into an owned runtime DynamicRecord."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Boolean",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Boolean"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Text",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.String"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Int64",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Int64"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Int32",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversion",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": true
+        }
+      ],
+      "ReturnType": "System.Int32"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Int32",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversion",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "member",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Int32"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Int16",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversion",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": true
+        }
+      ],
+      "ReturnType": "System.Int16"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Int16",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversion",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "member",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Int16"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Double",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversion",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": true
+        }
+      ],
+      "ReturnType": "System.Double"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Double",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversion",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "member",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Double"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Single",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Single"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Decimal",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "facets",
+          "Type": "Korda.Orm.TypeFacets",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversion",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": true
+        }
+      ],
+      "ReturnType": "System.Decimal"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Decimal",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "facets",
+          "Type": "Korda.Orm.TypeFacets",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversion",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "member",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Decimal"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Uuid",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Guid"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Binary",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Byte[]"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Date",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.DateOnly"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Time",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "precision",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.TimeOnly"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Timestamp",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "precision",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.DateTime"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Instant",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "precision",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.DateTimeOffset"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Json",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "nullable",
+          "Type": "System.Boolean",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Nullable`1<Korda.Orm.JsonText>"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Jsonb",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "r",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "c",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "nullable",
+          "Type": "System.Boolean",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Nullable`1<Korda.Orm.JsonbText>"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonCells",
+      "MethodName": "Presence",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.Nullable`1<System.Int64>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "path",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Boolean"
+    },
+    "Reason": "Reads and checks a physical nested payload cell during result mapping."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedElementReader`1",
+      "MethodName": "Invoke",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "reader",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "context",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "!0"
+    },
+    "Reason": "Invokes the generated runtime reader delegate for an encoded nested element."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedElementReader`1",
+      "MethodName": "BeginInvoke",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "reader",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "context",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "callback",
+          "Type": "System.AsyncCallback",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "object",
+          "Type": "System.Object",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.IAsyncResult"
+    },
+    "Reason": "Invokes the generated runtime reader delegate for an encoded nested element."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedElementReader`1",
+      "MethodName": "EndInvoke",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "reader",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "result",
+          "Type": "System.IAsyncResult",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "!0"
+    },
+    "Reason": "Invokes the generated runtime reader delegate for an encoded nested element."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "get_Payload",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.ReadOnlyMemory`1<System.Byte>"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "set_Payload",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.ReadOnlyMemory`1<System.Byte>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Void"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "get_Shape",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.NestedShapeDescriptor"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "set_Shape",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "Korda.Orm.NestedShapeDescriptor",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Void"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "get_Path",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.String"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "set_Path",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Void"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "get_RemainingDepth",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.Int32"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "set_RemainingDepth",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Void"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "Child",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "shape",
+          "Type": "Korda.Orm.NestedShapeDescriptor",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "member",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.NestedReadContext"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "<Clone>$",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.NestedReadContext"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedReadContext",
+      "MethodName": "Deconstruct",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "Payload",
+          "Type": "System.ReadOnlyMemory`1<System.Byte>",
+          "RefKind": "out",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "Shape",
+          "Type": "Korda.Orm.NestedShapeDescriptor",
+          "RefKind": "out",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "Path",
+          "Type": "System.String",
+          "RefKind": "out",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "RemainingDepth",
+          "Type": "System.Int32",
+          "RefKind": "out",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Void"
+    },
+    "Reason": "Carries the runtime payload, shape, result path and remaining decoder depth."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonDecoder",
+      "MethodName": "ReadCollection",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "utf8",
+          "Type": "System.ReadOnlyMemory`1<System.Byte>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "context",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "readElement",
+          "Type": "Korda.Orm.NestedElementReader`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<!!0>"
+    },
+    "Reason": "Decodes an owned collection value from the provider result."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedJsonDecoder",
+      "MethodName": "ReadCollectionValue",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "reader",
+          "Type": "System.Text.Json.Utf8JsonReader",
+          "RefKind": "ref",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "context",
+          "Type": "Korda.Orm.NestedReadContext",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "readElement",
+          "Type": "Korda.Orm.NestedElementReader`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<!!0>"
+    },
+    "Reason": "Decodes an owned collection value from the provider result."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedOptions",
+      "MethodName": "get_MaxBytes",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.Int32"
+    },
+    "Reason": "Exposes a structural limit already supplied to the nested collection constructor."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedOptions",
+      "MethodName": "get_MaxItems",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.Int32"
+    },
+    "Reason": "Exposes a structural limit already supplied to the nested collection constructor."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedOptions",
+      "MethodName": "get_MaxDepth",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.Int32"
+    },
+    "Reason": "Exposes a structural limit already supplied to the nested collection constructor."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedRow`1",
+      "MethodName": "get_HasValue",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.Boolean"
+    },
+    "Reason": "Reads or constructs a materialized optional row after its presence has been determined."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedRow`1",
+      "MethodName": "get_Value",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "!0"
+    },
+    "Reason": "Reads or constructs a materialized optional row after its presence has been determined."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedRow`1",
+      "MethodName": "get_None",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.NestedRow`1<!0>"
+    },
+    "Reason": "Reads or constructs a materialized optional row after its presence has been determined."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.NestedRow`1",
+      "MethodName": "Some",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "!0",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.NestedRow`1<!0>"
+    },
+    "Reason": "Reads or constructs a materialized optional row after its presence has been determined."
   }
 ]

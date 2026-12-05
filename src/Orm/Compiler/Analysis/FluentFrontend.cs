@@ -217,6 +217,12 @@ internal static class FluentFrontend
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
         var orderedDto = OrderedDtoQuery.Mapping(select, scalarTerminal.RowType, model, matcher);
+        if (projection?.OperationId == "select.from" &&
+            ScopedOptionalQuery.Recognize(select, scalarTerminal.RowType, model, matcher) is { } optional)
+        {
+            var closed = optional.Prove(select, matcher, out var problem);
+            return closed is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) : LowerStructural(select, closed, optional.Mapping);
+        }
         var multiset = orderedDto is null ? ScopedMultisetQuery.Recognize(select, scalarTerminal.RowType, model, matcher) : null;
         if (orderedDto is not null || multiset is not null)
         {
@@ -383,13 +389,13 @@ internal static class FluentFrontend
             return new(dto.ProjectBinding, dto.Project, null, null, operands.MoveToImmutable(), []);
         }
 
-        FrontendSite LowerStructural(IOperation source, StructuralQuery? proved = null)
+        FrontendSite LowerStructural(IOperation source, StructuralQuery? proved = null, DtoProjection? nestedMapping = null)
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord && !scalarTerminal.IsTypedRow &&
-                !scalarTerminal.IsArrayRow)
+                !scalarTerminal.IsArrayRow && nestedMapping is null)
                 return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar or dynamic-record result.");
             if (source is IInvocationOperation from)
             {
@@ -409,7 +415,7 @@ internal static class FluentFrontend
             if (!MatchesResult(structural.Statement.DeclaredResult))
                 return Reject(site, source, "ORMPC012", "The positional row requires matching flat members and CLR carriers.");
             return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Statement,
-                structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, source);
+                structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural, DtoProjection = nestedMapping }, source);
         }
 
         bool MatchesResult(ResultShape? shape)

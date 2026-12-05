@@ -82,7 +82,7 @@ internal static class Program
             FiniteConsumer.Verify(session);
             SchemaMemberConsumer.Verify(db, session, DatabaseFamily.Sqlite, limit == 32766);
             TextPatternConsumer.Verify(session, DatabaseFamily.Sqlite, limit == 32766);
-            NestedApiConsumer.Verify(session);
+            NestedApiConsumer.Verify(session, db);
             MixedIntegerProjection.Check(session, limit == 32766);
             MembershipConsumer.Verify(session, limit == 32766, SqliteProfile.Create(limit));
             session.DisposeAsync().GetAwaiter().GetResult();

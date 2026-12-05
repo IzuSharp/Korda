@@ -131,7 +131,7 @@ internal static class DtoProjectionProof
             matcher.Match(project.TargetMethod).Binding?.OperationId != "select.projection-shape" ||
             project.Arguments is not [var input] || nested.Row is not { } row)
             return null;
-        foreach (var argument in field.Arguments.Where(a => a.Parameter?.Ordinal is 1 or 2))
+        foreach (var argument in field.Arguments.Where(a => a.Parameter?.Name is "mappingId" or "budget"))
             if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
             { reason = "ORMPC004"; return null; }
         if (FixedRowComparison.SequenceElements(input.Value) is not { } fields) { reason = "ORMPC004"; return null; }
@@ -160,6 +160,8 @@ internal static class DtoProjectionProof
     internal static bool DeclaredNested(IMethodSymbol method) => method is
         { ContainingAssembly.Name: "Korda.Orm.Nested", ContainingType.Name: nameof(Nested), Name: nameof(Nested.Row) or nameof(Nested.NullOnAllNull),
             Parameters: [{ Type: INamedTypeSymbol { Name: "Projection", Arity: 1 } }] } ||
+        method is { ContainingAssembly.Name: "Korda.Orm.Nested", ContainingType.Name: nameof(Nested), Name: nameof(Nested.Optional),
+            Parameters: [{ Type: INamedTypeSymbol { Name: "Projection", Arity: 1 } }, { Type: INamedTypeSymbol { Name: "Field", Arity: 1 } }] } ||
         method.ContainingType.Name == nameof(Sql) &&
         method.Name is nameof(Sql.RowAsField) or nameof(Sql.MultisetAgg) or nameof(Sql.MultisetAggDistinct) &&
         method.Parameters is [{ Type: INamedTypeSymbol { Name: "Projection", Arity: 1 } }, { Name: "mappingId" }, { Name: "budget" }];

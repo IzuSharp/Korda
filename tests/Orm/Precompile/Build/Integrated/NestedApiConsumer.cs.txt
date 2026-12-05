@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Data.Common;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
@@ -8,10 +9,22 @@ internal sealed record CollectionResult([property: DbNested(ResultMemberKind.Col
 
 internal static class NestedApiConsumer
 {
-    internal static void Verify(OrmSession session)
+    internal static void Verify(OrmSession session, DbConnection connection)
     {
+        using var setup = connection.CreateCommand();
+        void Execute(string sql) { setup.CommandText = sql; setup.ExecuteNonQuery(); }
+        Execute("CREATE TEMPORARY TABLE IF NOT EXISTS nested_api_parents (id INTEGER PRIMARY KEY)");
+        Execute("CREATE TEMPORARY TABLE IF NOT EXISTS nested_api_children (id INTEGER PRIMARY KEY, x INTEGER, y INTEGER)");
+        Execute("DELETE FROM nested_api_parents");
+        Execute("INSERT INTO nested_api_parents VALUES (7)");
         foreach (bool ordinary in new[] { false, true })
         {
+            Execute("DELETE FROM nested_api_children");
+            var noChild = ordinary ? OrdinaryNestedApi.ByKey(session) : NestedApiQueries.ByKey(session);
+            Execute("INSERT INTO nested_api_children VALUES (7,NULL,NULL)");
+            var allNullChild = ordinary ? OrdinaryNestedApi.ByKey(session) : NestedApiQueries.ByKey(session);
+            if (noChild.Item.HasValue || !allNullChild.Item.HasValue || allNullChild.Item.Value is not { Value1: null, Value2: null })
+                throw new InvalidDataException("A joined row with two NULL cells must remain present only when its key exists.");
             List<int> trace = [];
             int Read(int value) { trace.Add(value); return value; }
             var required = ordinary ? OrdinaryNestedApi.Required(() => Read(21), () => Read(34), session)

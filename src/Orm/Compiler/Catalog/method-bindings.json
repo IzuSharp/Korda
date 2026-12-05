@@ -564015,6 +564015,45 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Nested.NullOnAllNull",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Nested.Optional``2(Korda.Orm.Projection{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Nested",
+      "MethodName": "Optional",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.NestedRow`1<!!0>>",
+      "OperationId": "nested.optional-row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Nested.Optional",
+      "ResultRuleId": "nested.optional-row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Nested.Optional",
+      "AvailabilityId": "default"
     }
   ]
 }

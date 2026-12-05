@@ -243,6 +243,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod) ||
             id == "metadata.a01.row.field" && (RowMappingProof.Positional(call.TargetMethod) || RowMappingProof.RuntimeDegree(call.TargetMethod)))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+        if (binding.ReplayRecipeId == "Korda.Orm.Nested.Optional")
+            return Reject(call, "ORMPC004", "A keyed optional row requires a proved FROM relation.");
         if (id is "nested.row" or "nested.optional-row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" && DtoProjectionProof.DeclaredNested(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && FixedRowComparison.PositionalAggregate(call.TargetMethod))

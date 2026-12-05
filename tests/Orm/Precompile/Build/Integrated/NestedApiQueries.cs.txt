@@ -11,6 +11,16 @@ internal static class NestedApiQueries
         Sql.Select(Sql.Project<OptionalResult>(Nested.NullOnAllNull(Sql.Project<Row<int?,int?>>(
             Sql.Value(number), Sql.Value((int?)null))).As("Item"))).Single(session);
 
+    internal static OptionalResult ByKey(OrmSession session)
+    {
+        var parents = Table.Define(Sql.Name("nested_api_parents"));
+        var children = Table.Define(Sql.Name("nested_api_children"), [new(["id"], true, true)]);
+        return Sql.Select(Sql.Project<OptionalResult>(Nested.Optional(Sql.Project<Row<int?,int?>>(
+            children.Column("x", SqlTypes.NullableInt32), children.Column("y", SqlTypes.NullableInt32)),
+            children.Column("id", SqlTypes.Int32)).As("Item"))).From(parents.LeftJoin(children).On(
+                parents.Column("id", SqlTypes.Int32).Eq(children.Column("id", SqlTypes.Int32)))).Single(session);
+    }
+
     internal static CollectionResult Ordered(int number, OrmSession session) =>
         Sql.Select(Sql.Project<CollectionResult>(Nested.Collect(
             options: new NestedOptions(maxDepth: 4, maxItems: 3, maxBytes: 128),

@@ -13,6 +13,7 @@ internal static class NestedProjectionCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyDeclared(basis, profiles);
+        VerifyPresence(basis, profiles);
         var source = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; using System.Collections.Immutable;\n");
         var queries = new List<(string Expression, int Degree)>();
         for (int degree = 1; degree <= 22; degree++)
@@ -157,6 +158,49 @@ internal static class NestedProjectionCases
         }
         finally { context.Unload(); }
     }
+    private static void VerifyPresence(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string source = """
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            public sealed record Envelope([property: DbNested(ResultMemberKind.OptionalRow)] NestedRow<Row<int?>> Child);
+            public sealed record Bag([property: DbNested(ResultMemberKind.Collection)] System.Collections.Immutable.ImmutableArray<int> Items);
+            public class Probes
+            {
+                public Envelope Read(OrmSession session)
+                {
+                    var child = Table.Define(Sql.Name("optional_rows"), [new(["id"], true, true)]);
+                    return Sql.Select(Sql.Project<Envelope>(Nested.Optional(Sql.Project<Row<int?>>(
+                        child.Column("number", SqlTypes.NullableInt32)), child.Column("id", SqlTypes.Int32)).As("Child")))
+                        .From(child).Single(session);
+                }
+                public Envelope Unproved(OrmSession session)
+                {
+                    var child = Table.Define(Sql.Name("optional_rows"));
+                    return Sql.Select(Sql.Project<Envelope>(Nested.Optional(Sql.Project<Row<int?>>(
+                        child.Column("number", SqlTypes.NullableInt32)), child.Column("id", SqlTypes.Int32)).As("Child")))
+                        .From(child).Single(session);
+                }
+                public Bag DynamicBudget(int max, OrmSession session) => Sql.Select(Sql.Project<Bag>(
+                    Nested.Multiset(Sql.Select(Sql.One()), new NestedOptions(maxItems: max)).As("Items"))).Single(session);
+                public Bag InvalidBudget(OrmSession session) => Sql.Select(Sql.Project<Bag>(
+                    Nested.Multiset(Sql.Select(Sql.One()), new NestedOptions(maxBytes: 1)).As("Items"))).Single(session);
+            }
+            """;
+        var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: "KeyedPresence.cs");
+        var compilation = basis.AddSyntaxTrees(tree);
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+        if (sites.Length != 4 || sites[0].Plan?.Variants.Single().Templates.Count != profiles.Length ||
+            sites[0].Plan!.Variants.Single().Templates.Values.Any(t => t.Result?.Members.Single().Nested?.Presence != NestedPresencePolicy.Key) ||
+            sites.Skip(1).Any(site => site.Plan is not null) ||
+            !sites.Skip(1).Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008"]))
+            throw new InvalidOperationException("The nested presence key changed its plan or refusal: " +
+                string.Join(", ", sites.Select(s => s.Diagnostic?.ToString() ?? "compiled")));
+    }
+
     private static void VerifyDeclared(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         const string code = """
