@@ -1,0 +1,121 @@
+using System.Data.Common;
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.MySql;
+using Korda.Orm.PostgreSql;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+using MySqlConnector;
+using Npgsql;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+var family = Enum.Parse<DatabaseFamily>(args.Single());
+string dsn = Environment.GetEnvironmentVariable("KORDA_TASK06_DSN") ?? throw new ArgumentException("Missing connection string.");
+using var postgres = family == DatabaseFamily.PostgreSql ? new NpgsqlSlimDataSourceBuilder(dsn).Build() : null;
+DbConnection Open()
+{
+    DbConnection c = family switch
+    {
+        DatabaseFamily.PostgreSql => postgres!.CreateConnection(),
+        DatabaseFamily.Sqlite => new SqliteConnection(dsn),
+        DatabaseFamily.MySql or DatabaseFamily.MariaDb => new MySqlConnection(dsn),
+        _ => throw new ArgumentOutOfRangeException()
+    };
+    c.Open();
+    return c;
+}
+using var owner = Open();
+using var observer = Open();
+var profile = family switch
+{
+    DatabaseFamily.PostgreSql => PostgreSqlProfile.Create(),
+    DatabaseFamily.Sqlite => SqliteProfile.Create(),
+    DatabaseFamily.MySql => MySqlProfile.Create(0),
+    DatabaseFamily.MariaDb => MariaDbProfile.Create(0),
+    _ => throw new ArgumentOutOfRangeException()
+};
+ProviderServices services = family switch
+{
+    DatabaseFamily.PostgreSql => new PostgreSqlServices(profile, PostgreSqlServices.DefaultCodecs),
+    DatabaseFamily.Sqlite => new SqliteServices(profile, SqliteServices.DefaultCodecs),
+    _ => new MySqlServices(profile, MySqlServices.DefaultCodecs(family))
+};
+
+void ExecuteOwner(string sql)
+{
+    using var cmd = owner.CreateCommand();
+    cmd.CommandText = sql;
+    cmd.ExecuteNonQuery();
+}
+async Task Check(string mode, string name, Func<OrmSession,List<int>> query, bool held, bool shared = false)
+{
+    using var transaction = observer.BeginTransaction();
+    await using var session = OrmSession.Borrow(observer, profile, services, transaction);
+    string expected = (family, name, held) switch
+    {
+        (DatabaseFamily.Sqlite, _, _) => "lock.sqlite",
+        (DatabaseFamily.PostgreSql or DatabaseFamily.MySql, "Bounded", _) => "lock.wait.multiple-statements",
+        (DatabaseFamily.MariaDb, "NamedShare", _) => "lock.of",
+        (_, "NamedShare", true) when shared => "41",
+        (_, _, false) => "41",
+        (_, "Replaced" or "ReplacedBounded", true) => "empty",
+        (DatabaseFamily.PostgreSql, _, true) => "55P03",
+        (DatabaseFamily.MySql, _, true) => "3572",
+        (DatabaseFamily.MariaDb, _, true) => "1205",
+        _ => throw new ArgumentOutOfRangeException()
+    };
+    string observed;
+    try
+    {
+        observed = query(session) switch { [] => "empty", [41] => "41", var rows => throw new InvalidDataException(string.Join(",", rows)) };
+    }
+    catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001") { observed = e.Operation; }
+    catch (PostgresException e) { observed = e.SqlState; }
+    catch (MySqlException e) { observed = e.Number.ToString(System.Globalization.CultureInfo.InvariantCulture); }
+    if (observed != expected) throw new InvalidDataException($"{family}/{mode}/{name}/held={held}: {observed} != {expected}");
+    string state = shared ? "shared" : held ? "held" : "released";
+    Console.WriteLine($"lock-wait\t{mode}\t{name}\t{state}\t{observed}");
+}
+async Task Run(bool held)
+{
+    await Check("ordinary", "Explicit", Ordinary.Explicit, held);
+    await Check("auto", "Explicit", LockWaitSetters.Explicit, held);
+    await Check("ordinary", "Immediate", Ordinary.Immediate, held);
+    await Check("auto", "Immediate", LockWaitSetters.Immediate, held);
+    await Check("ordinary", "Replaced", Ordinary.Replaced, held);
+    await Check("auto", "Replaced", LockWaitSetters.Replaced, held);
+    await Check("ordinary", "Bounded", Ordinary.Bounded, held);
+    await Check("auto", "Bounded", LockWaitSetters.Bounded, held);
+    await Check("ordinary", "ReplacedBounded", Ordinary.ReplacedBounded, held);
+    await Check("auto", "ReplacedBounded", LockWaitSetters.ReplacedBounded, held);
+    await Check("ordinary", "NamedShare", Ordinary.NamedShare, held);
+    await Check("auto", "NamedShare", LockWaitSetters.NamedShare, held);
+}
+if (family != DatabaseFamily.Sqlite)
+{
+    ExecuteOwner("CREATE TABLE q10_locked (id INTEGER PRIMARY KEY)");
+    ExecuteOwner("INSERT INTO q10_locked VALUES (41)");
+    using var holding = owner.BeginTransaction();
+    using var cmd = owner.CreateCommand();
+    cmd.Transaction = holding;
+    cmd.CommandText = "SELECT id FROM q10_locked FOR UPDATE";
+    if (Convert.ToInt32(cmd.ExecuteScalar()) != 41) throw new InvalidDataException("Failed to acquire the control lock.");
+    await Run(true);
+    holding.Rollback();
+}
+if (family is DatabaseFamily.PostgreSql or DatabaseFamily.MySql)
+{
+    using var holding = owner.BeginTransaction();
+    using var cmd = owner.CreateCommand();
+    cmd.Transaction = holding;
+    cmd.CommandText = "SELECT id FROM q10_locked FOR SHARE";
+    if (Convert.ToInt32(cmd.ExecuteScalar()) != 41) throw new InvalidDataException("Failed to acquire the shared control lock.");
+    await Check("ordinary", "NamedShare", Ordinary.NamedShare, held: true, shared: true);
+    await Check("auto", "NamedShare", LockWaitSetters.NamedShare, held: true, shared: true);
+    await Check("ordinary", "Immediate", Ordinary.Immediate, held: true, shared: true);
+    await Check("auto", "Immediate", LockWaitSetters.Immediate, held: true, shared: true);
+    holding.Rollback();
+}
+await Run(false);
+Console.WriteLine($"{family} {owner.ServerVersion} dynamic={RuntimeFeature.IsDynamicCodeSupported} lock waits verified");
