@@ -865,6 +865,25 @@
     "Method": {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
+      "MethodName": "CaptureArrayPosition",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "index",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Int32>"
+    },
+    "Reason": "Generated callers validate the original one-based array index and freeze it once before evaluating the next argument."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
       "MethodName": "RecordParameter",
       "GenericArity": 1,
       "Parameters": [

@@ -61,6 +61,36 @@ internal static partial class SqlSemanticBuilder
         return new(array, index, resultType, conversionId);
     }
 
+    internal static void RequireArrayPosition(int index)
+    {
+        if (index <= 0) throw AdvancedSubset("Arrays.Element");
+    }
+
+    internal static Field<T> SequenceElement<T>(IField array, Field<int> index, SqlType<T> result)
+    {
+        var source = QueryProjection.Payload(array);
+        RequireArrayItemType(source.ArrayBaseType, result.Descriptor);
+        return new(result, ArrayElement(source.Node, array.TypeDescriptor, index.Node, index.TypeDescriptor, result.Descriptor),
+            ParameterValues.MergeCaptured(source.Captured, index.Captured));
+    }
+
+    internal static void RequireArrayItemType(SqlTypeDescriptor? declared, SqlTypeDescriptor item)
+    {
+        if (declared is null || declared.Id != item.Id) throw AdvancedSubset("Arrays.ElementType");
+        RequireMatch(declared, item, "Arrays.ElementType", allowNullablePair: true);
+    }
+
+    internal static Condition ScalarArrayMembership(IField array, IField value)
+    {
+        var arrayType = array.TypeDescriptor;
+        var valueType = value.TypeDescriptor;
+        var source = QueryProjection.Payload(array);
+        var item = QueryProjection.Payload(value);
+        RequireArrayItemType(source.ArrayBaseType, valueType);
+        return new(ArrayContains(source.Node, arrayType, item.Node, valueType),
+            ParameterValues.MergeCaptured(source.Captured, item.Captured));
+    }
+
     internal static ArrayContainsNode ArrayContains(SqlNode array, SqlTypeDescriptor arrayType,
         SqlNode value, SqlTypeDescriptor valueType)
     {
@@ -74,6 +104,16 @@ internal static partial class SqlSemanticBuilder
         RequireOperandDescriptor(array, arrayType, "Arrays");
         if (arrayType.Id.Value != "array" || arrayType.Facets.ElementType != element.Id || element.Id.Value == "array")
             throw AdvancedSubset("Arrays");
+    }
+
+    internal static Condition RangeMembership(IField range, IField value)
+    {
+        var rangeType = range.TypeDescriptor;
+        var itemType = value.TypeDescriptor;
+        var source = QueryProjection.Payload(range);
+        var item = QueryProjection.Payload(value);
+        return new(RangeContains(source.Node, rangeType, item.Node, itemType),
+            ParameterValues.MergeCaptured(source.Captured, item.Captured));
     }
 
     internal static RangeContainsNode RangeContains(SqlNode range, SqlTypeDescriptor rangeType,

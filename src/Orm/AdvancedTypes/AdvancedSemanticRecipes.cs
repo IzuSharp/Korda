@@ -16,28 +16,16 @@ internal static class AdvancedSemanticRecipes
 
     internal static Field<TResult> Element<TArray,TResult>(Field<TArray> array, int index, SqlType<TResult> result)
     {
-        if (index <= 0) throw AdvancedTypeValidator.Outside("Arrays.Element");
-        RequireElement(array.Type, result.Descriptor);
+        SqlSemanticBuilder.RequireArrayPosition(index);
+        SqlSemanticBuilder.RequireArrayItemType(array.Type.ArrayBaseType, result.Descriptor);
         var position = Sql.Value(index);
         return new(result, SqlSemanticBuilder.ArrayElement(array.Node, array.TypeDescriptor, position.Node,
             position.TypeDescriptor, result.Descriptor), ParameterValues.MergeCaptured(array.Captured, position.Captured));
     }
 
-    internal static Condition Contains<TArray,T>(Field<TArray> array, Field<T> value)
-    {
-        RequireElement(array.Type, value.TypeDescriptor);
-        return new(SqlSemanticBuilder.ArrayContains(array.Node, array.TypeDescriptor, value.Node, value.TypeDescriptor),
-            ParameterValues.MergeCaptured(array.Captured, value.Captured));
-    }
-
-    private static void RequireElement<TArray>(SqlType<TArray> array, SqlTypeDescriptor element)
-    {
-        if (array.ArrayBaseType is not { } declared)
-            throw AdvancedTypeValidator.Outside("Arrays.ElementType");
-        AdvancedTypeValidator.Element(declared, element);
-    }
+    internal static Condition Contains<TArray,T>(Field<TArray> array, Field<T> value) =>
+        SqlSemanticBuilder.ScalarArrayMembership(array, value);
 
     internal static Condition RangeContains<TRange,T>(Field<TRange> range, Field<T> value) =>
-        new(SqlSemanticBuilder.RangeContains(range.Node, range.TypeDescriptor, value.Node, value.TypeDescriptor),
-            ParameterValues.MergeCaptured(range.Captured, value.Captured));
+        SqlSemanticBuilder.RangeMembership(range, value);
 }
