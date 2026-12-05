@@ -37,10 +37,12 @@ internal static partial class ExplicitBindingProof
         switch (render.TargetMethod.Parameters[0].Type.ToDisplayString())
         {
             case "Korda.Orm.DdlCommand":
+            case "Korda.Orm.SqlStatement":
                 if (StaticDdlCompiler.Prove(command, matcher, out _) is not
-                    { Command: DdlCommand ddl, TableReads.IsEmpty: true, InlineParameters.IsEmpty: true } result)
+                    { TableReads.IsEmpty: true, InlineParameters.IsEmpty: true } result ||
+                    result.Command is not (DdlCommand or SqlStatement { Node: ControlStatementNode }))
                     return null;
-                body = ddl;
+                body = result.Command;
                 relations = result.RelationCount;
                 recipes.AddRange(result.Recipes);
                 break;

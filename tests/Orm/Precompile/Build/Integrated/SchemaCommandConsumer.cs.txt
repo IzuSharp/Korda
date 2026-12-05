@@ -113,6 +113,15 @@ internal static class SchemaCommands
                 throw new Exception("The bound command changed the wrong table or rows");
             if (!drop)
             {
+                sql.CommandText = $"INSERT INTO {name} VALUES (4); PRAGMA count_changes=ON";
+                sql.ExecuteNonQuery();
+                calls.Clear();
+                try { run(limit, Values, Session); throw new Exception("A declared nonreturning DELETE accepted a rowset"); }
+                catch (KordaOrmException ex) when (ex.Code == "KORM-GRID-EXTRA" && ex.Operation == "Execute") { }
+                finally { sql.CommandText = "PRAGMA count_changes=OFF"; sql.ExecuteNonQuery(); }
+                sql.CommandText = $"SELECT group_concat(id) FROM {name}";
+                if (!calls.SequenceEqual(["values", "session"]) || !Equals(sql.ExecuteScalar(), "9"))
+                    throw new Exception("Unexpected rows or argument order after the declared-command result check");
                 sql.CommandText = $"DROP TABLE {name}";
                 sql.ExecuteNonQuery();
             }

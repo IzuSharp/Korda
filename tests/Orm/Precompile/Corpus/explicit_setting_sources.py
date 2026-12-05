@@ -56,6 +56,14 @@ def write(directory, families, physical=False):
                 if not field and family in ("Sqlite", "PostgreSql"):
                     row["expectedDiagnostic"] = "ORMPC009"
                 rows.append(row)
+        setting = ('Sql.Set(Sql.Name("application_name"), Sql.Literal("applied"))' if family == "PostgreSql" else
+                   'Sql.Set(Sql.Name("sql_safe_updates"), Sql.One())')
+        for name, expression in (("LiteralCombined", f"SqlRenderer.RenderAndBind({setting}, {FACTORIES[family]}, ParameterValues.Empty)"),
+                                 ("LiteralSeparate", f"SqlRenderer.Render({setting}, {FACTORIES[family]}).Bind(ParameterValues.Empty)")):
+            method_text = f"    internal static int {name}(OrmSession s) {{ {expression}.Execute(s); return 1; }}"
+            members.append(method_text)
+            ordinary.append(method_text)
+            calls.append(f'        check("{name}", true, {group}.{name}, Ordinary{group}.{name});')
         def body(methods):
             return "\n{\n" + "\n".join(methods) + "\n}\n"
         (directory / (group + ".cs")).write_text(
