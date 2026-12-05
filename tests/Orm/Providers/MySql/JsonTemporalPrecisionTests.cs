@@ -1,14 +1,16 @@
 using Korda.Orm;
 using Korda.Orm.Execution;
+using MySqlConnector;
 
 internal static class JsonTemporalPrecisionTests
 {
-    internal static async Task Run(OrmSession session)
+    internal static async Task Run(OrmSession session, MySqlConnection connection)
     {
         await ConstructedTemporalQuery(session);
         var path = Sql.Literal("$.n", SqlTypes.Text);
         await CapturedSelector(session);
         await ConstructedDateWithCapturedSelector(session);
+        await StoredTimestampCalendar(session, connection);
         long quantum = TimeSpan.TicksPerSecond;
         for (int precision = 0; precision < 6; precision++, quantum /= 10)
         {
@@ -89,6 +91,37 @@ internal static class JsonTemporalPrecisionTests
             var rows = await Sql.Select(result).From(input).OrderBy(day.Asc().NullsFirst()).ToListAsync(session);
             if (!rows.SequenceEqual(expected))
                 throw new InvalidDataException("A captured selector lost the row's DATE, JSON null, or strict path outcome.");
+        }
+    }
+
+    private static async Task StoredTimestampCalendar(OrmSession session, MySqlConnection connection)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE json_calendar_times(id INT PRIMARY KEY, stamp DATETIME(6)); " +
+            "INSERT INTO json_calendar_times VALUES(1,'2024-02-29 23:59:59.999999')," +
+            "(2,'9999-12-31 23:59:59.999999'),(3,NULL)";
+        await command.ExecuteNonQueryAsync();
+        try
+        {
+            var table = Table.Define(Sql.Name("json_calendar_times"));
+            var stamp = table.Column("stamp", SqlTypes.NullableTimestamp);
+            DateOnly? missing = new DateOnly(1990, 1, 1);
+            foreach (var operation in new[]
+            {
+                Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("stamp"), stamp)).AbsentOnNull(), Sql.Value("$.stamp")),
+                Sql.JsonQuery(Sql.JsonArray(stamp).AbsentOnNull(), Sql.Value("$[*]"))
+            })
+            {
+                var field = operation.Returning(SqlTypes.NullableDate).DefaultOnEmpty(Sql.Literal(missing)).ErrorOnError();
+                var rows = await Sql.Select(field).From(table).OrderBy(table.Column("id", SqlTypes.Int32).Asc()).ToListAsync(session);
+                if (!rows.SequenceEqual(new DateOnly?[] { new(2024, 2, 29), new(9999, 12, 31), missing }))
+                    throw new InvalidDataException("A constructed timestamp rounded across midnight or lost the empty outcome.");
+            }
+        }
+        finally
+        {
+            command.CommandText = "DROP TEMPORARY TABLE json_calendar_times";
+            await command.ExecuteNonQueryAsync();
         }
     }
 

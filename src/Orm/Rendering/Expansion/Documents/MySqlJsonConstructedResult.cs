@@ -96,8 +96,10 @@ internal static class MySqlJsonConstructedResult
                 when !query && !key.Value.Contains('\0') => c,
             _ => null
         };
-        if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null ||
-            column.Type != SqlTypes.Date.Descriptor && column.Type != SqlTypes.NullableDate.Descriptor) return false;
+        if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null) return false;
+        string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(column.Type) ?? column.Type);
+        bool timestamp = sourceStore?.StartsWith("DATETIME(", StringComparison.Ordinal) == true;
+        if (sourceStore != "DATE" && !timestamp) return false;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-query.constructed-temporal",
@@ -108,12 +110,18 @@ internal static class MySqlJsonConstructedResult
         string present = alias + ".present", value = alias + ".v";
         string item = query ? "CASE WHEN JSON_TYPE(" + value + ")='ARRAY' AND JSON_LENGTH(" + value +
             ")=1 THEN JSON_EXTRACT(" + value + ",'$[0]') ELSE " + value + " END" : value;
-        string date = MySqlStoredJsonPath.Column(column, writer);
+        string source = MySqlStoredJsonPath.Column(column, writer);
+        string date = timestamp ? "DATE(" + source + ")" : source;
+        // Let each server serialize its declared DATETIME precision before using the
+        // string in the shape. DATE(column) extracts the day even at the last microsecond.
+        string sample = timestamp
+            ? "JSON_UNQUOTE(JSON_EXTRACT(JSON_ARRAY(CAST('2000-01-01 00:00:00' AS " + sourceStore + ")),'$[0]'))"
+            : "'2000-01-01'";
         // The selector can navigate and inspect JSON kinds and lengths. Every non-null
-        // DATE leaf occupies ten ASCII bytes, and neither type() nor size() can produce a date.
+        // calendar leaf is a string, and neither type() nor size() can produce its date prefix.
         // Walk the two possible shapes independently so the recursive CTE never has to
         // see the outer row. MariaDB cannot correlate through that derived table.
-        writer.Write("(CASE WHEN " + date + " IS NULL THEN ");
+        writer.Write("(CASE WHEN " + source + " IS NULL THEN ");
         WriteSelected(false);
         writer.Write(" ELSE ");
         WriteSelected(true);
@@ -127,8 +135,8 @@ internal static class MySqlJsonConstructedResult
             if (!query && !hasDate)
                 writer.Write(" WHEN " + present + "=1 AND (JSON_TYPE(" + value + ")='NULL' OR " + value + " IS NULL) THEN NULL");
             if (hasDate)
-                writer.Write(" WHEN " + present + "=1 AND JSON_TYPE(" + item + ")='STRING' AND JSON_UNQUOTE(" +
-                    item + ")='2000-01-01' AND NOT (" + MySqlJsonTemporal.InvalidDate(date) + ") THEN " + date);
+                writer.Write(" WHEN " + present + "=1 AND JSON_TYPE(" + item + ")='STRING' AND LEFT(JSON_UNQUOTE(" +
+                    item + "),10)='2000-01-01' AND NOT (" + MySqlJsonTemporal.InvalidDate(date) + ") THEN " + date);
             writer.Write(" ELSE ");
             MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, present, "DATE", writer);
             writer.Write(" END AS DATE) FROM ");
@@ -146,7 +154,7 @@ internal static class MySqlJsonConstructedResult
                     writer.Visit(document.Members[0].Key, 0);
                     writer.Write(",");
                 }
-                writer.Write(hasDate ? "'2000-01-01'" : "NULL");
+                writer.Write(hasDate ? sample : "NULL");
                 writer.Write(")");
             });
             writer.Write(" AS " + alias + ")");
