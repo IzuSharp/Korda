@@ -38,10 +38,10 @@ internal static partial class Program
         if (actual != expected) throw new InvalidOperationException($"Expected {expected}, got {actual}");
     }
 
-    private static void Reject(string code, Action operation)
+    private static KordaOrmException Reject(string code, Action operation)
     {
         try { operation(); }
-        catch (KordaOrmException e) when (e.Code == code) { return; }
+        catch (KordaOrmException e) when (e.Code == code) { return e; }
         throw new InvalidOperationException($"Expected {code}");
     }
 
