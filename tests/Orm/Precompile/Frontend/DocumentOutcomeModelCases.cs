@@ -112,9 +112,9 @@ internal static partial class ArrayQueryCases
         var constructors = from target in new[] { ("Decimal", "decimal"), ("DecimalInteger", "System.Numerics.BigInteger"), ("TimestampTz", "System.DateTimeOffset") }
                            from receiver in new[] { "Value", "Query" }
                            from nullable in new[] { "", "Nullable" }
-                           from source in new[] { (Suffix: "", Prefix: ""), (Suffix: "?", Prefix: "Nullable") }
-                           select $"object? {receiver}{nullable}{target.Item1}From{source.Prefix}Value(OrmSession s, {target.Item2}{source.Suffix} v) => " +
-                               $"Sql.Select(Sql.Json{receiver}(Sql.JsonArray(Sql.Value(v, SqlTypes.{source.Prefix}{target.Item1})), Sql.Literal(\"$[0]\")).Returning(SqlTypes.{nullable}{target.Item1})).Single(s);";
+                           from operand in new[] { (Suffix: "", Prefix: ""), (Suffix: "?", Prefix: "Nullable") }
+                           select $"object? {receiver}{nullable}{target.Item1}From{operand.Prefix}Value(OrmSession s, {target.Item2}{operand.Suffix} v) => " +
+                               $"Sql.Select(Sql.Json{receiver}(Sql.JsonArray(Sql.Value(v, SqlTypes.{operand.Prefix}{target.Item1})), Sql.Literal(\"$[0]\")).Returning(SqlTypes.{nullable}{target.Item1})).Single(s);";
         var constructedSource = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class ConstructorResults {" +
             string.Join("\n", constructors) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var constructedTree = CSharpSyntaxTree.ParseText(constructedSource, path: Path.GetFullPath("ConstructorResults.cs"));
