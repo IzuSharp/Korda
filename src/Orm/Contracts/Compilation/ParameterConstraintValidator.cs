@@ -7,13 +7,14 @@ internal static class ParameterConstraintValidator
 {
     internal static void ValidateMetadata(ParameterOccurrence occurrence)
     {
-        bool rowSelector = occurrence.Constraint == ParameterValueConstraint.SqliteJsonRowPathDate;
-        bool sqliteMember = rowSelector || occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember;
+        bool rowSelector = occurrence.Constraint is ParameterValueConstraint.SqliteJsonRowPathDate or ParameterValueConstraint.MySqlJsonRowPathDate;
+        bool sqliteMember = occurrence.Constraint is ParameterValueConstraint.SqliteJsonRowPathDate or ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember;
         bool mysqlConditional = occurrence.Constraint == ParameterValueConstraint.MySqlJsonConditionalDateMember;
-        if (sqliteMember || mysqlConditional || occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember)
+        if (rowSelector || sqliteMember || mysqlConditional || occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember)
         {
             if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || member.FrozenSelectorCount != (rowSelector ? 0 : 1) ||
                 rowSelector && (result.Id.Value != "date" || member.IsQuery != member.UnwrappedQuery) ||
+                occurrence.Constraint == ParameterValueConstraint.MySqlJsonRowPathDate && member.IsQuery ||
                 member.UnwrappedQuery && !member.IsQuery ||
                 (mysqlConditional || occurrence.Constraint == ParameterValueConstraint.SqliteJsonConditionalDateMember) &&
                     (member.Name is null || result.Id.Value != "date") ||

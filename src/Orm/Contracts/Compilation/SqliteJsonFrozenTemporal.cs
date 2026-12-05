@@ -25,7 +25,7 @@ internal static class SqliteJsonFrozenTemporal
 
     internal static void Validate(JsonText value, JsonTemporalMemberConstraint constraint, ParameterValueConstraint use)
     {
-        bool mysql = use is ParameterValueConstraint.MySqlJsonTemporalMember or ParameterValueConstraint.MySqlJsonConditionalDateMember;
+        bool mysql = use is ParameterValueConstraint.MySqlJsonTemporalMember or ParameterValueConstraint.MySqlJsonConditionalDateMember or ParameterValueConstraint.MySqlJsonRowPathDate;
         KordaOrmException Missing(string reason) => use is ParameterValueConstraint.SqliteJsonConditionalDateMember
             or ParameterValueConstraint.MySqlJsonConditionalDateMember
             ? Unproven(mysql) : MissingContext(mysql, reason);
@@ -43,11 +43,11 @@ internal static class SqliteJsonFrozenTemporal
         }
         using var document = JsonDocument.Parse(bytes);
         var root = document.RootElement;
-        if (use == ParameterValueConstraint.SqliteJsonRowPathDate)
+        if (use is ParameterValueConstraint.SqliteJsonRowPathDate or ParameterValueConstraint.MySqlJsonRowPathDate)
         {
             // The database selects the actual item on each row. No individual
             // field needs to be present, but each possible result must be safe.
-            if (!ProvesRowDate(root, constraint.IsQuery)) throw Unproven(false);
+            if (!ProvesRowDate(root, constraint.IsQuery, mysql)) throw Unproven(mysql);
             return;
         }
         JsonElement item;
@@ -165,7 +165,14 @@ internal static class SqliteJsonFrozenTemporal
         throw Unproven(mysql);
     }
 
-    private static bool ProvesRowDate(JsonElement item, bool query)
+    private static bool ProvesNumericRowDate(string raw, bool mysql)
+    {
+        var date = SqlJsonNumericDate.Classify(raw);
+        return date.Kind == SqlJsonNumericDateKind.ConversionError || date.Kind == SqlJsonNumericDateKind.CalendarDate &&
+            (!mysql || date.Year is >= 1000 and <= 9999);
+    }
+
+    private static bool ProvesRowDate(JsonElement item, bool query, bool mysql)
     {
         switch (item.ValueKind)
         {
@@ -174,22 +181,23 @@ internal static class SqliteJsonFrozenTemporal
             case JsonValueKind.False:
                 return true;
             case JsonValueKind.String:
-                return CanonicalShape(item.GetString()!, "date");
+                var dateText = item.GetString()!;
+                return CanonicalShape(dateText, "date") && (!mysql || dateText[0] != '0');
             case JsonValueKind.Number when !query:
-                return SqlJsonNumericDate.Classify(item.GetRawText()).Kind is
-                    SqlJsonNumericDateKind.CalendarDate or SqlJsonNumericDateKind.ConversionError;
+                return ProvesNumericRowDate(item.GetRawText(), mysql);
             case JsonValueKind.Object when !query:
                 // Only the last value of a duplicate key is visible to jsonb.
                 var seen = new HashSet<string>(StringComparer.Ordinal);
                 foreach (var property in item.EnumerateObject().Reverse())
-                    if (seen.Add(property.Name) && !ProvesRowDate(property.Value, false)) return false;
+                    if (seen.Add(property.Name) && !ProvesRowDate(property.Value, false, mysql)) return false;
                 return true;
             case JsonValueKind.Array:
                 // QUERY converts the serialized item. A single short date inside
                 // nested singleton arrays keeps its calendar; several dates can
                 // instead make a different input to the PostgreSQL date parser.
                 return (!query || item.GetArrayLength() <= 1) &&
-                    item.EnumerateArray().All(element => ProvesRowDate(element, query));
+                    (!mysql || ProvesNumericRowDate(item.GetArrayLength().ToString(CultureInfo.InvariantCulture), true)) &&
+                    item.EnumerateArray().All(element => ProvesRowDate(element, query, mysql));
             default:
                 return false;
         }

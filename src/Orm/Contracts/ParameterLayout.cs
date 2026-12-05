@@ -32,7 +32,9 @@ public enum ParameterValueConstraint
     /// <summary>A frozen JSON date source selected by a path supplied by each SQLite row.</summary>
     SqliteJsonRowPathDate = 10,
     /// <summary>A frozen DATE member in a MySQL-family projection over a possibly empty table.</summary>
-    MySqlJsonConditionalDateMember = 11
+    MySqlJsonConditionalDateMember = 11,
+    /// <summary>A frozen JSON DATE source selected by a member or array path in a MySQL-family table row.</summary>
+    MySqlJsonRowPathDate = 12
 }
 
 /// <summary>The selector, receiver and result descriptor for an item selected from a frozen JSON parameter.</summary>
