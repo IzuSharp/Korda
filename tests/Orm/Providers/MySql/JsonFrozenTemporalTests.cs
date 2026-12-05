@@ -11,6 +11,7 @@ internal static class JsonFrozenTemporalTests
         var selector = Sql.Param("selector", SqlTypes.Text);
         var document = Sql.Value(source);
         DateOnly? empty = new(1991, 1, 1), error = new(1992, 1, 1), leap = new(2024, 2, 29);
+        string padding = new('x', 70000);
         foreach (bool dynamicPath in new[] { false, true })
         {
             var path = dynamicPath ? Sql.Value(selector) : Sql.Literal("$.v");
@@ -19,6 +20,7 @@ internal static class JsonFrozenTemporalTests
             var template = SqlRenderer.Render(Sql.Select(field), profile);
             foreach (var (text, member, expected) in new (string?, string, DateOnly?)[]
             {
+                ("{\"pad\":\"" + padding + "\",\"v\":\"2024-02-29\"}", "$.v", leap),
                 (null, "$.v", null), ("{}", "$.v", empty), ("""{"v":null}""", "$.v", error),
                 ("""{"v":"now","v":"2024-02-29"}""", "$.v", leap),
                 ("""{"v":"2024-02-30"}""", "$.v", error), ("""{"v":"0999-12-31"}""", "$.v", error),
@@ -32,7 +34,8 @@ internal static class JsonFrozenTemporalTests
                     throw new InvalidDataException($"The checked date at {member} changed its selected value or outcome.");
             }
             var relative = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"now"}"""));
-            var bad = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"now","bad":1e131072}"""));
+            var bad = ParameterValues.Empty.With(source, (JsonText?)Sql.Json(
+                "{\"v\":\"now\",\"pad\":\"" + padding + "\",\"bad\":1e131072}"));
             if (dynamicPath)
             {
                 relative = relative.With(selector, "$.v");

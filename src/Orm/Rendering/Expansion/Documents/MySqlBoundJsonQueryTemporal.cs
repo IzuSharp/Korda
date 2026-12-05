@@ -42,9 +42,11 @@ internal static class MySqlBoundJsonQueryTemporal
         if (mysql)
         {
             // Materialize the original parameter before MySQL's JSON_TABLE rewrite.
-            writer.Write("frozen_source AS (SELECT ");
+            // Bare prepared text is materialized as VARCHAR(65535). Retain the whole source,
+            // including invalid JSONB tokens after that boundary.
+            writer.Write("frozen_source AS (SELECT CONCAT(CONVERT(");
             Document();
-            writer.Write(" AS raw_doc LIMIT 1),frozen_input AS (SELECT ");
+            writer.Write(" USING utf8mb4),REPEAT('',@@max_allowed_packet)) AS raw_doc LIMIT 1),frozen_input AS (SELECT ");
             MySqlJsonNumericDocument.Write(writer, () => writer.Write("frozen_source.raw_doc"), MySqlJsonNumericDocument.Result.Document);
             writer.Write(" AS doc FROM frozen_source LIMIT 1),");
         }
