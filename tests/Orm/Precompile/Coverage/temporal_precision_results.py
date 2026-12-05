@@ -1,8 +1,11 @@
 """Compare typed temporal constructors and captured SQL/JSON paths in an installed Native AOT consumer."""
 import argparse
+import hashlib
+import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from typed_result_matrix import CORPUS
+from typed_result_matrix import CORPUS, PROFILES
 
 TEMPORALS = (
     ("Time", "TimeOnly", "12:13:14", "new TimeOnly(12, 13, 14)"),
@@ -81,6 +84,22 @@ def write(directory):
     for document, expected in (("null", "(DateOnly?)null"), ('JsonText.Parse("{}")', "new DateOnly(2001,2,3)"),
                                ('JsonText.Parse("""{"v":"now"}""")', "new DateOnly(2004,5,6)")):
         compare(mysql, "StringType", document + ", new DateOnly(2001,2,3), new DateOnly(2004,5,6)", expected)
+    for name, selector, values in (
+        ("RowType", "$.v[*].type()", (None, "2001-02-02", "2001-02-03", "2004-05-04", "2004-05-05")),
+        ("RowStrictType", "strict $.v[*].type()", (None, "2004-05-02", "2001-02-03", "2004-05-04", "2004-05-05")),
+        ("RowFilteredType", "$.v[*] ? (@ == true).type()", (None, "2001-02-02", "2001-02-03", "2004-05-04", "2001-02-05")),
+    ):
+        methods.append(f'''    internal static DateOnly? {name}(OrmSession s, int selected)
+    {{
+        var rows = Table.Define(Sql.Name("temporal_rows")).As("j");
+        return Sql.Select(Sql.JsonQuery(rows.Column("payload", Sql.GetDataType<JsonText?>()), Sql.Literal("{selector}"))
+            .WithUnconditionalWrapper().Returning(SqlTypes.NullableDate)
+            .DefaultOnEmpty(rows.Column("missing", SqlTypes.NullableDate)).DefaultOnError(rows.Column("invalid", SqlTypes.NullableDate)))
+            .From(rows).Where(rows.Column("id", SqlTypes.Int32).Eq(Sql.Value(selected))).Single(s);
+    }}''')
+        for index, value in enumerate(values, start=1):
+            expected = "(DateOnly?)null" if value is None else "new DateOnly(" + ",".join(str(int(part)) for part in value.split("-")) + ")"
+            compare(mysql, name, str(index), expected)
     for name in ("PrecisionAuto", "PrecisionOff"):
         attr = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Ordinary temporal result control.")]\n' if name == "PrecisionOff" else ""
         (directory / (name + ".cs")).write_text("using Korda.Orm; using Korda.Orm.Execution;\n" + attr +
@@ -90,11 +109,11 @@ def write(directory):
     dispatch = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(dispatch) != 1:
         raise ValueError("Expected a single provider dispatch.")
-    (directory / "Program.cs").write_text(program.replace(dispatch, 'PrecisionChecks.Run(session, selected.Family, selected == profile ? "native" : "replay");'))
+    (directory / "Program.cs").write_text(program.replace(dispatch, 'PrecisionChecks.Run(connection, session, selected.Family, selected == profile ? "native" : "replay");'))
     (directory / "PrecisionChecks.cs").write_text("""using Korda.Orm; using Korda.Orm.Execution;
 internal static class PrecisionChecks
 {
-    internal static void Run(OrmSession s, DatabaseFamily family, string mode)
+    internal static void Run(System.Data.Common.DbConnection connection, OrmSession s, DatabaseFamily family, string mode)
     {
         int observations = 0;
         void Compare<T>(string label, T expected, Func<T> ordinary, Func<T> compiled)
@@ -113,6 +132,13 @@ internal static class PrecisionChecks
 """ + "\n".join(common) + """
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
+            using var setup = connection.CreateCommand();
+            setup.CommandText = "CREATE TEMPORARY TABLE temporal_rows(id INT PRIMARY KEY,payload LONGTEXT,missing DATE,invalid DATE)";
+            setup.ExecuteNonQuery();
+            setup.CommandText = "INSERT INTO temporal_rows VALUES (1,NULL,'2001-02-01','2004-05-01')," +
+                "(2,'{}','2001-02-02','2004-05-02'),(3,'{\\"v\\":[]}','2001-02-03','2004-05-03')," +
+                "(4,'{\\"v\\":[false,true]}','2001-02-04','2004-05-04'),(5,'{\\"v\\":null}','2001-02-05','2004-05-05')";
+            setup.ExecuteNonQuery();
 """ + "\n".join(mysql) + """
         }
         Console.WriteLine($"{family} {mode}: {observations} temporal observations");
@@ -130,7 +156,54 @@ def required_null(lines, name, args):
         lines.append(f'        RequiredNull("{name}", () => {cls}.{name}(s, {args}));')
 
 
+def check(directory, profiles):
+    manifest = json.loads((directory / "manifest.json").read_bytes())
+    checksums = {entry["logicalPath"]: entry["sourceChecksum"] for entry in manifest["sourceCoverage"]}
+    catalogs = {"catalog:" + hashlib.sha256((profiles / (PROFILES[family] + ".json")).read_bytes()).hexdigest()
+                for family in ("MySql", "MariaDb")}
+    with TemporaryDirectory() as temporary:
+        source_root = Path(temporary)
+        write(source_root)
+        for name in ("PrecisionAuto.cs", "PrecisionOff.cs"):
+            source = (source_root / name).read_bytes()
+            if source != (directory / "consumer" / name).read_bytes() or hashlib.sha256(source).hexdigest() != checksums.get(name):
+                raise ValueError(f"Temporal source or manifest checksum differs for {name}.")
+            methods = {}
+            active = None
+            for index, line in enumerate(source.decode().splitlines(), 1):
+                if "(OrmSession s" in line:
+                    active = line.split("(OrmSession s", 1)[0].split()[-1]
+                if active is not None:
+                    methods[index] = active
+            sites = [entry for entry in manifest["sites"] if entry["source"]["logicalPath"] == name]
+            admitted = {methods[entry["source"]["startLine"]] for entry in sites}
+            if admitted != set(methods.values()) or len(admitted) != len(sites):
+                raise ValueError(f"Expected one manifest site for each temporal method in {name}.")
+            for site in sites:
+                if name == "PrecisionOff.cs":
+                    if site["classification"] != "RuntimeExplicit" or site["templates"]:
+                        raise ValueError("An explicit Off temporal control was rewritten.")
+                    continue
+                installed = {t["profileIdentity"] for t in site["templates"]}
+                for catalog in catalogs:
+                    candidates = [c for c in site["candidates"] if c["provenance"] == catalog]
+                    if site["classification"] != "Compiled" or len(candidates) != 3 or any(
+                            c["rejectionReason"] or c["profileIdentity"] not in installed for c in candidates):
+                        method = methods[site["source"]["startLine"]]
+                        raise ValueError(f"{method} has no compiled template for an installed MySQL-family profile.")
+    print(f"{len(sites)} temporal methods compiled on six MySQL-family profiles with explicit Off controls.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", required=True, type=Path)
-    write(parser.parse_args().write)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--write", type=Path)
+    action.add_argument("--check", type=Path)
+    parser.add_argument("--profiles", type=Path)
+    args = parser.parse_args()
+    if args.write:
+        write(args.write)
+    elif args.profiles:
+        check(args.check, args.profiles)
+    else:
+        parser.error("--check requires the installed --profiles directory")
