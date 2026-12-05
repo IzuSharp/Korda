@@ -564756,6 +564756,588 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Nested.Optional",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Contains``1(Korda.Orm.Field{Korda.Orm.SqlArray{``0}},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Contains",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<!!0>>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "advanced.array.contains",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Contains",
+      "ResultRuleId": "advanced.array-membership",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Contains",
+      "AvailabilityId": "advanced.array.contains"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Contains``1(Korda.Orm.Field{System.Nullable{Korda.Orm.SqlArray{``0}}},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Contains",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<!!0>>>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "advanced.array.contains",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Contains",
+      "ResultRuleId": "advanced.array-membership",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Contains",
+      "AvailabilityId": "advanced.array.contains"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Contains``1(Korda.Orm.Field{Korda.Orm.SqlArray{System.Nullable{``0}}},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Contains",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Nullable`1<!!0>>>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "advanced.array.contains",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Contains",
+      "ResultRuleId": "advanced.array-membership",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Contains",
+      "AvailabilityId": "advanced.array.contains"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Contains``1(Korda.Orm.Field{System.Nullable{Korda.Orm.SqlArray{System.Nullable{``0}}}},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Contains",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<System.Nullable`1<!!0>>>>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "advanced.array.contains",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Contains",
+      "ResultRuleId": "advanced.array-membership",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Contains",
+      "AvailabilityId": "advanced.array.contains"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Contains``1(Korda.Orm.Field{Korda.Orm.SqlArray{``0}},Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Contains",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<!!0>>",
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "advanced.array.contains",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Contains",
+      "ResultRuleId": "advanced.array-membership",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Contains",
+      "AvailabilityId": "advanced.array.contains"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Contains``1(Korda.Orm.Field{System.Nullable{Korda.Orm.SqlArray{``0}}},Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Contains",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<!!0>>>",
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "advanced.array.contains",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Contains",
+      "ResultRuleId": "advanced.array-membership",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Contains",
+      "AvailabilityId": "advanced.array.contains"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Element``1(Korda.Orm.Field{Korda.Orm.SqlArray{``0}},System.Int32)",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Element",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<!!0>>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "advanced.array.element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Element",
+      "ResultRuleId": "advanced.array-position",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Element",
+      "AvailabilityId": "advanced.array.element"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Element``1(Korda.Orm.Field{Korda.Orm.SqlArray{``0}},System.Int32,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Element",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<!!0>>",
+        "System.Int32",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "advanced.array.element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Element",
+      "ResultRuleId": "advanced.array-position",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Element",
+      "AvailabilityId": "advanced.array.element"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Element``2(Korda.Orm.Field{Korda.Orm.SqlArray{``0}},System.Int32,Korda.Orm.SqlType{``1})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Element",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<!!0>>",
+        "System.Int32",
+        "Korda.Orm.SqlType`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "advanced.array.element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Element",
+      "ResultRuleId": "advanced.array-position",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Element",
+      "AvailabilityId": "advanced.array.element"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Element``1(Korda.Orm.Field{System.Nullable{Korda.Orm.SqlArray{``0}}},System.Int32)",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Element",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<!!0>>>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "advanced.array.element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Element",
+      "ResultRuleId": "advanced.array-position",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Element",
+      "AvailabilityId": "advanced.array.element"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Element``1(Korda.Orm.Field{System.Nullable{Korda.Orm.SqlArray{``0}}},System.Int32,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Element",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<!!0>>>",
+        "System.Int32",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "advanced.array.element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Element",
+      "ResultRuleId": "advanced.array-position",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Element",
+      "AvailabilityId": "advanced.array.element"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Element``2(Korda.Orm.Field{System.Nullable{Korda.Orm.SqlArray{``0}}},System.Int32,Korda.Orm.SqlType{``1})",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Element",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<!!0>>>",
+        "System.Int32",
+        "Korda.Orm.SqlType`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "advanced.array.element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Element",
+      "ResultRuleId": "advanced.array-position",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Element",
+      "AvailabilityId": "advanced.array.element"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Element``1(Korda.Orm.Field{Korda.Orm.SqlArray{System.Nullable{``0}}},System.Int32)",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Element",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Nullable`1<!!0>>>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "advanced.array.element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Element",
+      "ResultRuleId": "advanced.array-position",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Element",
+      "AvailabilityId": "advanced.array.element"
+    },
+    {
+      "Assembly": "Korda.Orm.AdvancedTypes, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Arrays.Element``1(Korda.Orm.Field{System.Nullable{Korda.Orm.SqlArray{System.Nullable{``0}}}},System.Int32)",
+      "DeclaringType": "Korda.Orm.Arrays",
+      "MethodName": "Element",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<System.Nullable`1<!!0>>>>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "advanced.array.element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Arrays.Element",
+      "ResultRuleId": "advanced.array-position",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Arrays.Element",
+      "AvailabilityId": "advanced.array.element"
     }
   ]
 }

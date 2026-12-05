@@ -148,6 +148,9 @@ internal sealed partial class StructuralSqlOperand
             if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string memberName } &&
                 TryReadCompositeColumnType(arguments[1].Value, out var composite))
                 return composite!.Column(table, memberName);
+            if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string arrayName } &&
+                ReadArrayColumn(table, arrayName, arguments[1].Value) is { } arrayColumn)
+                return arrayColumn;
             if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string oidName } && DeclaresPostgresOid(arguments[1].Value))
                 return table.Column(oidName, SqlTypes.Define<uint>(new(new("postgresql.oid"), typeof(uint), SqlNullability.NonNull, new())));
             if (arguments[0].Value.ConstantValue is not { HasValue: true, Value: string column } ||

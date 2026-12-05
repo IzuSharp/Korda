@@ -138,6 +138,15 @@ internal static class AdvancedCompilerMetadataTests
         var slot = Sql.Param("array", decl.Type);
         var array = Sql.Value(slot);
         var item = Sql.Value((int?)3);
+        foreach (var missing in new Func<Condition>[] {
+            () => Arrays.Contains((Field<SqlArray<int?>>)null!, item),
+            () => Arrays.Contains(array, (Field<int?>)null!)
+        })
+        {
+            try { missing(); }
+            catch (NullReferenceException) { continue; }
+            throw new InvalidDataException("Scalar membership accepted a missing field.");
+        }
         var member = Arrays.Contains(array, item);
         Check(member.Node is ArrayContainsNode { Array: var a, Value: var v } && a == array.Node && v == item.Node);
         var metadata = new AdvancedPortableMetadata(decl.Type.Descriptor, "array.owned", element: decl.Element.Descriptor, rank: 1);
