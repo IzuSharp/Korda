@@ -72,12 +72,20 @@ def write(directory):
         ("RoundedClock", '{"v":"09:10:11.123500"}', "Time.Precision(3)", "TimeOnly", "new TimeOnly(9,10,11,124)"),
         ("RoundedStamp", '{"v":"1999-12-31T23:59:59.999500"}', "Timestamp.Precision(3)", "DateTime",
          "new DateTime(1999,12,31,23,59,59,999)"),
+        ("LastStamp", '{"v":"9999-12-31T23:59:59.499999"}', "Timestamp.Precision(6)", "DateTime",
+         "new DateTime(9999,12,31,23,59,59).AddTicks(4999990)"),
+        ("StampOutside", '{"v":"9999-12-31T23:59:59.500000"}', "Timestamp.Precision(6)", "DateTime", None),
+        ("RoundedStampOutside", '{"v":"9999-12-31T23:59:59.499500"}', "Timestamp.Precision(3)", "DateTime", None),
+        ("RoundedClockOutside", '{"v":"23:59:59.999500"}', "Time.Precision(3)", "TimeOnly", None),
+        ("DateBelowMinimum", '{"v":"0999-02-03"}', "Date", "DateOnly", None),
     ):
         facet = "SqlTypes.Nullable" + target
         methods.append(f'    internal static {result}? {name}(OrmSession s, {result}? fallback) => '
                        f'Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""{literal}""")), Sql.Literal("$.v"))'
                        f'.WithUnconditionalWrapper().Returning({facet}).DefaultOnError(Sql.Value(fallback, {facet}))).Single(s);')
-        compare(mysql, name, "null", expected)
+        fallback = {"DateOnly": "new DateOnly(2004,5,6)", "TimeOnly": "new TimeOnly(4,5,6)",
+                    "DateTime": "new DateTime(2004,5,6,4,5,6)"}[result]
+        compare(mysql, name, fallback, expected or fallback)
     methods.append('    internal static DateOnly? StringType(OrmSession s, JsonText? doc, DateOnly? empty, DateOnly? error) => '
                    'Sql.Select(Sql.JsonQuery(Sql.Value(doc), Sql.Literal("$.v.type()")).WithConditionalWrapper()'
                    '.Returning(SqlTypes.NullableDate).DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error))).Single(s);')

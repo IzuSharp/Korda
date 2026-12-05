@@ -5,6 +5,7 @@ namespace Korda.Orm;
 internal static class MySqlJsonTemporal
 {
     private static readonly DateTime LastTimestamp = new(9999, 12, 31, 23, 59, 59, 499, 999);
+    internal static bool TimestampFits(DateTime value) => value.Year >= 1000 && value <= LastTimestamp;
     internal static string LastTimestampText => LastTimestamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 
     internal static SqlTypeDescriptor? Optional(SqlTypeDescriptor required)
@@ -54,7 +55,7 @@ internal static class MySqlJsonTemporal
             time.Value.ToString("HH:mm:ss.ffffff", CultureInfo.InvariantCulture),
         (_, LiteralNode { Value: TypedLiteral.TimestampValue stamp }) when store.StartsWith("DATETIME(", StringComparison.Ordinal) &&
             stamp.Value.Kind == DateTimeKind.Unspecified &&
-            stamp.Value.Year >= 1000 && stamp.Value <= LastTimestamp && stamp.Value.Ticks % 10 == 0 =>
+            TimestampFits(stamp.Value) && stamp.Value.Ticks % 10 == 0 =>
             stamp.Value.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture),
         _ => null
     };

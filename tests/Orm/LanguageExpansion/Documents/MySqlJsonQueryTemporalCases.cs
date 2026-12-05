@@ -29,6 +29,34 @@ internal static class MySqlJsonQueryTemporalCases
         Write("filtered-type", Sql.JsonQuery(stored, Sql.Literal("$.v[*] ? (@ == true).type()")), SqlTypes.NullableDate,
             new DateOnly(2001,2,3), new DateOnly(2004,5,6), raw.Id);
 
+        Boundary("stamp-outside", "9999-12-31T23:59:59.500000", SqlTypes.NullableTimestamp.Precision(6), new DateTime(2004,5,6,4,5,6));
+        Boundary("stamp-edge", "9999-12-31T23:59:59.499999", SqlTypes.NullableTimestamp.Precision(6), new DateTime(2004,5,6,4,5,6));
+        Boundary("stamp-round-past", "9999-12-31T23:59:59.499500", SqlTypes.NullableTimestamp.Precision(3), new DateTime(2004,5,6,4,5,6));
+        Boundary("stamp-round-inside", "9999-12-31T23:59:59.499499", SqlTypes.NullableTimestamp.Precision(3), new DateTime(2004,5,6,4,5,6));
+        Boundary("stamp-next-year", "9999-12-31T23:59:59.500001", SqlTypes.NullableTimestamp.Precision(0), new DateTime(2004,5,6,4,5,6));
+        Boundary("clock-next-day", "23:59:59.999500", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
+        Boundary("clock-last", "23:59:59.999499", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
+        Boundary("date-too-early", "0999-02-03", SqlTypes.NullableDate, new DateOnly(2004,5,6));
+
+        foreach (var (label, value) in new[] { ("inside", "9999-12-31T23:59:59.499999"), ("outside", "9999-12-31T23:59:59.500000") })
+        {
+            var document = Sql.Literal(Sql.Json('"' + value + '"'));
+            var field = Sql.JsonQuery(document, Sql.Literal("$")).Returning(SqlTypes.NullableTimestamp.Precision(6));
+            string sql = new TestWriter(profile, _ => { }).Render(field.ErrorOnEmpty().ErrorOnError().Node);
+            File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-boundary-error-{label}.sql"), "SELECT " + sql);
+            if (label == "outside")
+            {
+                sql = new TestWriter(profile, _ => { }).Render(field.NullOnError().Node);
+                File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-boundary-null.sql"), "SELECT " + sql);
+            }
+        }
+
+        void Boundary<T>(string name, string value, SqlType<T?> type, T error) where T : struct
+        {
+            var document = Sql.Literal(Sql.Json('"' + value + '"'));
+            Write(name, Sql.JsonQuery(document, Sql.Literal("$")), type, error, error);
+        }
+
         var rows = Table.Define(Sql.Name("temporal_rows")).As("j");
         var input = rows.Column("payload", Sql.NullableJsonType);
         var id = rows.Column("id", SqlTypes.Int32);
