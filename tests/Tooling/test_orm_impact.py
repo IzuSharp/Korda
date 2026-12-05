@@ -642,7 +642,7 @@ class OrmImpactTests(unittest.TestCase):
                 "SqliteJsonLiteralResultCases.cs", "SqliteJsonStoredIntegerCases.cs", "SqliteJsonStoredFloatCases.cs",
                 "sqlite_json_stored_integer.py", "sqlite_json_stored_float.py", "sqlite_json_absolute_date.py")],
             *[(["src/Orm/Rendering/Expansion/Documents/" + name], {"documents", "documents.postgres"}) for name in (
-                "SqliteJsonStoredFloat.cs", "SqliteJsonStoredInteger.cs", "SqliteJsonFloatingNumber.cs", "SqliteJsonFloatingResult.cs",
+                "SqliteJsonInputDomain.cs", "SqliteJsonStoredFloat.cs", "SqliteJsonStoredInteger.cs", "SqliteJsonFloatingNumber.cs", "SqliteJsonFloatingResult.cs",
                 "SqliteJsonIntegerWriter.cs", "SqliteJsonTemporalReturning.cs", "SqliteJsonNumericStep.cs", "SqliteJsonFilter.cs")],
             ([user+"Documents/mysql_stored_paths.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlDocumentPathCases.cs"], {"documents.mysql", "documents.mariadb"}),

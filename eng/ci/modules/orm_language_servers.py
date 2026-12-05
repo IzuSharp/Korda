@@ -190,7 +190,7 @@ _SOURCES = {
     _RENDER + "Documents/JsonNumberTarget.cs": _DOCUMENTS,
     _RENDER + "Documents/JsonNumberDigits.cs": _DOCUMENTS,
     **{_RENDER + "Documents/" + file: (_PG_DOC,) for file in (
-        "SqliteJsonStoredFloat.cs", "SqliteJsonStoredInteger.cs", "SqliteJsonFloatingNumber.cs", "SqliteJsonFloatingResult.cs",
+        "SqliteJsonInputDomain.cs", "SqliteJsonStoredFloat.cs", "SqliteJsonStoredInteger.cs", "SqliteJsonFloatingNumber.cs", "SqliteJsonFloatingResult.cs",
         "SqliteJsonIntegerWriter.cs", "SqliteJsonTemporalReturning.cs", "SqliteJsonNumericStep.cs", "SqliteJsonFilter.cs",
     )},
     _RENDER + "Documents/PostgresJsonPathDefaults.cs": (_PG_DOC,),

@@ -186,12 +186,17 @@ internal static class SqliteJsonPathWriter
         const string invalidDocument = "typeof(d)<>'text' OR instr(d,char(0))<>0 OR NOT json_valid(d)";
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT ");
         if (!rowPath)
-            writer.Write($"CASE WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ELSE (SELECT CASE ");
+            writer.Write($"CASE WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ");
         else
             // A column path has no Bind phase. Validate its grammar before a SQL NULL
             // document or its outcome policies can hide an unsupported row value.
             writer.Write($"CASE WHEN bound_path IS NULL THEN {jsonNull} ELSE (SELECT CASE WHEN failed=2 THEN " +
                 $"json_extract('[]','KORDA-SQLITE-JSON-COLUMN-PATH') WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ");
+        if ((floating || bigInteger || decimalResult is not null) &&
+            (document is LiteralNode or ColumnNode or ParameterNode || SqliteJsonFixedInput.StoredNumericChoice(document)) &&
+            !SqliteJsonLiteralInput.Proves(document, [], true, SqliteJsonLiteralInput.PortableScalar))
+            SqliteJsonInputDomain.WriteFailureCases(writer);
+        if (!rowPath) writer.Write("ELSE (SELECT CASE ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);
         if (dynamicPath || strict || methods.NeedsErrors) writer.Write($"WHEN failed THEN {failure} ");
