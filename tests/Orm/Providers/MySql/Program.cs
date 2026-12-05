@@ -37,7 +37,7 @@ if (family == DatabaseFamily.MariaDb)
 else
 {
     await JsonTemporalTests.Run(session);
-    await MySqlJsonDecimalTests.Run(session);
+    await MySqlJsonDecimalTests.Run(session, db);
 }
 await JsonTemporalPrecisionTests.Run(session, db, profile);
 JsonFrozenTemporalTests.Run(session, profile);

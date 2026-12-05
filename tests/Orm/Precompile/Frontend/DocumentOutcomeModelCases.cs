@@ -10,7 +10,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 internal static partial class ArrayQueryCases
 {
-    private static void VerifyMySqlJsonResult(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string file, int count)
+    private static void VerifyMySqlJsonResult(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string file, int count, DatabaseFamily? family = null)
     {
         var path = Path.Combine(AppContext.BaseDirectory, file);
         var text = SourceText.From("#nullable enable\nusing System; using System.IO;\n" + File.ReadAllText(path),
@@ -20,12 +20,14 @@ internal static partial class ArrayQueryCases
         var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
         if (errors.Length != 0) throw new InvalidDataException(string.Join("\n", errors.Select(d => d.ToString())));
         var catalog = MethodBindingCatalog.Core;
-        var engines = profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb).ToImmutableArray();
+        var engines = profiles.Where(p => family is { } selected ? p.Profile.Family == selected :
+            p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb).ToImmutableArray();
         var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, engines, catalog.Bindings, catalog.Matches, default);
-        if (engines.Length != 2 || sites.Length != count || sites.Any(s => s.Plan is not { } plan ||
-            engines.Any(e => !plan.Variants.Single().Templates.ContainsKey(e.Name))))
-            throw new InvalidDataException($"Expected {count} MySQL and MariaDB templates in {file}: " +
+        if (engines.Length != (family.HasValue ? 1 : 2) || sites.Length != count || sites.Any(s => s.Plan is not { } plan ||
+            engines.Any(e => !plan.Variants.Single().Templates.ContainsKey(e.Name)) ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(compilation, plan, out _, out _)))
+            throw new InvalidDataException($"Expected {count} compiled SQL/JSON sites in {file}: " +
                 string.Join(", ", sites.Select(s => s.Diagnostic?.Message + " " + s.Diagnostic?.OperationId)));
     }
 
@@ -91,6 +93,7 @@ internal static partial class ArrayQueryCases
     {
         VerifyMySqlJsonResult(basis, profiles, "JsonChoiceResultTests.cs.txt", 3);
         VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 16);
+        VerifyMySqlJsonResult(basis, profiles, "StoredExactNumberQueries.cs.txt", 2, DatabaseFamily.MySql);
         foreach (var candidate in profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb))
         {
             // Unselected JSONB-invalid data still prevents a literal from entering the

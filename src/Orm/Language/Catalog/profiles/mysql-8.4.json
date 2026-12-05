@@ -22218,6 +22218,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.stored-path-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.checked-number",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mysql.decimal-integer.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.strict-member-chain.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
@@ -22631,6 +22646,21 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-value.stored-path-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.checked-numeric-value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mysql.decimal-integer.exact.v1"
+      ],
       "Transport": "Any"
     },
     {

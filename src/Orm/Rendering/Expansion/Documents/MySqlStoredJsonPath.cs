@@ -23,13 +23,7 @@ internal static class MySqlStoredJsonPath
     internal static void Write(JsonConstructionNode node, SqlNode document, SqlNode path, ISqlWriter writer, int enclosingBytes)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        if (path is ColumnNode column)
-        {
-            string selector = Column(column, writer);
-            writer.Write("(CASE WHEN " + selector + " IS NULL THEN NULL WHEN NOT (" + MySqlMemberIndexTokens.Valid(selector, mysql) + ") THEN " +
-                "(SELECT KORDA_JSON_COLUMN_PATH FROM JSON_TABLE(JSON_ARRAY(CHAR_LENGTH(" + selector +
-                ")),'$' COLUMNS(KORDA_JSON_COLUMN_PATH INT PATH '$.missing' ERROR ON EMPTY)) AS invalid_path) ELSE ");
-        }
+        if (path is ColumnNode column) WritePathGuard(column, writer);
         if (!mysql)
         {
             writer.Write("(CASE ");
@@ -53,6 +47,18 @@ internal static class MySqlStoredJsonPath
         MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, boundPath: path);
         if (!mysql) writer.Write(" END)");
         if (path is ColumnNode) writer.Write(" END)");
+    }
+
+    internal static void WritePathGuard(ColumnNode column, ISqlWriter writer, Action? onNull = null)
+    {
+        string selector = Column(column, writer);
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        writer.Write("(CASE WHEN " + selector + " IS NULL THEN ");
+        if (onNull is null) writer.Write("NULL");
+        else onNull();
+        writer.Write(" WHEN NOT (" + MySqlMemberIndexTokens.Valid(selector, mysql) + ") THEN " +
+            "(SELECT KORDA_JSON_COLUMN_PATH FROM JSON_TABLE(JSON_ARRAY(CHAR_LENGTH(" + selector +
+            ")),'$' COLUMNS(KORDA_JSON_COLUMN_PATH INT PATH '$.missing' ERROR ON EMPTY)) AS invalid_path) ELSE ");
     }
 
     internal static void WritePath(SqlNode path, ISqlWriter writer) =>
