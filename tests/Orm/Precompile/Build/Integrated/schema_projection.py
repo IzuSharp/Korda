@@ -214,3 +214,23 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
             release = barrier / "bin/Release/net11.0/linux-x64"
             run("dotnet", release / "Barrier.dll", "managed")
             run(release / "publish/Barrier", "native")
+
+    # The consuming C# and the referenced assembly identity are unchanged. Only its schema column moved.
+    consumer = folder / "project"
+    store = consumer / "obj/Release/net11.0/linux-x64/KordaOrm"
+    before = evidence(store)
+    prior, = before["analyzedSchemas"]
+    key = snapshot["relations"][0]["columns"][0]
+    key.update(name="StoredId", clrName="Id", id="column|21:table|-1:-1:7:Archive8:StoredId")
+    (model / "Archive.korda-schema.json").write_text(json.dumps(snapshot))
+    run("dotnet", "build", consumer / "Reader.csproj", "-c", "Release", "-m:1", "--no-restore")
+    after = evidence(store)
+    changed, = after["analyzedSchemas"]
+    assert changed["definingAssemblyIdentity"] == prior["definingAssemblyIdentity"] and changed["schemaId"] == prior["schemaId"]
+    assert changed["referenceHash"] != prior["referenceHash"] and changed["canonicalHash"] != prior["canonicalHash"]
+    template = compiled(after, include_pair=True)
+    assert before["inputHash"] != after["inputHash"] and template != row_id
+    read_site, = (s for s in after["sites"] if s["source"]["logicalPath"] == "Program.cs" and
+                  s["classification"] == "Compiled" and s["templates"][0]["templateId"] == template)
+    helper = store / "generations" / after["inputHash"] / ("Site_" + read_site["siteId"] + ".g.cs")
+    assert 'StoredId' in helper.read_text()
