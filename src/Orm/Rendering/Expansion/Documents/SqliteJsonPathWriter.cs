@@ -83,8 +83,11 @@ internal static class SqliteJsonPathWriter
              strict && steps.All(step => step.Kind is '.' or '[' or 's' or 'i' || SqliteJsonFilter.IsFilter(step)));
         if (interval && !boundedIntegerItem)
             throw Reject("returning", "The elapsed-time result requires a size or Int32 item.");
+        bool storedDate = temporal?.Kind == "date" && !dynamicPath &&
+            SqliteJsonFixedInput.Select(document, steps, allowRowColumns: true) is ColumnNode { ConversionId: null } column &&
+            SqliteJsonTemporalReturning.Target(column.Type)?.Kind == "date";
         bool nontemporalItem = temporal is not null && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
-        if (temporal is not null && boundTemporalMember is null && !integerTemporal && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice, out convertsCalendar)))
+        if (temporal is not null && boundTemporalMember is null && !integerTemporal && !storedDate && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice, out convertsCalendar)))
         {
             // A literal root, container or missing member has the same outcome
             // as the identical bound selector. Methods may change the item type.
@@ -161,7 +164,7 @@ internal static class SqliteJsonPathWriter
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (interval || integerTemporal || convertsCalendar || boundTemporalMember is not null || requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || storedValueFloat || filteredQueryFloat || chosenFloat || query && scalarWire ||
+        if (interval || integerTemporal || storedDate || convertsCalendar || boundTemporalMember is not null || requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || storedValueFloat || filteredQueryFloat || chosenFloat || query && scalarWire ||
             literalFloat || literalTemporal || normalizedTemporal is not null || absoluteDate || invalidTemporal || nontemporalItem || integralFloat || emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
@@ -172,6 +175,7 @@ internal static class SqliteJsonPathWriter
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (boundTemporalMember is not null) RequireResult((boundTemporalMember.Name is null ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
             if (interval) RequireResult("integer-interval-day-second", "document.sqlite.json1-integer-interval");
+            if (storedDate) RequireResult("date-column", "document.sqlite.json1-typed-temporal");
             if (integerTemporal) RequireResult("integer-" + temporal!.Kind, "document.sqlite.json1-typed-temporal");
             if (convertsCalendar) RequireResult("constructed-calendar", "document.sqlite.json1-typed-temporal");
             if (invalidTemporal) RequireResult("invalid-temporal-literal", "document.sqlite.json1-typed-temporal");
@@ -280,6 +284,7 @@ internal static class SqliteJsonPathWriter
         // Each checked Int32 provides whole seconds and fits the microsecond codec.
         // Several wrapped integers repeat the seconds field and follow ON ERROR.
         else if (interval) writer.Write("CASE WHEN j IS NULL THEN NULL ELSE CAST(CAST(j AS INTEGER) * 1000000 AS TEXT) END");
+        else if (storedDate) SqliteJsonTemporalReturning.WriteDateColumn(query, writer);
         else if (integerTemporal) temporal!.WriteInteger(writer);
         else if (boundTemporalMember is not null) temporal!.WriteBoundMember(query, writer);
         else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, serializedDateWhitespace, writer);

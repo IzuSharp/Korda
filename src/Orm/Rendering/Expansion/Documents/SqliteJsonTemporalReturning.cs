@@ -74,6 +74,16 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     private const string DaysInMonth = "CASE WHEN m=2 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0)) " +
         "WHEN m IN (4,6,9,11) THEN 30 ELSE 31 END";
 
+    internal static void WriteDateColumn(bool query, ISqlWriter writer)
+    {
+        // A declared DateOnly column has the SQLite codec's yyyy-MM-dd TEXT storage.
+        // Check that physical domain before a malformed value can escape through a comparison.
+        writer.Write("CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN " + (query ? "1" : "0") +
+            " ELSE (SELECT CASE WHEN typeof(v)='text' AND instr(v,char(0))=0 AND length(v)=10 AND " +
+            "v GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND substr(v,1,4)<>'0000' " +
+            "AND date(v,'+0 days')=v THEN v ELSE abs(-9223372036854775808) END FROM (SELECT j ->> '$' AS v)) END");
+    }
+
     internal void WriteInteger(ISqlWriter writer)
     {
         if (Kind == "time")

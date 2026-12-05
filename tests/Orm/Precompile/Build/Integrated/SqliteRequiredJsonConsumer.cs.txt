@@ -7,6 +7,23 @@ internal static class SqliteRequiredJsonConsumer
 {
     internal static void Verify(System.Data.Common.DbConnection connection, OrmSession session)
     {
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                CREATE TEMP TABLE IF NOT EXISTS bound_calendar_rows(id INTEGER,day TEXT,fallback TEXT);
+                DELETE FROM bound_calendar_rows;
+                INSERT INTO bound_calendar_rows VALUES (1,'0001-01-01',NULL),(2,NULL,'2000-02-29'),(3,'9999-12-31',NULL);
+                """;
+            command.ExecuteNonQuery();
+        }
+        foreach (var (read, nullItem) in new (Func<OrmSession, int, DateOnly?>, DateOnly?)[] {
+            (SqliteRequiredJsonQueries.CalendarColumnValue, null), (OrdinarySqliteRequiredJsonQueries.CalendarColumnValue, null),
+            (SqliteRequiredJsonQueries.CalendarColumnQuery, new DateOnly(2000, 2, 29)),
+            (OrdinarySqliteRequiredJsonQueries.CalendarColumnQuery, new DateOnly(2000, 2, 29)) })
+        {
+            if (read(session, 1) != DateOnly.MinValue || read(session, 2) != nullItem || read(session, 3) != DateOnly.MaxValue)
+                throw new InvalidDataException("A constructed JSON date column lost its physical date or selected the wrong row default.");
+        }
         VerifyStoredInteger(session);
         VerifyStoredInputOrder(connection, session);
         foreach (var read in new Func<OrmSession, JsonText?, BigInteger?, BigInteger?>[] {

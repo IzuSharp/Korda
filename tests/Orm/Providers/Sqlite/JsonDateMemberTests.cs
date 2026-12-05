@@ -19,6 +19,7 @@ internal static partial class Program
             """, profile, []).Bind(ParameterValues.Empty).Execute(session);
         var items = Table.Define(Sql.Name("temporal_value_items"));
         CheckConstructedCalendars(session, items);
+        CheckStoredDateColumns(session, profile);
         SqlTemplates.DeclareMutation("CREATE TEMP TABLE integer_dates (id INTEGER,doc TEXT)", profile, [])
             .Bind(ParameterValues.Empty).Execute(session);
         SqlTemplates.DeclareMutation("""INSERT INTO integer_dates VALUES (1,'{"v":"240229"}'),(2,'{"v":691231}'),(3,'{"v":100000101}')""", profile, [])
@@ -317,6 +318,44 @@ internal static partial class Program
             catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
             throw new InvalidOperationException("A potentially skipped projection installed an unconditional document constraint.");
         }
+    }
+
+    private static void CheckStoredDateColumns(OrmSession session, SqlProfile profile)
+    {
+        SqlTemplates.DeclareMutation("CREATE TEMP TABLE calendar_rows(id INTEGER, day TEXT, fallback TEXT)", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        SqlTemplates.DeclareMutation("""
+            INSERT INTO calendar_rows VALUES (1,'0001-01-01','1980-07-01'),(2,NULL,'1991-03-25'),
+                (3,'2000-02-29',NULL),(4,'9999-12-31','1980-07-01'),(5,'2023-02-29','1980-07-01')
+            """, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        var table = Table.Define(Sql.Name("calendar_rows"));
+        var day = table.Column("day", SqlTypes.NullableDate);
+        var fallback = table.Column("fallback", SqlTypes.NullableDate);
+        var id = table.Column("id", SqlTypes.Int32);
+        var obj = Sql.JsonObject(Sql.Literal("v"), day);
+        var array = Sql.JsonArray(day);
+        foreach (var (receiver, jsonNull) in new[] {
+            (Sql.JsonValue(obj, Sql.Literal("$.v")), (DateOnly?)null),
+            (Sql.JsonQuery(obj, Sql.Literal("$.v")), new DateOnly(1991, 3, 25)),
+            (Sql.JsonQuery(array, Sql.Literal("$[last]")).WithUnconditionalWrapper(), new DateOnly(1991, 3, 25)) })
+        {
+            var result = receiver.Returning(SqlTypes.NullableDate).DefaultOnEmpty(fallback).DefaultOnError(fallback);
+            var selected = Sql.Select(result).From(table).Where(id.Lt(Sql.Literal(5))).OrderBy(id.Asc()).ToList(session);
+            Check(selected.SequenceEqual(new DateOnly?[] { DateOnly.MinValue, jsonNull, new(2000, 2, 29), DateOnly.MaxValue }));
+            try
+            {
+                Sql.Select(result).From(table).Where(id.Eq(Sql.Literal(5))).Single(session);
+                throw new InvalidOperationException("An invalid date stored in a declared DateOnly column was accepted.");
+            }
+            catch (SqliteException error) when (error.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { }
+        }
+        var arbitrary = Sql.JsonObject(Sql.Literal("v"), table.Column("day", SqlTypes.NullableText));
+        try
+        {
+            SqlRenderer.Render(Sql.Select(Sql.JsonValue(arbitrary, Sql.Literal("$.v")).Returning(SqlTypes.NullableDate)).From(table), profile);
+            throw new InvalidOperationException("A text column was inferred to have the SQLite date storage contract.");
+        }
+        catch (KordaOrmException error) when (error.Operation == "document.sqlite.json-path.temporal-domain") { }
     }
 
     private static void CheckConstructedCalendars(OrmSession session, Table items)

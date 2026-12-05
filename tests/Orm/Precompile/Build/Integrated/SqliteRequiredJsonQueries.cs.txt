@@ -5,6 +5,22 @@ using Korda.Orm.Execution;
 
 internal static class SqliteRequiredJsonQueries
 {
+    internal static DateOnly? CalendarColumnValue(OrmSession session, int key)
+    {
+        var rows = Table.Define(Sql.Name("bound_calendar_rows"));
+        return Sql.Select(Sql.JsonValue(Sql.JsonObject(Sql.Literal("v"), rows.Column("day", SqlTypes.NullableDate)), Sql.Literal("$.v"))
+            .Returning(SqlTypes.NullableDate).DefaultOnError(rows.Column("fallback", SqlTypes.NullableDate)))
+            .From(rows).Where(rows.Column("id", SqlTypes.Int32).Eq(Sql.Value(key))).Single(session);
+    }
+
+    internal static DateOnly? CalendarColumnQuery(OrmSession session, int key)
+    {
+        var rows = Table.Define(Sql.Name("bound_calendar_rows"));
+        return Sql.Select(Sql.JsonQuery(Sql.JsonArray(rows.Column("day", SqlTypes.NullableDate)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableDate).DefaultOnError(rows.Column("fallback", SqlTypes.NullableDate)))
+            .From(rows).Where(rows.Column("id", SqlTypes.Int32).Eq(Sql.Value(key))).Single(session);
+    }
+
     internal static BigInteger? StoredColumnValue(OrmSession session)
     {
         var stored = Table.Define(Sql.Name("stored_documents"));
