@@ -155,7 +155,7 @@ internal static class SchemaCommands
                 throw new Exception("UPDATE RETURNING changed source evaluation, parameter order, or the returned value.");
         }
         foreach (var run in new Func<int, Func<Param<int>, ParameterValues>, Func<OrmSession>, int>[]
-                     { BoundReturningQueries.Combined, BoundReturningQueries.Separate })
+                     { BoundReturningQueries.Combined, BoundReturningQueries.Separate, BoundReturningQueries.FixedParameter, BoundReturningQueries.FixedColumn })
         {
             events.Clear();
             OrmSession Session() { events.Add("session"); return session; }

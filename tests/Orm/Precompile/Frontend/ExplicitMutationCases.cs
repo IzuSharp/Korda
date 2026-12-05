@@ -67,6 +67,10 @@ internal static class ExplicitMutationCases
         methods.Add($"int BindReturning(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.RenderAndBind({returning}, PostgreSqlProfile.Create(), values).Single(s); }}");
         const string repeated = "Sql.Update(t).Set(v,n).AllRows().Returning(Sql.Select(Sql.Value(n)).Projection)";
         methods.Add($"int RepeatedReturning(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.RenderAndBind({repeated}, PostgreSqlProfile.Create(), values).Single(s); }}");
+        const string scalarField = "Sql.Update(t).Set(v,n).AllRows().ReturningResult(v)";
+        const string scalarParameter = "Sql.Update(t).Set(v,n).AllRows().ReturningResult(Sql.Value(n))";
+        methods.Add($"int ScalarColumn(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.Render({scalarField}, PostgreSqlProfile.Create()).Bind(values).Single(s); }}");
+        methods.Add($"int ScalarParameter(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.RenderAndBind({scalarParameter}, PostgreSqlProfile.Create(), values).Single(s); }}");
         methods.Add($"int SupersededReturning(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.RenderAndBind({u}.Limit(n).Limit(wide).Returning(Sql.Select(v).Projection), PostgreSqlProfile.Create(), values).Single(s); }}");
         methods.Add($"int Twice(OrmSession s, ParameterValues values) {{ {locals} var bound = SqlRenderer.RenderAndBind({returning}, PostgreSqlProfile.Create(), values); return bound.Single(s) + bound.Single(s); }}");
         var source = "using Korda.Orm; using Korda.Orm.Execution; class Sites {" + string.Join("\n", methods) + "}";
@@ -111,12 +115,12 @@ internal static class ExplicitMutationCases
             edits.Add(edit);
         }
         var returningSites = results.Where(s => s.Site.TerminalSymbolId.Contains("QueryExecutionExtensions.Single", StringComparison.Ordinal)).ToArray();
-        if (returningSites.Length != 6 || returningSites.Skip(3).Any(s => s.Plan is not null))
+        if (returningSites.Length != 8 || returningSites.Skip(5).Any(s => s.Plan is not null))
             throw new InvalidDataException("A superseded input or a shared bound mutation must retain ordinary execution.");
         var mutation = Sql.Update(t).Set(v, n).AllRows();
         var columnResult = mutation.Returning(Sql.Select(v).Projection);
         var repeatedResult = mutation.Returning(Sql.Select(Sql.Value(n)).Projection);
-        foreach (var (site, command) in returningSites.Zip(new[] { columnResult, columnResult, repeatedResult }))
+        foreach (var (site, command) in returningSites.Zip(new[] { columnResult, columnResult, repeatedResult, mutation.ReturningResult(v), mutation.ReturningResult(Sql.Value(n)) }))
         {
             var plan = site.Plan ?? throw new InvalidDataException(site.Site.Root.Syntax + " " + site.Diagnostic?.Code + " " + site.Diagnostic?.Message);
             if (plan.IsNonQuery || plan.ExplicitInputs.Length != 1 || !plan.Captures.IsEmpty)

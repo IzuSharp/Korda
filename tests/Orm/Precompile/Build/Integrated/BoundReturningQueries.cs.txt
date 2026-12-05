@@ -20,4 +20,22 @@ internal static class BoundReturningQueries
         return SqlRenderer.Render(Sql.Update(rows).Set(column, parameter).AllRows().Returning(Sql.Select(column).Projection),
             SqliteProfile.Create(limit)).Bind(values(parameter)).Single(session());
     }
+
+    internal static int FixedParameter(int limit, Func<Param<int>, ParameterValues> values, Func<OrmSession> session)
+    {
+        var rows = Table.Define(Sql.Name("return_order"));
+        var column = rows.Column("first", SqlTypes.Int32);
+        var parameter = Sql.Param("returned value", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Update(rows).Set(column, parameter).AllRows().ReturningResult(Sql.Value(parameter)),
+            SqliteProfile.Create(limit), values(parameter)).Single(session());
+    }
+
+    internal static int FixedColumn(int limit, Func<Param<int>, ParameterValues> values, Func<OrmSession> session)
+    {
+        var rows = Table.Define(Sql.Name("return_order"));
+        var column = rows.Column("first", SqlTypes.Int32);
+        var parameter = Sql.Param("returned value", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Update(rows).Set(column, parameter).AllRows().ReturningResult(column),
+            SqliteProfile.Create(limit)).Bind(values(parameter)).Single(session());
+    }
 }

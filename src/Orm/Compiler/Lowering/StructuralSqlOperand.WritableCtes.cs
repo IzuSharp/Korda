@@ -100,7 +100,12 @@ internal sealed partial class StructuralSqlOperand
         object?[] Arguments()
         {
             var values = new object?[method.Parameters.Length];
-            foreach (var arg in call.Arguments) values[arg.Parameter!.Ordinal] = Read(arg.Value, arg.Parameter.Type);
+            foreach (var arg in call.Arguments)
+            {
+                var parameter = arg.Parameter!;
+                values[parameter.Ordinal] = parameter.Ordinal == 0 && binding.ResultRuleId == "mutation.returning.fixed" &&
+                    TryReadBoundMutation(arg.Value, out var command) ? command : Read(arg.Value, parameter.Type);
+            }
             return values;
         }
     }

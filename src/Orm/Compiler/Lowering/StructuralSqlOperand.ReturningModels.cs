@@ -36,19 +36,10 @@ internal sealed partial class StructuralSqlOperand
                 store = true;
                 input = cast.Operand;
             }
-            var receiverInput = input is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } conversion
-                ? conversion.Operand : input;
-            if (argument.Parameter.Ordinal == 0 && receiverInput is IInvocationOperation mutation && windowHandles is { Count: > 0 } &&
-                mutation.Descendants().OfType<ILocalReferenceOperation>().Any(read => windowHandles.ContainsKey(read.Local)))
+            if (argument.Parameter.Ordinal == 0 && TryReadBoundMutation(input, out var command))
             {
-                var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
-                if (NameInspectionLiteral.ExplicitMutation(mutation, windowHandles, matcher, bindings) is { } command)
-                {
-                    args[0] = command;
-                    recipes.AddRange(bindings.Select(method => method.ReplayRecipeId!));
-                    TableReads.AddRange(mutation.Descendants().OfType<ILocalReferenceOperation>().Where(read => !windowHandles.ContainsKey(read.Local)));
-                    continue;
-                }
+                args[0] = command;
+                continue;
             }
             if (argument.Parameter.Type is INamedTypeSymbol { Name: nameof(TableIdentity<int>), ContainingAssembly.Name: "Korda.Orm.Language" })
             {
@@ -92,6 +83,21 @@ internal sealed partial class StructuralSqlOperand
         if (value is null) return false;
         recipes.Add(binding.ReplayRecipeId!);
         IncludesStructuralQuery = true;
+        return true;
+    }
+
+    private bool TryReadBoundMutation(IOperation input, out Mutation? command)
+    {
+        command = null;
+        if (input is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } conversion)
+            input = conversion.Operand;
+        if (input is not IInvocationOperation call || windowHandles is not { Count: > 0 } ||
+            !call.Descendants().OfType<ILocalReferenceOperation>().Any(read => windowHandles.ContainsKey(read.Local))) return false;
+        var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+        command = NameInspectionLiteral.ExplicitMutation(call, windowHandles, matcher, bindings);
+        if (command is null) return false;
+        recipes.AddRange(bindings.Select(method => method.ReplayRecipeId!));
+        TableReads.AddRange(call.Descendants().OfType<ILocalReferenceOperation>().Where(read => !windowHandles.ContainsKey(read.Local)));
         return true;
     }
 

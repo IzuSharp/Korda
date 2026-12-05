@@ -178,7 +178,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         assert len(empty_commands) == 4 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1
             for s in empty_commands), empty_commands
         bound = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "BoundReturning.cs"]
-        assert len(bound) == 2 and all(s["classification"] == "Compiled" and s["templates"] for s in bound), bound
+        assert len(bound) == 4 and all(s["classification"] == "Compiled" and s["templates"] for s in bound), bound
         captured = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CapturedReturning.cs"]
         assert len(captured) == 4 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 and
             {"returning.update.fields", "update.set", "execution.single"} <= set(s["bindingIds"]) and
