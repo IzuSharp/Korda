@@ -73,9 +73,9 @@ public static class ParameterCapture
             throw Diagnostics.Conflict();
         bool mysql = occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember;
         bool checkedScalar = mysql && !member.IsQuery && member.ResultType.Id.Value != "timestamptz";
-        if (mysql && !checkedScalar && !SqliteMemberIndexPath.Accepts(path.Value, allowNullCharacter: false))
+        if (mysql && !checkedScalar && !SqliteMemberIndexPath.Accepts(path.Value, allowNullCharacter: false, allowArrayWildcard: member.UnwrappedQuery))
             throw new KordaOrmException("KORM-DIALECT-001", "document.mysql-family.json-path.temporal-path",
-                "This MySQL-family temporal conversion requires named members and nonnegative array indices.");
+                "The bound selector is outside the supported MySQL-family temporal path grammar.");
         if (!mysql && !SqliteMemberIndexPath.Accepts(path.Value, allowArrayWildcard: true))
             throw new KordaOrmException("KORM-DIALECT-001", "document.sqlite.json-path.path",
                 "The bound SQLite temporal path requires members, nonnegative indices or array wildcards.");

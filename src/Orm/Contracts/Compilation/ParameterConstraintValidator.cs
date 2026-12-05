@@ -13,7 +13,7 @@ internal static class ParameterConstraintValidator
                 member.UnwrappedQuery && !member.IsQuery ||
                 member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath,
                     allowNullCharacter: occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember,
-                    allowArrayWildcard: occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember ||
+                    allowArrayWildcard: member.UnwrappedQuery || occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember ||
                         !member.IsQuery && result.Id.Value != "timestamptz") ||
                 !SqliteJsonFrozenTemporal.Supports(result) || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
                 occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
