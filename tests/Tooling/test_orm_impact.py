@@ -692,6 +692,10 @@ class OrmImpactTests(unittest.TestCase):
         p = self.plan("tests/Orm/Batch/RecordingBatchConnection.cs")
         self.assertEqual(actions(p), {"orm.batch.contracts.native", "orm.multiresult.contracts.native"})
         self.assertFalse(p["module_packages"] or p["packages"])
+        p = self.plan("tests/Orm/RawSql/Generator/External/ProducerA/ProducerA.cs")
+        self.assertEqual(actions(p), {"orm.rawsql.sqlite.native"})
+        self.profile(p, "sqlite")
+        self.assertFalse(p["module_packages"] or p["packages"])
         for filename in ("NetworkChecks.cs", "WireCases.cs"):
             p = self.plan(f"tests/Orm/RawSql/Native/MySqlFamily/{filename}")
             self.assertEqual(actions(p), {"orm.rawsql.mysql.native", "orm.rawsql.mariadb.native"})

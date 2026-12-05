@@ -1,7 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Arguments/Arguments.csproj" />
-    <ProjectReference Include="../../../../../../src/Orm/Execution/Korda.Orm.Execution.csproj" />
+    <ProjectReference Include="../../../../../../src/Orm/Providers/Sqlite/Korda.Orm.Sqlite.csproj" />
     <ProjectReference Include="../../../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../ProducerA/ProducerA.csproj" />
     <ProjectReference Include="../ProducerB/ProducerB.csproj" />

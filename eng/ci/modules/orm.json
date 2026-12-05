@@ -478,7 +478,7 @@
   },
   "orm-rawsql-native-sqlite": {
     "checks": ["orm.rawsql.sqlite.native"],
-    "tests": ["tests/Orm/RawSql/Native/Sqlite/"],
+    "tests": ["tests/Orm/RawSql/Native/Sqlite/", "tests/Orm/RawSql/Generator/External/"],
     "depends": ["orm-rawsql", "orm-sqlite-driver", "orm-sqlite-dialect"]
   },
   "orm-integration-sqlite": {
