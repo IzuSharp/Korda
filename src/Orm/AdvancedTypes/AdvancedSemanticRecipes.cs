@@ -27,6 +27,5 @@ internal static class AdvancedSemanticRecipes
         SqlSemanticBuilder.ScalarArrayMembership(array, value);
 
     internal static Condition RangeContains<TRange,T>(Field<TRange> range, Field<T> value) =>
-        new(SqlSemanticBuilder.RangeContains(range.Node, range.TypeDescriptor, value.Node, value.TypeDescriptor),
-            ParameterValues.MergeCaptured(range.Captured, value.Captured));
+        SqlSemanticBuilder.RangeMembership(range, value);
 }

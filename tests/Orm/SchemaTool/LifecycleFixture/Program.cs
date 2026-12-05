@@ -55,6 +55,15 @@ catch (IOException e) when (e.Message == "Injected rename failure.") { }
 Check(reachedRename && File.ReadAllBytes(output).SequenceEqual(original) &&
     Directory.GetFiles(directory).SequenceEqual([output]), "Failed replacement changed the snapshot or leaked its staging file.");
 
+const string password = "private-catalog-marker";
+var pg = new Npgsql.PostgresException("unfiltered " + password, "ERROR", "ERROR", "42501",
+    detail: "private SQL", schemaName: "sales.team", tableName: "invoice" + password, columnName: "key\nid");
+string diagnostic = CatalogDiagnostic.Format(DatabaseFamily.PostgreSql, pg, "Password=" + password);
+Check(diagnostic.Contains("SQLSTATE=42501") && diagnostic.Contains("schema=\"sales.team\"") &&
+    diagnostic.Contains("relation=\"invoice[redacted]\"") && diagnostic.Contains("column=\"key\\nid\"") &&
+    !diagnostic.Contains(password) && !diagnostic.Contains("unfiltered") && !diagnostic.Contains("private SQL"),
+    "The acquisition diagnostic lost structured identity or disclosed a raw PostgreSQL error.");
+
 return 0;
 
 DbConnection Create(DatabaseFamily family, string endpoint)

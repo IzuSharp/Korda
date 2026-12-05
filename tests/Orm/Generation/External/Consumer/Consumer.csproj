@@ -2,11 +2,14 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <IsAotCompatible>true</IsAotCompatible>
+    <UnreferencedProducers Condition="'$(RegistrarCase)' == 'LIBRARY_ONLY' Or '$(RegistrarCase)' == 'CONSUMER_ROOTS'">true</UnreferencedProducers>
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Program.cs" Condition="'$(UnreferencedProducers)' == 'true'" />
+    <Compile Remove="UnreferencedProducers.cs" Condition="'$(UnreferencedProducers)' != 'true'" />
     <ProjectReference Include="../MapperA/MapperA.csproj" />
     <ProjectReference Include="../MapperB/MapperB.csproj" />
-    <ProjectReference Include="../../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" Condition="'$(RegistrarCase)' != 'LIBRARY_ONLY'" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 </Project>
