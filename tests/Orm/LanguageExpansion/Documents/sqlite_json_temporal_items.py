@@ -201,7 +201,7 @@ def verify_integer_temporals(directory, run):
 
 def verify_integer_intervals(directory, run):
     paths = {"size": "$.size()", "integer": "$.v.integer()", "filtered": "$.v[*].integer()?(@ > 0)",
-             "strict": "strict $.v.integer()", "index": "strict $.v[0].integer()?(@ > 0)"}
+             "strict": "strict $.v.integer()", "index": "strict $.v[0].integer()?(@ > 0)", "bigint": "$.v.bigint()"}
     wrappers = WRAPPERS | {"without": "WITHOUT ARRAY WRAPPER"}
     # The default values have fractional seconds and cannot collide with integer input.
     empty, error = 7_123_000, -11_321_000
@@ -216,6 +216,10 @@ def verify_integer_intervals(directory, run):
         for name, path in paths.items():
             for kind, wrapper in wrappers.items():
                 selected = inputs if run else [None, {"v": 4}]
+                if run and name == "bigint":
+                    selected = [*selected, *({"v": n} for signed in (-1, 1) for n in
+                        (signed * 922337203685, signed * 922337203686, signed * 9223372036854, signed * 9223372036855)),
+                        {"v": -9223372036854775808}, {"v": 9223372036854775807}]
                 if run:
                     rows = ",".join(f"({index},'{json.dumps(doc)}'::jsonb)" if doc is not None else
                                     f"({index},NULL::jsonb)" for index, doc in enumerate(selected))
