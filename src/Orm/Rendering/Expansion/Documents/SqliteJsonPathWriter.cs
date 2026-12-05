@@ -52,9 +52,15 @@ internal static class SqliteJsonPathWriter
             !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps));
         bool temporalChoice = false;
         bool temporalDocument = false;
-        string? boundTemporalMember = temporal is not null && !dynamicPath && steps is [{ Kind: '.', Path: var memberPath }] &&
-            document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
-            writer is RenderContext ctx && ctx.IsSingleProjection(node) ? SqliteJsonFixedInput.MemberName(memberPath) : null;
+        JsonTemporalMemberConstraint? boundTemporalMember = null;
+        if (temporal is not null && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
+            writer is RenderContext ctx && ctx.IsSingleProjection(node))
+        {
+            if (!dynamicPath && steps is [{ Kind: '.', Path: var memberPath }])
+                boundTemporalMember = new(SqliteJsonFixedInput.MemberName(memberPath), node.ResultType, query);
+            else if (boundPath is { ConversionId: null, Constraint: ParameterValueConstraint.None })
+                boundTemporalMember = new(null, node.ResultType, query) { PathSlot = boundPath.Slot };
+        }
         bool literalTemporal = false;
         bool absoluteDate = false;
         bool serializedDateWhitespace = false;
@@ -147,7 +153,7 @@ internal static class SqliteJsonPathWriter
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
             if (literalFloat) RequireResult((literalNumberText ? "literal-scalar-number." : "literal-number.") + (single ? "float32" : "float64"),
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
-            if (boundTemporalMember is not null) RequireResult("bound-member-" + temporal!.Kind, "document.sqlite.json1-typed-temporal");
+            if (boundTemporalMember is not null) RequireResult((boundTemporalMember.PathSlot.HasValue ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
             if (invalidTemporal) RequireResult("invalid-temporal-literal", "document.sqlite.json1-typed-temporal");
             if (nontemporalItem) RequireResult("nontemporal-item", "document.sqlite.json1-typed-temporal");
             if (normalizedTemporal is not null)
@@ -292,7 +298,7 @@ internal static class SqliteJsonPathWriter
         writer.Write(")) END FROM (SELECT ");
         if (boundTemporalMember is not null && writer is RenderContext context && document is ParameterNode sourceParameter)
             writer.Write(context.NextParameter(sourceParameter.Slot, -1, sourceParameter.Type,
-                ParameterValueConstraint.SqliteJsonTemporalMember, new(boundTemporalMember, node.ResultType, query)));
+                ParameterValueConstraint.SqliteJsonTemporalMember, boundTemporalMember));
         else writer.Visit(normalizedTemporal ?? document, 0);
         writer.Write(" AS d");
         if (dynamicPath)

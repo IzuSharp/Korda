@@ -4,6 +4,14 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static DateOnly? FrozenBoundPathValue(OrmSession session, Func<JsonText?> document, Func<string> path) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document()), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableDate).NullOnEmpty().DefaultOnError(Sql.Literal((DateOnly?)new DateOnly(1992,1,1), SqlTypes.NullableDate))).Single(session);
+
+    internal static DateTimeOffset? FrozenBoundPathQuery(OrmSession session, Func<JsonText?> document, Func<string> path) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document()), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTimestampTz).NullOnEmpty().NullOnError()).Single(session);
+
     internal static TimeOnly? FrozenTimeValue(OrmSession session, Func<JsonText?> document) => Sql.Select(
         Sql.JsonValue(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableTime.Precision(3))
             .NullOnEmpty().NullOnError()).Single(session);

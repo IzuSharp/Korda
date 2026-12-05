@@ -127,8 +127,16 @@ public sealed class ParameterValues
         }
     }
 
-    internal void Accept(ParameterOccurrence occurrence, IParameterValueVisitor visitor) =>
-        Lookup(occurrence.Slot).Accept(occurrence, visitor);
+    internal void Accept(ParameterOccurrence occurrence, IParameterValueVisitor visitor)
+    {
+        var cell = Lookup(occurrence.Slot);
+        if (occurrence.JsonTemporalMember?.PathSlot is { } path)
+        {
+            if (Lookup(path) is not BoundValue<string> selector) throw Diagnostics.Conflict();
+            occurrence = ParameterCapture.ResolveTemporalPath(selector.Token, occurrence);
+        }
+        cell.Accept(occurrence, visitor);
+    }
 
     internal void ValidateBinding(ImmutableArray<ListParameterShape> shapes, ImmutableArray<ParameterOccurrence> occurrences)
     {

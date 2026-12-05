@@ -121,7 +121,8 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
             output.Write((int)occurrence.Constraint);
             if (occurrence.JsonTemporalMember is { } member)
             {
-                Text(member.Name);
+                if (member.PathSlot is { } path) { output.Write(-1); output.Write(Slot(path)); }
+                else Text(member.Name!);
                 Type(member.ResultType);
                 output.Write(member.IsQuery);
             }

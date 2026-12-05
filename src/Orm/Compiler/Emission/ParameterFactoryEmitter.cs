@@ -52,15 +52,26 @@ internal static class ParameterFactoryEmitter
                 ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.IsNamedCarrier(explicitInputs[token.SourceId].ValueType, occurrence.Type)
                     ? explicitInputs[token.SourceId].ValueType.ToDisplayString(Microsoft.CodeAnalysis.SymbolDisplayFormat.FullyQualifiedFormat)
                     : ArrayCaptureCarrier.Keyword(occurrence.Type) ?? ScalarValueType.Of(occurrence.Type).SourceKeyword(explicitInputs[token.SourceId].ValueType);
-            int field = token.SourceKind == TokenSourceKind.CaptureSlot ? token.SourceId :
-                explicitInputs[token.SourceId].SourceKind == ExplicitInputKind.ListElement ? token.ResultTokenOrdinal : token.LogicalSlot;
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
             fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");
-            string sourceMember = sharedBranchToken ? "Token" : "C" + field;
+            string sourceMember = Member(token);
+            if (occurrence.JsonTemporalMember?.PathSlot is { } selector)
+            {
+                var path = plan.Parameters.First(p => p.Slot == selector && p.Constraint == ParameterValueConstraint.SqliteJsonMemberIndexPath);
+                string pathMember = Member(layout.OccurrenceTokenMap[path.Ordinal]);
+                parameter = $"global::Korda.Orm.ParameterCapture.ResolveTemporalPath(in args.{pathMember}, {parameter})";
+            }
             pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.{sourceMember}, {parameter});");
             validate.AppendLine($"            Writer{i}.Validate(in args.{sourceMember}, {parameter});");
             add.AppendLine($"            Writer{i}.Add(in target, in args.{sourceMember}, {parameter});");
+        }
+        string Member(OccurrenceTokenBinding token)
+        {
+            if (sharedBranchToken) return "Token";
+            int field = token.SourceKind == TokenSourceKind.CaptureSlot ? token.SourceId :
+                explicitInputs[token.SourceId].SourceKind == ExplicitInputKind.ListElement ? token.ResultTokenOrdinal : token.LogicalSlot;
+            return "C" + field;
         }
         return $$"""
                 private sealed class {{name}}({{exec}}ProviderServices services) : {{exec}}CompiledArgumentFactory<Args>(services)

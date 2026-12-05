@@ -26,7 +26,12 @@ public enum ParameterValueConstraint
 }
 
 /// <summary>The operation and result descriptor for a fixed member selected from a frozen JSON parameter.</summary>
-public sealed record JsonTemporalMemberConstraint(string Name, SqlTypeDescriptor ResultType, bool IsQuery);
+public sealed record JsonTemporalMemberConstraint(string? Name, SqlTypeDescriptor ResultType, bool IsQuery)
+{
+    /// <summary>The immutable path capture when this occurrence uses a parameterized selector.</summary>
+    public SlotId? PathSlot { get; init; }
+    internal string? ResolvedPath { get; init; }
+}
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>
 public sealed record ParameterOccurrence(SlotId Slot, int ElementIndex, int Ordinal, string Name, SqlTypeDescriptor Type)
@@ -205,6 +210,7 @@ internal sealed class TemplateLayout
         }
 
         var scalarTypes = new Dictionary<SlotId, SqlTypeDescriptor>();
+        HashSet<SlotId>? pathInputs = null;
         for (int i = 0; i < Parameters.Length; i++)
         {
             var occurrence = Parameters[i];
@@ -213,6 +219,8 @@ internal sealed class TemplateLayout
             if (occurrence is null || occurrence.Type is null || occurrence.Ordinal != i || occurrence.Name != expectedName)
                 throw Diagnostics.Conflict();
             ParameterConstraintValidator.ValidateMetadata(occurrence);
+            if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonMemberIndexPath)
+                (pathInputs ??= []).Add(occurrence.Slot);
             if (occurrence.JsonTemporalMember is not null && profile.Family != DatabaseFamily.Sqlite)
                 throw Diagnostics.Conflict();
             if (lists.TryGetValue(occurrence.Slot, out var list))
@@ -226,6 +234,12 @@ internal sealed class TemplateLayout
                     throw Diagnostics.Conflict();
                 scalarTypes[occurrence.Slot] = occurrence.Type;
             }
+        }
+        foreach (var occurrence in Parameters)
+        {
+            if (occurrence.JsonTemporalMember?.PathSlot is { } path &&
+                pathInputs?.Contains(path) != true)
+                throw Diagnostics.Conflict();
         }
     }
 }

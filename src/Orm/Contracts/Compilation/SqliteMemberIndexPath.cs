@@ -61,6 +61,63 @@ internal static class SqliteMemberIndexPath
         return true;
     }
 
+    // The path was validated by ResolveTemporalPath. Keep precisely the same
+    // member/index grammar and last-key semantics as the physical JSON1 walk.
+    internal static List<JsonElement> Select(string path, JsonElement root)
+    {
+        var input = path.AsSpan().Trim(" \t\r\n".AsSpan());
+        int first = input.IndexOf('$');
+        bool strict = input[..first].Trim().Equals("strict", StringComparison.OrdinalIgnoreCase);
+        input = input[first..];
+        List<JsonElement> items = [root];
+        for (int i = 1; i < input.Length && items.Count > 0;)
+        {
+            List<JsonElement> next = [];
+            if (input[i++] == '.')
+            {
+                int start = i;
+                string member;
+                if (input[i] == '"')
+                {
+                    ReadQuoted(input, ref i, true);
+                    using var name = JsonDocument.Parse(input[start..i].ToString());
+                    member = name.RootElement.GetString()!;
+                }
+                else
+                {
+                    ReadName(input, ref i);
+                    member = input[start..i].ToString();
+                }
+                foreach (var item in items)
+                {
+                    if (!strict && item.ValueKind == JsonValueKind.Array)
+                        foreach (var element in item.EnumerateArray()) AddMember(element);
+                    else AddMember(item);
+                }
+                void AddMember(JsonElement item)
+                {
+                    if (item.ValueKind == JsonValueKind.Object && item.TryGetProperty(member, out var value)) next.Add(value);
+                }
+            }
+            else
+            {
+                int close = input[i..].IndexOf(']');
+                int index = int.Parse(input.Slice(i, close), CultureInfo.InvariantCulture);
+                i += close + 1;
+                foreach (var item in items)
+                {
+                    if (item.ValueKind == JsonValueKind.Array)
+                    {
+                        if (index < item.GetArrayLength()) next.Add(item[index]);
+                    }
+                    else if (!strict && index == 0) next.Add(item);
+                }
+            }
+            items = next;
+        }
+        return items;
+    }
+
     private static int ItemMethodLength(ReadOnlySpan<char> text)
     {
         const string whitespace = " \t\r\n";
