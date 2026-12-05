@@ -149,6 +149,17 @@ internal static class JsonFunctionWriter
                 }
                 else if (pg)
                 {
+                    // PostgreSQL 18.0 can reuse the previous row's outcome on a SQL NULL input
+                    // (upstream bug 19621, fixed in 18.7). Revisiting a physical column adds
+                    // no parameter or SQL evaluation. Keep other document expressions single-use.
+                    bool guardColumn = node.Arguments[0] is ColumnNode &&
+                        (HasNonNullOutcome(node.OnEmpty) || HasNonNullOutcome(node.OnError));
+                    if (guardColumn)
+                    {
+                        writer.Write("(CASE WHEN ");
+                        Arg(0);
+                        writer.Write(" IS NULL THEN NULL ELSE ");
+                    }
                     writer.Write(query ? "JSON_QUERY(" : "JSON_VALUE(");
                     Arg(0); writer.Write(", "); Arg(1);
                     ReturnType(node.Returning ?? node.ResultType);
@@ -157,7 +168,7 @@ internal static class JsonFunctionWriter
                             JsonWrapper.Unconditional => " WITH UNCONDITIONAL WRAPPER", _ => throw Unsupported("json.wrapper") });
                     Outcome(node.OnEmpty, " ON EMPTY");
                     Outcome(node.OnError, " ON ERROR");
-                    writer.Write(")");
+                    writer.Write(guardColumn ? ") END)" : ")");
                 }
                 else if (sqlite) { writer.Write("("); Arg(0); writer.Write(" -> "); Arg(1); writer.Write(")"); }
                 else Call("JSON_EXTRACT");
@@ -336,4 +347,7 @@ internal static class JsonFunctionWriter
         KordaOrmException Unsupported(string reason) => new("KORM-DIALECT-001", reason,
             "This profile has no implemented SQL/JSON form for the requested operation and options.") { Profile = writer.Profile };
     }
+
+    private static bool HasNonNullOutcome(DocumentOutcome outcome) =>
+        outcome.Policy is DocumentOnOutcome.Value or DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject;
 }

@@ -8,6 +8,17 @@ internal static class PostgresJsonValueCases
         var rows = Table.Define(Sql.Name("source_rows"));
         var empty = rows.Column("e", SqlTypes.NullableText);
         var error = rows.Column("r", SqlTypes.NullableText);
+        var member = Sql.Literal("$.n");
+        var rowType = SqlTypes.NullableInt32;
+        var errorEvent = Sql.Function(new SqlFunctionSignature<int?>(Sql.Name("pg_temp", "observed_default"), rowType,
+            "fixture.tick", RoutineVolatility.Volatile, rowType.Descriptor), Sql.Literal((int?)-7, rowType));
+        foreach (var (kind, field) in new[] {
+            ("value", Sql.JsonValue(rows.Column("d", Sql.NullableJsonType), member)),
+            ("query", Sql.JsonQuery(rows.Column("d", Sql.NullableJsonType), member)) })
+        {
+            Save("row-null-" + kind, field.Returning(rowType).DefaultOnEmpty(Sql.Literal((int?)3, rowType)).DefaultOnError(errorEvent));
+            Save("row-null-column-" + kind, field.Returning(rowType).DefaultOnEmpty(rows.Column("e", rowType)).DefaultOnError(rows.Column("r", rowType)));
+        }
         string[] paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*",
             "$.n.date()", "$.n.datetime()", "$.n.double()", "$.n.string()", "$.n.boolean()", "$.n.integer()", "$.n.timestamp_tz()", "$.n.type()"];
         for (int i = 0; i < paths.Length; i++)

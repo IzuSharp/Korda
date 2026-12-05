@@ -35,7 +35,8 @@ internal static class PostgresJsonPathDefaults
         // Only probe when the native result is SQL NULL. A non-null probe default
         // then identifies its outcome without colliding with a legitimate result,
         // even if a successful conversion returns the marker itself or SQL NULL.
-        writer.Write("((coalesce(nullif(coalesce((SELECT CASE WHEN v IS NOT NULL THEN ARRAY[v::" + carrier + "] WHEN " +
+        writer.Write("((coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN ARRAY[NULL::" + carrier +
+            "] WHEN v IS NOT NULL THEN ARRAY[v::" + carrier + "] WHEN " +
             native + " " + probe + " ON EMPTY NULL ON ERROR) IS NOT NULL THEN " + onEmpty + " WHEN " +
             native + " NULL ON EMPTY " + probe + " ON ERROR) IS NOT NULL THEN " + onError + " ELSE ARRAY[v::" + carrier +
             "] END FROM (SELECT d,p," + native + " NULL ON EMPTY NULL ON ERROR) AS v FROM (SELECT ");

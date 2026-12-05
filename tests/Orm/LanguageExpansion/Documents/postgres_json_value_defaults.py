@@ -3,6 +3,7 @@ import json
 
 
 def verify(directory, run):
+    verify_null_rows(directory, run)
     paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*",
              "$.n.date()", "$.n.datetime()", "$.n.double()", "$.n.string()", "$.n.boolean()", "$.n.integer()", "$.n.timestamp_tz()", "$.n.type()"]
     documents = [None, 'null', '{}', '{"n":null}', '{"n":"empty"}', '{"n":""}', '{"n":true}', '{"n":1.2300}',
@@ -149,3 +150,19 @@ def verify_typed_values(directory, run, paths, documents, literal):
             assert len(result) == len(queries)
             for count, identity in zip(result, identities, strict=True):
                 assert count == "0", (storage, target, identity, count)
+
+
+def verify_null_rows(directory, run):
+    setup = """
+        CREATE TEMP TABLE error_events(v integer);
+        CREATE FUNCTION pg_temp.observed_default(v integer) RETURNS integer VOLATILE LANGUAGE plpgsql AS
+            $$ BEGIN INSERT INTO error_events VALUES(v); RETURN v; END $$;
+    """
+    rows = """ FROM (VALUES (1,'{"n":[1,2]}'::json,3,-7),(2,NULL::json,3,-7),
+        (3,NULL::json,3,-7),(4,'{"n":9}'::json,3,-7),(5,'{}'::json,3,-7),(6,NULL::json,3,-7)) t(i,d,e,r)"""
+    for receiver in ("value", "query"):
+        for correlated in (False, True):
+            name = ("column-" if correlated else "") + receiver
+            expression = (directory / ("postgres-correlated-row-null-" + name + ".sql")).read_text()
+            sql = setup + "SELECT json_agg((" + expression + ") ORDER BY i)" + rows + "; SELECT count(*) FROM error_events"
+            assert run(sql).splitlines() == ["[-7, null, null, 9, 3, null]", "0" if correlated else "1"]

@@ -3,6 +3,31 @@ using Korda.Orm.Execution;
 
 internal static partial class Program
 {
+    private static void JsonNullRows(Npgsql.NpgsqlConnection connection, OrmSession session)
+    {
+        using var setup = connection.CreateCommand();
+        setup.CommandText = """
+            CREATE TEMP TABLE kordajson_rows(i integer, d json, e integer, r integer);
+            INSERT INTO kordajson_rows VALUES (1,'{"n":[1,2]}',3,-7),(2,NULL,3,-7),(3,NULL,3,-7),
+                (4,'{"n":9}',3,-7),(5,'{}',3,-7),(6,NULL,3,-7)
+            """;
+        setup.ExecuteNonQuery();
+        var rows = Table.Define(Sql.Name("kordajson_rows"));
+        var document = rows.Column("d", Sql.NullableJsonType);
+        var member = Sql.Literal("$.n");
+        int?[] expected = [-7, null, null, 9, 3, null];
+        foreach (var receiver in new[] { Sql.JsonValue(document, member), Sql.JsonQuery(document, member) })
+        {
+            var result = receiver.Returning(SqlTypes.NullableInt32);
+            var literal = result.DefaultOnEmpty(Sql.Literal((int?)3, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)-7, SqlTypes.NullableInt32));
+            var correlated = result.DefaultOnEmpty(rows.Column("e", SqlTypes.NullableInt32))
+                .DefaultOnError(rows.Column("r", SqlTypes.NullableInt32));
+            foreach (var projection in new[] { literal, correlated })
+                Check(Sql.Select(projection).From(rows).OrderBy(rows.Column("i", SqlTypes.Int32)).ToList(session).SequenceEqual(expected));
+        }
+    }
+
     private static void JsonOutcomeDefaults(OrmSession session)
     {
         var document = Sql.Value(Sql.Json("{\"bad\":\"text\"}"));
