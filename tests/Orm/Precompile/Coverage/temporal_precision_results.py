@@ -13,6 +13,18 @@ TEMPORALS = (
     ("TimestampTz", "DateTimeOffset", "1999-12-31 12:13:14+00", "new DateTimeOffset(1999, 12, 31, 12, 13, 14, TimeSpan.Zero)"),
 )
 
+def utc_context_sites():
+    tokens = (("Clock", " now ", "transaction-start"), ("Order", "04/05/2001 06:07:08+00", "date-order"),
+              ("Local", "2000-01-01T00:00:00", "session-zone"), ("Zone", "2000-07-01 00:00:00 America/New_York", "zone-rules"),
+              ("Escaped", "\tNOW\n", "transaction-start"))
+    for label, token, missing in tokens:
+        for suffix, receiver, wrapper in (("Value", "Value", ""), ("Query", "Query", ""),
+                                          ("Array", "Query", ".WithUnconditionalWrapper()")):
+            if label == "Escaped" and receiver == "Query":
+                continue
+            yield ("UtcContext" + label + suffix, json.dumps({"v": token}, separators=(",", ":")), receiver, wrapper,
+                   "document.mysql-family.json-path.temporal-" + missing)
+
 
 def write(directory):
     directory.mkdir(parents=True, exist_ok=True)
@@ -170,6 +182,70 @@ def write(directory):
         fallback = {"DateOnly": "new DateOnly(2004,5,6)", "TimeOnly": "new TimeOnly(4,5,6)",
                     "DateTime": "new DateTime(2004,5,6,4,5,6)"}[result]
         compare(mysql, name, fallback, expected or fallback)
+    empty = "new DateTimeOffset(2007,1,2,3,4,5,TimeSpan.Zero)"
+    error = "new DateTimeOffset(2008,2,3,4,5,6,TimeSpan.Zero)"
+    absolute = "new DateTimeOffset(1999,12,31,18,15,0,TimeSpan.Zero).AddTicks(1234560)"
+    for tag, doc, path, query, expected in (
+        ("UtcOffset", '{"v":"2000-01-01T00:00:00.123456+05:45"}', "$.v", False, absolute),
+        ("UtcNested", '{"v":[["2000-01-01T00:00:00.123456+05:45"]]}', "$.v", True, absolute),
+        ("UtcArrayValue", '{"v":["2000-01-01T00:00:00.123456+05:45"]}', "$.v", False, error),
+        ("UtcJsonNull", '{"v":null}', "$.v", False, "(DateTimeOffset?)null"),
+        ("UtcQueryNull", '{"v":null}', "$.v", True, error),
+        ("UtcSplitOffset", '{"v":"2000-02-29 040506-04:30"}', "$.v", True, error),
+        ("UtcAbsent", "{}", "$.v", False, empty),
+        ("UtcStrict", "{}", "strict $.v", True, error),
+    ):
+        receiver = "Query" if query else "Value"
+        wrapper = ".WithUnconditionalWrapper()" if query else ""
+        methods.append(f'    internal static DateTimeOffset? {tag}(OrmSession s, DateTimeOffset? absent, DateTimeOffset? bad) => '
+                       f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{doc}""")), Sql.Literal("{path}")){wrapper}'
+                       '.Returning(SqlTypes.NullableTimestampTz).DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(bad))).Single(s);')
+        compare(mysql, tag, empty + ", " + error, expected)
+    for label, text, precision, readable in (("Epoch", "epoch", 6, False),
+            ("Before", "1970-01-01T00:00:00.999999Z", 6, False), ("RoundedIn", "1970-01-01T05:45:00.999999+05:45", 0, True),
+            ("After", "2038-01-19T03:14:07.500000Z", 6, False), ("RoundedOut", "2038-01-18T22:14:07.499999-05", 5, False)):
+        for receiver in ("Value", "Query"):
+            method = "UtcWire" + label + receiver
+            document = json.dumps({"v": text}, separators=(",", ":"))
+            value = (f'Sql.Json{receiver}(Sql.Literal(Sql.Json("""{document}""")), Sql.Literal("$.v"))'
+                     f'.Returning(SqlTypes.NullableTimestampTz.Precision({precision})).NullOnError()')
+            methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s) => Sql.Select({value}).Single(s);')
+            if readable:
+                mysql.append(f'        Compare("{method}", (DateTimeOffset?)DateTimeOffset.UnixEpoch.AddSeconds(1), '
+                             f'() => PrecisionOff.{method}(s), () => PrecisionAuto.{method}(s));')
+            else:
+                for cls in ("PrecisionOff", "PrecisionAuto"):
+                    mysql.append(f'        OutOfRange("{method}", () => {cls}.{method}(s));')
+            if label == "Epoch":
+                predicate = method + "Present"
+                methods.append(f'    internal static int {predicate}(OrmSession s) => Sql.Select(Sql.One()).Where(({value}).IsNotNull()).Single(s);')
+                mysql.append(f'        Compare("{predicate}", 1, () => PrecisionOff.{predicate}(s), () => PrecisionAuto.{predicate}(s));')
+    for method, document, receiver, wrapper, reason in utc_context_sites():
+        methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, DateTimeOffset? fallback) => '
+                       f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{document}""")), Sql.Literal("$.v")){wrapper}'
+                       '.Returning(SqlTypes.NullableTimestampTz).DefaultOnError(Sql.Value(fallback))).Single(s);')
+        for cls in ("PrecisionOff", "PrecisionAuto"):
+            mysql.append(f'        Missing("{method}", "{reason}", () => {cls}.{method}(s, {error}));')
+    for tag, wrapper in (("Default", ""), ("Array", ".WithUnconditionalWrapper()")):
+        method = "UtcEscaped" + tag
+        document = json.dumps({"v": "\tNOW\n"}, separators=(",", ":"))
+        methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, DateTimeOffset? fallback) => '
+                       f'Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""{document}""")), Sql.Literal("$.v")){wrapper}'
+                       '.Returning(SqlTypes.NullableTimestampTz).DefaultOnError(Sql.Value(fallback))).Single(s);')
+        compare(mysql, method, error, error)
+    for receiver in ("Value", "Query"):
+        method = "UtcRootType" + receiver
+        methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, JsonText? doc, DateTimeOffset? bad) => '
+                       f'Sql.Select(Sql.Json{receiver}(Sql.Value(doc), Sql.Literal("$.type()")).Returning(SqlTypes.NullableTimestampTz)'
+                       '.DefaultOnError(Sql.Value(bad))).Single(s);')
+        compare(mysql, method, 'JsonText.Parse("""{"v":"now"}"""), ' + error, error)
+        compare(mysql, method, 'JsonText.Parse("null"), ' + error, error)
+        compare(mysql, method, "null, " + error, "(DateTimeOffset?)null")
+    methods.append('    internal static DateTimeOffset UtcRequired(OrmSession s) => '
+                   'Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":"2000-01-01T00:00:00.123456+05:45"}""")), Sql.Literal("$.v"))'
+                   '.Returning(SqlTypes.TimestampTz.Precision(3)).ErrorOnEmpty().ErrorOnError()).Single(s);')
+    mysql.append('        Compare("UtcRequired", new DateTimeOffset(1999,12,31,18,15,0,TimeSpan.Zero).AddTicks(1230000), '
+                 '() => PrecisionOff.UtcRequired(s), () => PrecisionAuto.UtcRequired(s));')
     methods.append('    internal static DateOnly? StringType(OrmSession s, JsonText? doc, DateOnly? empty, DateOnly? error) => '
                    'Sql.Select(Sql.JsonQuery(Sql.Value(doc), Sql.Literal("$.v.type()")).WithConditionalWrapper()'
                    '.Returning(SqlTypes.NullableDate).DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error))).Single(s);')
@@ -215,6 +291,26 @@ internal static class PrecisionChecks
                 throw new InvalidDataException($"{label}: expected {expected}, ordinary {a}, compiled {b}");
             observations += 2;
         }
+        void OutOfRange(string name, Func<DateTimeOffset?> operation)
+        {
+            try { _ = operation(); }
+            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.Operation == "Read" && error.ColumnOrdinal == 0)
+            {
+                observations++;
+                return;
+            }
+            throw new InvalidDataException(name + " did not fail at the UTC result reader.");
+        }
+        void Missing(string name, string reason, Func<DateTimeOffset?> operation)
+        {
+            try { _ = operation(); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == reason)
+            {
+                observations++;
+                return;
+            }
+            throw new InvalidDataException(name + " converted a reference-dependent instant using a missing context.");
+        }
         void RequiredNull<T>(string label, Func<T> operation)
         {
             try { _ = operation(); }
@@ -257,6 +353,7 @@ def check(directory, profiles):
     checksums = {entry["logicalPath"]: entry["sourceChecksum"] for entry in manifest["sourceCoverage"]}
     catalogs = {"catalog:" + hashlib.sha256((profiles / (PROFILES[family] + ".json")).read_bytes()).hexdigest()
                 for family in ("MySql", "MariaDb")}
+    exclusions = {name: reason for name, _, _, _, reason in utc_context_sites()}
     with TemporaryDirectory() as temporary:
         source_root = Path(temporary)
         write(source_root)
@@ -281,13 +378,17 @@ def check(directory, profiles):
                         raise ValueError("An explicit Off temporal control was rewritten.")
                     continue
                 installed = {t["profileIdentity"] for t in site["templates"]}
+                method = methods[site["source"]["startLine"]]
                 for catalog in catalogs:
                     candidates = [c for c in site["candidates"] if c["provenance"] == catalog]
-                    if site["classification"] != "Compiled" or len(candidates) != 3 or any(
+                    if method in exclusions:
+                        expected = exclusions[method]
+                        if len(candidates) != 3 or any(c["rejectionReason"] != expected or c["profileIdentity"] in installed for c in candidates):
+                            raise ValueError(f"{method} needs the precise rejected profile reason {expected}.")
+                    elif site["classification"] != "Compiled" or len(candidates) != 3 or any(
                             c["rejectionReason"] or c["profileIdentity"] not in installed for c in candidates):
-                        method = methods[site["source"]["startLine"]]
                         raise ValueError(f"{method} has no compiled template for an installed MySQL-family profile.")
-    print(f"{len(sites)} temporal methods compiled on six MySQL-family profiles with explicit Off controls.")
+    print(f"{len(sites)-len(exclusions)} temporal methods compiled and {len(exclusions)} context refusals verified on six MySQL-family profiles with explicit Off controls.")
 
 
 if __name__ == "__main__":

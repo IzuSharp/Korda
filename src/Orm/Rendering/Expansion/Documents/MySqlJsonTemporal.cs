@@ -8,6 +8,20 @@ internal static class MySqlJsonTemporal
     internal static bool TimestampFits(DateTime value) => value.Year >= 1000 && value <= LastTimestamp;
     internal static string LastTimestampText => LastTimestamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 
+    internal static KordaOrmException MissingContext(ISqlWriter writer, bool query, string missing)
+    {
+        var profile = writer.Profile;
+        var capabilities = writer is RenderContext context ? context.Capabilities :
+            profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+        string receiver = query ? "json-query" : "json-value";
+        string variant = "mysql-family." + receiver + "." + missing;
+        string reason = "document.mysql-family.json-path." + missing;
+        if (capabilities.Find("document." + receiver, variant) is { State: SqlCapabilityState.Unsupported } selected &&
+            selected.ReasonId == reason && capabilities.Find("document.returning", variant) is { State: SqlCapabilityState.Unsupported } result &&
+            result.ReasonId == reason) return ExpansionSelect.Unsupported(profile, reason);
+        return ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
+    }
+
     internal static (string Value, string Invalid) RoundConstructed(string item, string store, int precision, bool utcInstant)
     {
         bool time = IsTime(store);

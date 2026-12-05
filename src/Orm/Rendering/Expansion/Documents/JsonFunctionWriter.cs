@@ -95,13 +95,21 @@ internal static class JsonFunctionWriter
         if (options && op is FunctionId.JsonValue or FunctionId.JsonQuery && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
             node = MySqlDocumentPathWriter.RequiredTextWire(node, writer);
-            if (op == FunctionId.JsonValue) node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
+            if (op == FunctionId.JsonValue)
+            {
+                if (node.Returning?.Id.Value == "date" && MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return;
+                if (writer is RenderContext context) MySqlBoundJsonQueryTemporal.CheckValueContext(node, context);
+                node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
+            }
         }
+        if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && op is FunctionId.JsonValue or FunctionId.JsonQuery &&
+            node.Returning?.Id.Value == "timestamptz" && MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return;
         var pathResult = MySqlDocumentPathWriter.WireType(node.Returning ?? node.ResultType);
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
             op is FunctionId.JsonValue or FunctionId.JsonQuery && MySqlJsonScalarWire.TryWrite(node, writer)) return;
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
-            (MySqlJsonConstructedResult.TryWrite(node, writer) || MySqlJsonExactNumberResult.TryWrite(node, writer))) return;
+            (MySqlJsonConstructedResult.TryWrite(node, writer) || MySqlJsonUtcResult.TryWrite(node, writer) ||
+             MySqlJsonExactNumberResult.TryWrite(node, writer))) return;
         if (options && mysql && op == FunctionId.JsonValue &&
             pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor &&
             !JsonConstructorResult.Binary(pathResult) && !MySqlJsonBoolean.Accepts(pathResult) && !MySqlJsonUuid.Accepts(pathResult) && MySqlJsonCharacter.Width(node) is null)

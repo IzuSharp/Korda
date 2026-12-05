@@ -90,6 +90,115 @@ foreach (int limit in new[] { 32766, 41 })
             throw new InvalidDataException("The SQL/JSON operation must preserve " + reason);
         }
         // Inspect both published call paths in the same pre-existing transaction.
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,Func<string>,DateOnly?>[] {
+            NestedTemporalQueries.FrozenBoundPathValue, OriginalNestedTemporalQueries.FrozenBoundPathValue })
+        {
+            var trace = new List<string>();
+            JsonText? Document() { trace.Add("doc"); return Sql.Json("""{"dates":[{"v":"2024-02-29"},{"v":"now"}]}"""); }
+            string Path(string path) { trace.Add("path"); return path; }
+            if (read(owner, Document, () => Path("$.dates[0].v")) != new DateOnly(2024,2,29) ||
+                !trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("Frozen document/path capture changed.");
+            trace.Clear();
+            Check(s => _ = read(s, Document, () => Path("$.dates[1].v")), "document.sqlite.json-path.temporal-transaction-start");
+            if (!trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("A rejected pair repeated its capture.");
+            trace.Clear();
+            if (read(owner, Document, () => Path("$.dates.v")) != new DateOnly(1992,1,1) ||
+                !trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("Multi-item JSON_VALUE did not select ON ERROR.");
+            trace.Clear();
+            if (read(owner, Document, () => Path("$.dates[ * ].v")) != new DateOnly(1992,1,1) ||
+                !trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("The captured wildcard consumed an item before its path error.");
+        }
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,Func<string>,DateTimeOffset?>[] {
+            NestedTemporalQueries.FrozenBoundPathQuery, OriginalNestedTemporalQueries.FrozenBoundPathQuery })
+        {
+            var dates = Sql.Json("""{"a":"2020-02-03 12:13:14.123456+00","b":"2020-02-03 12:13:14.123456"}""");
+            if (read(owner, () => dates, () => "$.a") != new DateTimeOffset(2020,2,3,12,13,14,TimeSpan.Zero).AddTicks(1234560))
+                throw new InvalidDataException("The selected UTC member changed.");
+            Check(s => _ = read(s, () => dates, () => "$.b"), "document.sqlite.json-path.temporal-session-zone");
+            Check(s => _ = read(s, () => null, () => "$[01]"), "document.sqlite.json-path.path");
+        }
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,DateOnly?>[] {
+            NestedTemporalQueries.FrozenStrictIndex, OriginalNestedTemporalQueries.FrozenStrictIndex })
+        {
+            int visits = 0;
+            JsonText? Document(string text) { visits++; return Sql.Json(text); }
+            if (read(owner, () => Document("""{"dates":[{"v":"now"},{"v":"2024-02-29"}]}""")) != new DateOnly(2024,2,29) ||
+                read(owner, () => Document("""[{"dates":[{"v":"now"},{"v":"now"}]}]""")) != new DateOnly(1992,1,1) ||
+                visits != 2) throw new InvalidDataException("Strict JSON selection inspected a skipped member or repeated a capture.");
+        }
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,DateOnly?>[] {
+            NestedTemporalQueries.FrozenUnwrappedWildcard, OriginalNestedTemporalQueries.FrozenUnwrappedWildcard })
+        {
+            int visits = 0;
+            JsonText? Document(string text) { visits++; return Sql.Json(text); }
+            if (read(owner, () => Document("""{"v":[{},{"a":"2024-02-29"}]}""")) != new DateOnly(2024,2,29) ||
+                read(owner, () => Document("""{"v":[{"a":"now"},{"a":"2024-02-29"}]}""")) != new DateOnly(1992,1,1) ||
+                read(owner, () => Document("""{"v":[]}""")) != new DateOnly(1991,1,1) || visits != 3)
+                throw new InvalidDataException("The unwrapped wildcard inspected a discarded match or took the wrong path outcome.");
+        }
+        void Frozen<T>(Func<OrmSession,Func<JsonText?>,T?>[] calls, string text, T expected) where T : struct
+        {
+            foreach (var read in calls)
+            {
+                int captured = 0;
+                if (!Equals(read(owner, () => { captured++; return Sql.Json(text); }), expected) || captured != 1)
+                    throw new InvalidDataException("A frozen canonical temporal source changed its result or capture count.");
+            }
+        }
+        Frozen<TimeOnly>([NestedTemporalQueries.FrozenTimeValue, OriginalNestedTemporalQueries.FrozenTimeValue,
+            NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery],
+            """{"selected":"12:13:14.123500"}""", new TimeOnly(12,13,14,124));
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,TimeOnly?>[] { NestedTemporalQueries.FrozenTimeValue,
+            OriginalNestedTemporalQueries.FrozenTimeValue, NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery })
+            if (read(owner, () => Sql.Json("""{"selected":"    today      "}""")) is not null)
+                throw new InvalidDataException("TIME accepted a padded relative-day keyword.");
+        Frozen<DateTime>([NestedTemporalQueries.FrozenStampValue, OriginalNestedTemporalQueries.FrozenStampValue,
+            NestedTemporalQueries.FrozenStampQuery, OriginalNestedTemporalQueries.FrozenStampQuery],
+            """{"selected":"0300-02-28 23:59:59.999501","unselected":"now"}""", new DateTime(300,3,1));
+        var utcCalls = new Func<OrmSession,Func<JsonText?>,DateTimeOffset?>[] {
+            NestedTemporalQueries.FrozenUtcValue, OriginalNestedTemporalQueries.FrozenUtcValue,
+            NestedTemporalQueries.FrozenUtcQuery, OriginalNestedTemporalQueries.FrozenUtcQuery };
+        Frozen(utcCalls, """{"selected":"2020-02-03 12:13:14.123456+00"}""",
+            new DateTimeOffset(2020,2,3,12,13,14,TimeSpan.Zero).AddTicks(1234560));
+        Frozen(utcCalls, """{"selected":"0300-03-01 00:00:01.123456+00:00:02"}""",
+            new DateTimeOffset(300,2,28,23,59,59,TimeSpan.Zero).AddTicks(1234560));
+        Frozen(utcCalls, """{"selected":"2024-01-01 12:34:56.123456-000042"}""",
+            new DateTimeOffset(2024,1,1,13,16,56,TimeSpan.Zero).AddTicks(1234560));
+        Frozen(utcCalls, """{"selected":"2024-02-29T00:00:00+00:00:01"}""", new DateTimeOffset(2024,2,28,23,59,59,TimeSpan.Zero));
+        Frozen(utcCalls, """{"selected":"2024-02-29T00:00:00.12-00:00:01"}""",
+            new DateTimeOffset(2024,2,29,0,0,1,TimeSpan.Zero).AddMilliseconds(120));
+        Frozen<TimeOnly>([NestedTemporalQueries.FrozenTimeValue, OriginalNestedTemporalQueries.FrozenTimeValue,
+            NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery],
+            """{"selected":"12:13:14"}""", new TimeOnly(12,13,14));
+        Frozen<DateTime>([NestedTemporalQueries.FrozenStampValue, OriginalNestedTemporalQueries.FrozenStampValue,
+            NestedTemporalQueries.FrozenStampQuery, OriginalNestedTemporalQueries.FrozenStampQuery],
+            """{"selected":"0300-02-28T23:59:59.1"}""", new DateTime(300,2,28,23,59,59).AddMilliseconds(100));
+        foreach (var read in utcCalls)
+            Check(s => _ = read(s, () => Sql.Json("""{"selected":"2020-02-03 12:13:14.123456"}""")),
+                "document.sqlite.json-path.temporal-session-zone");
+        foreach (var (read, query) in new (Func<OrmSession,Func<JsonText?>,DateOnly?>,bool)[] {
+            (NestedTemporalQueries.FrozenDateValue, false), (OriginalNestedTemporalQueries.FrozenDateValue, false),
+            (NestedTemporalQueries.FrozenDateQuery, true), (OriginalNestedTemporalQueries.FrozenDateQuery, true) })
+        {
+            var errorDay = new DateOnly(1992,1,1);
+            foreach (var (doc, expected) in new (string?,DateOnly?)[] {
+                (null, null), ("{}", null), ("""{"selected":null}""", query ? errorDay : null),
+                ("""{"other":"now","selected":"2024-02-29"}""", new DateOnly(2024,2,29)),
+                ("""{"selected":"0300-02-29"}""", errorDay), ("""{"selected":"0400-02-29"}""", new DateOnly(400,2,29)),
+                ("""{"selected":"2023-02-29"}""", errorDay) })
+            {
+                int captures = 0;
+                if (read(owner, () => { captures++; return doc is null ? null : Sql.Json(doc); }) != expected || captures != 1)
+                    throw new InvalidDataException("The frozen JSON date changed its value or read its document more than once.");
+            }
+            foreach (var (doc, reason) in new[] {
+                ("""{"selected":"01/02/03"}""", "temporal-date-order"), ("""{"selected":"now"}""", "temporal-transaction-start") })
+            {
+                int captures = 0;
+                Check(s => _ = read(s, () => { captures++; return Sql.Json(doc); }), "document.sqlite.json-path." + reason);
+                if (captures != 1) throw new InvalidDataException("A rejected temporal input repeated its capture.");
+            }
+        }
 CONTEXT_CALLS
         beforeOrm.CommandText = "INSERT INTO context_input VALUES (7) RETURNING v";
         if (!Equals(beforeOrm.ExecuteScalar(), 7L)) throw new InvalidDataException("Context detection lost the caller transaction.");
@@ -321,5 +430,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 94 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 188 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 94
+    assert len(primary) == 106 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 212 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 106

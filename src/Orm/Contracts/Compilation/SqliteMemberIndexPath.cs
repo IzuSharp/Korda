@@ -61,6 +61,86 @@ internal static class SqliteMemberIndexPath
         return true;
     }
 
+    // The path was validated by the occurrence layout or by ResolveTemporalPath. Keep the same
+    // member/index grammar and last-key semantics as the physical JSON1 walk.
+    internal static List<JsonElement> Select(string path, JsonElement root)
+    {
+        var input = path.AsSpan().Trim(" \t\r\n".AsSpan());
+        int first = input.IndexOf('$');
+        bool strict = input[..first].Trim().Equals("strict", StringComparison.OrdinalIgnoreCase);
+        input = input[first..];
+        List<JsonElement> items = [root];
+        for (int i = 1; i < input.Length && items.Count > 0;)
+        {
+            List<JsonElement> next = [];
+            if (input[i++] == '.')
+            {
+                int start = i;
+                string member;
+                if (input[i] == '"')
+                {
+                    ReadQuoted(input, ref i, true);
+                    using var name = JsonDocument.Parse(input[start..i].ToString());
+                    member = name.RootElement.GetString()!;
+                }
+                else
+                {
+                    ReadName(input, ref i);
+                    member = input[start..i].ToString();
+                }
+                foreach (var item in items)
+                {
+                    if (strict && (item.ValueKind != JsonValueKind.Object || !item.TryGetProperty(member, out _)))
+                        return []; // A structural error takes the path policy even if another item matched.
+                    AddMember(item, member, strict, next);
+                }
+            }
+            else
+            {
+                int close = input[i..].IndexOf(']');
+                var subscript = input.Slice(i, close).Trim(" \t\r\n");
+                bool wildcard = subscript.SequenceEqual("*");
+                int index = wildcard ? 0 : int.Parse(subscript, CultureInfo.InvariantCulture);
+                i += close + 1;
+                foreach (var item in items)
+                {
+                    if (item.ValueKind == JsonValueKind.Array)
+                    {
+                        if (wildcard) next.AddRange(item.EnumerateArray());
+                        else if (index < item.GetArrayLength()) next.Add(item[index]);
+                        else if (strict) return [];
+                    }
+                    else if (strict) return [];
+                    else if (wildcard || index == 0) next.Add(item);
+                }
+            }
+            items = next;
+        }
+        return items;
+    }
+
+    internal static List<JsonElement> SelectLaxMember(JsonElement item, string member)
+    {
+        List<JsonElement> selected = [];
+        AddMember(item, member, false, selected);
+        return selected;
+    }
+
+    private static void AddMember(JsonElement item, string member, bool strict, List<JsonElement> selected)
+    {
+        if (!strict && item.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var element in item.EnumerateArray())
+                AddObjectMember(element);
+        }
+        else AddObjectMember(item);
+
+        void AddObjectMember(JsonElement element)
+        {
+            if (element.ValueKind == JsonValueKind.Object && element.TryGetProperty(member, out var value)) selected.Add(value);
+        }
+    }
+
     private static int ItemMethodLength(ReadOnlySpan<char> text)
     {
         const string whitespace = " \t\r\n";

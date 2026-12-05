@@ -1,0 +1,159 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+using MySqlConnector;
+
+internal static class JsonFrozenTemporalTests
+{
+    internal static void Run(OrmSession session, SqlProfile profile)
+    {
+        JsonFrozenUtcTests.Run(session, profile);
+        var source = Sql.Param("document", Sql.GetDataType<JsonText?>());
+        var selector = Sql.Param("selector", SqlTypes.Text);
+        var document = Sql.Value(source);
+        DateOnly? empty = new(1991, 1, 1), error = new(1992, 1, 1), leap = new(2024, 2, 29);
+        string padding = new('x', 70000);
+        foreach (bool dynamicPath in new[] { false, true })
+        {
+            var path = dynamicPath ? Sql.Value(selector) : Sql.Literal("$.v");
+            var field = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var template = SqlRenderer.Render(Sql.Select(field), profile);
+            foreach (var (text, member, expected) in new (string?, string, DateOnly?)[]
+            {
+                ("{\"pad\":\"" + padding + "\",\"v\":\"2024-02-29\"}", "$.v", leap),
+                (null, "$.v", null), ("{}", "$.v", empty), ("""{"v":null}""", "$.v", error),
+                ("""{"v":"now","v":"2024-02-29"}""", "$.v", leap),
+                ("""{"v":"2024-02-30"}""", "$.v", error), ("""{"v":"0999-12-31"}""", "$.v", error),
+                ("""{"v":"2024-02-29","nested":[{"day":"2000-03-02"}]}""", "$.nested[0].day",
+                    dynamicPath ? new DateOnly(2000, 3, 2) : leap)
+            })
+            {
+                var values = ParameterValues.Empty.With(source, text is null ? (JsonText?)null : Sql.Json(text));
+                if (dynamicPath) values = values.With(selector, member);
+                if (template.Bind(values).Single(session) != expected)
+                    throw new InvalidDataException($"The checked date at {member} changed its selected value or outcome.");
+            }
+            var relative = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"now"}"""));
+            var bad = ParameterValues.Empty.With(source, (JsonText?)Sql.Json(
+                "{\"v\":\"now\",\"pad\":\"" + padding + "\",\"bad\":1e131072}"));
+            if (dynamicPath)
+            {
+                relative = relative.With(selector, "$.v");
+                bad = bad.With(selector, "$.v");
+            }
+            try
+            {
+                template.Bind(relative);
+                throw new InvalidDataException("Expected the missing transaction-start diagnostic before opening a command.");
+            }
+            catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
+                ex.Operation == "document.mysql-family.json-path.temporal-transaction-start") { }
+            var invalidInput = template.Bind(bad);
+            try
+            {
+                invalidInput.Single(session);
+                throw new InvalidDataException("The unselected invalid number must fail before temporal conversion.");
+            }
+            catch (MySqlException ex) when (ex.SqlState == "22003") { }
+        }
+        foreach (var (text, path, expected) in new (string, string, DateOnly?)[]
+        {
+            ("""[{"v":"now"}]""", "strict $.v", error),
+            ("""{}""", "strict $.v", error),
+            ("""{"v":"2024-02-29"}""", "strict $.v", leap),
+            ("""[{"v":"2024-02-29"}]""", "lax $.v", leap),
+            ("""{"v":"now","levels":[{"v":"2024-02-29"}]}""", "$.levels[0].v", leap),
+            ("""{"levels":[]}""", "strict $.levels[0].v", error),
+            ("\"2024-02-29\"", "$[0]", leap),
+            ("\"2024-02-29\"", "$", leap)
+        })
+        {
+            var selected = Sql.JsonQuery(document, Sql.Literal(path)).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var plan = SqlRenderer.Render(Sql.Select(selected), profile);
+            var parameters = ParameterValues.Empty.With(source, (JsonText?)Sql.Json(text));
+            if (plan.Bind(parameters).Single(session) != expected)
+                throw new InvalidDataException($"The fixed selector {path} changed its selected date or error branch.");
+        }
+        foreach (bool capturedPath in new[] { false, true })
+        {
+            var path = capturedPath ? Sql.Value(selector) : Sql.Literal("$.v");
+            var time = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableTime);
+            var timestamp = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableTimestamp.Precision(3));
+            var timePlan = SqlRenderer.Render(Sql.Select(time), profile);
+            var timestampPlan = SqlRenderer.Render(Sql.Select(timestamp), profile);
+            var clock = new TimeOnly(12, 13, 14);
+            foreach (var (text, micros) in new[] { ("12:13:14", 0), ("12:13:14.1", 100000),
+                ("12:13:14.01", 10000), ("12:13:14.12345", 123450) })
+            {
+                if (timePlan.Bind(Parameters(text)).Single(session) != clock.Add(TimeSpan.FromMicroseconds(micros)))
+                    throw new InvalidDataException($"The JSON clock {text} lost fractional precision.");
+            }
+            foreach (var (text, expected) in new (string, DateTime?)[]
+            {
+                ("2024-02-29", new(2024, 2, 29)), ("2023-02-29", null),
+                ("1999-12-31T23:59:59.9995", new(1999, 12, 31, 23, 59, 59, 999)),
+                ("2000-01-01 00:00:00.0005", new(2000, 1, 1, 0, 0, 0, 1))
+            })
+            {
+                if (timestampPlan.Bind(Parameters(text)).Single(session) != expected)
+                    throw new InvalidDataException($"The JSON timestamp {text} changed its calendar or PostgreSQL rounding.");
+            }
+
+            ParameterValues Parameters(string text)
+            {
+                var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("{\"v\":\"" + text + "\"}"));
+                return capturedPath ? values.With(selector, "$.v") : values;
+            }
+        }
+        foreach (bool captured in new[] { false, true })
+        {
+            var path = captured ? Sql.Value(selector) : Sql.Literal("$.v");
+            var scalar = Sql.JsonValue(document, path).Returning(SqlTypes.NullableDate).NullOnError();
+            var plan = SqlRenderer.Render(Sql.Select(scalar), profile);
+            foreach (var (token, reason) in new[] { ("now", "transaction-start"), ("today", "transaction-start"),
+                ("tomorrow", "transaction-start"), ("yesterday", "transaction-start"), ("01/02/03", "date-order") })
+            {
+                var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("{\"v\":\"" + token + "\"}"));
+                if (captured) values = values.With(selector, "$.v");
+                try
+                {
+                    plan.Bind(values);
+                    throw new InvalidDataException($"The missing JSON_VALUE context for {token} went undetected.");
+                }
+                catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
+                    ex.Operation == "document.mysql-family.json-path.temporal-" + reason) { }
+            }
+            var ordinary = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29","unused":"now"}"""));
+            if (captured) ordinary = ordinary.With(selector, "$.v");
+            if (plan.Bind(ordinary).Single(session) != leap)
+                throw new InvalidDataException("An unselected relative date changed the checked VALUE.");
+        }
+        foreach (bool captured in new[] { false, true })
+        {
+            var path = captured ? Sql.Value(selector) : Sql.Literal("$.v");
+            foreach (var field in new[] { Sql.JsonValue(document, path), Sql.JsonQuery(document, path) })
+            {
+                var calendar = field.Returning(SqlTypes.NullableDate).DefaultOnError(Sql.Literal(error));
+                var plan = SqlRenderer.Render(Sql.Select(calendar), profile);
+                foreach (var (text, expected) in new (string, DateOnly?)[]
+                {
+                    ("Feb 29 2024", leap), ("29 FEBRUARY 2024", leap), ("3 mar 2000", new(2000, 3, 3)),
+                    ("February 29 1900", error), ("Apr 31 2024", error), ("epoch", new(1970, 1, 1)),
+                    ("20240229", leap)
+                })
+                {
+                    var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("{\"v\":\"" + text + "\"}"));
+                    if (captured) values = values.With(selector, "$.v");
+                    if (plan.Bind(values).Single(session) != expected)
+                        throw new InvalidDataException($"A checked calendar changed {text} for {(captured ? "captured" : "fixed")} selection.");
+                }
+            }
+        }
+        var fractional = Sql.JsonQuery(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp.Precision(3));
+        var rounded = SqlRenderer.Render(Sql.Select(fractional), profile);
+        var midnight = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29 23:59:59.999500"}"""));
+        if (rounded.Bind(midnight).Single(session) != new DateTime(2024, 3, 1))
+            throw new InvalidDataException("Timestamp rounding lost the carry across a leap day.");
+    }
+}

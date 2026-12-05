@@ -53,6 +53,76 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     internal bool ProvesDocument(SqlNode node, bool query) => SqliteJsonFixedInput.EveryScalarLeaf(node,
         leaf => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind, singletonArraysOnly: query);
 
+    private const string DaysInMonth = "CASE WHEN m=2 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0)) " +
+        "WHEN m IN (4,6,9,11) THEN 30 ELSE 31 END";
+
+    internal void WriteBoundMember(bool query, ISqlWriter writer)
+    {
+        // Bind checked the selected lexical form. SQL distinguishes an invalid
+        // calendar day, an input error, a missing member and a JSON null.
+        string valid = Kind == "time" ? "length(word)>=8 AND substr(word,3,1)=':' AND substr(word,6,1)=':'" :
+            (Kind == "date" ? "length(word)=10" : "length(word)>=19") +
+                " AND substr(word,5,1)='-' AND substr(word,8,1)='-' AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
+
+        writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? "1" : "0")} " +
+            $"WHEN json_type(j)='text' THEN (SELECT CASE WHEN {valid} THEN ");
+        if (Kind == "timestamptz") WriteBoundInstant(writer);
+        else if (Kind == "date") writer.Write("word");
+        else
+        {
+            string canonical = Kind == "timestamp"
+                ? "substr(word,1,10)||'T'||substr(word,12,8)||'.'||substr(substr(word,21)||'000000',1,6)"
+                : "substr(word,1,8)||'.'||substr(substr(word,10)||'000000',1,6)";
+            writer.Write("(SELECT ");
+            WriteRounded("v", writer);
+            writer.Write(" FROM (SELECT " + canonical + " AS v LIMIT 1 OFFSET 0))");
+        }
+        writer.Write(" ELSE 1 END FROM (SELECT word,CAST(substr(word,1,4) AS INTEGER) AS y," +
+            "CAST(substr(word,6,2) AS INTEGER) AS m,CAST(substr(word,9,2) AS INTEGER) AS d " +
+            "FROM (SELECT j ->> '$' AS word))) ELSE 1 END");
+    }
+
+    // SQLite's built-in datetime modifiers lose microseconds and the 3.45
+    // calendar disagrees on proleptic Gregorian centuries. A PostgreSQL offset
+    // shifts a valid local date by at most one day in either direction.
+    private void WriteBoundInstant(ISqlWriter writer)
+    {
+        writer.Write("""
+            coalesce((WITH suffix(tail) AS (SELECT substr(word,20)), zone(pos,tail) AS (
+              SELECT max(instr(tail,'+'),instr(tail,'-'),instr(lower(tail),'z')),tail FROM suffix
+            ), offset_parts(parts,compact,sign,frac) AS (
+              SELECT replace(substr(tail,pos+1),':',''),instr(substr(tail,pos+1),':')=0,
+                CASE substr(tail,pos,1) WHEN '-' THEN -1 ELSE 1 END,
+                CASE WHEN substr(tail,1,1)='.' THEN substr(substr(tail,2,pos-2)||'000000',1,6) ELSE '000000' END FROM zone
+            ), offset_clock(h,mn,s,sign,frac) AS (
+              SELECT CAST(CASE WHEN compact AND length(parts)>2 THEN substr(parts,1,length(parts)-2) ELSE substr(parts,1,2) END AS INTEGER),
+                CAST(CASE WHEN compact AND length(parts)>2 THEN substr(parts,-2) ELSE substr(parts,3,2) END AS INTEGER),
+                CASE WHEN compact THEN 0 ELSE CAST(substr(parts,5,2) AS INTEGER) END,sign,frac FROM offset_parts
+            ), utc_clock(n,frac) AS (
+              SELECT CAST(substr(word,12,2) AS INTEGER)*3600+CAST(substr(word,15,2) AS INTEGER)*60+
+                CAST(substr(word,18,2) AS INTEGER)-sign*(h*3600+mn*60+s),frac
+              FROM offset_clock WHERE h<=15 AND mn<=59 AND s<=59
+            ), utc_day(stamp,sec,frac) AS (
+              SELECT CASE WHEN n<0 THEN CASE
+                WHEN d>1 THEN printf('%04d-%02d-%02d',y,m,d-1)
+                WHEN m>1 THEN printf('%04d-%02d-%02d',y,m-1,CASE
+                  WHEN m=3 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0))
+                  WHEN m IN (5,7,10,12) THEN 30 ELSE 31 END)
+                WHEN y>1 THEN printf('%04d-12-31',y-1) ELSE abs(-9223372036854775808) END
+              WHEN n>=86400 THEN CASE WHEN d<
+            """ + DaysInMonth + """
+                 THEN printf('%04d-%02d-%02d',y,m,d+1) WHEN m<12 THEN printf('%04d-%02d-01',y,m+1)
+                WHEN y<9999 THEN printf('%04d-01-01',y+1) ELSE abs(-9223372036854775808) END
+              ELSE substr(word,1,10) END,(n+86400)%86400,frac FROM utc_clock
+            ), utc_value(v) AS MATERIALIZED (
+              SELECT stamp||printf('T%02d:%02d:%02d.',sec/3600,sec/60%60,sec%60)||frac||'Z'
+              FROM utc_day
+            ) SELECT
+            """ + " ");
+        WriteRounded("v", writer);
+        writer.Write(" FROM utc_value),1)");
+    }
+
     internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, ISqlWriter writer)
     {
         // A wrapper leaves a single ISO temporal input unchanged in PostgreSQL.
@@ -108,7 +178,12 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         string yearOverflow = Kind == "timestamptz" ? "abs(-9223372036854775808)" : "'10000-01-01T00:00:00'";
         string carried = time
             ? "CASE WHEN " + whole + "='23:59:59' THEN '24:00:00' ELSE time(" + whole + ",'+1 second') END"
-            : "coalesce(strftime('%Y-%m-%dT%H:%M:%S'," + whole + ",'+1 second')," + yearOverflow + ")";
+            : "CASE WHEN substr(" + whole + ",12,8)<>'23:59:59' THEN substr(" + whole + ",1,11)||" +
+                "time(substr(" + whole + ",12,8),'+1 second') ELSE (SELECT CASE WHEN d<" + DaysInMonth +
+                " THEN printf('%04d-%02d-%02dT00:00:00',y,m,d+1) WHEN m<12 THEN printf('%04d-%02d-01T00:00:00',y,m+1) " +
+                "WHEN y<9999 THEN printf('%04d-01-01T00:00:00',y+1) ELSE " + yearOverflow +
+                " END FROM (SELECT CAST(substr(" + whole + ",1,4) AS INTEGER) AS y,CAST(substr(" + whole +
+                ",6,2) AS INTEGER) AS m,CAST(substr(" + whole + ",9,2) AS INTEGER) AS d)) END";
         writer.Write("(CASE WHEN " + value + " IS NULL THEN NULL WHEN " + rounded + "=1000000 THEN (" + carried +
             ")||'.000000' ELSE " + whole + "||'.'||printf('%06d'," + rounded + ") END)");
         if (Kind == "timestamptz") writer.Write("||'Z'");

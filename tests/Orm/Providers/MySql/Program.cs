@@ -40,6 +40,7 @@ else
     await MySqlJsonDecimalTests.Run(session);
 }
 await JsonTemporalPrecisionTests.Run(session);
+JsonFrozenTemporalTests.Run(session, profile);
 await JsonIntegerTests.Run(session, family);
 await JsonRequiredNumberTests.Run(session);
 JsonChoiceResultTests.Run(session);
