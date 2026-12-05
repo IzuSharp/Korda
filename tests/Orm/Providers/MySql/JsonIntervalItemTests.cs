@@ -69,6 +69,33 @@ internal static class JsonIntervalItemTests
         var sizes = Sql.Select(size).From(table).ToList(session);
         if (sizes.Count != 3 || sizes.Any(value => value != TimeSpan.FromSeconds(1)))
             throw new InvalidDataException("A singleton integer array lost its size in elapsed seconds.");
+        var captured = Sql.Param("elapsed_integer", SqlTypes.NullableInt64);
+        var mixed = Sql.JsonArray(table.Column("n", SqlTypes.NullableInt64), Sql.Value(captured),
+            Sql.Literal(ulong.MaxValue, SqlTypes.UInt64));
+        var mixedSize = SqlRenderer.Render(Sql.Select(Sql.JsonValue(mixed, rootSize).Returning(duration)
+            .ErrorOnEmpty().ErrorOnError()).From(table), profile);
+        if (!mixedSize.Parameters.Select(p => p.Slot).SequenceEqual([captured.Id]))
+            throw new InvalidDataException("The integer array lost its signed input slot.");
+        foreach (long? value in new long?[] { null, long.MinValue, long.MaxValue })
+            if (!mixedSize.Bind(ParameterValues.Empty.With(captured, value)).ToList(session)
+                .SequenceEqual(Enumerable.Repeat<TimeSpan?>(TimeSpan.FromSeconds(3), 3)))
+                throw new InvalidDataException("SQL NULL or rebinding changed a three-element integer constructor's size.");
+        int maximum = profile.Family == DatabaseFamily.MySql ? 46 : 42;
+        foreach (int length in new[] { 0, maximum, maximum + 1 })
+        {
+            var array = Sql.JsonArray(Enumerable.Repeat<IField>(Sql.Value(captured), length));
+            var sized = Sql.Select(Sql.JsonQuery(array, rootSize).Returning(duration).NullOnError());
+            if (length > maximum)
+            {
+                try { SqlRenderer.Render(sized, profile); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { continue; }
+                throw new InvalidDataException("An unproved integer array packet size reached its interval projection.");
+            }
+            var plan = SqlRenderer.Render(sized, profile);
+            var args = length == 0 ? ParameterValues.Empty : ParameterValues.Empty.With(captured, (long?)long.MinValue);
+            if (plan.Bind(args).Single(session) != TimeSpan.FromSeconds(length))
+                throw new InvalidDataException("The zero or maximum proven array did not preserve its size.");
+        }
         var selected = Sql.Select(fromStore.ErrorOnEmpty().DefaultOnError(rowDefault)).From(table);
         if (profile.Family == DatabaseFamily.MySql)
         {

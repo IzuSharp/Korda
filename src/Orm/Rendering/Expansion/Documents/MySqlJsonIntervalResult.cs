@@ -50,10 +50,11 @@ internal static class MySqlJsonIntervalResult
 
     private static void WriteSizeBranch(SqlNode document, bool strict, string present, ISqlWriter writer)
     {
-        if (document is JsonConstructionNode)
+        if (document is JsonConstructionNode array)
         {
-            // JSON_ARRAY of one bounded integer includes its SQL NULL as a JSON null.
-            writer.Write(" WHEN " + present + "=1 THEN 1000000");
+            // Each integer, including a SQL NULL, produces one JSON array element.
+            long micros = array.Arguments.Length * 1_000_000L;
+            writer.Write(FormattableString.Invariant($" WHEN {present}=1 THEN {micros}"));
             return;
         }
         // A MariaDB JSON column retains its text and the complete JSONB input check

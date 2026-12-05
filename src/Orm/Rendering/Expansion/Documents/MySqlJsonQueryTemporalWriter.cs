@@ -67,8 +67,8 @@ internal static class MySqlJsonQueryTemporalWriter
         // large or non-binary64 JSON sibling through MySQL's binary JSON parser.
         if (validateRoot && document is JsonConstructionNode)
         {
-            // A single fixed-width integer column produces a valid JSON array even for
-            // SQL NULL. Visit the caller's expression so column scope is preserved.
+            // The bounded integer constructor produces a valid array, also for SQL NULL.
+            // Visit it to preserve the original captures and column scope.
             writer.Write("JSON_TABLE(");
             writer.Visit(document, 0);
             writer.Write(",'$' COLUMNS(present FOR ORDINALITY))");

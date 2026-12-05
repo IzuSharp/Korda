@@ -101,6 +101,15 @@ internal static class JsonFrozenUtcTests
             if (!values.SequenceEqual(new DateTimeOffset?[] { utc, utc, utc }))
                 throw new InvalidDataException("The type of a row's integer array did not select the UTC conversion fallback.");
         }
+        var captured = Sql.Param("root_integer", SqlTypes.NullableInt64);
+        var pair = Sql.JsonArray(items.Column("item", SqlTypes.NullableInt64), Sql.Value(captured));
+        var typedPair = Sql.JsonValue(pair, path).Returning(target)
+            .ErrorOnEmpty().DefaultOnError(Sql.Literal((DateTimeOffset?)utc, target));
+        var pairPlan = SqlRenderer.Render(Sql.Select(typedPair).From(items), profile);
+        if (!pairPlan.Parameters.Select(p => p.Slot).SequenceEqual([captured.Id]) ||
+            !pairPlan.Bind(ParameterValues.Empty.With(captured, (long?)null)).ToList(session)
+                .SequenceEqual(Enumerable.Repeat<DateTimeOffset?>(utc, 3)))
+            throw new InvalidDataException("A mixed captured/column array changed its SQL/JSON type or lost the capture.");
         if (profile.Family == DatabaseFamily.MySql)
         {
             foreach (var (i, field) in fields.Index())
