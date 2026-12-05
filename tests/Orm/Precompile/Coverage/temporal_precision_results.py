@@ -13,6 +13,18 @@ TEMPORALS = (
     ("TimestampTz", "DateTimeOffset", "1999-12-31 12:13:14+00", "new DateTimeOffset(1999, 12, 31, 12, 13, 14, TimeSpan.Zero)"),
 )
 
+def utc_context_sites():
+    tokens = (("Clock", " now ", "transaction-start"), ("Order", "04/05/2001 06:07:08+00", "date-order"),
+              ("Local", "2000-01-01T00:00:00", "session-zone"), ("Zone", "2000-07-01 00:00:00 America/New_York", "zone-rules"),
+              ("Escaped", "\tNOW\n", "transaction-start"))
+    for label, token, missing in tokens:
+        for suffix, receiver, wrapper in (("Value", "Value", ""), ("Query", "Query", ""),
+                                          ("Array", "Query", ".WithUnconditionalWrapper()")):
+            if label == "Escaped" and receiver == "Query":
+                continue
+            yield ("UtcContext" + label + suffix, json.dumps({"v": token}, separators=(",", ":")), receiver, wrapper,
+                   "document.mysql-family.json-path.temporal-" + missing)
+
 
 def write(directory):
     directory.mkdir(parents=True, exist_ok=True)
@@ -189,6 +201,19 @@ def write(directory):
                        f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{doc}""")), Sql.Literal("{path}")){wrapper}'
                        '.Returning(SqlTypes.NullableTimestampTz).DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(bad))).Single(s);')
         compare(mysql, tag, empty + ", " + error, expected)
+    for method, document, receiver, wrapper, reason in utc_context_sites():
+        methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, DateTimeOffset? fallback) => '
+                       f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{document}""")), Sql.Literal("$.v")){wrapper}'
+                       '.Returning(SqlTypes.NullableTimestampTz).DefaultOnError(Sql.Value(fallback))).Single(s);')
+        for cls in ("PrecisionOff", "PrecisionAuto"):
+            mysql.append(f'        Missing("{method}", "{reason}", () => {cls}.{method}(s, {error}));')
+    for tag, wrapper in (("Default", ""), ("Array", ".WithUnconditionalWrapper()")):
+        method = "UtcEscaped" + tag
+        document = json.dumps({"v": "\tNOW\n"}, separators=(",", ":"))
+        methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, DateTimeOffset? fallback) => '
+                       f'Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""{document}""")), Sql.Literal("$.v")){wrapper}'
+                       '.Returning(SqlTypes.NullableTimestampTz).DefaultOnError(Sql.Value(fallback))).Single(s);')
+        compare(mysql, method, error, error)
     for receiver in ("Value", "Query"):
         method = "UtcRootType" + receiver
         methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, JsonText? doc, DateTimeOffset? bad) => '
@@ -247,6 +272,16 @@ internal static class PrecisionChecks
                 throw new InvalidDataException($"{label}: expected {expected}, ordinary {a}, compiled {b}");
             observations += 2;
         }
+        void Missing(string name, string reason, Func<DateTimeOffset?> operation)
+        {
+            try { _ = operation(); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == reason)
+            {
+                observations++;
+                return;
+            }
+            throw new InvalidDataException(name + " converted a reference-dependent instant using a missing context.");
+        }
         void RequiredNull<T>(string label, Func<T> operation)
         {
             try { _ = operation(); }
@@ -289,6 +324,7 @@ def check(directory, profiles):
     checksums = {entry["logicalPath"]: entry["sourceChecksum"] for entry in manifest["sourceCoverage"]}
     catalogs = {"catalog:" + hashlib.sha256((profiles / (PROFILES[family] + ".json")).read_bytes()).hexdigest()
                 for family in ("MySql", "MariaDb")}
+    exclusions = {name: reason for name, _, _, _, reason in utc_context_sites()}
     with TemporaryDirectory() as temporary:
         source_root = Path(temporary)
         write(source_root)
@@ -313,13 +349,17 @@ def check(directory, profiles):
                         raise ValueError("An explicit Off temporal control was rewritten.")
                     continue
                 installed = {t["profileIdentity"] for t in site["templates"]}
+                method = methods[site["source"]["startLine"]]
                 for catalog in catalogs:
                     candidates = [c for c in site["candidates"] if c["provenance"] == catalog]
-                    if site["classification"] != "Compiled" or len(candidates) != 3 or any(
+                    if method in exclusions:
+                        expected = exclusions[method]
+                        if len(candidates) != 3 or any(c["rejectionReason"] != expected or c["profileIdentity"] in installed for c in candidates):
+                            raise ValueError(f"{method} needs the precise rejected profile reason {expected}.")
+                    elif site["classification"] != "Compiled" or len(candidates) != 3 or any(
                             c["rejectionReason"] or c["profileIdentity"] not in installed for c in candidates):
-                        method = methods[site["source"]["startLine"]]
                         raise ValueError(f"{method} has no compiled template for an installed MySQL-family profile.")
-    print(f"{len(sites)} temporal methods compiled on six MySQL-family profiles with explicit Off controls.")
+    print(f"{len(sites)-len(exclusions)} temporal methods compiled and {len(exclusions)} context refusals verified on six MySQL-family profiles with explicit Off controls.")
 
 
 if __name__ == "__main__":
