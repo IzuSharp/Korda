@@ -56,6 +56,35 @@ internal static partial class Program
         Check(Sql.Select(indexed).From(numbers).Where(numberId.Eq(Sql.Literal(6))).Single(session) ==
             new DateTime(2024, 2, 29, 0, 0, 0, DateTimeKind.Unspecified));
 
+        DateTime? timestampError = new DateTime(1980, 1, 1);
+        foreach (var op in new[] { Sql.JsonValue(document, path), Sql.JsonQuery(document, path),
+            Sql.JsonQuery(document, path).WithUnconditionalWrapper() })
+        {
+            var boundClock = SqlRenderer.Render(Sql.Select(op.Returning(SqlTypes.NullableTimestamp.Precision(3))
+                .DefaultOnError(Sql.Literal(timestampError))), profile);
+            DateTime? FromNumber(string token) => boundClock.Bind(ParameterValues.Empty.With(input,
+                (JsonText?)Sql.Json("{\"calendar.day\":" + token + "}"))).Single(session);
+            Check(FromNumber("2.0240229e7") == new DateTime(2024, 2, 29));
+            Check(FromNumber("300.366") == new DateTime(301, 1, 1));
+            Check(FromNumber("20240229.0") == timestampError);
+            Check(FromNumber("2942770101") == timestampError);
+            // SQLite prohibits parameters in view definitions. Install the public SQL with
+            // the same document literal to exercise the minimum engine's parser depth.
+            var definition = boundClock.Sql.Replace("@p0", """'{"calendar.day":20240229}'""", StringComparison.Ordinal);
+            SqlTemplates.DeclareMutation("CREATE TEMP VIEW frozen_numeric_stamp(stamp) AS " + definition, profile, [])
+                .Bind(ParameterValues.Empty).Execute(session);
+            var view = Table.Define(Sql.Name("frozen_numeric_stamp"));
+            Check(Sql.Select(view.Column("stamp", SqlTypes.NullableTimestamp.Precision(3))).From(view).Single(session) ==
+                new DateTime(2024, 2, 29));
+            SqlTemplates.DeclareMutation("DROP VIEW frozen_numeric_stamp", profile, []).Bind(ParameterValues.Empty).Execute(session);
+            try
+            {
+                _ = FromNumber("294276.366");
+                throw new InvalidOperationException("A valid PostgreSQL timestamp outside the CLR calendar selected ON ERROR.");
+            }
+            catch (SqliteException ex) when (ex.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { }
+        }
+
         var stored = items.Column("doc", Sql.GetDataType<JsonText?>());
         foreach (var (selectorText, expected) in new (string, DateOnly?[])[]
         {

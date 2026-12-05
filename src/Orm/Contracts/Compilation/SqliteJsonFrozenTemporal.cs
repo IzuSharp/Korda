@@ -69,7 +69,8 @@ internal static class SqliteJsonFrozenTemporal
                 item = item[0];
         if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False) return;
         if (!constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array) return;
-        if (constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.Number)
+        if (item.ValueKind == JsonValueKind.Number && (constraint.ResultType.Id.Value == "date" ||
+            !mysql && constraint.ResultType.Id.Value == "timestamp"))
         {
             var date = SqlJsonNumericDate.Classify(item.GetRawText());
             if (date.Kind == SqlJsonNumericDateKind.NeedsDateOrder) throw MissingContext(mysql, "temporal-date-order");
