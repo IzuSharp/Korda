@@ -296,8 +296,8 @@ internal static class SqliteJsonPathWriter
         if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
         else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer);
         writer.Write(")) END FROM (SELECT ");
-        if (boundTemporalMember is not null && writer is RenderContext context && document is ParameterNode sourceParameter)
-            writer.Write(context.NextParameter(sourceParameter.Slot, -1, sourceParameter.Type,
+        if (boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
+            writer.Write(parameterWriter.NextParameter(sourceParameter.Slot, -1, sourceParameter.Type,
                 ParameterValueConstraint.SqliteJsonTemporalMember, boundTemporalMember));
         else writer.Visit(normalizedTemporal ?? document, 0);
         writer.Write(" AS d");
