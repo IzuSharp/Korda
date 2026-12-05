@@ -91,6 +91,35 @@ internal static class Program
         }
     }
 
+    private sealed class CountConnection() : SqliteConnection("Data Source=:memory:")
+    {
+        internal int Creations;
+        protected override DbCommand CreateDbCommand()
+        {
+            Creations++;
+            return new CountCommand(this);
+        }
+
+        private sealed class CountCommand(CountConnection owner) : SqliteCommand("", owner)
+        {
+            public override int ExecuteNonQuery() => checked((int)(long)Parameters[0].Value!);
+        }
+    }
+
+    private static async Task RepeatWithUnknownCount(ProtocolServices services)
+    {
+        using var connection = new CountConnection();
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        var input = Sql.Param("count", SqlTypes.Int64);
+        var template = SqlTemplates.DeclareMutation("update sample set n=@p0", services.Profile,
+            [new(input.Id, -1, 0, "p0", input.Type.Descriptor)]);
+        var sets = new long[] { 2, -1, 5 }.Select(count => ParameterValues.Empty.With(input, count)).ToArray();
+        var result = BatchPlan.Repeat(template, sets).Execute(session);
+        Require(result.Kind == BatchExecutionKind.Sequential && result.Outcome == BatchOutcome.Completed);
+        Require(result.RecordsAffected is null && result.Commands.Select(item => item.RecordsAffected).SequenceEqual([2, -1, 5]));
+        Require(connection.Creations == 1 && connection.State == ConnectionState.Closed);
+    }
+
     private static void SequentialFailure(ProtocolServices services)
     {
         var execute = new IOException("execute");
@@ -111,6 +140,7 @@ internal static class Program
     {
         if (args.Contains("native")) Require(!RuntimeFeature.IsDynamicCodeSupported);
         var services = new ProtocolServices();
+        await RepeatWithUnknownCount(services);
         SequentialFailure(services);
         await NativeBatch(services);
         await AdmissionRaces(services);
@@ -227,7 +257,12 @@ internal static class Program
                 first.Parameters[0] != second.Parameters[0] && (long)first.Parameters[0].Value! == 5 &&
                 (long)second.Parameters[0].Value! == 7);
         };
-        var result = await BatchPlan.Create(Entry(5), Entry(7)).ExecuteAsync(session, cancellationToken: cts.Token);
+        var prefix = Entry(5);
+        var wrongProfile = services.Profile with { MinimumVersion = new Version(3, 46) };
+        var last = SqlTemplates.DeclareMutation("update example set n=1", wrongProfile, []).Bind(ParameterValues.Empty).AsCommand();
+        Code("KORM-EXEC-001", () => BatchPlan.Create(prefix, last).Execute(session));
+        Require(connection.Batches == 0 && connection.State == ConnectionState.Closed);
+        var result = await BatchPlan.Create(prefix, Entry(7)).ExecuteAsync(session, cancellationToken: cts.Token);
         Require(result.Kind == BatchExecutionKind.ProviderBatch && result.RecordsAffected == 2 &&
             result.Commands.Select(c => c.RecordsAffected).SequenceEqual([1, 1]) && connection.State == ConnectionState.Closed);
         var primary = new InvalidDataException("provider");
@@ -245,6 +280,18 @@ internal static class Program
         connection.OnBatchDispose = connection.OnClose = null;
         Require(connection.Batches == 2 && connection.Disposals == 2 && connection.State == ConnectionState.Closed);
         connection.OnExecute = null;
+        var delayed = new OutputValue<long>();
+        var withOutput = new ExecutionCommand("select output", services.Profile, CommandType.Text, new(),
+            new OutputArguments(delayed), ExecutionResultContract.UnknownRaw);
+        connection.OnBatchDispose = () =>
+        {
+            Require(!delayed.IsAvailable);
+            throw disposing;
+        };
+        try { BatchPlan.Create(withOutput).Execute(session); throw new InvalidDataException("Expected owner disposal to fail."); }
+        catch (InvalidOperationException error) when (ReferenceEquals(error, disposing)) { }
+        Require(!delayed.IsAvailable && connection.State == ConnectionState.Closed);
+        connection.OnBatchDispose = null;
         BatchPlan.Create(Entry(2)).Execute(session);
         await session.DisposeAsync();
     }
