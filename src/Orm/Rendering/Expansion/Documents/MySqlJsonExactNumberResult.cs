@@ -48,14 +48,21 @@ internal static class MySqlJsonExactNumberResult
         string alias = prefix + "j";
         string present = alias + ".present";
         bool validateInput = checkedNumber && node.Arguments[0] is ParameterNode;
-        if (validateInput)
+        bool outerValidation = validateInput && profile.Family == DatabaseFamily.MySql;
+        string inputAlias = prefix + "k_document_input";
+        Action? writeInput = null;
+        if (outerValidation)
         {
-            // Evaluate the checked conversion only in the selected SQL expression.
-            // A throwing subquery can otherwise run in an unselected outer CASE.
-            writer.Write("(CASE WHEN ABS(");
-            MySqlJsonNumericDocument.WriteValidityOperand(node.Arguments[0], writer);
+            // MySQL may evaluate a nested throwing CTE before an outer CASE.
+            // Keep the overflow in the selected expression and bind the source once.
+            writeInput = () => writer.Write(inputAlias + ".doc");
+            writer.Write("(SELECT CASE WHEN ABS(");
+            MySqlJsonNumericDocument.Write(writer, writeInput, returnDocument: false);
             writer.Write(")=0 THEN ");
         }
+        else if (validateInput)
+            writeInput = () => MySqlJsonNumericDocument.Write(writer,
+                () => MySqlJsonScalarText.WriteDocumentText(node.Arguments[0], writer), returnDocument: true);
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty);
         if (selectedNumber && node.Operation == FunctionId.JsonValue)
@@ -92,11 +99,17 @@ internal static class MySqlJsonExactNumberResult
         bool preserveNumbers = profile.Family == DatabaseFamily.MySql;
         if (selectedNumber)
         {
-            if (checkedValue) MySqlJsonNumericValueInput.Write(node.Arguments[0], bound, chain, writer);
-            else MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], bound, chain, writer);
+            if (checkedValue) MySqlJsonNumericValueInput.Write(node.Arguments[0], bound, chain, writer, writeInput);
+            else MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], bound, chain, writer, writeInput);
             writer.Write(" AS " + alias);
             JsonNumberDigits.Write(prefix, 65, writer, trackTrailingDigits: true);
-            writer.Write(validateInput ? ") END)" : ")");
+            writer.Write(")");
+            if (outerValidation)
+            {
+                writer.Write(" END FROM (SELECT CONVERT(");
+                MySqlJsonScalarText.WriteDocumentText(node.Arguments[0], writer);
+                writer.Write(" USING utf8mb4) AS doc LIMIT 1) AS " + inputAlias + ")");
+            }
             return true;
         }
         if (bound is not null)

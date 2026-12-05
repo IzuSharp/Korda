@@ -4,10 +4,10 @@ internal static class MySqlJsonNumericDocument
 {
     // PostgreSQL accepts JSON text and converts the complete input to JSONB before
     // evaluating a SQL/JSON path. Defer this check until the SQL expression runs.
-    internal static void WriteValidityOperand(SqlNode document, ISqlWriter writer)
+    internal static void Write(ISqlWriter writer, Action writeInput, bool returnDocument)
     {
         writer.Write("(WITH supplied AS (SELECT CONVERT(");
-        MySqlJsonScalarText.WriteDocumentText(document, writer);
+        writeInput();
         writer.Write(" USING utf8mb4) AS raw LIMIT 1), input_text AS (SELECT raw,REPLACE(raw,0x5c5c,'_') AS slashes FROM supplied)," +
             // Erase pairs of backslashes before detecting escaped NULs or quotes.
             // Removing complete quoted strings leaves only numeric tokens and JSON syntax.
@@ -30,6 +30,8 @@ internal static class MySqlJsonNumericDocument
             "SELECT CASE WHEN LOCATE(0x5c7530303030,BINARY slashes)>0 OR EXISTS(SELECT 1 FROM digits " +
             "WHERE exp>1073741823 OR frac-exp>16383 OR TRIM(LEADING '0' FROM d)<>'' AND " +
             "beforedot-CHAR_LENGTH(d)+CHAR_LENGTH(TRIM(LEADING '0' FROM d))+exp>131072) " +
-            "THEN CAST('-9223372036854775808' AS SIGNED) ELSE 0 END FROM input_text)");
+            (returnDocument
+                ? "THEN CAST(ABS(CAST('-9223372036854775808' AS SIGNED)+IF(raw IS NOT NULL,0,1)) AS CHAR) ELSE raw"
+                : "THEN CAST('-9223372036854775808' AS SIGNED) ELSE 0") + " END FROM input_text)");
     }
 }
