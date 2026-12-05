@@ -179,13 +179,16 @@ internal static class SqliteJsonLiteralResultCases
             .Select(field => field + "/" + field + "/" + field).ToArray();
         var shortDateInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + "\"")) + "]"));
         var shortStampInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + " 04:05:06.1236\"")) + "]"));
+        var shortClockInput = Sql.Literal(Sql.Json("""["01/01/02 04:05:06.1236","12/01/09 04:05:06.1236+03:30","04/06/08 04:05:06.1236-0230"]"""));
         foreach (bool query in new[] { false, true })
         {
             string receiver = query ? "query" : "value";
             var dates = query ? Sql.JsonQuery(shortDateInput, bound) : Sql.JsonValue(shortDateInput, bound);
             var stamps = query ? Sql.JsonQuery(shortStampInput, bound) : Sql.JsonValue(shortStampInput, bound);
+            var clocks = query ? Sql.JsonQuery(shortClockInput, bound) : Sql.JsonValue(shortClockInput, bound);
             Save("short-order-" + receiver + "-date", dates.Returning(SqlTypes.NullableDate).NullOnError(), "bound");
             Save("short-order-" + receiver + "-time", stamps.Returning(SqlTypes.NullableTime.Precision(3)).NullOnError(), "bound");
+            Save("short-order-" + receiver + "-clock", clocks.Returning(SqlTypes.NullableTime.Precision(3)).NullOnError(), "bound");
             Save("short-order-" + receiver + "-timestamp", stamps.Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError(), "bound");
             var changingOrder = Sql.Literal(Sql.Json("""{"v":"01/01/02"}"""));
             var selected = query ? Sql.JsonQuery(changingOrder, Sql.Literal("$.v")) : Sql.JsonValue(changingOrder, Sql.Literal("$.v"));

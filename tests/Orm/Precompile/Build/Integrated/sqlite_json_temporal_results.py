@@ -132,6 +132,7 @@ CONTEXT_CALLS
         foreach (var (path, expected) in new (string, TimeOnly?)[] {
             ("$[0]", new(12,34)), ("$[1]", new TimeOnly(12,34,56).Add(TimeSpan.FromTicks(10))), ("$[2]", null), ("$[3]", TimeOnly.MinValue),
             ("$[4]", new TimeOnly(13,23,45).Add(TimeSpan.FromTicks(1234000))), ("$[5]", new TimeOnly(4,5,6).Add(TimeSpan.FromTicks(10))),
+            ("$[6]", new TimeOnly(4,5,6).Add(TimeSpan.FromTicks(1236000))), ("$[7]", new TimeOnly(4,5,6).Add(TimeSpan.FromTicks(10))),
             ("$.missing", null) })
         {
             int calls = 0;
