@@ -29,10 +29,10 @@ public static class Queries {
     manifest = json.loads((store / "generations" / json.loads(pointer)["inputHash"] / "manifest.json").read_bytes())
     missed, compiled = manifest["sites"]
     assert missed["classification"] == "RuntimeProfileUnknown" and missed["diagnostics"][0]["code"] == "ORMPC027", missed
-    assert len(missed["candidates"]) == 8 and not missed["templates"]
+    assert len(missed["candidates"]) == 14 and not missed["templates"]
     assert all(row["provenance"].startswith("catalog:") and row["rejectionReason"] == "literal.requires-dialect-encoder"
                for row in missed["candidates"]), missed
-    assert compiled["classification"] == "Compiled" and len(compiled["templates"]) == 8, compiled
+    assert compiled["classification"] == "Compiled" and len(compiled["templates"]) == 14, compiled
     source.write_text(source.read_text().replace("SqliteProfile.Create()", "SqliteProfile.Create(1)")
                      .replace("Sql.Select(Sql.Literal(3.50m))", "Sql.Select(Sql.BitXor(Sql.Value(3), Sql.Value(5)))")
                      .replace("static decimal Exact", "static int Exact"))

@@ -148,7 +148,7 @@ def check_profiles(intermediate, selected, assets):
         family = file["metadata"]["KordaOrmProviderFamily"]
         suffix, digest = assets[family]
         assert file["file"]["fullPath"].endswith(suffix) and file["file"]["sha256"] == digest
-        counts["catalog:" + digest] = 3 if family in ("MySql", "MariaDb") else 1
+        counts["catalog:" + digest] = 6 if family in ("MySql", "MariaDb") else 1
     store = intermediate / "KordaOrm"
     pointer = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())

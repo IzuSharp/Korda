@@ -371,6 +371,8 @@ def write(directory):
         for index, value in enumerate(values, start=1):
             expected = "(DateOnly?)null" if value is None else "new DateOnly(" + ",".join(str(int(part)) for part in value.split("-")) + ")"
             compare(mysql, name, str(index), expected)
+    methods.append("    internal static int MeasuredSessionValue(OrmSession s, int value) => Sql.Select(Sql.Value(value)).Single(s);")
+    (directory / "MeasuredSessionChecks.cs").write_text(Path(__file__).with_name("MeasuredSessionChecks.cs.txt").read_text())
     for name in ("PrecisionAuto", "PrecisionOff"):
         attr = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Ordinary temporal result control.")]\n' if name == "PrecisionOff" else ""
         (directory / (name + ".cs")).write_text("using Korda.Orm; using Korda.Orm.Execution;\n" + attr +
@@ -437,6 +439,8 @@ internal static class PrecisionChecks
 """ + "\n".join(common) + """
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
+            MeasuredSessionChecks.Run((MySqlConnector.MySqlConnection)connection, family,
+                Environment.GetEnvironmentVariable("KORDA_TASK06_DSN")!).GetAwaiter().GetResult();
             using var setup = connection.CreateCommand();
             setup.CommandText = "CREATE TEMPORARY TABLE utc_array_items(id INT PRIMARY KEY,item BIGINT NULL)";
             setup.ExecuteNonQuery();
@@ -504,12 +508,12 @@ def check(directory, profiles):
                     candidates = [c for c in site["candidates"] if c["provenance"] == catalog]
                     if method in exclusions:
                         expected = exclusions[method]
-                        if len(candidates) != 3 or any(c["rejectionReason"] != expected or c["profileIdentity"] in installed for c in candidates):
+                        if len(candidates) != 6 or any(c["rejectionReason"] != expected or c["profileIdentity"] in installed for c in candidates):
                             raise ValueError(f"{method} needs the precise rejected profile reason {expected}.")
-                    elif site["classification"] != "Compiled" or len(candidates) != 3 or any(
+                    elif site["classification"] != "Compiled" or len(candidates) != 6 or any(
                             c["rejectionReason"] or c["profileIdentity"] not in installed for c in candidates):
                         raise ValueError(f"{method} has no compiled template for an installed MySQL-family profile.")
-    print(f"{len(sites)-len(exclusions)} temporal methods compiled and {len(exclusions)} context refusals verified on six MySQL-family profiles with explicit Off controls.")
+    print(f"{len(sites)-len(exclusions)} temporal methods compiled and {len(exclusions)} context refusals verified on twelve MySQL-family profiles with explicit Off controls.")
 
 
 if __name__ == "__main__":

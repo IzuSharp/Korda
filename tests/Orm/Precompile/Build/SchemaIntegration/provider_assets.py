@@ -47,7 +47,7 @@ public static class Reader {
         reference = XML.SubElement(items, "ProjectReference", Include=str(dialect))
         items.append(catalog)
         XML.ElementTree(consumer).write(path, encoding="utf-8")
-        count = 3 if family in ("MySql", "MariaDb") else 1
+        count = 6 if family in ("MySql", "MariaDb") else 1
         # All candidates render SELECT 1 AS "Value1" (backticks for the MySQL family).
         # SQL bytes account for each template. There is only one executable variant.
         sql_bytes = len('SELECT 1 AS "Value1"'.encode("utf-8")) * count

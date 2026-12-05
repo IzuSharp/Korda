@@ -21,6 +21,10 @@
       "max_parameters": "65535",
       "rules_version": "0.3.0",
       "time_zone": "+00:00"
+    },
+    "DefaultSessionSettings": {
+      "block_encryption_mode": "aes-128-ecb",
+      "have_compress": "YES"
     }
   },
   "Entries": [
