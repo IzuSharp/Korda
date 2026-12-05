@@ -48,6 +48,9 @@ elif role == "server":
     record("server", args=args, port=port)
     if case == "early":
         sys.exit(23)
+    if case == "unix-socket":
+        local = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        local.bind(option("--socket"))
     sock = socket.socket()
     sock.bind(("127.0.0.1",port))
     sock.listen(8)
@@ -175,6 +178,19 @@ class OwnedServices(unittest.TestCase):
                         self.assertEqual("--mysqlx=0" in servers[0]["args"], family == "mysql")
                 self.assertNotIn(env_key, os.environ)
                 self.assert_clean()
+
+    def test_mysql_family_socket_in_long_private_data_directory(self):
+        parent = self.root / ("long-directory-" * 9)
+        parent.mkdir()
+        self.case = "unix-socket"
+        with patch.object(tempfile, "tempdir", str(parent)):
+            for family in ("mysql", "mariadb"):
+                with self.subTest(family=family):
+                    with service.orm_services(self.ctx, {f"orm-{family}-server"}):
+                        data = Path(self.events("init")[-1]["data"])
+                        self.assertTrue(data.is_relative_to(parent))
+                        self.assertTrue((data / "socket").is_socket())
+                    self.assert_clean()
 
     def test_document_packet_fixture_changes_only_the_owned_server_startup(self):
         for family in ("mysql", "mariadb"):
