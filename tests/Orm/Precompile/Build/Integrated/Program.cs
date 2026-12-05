@@ -61,6 +61,29 @@ internal static class Program
     private static string FaultProbe(SqliteConnection db, SqliteServices services) =>
         Sql.Select(Sql.Upper(Sql.Value("abc"))).First(OrmSession.Borrow(db, SqliteProfile.Create(), services));
 
+    private static JsonText? JsonMember(Func<JsonText?> read, OrmSession session) =>
+        Sql.Select(Json.Value(Sql.Value(read(), Sql.GetDataType<JsonText?>()), JsonPath.Property("n"))).Single(session);
+
+    private static bool HasJsonMember(Func<JsonText?> read, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Json.Exists(Sql.Value(read(), Sql.GetDataType<JsonText?>()), JsonPath.Property("n"))).ToList(session).Count != 0;
+
+    private static void CheckJsonMember(OrmSession session)
+    {
+        foreach (var (input, expectedValue, expectedPresence) in new (string?, string?, bool)[]
+        {
+            (null, null, false), ("{}", null, false), ("""{"n":null}""", "null", true),
+            ("""{"n":"null"}""", "\"null\"", true)
+        })
+        {
+            int reads = 0;
+            JsonText? ReadDocument() { reads++; return input is null ? null : JsonText.Parse(input); }
+            var value = JsonMember(ReadDocument, session);
+            bool present = HasJsonMember(ReadDocument, session);
+            if (value?.ToString() != expectedValue || present != expectedPresence || reads != 2)
+                throw new InvalidDataException($"Wrong JSON member for {input ?? "SQL NULL"}: {value}, {present}, {reads} reads.");
+        }
+    }
+
     public static void Main(string[] args)
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected a native executable.");
@@ -77,7 +100,9 @@ internal static class Program
         {
             // The Off binary executes the specific Fluent method removed by the linker.
         }
-        CheckDeclared(connection, OrmSession.Borrow(connection, SqliteProfile.Create(), probeServices), enabled);
+        var probeSession = OrmSession.Borrow(connection, SqliteProfile.Create(), probeServices);
+        CheckJsonMember(probeSession);
+        CheckDeclared(connection, probeSession, enabled);
         foreach (int limit in new[] { 32766, 41 })
         {
             var profile = SqliteProfile.Create(limit);
