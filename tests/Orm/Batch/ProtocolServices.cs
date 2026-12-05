@@ -7,7 +7,7 @@ using Korda.Orm.Execution;
 namespace Korda.Orm.Testing;
 
 /// <summary>SQLite transport control with closed scalar readers and independently selectable batch capabilities.</summary>
-public sealed class ProtocolServices : ProviderServices
+public class ProtocolServices : ProviderServices
 {
     public override SqlProfile Profile { get; } = RenderProfiles.Sqlite();
     public override ProviderCapabilities Capabilities { get; } = new(false, false, true);

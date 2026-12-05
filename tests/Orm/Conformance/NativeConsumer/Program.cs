@@ -38,7 +38,7 @@ if (!corpus.Keys.ToHashSet().SetEquals(FixtureCatalog.Constructions.Keys)) throw
 MutationChecks.Run(corpus);
 
 using var observations = JsonDocument.Parse(File.ReadAllBytes(args[1]), options);
-int sqliteCount = 0;
+var observedCases = new HashSet<string>(StringComparer.Ordinal);
 foreach (var observation in observations.RootElement.EnumerateObject())
 {
     var item = corpus[observation.Name];
@@ -47,9 +47,15 @@ foreach (var observation in observations.RootElement.EnumerateObject())
     var rows = observation.Value.GetProperty("rows").Deserialize(context.OracleValueArrayArray)!;
     try { Comparison.Rows(item.ExpectedRows, rows, item.RowComparison, item.FloatTolerance, item.Result); }
     catch (OracleMismatch) { throw new InvalidDataException($"{item.Id}: SQLite row mismatch."); }
-    sqliteCount++;
+    observedCases.Add(item.Id);
 }
-if (sqliteCount == 0) throw new InvalidDataException("Missing SQLite observations.");
+foreach (var item in corpus.Values)
+{
+    if ((item.Id.StartsWith("ORACLE-FAMILY-", StringComparison.Ordinal) ||
+         item.Id.StartsWith("ORACLE-EXTRA-", StringComparison.Ordinal)) &&
+        item.ExpectedSql.GetValueOrDefault("sqlite-3.45") is not null && !observedCases.Contains(item.Id))
+        throw new InvalidDataException($"Missing SQLite reference for {item.Id}.");
+}
 int cells = corpus.Values.Sum(item => item.Profiles.Length);
 Console.WriteLine($"Native AOT verified {corpus.Count} case definitions, {cells} profile cells and six mutated fixtures.");
-Console.WriteLine($"Direct SQLite reference comparisons: {sqliteCount}. Product renderer and provider cells unexecuted: {cells} each.");
+Console.WriteLine($"Direct SQLite reference comparisons: {observedCases.Count}. Product renderer and provider cells unexecuted: {cells} each.");

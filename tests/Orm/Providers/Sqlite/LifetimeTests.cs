@@ -36,6 +36,17 @@ internal static partial class Program
             catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path.path") { }
         }
         Check(await pathTemplate.Bind(jsonValues).SingleAsync(session) == 4);
+        var before = SqlTemplates.Declare<long>("SELECT count(*) AS n FROM row_alias", services.Profile, [],
+            ResultShape.Flat([new(0, "n", SqlTypes.Int64.Descriptor)]));
+        long initial = await before.Bind(ParameterValues.Empty).SingleAsync(session);
+        var insert = SqlTemplates.DeclareMutation("INSERT INTO row_alias(value) VALUES ('cancelled')", services.Profile, []);
+        try
+        {
+            await insert.Bind(ParameterValues.Empty).ExecuteAsync(session, new CancellationToken(true));
+            throw new InvalidOperationException("A pre-cancelled SQLite insert executed.");
+        }
+        catch (OperationCanceledException) { }
+        Check(await before.Bind(ParameterValues.Empty).SingleAsync(session) == initial);
         var total = Sql.Select(Sql.Sum(id).As("Total")).From(table);
         Check(await total.SingleAsync(session) == 3m);
         Check(await total.Where(id.Eq(0L)).SingleAsync(session) == null);

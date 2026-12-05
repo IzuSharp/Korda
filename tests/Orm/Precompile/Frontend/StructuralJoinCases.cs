@@ -124,6 +124,7 @@ internal static partial class StructuralJoinCases
                             !actual.AppliedRuleIds.SequenceEqual(expected.AppliedRuleIds) || actual.Result is null ||
                             !actual.Result.Columns.SequenceEqual(expected.Result.Columns) || !actual.Result.Members.SequenceEqual(expected.Result.Members))
                             throw new InvalidDataException($"Join template differs on {profile.Name}: {fixture.Expression} ({actual.TemplateId} / {expected.Id}; {actual.Sql} / {expected.Sql}).");
+                        FamilyRenderParity.Check(plan, actual, expected.Id, expected.Sql, expected.Result, expected.Parameters, expected.ListParameters);
                         available++;
                     }
                     catch (KordaOrmException error) when (error.Code.StartsWith("KORM-DIALECT-", StringComparison.Ordinal))

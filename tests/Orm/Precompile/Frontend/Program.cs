@@ -78,6 +78,7 @@ void Check(bool value, string reason)
     if (!value) throw new InvalidOperationException(reason);
 }
 var suite = args.FirstOrDefault() ?? "all";
+FamilyRenderParity.Begin(suite);
 if (args.Length == 2) DocumentPathPolicyFixture.Verify(compilation.RemoveAllSyntaxTrees(), profiles, args[1]);
 if (suite is "all" or "retained-values") RetainedValuesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
@@ -85,7 +86,7 @@ if (suite is "all" or "semantics" or "catalog-extensions") ExtensionProtocolCase
 if (suite == "dto-projections") DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "schema-contract") SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-declarations") StructuralDdlCases.VerifyDeclarations(compilation.RemoveAllSyntaxTrees(), profiles);
-if (suite == "ddl-model") StructuralDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "ddl-model") StructuralDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "binding")
 {
     Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
@@ -151,6 +152,7 @@ if (suite is "all" or "evaluation")
 }
 if (suite is "all" or "semantics" or "documents")
 {
+    ArrayQueryCases.VerifyAdvancedJson(compilation.RemoveAllSyntaxTrees(), profiles);
     DocumentFieldCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentOutcomeModels(compilation.RemoveAllSyntaxTrees(), profiles);
 }
@@ -306,4 +308,5 @@ ArrayQueryCases.VerifyModelCollections(compilation.RemoveAllSyntaxTrees(), profi
     ClrIdentityCases.Verify(compilation.RemoveAllSyntaxTrees());
 }
 
+FamilyRenderParity.Verify();
 Console.WriteLine("Passed frontend host checks for suite " + suite + ".");
