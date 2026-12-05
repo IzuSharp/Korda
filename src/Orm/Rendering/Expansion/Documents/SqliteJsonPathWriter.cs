@@ -298,7 +298,7 @@ internal static class SqliteJsonPathWriter
         // The derived-table aliases aren't in scope inside their input SELECTs.
         writer.Write(" END FROM (");
         if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
-        else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer);
+        else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer, arrayWildcard: boundTemporalMember?.PathSlot is not null);
         writer.Write(")) END FROM (SELECT ");
         if (boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
             writer.Write(parameterWriter.NextParameter(sourceParameter.Slot, -1, sourceParameter.Type,
@@ -309,7 +309,8 @@ internal static class SqliteJsonPathWriter
         {
             writer.Write(", ");
             writer.Visit(boundPath is null ? path :
-                boundPath with { Constraint = ParameterValueConstraint.SqliteJsonMemberIndexPath }, 0);
+                boundPath with { Constraint = boundTemporalMember?.PathSlot is not null ? ParameterValueConstraint.SqliteJsonTemporalPath :
+                    ParameterValueConstraint.SqliteJsonMemberIndexPath }, 0);
             writer.Write(" AS bound_path");
         }
         writer.Write(" LIMIT 1 OFFSET 0)), coalesce(");

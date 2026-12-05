@@ -76,9 +76,9 @@ public static class ParameterCapture
         if (mysql && !checkedScalar && !SqliteMemberIndexPath.Accepts(path.Value, allowNullCharacter: false))
             throw new KordaOrmException("KORM-DIALECT-001", "document.mysql-family.json-path.temporal-path",
                 "This MySQL-family temporal conversion requires named members and nonnegative array indices.");
-        if (!mysql && !SqliteMemberIndexPath.Accepts(path.Value))
+        if (!mysql && !SqliteMemberIndexPath.Accepts(path.Value, allowArrayWildcard: true))
             throw new KordaOrmException("KORM-DIALECT-001", "document.sqlite.json-path.path",
-                "The bound SQLite SQL/JSON path requires a root, named members and nonnegative array indices.");
+                "The bound SQLite temporal path requires members, nonnegative indices or array wildcards.");
         return occurrence with { JsonTemporalMember = member with { ResolvedPath = path.Value } };
     }
 
