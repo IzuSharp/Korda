@@ -15,6 +15,7 @@ internal static class StructuralQueryCompiler
         var binding = matcher.Match(call.TargetMethod).Binding;
         if (binding is { ResultRuleId: "document.nullable-value", ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.SqlChild }] } &&
             call.TargetMethod.Name is nameof(Sql.JsonValue) or nameof(Sql.JsonbValue) &&
+            !IsRetainedDocumentPath(call) &&
             !call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value.DescendantsAndSelf().OfType<IInvocationOperation>().Any(path =>
                 matcher.Match(path.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" }) &&
             call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is IInvocationOperation value &&
@@ -34,6 +35,12 @@ internal static class StructuralQueryCompiler
             matcher.Match(operand.TargetMethod).Binding?.ResultRuleId == "comparison.closed");
         return inspectsPredicate ? binding with { ResultRuleId = "comparison.captured" } : binding;
     }
+
+    // The selector is a field of a retained physical table. Its containing SELECT
+    // recovers that relation, while the ordinary value input owns the document snapshot.
+    private static bool IsRetainedDocumentPath(IInvocationOperation call) =>
+        Unwrap(call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value) is IInvocationOperation path &&
+        RoutineValueInputs.RetainedColumn(path);
 
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
         out ImmutableArray<IInvocationOperation> capturedCalls)
@@ -90,7 +97,7 @@ internal static class StructuralQueryCompiler
                 !call.Arguments.Any(a => a.Parameter?.Ordinal == 0 && Unwrap(a.Value) is IInvocationOperation receiver &&
                     matcher.Match(receiver.TargetMethod).Binding is { ResultRuleId: "document.nullable-value",
                         ParameterRoles: [_, { Role: ArgumentRole.RuntimeValue }] }) ||
-                rule is "routine.closed" or "aggregate.filter" or "document.closed-query" or "document.closed-access" or
+                rule is "routine.closed" or "aggregate.filter" or "document.closed-constructor" or "document.closed-query" or "document.closed-access" or
                 "document.closed-change" or "document.closed-outcome" or "advanced.closed-json" || nested?.OperationId == "query.qualify" ||
                 DocumentScalar.OptionalDefault(nested?.OperationId) && call.Arguments.Any(a =>
                     a.Parameter?.Ordinal == 1 && a.Value.ConstantValue is not { HasValue: true, Value: null }))

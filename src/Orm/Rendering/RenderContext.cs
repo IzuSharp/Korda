@@ -16,6 +16,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     private bool staticOnly;
     private ScopeFrame? scope;
     public SqlProfile Profile => profile;
+    internal DialectCapabilitySet Capabilities => capabilities;
     internal string Sql => occurrenceCount <= maximumParameters ? sql.ToString() :
         throw SqlTemplates.ParameterLimit(profile, occurrenceCount, maximumParameters);
     internal ImmutableArray<ParameterOccurrence> Parameters => parameters.ToImmutable();
@@ -47,6 +48,12 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
 
     public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
     {
+        string placeholder = CollectParameter(slot, elementIndex, type, constraint);
+        return placeholder.Length == 0 ? placeholder : profile.Rules!.FormatParameter(placeholder, type, this);
+    }
+
+    internal string CollectParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+    {
         if (staticOnly) throw ExpansionSelect.Unsupported(Profile, "stored-sql.parameter");
         if (++occurrenceCount > maximumParameters) return string.Empty;
         int ordinal = parameters.Count;
@@ -54,8 +61,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
         var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint };
         ParameterConstraintValidator.ValidateMetadata(occurrence);
         parameters.Add(occurrence);
-        var placeholder = name.Length == 0 ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "@" + name;
-        return profile.Rules!.FormatParameter(placeholder, type, this);
+        return name.Length == 0 ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "@" + name;
     }
 
     public void WriteListParameters(ListParameterShape list)

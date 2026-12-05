@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
@@ -34,7 +36,15 @@ internal sealed partial class StructuralSqlOperand
         else
         {
             var args = new object?[method.Parameters.Length];
-            foreach (var argument in call.Arguments) args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
+            bool hasDefault = DocumentOption.StartsDefault(method) ||
+                binding.OperationId is "document.default-on-empty" or "document.default-on-error";
+            foreach (var argument in call.Arguments)
+            {
+                var parameter = argument.Parameter!;
+                args[parameter.Ordinal] = hasDefault && parameter.Ordinal == 1
+                    ? ReadDocumentDefault(argument.Value, parameter.Type)
+                    : Read(argument.Value, parameter.Type);
+            }
             value = StructuralDocumentConstructor.Outcome(method.Name, args, input);
             if (model || binding.OperationId == "document.returning")
                 RecordReceiverOperation(binding, input, StructuralDocumentConstructor.ReceiverKind(args[0], input));
@@ -42,5 +52,20 @@ internal sealed partial class StructuralSqlOperand
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId);
         return true;
+    }
+
+    private object? ReadDocumentDefault(IOperation input, ITypeSymbol type)
+    {
+        if (input is ILocalReferenceOperation column)
+        {
+            var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+            if (NameInspectionLiteral.ReadRetainedPhysicalColumn(column, matcher, bindings) is { } field)
+            {
+                recipes.AddRange(bindings.Select(binding => binding.ReplayRecipeId!));
+                TableReads.Add(column);
+                return field;
+            }
+        }
+        return ReadOperatorOperand(input, type);
     }
 }

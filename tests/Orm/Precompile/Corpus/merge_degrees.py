@@ -27,7 +27,7 @@ def write(directory):
         for index, method in enumerate(source["CSharpMethods"]):
             degree = owner_degree[1] if owner_degree else method["GenericArity"] or "N"
             width = 2 if degree == "N" else int(degree)
-            # A keyed query source containing only the key has no column to update.
+            # The dedicated single-column corpus checks an external primary key and an empty matched update.
             if operation == "keyed-merge.select" and degree == "1":
                 continue
             group = f"MergeDegree{width:02}"

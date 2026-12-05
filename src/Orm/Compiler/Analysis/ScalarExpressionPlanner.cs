@@ -846,11 +846,34 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             witness = NameInspectionLiteral.ReadAtomWitness(argument.Value, type, matcher);
             if (witness is null) return Reject(argument.Value, "ORMPC004", "The field witness needs a closed SQL descriptor.");
         }
-        bool nullableReference = witness is null && type.Carrier is (SpecialType.System_String or SpecialType.System_Array) &&
-            call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1) is { } descriptor &&
-            KnownDescriptor(model, descriptor.Value, type.DescriptorMember(type.InferredDescriptor));
-        var leaf = ScalarLeaf(call, binding, parentGroup, type, nullableReference ? type.InferredDescriptor : witness?.Descriptor);
-        return leaf is null ? null : leaf with { AtomWitness = witness, ExplicitNullableReference = nullableReference };
+        var descriptor = call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1)?.Value;
+        bool nullableReference = witness is null && descriptor is not null &&
+            type.Carrier is (SpecialType.System_String or SpecialType.System_Array) &&
+            KnownDescriptor(model, descriptor, type.DescriptorMember(type.InferredDescriptor));
+        var scalarDescriptor = nullableReference ? type.InferredDescriptor : witness?.Descriptor;
+        var facets = ImmutableArray.CreateBuilder<MethodBinding>();
+        if (RetainsCaptureTypeAtSource && binding.OperationId == "atom.a02.value" && descriptor is IInvocationOperation facet &&
+            facet.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is { } source)
+        {
+            bool fixedFacet = (type.Carrier, facet.TargetMethod.Name, facet.Arguments.Length) switch
+            {
+                (SpecialType.System_String, nameof(DataTypeOperations.Length), 2) =>
+                    KnownDescriptor(model, source, nameof(SqlTypes.Text)) || KnownDescriptor(model, source, nameof(SqlTypes.NullableText)),
+                (SpecialType.System_Decimal, nameof(DataTypeOperations.Precision), 3) =>
+                    KnownDescriptor(model, source, type.Member),
+                (_, nameof(DataTypeOperations.Precision), 2) when type.Descriptor.Id.Value is "time" or "timestamp" =>
+                    KnownDescriptor(model, source, type.Member),
+                _ => false
+            };
+            if (fixedFacet)
+            {
+                scalarDescriptor = TypeInspectionLiteral.Descriptor(facet, matcher, facets, out var diagnostic);
+                if (diagnostic is not null) return Reject(facet, diagnostic, "The captured SQL type facets must be valid.");
+            }
+        }
+        var leaf = ScalarLeaf(call, binding, parentGroup, type, scalarDescriptor);
+        return leaf is null ? null : leaf with { AtomWitness = witness, ExplicitNullableReference = nullableReference,
+            ConstantBindings = leaf.ConstantBindings.AddRange(facets) };
     }
 
     private ScalarExpressionPlan? ScalarLeaf(IInvocationOperation call, MethodBinding binding, int? parentGroup, ScalarValueType type,

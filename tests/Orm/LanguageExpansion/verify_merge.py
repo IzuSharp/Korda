@@ -58,6 +58,12 @@ def postgres(psql, sql_directory):
     rows = run(setup + query + "; SELECT id,price FROM books ORDER BY id;")
     if rows != ["11|15", "12|20", "13|5"]:
         raise AssertionError(f"reordered keyed SELECT: {rows}")
+    positional = (sql_directory / "keyed-select-positional.sql").read_text()
+    ddl = "CREATE TEMP TABLE keyed_position(id bigint, v bigint DEFAULT 901 PRIMARY KEY);"
+    for initial, expected in (("INSERT INTO keyed_position VALUES (41,201);", "201|201"), ("", "201|901")):
+        actual = run(ddl + initial + positional + "; SELECT id,v FROM keyed_position;")
+        if actual != [expected]:
+            raise AssertionError(("positional primary-key MERGE", actual, expected))
     run(setup + "INSERT INTO incoming VALUES (11,22); DO $test$ BEGIN " + query +
         "; RAISE EXCEPTION 'expected SQLSTATE 21000'; EXCEPTION WHEN cardinality_violation THEN NULL; END; $test$;")
     run(setup + """DO $test$ BEGIN

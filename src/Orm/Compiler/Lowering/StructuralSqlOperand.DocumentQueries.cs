@@ -24,8 +24,14 @@ internal sealed partial class StructuralSqlOperand
              binding.ParameterRoles.Any(parameter => parameter.Role != ArgumentRole.SqlChild))) return false;
         if (binding.ParameterRoles.Any(parameter => parameter.Role == ArgumentRole.RuntimeValue)) return false;
         var args = new object?[call.TargetMethod.Parameters.Length];
+        bool hasPath = binding.OperationId is "document.json-value" or "document.json-query" or
+            "document.jsonb-value" or "document.jsonb-query";
         foreach (var argument in call.Arguments)
-            args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
+        {
+            var parameter = argument.Parameter!;
+            args[parameter.Ordinal] = hasPath && parameter.Ordinal == 1
+                ? ReadOperatorOperand(argument.Value, parameter.Type) : Read(argument.Value, parameter.Type);
+        }
         bool change = binding.ResultRuleId == "document.closed-change";
         result = change ? StructuralJsonChange.Apply(call.TargetMethod.Name, args, input) : ReadJsonQuery(call.TargetMethod.Name, args, input);
         if (DocumentScalar.HasOperandRoutes(binding))

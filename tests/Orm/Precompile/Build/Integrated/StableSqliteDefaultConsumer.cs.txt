@@ -7,6 +7,8 @@ internal static class StableSqliteDefaultConsumer
 {
     internal static void Verify(DbConnection connection, OrmSession session)
     {
+        SqliteFloatingReturnConsumer.Verify(session);
+        SqliteRequiredJsonConsumer.Verify(connection, session);
         using var command = connection.CreateCommand();
         command.CommandText = "CREATE TABLE IF NOT EXISTS stable_default_words(id INTEGER PRIMARY KEY, word TEXT)";
         command.ExecuteNonQuery();
@@ -26,6 +28,40 @@ internal static class StableSqliteDefaultConsumer
             (actual,"unused","actual"), (nullItem,"unused",null), (many,"unused",null) })
             Equal(result, StableSqliteDefaultQueries.SingleValue(session, document, fallback),
                 OrdinaryStableSqliteDefaultQueries.SingleValue(session, document, fallback));
+        foreach (var (token, expected) in new[] {
+            ("true", "t"), ("false", "f"), ("\"t\"", "t"), ("\"true\"", "true"),
+            ("1.20", "1.20"), ("1.2300e-5", "0.000012300"), ("-0.00e1", "0.0"),
+            ("1.2e4", "12000"), ("1e-9", "0.000000001"),
+            ("9007199254740993123456789", "9007199254740993123456789") })
+        {
+            var source = Sql.Json("{\"n\":" + token + "}");
+            Equal(expected, StableSqliteDefaultQueries.SingleValue(session, source, "unused"),
+                OrdinaryStableSqliteDefaultQueries.SingleValue(session, source, "unused"));
+        }
+        foreach (var (source, pattern, expected) in new (JsonText?, string, string?)[] {
+            (missing, "a%", "matched"), (missing, "b%", "other"), (actual, "b%", "actual"),
+            (many, "a%", null), (nullItem, "a%", null), (null, "a%", null) })
+        {
+            string? Run(Func<OrmSession, JsonText?, Func<string>, Func<string>, string?> query)
+            {
+                var calls = new List<string>();
+                var result = query(session, source, () => { calls.Add("value"); return "abc"; },
+                    () => { calls.Add("pattern"); return pattern; });
+                if (!calls.SequenceEqual(["value", "pattern"])) throw new InvalidDataException("Pattern capture order changed.");
+                return result;
+            }
+            Equal(expected, Run(StableSqliteDefaultQueries.PatternOnEmpty), Run(OrdinaryStableSqliteDefaultQueries.PatternOnEmpty));
+        }
+        foreach (var (source, minimum, expected) in new (JsonText?, int, string?)[] {
+            (many, 1, "found"), (many, 6, "none"), (actual, 6, "actual"), (missing, 1, null),
+            (nullItem, 1, null), (null, 1, null) })
+        {
+            int calls = 0;
+            int Capture() { calls++; return minimum; }
+            Equal(expected, StableSqliteDefaultQueries.ExistsOnError(session, source, Capture),
+                OrdinaryStableSqliteDefaultQueries.ExistsOnError(session, source, Capture));
+            if (calls != 2) throw new InvalidDataException("The staged EXISTS operand must be captured once per call.");
+        }
         void Lookup(JsonText? document, int id, string? expected) =>
             Equal(expected, StableSqliteDefaultQueries.KeyLookup(session, document, id),
                 OrdinaryStableSqliteDefaultQueries.KeyLookup(session, document, id));
@@ -39,9 +75,21 @@ internal static class StableSqliteDefaultConsumer
         Lookup(missing, 2, "updated");
         foreach (var (document, fallback, result) in new (JsonText?, string?, string?)[] {
             (null,"unused",null), (missing,"unused",null), (many,"multiple","multiple"),
-            (many,null,null), (actual,"unused","\"actual\""), (nullItem,"unused","null") })
+            (many,null,null), (actual,"unused","\"actual\""), (nullItem,"unused","null"),
+            (Sql.Json("""{"n":[{"long":0,"z":[-0.00e1,1.2300e-5]}]}"""), "unused", """{"z": [0.0, 0.000012300], "long": 0}"""),
+            (Sql.Json("""{"n":[{"a":1,"\u0061":2.00}]}"""), "unused", """{"a": 2.00}""") })
             Equal(result, StableSqliteDefaultQueries.QueryValue(session, document, fallback),
                 OrdinaryStableSqliteDefaultQueries.QueryValue(session, document, fallback));
+        foreach (var (document, id, onEmpty, onError) in new (JsonText?, int, string?, string?)[] {
+            (missing, 1, "irst", null), (missing, 2, "pdated", null), (missing, 3, null, null),
+            (many, 1, null, "irst"), (many, 2, null, "pdated"), (many, 3, null, null),
+            (null, 1, null, null), (nullItem, 2, null, null), (actual, 1, "actual", "actual") })
+        {
+            Equal(onEmpty, StableSqliteDefaultQueries.RowSliceOnEmpty(session, document, id),
+                OrdinaryStableSqliteDefaultQueries.RowSliceOnEmpty(session, document, id));
+            Equal(onError, StableSqliteDefaultQueries.RowSliceOnError(session, document, id),
+                OrdinaryStableSqliteDefaultQueries.RowSliceOnError(session, document, id));
+        }
         foreach (var (path, first, second) in new[] {
             ("$.items[0]", "one", "\"one\""), ("$.items[1]", "two", "\"two\""),
             ("$.absent", "fallback", (string?)null), ("strict $.absent", (string?)null, "fallback") })

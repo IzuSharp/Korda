@@ -37,7 +37,8 @@ internal static class MySqlResultConversions
             }
             if (
                 typeId is not ("int16" or "int32" or "uint64" or "float32" or "uuid" or "timestamptz") &&
-                !(family == DatabaseFamily.MariaDb && typeId is "int64" or "interval-day-second")) continue;
+                !(family == DatabaseFamily.MariaDb && typeId is "int64" or "interval-day-second") &&
+                !(family == DatabaseFamily.MySql && typeId == "json")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
@@ -46,6 +47,7 @@ internal static class MySqlResultConversions
             {
                 ConversionId = typeId switch
                 {
+                    "json" => "mysql.json-query.text",
                     "int64" => "mariadb.signed.int64",
                     "interval-day-second" => "mariadb.literal.interval-micros",
                     "uint64" => "mysql.expression.uint64",
@@ -63,6 +65,7 @@ internal static class MySqlResultConversions
         bool Carries(SqlNode node)
         {
             node = SqlSemanticBuilder.Unalias(node);
+            if (typeId == "json" && MySqlJsonPacket.TextualJson(node)) return true;
             if (typeId is "int16" or "int32" && WindowFunction(node) is { Arguments: [var first], Function:
                     FunctionId.FirstValue or FunctionId.LastValue or FunctionId.NthValue or FunctionId.Lead or FunctionId.Lag })
                 return family == DatabaseFamily.MySql || Carries(first);
@@ -81,6 +84,8 @@ internal static class MySqlResultConversions
             switch (node)
             {
                 case FunctionNode { Function: FunctionId.Microsecond } when family == DatabaseFamily.MySql && typeId == "int32":
+                case JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Returning: { } result }
+                    when typeId == "uuid" && MySqlJsonUuid.Accepts(result):
                 case FunctionNode { Function: FunctionId.Uuid } when family == DatabaseFamily.MySql && typeId == "uuid":
                     return true;
                 // Direct result parameters and literals may use a wider signed protocol type.
@@ -125,9 +130,10 @@ internal static class MySqlResultConversions
                     when targetId == typeId && typeId is "int16" or "int32" or "int64":
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
-                case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
-                    when typeId == target?.Id.Value && (target == SqlTypes.NullableFloat32.Descriptor ||
-                        target == SqlTypes.NullableInt16.Descriptor || target == SqlTypes.NullableInt32.Descriptor):
+                case JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Returning: var target }
+                    when typeId == target?.Id.Value && (target == SqlTypes.NullableFloat32.Descriptor || target == SqlTypes.Float32.Descriptor ||
+                        target == SqlTypes.NullableInt16.Descriptor || target == SqlTypes.Int16.Descriptor ||
+                        target == SqlTypes.NullableInt32.Descriptor || target == SqlTypes.Int32.Descriptor):
                 case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
                     when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.Instant, Arguments: [ParameterNode] } when typeId == "timestamptz":

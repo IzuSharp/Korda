@@ -5,7 +5,9 @@ internal static class JsonTemporalPrecisionTests
 {
     internal static async Task Run(OrmSession session)
     {
+        await ConstructedTemporalQuery(session);
         var path = Sql.Literal("$.n", SqlTypes.Text);
+        await CapturedSelector(session);
         long quantum = TimeSpan.TicksPerSecond;
         for (int precision = 0; precision < 6; precision++, quantum /= 10)
         {
@@ -35,5 +37,58 @@ internal static class JsonTemporalPrecisionTests
                 await Sql.Select(Extract("{\"n\":null}").ErrorOnError()).SingleAsync(session) is not null)
                 throw new Exception("JSON extraction changed the physical value or fallback at " + type.Descriptor);
         }
+    }
+
+    private static async Task CapturedSelector(OrmSession session)
+    {
+        var leap = new DateOnly(2024, 2, 29);
+        var missing = new DateOnly(1980, 1, 1);
+        var invalid = new DateOnly(1990, 1, 1);
+        var document = Sql.Value(JsonText.Parse("""{"a.b":["2024-02-29",null],"bad":"no-date","two":[1,2]}"""));
+        foreach (var (path, expected) in new (string, DateOnly?)[] {
+            ("$.\"a.b\"[0]", leap), ("$.missing", missing), ("$.bad", invalid),
+            ("$.two[*]", invalid), ("$.\"a.b\"[last]", null) })
+        {
+            var field = Sql.JsonValue(document, Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Value((DateOnly?)missing)).DefaultOnError(Sql.Value((DateOnly?)invalid));
+            if (await Sql.Select(field).SingleAsync(session) != expected)
+                throw new Exception("Incorrect temporal outcome for captured JSON selector " + path);
+        }
+    }
+
+    private static async Task ConstructedTemporalQuery(OrmSession session)
+    {
+        var path = Sql.Literal("$[0]");
+        var leap = new DateOnly(2024, 2, 29);
+        var midnight = new TimeOnly(0, 0, 0, 0, 1);
+        var local = leap.ToDateTime(new TimeOnly(23, 59, 59, 999, 999));
+        var date = Sql.JsonQuery(Sql.JsonArray(Sql.Value<DateOnly?>(leap)), path).Returning(SqlTypes.Date);
+        var clock = Sql.JsonQuery(Sql.JsonArray(Sql.Value<TimeOnly?>(midnight)), path).WithUnconditionalWrapper()
+            .Returning(SqlTypes.NullableTime);
+        var stamp = Sql.JsonQuery(Sql.JsonArray(Sql.Value(local)), path).Returning(SqlTypes.Timestamp);
+        var jsonNull = Sql.JsonArray(Sql.Value((DateOnly?)null)).NullOnNull();
+        var empty = Sql.JsonArray(Sql.Value((DateOnly?)null)).AbsentOnNull();
+        var fallback = Sql.Value<DateOnly?>(leap);
+        if (await Sql.Select(date).SingleAsync(session) != leap ||
+            await Sql.Select(clock).SingleAsync(session) != midnight ||
+            await Sql.Select(stamp).SingleAsync(session) != local ||
+            await Sql.Select(Sql.JsonQuery(jsonNull, path).Returning(SqlTypes.NullableDate)
+                .DefaultOnError(fallback).ErrorOnEmpty()).SingleAsync(session) != leap ||
+            await Sql.Select(Sql.JsonQuery(empty, path).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(fallback).ErrorOnError()).SingleAsync(session) != leap)
+            throw new Exception("Constructed temporal JSON_QUERY changed the calendar, microseconds or selected outcome.");
+        try
+        {
+            _ = await Sql.Select(Sql.JsonQuery(jsonNull, path).Returning(SqlTypes.Date).NullOnError()).SingleAsync(session);
+            throw new Exception("A required date accepted a SQL NULL projection.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-MAP-003" && error.Operation == "Read") { }
+
+        try
+        {
+            _ = await Sql.Select(Sql.JsonQuery(jsonNull, path).Returning(SqlTypes.NullableDate).ErrorOnError()).SingleAsync(session);
+            throw new Exception("Temporal JSON_QUERY ignored ERROR ON ERROR for JSON null.");
+        }
+        catch (MySqlConnector.MySqlException error) when (error.Number == 1242 && error.SqlState == "21000") { }
     }
 }

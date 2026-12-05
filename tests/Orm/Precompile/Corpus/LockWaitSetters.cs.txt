@@ -1,0 +1,45 @@
+using System.Collections.Generic;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class LockWaitSetters
+{
+    internal static List<int> Explicit(OrmSession session)
+    {
+        var rows = Table.Define(Sql.Name("q10_locked"));
+        return Sql.Select(rows.Column("id", SqlTypes.Int32)).From(rows).ForUpdate().NoWait().ToList(session);
+    }
+
+    internal static List<int> Immediate(OrmSession session)
+    {
+        var rows = Table.Define(Sql.Name("q10_locked"));
+        return Sql.Select(rows.Column("id", SqlTypes.Int32)).From(rows).SetForLockModeNoWait().ToList(session);
+    }
+
+    internal static List<int> Replaced(OrmSession session)
+    {
+        var rows = Table.Define(Sql.Name("q10_locked"));
+        return Sql.Select(rows.Column("id", SqlTypes.Int32)).From(rows)
+            .SetForLockModeNoWait().SetForLockModeSkipLocked().ToList(session);
+    }
+
+    internal static List<int> Bounded(OrmSession session)
+    {
+        var rows = Table.Define(Sql.Name("q10_locked"));
+        return Sql.Select(rows.Column("id", SqlTypes.Int32)).From(rows).SetForLockModeWait(1).ToList(session);
+    }
+
+    internal static List<int> ReplacedBounded(OrmSession session)
+    {
+        var rows = Table.Define(Sql.Name("q10_locked"));
+        return Sql.Select(rows.Column("id", SqlTypes.Int32)).From(rows)
+            .SetForLockModeWait(1).SetForLockModeSkipLocked().ToList(session);
+    }
+
+    internal static List<int> NamedShare(OrmSession session)
+    {
+        var rows = Table.Define(Sql.Name("q10_locked")).As("local_rows");
+        return Sql.Select(rows.Column("id", SqlTypes.Int32)).From(rows)
+            .ForShare(rows).SetForLockModeWait(1).SetForLockModeNoWait().ToList(session);
+    }
+}

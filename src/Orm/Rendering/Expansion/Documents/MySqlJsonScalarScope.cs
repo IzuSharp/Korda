@@ -51,13 +51,16 @@ internal static class MySqlJsonScalarScope
         if (node.Arguments.Length != 0 && node.Arguments[0] is ColumnNode input && writer is RenderContext context &&
             context.Scope.UnqualifiedTarget != input.Relation)
             (qualifiers ??= new(StringComparer.OrdinalIgnoreCase)).Add(context.Scope.Relation(input.Relation).Segments[0]);
+        if (node.Arguments.Length == 2 && node.Arguments[1] is ColumnNode path)
+            Visit(path);
         if (IsColumnExpression(node.OnEmpty.DefaultValue)) Visit(node.OnEmpty.DefaultValue!);
         if (IsColumnExpression(node.OnError.DefaultValue)) Visit(node.OnError.DefaultValue!);
         if (qualifiers is null) return "";
 
         string prefix = "";
         for (int i = 0; qualifiers.Contains(prefix + "j") || qualifiers.Contains(prefix + "f") ||
-             qualifiers.Contains(prefix + "s") || qualifiers.Contains(prefix + "k") || qualifiers.Contains(prefix + "status"); i++)
+             qualifiers.Contains(prefix + "s") || qualifiers.Contains(prefix + "k") || qualifiers.Contains(prefix + "status") ||
+             qualifiers.Contains(prefix + "bytequarters") || qualifiers.Contains(prefix + "byteoffsets") || qualifiers.Contains(prefix + "byteedges"); i++)
             prefix = "q" + i.ToString(CultureInfo.InvariantCulture);
         return prefix;
 

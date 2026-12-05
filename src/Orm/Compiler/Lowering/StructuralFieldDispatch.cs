@@ -12,6 +12,16 @@ internal static class StructuralFieldDispatch
     internal static object? Visit(object? input, IStructuralFieldOperation operation, IOperation at) =>
         input switch
         {
+            Field<sbyte> field => operation.Run(field),
+            Field<sbyte?> field => operation.Run(field),
+            Field<byte> field => operation.Run(field),
+            Field<byte?> field => operation.Run(field),
+            Field<ushort> field => operation.Run(field),
+            Field<ushort?> field => operation.Run(field),
+            Field<uint> field => operation.Run(field),
+            Field<uint?> field => operation.Run(field),
+            Field<ulong> field => operation.Run(field),
+            Field<ulong?> field => operation.Run(field),
             Field<short> field => operation.Run(field),
             Field<short?> field => operation.Run(field),
             Field<int> field => operation.Run(field),

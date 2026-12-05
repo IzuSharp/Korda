@@ -1,0 +1,190 @@
+"""Compare SQLite's exact decimal wire text with PostgreSQL SQL/JSON coercion."""
+from decimal import Decimal
+import json
+import sqlite3
+import struct
+
+
+def verify(directory, run):
+    tokens = ["1", "-0", "0e200", "7.0", "0.0001", "0.00001", "-1e-28", "1.2500e-5",
+              "1.249999999999999999999999999999", "-1.245", "1.245", "0.00499999999999",
+              "0.0050000000000000000000000001", "1.234567890123456789012345678",
+              "1e-300", "1e2000", "9007199254740993", "9999999999999999999999999999",
+              '"1.2"', '"NaN"', "null", "true", "[]", "{}"]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
+        verify_unbounded_strings(directory, run, db)
+        filtered_docs = ['{"n":' + w + '}' for w in ["12.50", "-0.01", "9007199254740993", "null", '"NaN"',
+            '"12.50"', "true", "[]", "[null,2.50]", "[1,2]", "{}", "1.000000059604644775390625000000001"]] + ["{}", None]
+        for label, path in (("strict", 'strict $.n ? (@.type() == "number")'),
+                            ("lax", '$.n ? (!(@.type() != "number")) ? (exists (@))')):
+            for target, pg_type in (("decimal", "numeric"), ("float32", "real"), ("float64", "double precision")):
+                db.execute("DELETE FROM decimal_inputs")
+                empty, error = ("3", "-7") if target == "decimal" else (3.0, -7.0)
+                db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, empty, error) for doc in filtered_docs])
+                sql = (directory / f"sqlite-json-number-filter-{label}-{target}.sql").read_text()
+                ins = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(filtered_docs))
+                expression = f"JSON_VALUE(d::json,'{path}' RETURNING {pg_type} DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)"
+                output = f"({expression})::text" if target == "decimal" else f"encode(float{4 if target == 'float32' else 8}send({expression}),'hex')"
+                reference = json.loads(run(f"SELECT json_agg({output} ORDER BY i) FROM (VALUES {ins}) v(i,d)"))
+                for doc, (value,), wanted in zip(filtered_docs, db.execute(sql + " ORDER BY rowid"), reference, strict=True):
+                    if wanted is None:
+                        assert value is None, (label, target, doc, value)
+                    elif target == "decimal":
+                        assert Decimal(value) == Decimal(wanted), (label, doc, value, wanted)
+                    else:
+                        assert isinstance(value, float), (label, target, doc, value)
+                        assert struct.pack(">f" if target == "float32" else ">d", value).hex() == wanted, (label, target, doc, value, wanted)
+        db.execute("DELETE FROM decimal_inputs")
+        called = []
+        for role in ("empty", "error"):
+            db.create_function("decimal_" + role, 1, lambda value, role=role: called.append(role) or value)
+        for receiver in ("value", "query"):
+            query = (directory / f"sqlite-json-decimal-default-{receiver}.sql").read_text()
+            for doc, selected in [("{}", "empty"), ('{"n":"bad"}', "error"), ('{"n":12.50}', None), (None, None)]:
+                for fallback in ["1.245", "-1.245", "9999.994", "9999.995", None]:
+                    db.execute("DELETE FROM decimal_inputs")
+                    db.execute("INSERT INTO decimal_inputs VALUES(?,?,?)", (doc, fallback, fallback))
+                    called.clear()
+                    if selected and fallback == "9999.995":
+                        try:
+                            db.execute(query).fetchone()
+                        except sqlite3.OperationalError as exc:
+                            assert "malformed JSON" in str(exc), exc
+                        else:
+                            raise AssertionError((receiver, doc, "selected default overflow"))
+                    else:
+                        item = db.execute(query).fetchone()[0]
+                        actual = Decimal(item) if item is not None else None
+                        if selected:
+                            expected = {None: None, "1.245": Decimal("1.25"), "-1.245": Decimal("-1.25"),
+                                        "9999.994": Decimal("9999.99")}[fallback]
+                        else:
+                            expected = None if doc is None else Decimal("12.50")
+                        assert actual == expected, (receiver, doc, fallback, actual, expected)
+                    assert called == ([selected] if selected else []), (receiver, doc, fallback, called)
+        db.execute("DELETE FROM decimal_inputs")
+        unbounded = (directory / "sqlite-json-decimal-unbounded.sql").read_text()
+        integer_scale = (directory / "sqlite-json-decimal-default-scale.sql").read_text()
+        extra = ["79228162514264337593543950335", "79228162514264337593543950335.0", "79228162514264337593543950336",
+                 "-3e-29", "0e-250", "1.230000000000000000000000000000000", "999.5"]
+        docs = ['{"n":' + token + '}' for token in tokens + extra] + ["{}", None]
+        db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(d, "3", "-7") for d in docs])
+        inputs = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(docs))
+        for sql, expression in [(unbounded, "JSON_QUERY(d::json,'$.n' RETURNING numeric DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)"),
+                                (integer_scale, "JSON_VALUE(d::json,'$.n.abs()' RETURNING numeric(3))")]:
+            reference = json.loads(run(f"SELECT json_agg(({expression})::text ORDER BY i) FROM (VALUES {inputs}) v(i,d)"))
+            result = db.execute(sql + " ORDER BY rowid").fetchall()
+            for d, (item,), wanted in zip(docs, result, reference, strict=True):
+                if wanted is None:
+                    assert item is None, (d, item)
+                else:
+                    assert isinstance(item, str) and Decimal(item) == Decimal(wanted), (d, item, wanted)
+        db.execute("DELETE FROM decimal_inputs")
+        integer_sources = ['{"n":' + token + '}' for token in
+                           ["-9223372036854775808", "9223372036854775807", "-9223372036854775809",
+                            "9223372036854775808", '"-17"', '"NaN"', "null", "true", "[]", "{}"]] + ["{}", None]
+        db.executemany("INSERT INTO decimal_inputs(d) VALUES(?)", [(d,) for d in integer_sources])
+        values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(integer_sources))
+        for receiver in ("value", "query"):
+            sql = (directory / f"sqlite-json-bounded-bigint-{receiver}.sql").read_text()
+            expected = json.loads(run(f"""SELECT json_agg((JSON_{receiver}(d::json, '$.n.bigint()' RETURNING numeric))::text ORDER BY i)
+                FROM (VALUES {values}) input(i,d)"""))
+            actual = db.execute(sql + " ORDER BY rowid").fetchall()
+            for source, (value,), reference in zip(integer_sources, actual, expected, strict=True):
+                assert value == (int(reference) if reference is not None else None), (receiver, source, value, reference)
+        for precision, scale in [(1, 0), (6, 2), (12, 6), (28, 14), (28, 28), (28, 0)]:
+            high = "9" * (precision-scale) or "0"
+            high += "." + "9" * scale if scale else "."
+            edges = [high + str(i) + suffix for i in (4, 5, 6) for suffix in ("", "00001")]
+            inputs = ['{"n":' + word + '}' for word in tokens + edges + ["-" + v for v in edges]] + ["{}", None]
+            db.execute("DELETE FROM decimal_inputs")
+            # Both fallbacks fit even numeric(28,28) and numeric(1,0).
+            fallback = "0" if scale == precision else "1"
+            error = "-1E-28" if scale == precision else "-1"
+            db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", ((d, fallback, error) for d in inputs))
+            values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i,d in enumerate(inputs))
+            # A bounded NUMERIC typmod accepts SQL lexical forms beyond JSON numbers.
+            # A valid NaN reaches the CLR reader, while infinity selects ON ERROR.
+            strings = ["+.25e-2", "1.e+3", " -1_2.3_45 ", "0b_101_0", "-0o7_1", "0X_f_f", ".5e+0_1",
+                       "0x" + "0" * 120 + "f", hex(10**28 - 1), hex(10**28), oct(10**28 - 1), bin(10**28),
+                       "NaN", "+NaN", "-INF", "+Infinity", "1e-16384", "1e-1073741823", "1e-1073741824",
+                       "1e1073741824", "0e1073741823", "1__0", "1._2", "1e_2", "0x_", "0b_2", "1.2.0", "1e+", "", "１２"]
+            stored = inputs + [json.dumps({"n": word}) for word in strings]
+            db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, fallback, error) for doc in stored[len(inputs):]])
+            raw = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(stored))
+            sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-scalar.sql").read_text()
+            expected = json.loads(run(f"""SELECT json_agg((JSON_VALUE(d::json,'$.n' RETURNING numeric({precision},{scale})
+                DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text ORDER BY i)
+                FROM (VALUES {raw}) input(i,d)"""))
+            for doc, (value,), reference in zip(stored, db.execute(sql + " ORDER BY rowid"), expected, strict=True):
+                if reference in (None, "NaN"):
+                    assert value == reference, (doc, value, reference)
+                else:
+                    assert isinstance(value, str) and Decimal(value) == Decimal(reference), (doc, value, reference)
+            db.execute("DELETE FROM decimal_inputs WHERE rowid>?", (len(inputs),))
+            for label, wrapper in (("value", ""), ("wrapped", "WITH UNCONDITIONAL WRAPPER")):
+                sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-{label}.sql").read_text()
+                expected = json.loads(run(f"""SELECT json_agg((JSON_QUERY(d::json, '$.n' RETURNING numeric({precision},{scale})
+                    {wrapper} DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text ORDER BY i)
+                    FROM (VALUES {values}) input(i,d)"""))
+                for source, (actual,), reference in zip(inputs, db.execute(sql + " ORDER BY rowid"), expected, strict=True):
+                    if reference is None:
+                        assert actual is None, (source, actual, reference)
+                    else:
+                        assert isinstance(actual, str) and Decimal(actual) == Decimal(reference), (precision, scale, label, source, actual, reference)
+            for method in ("size", "abs", "floor", "ceiling", "integer", "bigint"):
+                sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-{method}.sql").read_text()
+                expected = json.loads(run(f"""SELECT json_agg((JSON_VALUE(d::json, '$.n.{method}()' RETURNING numeric({precision},{scale})
+                    DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text ORDER BY i)
+                    FROM (VALUES {values}) input(i,d)"""))
+                for source, (actual,), reference in zip(inputs, db.execute(sql + " ORDER BY rowid"), expected, strict=True):
+                    if reference is None:
+                        assert actual is None, (method, source, actual, reference)
+                    else:
+                        assert isinstance(actual, str) and Decimal(actual) == Decimal(reference), (method, precision, scale, source, actual, reference)
+            strict = (directory / f"sqlite-json-decimal-{precision}-{scale}-strict.sql").read_text()
+            db.execute("DELETE FROM decimal_inputs")
+            db.execute("INSERT INTO decimal_inputs(d) VALUES (?)", ('{"n":' + high + "5}",))
+            try:
+                db.execute(strict).fetchone()
+            except sqlite3.OperationalError as exc:
+                assert "malformed JSON" in str(exc), exc
+            else:
+                raise AssertionError(("missing overflow", precision, scale))
+
+def verify_local(directory):
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
+        db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [
+            ('{"n":-12.345}', "1", "-1"), ('{"n":9999.995}', "1", "-1"), ('{"n":"NaN"}', "1", "-1"),
+            ("{}", "1", "-1"), (None,"1","-1")])
+        query = (directory / "sqlite-json-decimal-6-2-value.sql").read_text()
+        absolute = (directory / "sqlite-json-decimal-6-2-abs.sql").read_text()
+        assert db.execute(query + " ORDER BY rowid").fetchall() == [("-12.35",),("-1",),("-1",),("1",),(None,)]
+        assert db.execute(absolute + " ORDER BY rowid").fetchall() == [("12.35",),("-1",),("-1",),("1",),(None,)]
+
+def verify_unbounded_strings(directory, run, db):
+    words = ["  -.5e+2 ", "+1.e3", "+0x_ff", "-0b_0101", "0o7_0", "nan", "-Nan", "+nan", "INF",
+             "+Inf", "-INFINITY", "  Infinity ", "10e-16383", "1e-16384", "0e1073741823", "0e1073741824",
+             "1e131071", "1e131072", "1__2", "0x_", "1._2", "1e_2", "1e+", "１２", "",
+             "7922816251426433759354395100.0", "-7922.8162514264337593544011590"]
+    for bits in [93, 94, 95, 96, 97, 127, 256, 1024]:
+        magnitude = (1 << bits) - 1
+        for form in (bin, oct, hex):
+            words.extend([form(magnitude), "-" + form(magnitude - 1), form(0)[:2] + "0" * 5 + form(magnitude)[2:]])
+    # Each spelling exceeds PostgreSQL's 131072 integer digits. Reject its
+    # magnitude before expanding hundreds of thousands of radix digits.
+    words.extend(["0b" + "1" * 435412, "0o" + "7" * 145138, "0x" + "f" * 108853])
+    docs = [json.dumps({"n": word}, ensure_ascii=False) for word in words] + ["{}", '{"n":null}', '{"n":[1,2]}', None]
+    expression = (directory / "sqlite-json-decimal-stored-string.sql").read_text()
+    values = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(docs))
+    oracle = run(f"""SELECT json_agg((JSON_VALUE(d::json,'$.n' RETURNING numeric DEFAULT 3 ON EMPTY
+        DEFAULT -7 ON ERROR))::text ORDER BY i) FROM (VALUES {values}) v(i,d)""")
+    db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, "3", "-7") for doc in docs])
+    for doc, (got,), expected in zip(docs, db.execute(expression + " ORDER BY rowid"), json.loads(oracle), strict=True):
+        if expected in (None, "NaN", "Infinity", "-Infinity"):
+            assert got == expected, (doc, got, expected)
+        else:
+            assert isinstance(got, str) and Decimal(got) == Decimal(expected), (doc, got, expected)
+    db.execute("DELETE FROM decimal_inputs")

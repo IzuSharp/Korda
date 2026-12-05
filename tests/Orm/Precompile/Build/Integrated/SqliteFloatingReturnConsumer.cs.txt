@@ -1,0 +1,100 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SqliteFloatingReturnConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        static void Equal(double? expected, double? compiled, double? ordinary)
+        {
+            long? Bits(double? value) => value is double number ? BitConverter.DoubleToInt64Bits(number) : null;
+            if (Bits(expected) != Bits(compiled) || Bits(expected) != Bits(ordinary))
+                throw new InvalidDataException($"Expected SQLite floating result bits {Bits(expected)}, got {Bits(compiled)} / {Bits(ordinary)}.");
+        }
+        var decimalInput = Sql.Json("""{"n":9.75527957177886534878744040434e23}""");
+        Equal(BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd),
+            SqliteFloatingReturnQueries.StoredDouble(session, decimalInput, "$.n"),
+            OrdinarySqliteFloatingReturnQueries.StoredDouble(session, decimalInput, "$.n"));
+        var aboveHalf = Sql.Json("""{"n":1.0000000596046447753906250000000000001}""");
+        Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.StoredSingle(session, aboveHalf),
+            OrdinarySqliteFloatingReturnQueries.StoredSingle(session, aboveHalf));
+        Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.AbsoluteSingle(session, aboveHalf),
+            OrdinarySqliteFloatingReturnQueries.AbsoluteSingle(session, aboveHalf));
+        var nonnumeric = Sql.Json("""{"n":"NaN"}""");
+        Equal(null, SqliteFloatingReturnQueries.AbsoluteSingle(session, nonnumeric),
+            OrdinarySqliteFloatingReturnQueries.AbsoluteSingle(session, nonnumeric));
+        foreach (var (raw, expected) in new (string?, double?)[] {
+            ("""{"rows":[{"keep":false,"v":"NaN"},{"keep":true,"v":9.75527957177886534878744040434e23}]}""",
+                BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            ("""{"rows":[{"keep":true,"v":"NaN"}]}""", -17), ("""{"rows":[{"keep":true,"v":12},{"keep":true,"v":15}]}""", -17),
+            ("""{"rows":[{"keep":false,"v":4}]}""", 19), (null, null) })
+        {
+            JsonText? document = raw is null ? null : Sql.Json(raw);
+            Equal(expected, SqliteFloatingReturnQueries.FilteredMember(session, document), OrdinarySqliteFloatingReturnQueries.FilteredMember(session, document));
+        }
+        foreach (var (raw, expected) in new (string?, float?)[] {
+            ("""{"n":[0,1.0000000596046447753906250000000000001]}""", BitConverter.UInt32BitsToSingle(0x3f800001)),
+            ("""{"n":[0,-1]}""", 19), ("""{"n":[1,2]}""", -17), ("""{"n":1}""", -17), (null, null) })
+        {
+            JsonText? document = raw is null ? null : Sql.Json(raw);
+            Equal(expected, SqliteFloatingReturnQueries.PositiveItem(session, document), OrdinarySqliteFloatingReturnQueries.PositiveItem(session, document));
+        }
+        foreach (var (raw, expected) in new (string?, double?)[] {
+            ("""{"n":"NaN"}""", -17), ("""{"n":1}""", -17), ("{}", 19), (null, null) })
+        {
+            JsonText? document = raw is null ? null : Sql.Json(raw);
+            Equal(expected, SqliteFloatingReturnQueries.ItemType(session, document), OrdinarySqliteFloatingReturnQueries.ItemType(session, document));
+        }
+        var good = Sql.Json("""{"n":3.5}""");
+        var absent = Sql.Json("{}");
+        foreach (var (left, right, pick, coalesced, searched, nested) in new (JsonText?, JsonText?, int, double?, float?, double?)[] {
+            (decimalInput, nonnumeric, 1, BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd), (float)9.755279571778865e23, BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            (nonnumeric, aboveHalf, 0, null, BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
+            (null, good, 1, 3.5, null, 3.5), (good, null, 0, 3.5, null, null),
+            (absent, good, 1, null, null, null), (null, null, 1, null, null, null) })
+        {
+            Equal(coalesced, SqliteFloatingReturnQueries.CoalescedDocument(session, () => left, () => right),
+                OrdinarySqliteFloatingReturnQueries.CoalescedDocument(session, () => left, () => right));
+            Equal(searched, SqliteFloatingReturnQueries.SearchedDocument(session, pick, left, right),
+                OrdinarySqliteFloatingReturnQueries.SearchedDocument(session, pick, left, right));
+            Equal(nested, SqliteFloatingReturnQueries.NestedDocument(session, pick, left, right),
+                OrdinarySqliteFloatingReturnQueries.NestedDocument(session, pick, left, right));
+        }
+        foreach (var read in new Func<OrmSession, Func<JsonText?>, Func<JsonText?>, double?>[] {
+            SqliteFloatingReturnQueries.CoalescedDocument, OrdinarySqliteFloatingReturnQueries.CoalescedDocument })
+        {
+            var trace = new List<string>();
+            JsonText? Read(string name, JsonText? value) { trace.Add(name); return value; }
+            double? result = read(session, () => Read("first", good), () => Read("second", decimalInput));
+            if (result != 3.5 || !trace.SequenceEqual(["second", "first"]))
+                throw new InvalidDataException("COALESCE changed its named argument evaluation or selected field.");
+            trace.Clear();
+            var failure = new InvalidOperationException("failing second argument");
+            try
+            {
+                read(session, () => Read("first", good), () => { trace.Add("second"); throw failure; });
+                throw new InvalidDataException("COALESCE lost the capture exception.");
+            }
+            catch (InvalidOperationException ex) when (ReferenceEquals(ex, failure)) { }
+            if (!trace.SequenceEqual(["second"])) throw new InvalidDataException("COALESCE evaluated a later capture after an exception.");
+        }
+        var belowZero = Sql.Json("""{"n":-0.00000000000000000001}""");
+        Equal(-1d, SqliteFloatingReturnQueries.FloorDouble(session, belowZero),
+            OrdinarySqliteFloatingReturnQueries.FloorDouble(session, belowZero));
+        const long aboveIntegerHalf = 4611686293305294849L;
+        Equal(BitConverter.UInt32BitsToSingle(0x5e800001), SqliteFloatingReturnQueries.IntegerSingle(session, aboveIntegerHalf),
+            OrdinarySqliteFloatingReturnQueries.IntegerSingle(session, aboveIntegerHalf));
+        Equal(0.5, SqliteFloatingReturnQueries.Half(session), OrdinarySqliteFloatingReturnQueries.Half(session));
+        foreach (double? fallback in new double?[] { null, 0d, -0.0, 1d, 1.0000000000000002 })
+            Equal(fallback, SqliteFloatingReturnQueries.Missing(session, fallback), OrdinarySqliteFloatingReturnQueries.Missing(session, fallback));
+        foreach (long? number in new long?[] { null,0,1,-1,9007199254740993L,long.MinValue,long.MaxValue })
+        foreach (double? fallback in new double?[] { null,0d,-0.0,1d,-0.25,1.0000000000000002,double.NegativeInfinity,double.PositiveInfinity })
+        {
+            double? expected = number.HasValue ? (double)number.Value : fallback;
+            Equal(number.HasValue ? (double)number.Value : null, SqliteFloatingReturnQueries.Value(session, number, fallback), OrdinarySqliteFloatingReturnQueries.Value(session, number, fallback));
+            Equal(expected, SqliteFloatingReturnQueries.Query(session, number, fallback), OrdinarySqliteFloatingReturnQueries.Query(session, number, fallback));
+            Equal(fallback, SqliteFloatingReturnQueries.Wrapped(session, number, fallback), OrdinarySqliteFloatingReturnQueries.Wrapped(session, number, fallback));
+        }
+    }
+}

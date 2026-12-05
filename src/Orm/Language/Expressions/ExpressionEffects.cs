@@ -27,12 +27,15 @@ internal static partial class SqlSemanticBuilder
         return (category, effects ?? new(SqlVolatility.Unknown, true));
     }
 
-    internal static FunctionCategory BuiltInContext(FunctionId function) => function switch
+    internal static FunctionCategory BuiltInContext(FunctionId function) =>
+        TryBuiltInContext(function) ?? throw UnsupportedType("Function.Context");
+
+    internal static FunctionCategory? TryBuiltInContext(FunctionId function) => function switch
     {
         FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max => FunctionCategory.Aggregate,
         FunctionId.RowNumber or FunctionId.DenseRank or FunctionId.Rank => FunctionCategory.Window,
         FunctionId.Decode or FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least or FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Concat or FunctionId.Lower or FunctionId.Upper or FunctionId.Length => FunctionCategory.Scalar,
-        _ => RegisteredFunction(function).Category ?? throw UnsupportedType("Function.Context")
+        _ => RegisteredFunction(function).Category
     };
 
     internal static ExpressionEffects Effects(SqlNode node)

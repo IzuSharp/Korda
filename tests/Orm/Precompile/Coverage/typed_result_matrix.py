@@ -1,0 +1,140 @@
+"""Generate and reconcile a four-provider consumer of the two generic SQL/JSON RETURNING methods."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+CORPUS = Path(__file__).resolve().parents[1] / "Corpus"
+PROFILES = {"PostgreSql": "postgresql-18", "Sqlite": "sqlite-3.45", "MySql": "mysql-8.4", "MariaDb": "mariadb-11.8"}
+TYPES = (
+    ("Int8", "sbyte", -7), ("UInt8", "byte", 7), ("Int16", "short", -7), ("UInt16", "ushort", 7),
+    ("Int32", "int", -7), ("UInt32", "uint", 7), ("Int64", "long", -7), ("UInt64", "ulong", 7),
+    ("DecimalInteger", "BigInteger", 7), ("Boolean", "bool", True), ("Float32", "float", 1.25),
+    ("Float64", "double", 1.25), ("Decimal", "decimal", 1.25), ("Text", "string", "abc"),
+    ("Binary", "byte[]", "abc"), ("Uuid", "Guid", "12345678-9012-4abc-8123-456789012345"),
+    ("Date", "DateOnly", "2020-02-03"), ("Time", "TimeOnly", "12:13:14.123456"),
+    ("OffsetTime", "SqlOffsetTime", "12:13:14.123456+00"),
+    ("Timestamp", "DateTime", "2020-02-03 12:13:14.123456"),
+    ("TimestampTz", "DateTimeOffset", "2020-02-03 12:13:14.123456+00"), ("Json", "JsonText", 7),
+)
+FACETS = (("Varchar3", "Text", ".Length(3)"), ("Decimal7_2", "Decimal", ".Precision(7, 2)"),
+          ("Time3", "Time", ".Precision(3)"), ("Timestamp3", "Timestamp", ".Precision(3)"))
+HEADER = "using Korda.Orm; using Korda.Orm.Execution; using System.Numerics;\n"
+
+
+def sites():
+    forms = {name: (name, clr, value, "") for name, clr, value in TYPES}
+    for name, base, facets in FACETS:
+        _, clr, value, _ = forms[base]
+        forms[name] = base, clr, value, facets
+    for name, (base, clr, value, facets) in forms.items():
+        for nullable in (False, True):
+            result = clr + ("?" if nullable else "")
+            target = ("Sql.GetDataType<" + result + ">()" if base == "Json" else
+                      "SqlTypes." + ("Nullable" if nullable else "") + base + facets)
+            for receiver in ("Value", "Query"):
+                for spelling in ("Literal", "Captured"):
+                    method = receiver + name + ("Optional" if nullable else "Required") + spelling
+                    path = 'Sql.Literal("$.v")' if spelling == "Literal" else "Sql.Value(p,SqlTypes.Text)"
+                    expression = f"Sql.Json{receiver}(Sql.Value(d),{path}).Returning({target}).NullOnEmpty().NullOnError()"
+                    yield method, result, expression, value
+
+
+def write(directory):
+    directory.mkdir(exist_ok=True, parents=True)
+    program = (CORPUS / "DocumentPathPolicyProgram.cs.txt").read_text()
+    call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
+    if program.count(call) != 1:
+        raise ValueError("Expected one four-provider dispatch in the physical consumer.")
+    (directory / "Program.cs").write_text(program.replace(call, 'Checks.Run(session, selected == profile ? "native" : "replay");'))
+    methods, cases = [], []
+    for method, result, expression, value in sites():
+        methods.append(f"    internal static {result} {method}(OrmSession s,JsonText? d,string p) => Sql.Select({expression}).Single(s);")
+        literal = json.dumps(json.dumps({"v": value}, ensure_ascii=False), ensure_ascii=False)
+        cases.extend((f'        Check("{method}", JsonText.Parse({literal}),',
+                      f'            document => Original.{method}(session, document, "$.v"),',
+                      f'            document => Compiled.{method}(session, document, "$.v"));'))
+    for cls, attribute in (("Compiled", ""), ("Original", '[SqlPrecompile(SqlPrecompilePolicy.Off,Reason="Compare each SQL/JSON result type with its ordinary result reader.")]')):
+        (directory / (cls + ".cs")).write_text(HEADER + attribute + "\ninternal static class " + cls + "\n{\n" + "\n".join(methods) + "\n}\n")
+    template = Path(__file__).with_name("TypedResultChecks.cs.txt").read_text()
+    (directory / "Checks.cs").write_text(HEADER + template.replace("        // SQL/JSON result cases", "\n".join(cases)))
+
+
+def check(directory, profiles):
+    manifest = json.loads((directory / "manifest.json").read_bytes())
+    sources = directory / "consumer"
+    provenance = {entry["logicalPath"]: entry["sourceChecksum"] for entry in manifest["sourceCoverage"]}
+    with TemporaryDirectory() as temporary:
+        expected_source = Path(temporary)
+        write(expected_source)
+        for source in expected_source.iterdir():
+            actual = (sources / source.name).read_bytes()
+            if source.read_bytes() != actual or hashlib.sha256(actual).hexdigest() != provenance.get(source.name):
+                raise ValueError(f"Installed consumer or manifest differs from the fixture at {source.name}.")
+    expected = {name for name, *_ in sites()}
+    def selected(cls):
+        file = cls + ".cs"
+        lines = (sources / file).read_text().splitlines()
+        entries = [entry for entry in manifest["sites"] if entry["source"]["logicalPath"] == file]
+        grouped = {lines[entry["source"]["startLine"] - 1].split("(OrmSession")[0].split()[-1]: entry for entry in entries}
+        if grouped.keys() != expected or len(entries) != len(expected):
+            raise ValueError(f"Missing or duplicate RETURNING site in {file}.")
+        return grouped
+    compiled = selected("Compiled")
+    if any(site["classification"] != "RuntimeExplicit" or site["templates"] for site in selected("Original").values()):
+        raise ValueError("An ordinary control was rewritten.")
+    digests = {family: "catalog:" + hashlib.sha256((profiles / (profile + ".json")).read_bytes()).hexdigest()
+               for family, profile in PROFILES.items()}
+    catalog_sources = set(digests.values())
+    for name, site in compiled.items():
+        if {c["provenance"] for c in site["candidates"]} != (catalog_sources if site["candidates"] else set()):
+            raise ValueError(f"{name} was analyzed against different installed profile catalogs.")
+        if not site["candidates"] and site["classification"] != "RuntimeOptimizationMiss":
+            raise ValueError(f"{name} is missing compiler candidate evidence.")
+    result = {}
+    for family, digest in digests.items():
+        active = []
+        for name, site in compiled.items():
+            candidates = {c["profileIdentity"] for c in site["candidates"] if c["provenance"] == digest and c["rejectionReason"] is None}
+            templates = {t["profileIdentity"] for t in site["templates"]}
+            if not candidates <= templates:
+                raise ValueError(f"{name} has an admitted {family} profile without its template.")
+            if candidates:
+                active.append(name)
+        lines = (directory / (family + ".log")).read_text().splitlines()
+        observations = {}
+        for line in lines:
+            if line.startswith("typed-result\t"):
+                _, mode, name, case, ordinary, auto = line.split("\t")
+                key = mode, name, case
+                if observations.setdefault(key, ordinary) != ordinary or auto != ordinary:
+                    raise ValueError(f"{family} {key} ordinary and compiled outcomes differ or repeat inconsistently.")
+        modes = ("native", "replay") if family == "Sqlite" else ("native",)
+        keys = {(mode, name, case) for mode in modes for name in expected for case in ("typed", "empty", "json-null")}
+        if (observations.keys() != keys or not any(line.startswith(family + " ") and
+                line.endswith(" dynamic=False JSON path policies verified") for line in lines)):
+            raise ValueError(f"Incomplete {family} Native AOT consumer.")
+        if family == "Sqlite" and any(observations["replay", name, case] != observations["native", name, case]
+                                    for _, name, case in keys):
+            raise ValueError("Changing the SQLite profile changed a typed result.")
+        kinds = Counter(observations["native", name, "typed"].split("/", 1)[0] for name in expected)
+        result[family] = {"sites": len(expected), "withTemplate": len(active), "outsideTemplate": sorted(expected - set(active)),
+                          "ordinaryCompiledComparisons": len(observations), "typedInputOutcomes": dict(sorted(kinds.items()))}
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--write", type=Path, help="Write sources into an installed Korda.Orm package consumer.")
+    action.add_argument("--check", type=Path, help="Directory with consumer sources, manifest and four database logs.")
+    parser.add_argument("--profiles", type=Path, help="Catalog profiles from the restored package.")
+    args = parser.parse_args()
+    if args.write:
+        write(args.write)
+    elif args.profiles is None:
+        parser.error("--check requires --profiles")
+    else:
+        print(json.dumps(check(args.check, args.profiles), indent=2))

@@ -1,0 +1,52 @@
+using System.Data.Common;
+using System.Globalization;
+
+internal static class Checks
+{
+    internal static void Run(OrmSession session, string mode)
+    {
+        var empty = JsonText.Parse("{}");
+        var jsonNull = JsonText.Parse("{\"v\":null}");
+        // SQL/JSON result cases
+
+        void Check(string method, JsonText typed, Func<JsonText, object?> ordinary, Func<JsonText, object?> compiled)
+        {
+            Observe("typed", typed);
+            Observe("empty", empty);
+            Observe("json-null", jsonNull);
+
+            void Observe(string input, JsonText document)
+            {
+                string original = Read(ordinary, document);
+                string candidate = Read(compiled, document);
+                Console.WriteLine($"typed-result\t{mode}\t{method}\t{input}\t{original}\t{candidate}");
+            }
+        }
+    }
+
+    private static string Read(Func<JsonText, object?> read, JsonText document)
+    {
+        try
+        {
+            return read(document) switch
+            {
+                null => "null",
+                byte[] bytes => "bytes/" + Convert.ToHexString(bytes),
+                DateTime timestamp => "date-time/" + timestamp.ToString("O", CultureInfo.InvariantCulture),
+                DateTimeOffset instant => "instant/" + instant.ToString("O", CultureInfo.InvariantCulture),
+                TimeOnly time => "time/" + time.ToString("O", CultureInfo.InvariantCulture),
+                DateOnly date => "date/" + date.ToString("O", CultureInfo.InvariantCulture),
+                IFormattable value => "value/" + value.ToString(null, CultureInfo.InvariantCulture),
+                var value => "value/" + value.ToString()
+            };
+        }
+        catch (KordaOrmException error)
+        {
+            return error.Code + "/" + error.Operation;
+        }
+        catch (DbException error)
+        {
+            return "database/" + error.SqlState;
+        }
+    }
+}

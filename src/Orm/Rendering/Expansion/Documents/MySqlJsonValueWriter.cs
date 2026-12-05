@@ -10,6 +10,7 @@ internal static class MySqlJsonValueWriter
             throw Unsupported("document.mysql.json-value.version", "The supported MySQL JSON_VALUE profile is 8.4.");
 
         // A JSON null or SQL NULL can return SQL NULL even with ERROR on both exceptional outcomes.
+        MySqlJsonOutcomePolicy.Validate(node, writer);
         var type = node.Returning;
         bool single = type == SqlTypes.NullableFloat32.Descriptor;
         var bounded = JsonNumberTarget.NarrowInteger(type) ?? JsonNumberTarget.FacetedDecimal(type);
@@ -23,6 +24,12 @@ internal static class MySqlJsonValueWriter
                 "date" or "time" or "timestamp" or "timestamptz" => Unsupported("document.mysql.json-value.temporal-domain", "The temporal target requires a supported nullable type and precision with a checked provider domain."),
                 _ => Unsupported("document.mysql.json-value.returning", "JSON_VALUE requires a supported nullable result with its exact facets.")
             }));
+        var numeric = type is null ? null : JsonNumberTarget.ForReturnType(type);
+        if (MySqlJsonSelection.CapturedValue(node, writer, numeric is null ? "temporal" : "number") is { } captured)
+        {
+            MySqlJsonScalarOutcomeWriter.Write(node, node.Arguments[0], "$", result, bounded, writer, captured, numeric);
+            return;
+        }
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Unsupported("document.mysql.json-value.path", "MySQL requires a literal JSON_VALUE path during statement preparation.");
 
@@ -32,9 +39,20 @@ internal static class MySqlJsonValueWriter
         if (path.Value.IndexOf((char)0) >= 0 || (!noBackslashEscapes && path.Value.Contains((char)92)))
             throw Unsupported("document.mysql.json-value.path-spelling", "This path requires the declared NO_BACKSLASH_ESCAPES mode.");
 
-        if (MySqlJsonMemberChain.SignedInput(type, document, path.Value) is { } chain)
+        if (MySqlJsonMemberChain.ForInput(document, path.Value) is { } chain)
         {
-            MySqlJsonScalarOutcomeWriter.Write(node, document, "$", result, bounded, writer, chain);
+            // Tagging changes a JSON number's internal type until extraction.
+            // Type methods and predicates must see their native input kinds.
+            var rawNumber = document is (ParameterNode or LiteralNode) && type is not null &&
+                chain.Steps.All(step => step is not (MySqlJsonMemberChain.Filter or MySqlJsonMemberChain.ItemMethod))
+                ? JsonNumberTarget.ForReturnType(type) : null;
+            MySqlJsonScalarOutcomeWriter.Write(node, document, "$", result, bounded, writer, chain, rawNumber);
+            return;
+        }
+        if (document is (ParameterNode or LiteralNode) && type is not null && JsonNumberTarget.ForReturnType(type) is { } numberTarget &&
+            SingleTargetJsonPath.Normalize(path.Value, DatabaseFamily.MySql) is { } numericPath)
+        {
+            MySqlJsonScalarOutcomeWriter.Write(node, document, numericPath, result, bounded, writer, numberInput: numberTarget);
             return;
         }
         bool temporal = result is "DATE" or "TIME(6)" or "DATETIME(6)";

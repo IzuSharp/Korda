@@ -536096,6 +536096,105 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.SetForLockModeNoWait``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "SetForLockModeNoWait",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.lock",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForLockModeNoWait",
+      "ResultRuleId": "query.closed-lock",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForLockModeNoWait",
+      "AvailabilityId": "wait.nowait"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.SetForLockModeSkipLocked``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "SetForLockModeSkipLocked",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.lock",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForLockModeSkipLocked",
+      "ResultRuleId": "query.closed-lock",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForLockModeSkipLocked",
+      "AvailabilityId": "wait.skip-locked"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.SetForLockModeWait``1(Korda.Orm.Query{``0},System.Int32)",
+      "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+      "MethodName": "SetForLockModeWait",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.lock",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "query.lock-setting"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForLockModeWait",
+      "ResultRuleId": "query.closed-lock",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.SetForLockModeWait",
+      "AvailabilityId": "wait.seconds"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.ExtendedRelationalOperations.SetForNoKeyUpdate``1(Korda.Orm.Query{``0},System.Boolean)",
       "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
       "MethodName": "SetForNoKeyUpdate",

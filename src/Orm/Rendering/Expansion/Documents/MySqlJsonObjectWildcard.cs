@@ -12,14 +12,12 @@ internal static class MySqlJsonObjectWildcard
         return text.SequenceEqual("$.*") ? strict : null;
     }
 
-    internal static void Write(SqlNode document, bool strict, bool wrapped, ISqlWriter writer)
+    internal static void Write(SqlNode document, bool strict, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
-        writer.Write("d AS (SELECT doc FROM JSON_TABLE(");
-        if (mysql) writer.Write("CAST(");
-        writer.Visit(document, 0);
-        if (mysql) writer.Write(" AS JSON)");
+        writer.Write("d AS (SELECT doc ");
+        MySqlJsonScalarText.StartTable(document, writer, keepNumberText);
         writer.Write(", '$' COLUMNS(doc JSON PATH '$')) AS j), objects AS (" +
             "SELECT 0 AS i,doc AS v FROM d WHERE JSON_TYPE(doc)='OBJECT'");
         if (!strict)

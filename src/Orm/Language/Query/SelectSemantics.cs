@@ -94,11 +94,13 @@ internal static partial class SqlSemanticBuilder
                 throw new KordaOrmException("KORM-QUERY-002", "Lock", "Each OF target must be a distinct local physical relation.");
     }
 
-    internal static SelectNode Wait(QueryNode query, LockWait wait, int? seconds)
+    internal static SelectNode Wait(QueryNode query, LockWait wait, int? seconds, bool replacePolicy)
     {
         var select = QueryOperations.RequireSelect(query, "Lock");
-        if (select.LockClause is not { } clause ||
-            clause.Wait != LockWait.Wait && (clause.Wait != wait || clause.WaitSeconds != seconds))
+        var clause = select.LockClause;
+        if (replacePolicy)
+            clause ??= new LockClauseNode(LockStrength.Update, [], LockWait.Wait);
+        else if (clause is null || clause.Wait != LockWait.Wait && (clause.Wait != wait || clause.WaitSeconds != seconds))
             throw new KordaOrmException("KORM-QUERY-002", "Lock", "A wait policy requires an existing lock with a compatible wait policy.");
         return select with { LockClause = clause with { Wait = wait, WaitSeconds = seconds } };
     }
