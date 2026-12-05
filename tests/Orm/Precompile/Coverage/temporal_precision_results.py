@@ -65,6 +65,35 @@ def write(directory):
                         required_null(mysql, name, json_null)
                     else:
                         compare(mysql, name, json_null, cast_null)
+    for name, source, clr, target, result in (
+        ("DayAsStamp", "Date", "DateOnly", "Timestamp.Precision(3)", "DateTime"),
+        ("StampAsDay", "Timestamp", "DateTime", "Date", "DateOnly"),
+    ):
+        empty, error = (f"new {result}(2001,2,3)", f"new {result}(2004,5,6)")
+        for suffix, wrapper in (("Single", "WithoutWrapper"), ("Conditional", "WithConditionalWrapper"),
+                                ("Array", "WithUnconditionalWrapper")):
+            method = name + suffix
+            methods.append(f'    internal static {result}? {method}(OrmSession s, {clr}? value, {result}? empty, {result}? error) => '
+                           f'Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(value, SqlTypes.Nullable{source})).NullOnNull(), '
+                           f'Sql.Literal("$[0]")).{wrapper}().Returning(SqlTypes.Nullable{target})'
+                           f'.DefaultOnEmpty(Sql.Value(empty, SqlTypes.Nullable{target})).DefaultOnError(Sql.Value(error, SqlTypes.Nullable{target}))).Single(s);')
+            for y, m, d, micros in ((1000, 1, 1, 0), (1999, 12, 31, 999999),
+                                    (2000, 2, 29, 500000), (9999, 12, 31, 499999)):
+                value = (f"new DateOnly({y},{m},{d})" if source == "Date" else
+                         f"new DateTime({y},{m},{d},23,59,59).AddTicks({micros * 10})")
+                compare(mysql, method, f"{value}, {empty}, {error}", f"new {result}({y},{m},{d})")
+            compare(mysql, method, f"null, {empty}, {error}", error)
+        column = "d" if source == "Date" else "ts"
+        methods.append(f'''    internal static {result}? Row{name}(OrmSession s, int key, {result}? empty, {result}? error)
+    {{
+        var rows = Table.Define(Sql.Name("calendar_rows")).As("cal");
+        return Sql.Select(Sql.JsonQuery(Sql.JsonArray(rows.Column("{column}", SqlTypes.Nullable{source})).AbsentOnNull(),
+            Sql.Literal("$[0]")).WithUnconditionalWrapper().Returning(SqlTypes.Nullable{target})
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.Nullable{target})).DefaultOnError(Sql.Value(error, SqlTypes.Nullable{target})))
+            .From(rows).Where(rows.Column("id", SqlTypes.Int32).Eq(Sql.Value(key))).Single(s);
+    }}''')
+        compare(mysql, "Row" + name, f"1, {empty}, {error}", f"new {result}(2000,2,29)")
+        compare(mysql, "Row" + name, f"2, {empty}, {error}", empty)
     for name, literal, target, result, expected in (
         ("OrdinalDate", '{"v":[["2020-034"]]}', "Date", "DateOnly", "new DateOnly(2020,2,3)"),
         ("EpochDate", '{"v":"epoch"}', "Date", "DateOnly", "new DateOnly(1970,1,1)"),
@@ -141,6 +170,10 @@ internal static class PrecisionChecks
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
             using var setup = connection.CreateCommand();
+            setup.CommandText = "CREATE TEMPORARY TABLE calendar_rows(id INT PRIMARY KEY,d DATE,ts DATETIME(6))";
+            setup.ExecuteNonQuery();
+            setup.CommandText = "INSERT INTO calendar_rows VALUES (1,'2000-02-29','2000-02-29 23:59:59.999999'),(2,NULL,NULL)";
+            setup.ExecuteNonQuery();
             setup.CommandText = "CREATE TEMPORARY TABLE temporal_rows(id INT PRIMARY KEY,payload LONGTEXT,missing DATE,invalid DATE)";
             setup.ExecuteNonQuery();
             setup.CommandText = "INSERT INTO temporal_rows VALUES (1,NULL,'2001-02-01','2004-05-01')," +

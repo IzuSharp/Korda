@@ -28,6 +28,12 @@ BOUNDARIES = {
     "clock-last": ("23:59:59.999499", "time(3)", "23:59:59.999", "23:59:59.999"),
     "date-too-early": ("0999-02-03", "date", "0999-02-03", "2004-05-06"),
 }
+CALENDAR = (
+    ("1000-01-01", "1000-01-01 00:00:00.000000"),
+    ("1999-12-31", "1999-12-31 23:59:59.999999"),
+    ("2000-02-29", "2000-02-29 23:59:59.500000"),
+    ("9999-12-31", "9999-12-31 23:59:59.499999"),
+)
 TYPENAMES = {
     "date-type": ("$.v.type()", "date", "2001-02-03", "2004-05-06"),
     "strict-time-type": ("strict $.v.type()", "time(3)", "01:02:03.000", "04:05:06.000"),
@@ -80,6 +86,11 @@ def canonical(wire, value):
 def verify_oracle(run):
     expressions, expected = [], []
     for wrapper in WRAPPERS.values():
+        for day, stamp in CALENDAR:
+            expressions.append(f"SELECT JSON_QUERY(JSON_ARRAY(DATE '{day}'),'$[0]' RETURNING timestamp(3) {wrapper} ERROR ON ERROR)::text")
+            expected.append(("day-as-stamp", "datetime(3)", day + " 00:00:00"))
+            expressions.append(f"SELECT JSON_QUERY(JSON_OBJECT('v' VALUE TIMESTAMP '{stamp}'),'$.v' RETURNING date {wrapper} ERROR ON ERROR)::text")
+            expected.append(("stamp-as-day", "date", day))
         for name, (document, path, wire, value) in LITERALS.items():
             source = "'" + json.dumps(document) + "'::jsonb"
             expressions.append(f"SELECT JSON_QUERY({source},'{path}' RETURNING {wire.replace('datetime','timestamp')} "
@@ -111,6 +122,14 @@ def verify(client, family, directory, env=None):
     statements = ["SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'"]
     expected = []
     for wrapper in WRAPPERS:
+        for name, wire in (("day-as-stamp", "datetime(3)"), ("stamp-as-day", "date")):
+            query = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
+            statements += ["SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q"]
+            for day, stamp in CALENDAR:
+                argument, wanted = (day, day + " 00:00:00") if name == "day-as-stamp" else (stamp, day)
+                statements += [f"SET @v='{argument}'", "EXECUTE q USING @v"]
+                expected.append(("value", wire, wanted))
+            statements.append("DEALLOCATE PREPARE q")
         for name, (_, _, wire, value) in LITERALS.items():
             source = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
             statements += ["CREATE TEMPORARY TABLE result AS " + source, "SELECT n FROM result",

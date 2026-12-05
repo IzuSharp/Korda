@@ -38,6 +38,13 @@ internal static class MySqlJsonQueryTemporalCases
         Boundary("clock-last", "23:59:59.999499", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
         Boundary("date-too-early", "0999-02-03", SqlTypes.NullableDate, new DateOnly(2004,5,6));
 
+        var dateArg = Sql.Param("day", SqlTypes.NullableDate);
+        var stampArg = Sql.Param("stamp", SqlTypes.NullableTimestamp);
+        Write("day-as-stamp", Sql.JsonQuery(Sql.JsonArray(Sql.Value(dateArg)), Sql.Literal("$[0]")),
+            SqlTypes.NullableTimestamp.Precision(3), new DateTime(2001,2,3), new DateTime(2004,5,6), dateArg.Id);
+        Write("stamp-as-day", Sql.JsonQuery(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Value(stampArg))), Sql.Literal("$.v")),
+            SqlTypes.NullableDate, new DateOnly(2001,2,3), new DateOnly(2004,5,6), stampArg.Id);
+
         foreach (var (label, value) in new[] { ("inside", "9999-12-31T23:59:59.499999"), ("outside", "9999-12-31T23:59:59.500000") })
         {
             var document = Sql.Literal(Sql.Json('"' + value + '"'));
