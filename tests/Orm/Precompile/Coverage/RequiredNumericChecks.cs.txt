@@ -12,10 +12,10 @@ internal static class RequiredChecks
         Console.WriteLine($"checked-choice\t{family}\tAuto");
         ChoiceOff.Run(session);
         Console.WriteLine($"checked-choice\t{family}\tOff");
-        SizeQueries.Run(session);
-        Console.WriteLine($"checked-size\t{family}\tAuto");
-        SizeOff.Run(session);
-        Console.WriteLine($"checked-size\t{family}\tOff");
+        ExactNumberQueries.Run(session);
+        Console.WriteLine($"checked-exact-number\t{family}\tAuto");
+        ExactNumberOff.Run(session);
+        Console.WriteLine($"checked-exact-number\t{family}\tOff");
 
         void Check<T>(string name, bool query, string good, T expected, string overflow, T absent, T bad,
             params Func<OrmSession, Func<JsonText?>, Func<T>, Func<T>, T>[] methods) where T : struct, IEquatable<T>

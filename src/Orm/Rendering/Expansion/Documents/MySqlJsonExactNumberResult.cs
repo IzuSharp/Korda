@@ -1,28 +1,35 @@
 namespace Korda.Orm;
 
-internal static class MySqlJsonPathSizeResult
+internal static class MySqlJsonExactNumberResult
 {
     internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
     {
         if (node.Operation is not (FunctionId.JsonValue or FunctionId.JsonQuery) ||
-            node.Arguments is not [ParameterNode or LiteralNode, LiteralNode { Value: TypedLiteral.TextValue path }])
+            node.Arguments is not [ParameterNode or LiteralNode, var selector])
             return false;
         var target = node.Returning;
         bool integer = target == SqlTypes.DecimalInteger.Descriptor || target == SqlTypes.NullableDecimalInteger.Descriptor;
         if (!integer && target != SqlTypes.Decimal.Descriptor && target != SqlTypes.NullableDecimal.Descriptor)
             return false;
-        var chain = MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true);
-        if (chain?.Steps is not [.., MySqlJsonMemberChain.ItemMethod { Size: true }] ||
-            chain.Steps.SkipLast(1).Any(step => step is not (MySqlJsonMemberChain.Member or MySqlJsonMemberChain.Subscript or MySqlJsonMemberChain.ArrayElements)))
+        bool wrapped = node.Operation == FunctionId.JsonQuery && node.Wrapper == JsonWrapper.Unconditional;
+        var chain = selector is LiteralNode { Value: TypedLiteral.TextValue path } ?
+            MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true) : null;
+        bool size = chain?.Steps is [.., MySqlJsonMemberChain.ItemMethod { Size: true }] &&
+            chain.Steps.SkipLast(1).All(IsSelectionStep);
+        var bound = selector is ParameterNode parameter && parameter.Type == SqlTypes.Text.Descriptor ? parameter : null;
+        // An unconditional wrapper serializes every nonempty result as an array.
+        // No serialized JSON array is a SQL numeric, even a singleton number.
+        if (!size && !(wrapped && (bound is not null || chain is not null && chain.Steps.All(IsSelectionStep))))
             return false;
 
         var profile = writer.Profile;
-        if (chain.HasEscapedMember && profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+        if (chain?.HasEscapedMember == true && profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             return false;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        string availability = integer ? "json-path.size-integer" : "json-path.size-decimal";
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, "document.mysql-family.path-size", ExpansionPhase.Dialect) ||
+        string availability = (size ? "json-path.size-" : "json-query.wrapped-") + (integer ? "integer" : "decimal");
+        string lowering = size ? "document.mysql-family.path-size" : "document.mysql-family.wrapped-number";
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
             integer && !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains(
                 profile.Family == DatabaseFamily.MySql ? "mysql.decimal-integer.exact.v1" : "mariadb.decimal-integer.exact.v1"))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
@@ -32,14 +39,15 @@ internal static class MySqlJsonPathSizeResult
         string present = alias + ".present";
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty);
-        bool wrapped = node.Operation == FunctionId.JsonQuery && node.Wrapper == JsonWrapper.Unconditional;
         writer.Write(wrapped ? " ELSE " : " WHEN " + present + "<>1 THEN ");
         Outcome(node.OnError);
         if (!wrapped) writer.Write(" ELSE " + alias + ".v");
         writer.Write(" END AS " + store + ") FROM ");
-        // size() returns a nonnegative item count. Preserve arbitrary JSON numeric
-        // lexemes on input so an unrelated 1e309 cannot fail MySQL binary conversion.
-        chain.Write(node.Arguments[0], false, writer, keepNumberText: profile.Family == DatabaseFamily.MySql);
+        bool preserveNumbers = profile.Family == DatabaseFamily.MySql;
+        if (bound is not null)
+            MySqlBoundJsonPath.Write(node.Arguments[0], bound, false, writer, keepNumberText: preserveNumbers);
+        else
+            chain!.Write(node.Arguments[0], false, writer, keepNumberText: preserveNumbers);
         writer.Write(" AS " + alias + ")");
         return true;
 
@@ -54,6 +62,9 @@ internal static class MySqlJsonPathSizeResult
         }
     }
 
+    private static bool IsSelectionStep(MySqlJsonMemberChain.Step step) =>
+        step is MySqlJsonMemberChain.Member or MySqlJsonMemberChain.Subscript or MySqlJsonMemberChain.ArrayElements;
+
     private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.json-table-path.default-scope",
-        "A numeric path size fallback requires a typed literal, parameter or visible column.");
+        "A numeric SQL/JSON fallback requires a typed literal, parameter or visible column.");
 }

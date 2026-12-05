@@ -32,7 +32,7 @@ internal static partial class ArrayQueryCases
     internal static void VerifyDocumentOutcomeModels(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyMySqlJsonResult(basis, profiles, "JsonChoiceResultTests.cs.txt", 3);
-        VerifyMySqlJsonResult(basis, profiles, "JsonPathSizeResultTests.cs.txt", 3);
+        VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 5);
         var cases = new Dictionary<ArrayCase, string[]>();
         void Returning<T>(string kind, string source, Field<T> field, string descriptor, SqlType<T> type)
         {
@@ -310,6 +310,9 @@ internal static partial class ArrayQueryCases
                     return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
                         .DefaultOnEmpty(fallback)).From(t).Single(s);
                 }
+                decimal? DocumentType(OrmSession s, JsonText? document, System.Func<SqlType<JsonText?>> descriptor) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(document, descriptor()), Sql.Literal("$.a.size()"))
+                        .Returning(SqlTypes.NullableDecimal)).Single(s);
                 object Descriptor(OrmSession s, JsonText? document, System.Func<SqlType<int>> type, System.Func<int> key) {
                     var t = Table.Define(Sql.Name("parent"));
                     return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
@@ -328,7 +331,7 @@ internal static partial class ArrayQueryCases
             var descriptor = sites[^1].Diagnostic?.Source;
             if (descriptor is null || rejected.Substring(descriptor.Start, descriptor.Length) != "t.Column(\"id\", type()).Eq(key())")
                 throw new InvalidDataException($"The custom SQL type must be retained on the original comparison: {sites[^1].Diagnostic}");
-            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004"]))
+            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC012", "ORMPC004"]))
                 throw new InvalidDataException($"Unexpected JSON outcome boundary for {policy}: {string.Join(", ", sites.Select(s => s.Diagnostic?.Code))}");
         }
     }
