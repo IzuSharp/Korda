@@ -27,6 +27,11 @@ internal static class AcquireCommand
         }
         catch (OperationCanceledException) { return 130; }
         catch (SchemaValidationException) { throw; }
+        catch (DbException error) when (!token.IsCancellationRequested)
+        {
+            Console.Error.WriteLine(CatalogDiagnostic.Format(options.Family, error, secret));
+            return 3;
+        }
         catch (Exception)
         {
             if (token.IsCancellationRequested) return 130;
