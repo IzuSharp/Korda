@@ -18,6 +18,7 @@ internal static partial class Program
             (5,'{"v":["now"]}'), (6,'{"v":[null,null]}')
             """, profile, []).Bind(ParameterValues.Empty).Execute(session);
         var items = Table.Define(Sql.Name("temporal_value_items"));
+        CheckConstructedCalendars(session, items);
         var stored = items.Column("doc", Sql.NullableJsonType);
         foreach (var (selectorText, expected) in new (string, DateOnly?[])[]
         {
@@ -241,6 +242,27 @@ internal static partial class Program
             try { SqlRenderer.Render(uncertain, profile); }
             catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
             throw new InvalidOperationException("A potentially skipped projection installed an unconditional document constraint.");
+        }
+    }
+
+    private static void CheckConstructedCalendars(OrmSession session, Table items)
+    {
+        var id = items.Column("id", SqlTypes.Int32);
+        var firstDay = new DateOnly(1, 1, 1);
+        var lastStamp = DateTime.MaxValue.AddTicks(-9);
+        var calendar = Sql.Case(id).When(Sql.One(), Sql.JsonArray(Sql.Value(firstDay, SqlTypes.Date)))
+            .Else(Sql.JsonArray(Sql.Value(lastStamp, SqlTypes.Timestamp)));
+        foreach (bool query in new[] { false, true })
+        {
+            var member = Sql.Literal("$[0]");
+            var days = query ? Sql.JsonQuery(calendar, member).Returning(SqlTypes.NullableDate) :
+                Sql.JsonValue(calendar, member).Returning(SqlTypes.NullableDate);
+            var stamps = query ? Sql.JsonQuery(calendar, member).Returning(SqlTypes.NullableTimestamp) :
+                Sql.JsonValue(calendar, member).Returning(SqlTypes.NullableTimestamp);
+            var dayRows = Sql.Select(days).From(items).OrderBy(id.Asc()).ToList(session);
+            var stampRows = Sql.Select(stamps).From(items).OrderBy(id.Asc()).ToList(session);
+            Check(dayRows.SequenceEqual(Enumerable.Repeat<DateOnly?>(DateOnly.MaxValue, 5).Prepend(firstDay)) &&
+                stampRows.SequenceEqual(Enumerable.Repeat<DateTime?>(lastStamp, 5).Prepend(DateTime.MinValue)));
         }
     }
 }

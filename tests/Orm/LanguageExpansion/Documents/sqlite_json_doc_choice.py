@@ -58,6 +58,9 @@ def verify_dynamic_temporal(directory, run):
         "time": ("time", "time(3)", "12:00:59.999500", "01:00:00.000000", "22:00:00.000000", "HH24:MI:SS.US"),
         "timestamp": ("timestamp", "timestamp(3)", "1999-12-31T23:59:59.999500",
                       "1999-12-30T00:00:00.000000", "2024-03-01T00:00:00.000000", 'YYYY-MM-DD"T"HH24:MI:SS.US'),
+        "date-as-stamp": ("date", "timestamp(3)", "0001-01-01",
+                          "1999-12-30T00:00:00.000000", "2024-03-01T00:00:00.000000", 'YYYY-MM-DD"T"HH24:MI:SS.US'),
+        "stamp-as-date": ("timestamp", "date", "9999-12-31T23:59:59.999999", "1999-12-31", "2001-01-01", "YYYY-MM-DD"),
         "utc": ("timestamptz", "timestamp(3) with time zone", "2024-02-29T23:59:59.999500Z",
                 "1999-12-30T00:00:00.000000Z", "2024-03-02T00:00:00.000000Z", 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
     }
