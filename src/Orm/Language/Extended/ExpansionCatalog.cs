@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "9069cf2af30ac97e6591a2c8ff2e2c3d069165abdf575802723afc5830f62ec7";
+    internal const string Hash = "8205c8ee288ac1b4ba3952f252e3fe4642487b5b8ea0777d8b42c61ae6ba627a";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17518,6 +17518,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.root-ascii-member", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-subscripts.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.root-subscripts", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.root-type-utc", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.root-type-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.scalar.boolean", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.scalar.uuid", SqlCapabilityState.Emulated,
@@ -25369,6 +25371,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.root-ascii-member", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-subscripts.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.root-subscripts", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.root-type-utc", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.root-type-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.scalar.boolean", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.scalar.uuid", SqlCapabilityState.Emulated,

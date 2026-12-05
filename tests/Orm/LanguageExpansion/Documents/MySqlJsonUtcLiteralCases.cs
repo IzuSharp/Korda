@@ -37,6 +37,24 @@ internal static class MySqlJsonUtcLiteralCases
             }
         }
 
+        var source = Sql.Param("document", Sql.NullableJsonType);
+        var absent = Sql.Param("absent", SqlTypes.NullableTimestampTz);
+        var invalid = Sql.Param("invalid", SqlTypes.NullableTimestampTz);
+        foreach (var (label, field) in new[] {
+            ("value", Sql.JsonValue(Sql.Value(source), Sql.Literal("$.type()"))),
+            ("query", Sql.JsonQuery(Sql.Value(source), Sql.Literal("strict $.type()")).WithUnconditionalWrapper())
+        })
+        {
+            var result = field.Returning(SqlTypes.NullableTimestampTz);
+            var slots = new List<SlotId>();
+            string sql = new TestWriter(profile, p => slots.Add(p.Slot)).Render(
+                result.DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(invalid)).Node);
+            if (!slots.SequenceEqual([absent.Id, invalid.Id, source.Id])) throw new InvalidOperationException("Root type-name UTC slots changed.");
+            File.WriteAllText(Path.Combine(directory, $"{family}-utc-type-{label}.sql"), "SELECT " + sql + " AS n");
+            sql = new TestWriter(profile, _ => { }).Render(result.NullOnEmpty().NullOnError().Node);
+            File.WriteAllText(Path.Combine(directory, $"{family}-utc-type-{label}-null.sql"), "SELECT " + sql);
+        }
+
         foreach (var token in new[] { "now", "2000-01-01T00:00:00", "04/05/2001 06:07:08+00", "epoch", "infinity",
                      "1970-01-01T00:00:00.999999Z", "2038-01-19T03:14:07.500000Z" })
         {

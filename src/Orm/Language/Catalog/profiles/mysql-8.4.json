@@ -21606,6 +21606,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.root-type-utc",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.root-type-utc",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.scalar.boolean",
       "State": "Emulated",
       "ValidatorIds": [

@@ -159,6 +159,14 @@ def write(directory):
                        f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{doc}""")), Sql.Literal("{path}")){wrapper}'
                        '.Returning(SqlTypes.NullableTimestampTz).DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(bad))).Single(s);')
         compare(mysql, tag, empty + ", " + error, expected)
+    for receiver in ("Value", "Query"):
+        method = "UtcRootType" + receiver
+        methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, JsonText? doc, DateTimeOffset? bad) => '
+                       f'Sql.Select(Sql.Json{receiver}(Sql.Value(doc), Sql.Literal("$.type()")).Returning(SqlTypes.NullableTimestampTz)'
+                       '.DefaultOnError(Sql.Value(bad))).Single(s);')
+        compare(mysql, method, 'JsonText.Parse("""{"v":"now"}"""), ' + error, error)
+        compare(mysql, method, 'JsonText.Parse("null"), ' + error, error)
+        compare(mysql, method, "null, " + error, "(DateTimeOffset?)null")
     methods.append('    internal static DateTimeOffset UtcRequired(OrmSession s) => '
                    'Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":"2000-01-01T00:00:00.123456+05:45"}""")), Sql.Literal("$.v"))'
                    '.Returning(SqlTypes.TimestampTz.Precision(3)).ErrorOnEmpty().ErrorOnError()).Single(s);')

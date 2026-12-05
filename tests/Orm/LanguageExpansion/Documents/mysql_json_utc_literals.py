@@ -36,6 +36,7 @@ def cases():
 
 
 def verify_oracle(run):
+    verify_type_oracle(run)
     selects, values = [], []
     for label, mode, doc, digits, wrapper, expected in cases():
         receiver = "JSON_VALUE" if mode == "value" else "JSON_QUERY"
@@ -50,6 +51,7 @@ def verify_oracle(run):
 
 
 def verify(client, family, directory, env=None):
+    verify_type_input(client, family, directory, env)
     prefix = "MySql" if family == "mysql" else "MariaDb"
     statements = [f"SET time_zone='+00:00',@empty='{EMPTY}',@error='{ERROR}'"]
     expected = []
@@ -65,3 +67,48 @@ def verify(client, family, directory, env=None):
     for (label, mode, digits, value), raw, column in zip(expected, output[::2], output[1::2], strict=True):
         actual = None if raw == "NULL" else datetime.fromisoformat(raw)
         assert actual == value and column.split("\t")[1:3] == [f"datetime({digits})" if digits else "datetime", "YES"], (family, label, mode, raw, column)
+
+# These invalid inputs are valid CLR JsonText. PostgreSQL rejects them when it forms
+# the JSONB input, before SQL/JSON can select a conversion default.
+TYPE_INPUTS = (None, "null", "false", "1", "[]", "{}", '"now"', '[1,{"x":false}]',
+               '{"a":1,"a":2}', '{"n":1e131071}', '{"quoted":"1e131072"}', r'{"quoted":"\\u0000"}')
+INVALID_TYPE_INPUTS = (('{"sibling":1e131072}', "22003"), ('{"sibling":1e-16384}', "22003"),
+                       (r'{"x":"\u0000"}', "22P05"), ('{"pad":"' + "x" * 66000 + '","n":1e131072}', "22003"))
+
+
+def verify_type_oracle(run):
+    for receiver in ("VALUE", "QUERY"):
+        sql = []
+        for doc in TYPE_INPUTS:
+            source = "NULL::jsonb" if doc is None else f"convert_from(decode('{doc.encode().hex()}','hex'),'UTF8')::jsonb"
+            wrapper = "" if receiver == "VALUE" else " WITH UNCONDITIONAL WRAPPER"
+            expr = (f"JSON_{receiver}({source},'$.type()' RETURNING timestamptz {wrapper} "
+                    f"DEFAULT '{EMPTY}+00' ON EMPTY DEFAULT '{ERROR}+00' ON ERROR)")
+            sql.append(f"SELECT coalesce(({expr} AT TIME ZONE 'UTC')::text,'NULL')")
+        assert run(";".join(sql)).splitlines() == ["NULL"] + [ERROR] * (len(TYPE_INPUTS) - 1)
+        for doc, state in INVALID_TYPE_INPUTS:
+            expr = (f"JSON_{receiver}(convert_from(decode('{doc.encode().hex()}','hex'),'UTF8')::jsonb,"
+                    "'$.type()' RETURNING timestamptz NULL ON ERROR)")
+            run(f"DO $$ BEGIN PERFORM {expr}; RAISE EXCEPTION 'invalid input accepted'; "
+                f"EXCEPTION WHEN SQLSTATE '{state}' THEN NULL; END $$")
+
+
+def verify_type_input(client, family, directory, env):
+    prefix = "MySql" if family == "mysql" else "MariaDb"
+    args = [*client, "--batch", "--raw", "--skip-column-names"]
+    for mode in ("value", "query"):
+        for suffix in ("", "-null"):
+            sql = (directory / f"{prefix}-utc-type-{mode}{suffix}.sql").read_text()
+            setup = (f"SET time_zone='+00:00',@empty='{EMPTY}',@error='{ERROR}',@s=CONVERT(0x{sql.encode().hex()} USING utf8mb4);"
+                     "PREPARE q FROM @s;")
+            params = "@d" if suffix else "@empty,@error,@d"
+            def call(doc):
+                literal = "NULL" if doc is None else "CONVERT(0x" + doc.encode().hex() + " USING utf8mb4)"
+                return f"SET @d={literal}; EXECUTE q USING {params};"
+            rows = subprocess.run(args, input=setup+"".join(map(call, TYPE_INPUTS)), text=True, capture_output=True,
+                                  env=env, check=True).stdout.splitlines()
+            actual = [None if x == "NULL" else datetime.fromisoformat(x) for x in rows]
+            assert actual == [None] + [None if suffix else datetime.fromisoformat(ERROR)] * (len(rows) - 1) and len(rows) == len(TYPE_INPUTS)
+            for invalid, _ in INVALID_TYPE_INPUTS:
+                failure = subprocess.run(args, input=setup+call(invalid), text=True, capture_output=True, env=env)
+                assert failure.returncode and "1690 (22003)" in failure.stderr, (family, mode, invalid, failure)

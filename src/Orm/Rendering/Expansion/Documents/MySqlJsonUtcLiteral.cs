@@ -12,16 +12,43 @@ internal static class MySqlJsonUtcLiteral
         if ((!query && node.Operation != FunctionId.JsonValue) || node.Returning is not { } target ||
             MySqlJsonConstructedResult.UtcPrecision(target) is not int precision ||
             writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00" ||
-            node.Arguments is not [LiteralNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
-            document.Type != Sql.JsonType.Descriptor && document.Type != Sql.NullableJsonType.Descriptor ||
-            MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true) is null ||
-            SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps ||
+            node.Arguments is not [LiteralNode or ParameterNode, LiteralNode { Value: TypedLiteral.TextValue path }] ||
+            MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true) is not { } chain ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
             return false;
 
+        bool rootTypeName = node.Arguments[0] is ParameterNode parameter && parameter.ConversionId is null &&
+            (parameter.Type == Sql.JsonType.Descriptor || parameter.Type == Sql.NullableJsonType.Descriptor) &&
+            chain.Steps is [MySqlJsonMemberChain.ItemMethod { Size: false }];
         string? wire = null;
-        var match = FixedMatch.SqlNull;
+        var match = FixedMatch.Error;
+        if (!rootTypeName)
+        {
+            if (node.Arguments[0] is not LiteralNode document ||
+                document.Type != Sql.JsonType.Descriptor && document.Type != Sql.NullableJsonType.Descriptor ||
+                SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps ||
+                !TryLiteral(document, steps, strict, query, precision, out match, out wire)) return false;
+        }
+
+        var profile = writer.Profile;
+        var capabilities = writer is RenderContext context ? context.Capabilities :
+            profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+        string availability = rootTypeName ? "json-path.root-type-utc" : "json-path.literal-utc";
+        string lowering = rootTypeName ? "document.mysql-family.root-type-utc" : "document.mysql-family.literal-utc";
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
+            !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains("clock.utc-datetime"))
+            throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
+        MySqlJsonOutcomePolicy.Validate(node, writer);
+        MySqlJsonQueryTemporalWriter.WriteResult(node, writer, FormattableString.Invariant($"DATETIME({precision})"), wire, match, rootTypeName: rootTypeName);
+        return true;
+    }
+
+    private static bool TryLiteral(LiteralNode document, List<SqliteJsonSequenceWriter.Step> steps, bool strict,
+        bool query, int precision, out FixedMatch match, out string? wire)
+    {
+        wire = null;
+        match = FixedMatch.SqlNull;
         if (document.Value is TypedLiteral.TextValue raw)
         {
             using var json = JsonDocument.Parse(raw.Value);
@@ -49,15 +76,6 @@ internal static class MySqlJsonUtcLiteral
         }
         else if (document.Value is not TypedLiteral.NullValue) return false;
 
-        var profile = writer.Profile;
-        var capabilities = writer is RenderContext context ? context.Capabilities :
-            profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        const string availability = "json-path.literal-utc";
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, "document.mysql-family.literal-utc", ExpansionPhase.Dialect) ||
-            !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains("clock.utc-datetime"))
-            throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
-        MySqlJsonOutcomePolicy.Validate(node, writer);
-        MySqlJsonQueryTemporalWriter.WriteResult(node, writer, FormattableString.Invariant($"DATETIME({precision})"), wire, match);
         return true;
     }
 

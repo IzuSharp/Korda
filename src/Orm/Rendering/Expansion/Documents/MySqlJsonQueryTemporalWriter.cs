@@ -44,25 +44,36 @@ internal static class MySqlJsonQueryTemporalWriter
     internal enum FixedMatch { Error = -1, Empty = 0, Value = 1, SqlNull = 2 }
 
     internal static void WriteResult(JsonConstructionNode node, ISqlWriter writer, string store, string? wire,
-        FixedMatch match, MySqlJsonMemberChain? chain = null)
+        FixedMatch match, MySqlJsonMemberChain? chain = null, bool rootTypeName = false)
     {
         var profile = writer.Profile;
         var document = node.Arguments[0];
         var mariaColumn = profile.Family == DatabaseFamily.MariaDb ? document as ColumnNode : null;
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + (mariaColumn is null ? "j" : "status");
         string present = alias + ".present";
-        writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
+        writer.Write("(SELECT CAST(CASE ");
+        if (rootTypeName)
+            writer.Write("WHEN " + present + "<-1 THEN ABS(" + present + ") ");
+        writer.Write("WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty, empty: true);
         if (wire is not null)
             writer.Write(" WHEN " + present + "=1 THEN '" + wire + "'");
-        if (match == FixedMatch.SqlNull) writer.Write(" WHEN " + present + "=2 THEN NULL");
+        if (match == FixedMatch.SqlNull || rootTypeName) writer.Write(" WHEN " + present + "=2 THEN NULL");
         writer.Write(" ELSE ");
         Outcome(node.OnError, empty: false);
         writer.Write(" END AS " + store + ") FROM ");
         // A fixed literal and selector established the path outcome. Keep both
         // SQL defaults in their original lazy branches without sending a possibly
         // large or non-binary64 JSON sibling through MySQL's binary JSON parser.
-        if (chain is null) writer.Write(FormattableString.Invariant($"(SELECT {(int)match} AS present)"));
+        if (rootTypeName)
+        {
+            // A valid document has exactly one type name. Validate the entire input once, even when the fallback is NULL.
+            writer.Write("(SELECT ");
+            MySqlJsonNumericDocument.Write(writer, () => MySqlJsonScalarText.WriteDocumentText(document, writer),
+                MySqlJsonNumericDocument.Result.RootTypeStatus);
+            writer.Write(" AS present LIMIT 1)");
+        }
+        else if (chain is null) writer.Write(FormattableString.Invariant($"(SELECT {(int)match} AS present)"));
         else if (mariaColumn is not null) MariaJsonColumnMembers.WriteCardinalitySource(mariaColumn, chain, writer);
         else chain.Write(document, false, writer, keepNumberText: profile.Family == DatabaseFamily.MySql);
         writer.Write(" AS " + alias + ")");
