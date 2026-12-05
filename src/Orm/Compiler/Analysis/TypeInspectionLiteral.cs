@@ -103,22 +103,21 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
             composite.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlComposite<>).Assembly.FullName)
             return NameInspectionLiteral.DerivedDescriptor(input, matcher, bindings, out diagnostic);
         var lift = input as IInvocationOperation;
-        bool nullableNetwork = lift?.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
+        bool nullableDeclaration = lift?.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
                 "M:Korda.Orm.LogicalDataTypes.AsNullable``1(Korda.Orm.SqlType{``0})" &&
             lift.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(LogicalDataTypes).Assembly.FullName &&
             lift.Arguments.Length == 1;
-        var networkType = nullableNetwork ? lift!.Arguments[0].Value : input;
-        if (networkType is IPropertyReferenceOperation { Instance: { } networkOwner, Property.GetMethod: { } typeGetter } &&
+        var declarationType = nullableDeclaration ? lift!.Arguments[0].Value : input;
+        if (declarationType is IPropertyReferenceOperation { Instance: { } owner, Property.GetMethod: { } typeGetter } &&
             typeGetter.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.PostgresTypeDeclaration`1.get_Type" &&
             typeGetter.ContainingAssembly.Identity.GetDisplayName() == typeof(PostgresTypeDeclaration<>).Assembly.FullName &&
-            input.SemanticModel is { } model && PostgresDeclarationRecipe.FromReceiver(networkOwner, model.Compilation) is { } network &&
-            network.Member is nameof(AdvancedTypeCatalog.Inet) or nameof(AdvancedTypeCatalog.Cidr))
+            input.SemanticModel is { } model && PostgresDeclarationRecipe.FromReceiver(owner, model.Compilation) is { } declaration &&
+            PostgresDeclarationRecipe.NullableResult(declaration.Member) is { } optional)
         {
-            if (!nullableNetwork) return network.ValueType.Descriptor;
+            if (!nullableDeclaration) return declaration.ValueType.Descriptor;
             if (matcher.Match(lift!.TargetMethod).Binding is not { } lifting) return null;
             bindings.Add(lifting);
-            return network.Member == nameof(AdvancedTypeCatalog.Inet) ? PostgresNetworkTypes.NullableInet.Descriptor :
-                PostgresNetworkTypes.NullableCidr.Descriptor;
+            return optional;
         }
         if (input is IPropertyReferenceOperation { Instance: null } property)
         {

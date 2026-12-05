@@ -46,6 +46,14 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text))
                 .Returning(AdvancedTypeCatalog.Cidr.Type.AsNullable()).NullOnError()))
         ], [], "PostgresJsonNetworks", ", JsonText? OptionalDocument, string RuntimePath");
+        VerifyCases(basis, profiles, [
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(AdvancedTypeCatalog.Int4Range.Type))),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text))
+                .Returning(AdvancedTypeCatalog.Int4Range.Type.AsNullable()).NullOnError())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(AdvancedTypeCatalog.Int8Range.Type))),
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text))
+                .Returning(AdvancedTypeCatalog.Int8Range.Type.AsNullable()).NullOnError()))
+        ], [], "PostgresJsonIntegerRanges", ", JsonText? OptionalDocument, string RuntimePath");
         const string methods = """
             #nullable enable
             using Korda.Orm; using Korda.Orm.Execution;

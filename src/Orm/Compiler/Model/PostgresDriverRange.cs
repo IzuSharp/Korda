@@ -27,9 +27,9 @@ internal sealed record PostgresDriverRange(string Wire, string ElementMember, Sq
         {
             if (descriptor.Facets.ElementType != range.Element.Id) continue;
             // The package pins Npgsql 11. Compare the complete portable driver identity and its subtype.
-            var identity = ClrIdentityBuilder.ClosedGeneric("Npgsql", "11.0.0.0", "5d8b90d52f46fda7", "NpgsqlTypes.NpgsqlRange`1", range.Element.ClrIdentity);
+            var identity = ClrTypeIdentity.ClosedGeneric("Npgsql", "11.0.0.0", "5d8b90d52f46fda7", "NpgsqlTypes.NpgsqlRange`1", range.Element.ClrIdentity);
             if (descriptor.Nullability == SqlNullability.Nullable)
-                identity = ClrIdentityBuilder.ClosedGeneric("@platform/net11.0", "", "", "System.Nullable`1", identity);
+                identity = ClrTypeIdentity.ClosedGeneric("@platform/net11.0", "", "", "System.Nullable`1", identity);
             if (descriptor.ClrIdentity != identity) return null;
             string element = ScalarValueType.Of(range.Element).Keyword;
             return $"global::NpgsqlTypes.NpgsqlRange<{element}>" + (descriptor.Nullability == SqlNullability.Nullable ? "?" : "");

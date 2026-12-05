@@ -30,6 +30,15 @@ public sealed record ClrTypeIdentity
         return new(result.ToString());
     }
 
+    internal static ClrTypeIdentity ClosedGeneric(string assembly, string version, string token, string name, ClrTypeIdentity element)
+    {
+        const string prefix = "clr1;";
+        var result = new StringBuilder(prefix);
+        AppendNamed(result, assembly, version, "", token, name, 1);
+        result.Append(element.CanonicalName.AsSpan(prefix.Length));
+        return new(result.ToString());
+    }
+
     private static void AppendType(StringBuilder result, Type type)
     {
         if (type.ContainsGenericParameters || type.IsPointer || type.IsFunctionPointer ||
@@ -57,16 +66,21 @@ public sealed record ClrTypeIdentity
             version = culture = token = "";
         }
 
+        var arguments = type.IsGenericType ? type.GetGenericArguments() : Type.EmptyTypes;
+        AppendNamed(result, name, version, culture, token, metadataName, arguments.Length);
+        foreach (var argument in arguments)
+            AppendType(result, argument);
+    }
+
+    internal static void AppendNamed(StringBuilder result, string name, string version, string culture, string token, string metadataName, int arity)
+    {
         result.Append('N');
         AppendString(result, name);
         AppendString(result, version);
         AppendString(result, culture);
         AppendString(result, token);
         AppendString(result, metadataName);
-        var arguments = type.IsGenericType ? type.GetGenericArguments() : Type.EmptyTypes;
-        result.Append(arguments.Length.ToString(CultureInfo.InvariantCulture)).Append(';');
-        foreach (var argument in arguments)
-            AppendType(result, argument);
+        result.Append(arity.ToString(CultureInfo.InvariantCulture)).Append(';');
     }
 
     private static string GetMetadataName(Type definition)

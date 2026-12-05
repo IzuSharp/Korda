@@ -113,6 +113,17 @@ internal static partial class Program
             "\"192.0.2.17/24\"", System.Net.IPNetwork.Parse("127.0.0.0/8"));
         RequiredDefault(AdvancedTypeCatalog.Inet.Type, host, new SqlInet(System.Net.IPAddress.IPv6Loopback, 128));
         RequiredDefault(AdvancedTypeCatalog.Cidr.Type, network, System.Net.IPNetwork.Parse("127.0.0.0/8"));
+        var intRange = SqlRange<int>.Create(RangeBound<int>.Finite(1, true), RangeBound<int>.Finite(5, false), Comparer<int>.Default);
+        var longRange = SqlRange<long>.Create(RangeBound<long>.Finite(9_007_199_254_740_993, true),
+            RangeBound<long>.Infinite, Comparer<long>.Default);
+        var ranges = Sql.Value(Sql.Json("""{"v":"[1,4]","wide":"[9007199254740993,)","a":[1,4],"empty":"empty"}"""));
+        Check(Sql.Select(Sql.JsonValue(ranges, "$.v").Returning(AdvancedTypeCatalog.Int4Range.Type)).Single(session).Equals(intRange));
+        Check(Sql.Select(Sql.JsonQuery(ranges, "$.a").Returning(AdvancedTypeCatalog.Int4Range.Type)).Single(session).Equals(intRange));
+        Check(Sql.Select(Sql.JsonValue(ranges, "$.wide").Returning(AdvancedTypeCatalog.Int8Range.Type)).Single(session).Equals(longRange));
+        Check(Sql.Select(Sql.JsonValue(ranges, "$.empty").Returning(AdvancedTypeCatalog.Int8Range.Type)).Single(session).IsEmpty);
+        Check(Sql.Select(Sql.JsonQuery(ranges, "$.wide").Returning(AdvancedTypeCatalog.Int8Range.Type.AsNullable()).NullOnError()).Single(session) is null);
+        RequiredDefault(AdvancedTypeCatalog.Int4Range.Type, SqlRange<int>.Empty, intRange);
+        RequiredDefault(AdvancedTypeCatalog.Int8Range.Type, longRange, SqlRange<long>.Empty);
         var xml = SqlTypes.NullableReference(SqlXml.Type);
         var xmlInput = Sql.Value(Sql.Json("""{"valid":"<n/>","invalid":"<broken>","nil":null}"""));
         var xmlDefault = Sql.Value(SqlXml.ValueOf("<fallback/>"), SqlXml.Type);
