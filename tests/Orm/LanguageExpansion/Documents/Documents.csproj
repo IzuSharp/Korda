@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../ExpansionFixtureProfiles.cs" />
+    <ProjectReference Include="../../../../src/Orm/AdvancedTypes/Korda.Orm.AdvancedTypes.csproj" />
     <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
   </ItemGroup>
 </Project>

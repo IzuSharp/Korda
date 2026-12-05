@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
@@ -180,6 +181,10 @@ internal static partial class StructuralDocumentConstructor
     internal static object WithType(SqlTypeDescriptor descriptor, ITypeOperation operation, IOperation at)
     {
         object Apply<T>(SqlType<T> basis) => operation.Run(SqlTypes.Define(descriptor, basis));
+        if (descriptor == AdvancedTypeCatalog.Int4Range.Type.Descriptor) return Apply(AdvancedTypeCatalog.Int4Range.Type);
+        if (descriptor == PostgresDeclarationRecipe.NullableInt4Range.Descriptor) return Apply(PostgresDeclarationRecipe.NullableInt4Range);
+        if (descriptor == AdvancedTypeCatalog.Int8Range.Type.Descriptor) return Apply(AdvancedTypeCatalog.Int8Range.Type);
+        if (descriptor == PostgresDeclarationRecipe.NullableInt8Range.Descriptor) return Apply(PostgresDeclarationRecipe.NullableInt8Range);
         if (descriptor == PostgresNetworkTypes.Inet.Type.Descriptor) return Apply(PostgresNetworkTypes.Inet.Type);
         if (descriptor == PostgresNetworkTypes.NullableInet.Descriptor) return Apply(PostgresNetworkTypes.NullableInet);
         if (descriptor == PostgresNetworkTypes.Cidr.Type.Descriptor) return Apply(PostgresNetworkTypes.Cidr.Type);

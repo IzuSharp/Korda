@@ -279,6 +279,10 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             nameof(Sql.NullableJsonType) => Project<JsonText?>(e => Leaf(e, Sql.NullableJsonType)),
             nameof(Sql.JsonbType) => Project<JsonbText>(e => Leaf(e, Sql.JsonbType)),
             nameof(Sql.NullableJsonbType) => Project<JsonbText?>(e => Leaf(e, Sql.NullableJsonbType)),
+            nameof(AdvancedTypeCatalog.Int4Range) when type.Descriptor == PostgresDeclarationRecipe.NullableInt4Range.Descriptor =>
+                Project<SqlRange<int>?>(e => Leaf(e, PostgresDeclarationRecipe.NullableInt4Range)),
+            nameof(AdvancedTypeCatalog.Int8Range) when type.Descriptor == PostgresDeclarationRecipe.NullableInt8Range.Descriptor =>
+                Project<SqlRange<long>?>(e => Leaf(e, PostgresDeclarationRecipe.NullableInt8Range)),
             nameof(AdvancedTypeCatalog.Cidr) when type.Descriptor == PostgresNetworkTypes.NullableCidr.Descriptor =>
                 Project<System.Net.IPNetwork?>(e => Leaf(e, PostgresNetworkTypes.NullableCidr)),
             nameof(AdvancedTypeCatalog.Inet) when type.Descriptor == PostgresNetworkTypes.NullableInet.Descriptor =>

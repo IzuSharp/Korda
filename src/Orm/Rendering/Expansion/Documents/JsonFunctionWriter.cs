@@ -34,7 +34,7 @@ internal static class JsonFunctionWriter
     internal static string PathReturningType(SqlTypeDescriptor type)
     {
         if (PathNumericType(type) is { } numeric) return numeric;
-        if (PostgresNetworkTypes.Name(type) is { } network) return "pg_catalog." + network;
+        if ((PostgresNetworkTypes.Name(type) ?? PostgresIntegerRangeResult.Name(type)) is { } native) return "pg_catalog." + native;
         if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "pg_catalog.tid";
         if (type == SqlXml.Type.Descriptor || type == SqlTypes.NullableReference(SqlXml.Type).Descriptor) return "xml";
         if (JsonConstructorResult.Binary(type)) return "bytea";
@@ -83,16 +83,17 @@ internal static class JsonFunctionWriter
             else if (!MySqlJsonPacket.TryWriteUnary(node,writer)) WriteConstructor();
             return;
         }
-        string? network = pg && node.Returning is { } target ? PostgresNetworkTypes.Name(target) : null;
+        string? declared = pg && node.Returning is { } target ? PostgresNetworkTypes.Name(target) ?? PostgresIntegerRangeResult.Name(target) : null;
         if (op is FunctionId.JsonQuery or FunctionId.JsonValue or FunctionId.JsonbQuery or FunctionId.JsonbValue &&
             node.Returning is { } returning && (returning.Id.Value == "timetz" ||
-                pg && returning.Id.Value is "xml" or "interval-day-second" or "postgresql.tid" || network is not null))
+                pg && returning.Id.Value is "xml" or "interval-day-second" or "postgresql.tid" || declared is not null))
         {
             var profile = writer.Profile;
             var capabilities = writer is RenderContext context ? context.Capabilities :
                 profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-            var (shape, codec) = (network ?? returning.Id.Value) switch
+            var (shape, codec) = (declared ?? returning.Id.Value) switch
             {
+                "int4range" or "int8range" => (declared!, "pg." + declared),
                 "inet" => ("inet", PostgresNetworkTypes.Inet.CodecId),
                 "cidr" => ("cidr", PostgresNetworkTypes.Cidr.CodecId),
                 "interval-day-second" => ("interval-day-second", "postgresql.interval-day-second.exact.v1"),
@@ -355,8 +356,9 @@ internal static class JsonFunctionWriter
                         _ when PathNumericType(pathResult) is not null => ("(+(", "))"),
                         "int16" or "int32" or "int64" or "float32" or "float64" => ("(+(", "))"),
                         "postgresql.tid" => ("pg_catalog.tidin(pg_catalog.tidout(", "))"),
-                        _ when network == "inet" => ("pg_catalog.inet_in(pg_catalog.inet_out(", "))"),
-                        _ when network == "cidr" => ("pg_catalog.cidr_in(pg_catalog.cidr_out(", "))"),
+                        _ when declared is "int4range" or "int8range" => ("((", ") OPERATOR(pg_catalog.+) 'empty'::pg_catalog." + declared + ")"),
+                        _ when declared == "inet" => ("pg_catalog.inet_in(pg_catalog.inet_out(", "))"),
+                        _ when declared == "cidr" => ("pg_catalog.cidr_in(pg_catalog.cidr_out(", "))"),
                         "xml" => ("pg_catalog.xml_in(pg_catalog.xml_out(", "))"),
                         "interval-day-second" => ("((", ") OPERATOR(pg_catalog.+) INTERVAL '0')"),
                         "uuid" => ("pg_catalog.uuid_in(pg_catalog.uuid_out(", "))"),

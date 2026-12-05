@@ -140,14 +140,25 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         SymbolEqualityComparer.Default.Equals(member.Property.ContainingType, compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog"))
             ? Array.Find(Closed, recipe => recipe.Member == member.Property.Name) : null;
 
+    internal static readonly SqlType<SqlRange<int>?> NullableInt4Range = SqlTypes.Nullable(AdvancedTypeCatalog.Int4Range.Type);
+    internal static readonly SqlType<SqlRange<long>?> NullableInt8Range = SqlTypes.Nullable(AdvancedTypeCatalog.Int8Range.Type);
+
+    internal static SqlTypeDescriptor? NullableResult(string member) => member switch
+    {
+        nameof(AdvancedTypeCatalog.Inet) => PostgresNetworkTypes.NullableInet.Descriptor,
+        nameof(AdvancedTypeCatalog.Cidr) => PostgresNetworkTypes.NullableCidr.Descriptor,
+        nameof(AdvancedTypeCatalog.Int4Range) => NullableInt4Range.Descriptor,
+        nameof(AdvancedTypeCatalog.Int8Range) => NullableInt8Range.Descriptor,
+        _ => null
+    };
+
     internal static ScalarValueType? Result(ITypeSymbol row, Microsoft.CodeAnalysis.Compilation compilation)
     {
         var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");
         if (catalog?.ContainingAssembly.Name != "Korda.Orm.AdvancedTypes") return null;
         if (row is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var inner] } &&
-            Result(inner, compilation) is { } required && required.Member is nameof(AdvancedTypeCatalog.Inet) or nameof(AdvancedTypeCatalog.Cidr))
-            return required with { Keyword = required.Keyword + "?", Descriptor = required.Member == nameof(AdvancedTypeCatalog.Inet) ?
-                PostgresNetworkTypes.NullableInet.Descriptor : PostgresNetworkTypes.NullableCidr.Descriptor };
+            Result(inner, compilation) is { } required && NullableResult(required.Member) is { } lifted)
+            return required with { Keyword = required.Keyword + "?", Descriptor = lifted };
         return Array.Find(Closed, recipe => catalog.GetMembers(recipe.Member) is [IPropertySymbol
             { Type: INamedTypeSymbol { TypeArguments: [var carrier] } }] && SymbolEqualityComparer.Default.Equals(carrier, row))?.ValueType;
     }

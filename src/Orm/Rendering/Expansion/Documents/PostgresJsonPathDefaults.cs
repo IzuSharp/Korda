@@ -103,6 +103,7 @@ internal static class PostgresJsonPathDefaults
             type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor ||
             type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
             type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor) return "0";
+        if (PostgresIntegerRangeResult.Name(type) is not null) return "'empty'";
         if (PostgresNetworkTypes.Name(type) is not null) return "'127.0.0.1/32'";
         if (type == SqlXml.Type.Descriptor || type == SqlTypes.NullableReference(SqlXml.Type).Descriptor) return "'<v/>'";
         if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "'(0,1)'";

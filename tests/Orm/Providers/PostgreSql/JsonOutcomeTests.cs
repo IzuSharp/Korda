@@ -113,6 +113,32 @@ internal static partial class Program
             "\"192.0.2.17/24\"", System.Net.IPNetwork.Parse("127.0.0.0/8"));
         RequiredDefault(AdvancedTypeCatalog.Inet.Type, host, new SqlInet(System.Net.IPAddress.IPv6Loopback, 128));
         RequiredDefault(AdvancedTypeCatalog.Cidr.Type, network, System.Net.IPNetwork.Parse("127.0.0.0/8"));
+        var intRange = SqlRange<int>.Create(RangeBound<int>.Finite(1, true), RangeBound<int>.Finite(5, false), Comparer<int>.Default);
+        var longRange = SqlRange<long>.Create(RangeBound<long>.Finite(9_007_199_254_740_993, true),
+            RangeBound<long>.Infinite, Comparer<long>.Default);
+        var ranges = Sql.Value(Sql.Json("""{"v":"[1,4]","wide":"[9007199254740993,)","a":[1,4],"empty":"empty"}"""));
+        Check(Sql.Select(Sql.JsonValue(ranges, "$.v").Returning(AdvancedTypeCatalog.Int4Range.Type)).Single(session).Equals(intRange));
+        Check(Sql.Select(Sql.JsonQuery(ranges, "$.a").Returning(AdvancedTypeCatalog.Int4Range.Type)).Single(session).Equals(intRange));
+        Check(Sql.Select(Sql.JsonValue(ranges, "$.wide").Returning(AdvancedTypeCatalog.Int8Range.Type)).Single(session).Equals(longRange));
+        Check(Sql.Select(Sql.JsonValue(ranges, "$.empty").Returning(AdvancedTypeCatalog.Int8Range.Type)).Single(session).IsEmpty);
+        Check(Sql.Select(Sql.JsonQuery(ranges, "$.wide").Returning(AdvancedTypeCatalog.Int8Range.Type.AsNullable()).NullOnError()).Single(session) is null);
+        RequiredDefault(AdvancedTypeCatalog.Int4Range.Type, SqlRange<int>.Empty, intRange);
+        RequiredDefault(AdvancedTypeCatalog.Int8Range.Type, longRange, SqlRange<long>.Empty);
+        var incorrectRanges = new[]
+        {
+            Sql.PostgresRange<SqlRange<long>, int>(Sql.Name("pg_catalog", "int4range"), SqlTypes.Int32, "pg.int4range", static v => v),
+            Sql.PostgresRange<SqlRange<long>, int>(Sql.Name("pg_catalog", "int8range"), SqlTypes.Int32, "pg.int8range", static v => v),
+            Sql.PostgresRange<SqlRange<long>, long>(Sql.Name("other", "int8range"), SqlTypes.Int64, "pg.int8range", static v => v)
+        };
+        foreach (var incorrect in incorrectRanges)
+        {
+            try
+            {
+                SqlRenderer.Render(Sql.Select(Sql.JsonValue(ranges, "$.v").Returning(incorrect.Type)), PostgreSqlProfile.Create());
+                throw new InvalidOperationException("A mismatched range carrier, subtype or schema selected the built-in conversion.");
+            }
+            catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" && ex.Operation == "json.returning.type") { }
+        }
         var xml = SqlTypes.NullableReference(SqlXml.Type);
         var xmlInput = Sql.Value(Sql.Json("""{"valid":"<n/>","invalid":"<broken>","nil":null}"""));
         var xmlDefault = Sql.Value(SqlXml.ValueOf("<fallback/>"), SqlXml.Type);
