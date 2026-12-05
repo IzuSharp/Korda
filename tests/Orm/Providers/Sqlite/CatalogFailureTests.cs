@@ -38,6 +38,21 @@ internal static partial class Program
         connection.BeforeRead = null;
         var fresh = await reader.ReadAsync(connection, options);
         Check(fresh.Relations.Single(r => r.Name.Name == "row_alias").Columns.Any(c => c.Name == "late_change"));
+
+        using var ddl = connection.CreateCommand();
+        ddl.CommandText = """
+            CREATE TABLE parent_pair(a INTEGER, b INTEGER, PRIMARY KEY(a,b), UNIQUE(a));
+            CREATE TABLE named_child(a INTEGER REFERENCES parent_pair(a));
+            """;
+        ddl.ExecuteNonQuery();
+        var explicitKey = await reader.ReadAsync(connection, options);
+        var parent = explicitKey.Relations.Single(r => r.Name.Name == "parent_pair");
+        var child = explicitKey.Relations.Single(r => r.Name.Name == "named_child");
+        Check(child.ForeignKeys.Single().TargetKeyId == parent.Keys.Single(k => k.Kind == SchemaKeyKind.Unique).Id);
+        ddl.CommandText = "CREATE TABLE implicit_child(a INTEGER REFERENCES parent_pair)";
+        ddl.ExecuteNonQuery();
+        try { await reader.ReadAsync(connection, options); throw new Exception("Short foreign key accepted for a composite primary key."); }
+        catch (SchemaValidationException e) when (e.Diagnostics.Any(d => d.Code == "ORMSCHEMA004")) { }
     }
 
     // Both passes execute against the real catalog. Only the instant of the independent DDL write is controlled.
