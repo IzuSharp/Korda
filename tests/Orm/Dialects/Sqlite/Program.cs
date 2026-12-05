@@ -23,14 +23,33 @@ Check(offset.Sql.EndsWith("LIMIT -1 OFFSET @p0", StringComparison.Ordinal) &&
 Check(profile.MinimumVersion == new Version(3,45) && profile.MaximumExclusive == new Version(4,0) &&
     profile.Settings["max_parameters"] == "32766" && SqliteProfile.Create(50000) == profile &&
     profile.Placeholders == PlaceholderStyle.Named, "profile interval and maximum");
-Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { MinimumVersion = new(3,44,9) }));
-Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { MaximumExclusive = new(4,0,1) }));
-Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { Settings = profile.Settings.SetItem("double_quoted_string_literals", "on") }));
+void RejectSetting(SqlProfile invalid, string name, string required)
+{
+    var error = Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, invalid));
+    Check(error.Profile == invalid && error.Operation == name &&
+        error.Message == $"Profile setting '{name}' must be '{required}'.", error.Message);
+}
+RejectSetting(profile with { MinimumVersion = new(3,44,9) }, "version", "[3.45,4.0)");
+RejectSetting(profile with { MaximumExclusive = new(4,0,1) }, "version", "[3.45,4.0)");
+RejectSetting(profile with { MinimumVersion = new(3,45,0), MaximumExclusive = new(3,45) }, "version", "[3.45,4.0)");
+RejectSetting(profile with { Placeholders = PlaceholderStyle.Numbered }, "placeholders", "Named");
+RejectSetting(profile with { Family = DatabaseFamily.MySql }, "family", "Sqlite");
+foreach (var key in new[] { "double_quoted_string_literals", "json", "returning", "rules_version" })
+    RejectSetting(profile with { Settings = profile.Settings.Remove(key) }, key, profile.Settings[key]);
+RejectSetting(profile with { Settings = profile.Settings.SetItem("max_parameters", "32767") }, "max_parameters", "1..32766");
+var invalidLimit = Reject("KORM-DIALECT-003", () => SqliteProfile.Create(0));
+Check(invalidLimit.Operation == "max_parameters" && invalidLimit.Message == "Profile setting 'max_parameters' must be 'positive'.", invalidLimit.Message);
+void RejectFeature(string feature, string path, Action render)
+{
+    var error = Reject("KORM-DIALECT-001", render);
+    Check(error.Profile == profile && error.ExpressionPath == path &&
+        error.Message == $"Feature '{feature}' is not supported by profile 'Sqlite'.", error.Message);
+}
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(rows, repeated.Profile));
 try { SqlRenderer.Render(Sql.Select(Sql.CastNull<DateOnly>()), profile); throw new Exception("Missing SQLite CAST target."); }
 catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "sqlite.cast") { }
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(users.Column("clock", SqlTypes.OffsetTime)).From(users), profile));
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+RejectFeature("timetz", "Column.Type", () => SqlRenderer.Render(Sql.Select(users.Column("clock", SqlTypes.OffsetTime)).From(users), profile));
+RejectFeature("timetz", "Parameter.Type", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
 
 var small = SqliteProfile.Create(2);
 Check(SqlRenderer.Render(repeat, small).Parameters.Length == 2, "reduced limit");
@@ -65,6 +84,10 @@ Check(local.Sql.Contains("""ORDER BY "u"."id" DESC LIMIT @p0) AS "__korda_set_0"
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(rows.ExceptAll(c), profile));
 var insert = Sql.InsertInto(users, id, name).FromSelect(Sql.Select(id, name).From(users));
 var upsert = SqlRenderer.Render(insert.OnAnyUniqueKey().DoNothing(), profile);
+var defaultConflict = Sql.InsertInto(Table.Define(Sql.Name("defaults"))).DefaultValues().OnAnyUniqueKey().DoNothing();
+var defaultError = Reject("KORM-DIALECT-004", () => SqlRenderer.Render(defaultConflict, profile));
+Check(defaultError.Profile == profile && defaultError.ExpressionPath == "Insert.Conflict" &&
+    defaultError.Message == "Conflict policy 'DefaultValuesConflict' cannot preserve its declared target on 'Sqlite'.", defaultError.Message);
 Check(upsert.Sql.Contains("WHERE 1 ON CONFLICT DO NOTHING", StringComparison.Ordinal) && upsert.Parameters.IsEmpty, upsert.Sql);
 Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnAnyUniqueKey().DoUpdate(Sql.Set(id, Sql.Excluded(id))), profile));
 var change = Sql.Update(users).Set(name, Sql.Value("newName", SqlTypes.Text)).Where(id.Eq(1L));
@@ -73,8 +96,17 @@ Check(returning.Sql.EndsWith(""" RETURNING "id" AS "Id", "name" AS "Name" """.Tr
     && returning.Result.Columns is [{ Alias:"Id", Type.Id.Value:"int64" }, { Alias:"Name", Type.Id.Value:"text" }], returning.Sql);
 var other = users.As("other");
 Reject("KORM-DIALECT-005", () => SqlRenderer.Render(change.From(other).Returning(Sql.Project<long>(other.Column("id", SqlTypes.Int64))), profile));
-Reject("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(Sql.Scalar(rows)), profile));
-Reject("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(Sql.Scalar(rows.Limit(1))), profile));
+void RejectScalar(string operation, Action render)
+{
+    var error = Reject("KORM-DIALECT-006", render);
+    string path = operation + ".Query";
+    Check(error.Profile == profile && error.Operation == operation && error.ExpressionPath == path &&
+        error.Message == $"Lowering 'ScalarCardinality' cannot preserve evaluation semantics at '{path}'.", error.Message);
+}
+RejectScalar("Scalar", () => SqlRenderer.Render(Sql.Select(Sql.Scalar(rows)), profile));
+RejectScalar("Scalar", () => SqlRenderer.Render(Sql.Select(Sql.Scalar(rows.Limit(1))), profile));
+RejectScalar("Select.IsNull", () => SqlRenderer.Render(Sql.SelectOne().Where(rows.IsNull()), profile));
+RejectScalar("Select.IsNotNull", () => SqlRenderer.Render(Sql.SelectOne().Where(rows.IsNotNull()), profile));
 var scalar = SqlRenderer.Render(Sql.Select(Sql.Scalar(rows.LimitLiteral(1))), profile);
 Check(scalar.Sql.Contains(" LIMIT 1)", StringComparison.Ordinal), scalar.Sql);
 var aggregate = SqlRenderer.Render(Sql.Select(Sql.Scalar(Sql.Select(Sql.Count()).From(users))), profile);
@@ -87,8 +119,10 @@ Reject("KORM-TYPE-004", () => SqlRenderer.Render(Sql.Select(Sql.Avg(id)).From(us
 var literal = SqlRenderer.Render(Sql.Select(Sql.Literal(new byte[]{0, 255}, SqlTypes.Binary).As("b"),
     Sql.Literal(true).As("yes"), Sql.Literal(0.12500m).As("decimal")), profile);
 Check(literal.Sql == """SELECT X'00FF' AS "b", 1 AS "yes", '0.125' AS "decimal" """.TrimEnd(), literal.Sql);
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")), profile));
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Jsonb("{}"))), profile));
+var lateral = Sql.Lateral(Sql.Select(Sql.Literal(1).As("v")).AsTable("values"));
+RejectFeature("LATERAL", "Relation.Lateral", () => SqlRenderer.Render(Sql.SelectOne().From(lateral), profile));
+RejectFeature("text literal containing U+0000", "Literal.Value", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")), profile));
+RejectFeature("pg.jsonb", "Parameter.Type", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Jsonb("{}"))), profile));
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value((JsonbText?)null)), profile));
 var json = SqlRenderer.Render(Sql.Select(Sql.JsonArrayAgg(Sql.JsonArray(id,name)).OrderBy(id.Asc(), seq.Asc()).As("rows")).From(users), profile);
 Check(json.Sql.Contains("json_group_array(", StringComparison.OrdinalIgnoreCase) && json.Sql.Contains("ORDER BY", StringComparison.Ordinal), json.Sql);
@@ -162,12 +196,12 @@ static void Check(bool condition, string message)
     if (!condition) throw new InvalidOperationException(message);
 }
 
-static void Reject(string code, Action action)
+static KordaOrmException Reject(string code, Action action)
 {
     try { action(); }
     catch (KordaOrmException error)
     {
-        if (error.Code == code) return;
+        if (error.Code == code) return error;
         throw new InvalidOperationException($"Expected {code}, received {error.Code} at {error.Operation}.", error);
     }
     throw new InvalidOperationException("Expected pre-emission diagnostic " + code);

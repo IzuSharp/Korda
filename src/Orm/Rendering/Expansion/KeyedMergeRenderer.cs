@@ -8,8 +8,7 @@ internal static class KeyedMergeRenderer
     internal static void Write(KeyedMergeNode command, ISqlWriter writer)
     {
         if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-            throw new KordaOrmException("KORM-DIALECT-004", "KeyedMerge", "This profile cannot honor the requested key.")
-                { Profile = writer.Profile };
+            throw DmlValidator.Unsupported(writer.Profile, "KORM-DIALECT-004", "KeyedMerge", "KeyedMerge.Keys");
         DmlValidator.RequireMergeProfile(writer.Profile, command.Source is QuerySource ? command.Ctes : []);
         DmlValidator.Validate(command, [], "KeyedMerge");
         var keys = KeyedMergeSemantics.KeyNames(command);

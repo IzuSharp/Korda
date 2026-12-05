@@ -9,6 +9,16 @@ var id = u.Column("id", SqlTypes.Int64);
 var score = u.Column("score", SqlTypes.Int64);
 var nullableScore = u.Column("score", SqlTypes.NullableInt64);
 var n = Sql.Param("n", SqlTypes.Int64);
+var aliasedInsert = Sql.InsertInto(u, id).Values(Sql.Value(7L, SqlTypes.Int64));
+var aliasError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(aliasedInsert, profile));
+Check(aliasError.Profile == profile && aliasError.ExpressionPath == "Insert.Target.Alias" &&
+    aliasError.Message == "Feature 'InsertTargetAlias' is not supported by profile 'MySql'.", aliasError.Message);
+var keyedTable = Table.Define(Sql.Name("keyed"), [new(["id"], true, true)]);
+var keyedId = keyedTable.Column("id", SqlTypes.Int64);
+var keyedMerge = Sql.MergeInto(keyedTable, keyedId).Key(keyedId).Values(7L);
+var keyError = Fail("KORM-DIALECT-004", () => SqlRenderer.Render(keyedMerge, profile));
+Check(keyError.Profile == profile && keyError.ExpressionPath == "KeyedMerge.Keys" &&
+    keyError.Message == "Conflict policy 'KeyedMerge' cannot preserve its declared target on 'MySql'.", keyError.Message);
 var unsafeSort = Sql.Rand().Asc().NullsLast();
 var orderingError = Fail("KORM-DIALECT-006", () => SqlRenderer.Render(
     Sql.Select(id).From(u).OrderBy(id.Asc(), unsafeSort), profile));
@@ -85,7 +95,9 @@ foreach (var mode in new[] { 0, 1, 2 })
     if (mode == 0) Check(SqlRenderer.Render(joined, actual).Sql.EndsWith("CROSS JOIN `users` AS `U`", StringComparison.Ordinal), "case-sensitive aliases");
     else Fail("KORM-SCOPE-002", () => SqlRenderer.Render(joined, actual));
 }
-Fail("KORM-DIALECT-003", () => MySqlProfile.Create(3));
+var invalidCaseMode = Fail("KORM-DIALECT-003", () => MySqlProfile.Create(3));
+Check(invalidCaseMode.Operation == "lower_case_table_names" &&
+    invalidCaseMode.Message == "Profile setting 'lower_case_table_names' must be '0, 1 or 2'.", invalidCaseMode.Message);
 foreach (var key in profile.Settings.Keys.Where(key => key != "command_transport"))
 {
     var changed = profile with { Settings = profile.Settings.Remove(key) };
@@ -117,7 +129,18 @@ Check(castError.Operation == "mysql.cast" && castError.Profile == profile && cas
     castError.Message == "Feature 'CAST(boolean)' is not supported by profile 'MySql'.", castError.Message);
 
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u), profile));
-var clockError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+var unsupportedClock = Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime)));
+var unsupportedField = Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u);
+foreach (var (node, storagePath) in new[] { (unsupportedClock.Node, "Parameter.Type"), (unsupportedField.Node, "Column.Type") })
+{
+    var error = Fail("KORM-DIALECT-001", () => profile.Rules!.Lower(node, profile));
+    Check(error.Operation == "mysql.type" && error.Profile == profile && error.ExpressionPath == storagePath &&
+        error.Message == "Feature 'timetz' is not supported by profile 'MySql'.", error.Message);
+}
+var literalError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(new DateOnly(999, 12, 31), SqlTypes.Date)), profile));
+Check(literalError.Operation == "mysql.literal.date" && literalError.ExpressionPath == "Literal.Value" && literalError.Profile == profile &&
+    literalError.Message == "Feature 'mysql.literal.date' is not supported by profile 'MySql'.", literalError.Message);
+var clockError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(unsupportedClock, profile));
 Check(clockError.Operation == "mysql.type" && clockError.Profile == profile && clockError.ExpressionPath == "Parameter.Type" &&
     clockError.Message == "Feature 'timetz' is not supported by profile 'MySql'.", clockError.Message);
 

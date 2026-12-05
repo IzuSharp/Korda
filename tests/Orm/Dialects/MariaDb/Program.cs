@@ -12,6 +12,16 @@ var u = users.As("u");
 var uid = u.Column("id", SqlTypes.Int64);
 var uscore = u.Column("score", SqlTypes.NullableInt32);
 var slot = Sql.Param("id", SqlTypes.Int64);
+var aliasedInsert = Sql.InsertInto(u, uid).Values(Sql.Value(7L, SqlTypes.Int64));
+var aliasError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(aliasedInsert, profile));
+Check(aliasError.Profile == profile && aliasError.ExpressionPath == "Insert.Target.Alias" &&
+    aliasError.Message == "Feature 'InsertTargetAlias' is not supported by profile 'MariaDb'.", aliasError.Message);
+var keyedTable = Table.Define(Sql.Name("keyed"), [new(["id"], true, true)]);
+var keyedId = keyedTable.Column("id", SqlTypes.Int64);
+var keyedMerge = Sql.MergeInto(keyedTable, keyedId).Key(keyedId).Values(7L);
+var keyError = Reject("KORM-DIALECT-004", () => SqlRenderer.Render(keyedMerge, profile));
+Check(keyError.Profile == profile && keyError.ExpressionPath == "KeyedMerge.Keys" &&
+    keyError.Message == "Conflict policy 'KeyedMerge' cannot preserve its declared target on 'MariaDb'.", keyError.Message);
 var unsafeSort = Sql.Rand().Asc().NullsLast();
 var orderingError = Reject("KORM-DIALECT-006", () => SqlRenderer.Render(
     Sql.Select(uid).From(u).OrderBy(uid.Asc(), unsafeSort), profile));
@@ -96,7 +106,18 @@ Check(SqlRenderer.Render(projection, patchInterval).Sql == SqlRenderer.Render(pr
 var castError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
 Check(castError.Operation == "mariadb.cast" && castError.Profile == profile && castError.ExpressionPath == "Cast.Type" &&
     castError.Message == "Feature 'CAST(boolean)' is not supported by profile 'MariaDb'.", castError.Message);
-var clockError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+var unsupportedClock = Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime)));
+var unsupportedField = Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u);
+foreach (var (node, storagePath) in new[] { (unsupportedClock.Node, "Parameter.Type"), (unsupportedField.Node, "Column.Type") })
+{
+    var error = Reject("KORM-DIALECT-001", () => profile.Rules!.Lower(node, profile));
+    Check(error.Operation == "mariadb.type" && error.Profile == profile && error.ExpressionPath == storagePath &&
+        error.Message == "Feature 'timetz' is not supported by profile 'MariaDb'.", error.Message);
+}
+var literalError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(new DateOnly(999, 12, 31), SqlTypes.Date)), profile));
+Check(literalError.Operation == "mariadb.literal.date" && literalError.ExpressionPath == "Literal.Value" && literalError.Profile == profile &&
+    literalError.Message == "Feature 'mariadb.literal.date' is not supported by profile 'MariaDb'.", literalError.Message);
+var clockError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(unsupportedClock, profile));
 Check(clockError.Operation == "mariadb.type" && clockError.Profile == profile && clockError.ExpressionPath == "Parameter.Type" &&
     clockError.Message == "Feature 'timetz' is not supported by profile 'MariaDb'.", clockError.Message);
 var missingTransport = profile with { Settings = profile.Settings.Remove("command_transport") };

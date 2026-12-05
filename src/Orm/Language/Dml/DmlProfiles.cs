@@ -148,7 +148,7 @@ internal static partial class DmlValidator
         }
     }
 
-    private static KordaOrmException Unsupported(SqlProfile profile, string code, string feature, string path) =>
+    internal static KordaOrmException Unsupported(SqlProfile profile, string code, string feature, string path) =>
         new(code, feature, code switch
         {
             "KORM-DIALECT-004" => $"Conflict policy '{feature}' cannot preserve its declared target on '{profile.Family}'.",

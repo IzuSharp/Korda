@@ -55,7 +55,10 @@ internal static class MariaDbLiteralWriter
             writer.Write(FormattableString.Invariant($"CAST('{text}' AS {target}({precision}))"));
         }
 
-        KordaOrmException Unsupported() => new("KORM-DIALECT-001", "mariadb.literal." + literal.Type.Id.Value,
-            "The temporal literal cannot be represented exactly in MariaDB 11.8.") { Profile = writer.Profile };
+        KordaOrmException Unsupported()
+        {
+            string feature = "mariadb.literal." + literal.Type.Id.Value;
+            return MariaDbLowering.Unsupported(writer.Profile, feature, feature, "Literal.Value");
+        }
     }
 }

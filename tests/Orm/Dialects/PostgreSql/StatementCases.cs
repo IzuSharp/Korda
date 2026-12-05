@@ -25,8 +25,16 @@ internal static partial class Program
         var nanoseconds = SqlTypes.Define<SqlOffsetTime>(SqlTypes.OffsetTime.Descriptor with
             { Facets = new(Precision: 9) }, SqlTypes.OffsetTime);
         Reject("KORM-TYPE-006", () => SqlRenderer.Render(Sql.Select(offset.Cast(nanoseconds)), Pg));
-        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(U.Column("at", nanoseconds)).From(U), Pg));
-        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", nanoseconds))), Pg));
+        var impreciseColumn = Sql.Select(U.Column("at", nanoseconds)).From(U);
+        var impreciseParameter = Sql.Select(Sql.Value(Sql.Param("clock", nanoseconds)));
+        foreach (var (node, path) in new[] { (impreciseColumn.Node, "Column.Type"), (impreciseParameter.Node, "Parameter.Type") })
+        {
+            var error = Reject("KORM-DIALECT-001", () => Pg.Rules!.Lower(node, Pg));
+            Check(error.Operation == "scalar.offsetTime" && error.Profile == Pg && error.ExpressionPath == path);
+            Exact(error.Message, "Feature 'scalar.offsetTime' is not supported by profile 'PostgreSql'.");
+        }
+        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(impreciseColumn, Pg));
+        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(impreciseParameter, Pg));
         var domain = DomainType<long>.Create(Sql.Name("sp.äce", """q"|:x"""), SqlTypes.Int64, _ => true);
         var f = U.Column("amount", domain.Type);
         Exact(SqlRenderer.Render(Sql.Select(f.Cast(domain.Type).As("n")).From(U), Pg).Sql,
@@ -45,6 +53,19 @@ internal static partial class Program
         var email = Users.Column("email", SqlTypes.Text);
         var insert = Sql.InsertInto(Users, id, name, score, email).Values(Sql.Value(1L, SqlTypes.Int64),
             Sql.Value("Ada2", SqlTypes.Text), Sql.Value(99L, SqlTypes.NullableInt64), Sql.Value("a", SqlTypes.Text));
+        var keyed = Sql.MergeInto(Users, id, name).Key(id).Values(1L, "Ada2");
+        var delta = Sql.NewTable(insert, Sql.Project<long>(id.As("id")));
+        var changedIds = Sql.Select(delta.Column("id", SqlTypes.Int64)).From(delta);
+        string keyedSql = SqlRenderer.Render(keyed, Pg).Sql;
+        string deltaSql = SqlRenderer.Render(changedIds, Pg).Sql;
+        foreach (var upper in new[] { new Version(19, 0, 0), new Version(19, 0, 0, 0) })
+        {
+            var equivalent = Pg with { MaximumExclusive = upper };
+            Exact(SqlRenderer.Render(keyed, equivalent).Sql, keyedSql);
+            Exact(SqlRenderer.Render(changedIds, equivalent).Sql, deltaSql);
+        }
+        var outOfRange = Pg with { MaximumExclusive = new(19, 0, 0, 1) };
+        Reject("KORM-DIALECT-003", () => SqlRenderer.Render(keyed, outOfRange));
         var update = Sql.Set(name, Sql.Excluded(name));
         var command = insert.OnConflict(id).DoUpdate(update).Returning(Sql.Project<Row<long,string>>(id.As("Id"), name.As("Name")));
         var result = SqlRenderer.RenderAndBind(command, Pg);

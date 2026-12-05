@@ -6,7 +6,8 @@ internal sealed class MySqlWriter : IDialectRules
 
     public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) => MySqlCapabilityTable.Resolve(profile);
 
-    public SqlNode Lower(SqlNode root, SqlProfile profile) => NestedLowering.Lower(root, profile);
+    public SqlNode Lower(SqlNode root, SqlProfile profile) =>
+        new MySqlLowering(profile).Visit(NestedLowering.Lower(root, profile));
 
     public void Write(SqlNode node, ISqlWriter writer, int parentPrecedence)
     {

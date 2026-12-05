@@ -22,7 +22,7 @@ internal static class SqliteLiteralWriter
             TypedLiteral.TimeValue or TypedLiteral.TimestampValue or TypedLiteral.InstantValue =>
                 throw new KordaOrmException("KORM-TYPE-005", "Sqlite.Literal", "The temporal literal exceeds the declared SQLite representation."),
             TypedLiteral.TextValue text when text.Value.Contains('\0') =>
-                throw new KordaOrmException("KORM-DIALECT-001", "Sqlite.Literal", "A SQLite text literal cannot contain U+0000."),
+                throw SqliteCapabilityTable.Unsupported(writer.Profile, "Sqlite.Literal", "text literal containing U+0000", "Literal.Value"),
             _ => null
         };
         if (token is null) return false;

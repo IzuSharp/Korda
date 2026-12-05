@@ -8,7 +8,8 @@ internal sealed class MariaDbWriter : IDialectRules
 
     public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) => MariaDbCapabilityTable.Resolve(profile);
 
-    public SqlNode Lower(SqlNode root, SqlProfile profile) => NestedLowering.Lower(root, profile);
+    public SqlNode Lower(SqlNode root, SqlProfile profile) =>
+        new MariaDbLowering(profile).Visit(NestedLowering.Lower(root, profile));
 
     public void Write(SqlNode node, ISqlWriter writer, int parentPrecedence)
     {
