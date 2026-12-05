@@ -8,16 +8,18 @@ namespace Korda.Orm;
 internal sealed class PostgreSqlDmlNames : IEqualityComparer<string>
 {
     private readonly SqlProfile profile;
+    private readonly string path;
     private readonly int? limit;
     private readonly string? encoding;
 
-    internal static IEqualityComparer<string> For(SqlProfile profile) =>
+    internal static IEqualityComparer<string> For(SqlProfile profile, string path) =>
         profile.Family == DatabaseFamily.PostgreSql && profile.MinimumVersion.Major == 18
-            ? new PostgreSqlDmlNames(profile) : StringComparer.Ordinal;
+            ? new PostgreSqlDmlNames(profile, path) : StringComparer.Ordinal;
 
-    private PostgreSqlDmlNames(SqlProfile profile)
+    private PostgreSqlDmlNames(SqlProfile profile, string path)
     {
         this.profile = profile;
+        this.path = path;
         if (profile.Settings.TryGetValue(PostgreSqlIdentifierSettings.Length, out var length) &&
             PostgreSqlIdentifierSettings.ValidLength(length) &&
             profile.Settings.TryGetValue(PostgreSqlIdentifierSettings.Encoding, out var charset) &&
@@ -101,7 +103,12 @@ internal sealed class PostgreSqlDmlNames : IEqualityComparer<string>
         return name.AsSpan(0, chars);
     }
 
-    private KordaOrmException Unknown() => new("KORM-DIALECT-003", "IdentifierLength",
-        "The database encoding and byte limit must establish whether these PostgreSQL target names coincide.")
-        { Profile = profile };
+    private KordaOrmException Unknown()
+    {
+        var (setting, required) = limit is null
+            ? (PostgreSqlIdentifierSettings.Length, "a positive byte limit paired with the database encoding")
+            : (PostgreSqlIdentifierSettings.Encoding, "UTF8 or LATIN1");
+        return new KordaOrmException("KORM-DIALECT-003", "IdentifierLength",
+            $"Profile setting '{setting}' must be '{required}'.") { Profile = profile, ExpressionPath = path };
+    }
 }
