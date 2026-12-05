@@ -200,8 +200,9 @@ internal static partial class Program
         internal List<ParameterOccurrence> Layout { get; } = [];
         internal string Text => text.ToString();
         public void Write(string value) => text.Append(value);
-        public SqlProfile Profile { get; } = new(family, new(1, 0), new(2, 0),
-            family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+        public SqlProfile Profile { get; } = family == DatabaseFamily.PostgreSql
+            ? new(family, new(18, 0), new(19, 0), PlaceholderStyle.Numbered, ImmutableDictionary<string, string>.Empty)
+            : new(family, new(1, 0), new(2, 0), PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
         public string Quote(SqlName name)
         {
             var mark = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? "`" : "\"";
