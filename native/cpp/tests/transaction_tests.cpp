@@ -396,8 +396,12 @@ void bounded_close()
     scope.finish(true);
     await([&] { return scope.probe->retires == 1; });
     (void)scope.tx->wait_close(10'000'000);
-    check(scope.tx->cleanup == 1 && !scope.tx->retired && scope.tx->deadline_exceeded,
-          "queued retirement is not released");
+    {
+        std::unique_lock lock(scope.tx->mutex);
+        const bool expired =
+            scope.tx->changed.wait_for(lock, std::chrono::seconds(3), [&] { return scope.tx->deadline_exceeded; });
+        check(expired && scope.tx->cleanup == 1 && !scope.tx->retired, "queued retirement is not released");
+    }
     check(scope.session->connection && scope.source->leased == 1, "bounded cleanup retains physical lease");
     scope.probe->proceed.release();
     scope.tx->join();

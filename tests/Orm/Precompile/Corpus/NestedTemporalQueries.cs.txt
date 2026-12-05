@@ -25,7 +25,7 @@ internal static class NestedTemporalQueries
             .Returning(SqlTypes.NullableTimestampTz.Precision(6)).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(s);
 
     internal static TimeOnly? LocalClockValue(OrmSession session, Func<string> path) =>
-        Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""["12:34","12:34:56.000001-07:00",null,"12:00 AM","1:23:45.1234 PM","040506.000001","12/01/09 04:05:06.1236+03:30","01/01/02 04:05:06.000001"]""")), Sql.Value(path(), SqlTypes.Text))
+        Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""["12:34","12:34:56.000001-07:00",null,"12:00 AM","1:23:45.1234 PM","040506.000001","12/01/09 04:05:06.1236+03:30","01/01/02 04:05:06.000001","01/01/31 23:59:58.654321"]""")), Sql.Value(path(), SqlTypes.Text))
             .Returning(SqlTypes.NullableTime).NullOnEmpty().NullOnError()).Single(session);
 
     internal static DateTime? LocalStampQuery(OrmSession session, Func<string> path) =>

@@ -179,7 +179,7 @@ internal static class SqliteJsonLiteralResultCases
             .Select(field => field + "/" + field + "/" + field).ToArray();
         var shortDateInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + "\"")) + "]"));
         var shortStampInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + " 04:05:06.1236\"")) + "]"));
-        var shortClockInput = Sql.Literal(Sql.Json("""["01/01/02 04:05:06.1236","12/01/09 04:05:06.1236+03:30","04/06/08 04:05:06.1236-0230"]"""));
+        var shortClockInput = Sql.Literal(Sql.Json("""["01/01/02 04:05:06.1236","12/01/09 04:05:06.1236+03:30","04/06/08 04:05:06.1236-0230","01/01/31 04:05:06.1236","02/02/28 04:05:06.1236"]"""));
         foreach (bool query in new[] { false, true })
         {
             string receiver = query ? "query" : "value";
@@ -193,6 +193,15 @@ internal static class SqliteJsonLiteralResultCases
             var changingOrder = Sql.Literal(Sql.Json("""{"v":"01/01/02"}"""));
             var selected = query ? Sql.JsonQuery(changingOrder, Sql.Literal("$.v")) : Sql.JsonValue(changingOrder, Sql.Literal("$.v"));
             Refuse(selected.Returning(SqlTypes.NullableDate).NullOnError(), "temporal-date-order");
+            var limits = Sql.Literal(Sql.Json("""["01/01/40","02/29/00","01/01/40 04:05:06+0330","02/02/29 04:05:06","13/13/13","00/00/00 04:05:06"]"""));
+            for (int i = 0; i < 6; i++)
+            {
+                var path = Sql.Literal("$[" + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + "]");
+                var item = query ? Sql.JsonQuery(limits, path) : Sql.JsonValue(limits, path);
+                if (i < 2) Refuse(item.Returning(SqlTypes.NullableDate).NullOnError(), "temporal-date-order");
+                else if (i < 4) Refuse(item.Returning(SqlTypes.NullableTime).NullOnError(), "temporal-date-order");
+                else Save("short-order-" + receiver + "-invalid-" + i, item.Returning(SqlTypes.NullableDate).DefaultOnError(errorDate), "fixed");
+            }
             var unzoned = query ? Sql.JsonQuery(shortStampInput, Sql.Literal("$[0]")) : Sql.JsonValue(shortStampInput, Sql.Literal("$[0]"));
             Refuse(unzoned.Returning(SqlTypes.NullableTimestampTz).NullOnError(), "temporal-session-zone");
         }

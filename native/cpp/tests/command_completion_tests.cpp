@@ -598,6 +598,8 @@ void cleanup_keeps_primary()
             const bool incomplete = !transaction->retired && !scope.session->active;
             command->join();
             transaction->join();
+            // The source fence is signalled after the transaction's own join fence.
+            scope.source->transaction_workers->wait_until(Clock::now() + std::chrono::seconds(3));
             check(expected && failure.status == expected->status && failure.code == expected->code &&
                       rich.correlation == expected->correlation && rich.provider == expected->provider &&
                       rich.message == expected->message && rich.cleanup == detail && rich.bulk &&
@@ -669,6 +671,8 @@ void canceled_helper_cleanup_keeps_primary()
             transaction->test_before_worker_start = {};
             command->join();
             transaction->join();
+            // The source fence is signalled after the transaction's own join fence.
+            scope.source->transaction_workers->wait_until(Clock::now() + std::chrono::seconds(3));
             check(expected && launches == 1 && failure.status == NW_CANCELED &&
                       failure.correlation == expected->correlation && rich.correlation == expected->correlation &&
                       rich.message == expected->message && rich.cleanup && (!begin || rich.cleanup == detail) &&
