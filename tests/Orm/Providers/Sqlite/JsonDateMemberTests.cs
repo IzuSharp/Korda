@@ -31,6 +31,18 @@ internal static partial class Program
                 JsonText? value = text is null ? null : JsonText.Parse(text);
                 Check(template.Bind(ParameterValues.Empty.With(input, value)).Single(session) == result);
             }
+            var paddedNow = JsonText.Parse("""{"calendar.day":"\tNOW\n"}""");
+            if (query)
+                Check(template.Bind(ParameterValues.Empty.With(input, (JsonText?)paddedNow)).Single(session) == error);
+            else
+            {
+                try
+                {
+                    template.Bind(ParameterValues.Empty.With(input, (JsonText?)paddedNow));
+                    throw new InvalidOperationException("A decoded relative DATE escaped the transaction clock restriction.");
+                }
+                catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start") { }
+            }
             var invalidDocument = JsonText.Parse("""{"calendar.day":"now","other":1e131072}""");
             var bound = template.Bind(ParameterValues.Empty.With(input, (JsonText?)invalidDocument));
             try

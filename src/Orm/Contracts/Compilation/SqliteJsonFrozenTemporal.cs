@@ -57,25 +57,21 @@ internal static class SqliteJsonFrozenTemporal
         if (!constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array) return;
         if (item.ValueKind != JsonValueKind.String) throw Unproven();
 
-        var text = item.GetString().AsSpan();
+        string text = item.GetString()!;
         string kind = constraint.ResultType.Id.Value;
         if (CanonicalShape(text, kind)) return;
-        var word = text.Trim(' ');
-        bool relativeDay = word.Equals("today", StringComparison.OrdinalIgnoreCase) ||
-            word.Equals("yesterday", StringComparison.OrdinalIgnoreCase) || word.Equals("tomorrow", StringComparison.OrdinalIgnoreCase);
-        if (word.Equals("now", StringComparison.OrdinalIgnoreCase) || relativeDay && kind != "time")
-            throw Context("temporal-transaction-start", "The selected member requires the start of the caller's transaction.");
-        if (kind == "time" && relativeDay) return; // SQL/JSON ON ERROR.
-        if (word.Length == 8 && ShortDates(word, out var mdy, out var dmy, out var ymd))
-        {
-            if (kind == "time" || mdy is null && dmy is null && ymd is null) return;
-            if (mdy != dmy || mdy != ymd)
-                throw Context("temporal-date-order", "The selected member requires an unavailable date field order.");
-        }
-        if (kind == "timestamptz" && (DateOnly.TryParseExact(word, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _) ||
-            DateTime.TryParseExact(word, ["yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd'T'HH:mm:ss.ffffff", "yyyy-MM-dd HH:mm:ss.ffffff"],
-                CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
-            throw Context("temporal-session-zone", "An unzoned local calendar requires the session time zone.");
+        if (SqlJsonTemporalContext.Missing(text, kind, constraint.IsQuery) is { } reason)
+            throw Context(reason, "The selected temporal value requires a session setting unavailable in this SQLite profile.");
+
+        var word = text.AsSpan().Trim(' ');
+        var decoded = word.Trim(" \t\n\r");
+        bool relativeDay = decoded.Equals("today", StringComparison.OrdinalIgnoreCase) ||
+            decoded.Equals("yesterday", StringComparison.OrdinalIgnoreCase) || decoded.Equals("tomorrow", StringComparison.OrdinalIgnoreCase);
+        if (kind == "time" && relativeDay ||
+            constraint.IsQuery && decoded.Length != word.Length && (relativeDay || decoded.Equals("now", StringComparison.OrdinalIgnoreCase)))
+            return; // The serialized escapes or the day-only TIME input take SQL/JSON ON ERROR.
+        if (word.Length == 8 && ShortDates(word, out var mdy, out var dmy, out var ymd) &&
+            (kind == "time" || mdy is null && dmy is null && ymd is null)) return;
         throw Unproven();
     }
 
