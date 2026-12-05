@@ -68,7 +68,7 @@ internal sealed class NestedProjectionLowering(SqlProfile profile, ImmutableArra
         {
             // MariaDB exposes the signed 0/1 CASE as LONG even under CAST AS SIGNED.
             string? conversion = profile.Family == DatabaseFamily.MariaDb ? "mariadb.signed.int64" : null;
-            Add(presence, PhysicalAlias(index, null), presence.ResultType, nullable, conversion);
+            Add(presence with { ConversionId = conversion }, PhysicalAlias(index, null), presence.ResultType, nullable, conversion);
         }
         var members = ImmutableArray.CreateBuilder<ResultMember>(children.Length);
         var json = ImmutableArray.CreateBuilder<NestedJsonMember>(children.Length);
