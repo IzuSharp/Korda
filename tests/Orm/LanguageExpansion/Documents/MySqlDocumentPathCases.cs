@@ -587,7 +587,7 @@ internal static class MySqlDocumentPathCases
                     "document.maria.json-value.integer-default");
                 Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(Sql.Coalesce(outsideColumn, outsideColumn)),
                     "document.maria.json-value.integer-default");
-                Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+                Reject(Sql.JsonValue(input, source.Column("unproved_selector", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                     "document.json-table-path.path-parameter");
                 Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                     "document.json-table-path.path-cardinality");

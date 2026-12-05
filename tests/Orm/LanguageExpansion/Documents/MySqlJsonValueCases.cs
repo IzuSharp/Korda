@@ -159,7 +159,7 @@ internal static class MySqlJsonValueCases
             if (caps.Require(id, "mysql.json-value.parameter-default").ReasonId != "document.mysql.json-value.default")
                 throw new Exception("The general MySQL JSON_VALUE parameter-default cell must retain its unsupported classification.");
 
-        Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableDate), "document.mysql.json-value.path");
+        Reject(Sql.JsonValue(input, Sql.Upper(Sql.Value("$.n", SqlTypes.Text))).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.path");
         var longParameter = Sql.Value((long?)-7, SqlTypes.NullableInt64);
         Reject(value.DefaultOnError(Sql.Coalesce(longParameter, longParameter)), "document.mysql.json-value.default");
         Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt64).DefaultOnError(longParameter),

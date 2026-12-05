@@ -23,7 +23,7 @@ internal static class MySqlJsonScalarOutcomeWriter
             store is "SIGNED" or "UNSIGNED" or "DOUBLE" ? null : MySqlJsonTemporal.InvalidResult(typed, store);
         if (wideTemporal is not null)
             outside += " OR " + converted + ".full_value IS NULL OR " + MySqlJsonTemporal.InvalidResult(converted + ".full_value", store);
-        writer.Write(" WHEN " + value + " IS NULL THEN NULL WHEN " + typed + " IS NULL" +
+        writer.Write(" WHEN " + value + " IS NULL OR JSON_TYPE(" + value + ")='NULL' THEN NULL WHEN " + typed + " IS NULL" +
             (outside is null ? "" : " OR " + outside) + " THEN ");
         MySqlJsonOutcome.WriteOutcome(writer, onError, node.OnError, store);
         writer.Write(" ELSE " + typed + (single ? " END AS FLOAT) AS DOUBLE)" : " END AS " + store + ")") +
