@@ -55,6 +55,24 @@ foreach (int limit in new[] { 32766, 41 })
         throw new InvalidDataException("The fixed member in a mixed document changed its date.");
     if (NestedTemporalQueries.MixedLiteralDateQuery(session) != new DateOnly(2024,2,29) || OriginalNestedTemporalQueries.MixedLiteralDateQuery(session) != new DateOnly(2024,2,29))
         throw new InvalidDataException("The fixed member in a mixed document changed its date.");
+    foreach (var read in new Func<OrmSession,Func<string>,DateOnly?,DateOnly?,DateOnly?>[] { NestedTemporalQueries.AbsoluteDateValue, OriginalNestedTemporalQueries.AbsoluteDateValue })
+    {
+        foreach (var (path, expected) in new (string, DateOnly?)[] { ("$[0]", DateOnly.MinValue),
+            ("$[1]", new(2024,2,29)), ("$[2]", new(2024,1,1)), ("$[3]", new(2024,2,29)),
+            ("$[4]", new(2024,2,29)), ("$[5]", DateOnly.MaxValue), ("$[6]", new(1970,1,1)),
+            ("$[7]", new(2024,2,9)), ("$[8]", null), ("$.missing", new(1991,1,1)), ("strict $.missing", new(1992,1,1)) })
+        {
+            int calls = 0;
+            if (read(session, () => { calls++; return path; }, new(1991,1,1), new(1992,1,1)) != expected || calls != 1)
+                throw new InvalidDataException("An absolute JSON date changed its calendar value, outcome or capture count.");
+        }
+    }
+    foreach (var read in new Func<OrmSession,Func<string>,DateOnly?,DateOnly?,DateOnly?>[] { NestedTemporalQueries.AbsoluteDateQuery, OriginalNestedTemporalQueries.AbsoluteDateQuery })
+    {
+        foreach (var path in new[] { "$", "$[0]", "$[0][0]" })
+            if (read(session, () => path, null, null) != new DateOnly(2024,2,29))
+                throw new InvalidDataException("A serialized singleton lost its absolute Julian date.");
+    }
     void Static<T>(Func<OrmSession,Func<string>,T?> compiled,Func<OrmSession,Func<string>,T?> original,string path,T expected) where T : struct
     {
         foreach (var read in new[] { compiled, original })
@@ -159,5 +177,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 77 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 154 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 77
+    assert len(primary) == 79 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 158 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 79
