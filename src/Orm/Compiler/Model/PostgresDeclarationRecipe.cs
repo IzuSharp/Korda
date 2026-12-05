@@ -155,6 +155,19 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         _ => null
     };
 
+    // A nullable value carrier has a different CLR identity. Nullable reference results
+    // keep the runtime type used in typeof even when their SQL descriptor is nullable.
+    private static readonly ScalarValueType[] ClosedResults = Closed.SelectMany(recipe =>
+    {
+        var required = recipe.ValueType;
+        if (NullableResult(recipe.Member) is not { } nullable) return new[] { required };
+        var keyword = nullable.ClrIdentity == required.Descriptor.ClrIdentity ? required.Keyword : required.Keyword + "?";
+        return [required, required with { Descriptor = nullable, Keyword = keyword }];
+    }).ToArray();
+
+    internal static ScalarValueType? Result(SqlTypeDescriptor descriptor) =>
+        Array.Find(ClosedResults, result => result.Descriptor == descriptor);
+
     internal static ScalarValueType? Result(ITypeSymbol row, Microsoft.CodeAnalysis.Compilation compilation)
     {
         var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");

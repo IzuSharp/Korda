@@ -92,6 +92,7 @@ internal sealed partial class StructuralSqlOperand
         Field<SqlTupleId?> f => Select(f, second),
         Field<SqlOffsetTime> f => Select(f, second),
         Field<SqlOffsetTime?> f => Select(f, second),
+        Field<System.Collections.Immutable.ImmutableDictionary<string, string?>> f when PostgresExtensionTypes.Name(f.TypeDescriptor) == "hstore" => Select(f, second),
         Field<SqlXml> f => Select(f, second),
         Field<JsonText> f => Select(f, second),
         Field<JsonText?> f => Select(f, second),
