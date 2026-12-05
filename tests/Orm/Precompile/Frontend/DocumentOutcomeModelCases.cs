@@ -10,9 +10,9 @@ using Microsoft.CodeAnalysis.CSharp;
 
 internal static partial class ArrayQueryCases
 {
-    private static void VerifyMySqlJsonChoices(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    private static void VerifyMySqlJsonResult(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string file, int count)
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "JsonChoiceResultTests.cs.txt");
+        var path = Path.Combine(AppContext.BaseDirectory, file);
         var text = SourceText.From("#nullable enable\nusing System; using System.IO;\n" + File.ReadAllText(path),
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: path);
@@ -23,15 +23,16 @@ internal static partial class ArrayQueryCases
         var engines = profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb).ToImmutableArray();
         var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, engines, catalog.Bindings, catalog.Matches, default);
-        if (engines.Length != 2 || sites.Length != 3 || sites.Any(s => s.Plan is not { } plan ||
+        if (engines.Length != 2 || sites.Length != count || sites.Any(s => s.Plan is not { } plan ||
             engines.Any(e => !plan.Variants.Single().Templates.ContainsKey(e.Name))))
-            throw new InvalidDataException("Expected MySQL and MariaDB typed JSON choice templates: " +
+            throw new InvalidDataException($"Expected {count} MySQL and MariaDB templates in {file}: " +
                 string.Join(", ", sites.Select(s => s.Diagnostic?.Message + " " + s.Diagnostic?.OperationId)));
     }
 
     internal static void VerifyDocumentOutcomeModels(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
-        VerifyMySqlJsonChoices(basis, profiles);
+        VerifyMySqlJsonResult(basis, profiles, "JsonChoiceResultTests.cs.txt", 3);
+        VerifyMySqlJsonResult(basis, profiles, "JsonPathSizeResultTests.cs.txt", 3);
         var cases = new Dictionary<ArrayCase, string[]>();
         void Returning<T>(string kind, string source, Field<T> field, string descriptor, SqlType<T> type)
         {

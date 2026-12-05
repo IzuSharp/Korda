@@ -43,6 +43,7 @@ await JsonTemporalPrecisionTests.Run(session);
 await JsonIntegerTests.Run(session, family);
 await JsonRequiredNumberTests.Run(session);
 JsonChoiceResultTests.Run(session);
+JsonPathSizeResultTests.Run(session);
 var other = family == DatabaseFamily.MySql ? DatabaseFamily.MariaDb : DatabaseFamily.MySql;
 await Error("KORM-EXEC-001", async () => { await using var wrong = await MySqlSession.BorrowAsync(db,other); });
 await Error("KORM-EXEC-001", () => { _ = new MySqlServices(profile,MySqlServices.DefaultCodecs(other)); return Task.CompletedTask; });
