@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Net;
 using System.Text;
 using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
@@ -45,31 +46,36 @@ internal static class PostgresDeclarationCases
         if (sites.Length != 16 || sites.Skip(14).Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC012"))
             throw new InvalidOperationException("Unproved declarations or primitive value factories must retain their runtime route.");
         var edits = new List<SiteReplacement>();
-        Compare(0, AdvancedTypeCatalog.Cidr);
-        Compare(2, AdvancedTypeCatalog.Inet);
-        Compare(4, AdvancedTypeCatalog.Int4Range);
-        Compare(6, AdvancedTypeCatalog.Int8Range);
-        Compare(8, AdvancedTypeCatalog.Citext);
-        Compare(10, AdvancedTypeCatalog.Hstore);
-        Compare(12, AdvancedTypeCatalog.Ltree);
+        Compare(0, AdvancedTypeCatalog.Cidr, IPNetwork.Parse("192.0.2.0/24"));
+        Compare(2, AdvancedTypeCatalog.Inet, new SqlInet(IPAddress.Parse("192.0.2.42"), 24));
+        Compare(4, AdvancedTypeCatalog.Int4Range, SqlRange<int>.Empty);
+        Compare(6, AdvancedTypeCatalog.Int8Range, SqlRange<long>.Empty);
+        Compare(8, AdvancedTypeCatalog.Citext, "FoO");
+        Compare(10, AdvancedTypeCatalog.Hstore, ImmutableDictionary<string, string?>.Empty.Add("name", null));
+        Compare(12, AdvancedTypeCatalog.Ltree, "root.child");
         RewriteVerifier.Apply(compilation, edits);
 
-        void Compare<T>(int index, PostgresTypeDeclaration<T> declaration)
+        void Compare<T>(int index, PostgresTypeDeclaration<T> declaration, T sample)
         {
             var handle = Sql.Param("p", declaration.Type);
-            var expected = SqlRenderer.Render(Sql.Select(declaration.Value(handle)), PostgreSqlProfile.Create());
-            foreach (var site in sites.Skip(index).Take(2))
+            var controls = new[] { declaration.Value(sample), declaration.Value(handle) };
+            foreach (var (site, field) in sites.Skip(index).Take(2).Zip(controls))
             {
+                var expected = SqlRenderer.Render(Sql.Select(field), PostgreSqlProfile.Create());
                 var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
                 var variant = plan.Variants.Single();
                 var actual = variant.Templates.Single().Value;
-                if (actual.Profile.Family != DatabaseFamily.PostgreSql || actual.Sql != expected.Sql ||
-                    actual.Result?.Columns.Single().ConversionId != declaration.CodecId ||
-                    actual.Parameters.Single().Type != declaration.Type.Descriptor ||
-                    actual.Result.Columns.Single().Type != declaration.Type.Descriptor ||
+                var occurrence = expected.Parameters.Single();
+                if (actual.Profile.Family != DatabaseFamily.PostgreSql || actual.Sql != expected.Sql || actual.TemplateId != expected.Id ||
+                    actual.Parameters.Single() with { Slot = occurrence.Slot } != occurrence || !actual.ListParameters.IsEmpty ||
+                    actual.Result is null || !actual.Result.Columns.SequenceEqual(expected.Result.Columns) ||
+                    !actual.Result.Members.SequenceEqual(expected.Result.Members) ||
+                    actual.Result.Columns.Single().ConversionId != declaration.CodecId ||
+                    occurrence.Type != declaration.Type.Descriptor || actual.Result.Columns.Single().Type != declaration.Type.Descriptor ||
                     !site.RejectedProfiles.Select(p => p.Candidate.Profile.Family).Order().SequenceEqual(
                         new[] { DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb }.Order()))
-                    throw new InvalidOperationException("The closed receiver lost the runtime SQL, codec or descriptor.");
+                    throw new InvalidOperationException($"The compiled {declaration.CodecId} value changed its ordinary SQL, template identity, parameter layout or result shape.");
+                FamilyRenderParity.Check(plan, actual, expected.Id, expected.Sql, expected.Result, expected.Parameters, expected.ListParameters);
                 if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var reason))
                     throw new InvalidOperationException("The closed PostgreSQL value could not be emitted: " + reason);
                 edits.Add(edit);

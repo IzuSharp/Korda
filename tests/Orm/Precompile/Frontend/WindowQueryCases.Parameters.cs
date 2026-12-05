@@ -27,7 +27,7 @@ internal static partial class WindowQueryCases
             var l = Sql.Param("frame", SqlTypes.Int64);
             var names = new Dictionary<SlotId, string> { [o.Id] = "o", [n.Id] = "n", [s.Id] = "s", [l.Id] = "l" };
             var t = SqlRenderer.Render(query(o, n, s, l), profile);
-            return (new(t.Id, t.Sql, t.Result, t.AppliedRuleIds, t.Parameters), t.Parameters.Select(p => names.GetValueOrDefault(p.Slot, "raw")).ToArray());
+            return (new(t.Id, t.Sql, t.Result, t.AppliedRuleIds, t.Parameters, t.ListParameters), t.Parameters.Select(p => names.GetValueOrDefault(p.Slot, "raw")).ToArray());
         }, combined);
 
     private static ExplicitCase[] ParameterFixtures() =>

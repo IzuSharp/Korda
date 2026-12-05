@@ -41,9 +41,17 @@ internal static class AdvancedCompilerMetadataTests
         int callbacks = 0;
         var invoice = DomainType<long>.Create(Sql.Name("public", "invoice_id"), SqlTypes.Int64, _ => { callbacks++; return true; });
         var customer = DomainType<long>.Create(Sql.Name("public", "customer_id"), SqlTypes.Int64, _ => { callbacks++; return true; });
-        var first = new AdvancedPortableMetadata(invoice.Type.Descriptor, "invoice.copy", "invoice.int64");
-        var second = new AdvancedPortableMetadata(customer.Type.Descriptor, "customer.copy", "customer.int64");
-        Check(first != second && callbacks == 0 && first.Type.RuntimeClrType is null);
+        var invoiceConversion = invoice.AsConversion("invoice.int64");
+        var customerConversion = customer.AsConversion("customer.int64");
+        var first = new AdvancedPortableMetadata(invoice.Type.Descriptor, "invoice.copy", invoiceConversion.Id);
+        var second = new AdvancedPortableMetadata(customer.Type.Descriptor, "customer.copy", customerConversion.Id);
+        Check(first.Type.ClrIdentity == second.Type.ClrIdentity && first.Type.Id != second.Type.Id);
+        Check(first.Type.RuntimeClrType is null && second.Type.RuntimeClrType is null && callbacks == 0);
+        Check(first.ConversionId == "invoice.int64" && second.ConversionId == "customer.int64" &&
+            first.SnapshotPolicyId == "invoice.copy" && second.SnapshotPolicyId == "customer.copy");
+        Check(first == new AdvancedPortableMetadata(first.Type, "invoice.copy", "invoice.int64"));
+        Check(first != new AdvancedPortableMetadata(first.Type, "other.copy", "invoice.int64") &&
+            first != new AdvancedPortableMetadata(first.Type, "invoice.copy", "other.int64"));
         Check(first.Restore<long>() == invoice.Type.Descriptor && first.Restore<long>().RuntimeClrType == typeof(long));
         Reject("KORM-TYPE-001", () => first.Restore<int>());
         var declaration = AdvancedTypeCatalog.Array(SqlTypes.NullableInt32);
@@ -81,6 +89,47 @@ internal static class AdvancedCompilerMetadataTests
         var different = Sql.PostgresType<string>(PostgresTypeFamily.Ltree, Sql.Name("public", "ltree"), "fixture.ltree", value => value);
         Reject("KORM-TYPE-003", () => Compilation.CompiledSqlValues.FromCaptured(different, in token));
         Check(snapshots == 1);
+    }
+
+    internal static void ArrayCaptureOwnership()
+    {
+        int snapshots = 0;
+        var declaration = AdvancedTypeCatalog.Array(SqlTypes.Int32);
+        var witness = SqlTypes.Define<SqlArray<int>>(declaration.Type.Descriptor, value =>
+        {
+            snapshots++;
+            return value;
+        });
+        int[] buffer = [1, 2];
+        var original = SqlArray<int>.Create(SqlTypes.Int32, buffer);
+        var first = Sql.Value(original, witness);
+        var second = Sql.Value(original, witness);
+        var a = (ParameterNode)first.Node;
+        var b = (ParameterNode)second.Node;
+        Check(a.Slot != b.Slot && snapshots == 2);
+
+        var slot = Sql.Param("source_array", witness);
+        var bound = ParameterValues.Empty.With(slot, original);
+        var firstUse = Sql.Value(slot);
+        var secondUse = Sql.Value(slot);
+        Check(((ParameterNode)firstUse.Node).Slot == slot.Id && ((ParameterNode)secondUse.Node).Slot == slot.Id && snapshots == 3);
+        var resume = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var read = ReadFrozen();
+        buffer[0] = 7;
+        buffer[1] = 9;
+        resume.SetResult();
+        read.GetAwaiter().GetResult();
+        Check(snapshots == 3);
+
+        async Task ReadFrozen()
+        {
+            await resume.Task;
+            var firstValue = first.Captured.GetCaptured<SqlArray<int>>(a.Slot, witness.Descriptor).Value;
+            var secondValue = second.Captured.GetCaptured<SqlArray<int>>(b.Slot, witness.Descriptor).Value;
+            var sharedValue = bound.GetCaptured(slot).Value;
+            Check(firstValue[0] == 1 && firstValue[1] == 2 && secondValue[0] == 1 && secondValue[1] == 2);
+            Check(sharedValue[0] == 1 && sharedValue[1] == 2 && bound.GetCaptured(slot).Value[0] == 1);
+        }
     }
 
     internal static void ArrayAndRange()

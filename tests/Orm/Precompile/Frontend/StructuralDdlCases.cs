@@ -292,6 +292,7 @@ internal static partial class StructuralDdlCases
                         if (actual.Sql != ordinary.Sql || actual.TemplateId != ordinary.Id || actual.SessionRequirement != ordinary.SessionRequirement ||
                             !actual.AppliedRuleIds.SequenceEqual(ordinary.AppliedRuleIds) || !actual.Parameters.IsEmpty)
                             throw new Exception("DDL diverged on " + p.Name + ": " + test.Expression);
+                        FamilyRenderParity.Check(plan, actual, ordinary.Id, ordinary.Sql, null, ordinary.Parameters, ordinary.ListParameters);
                     }
                     catch (KordaOrmException error) when (error.Code is "KORM-DIALECT-001" or "KORM-DIALECT-002" or "KORM-DIALECT-004")
                     {

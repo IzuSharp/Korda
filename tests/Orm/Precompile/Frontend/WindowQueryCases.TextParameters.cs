@@ -23,7 +23,7 @@ internal static partial class WindowQueryCases
         {
             var parameter = Sql.Param("pattern", SqlTypes.NullableText);
             var t = SqlRenderer.Render(query(parameter), profile);
-            return (new(t.Id, t.Sql, t.Result, t.AppliedRuleIds, t.Parameters),
+            return (new(t.Id, t.Sql, t.Result, t.AppliedRuleIds, t.Parameters, t.ListParameters),
                 t.Parameters.Select(p => p.Slot == parameter.Id ? "p" : throw new InvalidDataException("Unexpected text slot.")).ToArray());
         }, combined, "var p = Sql.Param(\"pattern\", SqlTypes.NullableText);", 0);
 }

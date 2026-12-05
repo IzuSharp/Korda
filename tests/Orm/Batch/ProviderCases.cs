@@ -12,6 +12,7 @@ public static class ProviderCases
     public static async Task Run(OrmSession session, DbConnection connection, Func<DbTransaction, Task<OrmSession>> borrow)
     {
         Require(!RuntimeFeature.IsDynamicCodeSupported);
+        await MixedMutations(session, connection);
         var profile = session.Profile;
         bool sqlite = profile.Family == DatabaseFamily.Sqlite;
         bool mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
@@ -87,6 +88,29 @@ public static class ProviderCases
         setup.CommandText = "select n from batch_probe order by n";
         using var rows = setup.ExecuteReader();
         Require(rows.Read() && rows.GetInt64(0) == 10 && rows.Read() && rows.GetInt64(0) == 20 && !rows.Read());
+    }
+
+    private static async Task MixedMutations(OrmSession session, DbConnection connection)
+    {
+        await using var inspect = connection.CreateCommand();
+        inspect.CommandText = "create temporary table mixed_entries(amount bigint not null)";
+        await inspect.ExecuteNonQueryAsync();
+        var table = Table.Define(new(["mixed_entries"]));
+        var column = table.Column("amount", SqlTypes.Int64);
+        var parameter = Sql.Param("amount", SqlTypes.Int64);
+        var mutation = Sql.InsertInto(table, column).Values(Sql.Value(parameter));
+        var template = SqlRenderer.Render(mutation, session.Profile);
+        var insert = template.Bind(ParameterValues.Empty.With(parameter, 11L)).AsCommand();
+        bool positional = session.Profile.Placeholders == PlaceholderStyle.Numbered;
+        string name = template.Parameters.Single().Name;
+        string marker = positional ? "$1" : "@" + name;
+        var arguments = positional ? RawParameters.Empty.WithPosition(1, SqlTypes.Int64, 7L)
+            : RawParameters.Empty.With(name, SqlTypes.Int64, 7L);
+        var update = session.Command($"update mixed_entries set amount = amount + {marker} + {marker}", arguments);
+        var result = await BatchPlan.Create(insert, update).ExecuteAsync(session);
+        Require(result.RecordsAffected == 2 && result.Commands.Length == 2);
+        inspect.CommandText = "select amount from mixed_entries";
+        Require(Convert.ToInt64(await inspect.ExecuteScalarAsync()) == 25 && connection.State == ConnectionState.Open);
     }
 
     private static void Require(bool value, [CallerArgumentExpression(nameof(value))] string? message = null)

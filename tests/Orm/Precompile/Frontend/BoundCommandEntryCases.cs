@@ -40,6 +40,9 @@ internal static class BoundCommandEntryCases
                 }
                 ExecutionCommand Escaped(BoundCommand<int> command) => command.AsCommand();
                 ExecutionCommand EscapedWrite(BoundMutation command) => command.AsCommand();
+                int Dispatch(ExecutionCommand entry, OrmSession session) => entry.Execute(session);
+                System.Threading.Tasks.Task<int> DispatchAsync(ExecutionCommand entry, OrmSession session) =>
+                    entry.ExecuteAsync(session);
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -50,9 +53,11 @@ internal static class BoundCommandEntryCases
         var catalog = MethodBindingCatalog.Core;
         foreach (var policy in new[] { SqlPrecompilePolicy.Auto, SqlPrecompilePolicy.Require })
         {
-            var entries = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
-                policy, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default)
-                .Where(s => s.Site.TerminalSymbolId.Contains("ExecutionCommandExtensions.AsCommand", StringComparison.Ordinal)).ToArray();
+            var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                policy, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
+            if (sites.Any(s => s.Site.TerminalSymbolId.Contains("ExecutionCommandExtensions.Execute", StringComparison.Ordinal)))
+                throw new InvalidDataException("Dispatching an existing execution command started a new Fluent SQL region.");
+            var entries = sites.Where(s => s.Site.TerminalSymbolId.Contains("ExecutionCommandExtensions.AsCommand", StringComparison.Ordinal)).ToArray();
             if (entries.Length != 5 || entries.Skip(3).Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC003"))
                 throw new InvalidDataException("An escaped entry must retain its original transfer: " + string.Join(", ", entries.Select(e => e.Diagnostic?.Code)));
             var edits = new List<SiteReplacement>();

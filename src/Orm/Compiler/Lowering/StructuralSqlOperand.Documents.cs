@@ -8,7 +8,7 @@ internal sealed partial class StructuralSqlOperand
 {
     private bool TryReadDocument(IOperation input, out object? value)
     {
-        if (TryReadDocumentInputs(input, out value) || TryReadDocumentOutcome(input, out value)) return true;
+        if (TryReadAdvancedJson(input, out value) || TryReadDocumentInputs(input, out value) || TryReadDocumentOutcome(input, out value)) return true;
         if (input is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
                 Operand.Type: { } sourceType, Operand: var source } &&
             sourceType.ToDisplayString() == typeof(JsonNullOption).FullName &&

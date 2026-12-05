@@ -70,4 +70,29 @@ internal static class BookAuthorLowerings
             .DistinctOn(book.Column("author_id", SqlTypes.Int32))
             .OrderBy(book.Column("author_id", SqlTypes.Int32).Asc(), Sql.Rand().Asc()).ToList(session);
     }
+
+    internal static List<int> StableQualifyAlias(OrmSession session)
+    {
+        var alias = Sql.One().As("n");
+        return Sql.Select(alias).Qualify(alias.Gt(Sql.Literal(0))).ToList(session);
+    }
+
+    internal static List<double> VolatileQualifyAlias(OrmSession session)
+    {
+        var alias = Sql.Rand().As("draw");
+        return Sql.Select(alias).Qualify(alias.Gt(Sql.Literal(0.5d))).ToList(session);
+    }
+
+    internal static List<int> ReassignedQualifyAlias(OrmSession session, bool switchField)
+    {
+        var alias = Sql.One().As("n");
+        if (switchField) alias = Sql.Two().As("n");
+        return Sql.Select(alias).Qualify(alias.Gt(Sql.Literal(0))).ToList(session);
+    }
+
+    internal static List<int> ComputedQualifyAlias(OrmSession session, System.Func<int> input)
+    {
+        var alias = Sql.Literal(input()).As("n");
+        return Sql.Select(alias).Qualify(alias.Gt(Sql.Literal(0))).ToList(session);
+    }
 }
