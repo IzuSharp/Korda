@@ -64,10 +64,11 @@ internal static class SqliteJsonPathWriter
         bool storedFloat = chosenFloat || usesOriginalNumber && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode);
         bool filteredQueryFloat = storedFloat && query && !numericPath &&
             steps.Any(step => step.Kind is not ('.' or '[' or '*' or 'o' or 'r'));
+        bool integerInput = floating && !storedFloat && SqliteJsonIntegerWriter.IntegralConstructor(document, steps, dynamicPath);
         bool integralFloat = false;
         if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
         {
-            integralFloat = SqliteJsonIntegerWriter.IntegralConstructor(document, steps, dynamicPath);
+            integralFloat = integerInput;
             if (!integralFloat)
                 throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
         }
@@ -179,7 +180,7 @@ internal static class SqliteJsonPathWriter
         else if (decimalResult is not null) decimalResult.Write(query, decimalStrings, writer);
         else if (floating)
         {
-            string number = single ? SqliteJsonFloatingNumber.Single :
+            string number = single ? (integerInput ? SqliteJsonFloatingNumber.IntegralSingle : SqliteJsonFloatingNumber.Single) :
                 storedFloat ? SqliteJsonFloatingNumber.Double : "CAST((j ->> '$') AS REAL)";
             writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? failure : jsonNull)} " +
                 $"WHEN json_type(j) IN ('integer','real') THEN {number} ELSE {failure} END");

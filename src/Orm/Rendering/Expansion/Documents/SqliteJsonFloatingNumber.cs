@@ -8,6 +8,23 @@ internal static class SqliteJsonFloatingNumber
     internal static readonly string Double = Value(single: false);
     internal static readonly string Single = Value(single: true);
 
+    // A JSON INTEGER holds the exact Int64. Casting through a double first can
+    // round a value onto a binary32 midpoint. Shift the signed integer directly
+    // and break ties on the retained mantissa, including Int64.MinValue.
+    internal const string IntegralSingle = """
+        (WITH RECURSIVE
+          integral_input(n) AS (SELECT j ->> '$'),
+          magnitude(n,m,bits) AS (
+            SELECT n,CASE WHEN n < 0 THEN ~n ELSE n END,0 FROM integral_input
+            UNION ALL SELECT n,m >> 1,bits+1 FROM magnitude WHERE m>=16777216
+          ),
+          retained(q,unit,remainder) AS (
+            SELECT n >> bits,1 << bits,n & ((1 << bits)-1) FROM magnitude WHERE m<16777216
+          )
+          SELECT CAST(q+CASE WHEN unit>1 AND (remainder>unit/2 OR (remainder=unit/2 AND (q & 1)=1))
+            THEN 1 ELSE 0 END AS REAL)*unit FROM retained)
+        """;
+
     private static string Value(bool single)
     {
         int precision = single ? 24 : 53;

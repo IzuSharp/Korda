@@ -139,7 +139,55 @@ def verify_integral_floats(directory, run):
                             assert list(db.execute(sql, args)) == [] and not calls
 
 
+def verify_integer_float_ties(db, directory, run):
+    # Cover each Int64-to-binary32 tie, with either parity of the retained
+    # low bit on both sides of zero. The sent bytes come from real PostgreSQL.
+    samples = {0, 1, -1, -(1 << 63), (1 << 63)-1}
+    for shift in range(1, 40):
+        for mantissa in (1 << 23, (1 << 23)+1):
+            midpoint = (mantissa << shift) + (1 << (shift-1))
+            samples.update(sign * (midpoint + offset) for sign in (-1, 1) for offset in (-1, 0, 1))
+    values_sql = ",".join(f"({i},({value})::bigint)" for i,value in enumerate(sorted(samples)))
+    reference = run(f"SELECT encode(float4send(JSON_VALUE(jsonb_build_array(n),'$[0]' RETURNING real)),'hex') "
+                    f"FROM (VALUES {values_sql}) t(i,n) ORDER BY i").splitlines()
+    point = (directory / "sqlite-float-sequence-numeric-value-single.sql").read_text()
+    actual = [struct.pack(">f", db.execute(point,(value,None)).fetchone()[0]).hex() for value in sorted(samples)]
+    assert actual == reference, [(value,a,b) for value,a,b in zip(sorted(samples),actual,reference) if a != b]
+
+
+def verify_float_sequences(directory, run):
+    import json
+    paths = {"wildcard":"$.n[*]", "range":"$.n[0 to 1]", "positive":"$.n[*] ? (@ > 0)",
+             "numeric":'$.n[*] ? (@.type() == "number")', "strict":"strict $.missing[*]",
+             "empty":"$.n[1 to 0]", "null":"$.n[*] ? (@ == null)"}
+    values = [(9007199254740993,-9007199254740993), (16777217,None), (None,None),
+              (-9223372036854775808,9223372036854775807), (3,4)]
+    with sqlite3.connect(":memory:") as db:
+        verify_integer_float_ties(db, directory, run)
+        for key, path in paths.items():
+            for receiver in ("value", "query"):
+                for width, target, send, fmt in (("single","real","float4send",">f"), ("double","double precision","float8send",">d")):
+                    sql = (directory / f"sqlite-float-sequence-{key}-{receiver}-{width}.sql").read_text()
+                    oracle = [f"SELECT coalesce(encode({send}(JSON_{receiver.upper()}('{json.dumps({'n': pair})}'::jsonb,'{path}' "
+                              f"RETURNING {target} DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex'),'null')" for pair in values]
+                    expected = run(";".join(oracle)).splitlines()
+                    actual = ["null" if value is None else struct.pack(fmt,value).hex()
+                              for pair in values for value, in db.execute(sql,pair)]
+                    assert actual == expected, (key,receiver,width,expected,actual)
+                    # A stored view is parsed when it is defined and expanded
+                    # when queried. Exercise both stock SQLite parser depths.
+                    assert sql.count("?") == 2
+                    definition = sql.replace("?", "9007199254740993", 1).replace("?", "-9007199254740993", 1)
+                    db.execute("DROP VIEW IF EXISTS selected_numbers")
+                    db.execute("CREATE TEMP VIEW selected_numbers AS " + definition)
+                    value, = db.execute("SELECT * FROM selected_numbers").fetchone()
+                    assert ("null" if value is None else struct.pack(fmt, value).hex()) == expected[0]
+
+
+
+
 def verify(directory, run):
+    verify_float_sequences(directory, run)
     verify_integral_floats(directory, run)
     verify_temporal(directory, run)
     verify_dynamic_temporal(directory, run)

@@ -70,6 +70,27 @@ internal static class SqliteJsonDocumentChoiceCases
             EmitNumber("double", projection.Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
                 .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64)));
         }
+        var numericSequence = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(a, b).NullOnNull()));
+        foreach (var (key, path) in new[] { ("wildcard", "$.n[*]"), ("range", "$.n[0 to 1]"), ("positive", "$.n[*] ? (@ > 0)"),
+            ("numeric", "$.n[*] ? (@.type() == \"number\")"), ("strict", "strict $.missing[*]"), ("empty", "$.n[1 to 0]"),
+            ("null", "$.n[*] ? (@ == null)") })
+        foreach (var (receiver, field) in new[] { ("value", Sql.JsonValue(numericSequence, Sql.Literal(path))),
+            ("query", Sql.JsonQuery(numericSequence, Sql.Literal(path))) })
+        {
+            void EmitSequence<T>(string name, Field<T> result)
+            {
+                var slots = new List<ParameterNode>();
+                string text = new TestWriter(profile, slots.Add).Render(result.Node);
+                if (slots.Count != 2 || slots[0] != a.Node || slots[1] != b.Node)
+                    throw new InvalidOperationException("Changed floating sequence capture order.");
+                File.WriteAllText(Path.Combine(directory, $"sqlite-float-sequence-{key}-{receiver}-{name}.sql"), "SELECT " + text);
+            }
+            EmitSequence("single", field.Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))
+                .DefaultOnError(Sql.Literal((float?)-17, SqlTypes.NullableFloat32)));
+            EmitSequence("double", field.Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
+                .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64)));
+        }
+
         Reject(Sql.JsonValue(nested, bound).Returning(SqlTypes.NullableFloat64), "floating-domain");
         Reject(Sql.JsonQuery(Numbers(Sql.Function(pickRoutine, Sql.One())), bound).Returning(SqlTypes.NullableFloat32), "evaluation");
         Reject(Sql.JsonValue(numbers, Sql.Literal("$.v[0].string()")).Returning(SqlTypes.NullableFloat64), "floating-domain");
