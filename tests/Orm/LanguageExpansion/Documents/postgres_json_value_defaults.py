@@ -4,6 +4,7 @@ import json
 
 def verify(directory, run):
     verify_null_rows(directory, run)
+    verify_integer_ranges(directory, run)
     paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*",
              "$.n.date()", "$.n.datetime()", "$.n.double()", "$.n.string()", "$.n.boolean()", "$.n.integer()", "$.n.timestamp_tz()", "$.n.type()"]
     documents = [None, 'null', '{}', '{"n":null}', '{"n":"empty"}', '{"n":""}', '{"n":true}', '{"n":1.2300}',
@@ -168,3 +169,21 @@ def verify_null_rows(directory, run):
             expression = (directory / ("postgres-correlated-row-null-" + name + ".sql")).read_text()
             sql = setup + "SELECT json_agg((" + expression + ") ORDER BY i)" + rows + "; SELECT count(*) FROM error_events"
             assert run(sql).splitlines() == ["[-7, null, null, 9, 3, null]", "0" if correlated else "1"]
+
+def verify_integer_ranges(directory, run):
+    documents = [None, {}, {"n": None}, {"n": "empty"}, {"n": "[1,4]"}, {"n": [1, 4]},
+                 {"n": "(,5)"}, {"n": "[9007199254740993,)"}, {"n": [9007199254740993, 9007199254740998]},
+                 {"n": "[2147483647,2147483647]"}, {"n": "[3,1]"}, {"n": [None, 4]}]
+    for type_name in ("int4range", "int8range"):
+        for bounds in (("'empty'", "'(,9)'"), ("NULL", "'[0,4)'")):
+            rows = []
+            for i, document in enumerate(documents):
+                literal = "NULL" if document is None else "'" + json.dumps(document) + "'"
+                rows.append(f"({i},{literal}::json,{bounds[0]}::{type_name},{bounds[1]}::{type_name})")
+            for receiver in ("value", "query"):
+                rendered = (directory / f"postgres-integer-range-{type_name}-{receiver}.sql").read_text()
+                native = (f"JSON_{receiver}(d,'$.n' RETURNING pg_catalog.{type_name} "
+                          f"DEFAULT {bounds[0]} ON EMPTY DEFAULT {bounds[1]} ON ERROR)")
+                sql = (f"SELECT i FROM (VALUES {','.join(rows)}) input(i,d,e,r) "
+                       f"WHERE ({rendered}) IS DISTINCT FROM ({native}) ORDER BY i")
+                assert run(sql) == "", (type_name, receiver, bounds)
