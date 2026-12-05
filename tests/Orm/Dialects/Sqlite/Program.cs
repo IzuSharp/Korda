@@ -29,6 +29,9 @@ Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { Setting
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(rows, repeated.Profile));
 try { SqlRenderer.Render(Sql.Select(Sql.CastNull<DateOnly>()), profile); throw new Exception("Missing SQLite CAST target."); }
 catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "sqlite.cast") { }
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(users.Column("clock", SqlTypes.OffsetTime)).From(users), profile));
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+
 var small = SqliteProfile.Create(2);
 Check(SqlRenderer.Render(repeat, small).Parameters.Length == 2, "reduced limit");
 var list = Sql.ListParam("keys", SqlTypes.Int64);

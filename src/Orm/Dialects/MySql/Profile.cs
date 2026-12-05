@@ -28,6 +28,6 @@ public static class MySqlProfile
                 "MySQL lower_case_table_names must be 0, 1 or 2.");
         return new(DatabaseFamily.MySql, new(8, 4, 0), new(8, 5, 0), PlaceholderStyle.Named,
             Settings.Add("lower_case_table_names", lowerCaseTableNames.ToString(CultureInfo.InvariantCulture)))
-            { Rules = MySqlRules.Instance };
+            { Rules = MySqlWriter.Instance };
     }
 }
