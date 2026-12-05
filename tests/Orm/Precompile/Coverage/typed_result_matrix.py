@@ -109,6 +109,30 @@ def verify_admitted_results(family, active, observations, modes):
                             raise ValueError(f"{family} {mode} {name} expected {wanted}, got {actual}.")
 
 
+
+def captured_temporal_gaps(family, refusals):
+    # Every generated document is an ordinary JsonText? parameter. Only the
+    # selector spelling changes between a literal member and a second parameter.
+    # The typed sample is absolute and the two other samples select no timestamp.
+    # None can prove a dependence on date order, session zone or transaction start.
+    context_reasons = {"temporal-date-order", "temporal-session-zone", "temporal-transaction-start"}
+    counts = {field: Counter() for field in ("receiver", "resultType", "resultNullability", "path", "operation")}
+    for result in ("Date", "Time", "Time3", "Timestamp", "Timestamp3", "TimestampTz"):
+        for receiver in ("Value", "Query"):
+            for nullability in ("Optional", "Required"):
+                for path in ("Literal", "Captured"):
+                    name = receiver + result + nullability + path
+                    reason = refusals.get(name)
+                    if reason is None:
+                        continue
+                    if reason.rsplit(".", 1)[-1] in context_reasons:
+                        raise ValueError(f"{family} {name} assigned absent session context to an opaque JSON parameter.")
+                    for label, value in (("receiver", receiver), ("resultType", result), ("resultNullability", nullability),
+                                         ("path", path), ("operation", reason)):
+                        counts[label][value] += 1
+    return {label: dict(sorted(values.items())) for label, values in counts.items()}
+
+
 def check(directory, profiles):
     manifest = json.loads((directory / "manifest.json").read_bytes())
     sources = directory / "consumer"
@@ -227,7 +251,8 @@ def check(directory, profiles):
                     raise ValueError(f"{family} {name} expected {wanted} for every input.")
         kinds = Counter(observations["native", name, "typed"].split("/", 1)[0] for name in expected)
         result[family] = {"sites": len(expected), "withTemplate": len(active), "outsideTemplate": sorted(expected - set(active)),
-                          "ordinaryCompiledComparisons": len(observations), "typedInputOutcomes": dict(sorted(kinds.items()))}
+                          "ordinaryCompiledComparisons": len(observations), "typedInputOutcomes": dict(sorted(kinds.items())),
+                          "capturedDocumentTemporalGaps": captured_temporal_gaps(family, refusals)}
     return result
 
 
