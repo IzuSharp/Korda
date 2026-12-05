@@ -53,6 +53,7 @@ internal static class SqliteJsonPathWriter
         bool temporalDocument = false;
         bool literalTemporal = false;
         bool absoluteDate = false;
+        LiteralNode? offsetDocument = null;
         bool nontemporalItem = temporal is not null && query && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
         if (temporal is not null && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice)))
         {
@@ -65,8 +66,10 @@ internal static class SqliteJsonPathWriter
                     item => SqliteJsonLiteralInput.Temporal(item, temporal.Kind), singletonArraysOnly: query);
                 absoluteDate = !temporalDocument && !literalTemporal && temporal.Kind == "date" &&
                     SqliteJsonLiteralInput.Proves(document, steps, dynamicPath, SqliteJsonAbsoluteDate.Accepts, singletonArraysOnly: query);
+                if (!temporalDocument && !literalTemporal && temporal.Kind == "timestamptz")
+                    offsetDocument = SqliteJsonOffsetTimestamp.Normalize(document, steps, dynamicPath, query);
             }
-            if (!temporalDocument && !literalTemporal && !absoluteDate)
+            if (!temporalDocument && !literalTemporal && !absoluteDate && offsetDocument is null)
                 throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
         }
         // JSON_QUERY converts the serialized item. A selected JSON string still
@@ -123,6 +126,7 @@ internal static class SqliteJsonPathWriter
             if (literalFloat) RequireResult((literalNumberText ? "literal-scalar-number." : "literal-number.") + (single ? "float32" : "float64"),
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (nontemporalItem) RequireResult("nontemporal-item", "document.sqlite.json1-typed-temporal");
+            if (offsetDocument is not null) RequireResult("literal-offset-instant", "document.sqlite.json1-explicit-offset-instant");
             if (absoluteDate) RequireResult("literal-absolute-date", "document.sqlite.json1-absolute-date");
             if (literalTemporal) RequireResult("literal-temporal-path", "document.sqlite.json1-typed-temporal");
             if (integralFloat) RequireResult(single ? "integral-constructor.float32" : "integral-constructor.float64",
@@ -206,7 +210,7 @@ internal static class SqliteJsonPathWriter
             writer.Write(" END");
         }
         else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, writer);
-        else if (temporal is not null && !nontemporalItem) temporal.WriteValue(query, temporalDocument || literalTemporal, writer);
+        else if (temporal is not null && !nontemporalItem) temporal.WriteValue(query, temporalDocument || literalTemporal || offsetDocument is not null, writer);
         else if (nontemporalItem || query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (storedInteger) SqliteJsonStoredInteger.Write(query, writer);
@@ -243,7 +247,7 @@ internal static class SqliteJsonPathWriter
         if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
         else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer);
         writer.Write(")) END FROM (SELECT ");
-        writer.Visit(document, 0);
+        writer.Visit(offsetDocument ?? document, 0);
         writer.Write(" AS d");
         if (dynamicPath)
         {

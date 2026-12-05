@@ -55,6 +55,21 @@ foreach (int limit in new[] { 32766, 41 })
         throw new InvalidDataException("The fixed member in a mixed document changed its date.");
     if (NestedTemporalQueries.MixedLiteralDateQuery(session) != new DateOnly(2024,2,29) || OriginalNestedTemporalQueries.MixedLiteralDateQuery(session) != new DateOnly(2024,2,29))
         throw new InvalidDataException("The fixed member in a mixed document changed its date.");
+    foreach (var read in new Func<OrmSession,Func<string>,DateTimeOffset?>[] { NestedTemporalQueries.ExplicitOffsetValue, OriginalNestedTemporalQueries.ExplicitOffsetValue })
+    {
+        foreach (var (path, expected) in new (string, DateTimeOffset?)[] {
+            ("$[0]", new(1999,12,31,23,59,59,999,TimeSpan.Zero)), ("$[1]", new(2024,2,29,1,45,45,123,TimeSpan.Zero)),
+            ("$[2]", null), ("$.missing", null) })
+        {
+            int calls = 0;
+            if (read(session,() => { calls++; return path; }) != expected || calls != 1)
+                throw new InvalidDataException("SQLite changed a captured explicit-offset instant or path evaluation.");
+        }
+    }
+    foreach (var read in new Func<OrmSession,Func<string>,DateTimeOffset?>[] { NestedTemporalQueries.ExplicitOffsetQuery, OriginalNestedTemporalQueries.ExplicitOffsetQuery })
+        foreach (var path in new[] { "$", "$[0]", "$[0][0]" })
+            if (read(session,() => path) != new DateTimeOffset(1999,12,31,23,59,59,TimeSpan.Zero).AddTicks(9995000))
+                throw new InvalidDataException("SQLite changed the instant in an explicitly offset nested singleton.");
     foreach (var read in new Func<OrmSession,Func<string>,DateOnly?,DateOnly?,DateOnly?>[] { NestedTemporalQueries.AbsoluteDateValue, OriginalNestedTemporalQueries.AbsoluteDateValue })
     {
         foreach (var (path, expected) in new (string, DateOnly?)[] { ("$[0]", DateOnly.MinValue),
@@ -177,5 +192,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 79 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 158 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 79
+    assert len(primary) == 81 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 162 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 81

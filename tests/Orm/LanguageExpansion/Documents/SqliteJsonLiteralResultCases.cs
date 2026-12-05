@@ -62,6 +62,25 @@ internal static class SqliteJsonLiteralResultCases
                 Save("absolute-fixed-" + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-" + policy,
                     candidate.DefaultOnError(errorDate), "fixed");
         }
+        var instants = Sql.Literal(Sql.Json("""["2000-01-01T00:59:59.999500+01:00","2024-03-01T01:00:00.000499+01:00","0001-01-01T14:00:00+14:00","9999-12-31T09:59:59.999999-14:00","2024-02-28T23:30:45.123-02:15","2024-02-29T12:34:56Z",null]"""));
+        var wrappedInstant = Sql.Literal(Sql.Json("""[["2000-01-01T00:59:59.999500+01:00"]]"""));
+        var mixedInstant = Sql.Literal(Sql.Json("""{"else":"now","v":["2024-01-01T00:00:00+03:30"]}"""));
+        foreach (var (kind, path) in new[] { ("bound", bound), ("row", col), ("fixed", Sql.Literal("$[0]")) })
+        foreach (int precision in new[] { 0, 3, 6 })
+        {
+            var target = SqlTypes.NullableTimestampTz.Precision(precision);
+            var emptyInstant = Table.Define(Sql.Name("paths")).Column("empty_instant", target);
+            var errorInstant = Table.Define(Sql.Name("paths")).Column("error_instant", target);
+            Save($"offset-{precision}-value-{kind}", Sql.JsonValue(instants, path).Returning(target)
+                .DefaultOnEmpty(emptyInstant).DefaultOnError(errorInstant), kind);
+            Save($"offset-{precision}-query-{kind}", Sql.JsonQuery(wrappedInstant, path).Returning(target)
+                .WithUnconditionalWrapper().DefaultOnEmpty(emptyInstant).DefaultOnError(errorInstant), kind);
+        }
+        Save("offset-mixed", Sql.JsonValue(mixedInstant, Sql.Literal("$.v[0]")).Returning(SqlTypes.NullableTimestampTz).ErrorOnError(), "fixed");
+        Refuse(Sql.JsonValue(mixedInstant, bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        foreach (var invalid in new[] { "2024-01-01T00:00:00", "now", "2024-01-01T00:00:00.0000001+00:00",
+            "0001-01-01T00:00:00+14:00", "2024-00-01T00:00:00+00:00" })
+            Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("\"" + invalid + "\"")), bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
         foreach (var spelling in new[] { "now", "01/02/03", "J1721425", "J5373485", "2023-02-29", "2024-W09-4" })
             Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("\"" + spelling + "\"")), bound)
                 .Returning(SqlTypes.NullableDate), "temporal-domain");
