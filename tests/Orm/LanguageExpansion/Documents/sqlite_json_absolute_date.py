@@ -61,7 +61,10 @@ def verify_serialized_whitespace(directory, run):
     with sqlite3.connect(":memory:") as db:
         visits = []
         db.create_function("seen", 2, lambda key, v: visits.append(key) or v)
-        db.execute("CREATE VIEW paths AS SELECT 1 id, seen('empty','1991-01-01') empty_date, seen('error','1992-01-01') error_date")
+        db.execute("CREATE TABLE calendar_rows(id INTEGER PRIMARY KEY, empty_value TEXT, error_value TEXT)")
+        db.execute("INSERT INTO calendar_rows VALUES(1,'1991-01-01','1992-01-01')")
+        db.execute("""CREATE VIEW paths AS SELECT id, seen('empty',empty_value) empty_date,
+            seen('error',error_value) error_date FROM calendar_rows""")
         for offset in range(len(values)):
             path = f"$[{offset}]"
             for receiver, wrapper, name, parameters in (("VALUE", "", "date-whitespace-value", (path,)),
@@ -268,7 +271,9 @@ def verify_short_date_order(directory, run):
         visits = []
         db.create_function("fallback", 0, lambda: visits.append(1) or "1997-01-01")
         db.create_function("empty", 0, lambda: visits.append(2) or "1991-01-01")
-        db.execute("CREATE VIEW paths AS SELECT 1 id, fallback() error_date, empty() empty_date")
+        db.execute("CREATE TABLE calendar_rows(id INTEGER PRIMARY KEY)")
+        db.execute("INSERT INTO calendar_rows VALUES(1)")
+        db.execute("CREATE VIEW paths AS SELECT id, fallback() error_date, empty() empty_date FROM calendar_rows")
         doc = json.dumps({"v": [["2000-02-29", "23:45:54.123500-04:30"]], "other": "now"})
         for name, mode in (("plain", ""), ("conditional", " WITH CONDITIONAL WRAPPER"), ("wrapped", " WITH UNCONDITIONAL WRAPPER")):
             for stem, typ, fmt in (("date", "date", "YYYY-MM-DD"), ("time", "time(3)", "HH24:MI:SS.US"),
