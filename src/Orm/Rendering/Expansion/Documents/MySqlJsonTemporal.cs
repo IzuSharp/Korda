@@ -8,6 +8,30 @@ internal static class MySqlJsonTemporal
     internal static bool TimestampFits(DateTime value) => value.Year >= 1000 && value <= LastTimestamp;
     internal static string LastTimestampText => LastTimestamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 
+    internal static (string Value, string Invalid) RoundConstructed(string item, string store, int precision)
+    {
+        bool time = IsTime(store);
+        int scale = 1;
+        for (int i = precision; i < 6; i++) scale *= 10;
+        int half = scale / 2;
+        const string epoch = "CAST('1000-01-01' AS DATETIME(6))";
+        // MySQL TIME_TO_SEC drops the fractional field while MariaDB keeps it.
+        string micros = time ? $"TIMESTAMPDIFF(MICROSECOND,'2000-01-01',TIMESTAMP('2000-01-01',CAST({item} AS TIME(6))))" :
+            $"TIMESTAMPDIFF(MICROSECOND,{epoch},CAST({item} AS DATETIME(6)))";
+        // PostgreSQL rounds a timestamp tie away from its 2000 epoch. A SQL
+        // clock always rounds a tie forward. Integer division keeps this
+        // independent of either server's fractional-time rounding settings.
+        string bias = time ? half.ToString(CultureInfo.InvariantCulture) :
+            FormattableString.Invariant($"IF(LEFT({item},4)<'2000',{half - 1},{half})");
+        string rounded = FormattableString.Invariant($"((({micros}+{bias}) DIV {scale})*{scale})");
+        long maximum = time ? TimeSpan.TicksPerDay / 10 - 1 :
+            (LastTimestamp - new DateTime(1000, 1, 1)).Ticks / 10;
+        string invalid = FormattableString.Invariant(
+            $"{micros} IS NULL OR {micros} NOT BETWEEN 0 AND {maximum} OR {rounded} NOT BETWEEN 0 AND {maximum}");
+        string value = time ? $"SEC_TO_TIME({rounded} * 0.000001)" : $"TIMESTAMPADD(MICROSECOND,{rounded},{epoch})";
+        return (value, invalid);
+    }
+
     internal static SqlTypeDescriptor? Optional(SqlTypeDescriptor required)
     {
         if (required == SqlTypes.Date.Descriptor) return SqlTypes.NullableDate.Descriptor;

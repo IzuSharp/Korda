@@ -65,6 +65,32 @@ def write(directory):
                         required_null(mysql, name, json_null)
                     else:
                         compare(mysql, name, json_null, cast_null)
+    for digits in range(6):
+        half = 10 ** (6 - digits) // 2
+        for sql, clr, whole, fallback in (
+            ("Time", "TimeOnly", "new TimeOnly(1,2,3)", "new TimeOnly(4,5,6)"),
+            ("Timestamp", "DateTime", "new DateTime(1999,12,31,1,2,3)", "new DateTime(2004,5,6)"),
+        ):
+            method = f"Narrow{sql}{digits}"
+            facet = f"SqlTypes.Nullable{sql}.Precision({digits})"
+            methods.append(f'    internal static {clr}? {method}(OrmSession s, {clr}? value, {clr}? error) => '
+                           f'Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(value, SqlTypes.Nullable{sql})).NullOnNull(), '
+                           f'Sql.Literal("$[0]")).WithUnconditionalWrapper().Returning({facet})'
+                           f'.DefaultOnError(Sql.Value(error, {facet}))).Single(s);')
+            for offset in (-1, 0, 1):
+                micros = half + offset
+                rounded = 0 if offset < 0 or sql == "Timestamp" and offset == 0 else half * 2
+                argument = f"{whole}.Add(TimeSpan.FromTicks({micros * 10})), {fallback}"
+                compare(mysql, method, argument, f"{whole}.Add(TimeSpan.FromTicks({rounded * 10}))")
+            if sql == "Time":
+                compare(mysql, method, f"new TimeOnly(23,59,59).Add(TimeSpan.FromTicks(9999990)), {fallback}", fallback)
+            else:
+                argument = f"new DateTime(2000,2,29,23,59,59).AddTicks(9999990), {fallback}"
+                compare(mysql, method, argument, "new DateTime(2000,3,1)")
+                if digits == 3:
+                    argument = f"new DateTime(9999,12,31,23,59,59).AddTicks(4995000), {fallback}"
+                    compare(mysql, method, argument, fallback)
+            compare(mysql, method, f"null, {fallback}", fallback)
     for name, source, clr, target, result in (
         ("DayAsStamp", "Date", "DateOnly", "Timestamp.Precision(3)", "DateTime"),
         ("StampAsDay", "Timestamp", "DateTime", "Date", "DateOnly"),
