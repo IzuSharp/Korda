@@ -94,7 +94,11 @@ public static class SqlTemplates
 
     internal static KordaOrmException ParameterLimit(SqlProfile profile, long count, int maximum) =>
         new("KORM-DIALECT-002", "render.parameter-limit",
-            FormattableString.Invariant($"Parameter count {count} exceeds profile limit {maximum}.")) { Profile = profile };
+            FormattableString.Invariant($"Parameter count {count} exceeds profile limit {maximum}."))
+        {
+            Profile = profile,
+            ExpressionPath = FormattableString.Invariant($"Parameters[{maximum}]")
+        };
 
     internal static void ValidateCommand(string sql, SqlProfile profile, ImmutableArray<ParameterOccurrence> parameters)
     {
