@@ -87,7 +87,7 @@ internal static class MySqlJsonQueryNumberWriter
     }
 
     internal static void WriteSelectedNumber(SqlNode document, ParameterNode? pathParameter, MySqlJsonMemberChain? chain,
-        ISqlWriter writer)
+        ISqlWriter writer, Action? writeInput = null)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         string kind = "JSON_TYPE(f.v)";
@@ -97,9 +97,9 @@ internal static class MySqlJsonQueryNumberWriter
         writer.Write("(SELECT f.present,f.v," + (mysql ? "(" + rawNumber + " OR (" + marked + "))" : rawNumber) +
             " AS number_item," + (mysql ? "IF(" + marked + ",SUBSTR(" + text + ",2)," + text + ")" : text) + " AS t FROM ");
         if (pathParameter is not null)
-            MySqlBoundJsonPath.Write(document, pathParameter, false, writer, keepNumberText: mysql);
+            MySqlBoundJsonPath.Write(document, pathParameter, false, writer, keepNumberText: mysql, writeInput: writeInput);
         else
-            chain!.Write(document, false, writer, keepNumberText: mysql);
+            chain!.Write(document, false, writer, keepNumberText: mysql, writeInput: writeInput);
         writer.Write(" AS f)");
     }
 

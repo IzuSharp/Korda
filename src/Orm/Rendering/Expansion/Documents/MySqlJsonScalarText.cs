@@ -57,15 +57,16 @@ internal static class MySqlJsonScalarText
 
     internal static string RestoredDocument(string item) => StartScan + item + FinishScan(ToRestore, Untag, true);
 
-    internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText, string? member = null)
+    internal static void Input(SqlNode document, ISqlWriter writer, bool keepNumberText, string? member = null, Action? writeInput = null)
     {
         if (!keepNumberText)
         {
-            writer.Visit(document, 0);
+            if (writeInput is null) writer.Visit(document, 0);
+            else writeInput();
             return;
         }
         writer.Write(StartScan);
-        WriteDocumentText(document, writer);
+        WriteDocumentText(document, writer, writeInput);
         writer.Write(FinishScan(ToMark, Tag, false, member));
     }
 
@@ -74,26 +75,31 @@ internal static class MySqlJsonScalarText
         writer.Write(StartScan + raw + FinishScan(ToMark, Tag, false, member));
     }
 
-    internal static void StartTable(SqlNode document, ISqlWriter writer, bool keepNumberText, string? member = null)
+    internal static void StartTable(SqlNode document, ISqlWriter writer, bool keepNumberText, string? member = null, Action? writeInput = null)
     {
         if (keepNumberText)
         {
             // MySQL JSON_TABLE accepts a derived column and rejects a scalar
             // SELECT in its argument. Preserve the document's single occurrence.
             writer.Write("FROM (SELECT ");
-            Input(document, writer, true, member);
+            Input(document, writer, true, member, writeInput);
             writer.Write(" AS source_doc LIMIT 1) AS k_input CROSS JOIN JSON_TABLE(k_input.source_doc");
             return;
         }
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write("FROM JSON_TABLE(");
         if (mysql) writer.Write("CAST(");
-        writer.Visit(document, 0);
+        Input(document, writer, false, writeInput: writeInput);
         if (mysql) writer.Write(" AS JSON)");
     }
 
-    internal static void WriteDocumentText(SqlNode document, ISqlWriter writer)
+    internal static void WriteDocumentText(SqlNode document, ISqlWriter writer, Action? writeInput = null)
     {
+        if (writeInput is not null)
+        {
+            writeInput();
+            return;
+        }
         // The normal formatters cast a parameter or literal to binary JSON. Its
         // original decimal lexeme must reach the text serializer before that cast.
         if (document is ParameterNode parameter && writer is RenderContext context)
