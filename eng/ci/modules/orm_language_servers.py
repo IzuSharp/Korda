@@ -190,7 +190,7 @@ _SOURCES = {
     _RENDER + "Documents/MySqlJsonTemporal.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlJsonOutcome.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlJsonQueryTemporalWriter.cs": _DOCUMENTS,
-    _RENDER + "Documents/MySqlJsonUtcLiteral.cs": _DOCUMENTS,
+    _RENDER + "Documents/MySqlJsonUtcResult.cs": _DOCUMENTS,
     _RENDER + "Documents/SqliteJsonLiteralInput.cs": (*_DOCUMENTS, _PG_DOC),
     _RENDER + "Documents/SqliteJsonFixedInput.cs": (*_DOCUMENTS, _PG_DOC),
     _RENDER + "Documents/MariaJsonTemporalWriter.cs": ("documents.mariadb",),

@@ -53,6 +53,8 @@ internal static class MySqlJsonUtcLiteralCases
             File.WriteAllText(Path.Combine(directory, $"{family}-utc-type-{label}.sql"), "SELECT " + sql + " AS n");
             sql = new TestWriter(profile, _ => { }).Render(result.NullOnEmpty().NullOnError().Node);
             File.WriteAllText(Path.Combine(directory, $"{family}-utc-type-{label}-null.sql"), "SELECT " + sql);
+            sql = new TestWriter(profile, _ => { }).Render(result.ErrorOnEmpty().ErrorOnError().Node);
+            File.WriteAllText(Path.Combine(directory, $"{family}-utc-type-{label}-error.sql"), "SELECT " + sql);
         }
 
         foreach (var token in new[] { "now", "2000-01-01T00:00:00", "04/05/2001 06:07:08+00", "epoch", "infinity",

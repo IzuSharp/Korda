@@ -101,7 +101,7 @@ internal static class JsonFunctionWriter
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
             op is FunctionId.JsonValue or FunctionId.JsonQuery && MySqlJsonScalarWire.TryWrite(node, writer)) return;
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
-            (MySqlJsonConstructedResult.TryWrite(node, writer) || MySqlJsonUtcLiteral.TryWrite(node, writer) ||
+            (MySqlJsonConstructedResult.TryWrite(node, writer) || MySqlJsonUtcResult.TryWrite(node, writer) ||
              MySqlJsonExactNumberResult.TryWrite(node, writer))) return;
         if (options && mysql && op == FunctionId.JsonValue &&
             pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor &&

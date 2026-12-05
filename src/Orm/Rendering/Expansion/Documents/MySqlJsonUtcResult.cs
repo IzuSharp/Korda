@@ -4,7 +4,7 @@ using FixedMatch = Korda.Orm.MySqlJsonQueryTemporalWriter.FixedMatch;
 
 namespace Korda.Orm;
 
-internal static class MySqlJsonUtcLiteral
+internal static class MySqlJsonUtcResult
 {
     internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
     {

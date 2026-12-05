@@ -112,3 +112,13 @@ def verify_type_input(client, family, directory, env):
             for invalid, _ in INVALID_TYPE_INPUTS:
                 failure = subprocess.run(args, input=setup+call(invalid), text=True, capture_output=True, env=env)
                 assert failure.returncode and "1690 (22003)" in failure.stderr, (family, mode, invalid, failure)
+        sql = (directory / f"{prefix}-utc-type-{mode}-error.sql").read_text()
+        setup = f"SET @s=CONVERT(0x{sql.encode().hex()} USING utf8mb4); PREPARE q FROM @s;"
+        for data, code in ((None, None), ("null", 1690 if family == "mysql" else 1242), ('{"n":1e131072}', 1690)):
+            argument = "NULL" if data is None else "CONVERT(0x" + data.encode().hex() + " USING utf8mb4)"
+            result = subprocess.run(args, input=setup + f"SET @d={argument}; EXECUTE q USING @d;",
+                                    text=True, capture_output=True, env=env)
+            if code is None:
+                assert result.returncode == 0 and result.stdout.strip() == "NULL", (family, mode, result)
+            else:
+                assert result.returncode and f"ERROR {code} (" in result.stderr, (family, mode, result)
