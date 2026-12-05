@@ -49,10 +49,11 @@ internal static class SqliteJsonPathWriter
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
         // JSON_QUERY converts the serialized item. A selected JSON string still
         // has its quotes, including "NaN". Only a JSON number reaches the binary converter.
-        bool chosenFloat = floating && query && SqliteJsonFloatingResult.StoredChoice(document);
-        bool storedFloat = chosenFloat || floating && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
-            && (query || SqliteJsonFloatingResult.EndsInNumber(steps));
-        bool filteredQueryFloat = storedFloat && query && !SqliteJsonFloatingResult.EndsInNumber(steps) &&
+        bool numericPath = floating && SqliteJsonFloatingResult.EndsInNumber(steps);
+        bool usesOriginalNumber = floating && (query || numericPath);
+        bool chosenFloat = usesOriginalNumber && SqliteJsonFloatingResult.StoredChoice(document);
+        bool storedFloat = chosenFloat || usesOriginalNumber && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode);
+        bool filteredQueryFloat = storedFloat && query && !numericPath &&
             steps.Any(step => step.Kind is not ('.' or '[' or '*' or 'o' or 'r'));
         if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
             throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
@@ -80,8 +81,12 @@ internal static class SqliteJsonPathWriter
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
             if (query && width.HasValue) RequireResult("serialized-bounded-text", "document.sqlite.json1-serialized-result");
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
-            if (chosenFloat) RequireResult(single ? "stored-choice.float32" : "stored-choice.float64",
-                single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
+            if (chosenFloat)
+            {
+                string shape = query ? "stored-choice" : "number-filtered-choice";
+                RequireResult(shape + (single ? ".float32" : ".float64"),
+                    single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
+            }
             if (filteredQueryFloat) RequireResult(single ? "stored-filter-or-method.float32" : "stored-filter-or-method.float64",
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (decimalResult is not null)
