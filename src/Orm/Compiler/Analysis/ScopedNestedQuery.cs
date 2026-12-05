@@ -47,89 +47,95 @@ internal sealed record ScopedNestedQuery(DtoProjection Mapping, IArgumentOperati
         var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = true };
         try
         {
-            var items = ImmutableArray.CreateBuilder<ProjectionItem>(Mapping.OutputFields.Length);
-            var columns = ImmutableArray.CreateBuilder<ResultColumn>(Mapping.OutputFields.Length);
-            foreach (var field in Mapping.OutputFields)
-            {
-                var call = field.Field;
-                var binding = matcher.Match(call.TargetMethod).Binding!;
-                bool required = binding.OperationId == "nested.row";
-                bool optional = binding.OperationId == "nested.optional-row";
-                var carrier = ((INamedTypeSymbol)call.Type!).TypeArguments.Single();
-                string typeId = required ? "nested.row" : optional ? "nested.optional" : "nested.collection";
-                var nullability = required && carrier.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T
-                    ? SqlNullability.Nullable : SqlNullability.NonNull;
-                var type = SqlTypeDescriptor.FromMetadata(new(typeId),
-                    ClrIdentityBuilder.FromSymbol(carrier, source.SemanticModel!.Compilation), nullability, new());
-                var mappingId = field.Member.Nested!.ElementIdentity;
-                SqlNode node;
-                if (required || optional)
-                {
-                    ImmutableArray<ProjectionItem> children = default;
-                    IField? key = null;
-                    foreach (var argument in call.Arguments)
-                    {
-                        if (argument.Parameter!.Ordinal == 1) { key = ReadField(argument.Value); continue; }
-                        var project = (IInvocationOperation)argument.Value;
-                        var inputs = FixedRowComparison.SequenceElements(project.Arguments.Single().Value)!.Value;
-                        var fields = inputs.Select(v => ReadField(FixedRowComparison.UnwrapField(v))).ToArray();
-                        children = QueryProjection.Items(QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: false));
-                        recipes.Add(Mapping.ProjectBinding.ReplayRecipeId!);
-                    }
-                    if (required) node = SqlSemanticBuilder.NestedRow(children, mappingId, null);
-                    else
-                    {
-                        var payload = (IFieldPayload)key!;
-                        node = SqlSemanticBuilder.OptionalRow(children, type, (payload.ColumnSource as Table)?.Node, payload.Node, mappingId);
-                    }
-                }
-                else
-                {
-                    Query<object>? child = null;
-                    NestedBudget? budget = null;
-                    foreach (var argument in call.Arguments)
-                    {
-                        if (argument.Parameter!.Ordinal == 0)
-                            child = reader.Read(argument.Value, argument.Parameter.Type) as Query<object> ?? throw Closed(argument);
-                        else if (!NestedQueryProof.ReadOptions(argument, out budget, out var diagnostic))
-                            throw new StructuralSqlOperand.Unproved(argument, diagnostic, "The nested collection requires a known valid budget.");
-                    }
-                    if (child is null || !ReferenceEquals(child.Captured, ParameterValues.Empty)) throw Closed(call);
-                    node = SqlSemanticBuilder.NestedCollection(child.Node, mappingId, budget, binding.OperationId == "nested.collect");
-                }
-                items.Add(new(node, field.Alias, type));
-                columns.Add(SqlSemanticBuilder.ProjectColumn(SqlSemanticBuilder.Alias(node, field.Alias), type, columns.Count, ordinalAliases: false));
-                recipes.Add(binding.ReplayRecipeId!);
-                recipes.Add(field.AliasBinding.ReplayRecipeId!);
-            }
-            recipes.Add(Mapping.ProjectBinding.ReplayRecipeId!);
-            recipes.Add(matcher.Match(Mapping.Select.TargetMethod).Binding!.ReplayRecipeId!);
-            QueryNode query = SqlSemanticBuilder.SelectProjection(items.MoveToImmutable());
-            if (From is not null)
-            {
-                var table = reader.Read(From.Value, From.Parameter!.Type) as TableLike;
-                if (table is null || !ReferenceEquals(table.Captured, ParameterValues.Empty)) throw Closed(From);
-                recipes.Add(FromMethod!.ReplayRecipeId!);
-                query = SqlSemanticBuilder.From(query, table.Node);
-            }
-            var shape = ResultShape.Flat(columns.MoveToImmutable());
-            if (Sort is not null)
-            {
-                if (reader.Read(Sort.Value, Sort.Parameter!.Type) is not SortField[] sort) throw Closed(Sort);
-                var (terms, captures) = QueryOperations.OrderTerms(sort);
-                if (!ReferenceEquals(captures, ParameterValues.Empty)) throw Closed(Sort);
-                query = SqlSemanticBuilder.OrderBy(query, terms);
-                recipes.Add(SortMethod!.ReplayRecipeId!);
-            }
-            QueryValidator.Validate(query);
+            var statement = Read(reader, matcher, recipes);
             problem = null;
-            return new(source, new CompiledStatement(query, shape),
-                recipes.ToImmutable(), ids.Used, [.. reader.TableReads]) { ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
+            return new(source, statement, recipes.ToImmutable(), ids.Used, [.. reader.TableReads])
+                { ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
         }
         catch (StructuralSqlOperand.Unproved failure) { problem = failure.Problem; }
         catch (Exception error) when (error is ArgumentException or KordaOrmException)
         { problem = new(source, "ORMPC008", error.Message); }
         return null;
+    }
+
+    internal CompiledStatement Read(StructuralSqlOperand reader, KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes)
+    {
+        var items = ImmutableArray.CreateBuilder<ProjectionItem>(Mapping.OutputFields.Length);
+        var columns = ImmutableArray.CreateBuilder<ResultColumn>(Mapping.OutputFields.Length);
+        foreach (var field in Mapping.OutputFields)
+        {
+            var call = field.Field;
+            var binding = matcher.Match(call.TargetMethod).Binding!;
+            bool required = binding.OperationId == "nested.row";
+            bool optional = binding.OperationId == "nested.optional-row";
+            var carrier = ((INamedTypeSymbol)call.Type!).TypeArguments.Single();
+            string typeId = required ? "nested.row" : optional ? "nested.optional" : "nested.collection";
+            var nullability = required && carrier.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T
+                ? SqlNullability.Nullable : SqlNullability.NonNull;
+            var type = SqlTypeDescriptor.FromMetadata(new(typeId),
+                ClrIdentityBuilder.FromSymbol(carrier, call.SemanticModel!.Compilation), nullability, new());
+            var mappingId = field.Member.Nested!.ElementIdentity;
+            SqlNode node;
+            if (required || optional)
+            {
+                ImmutableArray<ProjectionItem> children = default;
+                IField? key = null;
+                foreach (var argument in call.Arguments)
+                {
+                    if (argument.Parameter!.Ordinal == 1) { key = ReadField(argument.Value); continue; }
+                    var project = (IInvocationOperation)argument.Value;
+                    var inputs = FixedRowComparison.SequenceElements(project.Arguments.Single().Value)!.Value;
+                    var fields = inputs.Select(v => ReadField(FixedRowComparison.UnwrapField(v))).ToArray();
+                    children = QueryProjection.Items(QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: false));
+                    recipes.Add(Mapping.ProjectBinding.ReplayRecipeId!);
+                }
+                if (required) node = SqlSemanticBuilder.NestedRow(children, mappingId, null);
+                else
+                {
+                    var payload = (IFieldPayload)key!;
+                    node = SqlSemanticBuilder.OptionalRow(children, type, (payload.ColumnSource as Table)?.Node, payload.Node, mappingId);
+                }
+            }
+            else
+            {
+                Query<object>? child = null;
+                NestedBudget? budget = null;
+                foreach (var argument in call.Arguments)
+                {
+                    if (argument.Parameter!.Ordinal == 0)
+                        child = reader.Read(argument.Value, argument.Parameter.Type) as Query<object> ?? throw Closed(argument);
+                    else if (!NestedQueryProof.ReadOptions(argument, out budget, out var diagnostic))
+                        throw new StructuralSqlOperand.Unproved(argument, diagnostic, "The nested collection requires a known valid budget.");
+                }
+                if (child is null || !ReferenceEquals(child.Captured, ParameterValues.Empty)) throw Closed(call);
+                node = SqlSemanticBuilder.NestedCollection(child.Node, mappingId, budget, binding.OperationId == "nested.collect");
+            }
+            items.Add(new(node, field.Alias, type));
+            columns.Add(SqlSemanticBuilder.ProjectColumn(SqlSemanticBuilder.Alias(node, field.Alias), type, columns.Count, ordinalAliases: false));
+            recipes.Add(binding.ReplayRecipeId!);
+            recipes.Add(field.AliasBinding.ReplayRecipeId!);
+        }
+        recipes.Add(Mapping.ProjectBinding.ReplayRecipeId!);
+        recipes.Add(matcher.Match(Mapping.Select.TargetMethod).Binding!.ReplayRecipeId!);
+        QueryNode query = SqlSemanticBuilder.SelectProjection(items.MoveToImmutable());
+        if (From is not null)
+        {
+            var table = reader.Read(From.Value, From.Parameter!.Type) as TableLike;
+            if (table is null || !ReferenceEquals(table.Captured, ParameterValues.Empty)) throw Closed(From);
+            recipes.Add(FromMethod!.ReplayRecipeId!);
+            query = SqlSemanticBuilder.From(query, table.Node);
+        }
+        var shape = ResultShape.Flat(columns.MoveToImmutable());
+        if (Sort is not null)
+        {
+            if (reader.Read(Sort.Value, Sort.Parameter!.Type) is not SortField[] sort) throw Closed(Sort);
+            var (terms, captures) = QueryOperations.OrderTerms(sort);
+            if (!ReferenceEquals(captures, ParameterValues.Empty)) throw Closed(Sort);
+            query = SqlSemanticBuilder.OrderBy(query, terms);
+            recipes.Add(SortMethod!.ReplayRecipeId!);
+        }
+        QueryValidator.Validate(query);
+        return new(query, shape);
 
         IField ReadField(IOperation value) =>
             reader.Read(value, value.Type!) is IField field && ReferenceEquals(QueryProjection.Payload(field).Captured, ParameterValues.Empty)

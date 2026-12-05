@@ -219,10 +219,7 @@ internal static class FluentFrontend
         var orderedDto = OrderedDtoQuery.Mapping(select, scalarTerminal.RowType, model, matcher);
         if (projection?.OperationId is "select.from" or "query.order" &&
             ScopedNestedQuery.Recognize(select, scalarTerminal.RowType, model, matcher) is { } nested)
-        {
-            var closed = nested.Prove(select, matcher, out var problem);
-            return closed is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) : LowerStructural(select, closed, nested.Mapping);
-        }
+            return LowerNested(nested);
         var multiset = orderedDto is null ? ScopedMultisetQuery.Recognize(select, scalarTerminal.RowType, model, matcher) : null;
         if (orderedDto is not null || multiset is not null)
         {
@@ -308,9 +305,7 @@ internal static class FluentFrontend
                 var nestedProjection = ScopedNestedQuery.Projection(select, scalarTerminal.RowType, model, matcher, out var nestedReason);
                 if (nestedProjection is null) return Reject(site, select, nestedReason == "ORMPC014" ? nestedReason : reason,
                     "The DTO requires exact mapped field types and constant aliases.");
-                var closed = nestedProjection.Prove(select, matcher, out var problem);
-                return closed is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) :
-                    LowerStructural(select, closed, nestedProjection.Mapping);
+                return LowerNested(nestedProjection);
             }
             expressionRoot = dto.ExpressionRoot;
         }
@@ -395,6 +390,24 @@ internal static class FluentFrontend
                 operands.Add(operand);
             }
             return new(dto.ProjectBinding, dto.Project, null, null, operands.MoveToImmutable(), []);
+        }
+
+        FrontendSite LowerNested(ScopedNestedQuery nested)
+        {
+            var values = select.Descendants().OfType<IInvocationOperation>()
+                .Where(call => RoutineValueInputs.IsInput(call, matcher)).ToImmutableArray();
+            if (values.IsEmpty)
+            {
+                var closed = nested.Prove(select, matcher, out var failure);
+                return closed is null ? Reject(site, failure!.Origin, failure.Code, failure.Reason) : LowerStructural(select, closed, nested.Mapping);
+            }
+            if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var inputs = RoutineValueInputs.Prove(select, values, matcher, model, site, token, out var issue, nested: nested);
+            return inputs is null ? Reject(site, issue!.Origin, issue.Code, issue.Reason) :
+                Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                    inputs, matcher, profiles, rejected, token), select);
         }
 
         FrontendSite LowerStructural(IOperation source, StructuralQuery? proved = null, DtoProjection? nestedMapping = null)

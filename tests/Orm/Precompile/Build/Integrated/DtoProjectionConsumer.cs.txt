@@ -86,6 +86,7 @@ internal static class Program
             ScopedCollectionConsumer.Verify(session, db, DatabaseFamily.Sqlite);
             WideNestedConsumer.Verify(session);
             BudgetedCollectionConsumer.Verify(session, db, DatabaseFamily.Sqlite);
+            CapturedNestedConsumer.Verify(session, db);
             MixedIntegerProjection.Check(session, limit == 32766);
             MembershipConsumer.Verify(session, limit == 32766, SqliteProfile.Create(limit));
             session.DisposeAsync().GetAwaiter().GetResult();

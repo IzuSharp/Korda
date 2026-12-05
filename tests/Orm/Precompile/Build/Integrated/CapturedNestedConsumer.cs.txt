@@ -1,0 +1,48 @@
+using System.Collections.Immutable;
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow]
+internal sealed record CaptureRows([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Values,
+    [property: DbNested(ResultMemberKind.RequiredRow)] Row<int> Header);
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Observe original callback order and the rows returned by the query.")]
+internal static class CapturedNestedConsumer
+{
+    internal static void Verify(OrmSession session, DbConnection connection)
+    {
+        using var table = connection.CreateCommand();
+        void Execute(string sql) { table.CommandText = sql; table.ExecuteNonQuery(); }
+        Execute("CREATE TABLE captured_nested_scores (score INTEGER NOT NULL)");
+        Execute("INSERT INTO captured_nested_scores VALUES (3),(1),(2),(3)");
+        foreach (bool ordinary in new[] { false, true })
+        {
+            var events = new List<string>();
+            int Read(string role, int result) { events.Add(role); return result; }
+            OrmSession Session() { events.Add("session"); return session; }
+            foreach (int threshold in new[] { 1, 2 })
+            {
+                events.Clear();
+                var row = ordinary
+                    ? OrdinaryCapturedCollection.Read(() => Read("outer", 17), () => Read("threshold", threshold), Session)
+                    : CapturedNestedCollection.Read(() => Read("outer", 17), () => Read("threshold", threshold), Session);
+                if (row.Header.Value1 != 17 || !row.Values.SequenceEqual(threshold == 1 ? new[] { 2, 3, 3 } : new[] { 3, 3 }) ||
+                    !events.SequenceEqual(["outer", "threshold", "session"]))
+                    throw new InvalidDataException("Nested captures changed the source order, threshold or duplicates.");
+            }
+            events.Clear();
+            int Throw() { events.Add("threshold"); throw new FormatException("nested threshold"); }
+            try
+            {
+                if (ordinary) OrdinaryCapturedCollection.Read(() => Read("outer", 17), Throw, Session);
+                else CapturedNestedCollection.Read(() => Read("outer", 17), Throw, Session);
+                throw new InvalidDataException("The nested threshold exception was swallowed.");
+            }
+            catch (FormatException error) when (error.Message == "nested threshold") { }
+            if (!events.SequenceEqual(["outer", "threshold"]))
+                throw new InvalidDataException("The terminal receiver ran after an earlier nested capture threw.");
+        }
+        Execute("DROP TABLE captured_nested_scores");
+    }
+}
