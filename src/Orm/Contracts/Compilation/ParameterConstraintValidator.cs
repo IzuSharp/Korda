@@ -7,6 +7,14 @@ internal static class ParameterConstraintValidator
 {
     internal static void ValidateMetadata(ParameterOccurrence occurrence)
     {
+        if (occurrence.Constraint is ParameterValueConstraint.SqliteJsonValueDateMember or ParameterValueConstraint.SqliteJsonQueryDateMember)
+        {
+            if (occurrence.JsonMember is null || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
+                occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
+                throw Diagnostics.Conflict();
+            return;
+        }
+        if (occurrence.JsonMember is not null) throw Diagnostics.Conflict();
         if (occurrence.Constraint == ParameterValueConstraint.None)
             return;
         bool valid = occurrence.Constraint switch
@@ -30,16 +38,26 @@ internal static class ParameterConstraintValidator
     private static readonly ClrTypeIdentity Int32Identity =
         ClrTypeIdentity.FromRuntime(typeof(int));
 
+    private static readonly ClrTypeIdentity JsonIdentity = ClrTypeIdentity.FromRuntime(typeof(JsonText));
+    private static readonly ClrTypeIdentity NullableJsonIdentity = ClrTypeIdentity.FromRuntime(typeof(JsonText?));
+
     private static readonly ClrTypeIdentity StringIdentity =
         ClrTypeIdentity.FromRuntime(typeof(string));
 
     internal static void Validate<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
     {
-        if (occurrence.Constraint == ParameterValueConstraint.None)
+        if (occurrence.Constraint == ParameterValueConstraint.None && occurrence.JsonMember is null)
             return;
         ValidateMetadata(occurrence);
         if (type.Descriptor != occurrence.Type)
             throw Diagnostics.Conflict();
+        if (occurrence.JsonMember is { } member)
+        {
+            if (value is JsonText json)
+                SqliteJsonDateMember.Validate(json, member, occurrence.Constraint == ParameterValueConstraint.SqliteJsonQueryDateMember);
+            else if (value is not null) throw Diagnostics.Conflict();
+            return;
+        }
         if (occurrence.Constraint == ParameterValueConstraint.PercentageInt32 && typeof(T) == typeof(int))
         {
             if (Unsafe.As<T, int>(ref value) is < 0 or > 100)

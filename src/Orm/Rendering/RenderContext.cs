@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 // Final occurrence order follows jOOQ 3.21.10 ParamCollector.bindInternal's ordered list.
 // The Korda writer carries stable slot handles and never reads a request value.
-internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet capabilities, RenderShape shape)
+internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet capabilities, RenderShape shape, SqlNode? root = null)
     : ISqlWriter, IListPredicateWriter, IStaticSqlBuffer
 {
     private readonly StringBuilder sql = new();
@@ -46,19 +46,31 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
 
     internal string Identifier(SqlName name) => ((ISqlWriter)this).Identifier(name);
 
-    public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+    public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
+        NextParameter(slot, elementIndex, type, constraint, null);
+
+    internal string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint, string? jsonMember)
     {
-        string placeholder = CollectParameter(slot, elementIndex, type, constraint);
+        string placeholder = CollectParameter(slot, elementIndex, type, constraint, jsonMember);
         return placeholder.Length == 0 ? placeholder : profile.Rules!.FormatParameter(placeholder, type, this);
     }
 
-    internal string CollectParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+    // Checking a document before opening the command requires an expression
+    // that executes even on otherwise empty inputs. A bare scalar SELECT has one row.
+    internal bool IsSingleProjection(SqlNode expression) => root is SelectNode
+        { Projection: [var projection], From: null or NoTableNode, Where: null, Having: null, Qualify: null,
+          Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true, OrderBy.IsEmpty: true, Ctes.IsEmpty: true,
+          Distinct.Kind: SelectDistinctKind.All, Hint: null, LockClause: null, Limit: null, Offset: null, Seek: null } &&
+        ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression);
+
+    internal string CollectParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint,
+        string? jsonMember = null)
     {
         if (staticOnly) throw ExpansionSelect.Unsupported(Profile, "stored-sql.parameter");
         if (++occurrenceCount > maximumParameters) return string.Empty;
         int ordinal = parameters.Count;
         var name = profile.Placeholders == PlaceholderStyle.Named ? "p" + ordinal.ToString(CultureInfo.InvariantCulture) : "";
-        var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint };
+        var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint, JsonMember = jsonMember };
         ParameterConstraintValidator.ValidateMetadata(occurrence);
         parameters.Add(occurrence);
         return name.Length == 0 ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "@" + name;

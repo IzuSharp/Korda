@@ -91,8 +91,13 @@ internal static partial class StaticTemplateEmitter
             $"{Number(facets.Scale)}, {element}, {Literal(facets.Domain)})";
     }
 
-    private static string Parameters(RenderedPlan template, PostgresDeclarationRecipe? portable = null) => string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
-            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, null, portable)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
+    private static string Parameters(RenderedPlan template, PostgresDeclarationRecipe? portable = null) =>
+        string.Join(", ", template.Parameters.Select(p =>
+        {
+            string member = p.JsonMember is null ? string.Empty : ", JsonMember = " + Literal(p.JsonMember);
+            return FormattableString.Invariant(
+                $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, null, portable)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint}{member} }}");
+        }));
 
     internal static string Command(RenderedPlan template, string profileField)
     {

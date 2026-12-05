@@ -14,6 +14,8 @@ public readonly struct JsonText
 
     private byte[] Content => bytes ?? throw new KordaOrmException("KORM-TYPE-001", "JSON", "The JSON value is uninitialized.");
 
+    internal ReadOnlyMemory<byte> ValidatedUtf8 => Content;
+
     internal bool IsValidPostgreSqlJsonbInput() => PostgreSqlJsonbInput.Accepts(Content);
 
     /// <summary>Returns an independent read-only copy of this JSON document's UTF-8 bytes.</summary>
