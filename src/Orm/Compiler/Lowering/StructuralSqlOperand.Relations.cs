@@ -175,6 +175,18 @@ internal sealed partial class StructuralSqlOperand
         else if (binding.OperationId == "query.limit" && id == "Korda.Orm.QueryOperations.LimitLiteral" &&
             ReadArguments() is [Query<object> limited, int count])
             result = limited.LimitLiteral(count);
+        else if (binding.ResultRuleId == "projection.page" && id == binding.SemanticRecipeId &&
+            id is "Korda.Orm.FetchOperations.Limit" or "Korda.Orm.FetchOperations.Offset" &&
+            method.Parameters is [_, { Type: INamedTypeSymbol { Name: nameof(Field<int>), ContainingAssembly.Name: "Korda.Orm.Contracts" } }])
+        {
+            bool offset = binding.OperationId == "query.offset";
+            result = ReadArguments() switch
+            {
+                [Query<object> query, Field<int> size] => offset ? query.Offset(size) : query.Limit(size),
+                [Query<object> query, Field<long> size] => offset ? query.Offset(size) : query.Limit(size),
+                _ => null
+            };
+        }
         else if (binding.OperationId == "select.where" && id == "Korda.Orm.QueryOperations.Where" &&
             method.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.QueryOperations.Where``1(Korda.Orm.Query{``0},Korda.Orm.Condition)")
         {

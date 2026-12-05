@@ -10,6 +10,14 @@ import finite_queries
 import operator_positions
 import conditionals
 import schema_members
+import scoped_collections
+import wide_nested_projections
+import nested_budgets
+import nested_captures
+import nested_phases
+import nested_scalar_controls
+import combined_captures
+import nested_shapes
 import record_navigation
 import text_patterns
 
@@ -67,6 +75,15 @@ def verify_frontend_captures(manifest):
         assert endpoints == expected and all(s["classification"] == classification for s in sites), sites
 
 
+def prepare_nested_api(app):
+    fixtures = Path(__file__).parent
+    shutil.copyfile(fixtures / "NestedApiConsumer.cs.txt", app / "NestedApiConsumer.cs")
+    queries = (fixtures / "NestedApiQueries.cs.txt").read_text()
+    (app / "NestedApiQueries.cs").write_text(queries)
+    (app / "OrdinaryNestedApi.cs").write_text(queries.replace("internal static class NestedApiQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare nested rows and collection policies.")]\ninternal static class OrdinaryNestedApi'))
+
+
 def verify(root, config, version, env, run):
     app = root / "dto-projection"
     app.mkdir()
@@ -74,6 +91,15 @@ def verify(root, config, version, env, run):
     shutil.copy2(Path(__file__).with_name("DtoProjectionConsumer.cs.txt"), app / "Program.cs")
     shutil.copy2(Path(__file__).with_name("MixedIntegerProjection.cs.txt"), app / "MixedIntegerProjection.cs")
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
+    prepare_nested_api(app)
+    scoped_collections.prepare(app)
+    wide_nested_projections.prepare(app)
+    nested_budgets.prepare(app)
+    nested_captures.prepare(app)
+    nested_phases.prepare(app)
+    nested_scalar_controls.prepare(app)
+    combined_captures.prepare(app)
+    nested_shapes.prepare(app)
     prepare_frontend_captures(app)
     prepare_ordered_dto(app)
     prepare_rebound_queries(app)
@@ -151,7 +177,7 @@ def verify_membership(app, sites, profiles):
 
 def verify_published(app, env):
     native = app / "bin/Release/net11.0/linux-x64/publish/App"
-    runtime_id, row_identity = subprocess.check_output([native], env=env, text=True).splitlines()
+    runtime_id, combined_id, row_identity, nested_ids, grouped_id = subprocess.check_output([native], env=env, text=True).splitlines()
     obj = app / "obj/Release/net11.0/linux-x64"
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
@@ -173,7 +199,29 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
+    scoped_collections.check(manifest)
+    wide_nested_projections.check(manifest)
+    nested_budgets.check(manifest)
+    nested_captures.check(manifest)
+    nested_phases.check(manifest)
+    nested_scalar_controls.check(manifest, grouped_ids=[grouped_id])
+    combined_captures.check(manifest, runtime_ids={"Captures": combined_id})
+    nested_shapes.check(manifest, dict(pair.split("=", 1) for pair in nested_ids.split()))
+    for filename, classification in (("NestedApiQueries.cs", "Compiled"), ("OrdinaryNestedApi.cs", "RuntimeExplicit")):
+        nested = [s for s in manifest["sites"] if s["source"]["logicalPath"] == filename]
+        assert len(nested) == 5 and all(s["classification"] == classification and
+            len(s["templates"]) == (1 if classification == "Compiled" else 0) for s in nested)
     verified_sources = {
+        "NestedApiQueries.cs",
+        "ScopedCollections.cs",
+        "WideNestedQueries.cs",
+        "BudgetedCollections.cs",
+        "CapturedNestedCollection.cs",
+        "SharedNestedHandle.cs",
+        "NestedPhaseQueries.cs",
+        "NestedScalarMultiplicity.cs",
+        "NestedGroupedConversion.cs",
+        "CombinedNestedCaptures.cs",
         "CompiledOperatorQueries.cs",
         "CompiledTextPatterns.cs",
         "CompiledConditionals.cs",

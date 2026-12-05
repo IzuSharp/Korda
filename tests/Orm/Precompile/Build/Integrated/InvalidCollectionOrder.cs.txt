@@ -1,0 +1,23 @@
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow]
+internal sealed record DistinctItems([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
+
+internal static class InvalidCollectionOrder
+{
+    internal static List<DistinctItems> Read(OrmSession session)
+    {
+        var parents = Table.Define(Sql.Name("vector_parent"));
+        var children = Table.Define(Sql.Name("vector_child"));
+        var parent = parents.Column("id", SqlTypes.Int32);
+        var owner = children.Column("parent", SqlTypes.Int32);
+        var id = children.Column("v", SqlTypes.Int32);
+        var seq = children.Column("seq", SqlTypes.Int32);
+        return Sql.Select(Sql.Project<DistinctItems>(
+            Nested.Collect(Sql.SelectDistinct(id).From(children).Where(owner.Eq(parent)).OrderBy(seq.Asc())).As("Items")))
+            .From(parents).ToList(session);
+    }
+}

@@ -29,7 +29,8 @@ internal sealed partial class ScalarFieldCompiler
                 var carrier = ((INamedTypeSymbol)source.Invocation.Type!).TypeArguments.Single();
                 bool ownsRowOperand = source.Binding.OperationId is "row.static-mapping" or "metadata.a01.row.field";
                 bool row = ownsRowOperand || source.Binding.OperationId == "nested.row";
-                descriptor = SqlTypeDescriptor.FromMetadata(new(row ? "nested.row" : "nested.collection"), ClrIdentityBuilder.FromSymbol(carrier, compilation),
+                bool optional = source.Binding.OperationId == "nested.optional-row";
+                descriptor = SqlTypeDescriptor.FromMetadata(new(row ? "nested.row" : optional ? "nested.optional" : "nested.collection"), ClrIdentityBuilder.FromSymbol(carrier, compilation),
                     SqlNullability.NonNull, new());
                 if (source.ConstantValue is RetainedTableBag tableBag)
                 {
@@ -41,7 +42,7 @@ internal sealed partial class ScalarFieldCompiler
                     var query = Subquery(source.Operands[0]);
                     try
                     {
-                        field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, null,
+                        field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, source.ConstantValue as NestedBudget,
                             ordered: source.Binding.OperationId == "nested.collect");
                         string? innerAlias = source.Operands.Length == 2 ? Sql.ColumnName(Field(source.Operands[1])) :
                             source.ConstantValue is MultisetAlias declared ? declared.Segment : source.ConstantValue as string;
@@ -58,7 +59,8 @@ internal sealed partial class ScalarFieldCompiler
                     var fields = ownsRowOperand ? RowFields(source.Operands.Single()) : cells.Select(Field).ToArray();
                     var projected = QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: !declared);
                     var children = QueryProjection.Items(projected);
-                    field = row ? SqlSemanticBuilder.NestedRow(children, member.Member.Nested.ElementIdentity, null) :
+                    field = optional ? SqlSemanticBuilder.OptionalRow(children, descriptor, null, null, member.Member.Nested.ElementIdentity) :
+                        row ? SqlSemanticBuilder.NestedRow(children, member.Member.Nested.ElementIdentity, null) :
                         SqlSemanticBuilder.CollectionAggregate(children, member.Member.Nested.ElementIdentity,
                             null, descriptor, source.Binding.OperationId == "nested.multiset-agg-distinct");
                     if (replacement is not null)

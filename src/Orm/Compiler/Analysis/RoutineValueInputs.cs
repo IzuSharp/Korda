@@ -58,7 +58,8 @@ internal static class RoutineValueInputs
     }
 
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
-        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null)
+        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null,
+        ScopedNestedQuery? nested = null)
     {
         problem = new(root, "ORMPC004", "The routine requires independently reached, ordered SQL value captures and a closed declaration.");
         var planner = new ScalarExpressionPlanner(model, site, matcher, token) { RetainsCaptureTypeAtSource = true };
@@ -66,7 +67,7 @@ internal static class RoutineValueInputs
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes)
         {
-            ReadProjectedColumns = mapping is not null || multiset is not null,
+            ReadProjectedColumns = mapping is not null || multiset is not null || nested is not null,
             RoutineRelationScope = ids
         };
         var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();
@@ -126,8 +127,9 @@ internal static class RoutineValueInputs
                     descriptor, call), comparison);
                 slots.Add(new(slots.Count, raw, descriptor, inputType));
             }
-            IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as Query<object> : multiset.Read(reader, matcher, recipes);
-            if (body?.StatementNode is not QueryNode query || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
+            IStatementPart? body = nested?.Read(reader, matcher, recipes) ?? multiset?.Read(reader, matcher, recipes)
+                ?? (reader.Read(root, root.Type!) as IStatementPart);
+            if (body?.StatementNode is not QueryNode query || !reader.ReadAllRoutineValues || multiset is null && nested is null && mapping is null && !reader.IncludesStructuralQuery)
             {
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
@@ -152,8 +154,8 @@ internal static class RoutineValueInputs
                     RelationsBeforeRoutineValue = reader.RelationsBeforeRoutineValue,
                     ReceiverOperations = reader.ReceiverOperations.ToImmutable(),
                     SurroundingTables = [.. reader.TableReads],
-                    DtoResultType = multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,
-                    NestedMapping = multiset?.Mapping
+                    DtoResultType = nested?.Mapping.ResultTypeName ?? multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,
+                    NestedMapping = nested?.Mapping ?? multiset?.Mapping
                 };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }

@@ -35,12 +35,13 @@ internal sealed partial class StructuralSqlOperand
             return true;
         }
         var binding = matcher.Match(method).Binding;
-        if (binding is { OperationId: "set.unionall", ReplayRecipeId: "Korda.Orm.QueryOperations.UnionAll" })
+        if (binding is { OperationId: "set.unionall", ReplayRecipeId: "Korda.Orm.QueryOperations.UnionAll" }
+            or { OperationId: "set.union", ReplayRecipeId: "Korda.Orm.QueryOperations.Union" })
         {
             var terms = new Query<object>?[2];
             foreach (var arg in call.Arguments) terms[arg.Parameter!.Ordinal] = Read(arg.Value, arg.Parameter.Type) as Query<object>;
             if (terms is not [Query<object> anchor, Query<object> term]) return false;
-            result = anchor.UnionAll(term);
+            result = binding.OperationId == "set.unionall" ? anchor.UnionAll(term) : anchor.Union(term);
         }
         else if (binding is { OperationId: "cte.recursive-definition", ReplayRecipeId: "Korda.Orm.Sql.RecursiveCte" })
         {

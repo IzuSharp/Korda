@@ -30,13 +30,14 @@ internal static partial class ExplicitScalarEmitter
             plan.ExplicitInputs.Length != (binding.ParameterGroup?.Parameters.Length ?? 1) ||
             plan.BindingBoundaries is not [{ OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
             boundary.Kind != (combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
-            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Raw is null ? 0 : 1) ||
+            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Captures.Length ?? 0) ||
             plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
 
-        string row = !command && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
-            ? binding.ValueType.SourceKeyword(resultCarrier) : binding.ValueType.Keyword;
+        string row = binding.NestedMapping?.ResultTypeName ??
+            (!command && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
+                ? binding.ValueType!.SourceKeyword(resultCarrier) : binding.ValueType!.Keyword);
         string templateType = command ? Orm + "RenderedMutationTemplate" : $"{Orm}RenderedTemplate<{row}>";
         string planType = command ? Exec + "CompiledCommand<Args>" : $"{Exec}CompiledQuery<Args,{row}>";
         string boundType = command ? Orm + "BoundMutation" : $"{Orm}BoundCommand<{row}>";
@@ -75,6 +76,16 @@ internal static partial class ExplicitScalarEmitter
                     .Append((raw.Argument.Value.Syntax.SpanStart, Text: RuntimeValuePlanner.SourceExpression(raw.Argument).ToString()));
                 handles = string.Join(", ", args.OrderBy(a => a.SpanStart).Select(a => a.Text));
             }
+            else if (!captured.ValueCalls.IsEmpty)
+            {
+                var args = binding.Handles.Concat(captured.Declarations).Select(read => (read.Syntax.SpanStart, Text: read.Syntax.ToString()));
+                var values = captured.ValueCalls.Select((value, i) =>
+                {
+                    var original = (InvocationExpressionSyntax)value.Call.Syntax;
+                    return (original.SpanStart, Text: owner + ".Capture" + i + original.ArgumentList);
+                });
+                handles = string.Join(", ", args.Concat(values).OrderBy(a => a.SpanStart).Select(a => a.Text));
+            }
             else if (!captured.Declarations.IsEmpty)
                 handles = string.Join(", ", binding.Handles.Concat(captured.Declarations).OrderBy(r => r.Syntax.SpanStart).Select(r => r.Syntax.ToString()));
             handles += ", " + WindowReplay(compilation, query, binding, captured);
@@ -110,8 +121,11 @@ internal static partial class ExplicitScalarEmitter
                 profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
-            string construction = command ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, binding.ValueType.Keyword,
-                binding.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
+            string profileField = "Profile" + i;
+            string construction = command ? StaticTemplateEmitter.Command(template, profileField) :
+                binding.NestedMapping is { } nested ? StaticTemplateEmitter.Nested(template, profileField, row, nested) :
+                StaticTemplateEmitter.Flat(template, profileField, row, binding.ValueType!.Keyword,
+                    binding.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = {ParameterFactoryEmitter.IdentityGuard(i, template, layout)}new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
@@ -125,7 +139,7 @@ internal static partial class ExplicitScalarEmitter
             profiles.AppendLine("        }");
             if (binding.ParameterGroup is not null)
             {
-                fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length + plan.Captures.Length));
+                fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length + plan.Captures.Length, !binding.ParameterGroup.ValueCalls.IsEmpty));
                 bind.AppendLine($"            case {i}: return new(Plan{i}, BindWindow{i}(handle, values), null);");
             }
             else bind.AppendLine($"            case {i}: Validate{i}(in args); return new(Plan{i}, args, null);");

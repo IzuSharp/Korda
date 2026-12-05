@@ -12,7 +12,7 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static class DtoProjectionProof
 {
     internal static DtoProjection? Prove(IInvocationOperation select, ITypeSymbol row, SemanticModel model,
-        KnownMethodMatcher matcher, out string reason)
+        KnownMethodMatcher matcher, out string reason, bool scopedCollections = false)
     {
         if (ProveFlat(select, row, model, matcher, out reason) is { } flat) return flat;
         reason = "ORMPC012";
@@ -64,9 +64,9 @@ internal static class DtoProjectionProof
             if (member.Nested is { } nested)
             {
                 bool collection = nested.Kind == "Collection";
-                var element = collection && carrier is INamedTypeSymbol { Name: "ImmutableArray", TypeArguments: [var itemType] }
+                var element = carrier is INamedTypeSymbol { Name: "ImmutableArray" or "NestedRow", TypeArguments: [var itemType] } && nested.Kind != "RequiredRow"
                     ? itemType : carrier;
-                if (nested.Kind is not ("Collection" or "RequiredRow") || nested.ElementIdentity != PortableTypeIdentity.FromSymbol(element))
+                if (nested.ElementIdentity != PortableTypeIdentity.FromSymbol(element))
                     return null;
                 if (NameInspectionLiteral.TableCollection(field.TargetMethod))
                 {
@@ -79,7 +79,7 @@ internal static class DtoProjectionProof
                 }
                 else if (NestedQueryProof.Collection(field.TargetMethod))
                 {
-                    if (!NestedQueryProof.Source(field, nested, matcher, out reason)) return null;
+                    if (!NestedQueryProof.Source(field, nested, matcher, out reason, scopedCollections)) return null;
                 }
                 else if (RowMappingProof.Matches(field.TargetMethod) || RowMappingProof.Positional(field.TargetMethod) || RowMappingProof.RuntimeDegree(field.TargetMethod))
                 {
@@ -120,38 +120,56 @@ internal static class DtoProjectionProof
         KnownMethodMatcher matcher, out string reason)
     {
         reason = "ORMPC012";
-        if (!DeclaredNested(field.TargetMethod) || (nested.Kind == "RequiredRow") != (field.TargetMethod.Name == nameof(Sql.RowAsField)) ||
+        var kind = matcher.Match(field.TargetMethod).Binding?.OperationId switch
+        {
+            "nested.row" => "RequiredRow",
+            "nested.optional-row" => "OptionalRow",
+            _ => "Collection"
+        };
+        if (!DeclaredNested(field.TargetMethod) || nested.Kind != kind ||
             field.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation project ||
             matcher.Match(project.TargetMethod).Binding?.OperationId != "select.projection-shape" ||
             project.Arguments is not [var input] || nested.Row is not { } row)
             return null;
-        foreach (var argument in field.Arguments.Where(a => a.Parameter?.Ordinal is 1 or 2))
+        foreach (var argument in field.Arguments.Where(a => a.Parameter?.Name is "mappingId" or "budget"))
             if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
             { reason = "ORMPC004"; return null; }
-        if (FixedRowComparison.SequenceElements(input.Value) is not { } fields) { reason = "ORMPC004"; return null; }
-        if (fields.Length != row.Members.Length) { reason = "ORMPC014"; return null; }
+        return ProjectMembers(input, nested, row, matcher, out reason) ? project : null;
+    }
+
+    internal static bool ProjectMembers(IArgumentOperation input, NestedMemberPlan nested,
+        RowPlan row, KnownMethodMatcher matcher, out string reason)
+    {
+        reason = "ORMPC012";
+        if (FixedRowComparison.SequenceElements(input.Value) is not { } fields) { reason = "ORMPC004"; return false; }
+        if (fields.Length != row.Members.Length) { reason = "ORMPC014"; return false; }
         var aliases = new HashSet<string>(StringComparer.Ordinal);
         for (int i = 0; i < fields.Length; i++)
         {
             if (FixedRowComparison.UnwrapField(fields[i]) is not IInvocationOperation value ||
-                value.Type is not INamedTypeSymbol { Name: "Field", TypeArguments: [var type] }) return null;
+                value.Type is not INamedTypeSymbol { Name: "Field", TypeArguments: [var type] }) return false;
             var member = row.Members[i];
             if (!nested.Positional)
             {
                 if (matcher.Match(value.TargetMethod).Binding?.OperationId != "metadata.a01.field.as" ||
                     value.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string alias })
-                    { reason = "ORMPC004"; return null; }
+                    { reason = "ORMPC004"; return false; }
                 var named = row.Members.SingleOrDefault(m => m.Alias == alias);
-                if (named is null || !aliases.Add(alias)) { reason = "ORMPC014"; return null; }
+                if (named is null || !aliases.Add(alias)) { reason = "ORMPC014"; return false; }
                 member = named;
             }
             if (member.Nested is not null || member.ConversionId is not null || member.ClrIdentity != PortableTypeIdentity.FromSymbol(type))
-                { reason = "ORMPC014"; return null; }
+                { reason = "ORMPC014"; return false; }
         }
-        return project;
+        return true;
     }
 
-    internal static bool DeclaredNested(IMethodSymbol method) => method.ContainingType.Name == nameof(Sql) &&
+    internal static bool DeclaredNested(IMethodSymbol method) => method is
+        { ContainingAssembly.Name: "Korda.Orm.Nested", ContainingType.Name: nameof(Nested), Name: nameof(Nested.Row) or nameof(Nested.NullOnAllNull),
+            Parameters: [{ Type: INamedTypeSymbol { Name: "Projection", Arity: 1 } }] } ||
+        method is { ContainingAssembly.Name: "Korda.Orm.Nested", ContainingType.Name: nameof(Nested), Name: nameof(Nested.Optional),
+            Parameters: [{ Type: INamedTypeSymbol { Name: "Projection", Arity: 1 } }, { Type: INamedTypeSymbol { Name: "Field", Arity: 1 } }] } ||
+        method.ContainingType.Name == nameof(Sql) &&
         method.Name is nameof(Sql.RowAsField) or nameof(Sql.MultisetAgg) or nameof(Sql.MultisetAggDistinct) &&
         method.Parameters is [{ Type: INamedTypeSymbol { Name: "Projection", Arity: 1 } }, { Name: "mappingId" }, { Name: "budget" }];
 

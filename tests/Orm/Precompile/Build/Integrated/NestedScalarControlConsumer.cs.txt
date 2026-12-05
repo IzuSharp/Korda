@@ -1,0 +1,67 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Check provider error codes and connection reuse after a rejected nested source.")]
+internal static class NestedScalarControlConsumer
+{
+    internal static string GroupedIdentity(SqlProfile profile)
+    {
+        var rendered = SqlRenderer.Render(RuntimeGroupedConversion.Query(), profile);
+        var cell = rendered.Result.Members.Single().Nested!.JsonMembers.Single();
+        if (cell.ConversionId != "aggregate.int-sum.decimal")
+            throw new InvalidDataException("The grouped collection lost its integer SUM conversion.");
+        return rendered.Id.Value;
+    }
+
+    internal static void Verify(OrmSession session, DbConnection db, DatabaseFamily family)
+    {
+        using var cmd = db.CreateCommand();
+        void Write(string sql) { cmd.CommandText = sql; cmd.ExecuteNonQuery(); }
+        Write("CREATE TEMPORARY TABLE nested_scalar_inputs(v BIGINT NOT NULL)");
+        Write("CREATE TEMPORARY TABLE nested_sum_inputs(v INTEGER NOT NULL)");
+        Write("INSERT INTO nested_sum_inputs VALUES (1),(3),(1)");
+        foreach (bool ordinary in new[] { false, true })
+        {
+            var totals = ordinary ? OrdinaryGroupedConversion.Read(session) : NestedGroupedConversion.Read(session);
+            if (!totals.Values.SequenceEqual(new decimal?[] { 2m }))
+                throw new InvalidDataException("The grouped integer SUM changed at the nested decoder.");
+            ScalarCollection Read() => ordinary ? OrdinaryScalarMultiplicity.Read(session) : NestedScalarMultiplicity.Read(session);
+            Write("DELETE FROM nested_scalar_inputs");
+            ScalarCollection ReadBounded() => ordinary ? OrdinaryScalarMultiplicity.ReadBounded(session) : NestedScalarMultiplicity.ReadBounded(session);
+            if (!ReadBounded().Values.SequenceEqual(new long?[] { null }))
+                throw new InvalidDataException("A bounded zero-row scalar child lost NULL in its generated collection reader.");
+            Write("INSERT INTO nested_scalar_inputs VALUES (0)");
+            if (!ReadBounded().Values.SequenceEqual(new long?[] { 0 }))
+                throw new InvalidDataException("A bounded scalar child confused numeric zero with NULL.");
+            Write("DELETE FROM nested_scalar_inputs");
+            if (family == DatabaseFamily.Sqlite)
+            {
+                try { Read(); throw new InvalidDataException("An unbounded scalar child reached SQLite."); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-006" && e.Operation == "Scalar") { }
+            }
+            else if (family == DatabaseFamily.MariaDb)
+            {
+                try { Read(); throw new InvalidDataException("The byte guard duplicated a potentially failing scalar."); }
+                catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "MultisetAgg") { }
+            }
+            else
+            {
+                var empty = Read().Values;
+                if (!empty.SequenceEqual(new long?[] { null })) throw new InvalidDataException("A zero-row scalar child returned [" + string.Join(",", empty.Select(v => v?.ToString() ?? "NULL")) + "].");
+                Write("INSERT INTO nested_scalar_inputs VALUES (7)");
+                if (!Read().Values.SequenceEqual(new long?[] { 7 })) throw new InvalidDataException("A one-row scalar child changed value.");
+                Write("INSERT INTO nested_scalar_inputs VALUES (8)");
+                try { Read(); throw new InvalidDataException("A multi-row scalar child returned a value."); }
+                catch (DbException e) when (e.SqlState == "21000") { }
+            }
+        }
+        try { OrdinaryNestedVolatile.Read(session); throw new InvalidDataException("A volatile collection cell reached the connection."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-NESTED-004" && e.Operation == "collection.stability") { }
+        cmd.CommandText = "SELECT COUNT(*) FROM nested_scalar_inputs";
+        int expectedRows = family is DatabaseFamily.MariaDb or DatabaseFamily.Sqlite ? 0 : 2;
+        if (Convert.ToInt32(cmd.ExecuteScalar()) != expectedRows) throw new InvalidDataException("Unexpected rows after scalar evaluation.");
+        Write("DROP TABLE nested_scalar_inputs");
+        Write("DROP TABLE nested_sum_inputs");
+    }
+}
