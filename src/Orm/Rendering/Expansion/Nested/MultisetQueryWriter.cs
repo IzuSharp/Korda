@@ -24,6 +24,9 @@ internal static class MultisetQueryWriter
                 Qualify: null, Windows.IsEmpty: true, Limit: null, Offset: null, LockClause: null, Seek: null } simple &&
                 !items.Any(x => QueryExpressions.ContainsAggregate(x.Expression) || QueryExpressions.ContainsWindow(x.Expression)))
         {
+            // Emulating QUALIFY or DISTINCT ON can already have moved a correlated filter into a derived table.
+            if (writer.Profile.Family == DatabaseFamily.MariaDb && HasOuterRelation(query, insideDerivedOnly: true))
+                throw Error("KORM-DIALECT-001", "collection.correlated-derived", "This profile cannot correlate the complete derived collection source.");
             agg = Aggregate(items.Select(i => i.Expression).ToImmutableArray(), node.Order);
             outer = simple with { OrderBy = [] };
         }
@@ -101,16 +104,16 @@ internal static class MultisetQueryWriter
         throw new KordaOrmException("KORM-NESTED-004", "collection.stability", "The collection cell or sort expression has unknown or volatile evaluation.");
     }
 
-    internal static bool HasOuterRelation(SqlNode source)
+    internal static bool HasOuterRelation(SqlNode source, bool insideDerivedOnly = false)
     {
         var declared = new HashSet<RelationId>(); var referenced = new HashSet<RelationId>();
-        void Walk(SqlNode node)
+        void Walk(SqlNode node, bool insideDerived)
         {
             if (node is SelectNode s) declared.UnionWith(ExpansionSelect.Locals(s));
-            if (node is ColumnNode c) referenced.Add(c.Relation);
-            foreach (var child in QueryExpressions.Children(node)) Walk(child);
+            if (node is ColumnNode c && (!insideDerivedOnly || insideDerived)) referenced.Add(c.Relation);
+            foreach (var child in QueryExpressions.Children(node)) Walk(child, insideDerived || node is DerivedTableNode);
         }
-        Walk(source);
+        Walk(source, false);
         return !referenced.IsSubsetOf(declared);
     }
 

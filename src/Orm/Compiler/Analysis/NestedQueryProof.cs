@@ -51,7 +51,7 @@ internal static class NestedQueryProof
         {
             if (OriginalQuery(query, matcher) is { } recovered) { query = recovered; continue; }
             string? operation = matcher.Match(query.TargetMethod).Binding?.OperationId;
-            if (scoped && operation is "select.from" or "grouping.apply" or "select.having" &&
+            if (scoped && operation is "select.from" or "grouping.apply" or "select.having" or "query.qualify" or "query.distinct-on" or "cte.append" &&
                 query.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation receiver)
             {
                 query = receiver;

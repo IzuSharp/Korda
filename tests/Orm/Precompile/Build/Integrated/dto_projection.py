@@ -14,6 +14,7 @@ import scoped_collections
 import wide_nested_projections
 import nested_budgets
 import nested_captures
+import nested_phases
 import record_navigation
 import text_patterns
 
@@ -92,6 +93,7 @@ def verify(root, config, version, env, run):
     wide_nested_projections.prepare(app)
     nested_budgets.prepare(app)
     nested_captures.prepare(app)
+    nested_phases.prepare(app)
     prepare_frontend_captures(app)
     prepare_ordered_dto(app)
     prepare_rebound_queries(app)
@@ -195,6 +197,7 @@ def verify_published(app, env):
     wide_nested_projections.check(manifest)
     nested_budgets.check(manifest)
     nested_captures.check(manifest)
+    nested_phases.check(manifest)
     for filename, classification in (("NestedApiQueries.cs", "Compiled"), ("OrdinaryNestedApi.cs", "RuntimeExplicit")):
         nested = [s for s in manifest["sites"] if s["source"]["logicalPath"] == filename]
         assert len(nested) == 5 and all(s["classification"] == classification and
@@ -206,6 +209,7 @@ def verify_published(app, env):
         "BudgetedCollections.cs",
         "CapturedNestedCollection.cs",
         "SharedNestedHandle.cs",
+        "NestedPhaseQueries.cs",
         "CompiledOperatorQueries.cs",
         "CompiledTextPatterns.cs",
         "CompiledConditionals.cs",

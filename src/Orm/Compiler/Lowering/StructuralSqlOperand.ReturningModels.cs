@@ -63,6 +63,7 @@ internal sealed partial class StructuralSqlOperand
         {
             (nameof(DmlOperations.Returning), InsertBuilder insert, [Projection<object> p]) => insert.Returning(p),
             (nameof(DmlOperations.Returning), null, [MergeBuilder merge, Projection<object> p]) => merge.Returning(p),
+            (nameof(DmlOperations.Returning), null, [Mutation m, Projection<object> p]) => m.Returning(p),
             (nameof(DmlOperations.Returning), null, [Mutation m, ITableIdentity identity]) =>
                 StructuralFieldDispatch.Visit(identity.Field, new ReturningIdentity(m, identity), call),
             (nameof(DmlOperations.Returning), null, [Mutation m]) => Erase(m.Returning()),
