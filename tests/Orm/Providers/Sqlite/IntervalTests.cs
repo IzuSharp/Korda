@@ -30,6 +30,17 @@ internal static partial class Program
         Check(template.Bind(ParameterValues.Empty.With(seconds, (long?)2).With(selector, "$.missing")).Single(session) == TimeSpan.FromSeconds(13));
         Check(template.Bind(ParameterValues.Empty.With(seconds, (long?)2).With(selector, "$")).Single(session) is null);
 
+        var selectedArray = Sql.Case().When(Sql.Value(seconds).IsNull(), Sql.JsonArray()).Else(Sql.JsonArray(Sql.Value(seconds)));
+        var arrays = Sql.JsonArray(selectedArray, Sql.JsonArray());
+        var wrapped = Sql.JsonQuery(arrays, Sql.Literal("$[*]")).WithUnconditionalWrapper().Returning(SqlTypes.NullableDayToSecond);
+        var wrappedTemplate = SqlRenderer.Render(Sql.Select(wrapped.DefaultOnError(
+            Sql.Literal((TimeSpan?)TimeSpan.FromSeconds(-3), SqlTypes.NullableDayToSecond))), services.Profile);
+        Check(wrappedTemplate.Bind(ParameterValues.Empty.With(seconds, (long?)4)).Single(session) == TimeSpan.FromSeconds(4));
+        Check(wrappedTemplate.Bind(ParameterValues.Empty.With(seconds, (long?)null)).Single(session) == TimeSpan.FromSeconds(-3));
+        Check(SqlRenderer.Render(Sql.Select(Sql.JsonQuery(arrays, Sql.Literal("$[*]")).WithoutWrapper()
+            .Returning(SqlTypes.NullableDayToSecond).NullOnError()), services.Profile)
+            .Bind(ParameterValues.Empty.With(seconds, (long?)4)).Single(session) is null);
+
         var json = Sql.Literal(Sql.Json("""{"elapsed":"-1 day +02:03:04.555555"}"""));
         var intervalType = SqlTypes.Define(SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 3) },
             SqlTypes.NullableDayToSecond);

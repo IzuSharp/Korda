@@ -45,37 +45,70 @@ def expected(value, mode):
     return value * 1_000_000
 
 
+def array_inputs(kind, mode):
+    for a, b, pick in SAMPLES:
+        document = [[a] if a is not None and pick == 1 else [], [], [b]]
+        selectors = {"root": ("$",), "all": ("$[*]",), "range": ("$[0 to 2]",), "strict": ("strict $[3]",)}
+        for path in selectors.get(kind, ("$", "$[0]", "$[1]", "$[2][0]", "$[3]")):
+            if path == "strict $[3]":
+                want = ERROR
+            elif path == "$[3]":
+                want = EMPTY
+            else:
+                items = {"$": [document], "$[*]": document, "$[0 to 2]": document, "$[0]": [document[0]],
+                         "$[1]": [[]], "$[2][0]": [b]}[path]
+                leaves = list(flatten(items))
+                want = (expected(leaves[0], mode) if len(leaves) == 1 and (len(items) == 1 or mode != "query")
+                        else ERROR)
+            yield document, path, a, b, pick, want
+
+
+def flatten(items):
+    for item in items:
+        if isinstance(item, list):
+            yield from flatten(item)
+        else:
+            yield item
+
+
 def verify(directory, run=None):
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE interval_source(pick INTEGER,path TEXT,e INTEGER,r INTEGER)")
         calls = []
         for role in ("pick", "empty", "error"):
             db.create_function("interval_" + role, 1, lambda value, role=role: calls.append(role) or value)
+
+        def check(prefix, mode, rows, results):
+            sql = (directory / (prefix + ".sql")).read_text()
+            slots = (directory / (prefix + ".slots")).read_text().split(",")
+            if run:
+                assert reference(run, rows, mode) == results, prefix
+            for (_, path, a, b, pick, _), want in zip(rows, results, strict=True):
+                db.execute("DELETE FROM interval_source")
+                db.execute("INSERT INTO interval_source VALUES (?,?,?,?)", (pick, path, EMPTY, ERROR))
+                args = tuple({"a": a, "b": b, "path": path}[name] for name in slots)
+                calls.clear()
+                statements = []
+                db.set_trace_callback(statements.append)
+                value, = db.execute(sql, args).fetchone()
+                db.set_trace_callback(None)
+                expected_calls = ["pick"] + (["empty"] if want == EMPTY else ["error"] if want == ERROR else [])
+                assert value == want and type(value) is type(want), (prefix, path, value, want)
+                assert calls == expected_calls, (prefix, path, calls, expected_calls)
+                # Trace expansion uses SQLite's exact bindings and excludes placeholders in quoted SQL text.
+                db.execute("CREATE TEMP VIEW selected_interval AS " + statements[0])
+                calls.clear()
+                assert db.execute("SELECT n FROM selected_interval WHERE 0").fetchall() == [] and not calls
+                assert db.execute("SELECT n FROM selected_interval").fetchone() == (want,) and calls == expected_calls
+                db.execute("DROP VIEW selected_interval")
+
         for kind in ("object", "array", "bound", "column"):
             rows = list(inputs(kind))
             modes = ("value",) if kind in ("bound", "column") else ("value", "query", "wrapped", "conditional")
             for mode in modes:
-                prefix = f"sqlite-constructed-interval-{kind}-{mode}"
-                sql = (directory / (prefix + ".sql")).read_text()
-                slots = (directory / (prefix + ".slots")).read_text().split(",")
                 results = [expected(row[-1], mode) for row in rows]
-                if run:
-                    assert reference(run, rows, mode) == results, (kind, mode)
-                for (_, path, a, b, pick, _), want in zip(rows, results, strict=True):
-                    db.execute("DELETE FROM interval_source")
-                    db.execute("INSERT INTO interval_source VALUES (?,?,?,?)", (pick, path, EMPTY, ERROR))
-                    args = tuple({"a": a, "b": b, "path": path}[name] for name in slots)
-                    calls.clear()
-                    statements = []
-                    db.set_trace_callback(statements.append)
-                    value, = db.execute(sql, args).fetchone()
-                    db.set_trace_callback(None)
-                    expected_calls = ["pick"] + (["empty"] if want == EMPTY else ["error"] if want == ERROR else [])
-                    assert value == want and type(value) is type(want), (kind, mode, path, value, want)
-                    assert calls == expected_calls, (kind, mode, path, calls, expected_calls)
-                    # Trace expansion uses SQLite's exact bindings and excludes placeholders in quoted SQL text.
-                    db.execute("CREATE TEMP VIEW selected_interval AS " + statements[0])
-                    calls.clear()
-                    assert db.execute("SELECT n FROM selected_interval WHERE 0").fetchall() == [] and not calls
-                    assert db.execute("SELECT n FROM selected_interval").fetchone() == (want,) and calls == expected_calls
-                    db.execute("DROP VIEW selected_interval")
+                check(f"sqlite-constructed-interval-{kind}-{mode}", mode, rows, results)
+        for kind in ("root", "all", "range", "strict", "bound", "column"):
+            for mode in ("query", "wrapped", "conditional"):
+                rows = list(array_inputs(kind, mode))
+                check(f"sqlite-interval-array-{kind}-{mode}", mode, rows, [row[-1] for row in rows])

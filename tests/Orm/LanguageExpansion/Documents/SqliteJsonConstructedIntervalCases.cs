@@ -31,23 +31,24 @@ internal static class SqliteJsonConstructedIntervalCases
             foreach (var (mode, field) in new[] { ("value", Sql.JsonValue(doc, path).Returning(target)),
                 ("query", query), ("wrapped", query.WithUnconditionalWrapper()), ("conditional", query.WithConditionalWrapper()) })
             {
-                var result = field.DefaultOnEmpty(empty).DefaultOnError(error);
-                var slots = new List<string>();
-                var writer = new TestWriter(profile, p => slots.Add(p.Slot == left.Id ? "a" :
-                    p.Slot == right.Id ? "b" : p.Slot == selector.Id ? "path" : throw new InvalidOperationException("Unexpected interval slot.")));
-                if (dynamicPath && mode != "value")
-                {
-                    // A selectable whole object need not be a single integer interval.
-                    try { writer.Render(result.Node); }
-                    catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.returning") { continue; }
-                    throw new InvalidOperationException("An unchecked serialized container was admitted.");
-                }
-                string sql = "SELECT " + writer.Render(result.Node) + " AS n FROM interval_source";
-                var prefix = Path.Combine(directory, $"sqlite-constructed-interval-{kind}-{mode}");
-                File.WriteAllText(prefix + ".sql", sql);
-                File.WriteAllText(prefix + ".slots", string.Join(",", slots));
+                // A selectable whole object need not be a single integer interval.
+                if (dynamicPath && mode != "value") Reject(field);
+                else Write($"sqlite-constructed-interval-{kind}-{mode}", field);
             }
         }
+        var optionalLeft = Sql.Case().When(a.IsNull(), Sql.JsonArray()).Else(Sql.JsonArray(a).NullOnNull());
+        var selectedArray = Sql.Case(Watch("interval_pick", flag)).When(Sql.One(), optionalLeft).Else(Sql.JsonArray());
+        var nestedArrays = Sql.JsonArray(selectedArray, Sql.JsonArray(), Sql.JsonArray(b).NullOnNull());
+        foreach (var (kind, path) in new[] { ("root", Sql.Literal("$")), ("all", Sql.Literal("$[*]")),
+            ("range", Sql.Literal("$[0 to 2]")), ("strict", Sql.Literal("strict $[3]")),
+            ("bound", Sql.Value(selector)), ("column", row) })
+        {
+            var query = Sql.JsonQuery(nestedArrays, path).Returning(target);
+            foreach (var (mode, field) in new[] { ("query", query), ("wrapped", query.WithUnconditionalWrapper()),
+                ("conditional", query.WithConditionalWrapper()) })
+                Write($"sqlite-interval-array-{kind}-{mode}", field);
+        }
+
         var converted = new Field<long?>(SqlTypes.NullableInt64, ((ParameterNode)a.Node) with
             { ConversionId = "fixture.custom-wire" }, ParameterValues.Empty);
         foreach (var unsafeField in new[] {
@@ -55,10 +56,24 @@ internal static class SqliteJsonConstructedIntervalCases
             Sql.JsonValue(Sql.JsonArray(table.Column("untrusted", SqlTypes.NullableInt64)), Sql.Literal("$[0]")),
             Sql.JsonValue(fixedObject, Sql.Value(selector)), Sql.JsonQuery(fixedObject, Sql.Literal("$"))
         })
+            Reject(unsafeField.Returning(target));
+
+        void Reject(Field<TimeSpan?> field)
         {
-            try { new TestWriter(profile).Render(unsafeField.Returning(target).Node); }
-            catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.returning") { continue; }
-            throw new InvalidOperationException("The selected SQL value did not prove integer storage.");
+            try { new TestWriter(profile).Render(field.DefaultOnEmpty(empty).DefaultOnError(error).Node); }
+            catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.returning") { return; }
+            throw new InvalidOperationException("The selected SQL value did not prove an elapsed conversion.");
+        }
+
+        void Write(string name, Field<TimeSpan?> field)
+        {
+            var slots = new List<string>();
+            var writer = new TestWriter(profile, p => slots.Add(p.Slot == left.Id ? "a" :
+                p.Slot == right.Id ? "b" : p.Slot == selector.Id ? "path" : throw new InvalidOperationException("Unexpected interval slot.")));
+            var result = field.DefaultOnEmpty(empty).DefaultOnError(error);
+            var prefix = Path.Combine(directory, name);
+            File.WriteAllText(prefix + ".sql", "SELECT " + writer.Render(result.Node) + " AS n FROM interval_source");
+            File.WriteAllText(prefix + ".slots", string.Join(",", slots));
         }
 
         Field<T> Watch<T>(string name, Field<T> value) => Sql.Function(new SqlFunctionSignature<T>(

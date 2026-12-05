@@ -45,6 +45,25 @@ internal static class SqliteJsonIntegerWriter
             return item is not null && SqliteJsonFixedInput.EveryBranch(item, Integer);
         });
 
+    internal static bool IntegerArraySequence(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath) =>
+        (dynamicPath || steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r' || SqliteJsonFilter.IsFilter(step))) &&
+        SqliteJsonFixedInput.EveryBranch(document, IntegerArrays);
+
+    private static bool IntegerArrays(SqlNode value) =>
+        value is JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array
+            ? array.Arguments.All(item => SqliteJsonFixedInput.EveryBranch(item, IntegerArrays))
+            : Integer(value);
+
+    // The interval reader skips array punctuation. A single integer is a seconds
+    // field, repeated integers specify that field twice, and JSON null is invalid.
+    internal static void WriteIntervalArray(string item, ISqlWriter writer)
+    {
+        writer.Write("CASE WHEN " + item + " IS NULL THEN NULL ELSE (SELECT CASE WHEN count(atom)=1 AND " +
+            "count(*) FILTER (WHERE type NOT IN ('integer','array'))=0 AND " +
+            "max(atom) BETWEEN -9223372036854 AND 9223372036854 THEN CAST(max(atom)*1000000 AS TEXT) " +
+            "ELSE 1 END FROM json_tree(" + item + ")) END");
+    }
+
     private static bool Integer(SqlNode value) => value is LiteralNode or ParameterNode { ConversionId: null } &&
         SqlSemanticBuilder.RelationalFieldType(value) is { } type && Bounds(type).HasValue;
 
