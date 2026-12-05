@@ -56,6 +56,32 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result["actions"], {"fixtures": ["fixture.abi-bootstrap"]})
         self.assertEqual(result["resources"], {"fixtures": ["native"]})
 
+    def test_native_test_sources_select_pinned_format_and_ctest(self):
+        paths = ["native/cpp/tests/command_completion_tests.cpp", "native/cpp/tests/transaction_tests.cpp"]
+        plan = self.plan(*paths)
+        self.assertEqual(
+            self.actions(plan), {"database.native", "database.native-tests", "database.native-test-format"}
+        )
+        self.assertEqual(plan["resources"], {"linux": ["native", "pg-server", "pg-tools"]})
+        self.assertEqual(plan["packages"], [])
+        self.assertEqual(plan["module_packages"], [])
+        self.assertNotIn("database.native-test-format", self.actions(self.plan("native/cpp/tests/CMakeLists.txt")))
+        orm = self.plan("src/Orm/Language/Dml/DmlProfiles.cs")
+        self.assertNotIn("database.native-test-format", self.actions(orm))
+
+    def test_native_format_filters_removed_sources_and_other_owners(self):
+        with patch.object(sys, "path", [str(Path(__file__).resolve().parents[2] / "eng"), *sys.path]):
+            from check_native import format_sources
+
+        path = "native/cpp/tests/transaction_tests.cpp"
+        removed = "native/cpp/tests/no-longer-tracked.cpp"
+        other = "native/cpp/tests/interop_tests.cpp"
+        reasons = {"native-checks": [path, removed], "interop-native-tests": [other]}
+        self.assertEqual(format_sources({"deep": False, "reasons": reasons}), [path])
+        self.assertEqual(format_sources({"deep": False, "reasons": {"native-checks": [removed]}}), [])
+        self.assertIn(other, format_sources({"deep": True, "reasons": {}}))
+        self.assertIn(path, format_sources({"deep": False, "reasons": {"ci": ["eng/ci/modules/database.json"]}}))
+
     def test_memory_suite_and_native_interop_are_database_free(self):
         result = self.plan("tests/Interop.Memory/verify.py", "native/cpp/tests/interop_tests.cpp")
         self.assertEqual(self.actions(result), {"interop.native", "interop.memory"})
