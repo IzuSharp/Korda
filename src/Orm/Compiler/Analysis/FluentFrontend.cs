@@ -237,6 +237,9 @@ internal static class FluentFrontend
             }
         }
         bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var capturedCalls);
+        if (structuralQuery && projection!.ResultRuleId == "projection.dto" &&
+            ScopedNestedQuery.Projection(select, scalarTerminal.RowType, model, matcher, out _) is { } structuralNested)
+            return LowerNested(structuralNested);
         if (capturedCalls.Length != 0)
         {
             if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
@@ -469,7 +472,7 @@ internal static class FluentFrontend
             {
                 return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
             }
-            catch (KordaOrmException invalid) when (invalid is { Code: "KORM-NESTED-004", Operation: "collection.order-not-projectable" })
+            catch (KordaOrmException invalid) when (invalid is { Code: "KORM-NESTED-004", Operation: "collection.order-not-projectable" or "collection.stability" })
             {
                 return Reject(site, source ?? terminal, "ORMPC008", $"{invalid.Code} ({invalid.Operation}) {invalid.Message}");
             }

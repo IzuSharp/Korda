@@ -15,6 +15,7 @@ import wide_nested_projections
 import nested_budgets
 import nested_captures
 import nested_phases
+import nested_scalar_controls
 import combined_captures
 import nested_shapes
 import record_navigation
@@ -96,6 +97,7 @@ def verify(root, config, version, env, run):
     nested_budgets.prepare(app)
     nested_captures.prepare(app)
     nested_phases.prepare(app)
+    nested_scalar_controls.prepare(app)
     combined_captures.prepare(app)
     nested_shapes.prepare(app)
     prepare_frontend_captures(app)
@@ -175,7 +177,7 @@ def verify_membership(app, sites, profiles):
 
 def verify_published(app, env):
     native = app / "bin/Release/net11.0/linux-x64/publish/App"
-    runtime_id, combined_id, row_identity, nested_ids = subprocess.check_output([native], env=env, text=True).splitlines()
+    runtime_id, combined_id, row_identity, nested_ids, grouped_id = subprocess.check_output([native], env=env, text=True).splitlines()
     obj = app / "obj/Release/net11.0/linux-x64"
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
@@ -202,6 +204,7 @@ def verify_published(app, env):
     nested_budgets.check(manifest)
     nested_captures.check(manifest)
     nested_phases.check(manifest)
+    nested_scalar_controls.check(manifest, grouped_ids=[grouped_id])
     combined_captures.check(manifest, runtime_ids={"Captures": combined_id})
     nested_shapes.check(manifest, dict(pair.split("=", 1) for pair in nested_ids.split()))
     for filename, classification in (("NestedApiQueries.cs", "Compiled"), ("OrdinaryNestedApi.cs", "RuntimeExplicit")):
@@ -216,6 +219,8 @@ def verify_published(app, env):
         "CapturedNestedCollection.cs",
         "SharedNestedHandle.cs",
         "NestedPhaseQueries.cs",
+        "NestedScalarMultiplicity.cs",
+        "NestedGroupedConversion.cs",
         "CombinedNestedCaptures.cs",
         "CompiledOperatorQueries.cs",
         "CompiledTextPatterns.cs",

@@ -1,0 +1,11 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow] internal sealed record VolatileRows([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<double?> Values);
+
+internal static class InvalidNestedVolatile
+{
+    internal static VolatileRows Read(OrmSession session) =>
+        Sql.Select(Sql.Project<VolatileRows>(Nested.Multiset(Sql.Select(Sql.Rand().Nullable())).As("Values"))).Single(session);
+}

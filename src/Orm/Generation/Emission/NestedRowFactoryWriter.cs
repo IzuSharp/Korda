@@ -306,7 +306,7 @@ internal static class NestedRowFactoryWriter
                     {
                         if (!nullable) read += " ?? throw Payload(ctx)";
                     }
-                    else if (nullable) read = "r.TokenType == global::System.Text.Json.JsonTokenType.Null ? default : " + read;
+                    else if (nullable) read = "r.TokenType == global::System.Text.Json.JsonTokenType.Null ? default(" + type + ") : " + read;
                     Line($"                value{i} = {read};");
                 }
                 if (m != null) Line("                break;");
