@@ -66,9 +66,55 @@ internal static class JsonFrozenTemporalTests
         catch (MySqlException error) when (error.SqlState == "22003") { }
     }
 
+    private static void CheckStoredDatePath(OrmSession session, SqlProfile profile)
+    {
+        void Execute(string sql) => SqlTemplates.DeclareMutation(sql, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        Execute("CREATE TEMPORARY TABLE stored_date_paths (selector VARCHAR(255), empty_day DATE, error_day DATE)");
+        var document = Sql.Json("""{"v":"now","v":"2024-02-29","arr":[2024060e-3,20240229.0],"n":null,"flag":true}""");
+        var invalid = Sql.Json("""{"v":"2024-02-29","other":1e131072}""");
+        if (StoredPathDateQuery.Read(session, invalid).Count != 0)
+            throw new InvalidDataException("A DATE projection evaluated its document before visiting a row.");
+        Execute("INSERT INTO stored_date_paths VALUES ('$.v',NULL,NULL),('$.arr[0]',NULL,NULL)," +
+            "('$.arr[1]',NULL,'1991-01-01'),('$.missing','1992-02-02',NULL),('$.n',NULL,'1993-03-03')," +
+            "('$.flag',NULL,'1994-04-04'),('$.arr[*]',NULL,'1995-05-05'),('$.arr.size()',NULL,'1996-06-06')," +
+            "(NULL,NULL,'1997-07-07'),('$',NULL,'1998-08-08')");
+        DateOnly?[] expected = [null, new(1991,1,1), new(1992,2,2), new(1994,4,4), new(1995,5,5),
+            new(1996,6,6), new(1997,7,7), new(1998,8,8), new(2024,2,29), new(2024,2,29)];
+        var rows = StoredPathDateQuery.Read(session, document).Order().ToArray();
+        if (!rows.SequenceEqual(expected))
+            throw new InvalidDataException("Stored DATE selectors changed a conversion, cardinality or row fallback: " + string.Join(", ", rows));
+        if (StoredPathDateQuery.Read(session, null).Any(row => row.HasValue))
+            throw new InvalidDataException("A SQL NULL document reached a row fallback.");
+        try
+        {
+            StoredPathDateQuery.Read(session, invalid);
+            throw new InvalidDataException("A visited DATE projection accepted an out-of-range JSON number.");
+        }
+        catch (MySqlException error) when (error.SqlState == "22003") { }
+        var table = Table.Define(Sql.Name("stored_date_paths")).As("paths");
+        var source = Sql.Param("document", Sql.GetDataType<JsonText?>());
+        var field = Sql.JsonValue(Sql.Value(source), table.Column("selector", SqlTypes.Text)).Returning(SqlTypes.NullableDate);
+        var query = Sql.Select(field).From(table);
+        var relative = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"now"}"""));
+        if (SqlRenderer.Render(query.Where(Sql.False()), profile).Bind(relative).ToList(session).Count != 0 ||
+            SqlRenderer.Render(query.Limit(0), profile).Bind(relative).ToList(session).Count != 0)
+            throw new InvalidDataException("A skipped stored path evaluated its input.");
+        foreach (string json in new[] { """{"v":"now"}""", """{"v":0.001}""", """{"v":"0999-12-31"}""" })
+        {
+            try
+            {
+                StoredPathDateQuery.Read(session, Sql.Json(json));
+                throw new InvalidDataException("The row-selected DATE consumed an unproved document.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.mysql-family.json-path.temporal-domain") { }
+        }
+    }
+
     internal static void Run(OrmSession session, SqlProfile profile)
     {
         CheckTableDate(session, profile);
+        if (profile.Family == DatabaseFamily.MySql) CheckStoredDatePath(session, profile);
         JsonFrozenUtcTests.Run(session, profile);
         var source = Sql.Param("document", Sql.GetDataType<JsonText?>());
         var selector = Sql.Param("selector", SqlTypes.Text);
