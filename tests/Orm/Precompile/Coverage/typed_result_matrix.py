@@ -138,6 +138,23 @@ def check(directory, profiles):
                         if any(observations["native", name, case] != "KORM-DIALECT-001/" + reason
                                for case in ("typed", "empty", "json-null")):
                             raise ValueError(f"{family} {name} reached the database without its offset-time codec.")
+        # ORM-TYPES restricts native UInt64 transport to declared profiles.
+        unsigned_rejection = {"PostgreSql": "json.returning.type", "Sqlite": "document.sqlite.json-path.returning"}.get(family)
+        for name in (method for method in expected if "UInt64" in method):
+            candidates = [c for c in compiled[name]["candidates"] if c["provenance"] == digest]
+            if unsigned_rejection:
+                if not candidates or any(c["rejectionReason"] != unsigned_rejection for c in candidates) or name in active:
+                    raise ValueError(f"{family} {name} must reject its unavailable UInt64 carrier.")
+                outcomes = ("KORM-DIALECT-001/" + unsigned_rejection,) * 3
+            else:
+                if name not in active:
+                    raise ValueError(f"{family} {name} is missing a UInt64 template.")
+                null = "KORM-MAP-003/Read" if "Required" in name else "null"
+                outcomes = ("value/7", null, null)
+            for mode in modes:
+                actual = tuple(observations[mode, name, case] for case in ("typed", "empty", "json-null"))
+                if actual != outcomes:
+                    raise ValueError(f"{family} {mode} {name} expected {outcomes}, got {actual}.")
         if family in ("MySql", "MariaDb"):
             for receiver in ("Value", "Query"):
                 for nullable in ("Required", "Optional"):
