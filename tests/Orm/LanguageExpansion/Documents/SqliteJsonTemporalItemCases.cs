@@ -39,6 +39,38 @@ internal static class SqliteJsonTemporalItemCases
             }
         }
 
+        WriteIntegers("date", SqlTypes.NullableDate);
+        WriteIntegers("time", SqlTypes.NullableTime.Precision(3));
+        WriteIntegers("stamp", SqlTypes.NullableTimestamp.Precision(3));
+
+        void WriteIntegers<T>(string label, SqlType<T> target)
+        {
+            var stored = Watch("temporal_doc", document);
+            var empty = Watch("temporal_empty", table.Column("e", target));
+            var error = Watch("temporal_error", table.Column("r", target));
+            foreach (var (name, path) in new[] { ("size", "$.size()"), ("integer", "$.v.integer()"),
+                ("filtered", "$.v[*].integer()?(@ > 0)"), ("strict", "strict $.v.integer()"),
+                ("index", "strict $.v[0].integer()?(@ > 0)") })
+            {
+                var value = Sql.JsonValue(stored, Sql.Literal(path)).Returning(target);
+                var query = Sql.JsonQuery(stored, Sql.Literal(path)).Returning(target);
+                foreach (var (kind, projection) in new[] { ("value", value), ("plain", query), ("without", query.WithoutWrapper()),
+                    ("conditional", query.WithConditionalWrapper()), ("array", query.WithUnconditionalWrapper()) })
+                {
+                    var writer = new TestWriter(profile, _ => throw new InvalidOperationException("Unexpected integer temporal capture."));
+                    var result = projection.DefaultOnEmpty(empty).DefaultOnError(error);
+                    if (name is ("integer" or "filtered") && kind is ("conditional" or "array"))
+                    {
+                        try { writer.Render(result.Node); }
+                        catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
+                        throw new InvalidOperationException("A wrapped sequence may have several items.");
+                    }
+                    File.WriteAllText(Path.Combine(directory, $"sqlite-integer-{label}-{name}-{kind}.sql"),
+                        "SELECT " + writer.Render(result.Node) + " AS v FROM temporal_items");
+                }
+            }
+        }
+
         // A numeric item can be a compact date. An object selected by type
         // can also contain a valid date in one of its fields.
         foreach (var path in new[] { "$.v[*]?(@.type() == \"number\")", "$.v[*]?(@.type() == \"object\").d" })

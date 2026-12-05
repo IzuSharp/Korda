@@ -51,13 +51,19 @@ internal static partial class Program
         var narrow = Pg with { MinimumVersion = new(18, 7), MaximumExclusive = new(18, 8) };
         Check(SqlRenderer.Render(q, narrow).Id != SqlRenderer.Render(q, Pg).Id);
         Check(SqlRenderer.Render(q, PostgreSqlProfile.Create()).Id == SqlRenderer.Render(q, Pg).Id);
-        foreach (var invalid in new[] {
-            Pg with { MinimumVersion = new(17, 9) }, Pg with { MaximumExclusive = new(19, 0, 1) },
-            Pg with { MaximumExclusive = Pg.MinimumVersion }, Pg with { Placeholders = PlaceholderStyle.Named },
-            Pg with { Family = DatabaseFamily.MySql }, Pg with { Settings = Pg.Settings.Remove("rules_version") },
-            Pg with { Settings = Pg.Settings.SetItem("standard_conforming_strings", "off") },
-            Pg with { Settings = Pg.Settings.SetItem("max_parameters", "65536") } })
-            Reject("KORM-DIALECT-003", () => SqlRenderer.Render(q, invalid));
+        foreach (var (invalid, path) in new[] {
+            (Pg with { MinimumVersion = new(17, 9) }, "Profile.MinimumVersion"),
+            (Pg with { MaximumExclusive = new(19, 0, 1) }, "Profile.MaximumExclusive"),
+            (Pg with { MaximumExclusive = Pg.MinimumVersion }, "Profile.MaximumExclusive"),
+            (Pg with { Placeholders = PlaceholderStyle.Named }, "Profile.Placeholders"),
+            (Pg with { Family = DatabaseFamily.MySql }, "Profile.Family"),
+            (Pg with { Settings = Pg.Settings.Remove("rules_version") }, "Profile.Settings.rules_version"),
+            (Pg with { Settings = Pg.Settings.SetItem("standard_conforming_strings", "off") }, "Profile.Settings.standard_conforming_strings"),
+            (Pg with { Settings = Pg.Settings.SetItem("max_parameters", "65536") }, "Profile.Settings.max_parameters") })
+        {
+            var error = Reject("KORM-DIALECT-003", () => SqlRenderer.Render(q, invalid));
+            Check(error.Profile == invalid && error.ExpressionPath == path);
+        }
     }
 
     private static void Parameters()

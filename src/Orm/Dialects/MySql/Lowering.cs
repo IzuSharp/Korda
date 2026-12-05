@@ -22,7 +22,7 @@ internal sealed class MySqlLowering(SqlProfile profile) : SqlTreeRewriter
     }
 
     private static KordaOrmException Setting(SqlProfile profile, string key, string required) =>
-        new("KORM-DIALECT-003", key, $"Profile setting '{key}' must be '{required}'.") { Profile = profile };
+        new("KORM-DIALECT-003", key, $"Profile setting '{key}' must be '{required}'.") { Profile = profile, ExpressionPath = "Profile.Settings." + key };
 
     internal static KordaOrmException Unsupported(SqlProfile profile, string operation, string feature, string path) =>
         new("KORM-DIALECT-001", operation, $"Feature '{feature}' is not supported by profile '{profile.Family}'.")

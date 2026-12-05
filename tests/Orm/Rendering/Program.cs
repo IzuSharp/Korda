@@ -88,8 +88,12 @@ Fails("KORM-BIND-002", () => SqlTemplates.FromCompiled<long>(compiledId, sql, pr
     occurrences.SetItem(1, occurrences[1] with { Ordinal = 2 }), lists, result, "0.4.0"));
 Fails("KORM-BIND-002", () => SqlTemplates.DeclareMutation(sql, profile,
     [new(list.Id, 0, 0, "", type.Descriptor)]));
-Fails("KORM-DIALECT-002", () => SqlTemplates.Declare<long>(sql, profile with
-    { Settings = profile.Settings.SetItem("max_parameters", "1") }, occurrences, result));
+var limited = profile with { Settings = profile.Settings.SetItem("max_parameters", "1") };
+foreach (var error in new[] {
+    Fails("KORM-DIALECT-002", () => SqlTemplates.Declare<long>(sql, limited, occurrences, result)),
+    Fails("KORM-DIALECT-002", () => SqlTemplates.FromCompiled<long>(compiledId, sql, limited, occurrences, lists, result, "0.4.0")) })
+    Require(error.Profile == limited && error.ExpressionPath == "Parameters[1]" &&
+        error.Message == "Parameter count 2 exceeds profile limit 1.");
 Fails("KORM-DIALECT-001", () => SqlTemplates.DeclareMutation("SELECT 1", profile with
     { Family = DatabaseFamily.MariaDb, Placeholders = PlaceholderStyle.Named }, []));
 
@@ -102,9 +106,9 @@ static void Require(bool value)
     if (!value) throw new InvalidOperationException("Rendering assertion failed.");
 }
 
-static void Fails(string code, Action action)
+static KordaOrmException Fails(string code, Action action)
 {
     try { action(); }
-    catch (KordaOrmException error) when (error.Code == code) { return; }
+    catch (KordaOrmException error) when (error.Code == code) { return error; }
     throw new InvalidOperationException($"Expected {code}.");
 }

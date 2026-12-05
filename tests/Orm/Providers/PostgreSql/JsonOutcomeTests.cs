@@ -105,6 +105,14 @@ internal static partial class Program
         Check(Sql.Select(QueryDate("$.bad").DefaultOnError(Sql.Value((DateOnly?)new DateOnly(2000, 1, 1))))
             .Single(session) == new DateOnly(2000, 1, 1));
         Check(Sql.Select(QueryDate("$.absent")).Single(session) is null);
+        var host = new SqlInet(System.Net.IPAddress.Parse("192.0.2.17"), 24);
+        var network = System.Net.IPNetwork.Parse("2001:db8::/64");
+        VerifyScalarTarget(AdvancedTypeCatalog.Inet.Type.AsNullable(), "\"192.0.2.17/24\"", host,
+            "\"2001:db8::1/139\"", new SqlInet(System.Net.IPAddress.Loopback, 32));
+        VerifyScalarTarget(AdvancedTypeCatalog.Cidr.Type.AsNullable(), "\"2001:db8::/64\"", network,
+            "\"192.0.2.17/24\"", System.Net.IPNetwork.Parse("127.0.0.0/8"));
+        RequiredDefault(AdvancedTypeCatalog.Inet.Type, host, new SqlInet(System.Net.IPAddress.IPv6Loopback, 128));
+        RequiredDefault(AdvancedTypeCatalog.Cidr.Type, network, System.Net.IPNetwork.Parse("127.0.0.0/8"));
         var xml = SqlTypes.NullableReference(SqlXml.Type);
         var xmlInput = Sql.Value(Sql.Json("""{"valid":"<n/>","invalid":"<broken>","nil":null}"""));
         var xmlDefault = Sql.Value(SqlXml.ValueOf("<fallback/>"), SqlXml.Type);

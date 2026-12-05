@@ -74,6 +74,35 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     private const string DaysInMonth = "CASE WHEN m=2 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0)) " +
         "WHEN m IN (4,6,9,11) THEN 30 ELSE 31 END";
 
+    internal void WriteInteger(ISqlWriter writer)
+    {
+        if (Kind == "time")
+        {
+            // Four/six digits spell HHMM[SS]. PostgreSQL admits a leap second and
+            // the 24:00 endpoint. Preserve the endpoint for the checked TimeOnly reader.
+            writer.Write("""
+                CASE WHEN j IS NULL THEN NULL ELSE coalesce((WITH item(n) AS (SELECT CAST(j AS INTEGER)),
+                  parts(h,m,s) AS (SELECT CASE WHEN n<10000 THEN n/100 ELSE n/10000 END,
+                    CASE WHEN n<10000 THEN n%100 ELSE n/100%100 END,CASE WHEN n<10000 THEN 0 ELSE n%100 END
+                    FROM item WHERE n BETWEEN 1000 AND 9999 OR n BETWEEN 100000 AND 999999),
+                  seconds(v) AS (SELECT h*3600+m*60+s FROM parts WHERE h<=24 AND m<=59 AND s<=60)
+                  SELECT printf('%02d:%02d:%02d.000000',v/3600,v/60%60,v%60) FROM seconds WHERE v<=86400),1) END
+                """);
+            return;
+        }
+        string midnight = Kind == "timestamp" ? "T00:00:00.000000" : "";
+        // size() and integer() produce an unscaled Int32. Six digits use PostgreSQL's
+        // two-digit year window. Wider compact dates can exceed the checked CLR carrier.
+        writer.Write($$"""
+            CASE WHEN j IS NULL THEN NULL ELSE coalesce((WITH item(n) AS (SELECT CAST(j AS INTEGER)),
+              calendar(y,m,d) AS (SELECT n/10000 + CASE WHEN n<700000 THEN 2000 WHEN n<1000000 THEN 1900 ELSE 0 END,
+                n/100%100,n%100 FROM item WHERE n>=100000)
+              SELECT CASE WHEN m BETWEEN 1 AND 12 AND d BETWEEN 1 AND {{DaysInMonth}} THEN
+                CASE WHEN y>9999 THEN abs(-9223372036854775808) ELSE printf('%04d-%02d-%02d{{midnight}}',y,m,d) END END
+              FROM calendar),1) END
+            """);
+    }
+
     internal void WriteBoundMember(bool query, ISqlWriter writer)
     {
         // Bind checked the selected lexical form. SQL distinguishes an invalid

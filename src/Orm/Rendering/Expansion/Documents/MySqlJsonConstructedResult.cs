@@ -84,24 +84,24 @@ internal static class MySqlJsonConstructedResult
         ParameterNode selector, SqlTypeDescriptor target, bool query, ISqlWriter writer)
     {
         string? store = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(target) ?? target);
-        if (store is null || store != "DATE" && !MySqlJsonTemporal.IsTime(store) ||
+        if (store is null ||
             document.Returning is not null || node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without) ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
         // For QUERY, serializing an entire object can make its key part of PostgreSQL date input.
-        // A singleton array and both VALUE constructors have no such dependency.
+        // Spaces and ASCII punctuation other than signs and decimal points add no date or time token.
         var column = document switch
         {
             { Operation: FunctionId.JsonArray, Arguments: [ColumnNode c] } => c,
             { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key }, Value: ColumnNode c }] }
-                when !query && !key.Value.Contains('\0') => c,
+                when !key.Value.Contains('\0') && (!query || key.Value.All(ch =>
+                    ch is >= ' ' and <= '~' and not ('+' or '-' or '.') && !char.IsAsciiLetterOrDigit(ch))) => c,
             _ => null
         };
         if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null) return false;
         string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(column.Type) ?? column.Type);
-        bool timestamp = sourceStore?.StartsWith("DATETIME(", StringComparison.Ordinal) == true;
-        bool clock = sourceStore is not null && MySqlJsonTemporal.IsTime(sourceStore);
-        if (store == "DATE" ? !timestamp && sourceStore != "DATE" : !timestamp && !clock) return false;
+        if (sourceStore is null) return false;
+        bool clock = MySqlJsonTemporal.IsTime(sourceStore);
         var capabilities = writer is RenderContext context ? context.Capabilities :
             writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-query.constructed-temporal",
@@ -113,27 +113,8 @@ internal static class MySqlJsonConstructedResult
         string item = query ? "CASE WHEN JSON_TYPE(" + value + ")='ARRAY' AND JSON_LENGTH(" + value +
             ")=1 THEN JSON_EXTRACT(" + value + ",'$[0]') ELSE " + value + " END" : value;
         string source = MySqlStoredJsonPath.Column(column, writer);
-        string? converted;
-        string? invalid;
-        if (store == "DATE")
-        {
-            converted = timestamp ? "DATE(" + source + ")" : source;
-            invalid = MySqlJsonTemporal.InvalidDate(converted);
-        }
-        else if (clock && column.Type.Facets.Precision > target.Facets.Precision)
-            (converted, invalid) = MySqlJsonTemporal.RoundConstructed(source, store, target.Facets.Precision!.Value, false);
-        else if (clock)
-        {
-            converted = source;
-            invalid = MySqlJsonTemporal.InvalidResult(source, store);
-        }
-        else
-        {
-            // PostgreSQL JSON encodes a local timestamp with T. Its TIME input
-            // rejects that complete string for both SQL/JSON receivers.
-            converted = null;
-            invalid = null;
-        }
+        var (converted, invalid) = CapturedTemporalValue(source, sourceStore, store,
+            column.Type.Facets.Precision, target.Facets.Precision);
         // Preserve the server's serialized width for the declared precision.
         // Only a source scalar can yield a string beginning with a digit.
         string sample = clock ? "'12:34:56'" : "'2000-01-01 00:00:00'";
@@ -155,8 +136,12 @@ internal static class MySqlJsonConstructedResult
             if (!query && !hasValue)
                 writer.Write(" WHEN " + present + "=1 AND (JSON_TYPE(" + value + ")='NULL' OR " + value + " IS NULL) THEN NULL");
             if (hasValue && converted is not null)
-                writer.Write(" WHEN " + present + "=1 AND JSON_TYPE(" + item + ")='STRING' AND LEFT(JSON_UNQUOTE(" +
-                    item + "),1) BETWEEN '0' AND '9' AND NOT (" + invalid + ") THEN " + converted);
+            {
+                string selected = "JSON_TYPE(" + item + ")='STRING' AND LEFT(JSON_UNQUOTE(" + item + "),1) BETWEEN '0' AND '9'";
+                if (query && document.Operation == FunctionId.JsonObject)
+                    selected += " OR JSON_TYPE(" + item + ")='OBJECT'";
+                writer.Write(" WHEN " + present + "=1 AND (" + selected + ") AND NOT (" + invalid + ") THEN " + converted);
+            }
             writer.Write(" ELSE ");
             MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, present, store, writer);
             writer.Write(" END AS " + store + ") FROM ");
@@ -179,6 +164,24 @@ internal static class MySqlJsonConstructedResult
             });
             writer.Write(" AS " + alias + ")");
         }
+    }
+
+    private static (string? Value, string? Invalid) CapturedTemporalValue(string source, string sourceStore,
+        string store, int? sourcePrecision, int? resultPrecision)
+    {
+        if (store == "DATE")
+        {
+            // The JSON representation of a time supplies no calendar day.
+            if (MySqlJsonTemporal.IsTime(sourceStore)) return (null, null);
+            string day = sourceStore == "DATE" ? source : "DATE(" + source + ")";
+            return (day, MySqlJsonTemporal.InvalidDate(day));
+        }
+        // PostgreSQL TIMESTAMP input needs a calendar day. Its TIME input
+        // rejects the full ISO date and T separator of a JSON local timestamp.
+        if (MySqlJsonTemporal.IsTime(sourceStore) != MySqlJsonTemporal.IsTime(store)) return (null, null);
+        if (resultPrecision is int precision && sourcePrecision > precision)
+            return MySqlJsonTemporal.RoundConstructed(source, store, precision, utcInstant: false);
+        return (source, MySqlJsonTemporal.InvalidResult(source, store));
     }
 
     private sealed record Result(string Store, string Availability, string Lowering, string? Codec = null,
@@ -240,7 +243,10 @@ internal static class MySqlJsonConstructedResult
         return full == SqlTypes.TimestampTz.Descriptor || full == SqlTypes.NullableTimestampTz.Descriptor ? precision : null;
     }
 
-    private static bool ExactInteger(SqlTypeDescriptor source) =>
+    private static bool ExactInteger(SqlTypeDescriptor source) => FixedWidthInteger(source) ||
+        source == SqlTypes.DecimalInteger.Descriptor || source == SqlTypes.NullableDecimalInteger.Descriptor;
+
+    internal static bool FixedWidthInteger(SqlTypeDescriptor source) =>
         source == SqlTypes.Int8.Descriptor || source == SqlTypes.NullableInt8.Descriptor ||
         source == SqlTypes.UInt8.Descriptor || source == SqlTypes.NullableUInt8.Descriptor ||
         source == SqlTypes.Int16.Descriptor || source == SqlTypes.NullableInt16.Descriptor ||
@@ -248,8 +254,7 @@ internal static class MySqlJsonConstructedResult
         source == SqlTypes.Int32.Descriptor || source == SqlTypes.NullableInt32.Descriptor ||
         source == SqlTypes.UInt32.Descriptor || source == SqlTypes.NullableUInt32.Descriptor ||
         source == SqlTypes.Int64.Descriptor || source == SqlTypes.NullableInt64.Descriptor ||
-        source == SqlTypes.UInt64.Descriptor || source == SqlTypes.NullableUInt64.Descriptor ||
-        source == SqlTypes.DecimalInteger.Descriptor || source == SqlTypes.NullableDecimalInteger.Descriptor;
+        source == SqlTypes.UInt64.Descriptor || source == SqlTypes.NullableUInt64.Descriptor;
 
     private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.json-table-path.default-scope",
         "A constructed SQL/JSON fallback requires a typed literal, parameter or visible column.");

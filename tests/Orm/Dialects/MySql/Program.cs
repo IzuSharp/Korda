@@ -96,14 +96,15 @@ foreach (var mode in new[] { 0, 1, 2 })
     else Fail("KORM-SCOPE-002", () => SqlRenderer.Render(joined, actual));
 }
 var invalidCaseMode = Fail("KORM-DIALECT-003", () => MySqlProfile.Create(3));
-Check(invalidCaseMode.Operation == "lower_case_table_names" &&
+Check(invalidCaseMode.Operation == "lower_case_table_names" && invalidCaseMode.ExpressionPath == "Profile.Settings.lower_case_table_names" &&
     invalidCaseMode.Message == "Profile setting 'lower_case_table_names' must be '0, 1 or 2'.", invalidCaseMode.Message);
 foreach (var key in profile.Settings.Keys.Where(key => key != "command_transport"))
 {
     var changed = profile with { Settings = profile.Settings.Remove(key) };
     var error = Fail("KORM-DIALECT-003", () => SqlRenderer.Render(query, changed));
     string required = key == "lower_case_table_names" ? "0, 1 or 2" : profile.Settings[key];
-    Check(error.Operation == key && error.Profile == changed && error.Message == $"Profile setting '{key}' must be '{required}'.", error.Message);
+    Check(error.Operation == key && error.Profile == changed && error.ExpressionPath == "Profile.Settings." + key &&
+        error.Message == $"Profile setting '{key}' must be '{required}'.", error.Message);
 }
 var missingTransport = profile with { Settings = profile.Settings.Remove("command_transport") };
 var transportError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, missingTransport));
