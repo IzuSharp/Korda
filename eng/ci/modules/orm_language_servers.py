@@ -176,7 +176,10 @@ _SOURCES = {
     **{_RENDER + "Documents/" + file: _DOCUMENTS for file in (
         "MySqlJsonPathDefaults.cs", "MySqlJsonScalarScope.cs", "MySqlJsonMemberChain.cs",
         "MySqlJsonMemberWriter.cs", "MySqlJsonSubscriptWriter.cs", "MySqlJsonObjectWildcard.cs",
-        "SqlJsonSubscripts.cs", "SingleTargetJsonPath.cs",
+        "SqlJsonSubscripts.cs", "SingleTargetJsonPath.cs", "MySqlBoundJsonPath.cs",
+        "MySqlJsonConstructedResult.cs", "MySqlJsonExactLiteral.cs", "MySqlJsonExactNumberResult.cs",
+        "MySqlJsonNumericDocument.cs", "MySqlJsonNumericValueInput.cs", "MySqlJsonQueryNumberWriter.cs",
+        "MySqlJsonQueryTemporal.cs", "MySqlJsonScalarText.cs",
     )},
     _RENDER + "Documents/MariaJsonColumnMembers.cs": ("documents.mariadb",),
     _RENDER + "Documents/MySqlJsonValueWriter.cs": ("documents.mysql",),
@@ -185,6 +188,7 @@ _SOURCES = {
     _RENDER + "Documents/MySqlJsonOutcome.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlJsonQueryTemporalWriter.cs": _DOCUMENTS,
     _RENDER + "Documents/SqliteJsonLiteralInput.cs": (*_DOCUMENTS, _PG_DOC),
+    _RENDER + "Documents/SqliteJsonFixedInput.cs": (*_DOCUMENTS, _PG_DOC),
     _RENDER + "Documents/MariaJsonTemporalWriter.cs": ("documents.mariadb",),
     _RENDER + "Documents/MariaJsonNumberWriter.cs": ("documents.mariadb",),
     _RENDER + "Documents/JsonNumberTarget.cs": _DOCUMENTS,
@@ -192,6 +196,8 @@ _SOURCES = {
     **{_RENDER + "Documents/" + file: (_PG_DOC,) for file in (
         "SqliteJsonInputDomain.cs", "SqliteJsonStoredFloat.cs", "SqliteJsonStoredInteger.cs", "SqliteJsonFloatingNumber.cs", "SqliteJsonFloatingResult.cs",
         "SqliteJsonIntegerWriter.cs", "SqliteJsonTemporalReturning.cs", "SqliteJsonNumericStep.cs", "SqliteJsonFilter.cs",
+        "SqliteJsonAbsoluteDate.cs", "SqliteJsonObjectMembers.cs", "SqliteJsonOrderedComparison.cs",
+        "SqliteJsonPathWriter.cs", "SqliteJsonTemporalLiteral.cs",
     )},
     _RENDER + "Documents/PostgresJsonPathDefaults.cs": (_PG_DOC,),
     _RENDER + "Documents/JsonFunctionWriter.cs": (*_DOCUMENTS, _PG_DOC),
