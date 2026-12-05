@@ -645,7 +645,7 @@ class OrmImpactTests(unittest.TestCase):
                 "SqliteJsonInputDomain.cs", "SqliteJsonStoredFloat.cs", "SqliteJsonStoredInteger.cs", "SqliteJsonFloatingNumber.cs", "SqliteJsonFloatingResult.cs",
                 "SqliteJsonIntegerWriter.cs", "SqliteJsonTemporalReturning.cs", "SqliteJsonNumericStep.cs", "SqliteJsonFilter.cs",
                 "SqliteJsonAbsoluteDate.cs", "SqliteJsonObjectMembers.cs", "SqliteJsonOrderedComparison.cs",
-                "SqliteJsonPathWriter.cs", "SqliteJsonTemporalLiteral.cs")],
+                "SqliteJsonPathWriter.cs")],
             ([user+"Documents/mysql_stored_paths.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlDocumentPathCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlJsonQueryTemporalCases.cs"], {"documents.mysql", "documents.mariadb"}),
