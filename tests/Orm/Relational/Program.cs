@@ -137,6 +137,19 @@ internal static partial class Program
                      scan.Where(tenant.Eq(2).Or(id.Eq(1))), scan.Where(tenant.Eq(2).And(id.Eq(id))) })
             Reject("KORM-DIALECT-006", () => RelationalValidator.ValidateProfile(Sql.Scalar(unsafeQuery).Node, sqlite));
 
+        // A UNIQUE key may use BINARY while the column's NOCASE comparison matches both "a" and "A".
+        var terms = Table.Define(new(["terms"]), [new(["word"], false, true)]);
+        var word = terms.Column("word", SqlTypes.Text);
+        var term = Sql.Select(word).From(terms).Where(word.Eq(Sql.Literal("a")));
+        var parent = terms.As("parent");
+        var correlatedTerm = Sql.Select(word).From(terms).Where(word.Eq(parent.Column("word", SqlTypes.Text)));
+        foreach (var lookup in new[] { term, correlatedTerm })
+        {
+            Reject("KORM-DIALECT-006", () => RelationalValidator.ValidateProfile(Sql.ScalarReference(lookup).Node, sqlite));
+            Reject("KORM-DIALECT-006", () => RelationalValidator.ValidateProfile(lookup.IsNull().Node, sqlite));
+            RelationalValidator.ValidateProfile(Sql.ScalarReference(lookup.LimitLiteral(1)).Node, sqlite);
+        }
+
         var optionalKey = Table.Define(new(["optional_keys"]), [new(["id"], false, false)]);
         var optionalId = optionalKey.Column("id", SqlTypes.NullableInt32);
         var optionalRows = Sql.Select(optionalId).From(optionalKey);
