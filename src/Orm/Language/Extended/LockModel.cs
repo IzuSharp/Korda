@@ -31,19 +31,14 @@ public static partial class ExtendedRelationalOperations
     public static Query<T> SetForKeyShare<T>(this Query<T> query, bool enabled) => Mode(query, LockStrength.KeyShare, enabled);
 
     /// <summary>Creates or updates a row lock that immediately reports a conflicting lock.</summary>
-    public static Query<T> SetForLockModeNoWait<T>(this Query<T> query) => SetWait(query, LockWait.NoWait);
+    public static Query<T> SetForLockModeNoWait<T>(this Query<T> query) =>
+        QueryOperations.WithWait(query, LockWait.NoWait, replacePolicy: true);
     /// <summary>Creates or updates a row lock that skips rows with conflicting locks.</summary>
-    public static Query<T> SetForLockModeSkipLocked<T>(this Query<T> query) => SetWait(query, LockWait.SkipLocked);
+    public static Query<T> SetForLockModeSkipLocked<T>(this Query<T> query) =>
+        QueryOperations.WithWait(query, LockWait.SkipLocked, replacePolicy: true);
     /// <summary>Creates or updates a row lock with a nonnegative structural timeout in seconds.</summary>
     public static Query<T> SetForLockModeWait<T>(this Query<T> query, int seconds) =>
-        SetWait(query, LockWait.WaitFor, CheckedWaitSeconds(seconds));
-
-    private static Query<T> SetWait<T>(Query<T> query, LockWait wait, int? seconds = null)
-    {
-        var block = QueryOperations.RequireSelect(query.Node, "Lock");
-        var clause = block.LockClause ?? new LockClauseNode(LockStrength.Update, [], LockWait.Wait);
-        return QueryOperations.Replace(query, block with { LockClause = clause with { Wait = wait, WaitSeconds = seconds } });
-    }
+        QueryOperations.WithWait(query, LockWait.WaitFor, CheckedWaitSeconds(seconds), replacePolicy: true);
 
     /// <summary>Removes explicit OF targets while preserving the lock's strength and wait policy.</summary>
     public static Query<T> Of<T>(this Query<T> query) => Targets(query, []);
