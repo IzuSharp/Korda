@@ -43,6 +43,9 @@ internal static class MySqlJsonQueryTemporalCases
             new DateTime(2004,5,6));
         Boundary("meridiem-clock", "11:45 PM", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
         Boundary("meridiem-stamp", "2020-02-03 11:45 PM", SqlTypes.NullableTimestamp, new DateTime(2004,5,6));
+        Boundary("clock-end-of-day", "24:00:00", SqlTypes.NullableTime, new TimeOnly(4,5,6));
+        Boundary("compact-offset-fraction", "2000-02-29 040506.123500-04:30", SqlTypes.NullableTimestamp.Precision(3),
+            new DateTime(2004,5,6));
 
         var dateArg = Sql.Param("day", SqlTypes.NullableDate);
         var stampArg = Sql.Param("stamp", SqlTypes.NullableTimestamp);
@@ -106,6 +109,7 @@ internal static class MySqlJsonQueryTemporalCases
         Reject(Sql.JsonQuery(stored, Sql.Literal("$.v")).Returning(SqlTypes.NullableDate).Node);
         Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"01/02/03 04:05:06"}""")), Sql.Literal("$.v")).Returning(SqlTypes.NullableDate).Node);
         Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"2020-02-03T00:15:16+03:30"}""")), Sql.Literal("$.v")).Returning(SqlTypes.NullableTime).Node);
+        Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"2000-02-29 040506-04:30"}""")), Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp).Node);
 
         void Reject(SqlNode node)
         {

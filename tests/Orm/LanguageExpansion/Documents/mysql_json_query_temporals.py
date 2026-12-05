@@ -19,6 +19,7 @@ LITERALS = {
     "offset-near-midnight": ("2020-02-03 23:45:54.123500-04:30", "$", "datetime(3)", "2020-02-03 23:45:54.124"),
     "meridiem-clock": ("11:45 PM", "$", "time(3)", "23:45:00"),
     "meridiem-stamp": ("2020-02-03 11:45 PM", "$", "datetime(6)", "2020-02-03 23:45:00"),
+    "compact-offset-fraction": ("2000-02-29 040506.123500-04:30", "$", "datetime(3)", "2000-02-29 04:05:06.124"),
 }
 # PostgreSQL can represent the unrounded year and the following midnight. The
 # MySQL-family provider declares a calendar and fractional upper bound, so its
@@ -31,6 +32,7 @@ BOUNDARIES = {
     "stamp-next-year": ("9999-12-31T23:59:59.500001", "datetime(0)", "10000-01-01 00:00:00", "2004-05-06 04:05:06"),
     "clock-next-day": ("23:59:59.999500", "time(3)", "24:00:00", "04:05:06"),
     "clock-last": ("23:59:59.999499", "time(3)", "23:59:59.999", "23:59:59.999"),
+    "clock-end-of-day": ("24:00:00", "time(6)", "24:00:00", "04:05:06"),
     "date-too-early": ("0999-02-03", "date", "0999-02-03", "2004-05-06"),
 }
 CALENDAR = (

@@ -104,6 +104,9 @@ internal static class MySqlJsonQueryTemporalWriter
         {
             if (!TimeOnly.TryParseExact(text, ["HH:mm:ss", "HH:mm:ss.FFFFFF"], culture, DateTimeStyles.None, out var clock))
                 return false;
+            // TimeOnly maps 24:00 to midnight. The SQL value is the end of
+            // the day, outside the provider's time-of-day carrier.
+            if (text.StartsWith("24:", StringComparison.Ordinal)) return true;
             value = DateOnly.MinValue.ToDateTime(clock);
         }
         else if (Date(text) is { } day) value = day.ToDateTime(TimeOnly.MinValue);
