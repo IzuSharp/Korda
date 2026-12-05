@@ -64,6 +64,13 @@ internal static class SqliteJsonFrozenTemporal
         }
         if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False) return;
         if (!constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array) return;
+        if (mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.Number)
+        {
+            if (KnownCalendarNumber(item.GetRawText())) return;
+            throw Unproven(mysql);
+        }
+        if (mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.String &&
+            UnprovedOrdinalDate(item.GetString()!)) throw Unproven(mysql);
         if (checkValueContext)
         {
             if (item.ValueKind == JsonValueKind.String &&
@@ -100,9 +107,49 @@ internal static class SqliteJsonFrozenTemporal
         throw Unproven(mysql);
     }
 
+    private static bool KnownCalendarNumber(ReadOnlySpan<char> token)
+    {
+        if (token[0] == '-') return false;
+        int marker = token.IndexOfAny('e', 'E');
+        int exp = 0;
+        if (marker >= 0)
+        {
+            if (!int.TryParse(token[(marker + 1)..], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out exp)) return false;
+            token = token[..marker];
+        }
+        int dot = token.IndexOf('.');
+        var whole = dot < 0 ? token : token[..dot];
+        var fraction = dot < 0 ? default : token[(dot + 1)..];
+        int leading = whole.TrimStart('0').Length;
+        long width = leading == 0 ? (long)exp - (fraction.Length - fraction.TrimStart('0').Length) : (long)exp + leading;
+        // Other widths include ordinal dates and dates outside DateOnly's range.
+        return width == 8 || width is >= 1 and <= 6 && exp >= fraction.Length;
+    }
+
+    // PostgreSQL can read six digits followed by a three-digit ordinal day as a large year.
+    // Applying MySQL's compact calendar conversion would turn a valid date into ON ERROR.
+    private static bool UnprovedOrdinalDate(ReadOnlySpan<char> text)
+    {
+        int dot = text.IndexOf('.');
+        return dot >= 4 && text.Length - dot == 4 && DigitsOnly(text[..dot]) && DigitsOnly(text[(dot + 1)..]) &&
+            (dot < 8 || text[0] == '0');
+    }
+
     private static bool EnglishOrCompactDate(string text)
     {
-        if (text.Equals("epoch", StringComparison.OrdinalIgnoreCase) || text.Length == 8 && DigitsOnly(text)) return true;
+        if (text.Equals("epoch", StringComparison.OrdinalIgnoreCase)) return true;
+        ReadOnlySpan<char> numeric = text;
+        if (!numeric.IsEmpty && numeric[0] is '~' or '!' or '/') numeric = numeric[1..];
+        if (numeric.Length is 6 or 8 && DigitsOnly(numeric)) return true;
+        int point = text.IndexOf('.');
+        if (point == 8 && text[0] != '0' && DigitsOnly(text.AsSpan(0, point)) && DigitsOnly(text.AsSpan(point + 1))) return true;
+        if (text.Length is >= 8 and <= 10 && DigitsOnly(text.AsSpan(0, 4)) && text[4] is '-' or '/' or '.' or ' ')
+        {
+            var monthAndDay = text.AsSpan(5);
+            int split = monthAndDay.IndexOf(text[4]);
+            if (split is 1 or 2 && monthAndDay.Length - split is 2 or 3 &&
+                DigitsOnly(monthAndDay[..split]) && DigitsOnly(monthAndDay[(split + 1)..])) return true;
+        }
         if (text.Length is < 10 or > 17) return false;
         string[] fields = text.Split(' ');
         if (fields.Length != 3 || fields[2].Length != 4 || !DigitsOnly(fields[2])) return false;
