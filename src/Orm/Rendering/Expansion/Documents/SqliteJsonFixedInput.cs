@@ -78,14 +78,17 @@ internal static class SqliteJsonFixedInput
         _ => FixedScalar(node, allowScalarChoices)
     };
 
-    private static SqlNode? Member(JsonConstructionNode constructor, string path)
+    internal static string MemberName(string path)
     {
         string name = path[2..];
-        if (name[0] == '"')
-        {
-            using var token = JsonDocument.Parse(name);
-            name = token.RootElement.GetString()!;
-        }
+        if (name[0] != '"') return name;
+        using var token = JsonDocument.Parse(name);
+        return token.RootElement.GetString()!;
+    }
+
+    private static SqlNode? Member(JsonConstructionNode constructor, string path)
+    {
+        string name = MemberName(path);
         SqlNode? selected = null;
         foreach (var member in constructor.Members)
         {
@@ -101,13 +104,18 @@ internal static class SqliteJsonFixedInput
     {
         int length = constructor.Arguments.Length;
         if (constructor.NullPolicy == DocumentNullPolicy.Absent && length > 1) return null;
+        return ElementIndex(length, path) is int index ? constructor.Arguments[index] : null;
+    }
+
+    internal static int? ElementIndex(int length, string path)
+    {
         // The path parser normalizes last-based subscripts to SQLite's [#-n].
         bool fromEnd = path.StartsWith("$[#-", StringComparison.Ordinal);
         int start = fromEnd ? 4 : 2;
         if (!int.TryParse(path.AsSpan(start, path.Length - start - 1), NumberStyles.None,
             CultureInfo.InvariantCulture, out int offset)) return null;
         int index = fromEnd ? length - offset : offset;
-        return index >= 0 && index < length ? constructor.Arguments[index] : null;
+        return index >= 0 && index < length ? index : null;
     }
 
 }

@@ -58,6 +58,14 @@ internal static class SqliteFloatingReturnQueries
             .Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
             .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64))).Single(session);
 
+    internal static float? MixedLiteralSingle(OrmSession session) =>
+        Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}""")), Sql.Literal("strict $.n[last]"))
+            .Returning(SqlTypes.NullableFloat32).ErrorOnError()).Single(session);
+
+    internal static double? MixedLiteralDouble(OrmSession session) =>
+        Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}""")), Sql.Literal("strict $.n[last]"))
+            .Returning(SqlTypes.NullableFloat64).ErrorOnError()).Single(session);
+
     internal static float? LiteralSingle(OrmSession session, System.Func<string> path) =>
         Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""{"n":[1.0000000596046447753906250000000000001,9.75527957177886534878744040434e23,1e309,-0.0,null]}""")),
             Sql.Value(path(), SqlTypes.Text)).Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))

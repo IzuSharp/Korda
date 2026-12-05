@@ -4,6 +4,14 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static DateOnly? MixedLiteralDateValue(OrmSession session) => Sql.Select(
+        Sql.JsonValue(Sql.Literal(Sql.Json("""{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}""")), Sql.Literal("strict $.\"d.key\"[0][0]"))
+            .Returning(SqlTypes.NullableDate).ErrorOnError()).Single(session);
+
+    internal static DateOnly? MixedLiteralDateQuery(OrmSession session) => Sql.Select(
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}""")), Sql.Literal("strict $.\"d.key\"[last]"))
+            .Returning(SqlTypes.NullableDate).ErrorOnError()).Single(session);
+
     internal static DateOnly? StaticDateValue(OrmSession s, System.Func<string> path) => Sql.Select(
         Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":["2024-02-29",null]}""")), Sql.Value(path(), SqlTypes.Text))
             .Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(s);

@@ -7,7 +7,8 @@ internal static class SqliteJsonLiteralInput
 {
     // The JSON carrier validated its original text. Inspect only a literal that
     // will be written verbatim. A runtime parameter can hold a different domain.
-    internal static bool AllItems(SqlNode source, Func<JsonElement, bool> accept, bool singletonArraysOnly = false)
+    internal static bool Proves(SqlNode source, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath,
+        Func<JsonElement, bool> accept, bool singletonArraysOnly = false)
     {
         return SqliteJsonFixedInput.EveryBranch(source, branch =>
         {
@@ -16,27 +17,53 @@ internal static class SqliteJsonLiteralInput
             if (literal.Value is TypedLiteral.NullValue) return true;
             if (literal.Value is not TypedLiteral.TextValue { Value: var text }) return false;
             using var document = JsonDocument.Parse(text);
-            return Inspect(document.RootElement);
-        });
-
-        bool Inspect(JsonElement item)
-        {
-            switch (item.ValueKind)
+            var root = document.RootElement;
+            if (EveryItem(root, accept, singletonArraysOnly)) return true;
+            if (dynamicPath || steps.Count == 0 || !EveryItem(root, PortableScalar, false)) return false;
+            // An unselected scalar can have another domain. Keep ordinary SQL
+            // path evaluation for lax unwrapping, strict failures and defaults.
+            var selected = root;
+            foreach (var step in steps)
             {
-                case JsonValueKind.Array:
-                    return (!singletonArraysOnly || item.GetArrayLength() <= 1) && item.EnumerateArray().All(Inspect);
-                case JsonValueKind.Object when !singletonArraysOnly:
-                    // SQLite and PostgreSQL select different members of an object
-                    // with duplicate decoded keys. PostgreSQL JSONB also rejects NUL.
-                    var names = new HashSet<string>(StringComparer.Ordinal);
-                    return item.EnumerateObject().All(p => !p.Name.Contains('\0') && names.Add(p.Name) && Inspect(p.Value));
-                case JsonValueKind.Null:
-                    return true;
-                default:
-                    return accept(item);
+                if (step.Kind == '.' && selected.ValueKind == JsonValueKind.Object &&
+                    selected.TryGetProperty(SqliteJsonFixedInput.MemberName(step.Path), out var member))
+                    selected = member;
+                else if (step.Kind == '[' && selected.ValueKind == JsonValueKind.Array &&
+                    SqliteJsonFixedInput.ElementIndex(selected.GetArrayLength(), step.Path) is { } index)
+                    selected = selected[index];
+                else return false;
             }
+            return EveryItem(selected, accept, singletonArraysOnly);
+        });
+    }
+
+    private static bool EveryItem(JsonElement item, Func<JsonElement, bool> accept, bool singletonArraysOnly)
+    {
+        switch (item.ValueKind)
+        {
+            case JsonValueKind.Array:
+                return (!singletonArraysOnly || item.GetArrayLength() <= 1) &&
+                    item.EnumerateArray().All(value => EveryItem(value, accept, singletonArraysOnly));
+            case JsonValueKind.Object when !singletonArraysOnly:
+                // SQLite and PostgreSQL select different members of an object
+                // with duplicate decoded keys. PostgreSQL JSONB also rejects NUL.
+                var names = new HashSet<string>(StringComparer.Ordinal);
+                return item.EnumerateObject().All(p => !p.Name.Contains('\0') && names.Add(p.Name) &&
+                    EveryItem(p.Value, accept, singletonArraysOnly));
+            case JsonValueKind.Null:
+                return true;
+            default:
+                return accept(item);
         }
     }
+
+    private static bool PortableScalar(JsonElement item) => item.ValueKind switch
+    {
+        JsonValueKind.Number => Number(item),
+        JsonValueKind.String => !item.GetString()!.Contains('\0'),
+        JsonValueKind.True or JsonValueKind.False => true,
+        _ => false
+    };
 
     internal static bool Number(JsonElement value)
     {

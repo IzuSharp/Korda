@@ -211,6 +211,19 @@ def verify_literal_domains(directory, run):
                     expected = [cells[path] for path in chosen]
                     actual = ["null" if value is None else encode(value) for value, in db.execute(sql, (parameter,) if mode == "bound" else ())]
                     assert expected == actual, (name, mode, parameter, expected, actual)
+        doc = '{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}'
+        db.execute("INSERT INTO paths VALUES(0,'$')")
+        for name, receiver, path, target, rendering, encode in [
+            ("single","value","strict $.n[last]","real","encode(float4send(extracted),'hex')",lambda v: struct.pack(">f",v).hex()),
+            ("double","value","strict $.n[last]","double precision","encode(float8send(extracted),'hex')",lambda v: struct.pack(">d",v).hex()),
+            ("date-value","value",'strict $."d.key"[0][0]',"date","extracted::text",str),
+            ("date-query","query",'strict $."d.key"[last]',"date","extracted::text",str)]:
+            sql = (directory / ("sqlite-literal-mixed-" + name + ".sql")).read_text()
+            expected = run(f"SELECT {rendering} FROM (SELECT JSON_{receiver.upper()}('{doc}'::jsonb,'{path}' "
+                           f"RETURNING {target} ERROR ON ERROR) AS extracted) v")
+            actual, = db.execute(sql).fetchone()
+            assert expected == encode(actual), (name, expected, actual)
+
         for width, target, send, fmt in (("single", "real", "float4send", ">f"), ("double", "double precision", "float8send", ">d")):
             compare("number-" + width, numbers, numeric_paths, "$.n[1]",
                     f"encode({send}(JSON_VALUE({{doc}},{{path}} RETURNING {target} DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex')",

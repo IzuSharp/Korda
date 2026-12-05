@@ -32,6 +32,20 @@ internal static class SqliteJsonLiteralResultCases
             }
         }
 
+        var mixed = Sql.Literal(Sql.Json("""{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}"""));
+        var last = Sql.JsonValue(mixed, Sql.Literal("strict $.n[last]"));
+        Save("mixed-single", last.Returning(SqlTypes.NullableFloat32).ErrorOnError(), "fixed");
+        Save("mixed-double", last.Returning(SqlTypes.NullableFloat64).ErrorOnError(), "fixed");
+        Save("mixed-date-value", Sql.JsonValue(mixed, Sql.Literal("strict $.\"d.key\"[0][0]")).Returning(SqlTypes.NullableDate).ErrorOnError(), "fixed");
+        Save("mixed-date-query", Sql.JsonQuery(mixed, Sql.Literal("strict $.\"d.key\"[last]")).Returning(SqlTypes.NullableDate).ErrorOnError(), "fixed");
+        Refuse(Sql.JsonValue(mixed, bound).Returning(SqlTypes.NullableFloat32), "floating-domain");
+        Refuse(Sql.JsonValue(mixed, Sql.Literal("$.unrelated")).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Refuse(Sql.JsonQuery(mixed, Sql.Literal("$.flag")).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""{"n":1,"hidden":1e131072}""")), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""{"n":1,"hidden":"\u0000"}""")), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableFloat32), "floating-domain");
+
         foreach (var raw in new[] { """{"n":"NaN"}""", """{"n":1,"n":2}""", """{"n":1,"\u006e":2}""", """{"\u0000":1,"n":2}""", """{"n":1e131072}""" })
             Refuse(Sql.JsonValue(Sql.Literal(Sql.Json(raw)), bound).Returning(SqlTypes.NullableFloat64), "floating-domain");
         Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""["2024-02-30"]""")), bound).Returning(SqlTypes.NullableDate), "temporal-domain");
