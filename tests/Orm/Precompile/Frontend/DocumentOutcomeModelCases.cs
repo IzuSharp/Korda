@@ -61,7 +61,7 @@ internal static partial class ArrayQueryCases
             class LiteralDomains {
                 static double? Number(OrmSession s, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("[1.25]")),
                     Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableFloat64)).Single(s);
-                static System.DateOnly? Date(OrmSession s, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("[\"2024-02-29\"]"),Sql.JsonType),
+                static System.DateOnly? Date(OrmSession s, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("[\"2024-02-29\"]"),Sql.GetDataType<JsonText>()),
                     Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableDate)).Single(s);
                 static double? Dynamic(OrmSession s, string raw, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json(raw)),
                     Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableFloat64)).Single(s);
