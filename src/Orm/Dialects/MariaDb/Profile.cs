@@ -29,26 +29,21 @@ public static class MariaDbProfile
             throw Invalid("lower_case_table_names", "0, 1 or 2");
         return new SqlProfile(DatabaseFamily.MariaDb, new(11, 8, 0), new(11, 9, 0), PlaceholderStyle.Named,
             Settings.Add("lower_case_table_names", lowerCaseTableNames.ToString(CultureInfo.InvariantCulture)))
-            { Rules = MariaDbRules.Instance };
+            { Rules = MariaDbWriter.Instance };
     }
 
-    internal static DialectCapabilitySet ValidateSettings(SqlProfile profile)
+    internal static void ValidateSettings(SqlProfile profile)
     {
         if (profile.Family != DatabaseFamily.MariaDb) throw Invalid("family", "MariaDb", profile);
         if (profile.Placeholders != PlaceholderStyle.Named) throw Invalid("placeholders", "Named", profile);
-        if (profile.MinimumVersion is null || profile.MaximumExclusive is null ||
-            profile.MinimumVersion < new Version(11, 8) || profile.MinimumVersion >= profile.MaximumExclusive ||
-            profile.MaximumExclusive > new Version(11, 9, 0, 0))
-            throw Invalid("version", "[11.8.0,11.9.0)", profile);
+        if (!MariaDbLowering.SupportsInterval(profile)) throw Invalid("version", "[11.8.0,11.9.0)", profile);
         // Transport mismatches are an unsupported command contract (ORM-C07).
         if (profile.Settings.GetValueOrDefault("command_transport") != "mysqlconnector.text")
-            throw new KordaOrmException("KORM-DIALECT-001", "command_transport",
-                "MariaDB 11.8 requires the mysqlconnector.text command transport.") { Profile = profile };
+            throw MariaDbLowering.Unsupported(profile, "command_transport", "mysqlconnector.text", "Profile.Settings.command_transport");
         foreach (var (name, required) in Settings)
             if (profile.Settings.GetValueOrDefault(name) != required) throw Invalid(name, required, profile);
         if (profile.Settings.GetValueOrDefault("lower_case_table_names") is not ("0" or "1" or "2"))
             throw Invalid("lower_case_table_names", "0, 1 or 2", profile);
-        return ExpansionCatalog.Describe(profile);
     }
 
     private static KordaOrmException Invalid(string name, string required, SqlProfile? profile = null) =>

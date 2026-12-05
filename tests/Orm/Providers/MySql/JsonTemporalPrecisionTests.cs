@@ -1,13 +1,17 @@
 using Korda.Orm;
 using Korda.Orm.Execution;
+using MySqlConnector;
 
 internal static class JsonTemporalPrecisionTests
 {
-    internal static async Task Run(OrmSession session)
+    internal static async Task Run(OrmSession session, MySqlConnection connection)
     {
         await ConstructedTemporalQuery(session);
         var path = Sql.Literal("$.n", SqlTypes.Text);
         await CapturedSelector(session);
+        await ConstructedDateWithCapturedSelector(session);
+        await StoredTemporalColumns(session, connection);
+        await StoredTimestampResults(session, connection);
         long quantum = TimeSpan.TicksPerSecond;
         for (int precision = 0; precision < 6; precision++, quantum /= 10)
         {
@@ -19,6 +23,13 @@ internal static class JsonTemporalPrecisionTests
             var missing = Sql.JsonValue(Sql.Value(JsonText.Parse("{}")), path).Returning(type);
             if (await Sql.Select(missing.DefaultOnEmpty(Sql.Value<TimeOnly?>(early, type))).SingleAsync(session) != early)
                 throw new Exception("An early-morning parameter was converted to midnight.");
+            var timeQuery = Sql.JsonQuery(Sql.JsonArray(Sql.Value<TimeOnly?>(truncated, type)), Sql.Literal("$[0]")).Returning(type);
+            var instant = new DateOnly(1999, 12, 31).ToDateTime(truncated);
+            var stampQuery = Sql.JsonQuery(Sql.JsonArray(Sql.Value<DateTime?>(instant, stamp)), Sql.Literal("$[0]"))
+                .WithConditionalWrapper().Returning(SqlTypes.Timestamp);
+            if (await Sql.Select(timeQuery).SingleAsync(session) != truncated ||
+                await Sql.Select(stampQuery).SingleAsync(session) != instant)
+                throw new Exception("A temporal JSON_QUERY changed an exactly representable fraction at precision " + precision);
             await Check(type, truncated, "12:34:56.123456", "-00:00:00.000001");
             await Check(stamp, new DateOnly(2024, 2, 29).ToDateTime(truncated), "2024-02-29 12:34:56.123456", "9999-12-31 23:59:59.500000");
         }
@@ -53,6 +64,131 @@ internal static class JsonTemporalPrecisionTests
                 .DefaultOnEmpty(Sql.Value((DateOnly?)missing)).DefaultOnError(Sql.Value((DateOnly?)invalid));
             if (await Sql.Select(field).SingleAsync(session) != expected)
                 throw new Exception("Incorrect temporal outcome for captured JSON selector " + path);
+        }
+    }
+
+    private static async Task ConstructedDateWithCapturedSelector(OrmSession session)
+    {
+        var date = SqlTypes.NullableDate;
+        DateOnly? first = new DateOnly(2000, 1, 1), second = new DateOnly(2024, 2, 29);
+        DateOnly? empty = new DateOnly(1980, 1, 1), error = new DateOnly(1990, 1, 1);
+        var input = Sql.Select(Sql.Value(first, date).As("day"))
+            .UnionAll(Sql.Select(Sql.Value(second, date))).UnionAll(Sql.Select(Sql.Value((DateOnly?)null, date)))
+            .AsTable("j");
+        var day = input.Column("day", date);
+        var array = Sql.JsonArray(day);
+        var obj = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("a.b"), day));
+        foreach (var (operation, expected) in new[]
+        {
+            (Sql.JsonValue(obj.NullOnNull(), Sql.Value("$[0].\"a.b\"")), new[] { null, first, second }),
+            (Sql.JsonValue(obj.AbsentOnNull(), Sql.Value("$.\"a.b\"")), new[] { empty, first, second }),
+            (Sql.JsonQuery(array.NullOnNull(), Sql.Value("$")), new[] { error, first, second }),
+            (Sql.JsonQuery(array.AbsentOnNull(), Sql.Value("$[*]")), new[] { empty, first, second }),
+            (Sql.JsonValue(array.NullOnNull(), Sql.Value("$[0,0]")), new[] { error, error, error }),
+            (Sql.JsonQuery(array.AbsentOnNull(), Sql.Value("strict $[2]")), new[] { error, error, error })
+        })
+        {
+            var result = operation.Returning(date).DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var rows = await Sql.Select(result).From(input).OrderBy(day.Asc().NullsFirst()).ToListAsync(session);
+            if (!rows.SequenceEqual(expected))
+                throw new InvalidDataException("A captured selector lost the row's DATE, JSON null, or strict path outcome.");
+        }
+    }
+
+    private static async Task StoredTemporalColumns(OrmSession session, MySqlConnection connection)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE json_calendar_times(id INT PRIMARY KEY, stamp DATETIME(6), clock TIME(6)); " +
+            "INSERT INTO json_calendar_times VALUES(1,'2024-02-29 23:59:59.999999','12:34:56.123500')," +
+            "(2,'9999-12-31 23:59:59.999999','23:59:59.999999'),(3,NULL,NULL)";
+        await command.ExecuteNonQueryAsync();
+        try
+        {
+            var table = Table.Define(Sql.Name("json_calendar_times"));
+            var stamp = table.Column("stamp", SqlTypes.NullableTimestamp);
+            DateOnly? missing = new DateOnly(1990, 1, 1);
+            foreach (var operation in new[]
+            {
+                Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("stamp"), stamp)).AbsentOnNull(), Sql.Value("$.stamp")),
+                Sql.JsonQuery(Sql.JsonArray(stamp).AbsentOnNull(), Sql.Value("$[*]"))
+            })
+            {
+                var field = operation.Returning(SqlTypes.NullableDate).DefaultOnEmpty(Sql.Literal(missing)).ErrorOnError();
+                var rows = await Sql.Select(field).From(table).OrderBy(table.Column("id", SqlTypes.Int32).Asc()).ToListAsync(session);
+                if (!rows.SequenceEqual(new DateOnly?[] { new(2024, 2, 29), new(9999, 12, 31), missing }))
+                    throw new InvalidDataException("A constructed timestamp rounded across midnight or lost the empty outcome.");
+            }
+            var clock = table.Column("clock", SqlTypes.NullableTime);
+            var milliseconds = SqlTypes.Define<TimeOnly?>(SqlTypes.NullableTime.Descriptor with { Facets = new(Precision: 3) });
+            TimeOnly? errorTime = new TimeOnly(2, 2, 2), emptyTime = new TimeOnly(1, 1, 1);
+            var rounded = new TimeOnly(12, 34, 56, 124);
+            var selector = Sql.Value("$[0]");
+            var order = table.Column("id", SqlTypes.Int32).Asc();
+            foreach (var (operation, expected) in new[]
+            {
+                (Sql.JsonQuery(Sql.JsonArray(clock).AbsentOnNull(), selector), new TimeOnly?[] { rounded, errorTime, emptyTime }),
+                (Sql.JsonValue(Sql.JsonArray(clock).NullOnNull(), selector), new TimeOnly?[] { rounded, errorTime, null }),
+                (Sql.JsonValue(Sql.JsonArray(stamp).AbsentOnNull(), selector), new[] { errorTime, errorTime, emptyTime }),
+                (Sql.JsonQuery(Sql.JsonArray(stamp).NullOnNull(), selector), new[] { errorTime, errorTime, errorTime })
+            })
+            {
+                var field = operation.Returning(milliseconds).DefaultOnEmpty(Sql.Literal(emptyTime, milliseconds))
+                    .DefaultOnError(Sql.Literal(errorTime, milliseconds));
+                var rows = await Sql.Select(field).From(table).OrderBy(order).ToListAsync(session);
+                if (!rows.SequenceEqual(expected))
+                    throw new InvalidDataException("The stored local clock changed rounding, timestamp syntax, or the selected fallback.");
+            }
+            command.CommandText = "UPDATE json_calendar_times SET clock=CASE id WHEN 1 THEN '-00:00:01' WHEN 2 THEN '25:00:00' END";
+            await command.ExecuteNonQueryAsync();
+            var bounded = Sql.JsonValue(Sql.JsonArray(clock).NullOnNull(), selector).Returning(SqlTypes.NullableTime)
+                .DefaultOnError(Sql.Literal(errorTime));
+            var boundedRows = await Sql.Select(bounded).From(table).OrderBy(order).ToListAsync(session);
+            if (!boundedRows.SequenceEqual(new[] { errorTime, errorTime, null }))
+                throw new InvalidDataException("A stored duration outside the clock domain reached the time reader.");
+        }
+        finally
+        {
+            command.CommandText = "DROP TEMPORARY TABLE json_calendar_times";
+            await command.ExecuteNonQueryAsync();
+        }
+    }
+
+    private static async Task StoredTimestampResults(OrmSession session, MySqlConnection connection)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE json_timestamp_results(id INT PRIMARY KEY, stamp DATETIME(6), day DATE, clock TIME); " +
+            "INSERT INTO json_timestamp_results VALUES(1,'1999-12-31 23:59:59.500000','1999-12-31','23:59:59')," +
+            "(2,'2000-01-01 00:00:00.500000','2000-01-01','00:00:00')," +
+            "(3,'9999-12-31 23:59:59.999999','9999-12-31','23:59:59'),(4,NULL,NULL,NULL)";
+        await command.ExecuteNonQueryAsync();
+        try
+        {
+            var table = Table.Define(Sql.Name("json_timestamp_results"));
+            var stamp = table.Column("stamp", SqlTypes.NullableTimestamp);
+            var clock = table.Column("clock", SqlTypes.NullableTime);
+            var day = table.Column("day", SqlTypes.NullableDate);
+            var seconds = SqlTypes.Define<DateTime?>(SqlTypes.NullableTimestamp.Descriptor with { Facets = new(Precision: 0) });
+            DateTime? missing = new DateTime(1980, 1, 1), error = new DateTime(1990, 1, 1);
+            var selector = Sql.Value("$[0]");
+            foreach (var (operation, expected) in new[]
+            {
+                (Sql.JsonValue(Sql.JsonArray(stamp).AbsentOnNull(), selector),
+                    new DateTime?[] { new(1999, 12, 31, 23, 59, 59), new(2000, 1, 1, 0, 0, 1), error, missing }),
+                (Sql.JsonQuery(Sql.JsonArray(day).AbsentOnNull(), Sql.Value("$[*]")),
+                    new DateTime?[] { new(1999, 12, 31), new(2000, 1, 1), new(9999, 12, 31), missing }),
+                (Sql.JsonValue(Sql.JsonArray(clock).NullOnNull(), selector), new[] { error, error, error, null })
+            })
+            {
+                var field = operation.Returning(seconds).DefaultOnEmpty(Sql.Literal(missing, seconds)).DefaultOnError(Sql.Literal(error, seconds));
+                var rows = await Sql.Select(field).From(table).OrderBy(table.Column("id", SqlTypes.Int32).Asc()).ToListAsync(session);
+                if (!rows.SequenceEqual(expected) || rows.Any(value => value is { Kind: not DateTimeKind.Unspecified }))
+                    throw new InvalidDataException("A constructed local timestamp changed its precision, kind, or conversion outcome.");
+            }
+        }
+        finally
+        {
+            command.CommandText = "DROP TEMPORARY TABLE json_timestamp_results";
+            await command.ExecuteNonQueryAsync();
         }
     }
 

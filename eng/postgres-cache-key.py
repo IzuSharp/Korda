@@ -17,7 +17,10 @@ for path in (Path(__file__), root / "eng/postgres-tools.sh",
              Path(os.environ["CC"]).resolve(), Path("/etc/os-release")):
     with path.open("rb") as stream:
         key.update(hashlib.file_digest(stream, "sha256").digest())
+libraries = ["openssl", "zlib"]
+if sys.argv[1] == "orm":
+    libraries.append("libxml-2.0")
 for value in (sys.argv[1], platform.machine(),
-              subprocess.check_output(["pkg-config", "--modversion", "openssl", "zlib"], text=True)):
+              subprocess.check_output(["pkg-config", "--modversion", *libraries], text=True)):
     key.update(value.encode() + b"\0")
 print(key.hexdigest())

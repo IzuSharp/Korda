@@ -11,9 +11,9 @@ internal static class InsertStatementRenderer
         bool mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         if (command.Source is null) throw DmlValidator.Invalid("Insert", "INSERT requires a values or query source.");
         if (mysql && command.Target.Alias is not null)
-            throw Unsupported("KORM-DIALECT-001", "InsertTargetAlias", profile);
+            throw DmlValidator.Unsupported(profile, "KORM-DIALECT-001", "InsertTargetAlias", "Insert.Target.Alias");
         if (profile.Family == DatabaseFamily.Sqlite && command.Source is DefaultValuesSource && command.Conflict is not null)
-            throw Unsupported("KORM-DIALECT-004", "DefaultValuesConflict", profile);
+            throw DmlValidator.Unsupported(profile, "KORM-DIALECT-004", "DefaultValuesConflict", "Insert.Conflict");
 
         string? alias = null;
         if (profile.Family == DatabaseFamily.MySql && command.Source is ValuesSource && command.Conflict is not null)
@@ -105,12 +105,9 @@ internal static class InsertStatementRenderer
             DatabaseFamily.MariaDb => "VALUES(" + column + ")",
             DatabaseFamily.MySql when excluded.InputAlias is { } alias => writer.Quote(new([alias])) + "." + column,
             DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite => writer.Quote(new(["excluded"])) + "." + column,
-            _ => throw Unsupported("KORM-DIALECT-004", "ExcludedInputAlias", writer.Profile)
+            _ => throw DmlValidator.Unsupported(writer.Profile, "KORM-DIALECT-004", "ExcludedInputAlias", "Insert.Conflict.Assignments")
         });
     }
-
-    private static KordaOrmException Unsupported(string code, string form, SqlProfile profile) =>
-        new(code, form, $"The {form} grammar is unavailable for {profile.Family}.") { Profile = profile };
 
     private static string NewAlias(InsertNode command)
     {

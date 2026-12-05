@@ -58,6 +58,7 @@ internal static partial class Program
             }
             await IntegerValues(session, connection, services);
             JsonOutcomeDefaults(session);
+            JsonNullRows(connection, session);
             await Outputs(connection, services);
             await Advanced(connection, services);
             await Cidr(session, connection, services);

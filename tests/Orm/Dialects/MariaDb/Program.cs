@@ -12,6 +12,40 @@ var u = users.As("u");
 var uid = u.Column("id", SqlTypes.Int64);
 var uscore = u.Column("score", SqlTypes.NullableInt32);
 var slot = Sql.Param("id", SqlTypes.Int64);
+var aliasedInsert = Sql.InsertInto(u, uid).Values(Sql.Value(7L, SqlTypes.Int64));
+var aliasError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(aliasedInsert, profile));
+Check(aliasError.Profile == profile && aliasError.ExpressionPath == "Insert.Target.Alias" &&
+    aliasError.Message == "Feature 'InsertTargetAlias' is not supported by profile 'MariaDb'.", aliasError.Message);
+var keyedTable = Table.Define(Sql.Name("keyed"), [new(["id"], true, true)]);
+var keyedId = keyedTable.Column("id", SqlTypes.Int64);
+var keyedMerge = Sql.MergeInto(keyedTable, keyedId).Key(keyedId).Values(7L);
+var keyError = Reject("KORM-DIALECT-004", () => SqlRenderer.Render(keyedMerge, profile));
+Check(keyError.Profile == profile && keyError.ExpressionPath == "KeyedMerge.Keys" &&
+    keyError.Message == "Conflict policy 'KeyedMerge' cannot preserve its declared target on 'MariaDb'.", keyError.Message);
+var unsafeSort = Sql.Rand().Asc().NullsLast();
+var orderingError = Reject("KORM-DIALECT-006", () => SqlRenderer.Render(
+    Sql.Select(uid).From(u).OrderBy(uid.Asc(), unsafeSort), profile));
+Check(orderingError.Operation == "order.nulls" && orderingError.Profile == profile &&
+    orderingError.ExpressionPath == "OrderBy[1].Expression" &&
+    orderingError.Message == "Lowering 'order.nulls' cannot preserve evaluation semantics at 'OrderBy[1].Expression'.", orderingError.Message);
+var orderedWindow = Sql.Window().OrderBy(uid.Asc(), unsafeSort);
+var windowError = Reject("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(Sql.RowNumber().Over(orderedWindow)).From(u), profile));
+Check(windowError.ExpressionPath == "Window.OrderBy[1].Expression" &&
+    windowError.Message == "Lowering 'order.nulls' cannot preserve evaluation semantics at 'Window.OrderBy[1].Expression'.", windowError.Message);
+var orderedMultiset = Sql.MultisetAgg(uid).OrderBy(uid.Asc(), unsafeSort);
+var aggregateError = Reject("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(orderedMultiset).From(u), profile));
+Check(aggregateError.ExpressionPath == "WithinGroup[1].Expression", aggregateError.Message);
+var projectedRandom = Sql.Rand().As("observed");
+var projectedSort = Sql.Select(uid, projectedRandom).From(u);
+var projectedLast = SqlRenderer.Render(projectedSort.OrderBy(projectedRandom.Asc().NullsLast()), profile);
+Check(projectedLast.Sql.EndsWith("ORDER BY 2 ASC", StringComparison.Ordinal) &&
+    projectedLast.Sql.Split("RAND()", StringSplitOptions.None).Length == 2, "sort the projected random value once");
+var projectedRank = Sql.RowNumber().Over(Sql.Window().OrderBy(uid.Asc())).As("ranked");
+var rankedSort = SqlRenderer.Render(Sql.Select(projectedRank).From(u).OrderBy(projectedRank.Desc().NullsFirst()), profile);
+Check(rankedSort.Sql.EndsWith("ORDER BY 1 DESC", StringComparison.Ordinal), "order by a projected non-null window rank");
+var hintedOrder = SqlRenderer.Render(projectedSort.Hint(profile, "/* projected */").OrderBy(projectedRandom.Desc().NullsFirst()), profile);
+Check(hintedOrder.Sql.Contains("/* projected */", StringComparison.Ordinal) &&
+    hintedOrder.Sql.EndsWith("ORDER BY 2 DESC", StringComparison.Ordinal), "hinted SELECT retains the projected order key");
 var projection = Sql.Select(uid.As("Id")).From(u);
 var repeat = SqlRenderer.Render(projection.Where(uid.Eq(slot).Or(uid.Gt(slot))), profile);
 Check(repeat.Parameters.Select(p => (p.Slot, p.Name)).SequenceEqual([(slot.Id, "p0"), (slot.Id, "p1")])
@@ -60,7 +94,37 @@ foreach (var setting in new[] { "ORACLE", "SIMULTANEOUS_ASSIGNMENT", "HIGH_NOT_P
 var ids = Sql.ListParam("ids", SqlTypes.Int64);
 Reject("KORM-DIALECT-002", () => SqlRenderer.Render(projection.Where(uid.In(ids)), profile, RenderShape.Empty.WithList(ids, 65536)));
 Reject("KORM-DIALECT-003", () => SqlRenderer.Render(projection, profile with { MaximumExclusive = new(12, 0) }));
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.Remove("command_transport") }));
+foreach (var (minimum, maximum) in new[] { (new Version(11, 8), new Version(11, 8, 0)), (new Version(11, 8, 0), new Version(11, 8, 0, 0)) })
+{
+    var empty = profile with { MinimumVersion = minimum, MaximumExclusive = maximum };
+    try { SqlRenderer.Render(projection, empty); throw new InvalidOperationException("An empty version interval produced SQL."); }
+    catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-003" && error.Operation == "profile.version" &&
+        error.Profile == empty && error.Message == "Profile setting 'version' must be '[11.8.0,11.9.0)'.") { }
+}
+var patchInterval = profile with { MinimumVersion = new Version(11, 8), MaximumExclusive = new Version(11, 8, 1) };
+Check(SqlRenderer.Render(projection, patchInterval).Sql == SqlRenderer.Render(projection, profile).Sql, "nonempty patch interval");
+var castError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
+Check(castError.Operation == "mariadb.cast" && castError.Profile == profile && castError.ExpressionPath == "Cast.Type" &&
+    castError.Message == "Feature 'CAST(boolean)' is not supported by profile 'MariaDb'.", castError.Message);
+var unsupportedClock = Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime)));
+var unsupportedField = Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u);
+foreach (var (node, storagePath) in new[] { (unsupportedClock.Node, "Parameter.Type"), (unsupportedField.Node, "Column.Type") })
+{
+    var error = Reject("KORM-DIALECT-001", () => profile.Rules!.Lower(node, profile));
+    Check(error.Operation == "mariadb.type" && error.Profile == profile && error.ExpressionPath == storagePath &&
+        error.Message == "Feature 'timetz' is not supported by profile 'MariaDb'.", error.Message);
+}
+var literalError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(new DateOnly(999, 12, 31), SqlTypes.Date)), profile));
+Check(literalError.Operation == "mariadb.literal.date" && literalError.ExpressionPath == "Literal.Value" && literalError.Profile == profile &&
+    literalError.Message == "Feature 'mariadb.literal.date' is not supported by profile 'MariaDb'.", literalError.Message);
+var clockError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(unsupportedClock, profile));
+Check(clockError.Operation == "mariadb.type" && clockError.Profile == profile && clockError.ExpressionPath == "Parameter.Type" &&
+    clockError.Message == "Feature 'timetz' is not supported by profile 'MariaDb'.", clockError.Message);
+var missingTransport = profile with { Settings = profile.Settings.Remove("command_transport") };
+var transportError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, missingTransport));
+Check(transportError.Operation == "command_transport" && transportError.Profile == missingTransport &&
+    transportError.ExpressionPath == "Profile.Settings.command_transport" &&
+    transportError.Message == "Feature 'mysqlconnector.text' is not supported by profile 'MariaDb'.", transportError.Message);
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.SetItem("command_transport", "prepared") }));
 var outer = users.As("U");
 var joined = projection.Join(outer, uid.Eq(outer.Column("id", SqlTypes.Int64)));
@@ -95,9 +159,9 @@ static void Check(bool condition, string detail)
     if (!condition) throw new InvalidOperationException(detail);
 }
 
-static void Reject(string code, Action render)
+static KordaOrmException Reject(string code, Action render)
 {
     try { render(); }
-    catch (KordaOrmException error) when (error.Code == code) { return; }
+    catch (KordaOrmException error) when (error.Code == code) { return error; }
     throw new InvalidOperationException("Expected " + code);
 }

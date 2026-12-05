@@ -9,15 +9,19 @@ import mysql_json_value
 import sqlite_json_doc_choice
 import sqlite_json_paths
 import sqlite_json_regex
+import sqlite_json_temporal_items
 import sqlite_json_column_paths
 import postgres_json_value_defaults
 import mysql_document_paths
 import mysql_stored_paths
 import mysql_temporal_precision
+import mysql_json_query_temporals
 import os
 import platform
 import shlex
 import sqlite3
+import sqlite_json_absolute_date
+import sqlite_json_stored_float
 import sqlite_json_scalar_wire
 import sqlite_json_query_wire
 import sqlite_json_decimal
@@ -63,6 +67,7 @@ def aggregate_profiles(family, row):
 def verify_sqlite(directory):
     sqlite_json_regex.verify_local(directory)
     sqlite_json_decimal.verify_local(directory)
+    sqlite_json_temporal_items.verify(directory)
     sqlite_json_column_paths.verify(directory)
     with sqlite3.connect(":memory:") as db:
         assert db.execute((directory / "Sqlite-inspection.sql").read_text()).fetchone() == (17, 23, "<r/>", 29)
@@ -85,10 +90,10 @@ def verify_sqlite(directory):
     print(f"SQLite {sqlite3.sqlite_version} verified JSON null, missing and quoted keys, nesting, mutation and empty aggregates.")
 
 
-def verify_postgres(psql, directory):
+def verify_postgres(psql, directory, env=None):
     def run(sql):
         return subprocess.run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"], text=True, check=True,
-                              stdout=subprocess.PIPE, input=sql).stdout.strip()
+                              stdout=subprocess.PIPE, input=sql, env=env).stdout.strip()
 
     assert run((directory / "PostgreSql-inspection.sql").read_text()) == "17|23|<r/>|29"
     sqlite_json_scalar_wire.verify(directory, run)
@@ -97,11 +102,17 @@ def verify_postgres(psql, directory):
     sqlite_json_paths.verify_narrow_oracle(directory, run)
     sqlite_json_paths.verify_floating_query_paths(directory, run)
     sqlite_json_doc_choice.verify(directory, run)
+    sqlite_json_temporal_items.verify(directory, run)
     sqlite_json_decimal.verify(directory, run)
+    sqlite_json_stored_float.verify(directory, run)
+    sqlite_json_absolute_date.verify(directory, run)
+    sqlite_json_absolute_date.verify_explicit_offsets(directory, run)
+    sqlite_json_absolute_date.verify_local_clocks(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
+    mysql_json_query_temporals.verify_oracle(run)
     postgres_json_value_defaults.verify(directory, run)
     mysql_json_query_numbers.verify_postgres(run)
-    mysql_stored_paths.verify_postgres(psql)
+    mysql_stored_paths.verify_postgres(psql, env)
     sqlite_json_regex.verify_oracle(directory, run)
     sqlite_json_column_paths.verify_oracle(directory, run)
     row = json.loads(run((directory / "postgres.sql").read_text()))

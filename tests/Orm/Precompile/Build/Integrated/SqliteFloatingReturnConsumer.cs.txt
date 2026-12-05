@@ -12,6 +12,71 @@ internal static class SqliteFloatingReturnConsumer
             if (Bits(expected) != Bits(compiled) || Bits(expected) != Bits(ordinary))
                 throw new InvalidDataException($"Expected SQLite floating result bits {Bits(expected)}, got {Bits(compiled)} / {Bits(ordinary)}.");
         }
+        var binaryWord = Sql.Json("""{"n":"0x1.000000000000080000001p0"}""");
+        var singleWord = Sql.Json("""{"n":"0x1.00000100000000000001p0"}""");
+        foreach (var read in new Func<OrmSession, Func<JsonText?>, Func<JsonText?>, string, double?>[] {
+            SqliteFloatingReturnQueries.StoredChoiceValue, OrdinarySqliteFloatingReturnQueries.StoredChoiceValue })
+        {
+            var trace = new List<string>();
+            JsonText? Capture(string role, JsonText? document) { trace.Add(role); return document; }
+            double? value = read(session, () => Capture("first", binaryWord), () => Capture("second", singleWord), "$.n");
+            if (value != BitConverter.Int64BitsToDouble(0x3ff0000000000001L) || !trace.SequenceEqual(["second", "first"]))
+                throw new InvalidDataException("A stored JSON choice changed capture order or rounded a hexadecimal tie twice.");
+            Equal(null, read(session, () => null, () => null, "$.n"), null);
+        }
+        Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.StoredCaseValue(session, 0, null, singleWord),
+            OrdinarySqliteFloatingReturnQueries.StoredCaseValue(session, 0, null, singleWord));
+        var rawNumbers = Sql.Json("""{"n":["0x1.fp2","0x1.00000100000000000001p0","-0x0p-5","-INF","Infinity","0x1p-1074","1_0","nan(payload)",null]}""");
+        foreach (var (path, single, wide) in new (string,float?,double?)[] {
+            ("$.n[0]", 7.75f, 7.75), ("$.n[1]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
+            ("$.n[2]", -0.0f, -0.0), ("$.n[3]", float.NegativeInfinity, double.NegativeInfinity),
+            ("$.n[4]", float.PositiveInfinity, double.PositiveInfinity), ("$.n[5]", -17, double.Epsilon),
+            ("$.n[6]", -17, -17), ("$.n[8]", null, null), ("$.missing", 19, 19), ("strict $.missing", -17, -17) })
+        {
+            int calls = 0;
+            string Path() { calls++; return path; }
+            Equal(single, SqliteFloatingReturnQueries.StoredValueSingle(session, rawNumbers, Path), OrdinarySqliteFloatingReturnQueries.StoredValueSingle(session, rawNumbers, Path));
+            Equal(wide, SqliteFloatingReturnQueries.StoredValueDouble(session, rawNumbers, Path), OrdinarySqliteFloatingReturnQueries.StoredValueDouble(session, rawNumbers, Path));
+            if (calls != 4) throw new InvalidDataException("The stored floating path changed its capture count.");
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, Func<string>, double?>[] {
+            SqliteFloatingReturnQueries.StoredValueDouble, OrdinarySqliteFloatingReturnQueries.StoredValueDouble })
+        {
+            try
+            {
+                read(session, rawNumbers, () => "$.n[7]");
+                throw new InvalidDataException("A NaN became SQLite NULL or an ON ERROR default.");
+            }
+            catch (Exception ex) when (ex.ToString().Contains("KORDA-SQLITE-UNREPRESENTABLE-FLOAT-NAN", StringComparison.Ordinal)) { }
+        }
+        foreach (var (path, single, wide) in new (string,float?,double?)[] {
+            ("$.n[0]", -0.0f, -0.0), ("$.n[1]", -0.0f, -0.0),
+            ("$.n[2]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
+            ("$.n[3]", (float)9.755279571778865e23, BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            ("$.n[4]", -17, -17), ("$.n[5]", -17, -17), ("$.n[6]", 0.0f, 0.0),
+            ("$.n[7]", 0.0f, 0.0), ("$.n[8]", null, null), ("$.n[9]", -12.5f, -12.5),
+            ("$.missing", 19, 19), ("strict $.missing", -17, -17) })
+        {
+            int captures = 0;
+            string Path() { captures++; return path; }
+            Equal(single, SqliteFloatingReturnQueries.NumericStringSingle(session, Path), OrdinarySqliteFloatingReturnQueries.NumericStringSingle(session, Path));
+            Equal(wide, SqliteFloatingReturnQueries.NumericStringDouble(session, Path), OrdinarySqliteFloatingReturnQueries.NumericStringDouble(session, Path));
+            if (captures != 4) throw new InvalidDataException("The decimal string selector was evaluated an unexpected number of times.");
+        }
+        Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.MixedLiteralSingle(session),
+            OrdinarySqliteFloatingReturnQueries.MixedLiteralSingle(session));
+        Equal(1.0000000596046448, SqliteFloatingReturnQueries.MixedLiteralDouble(session), OrdinarySqliteFloatingReturnQueries.MixedLiteralDouble(session));
+        foreach (var (path, single, wide) in new (string,float?,double?)[] {
+            ("$.n[0]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
+            ("$.n[1]", (float)9.755279571778865e23, BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            ("$.n[2]", -17, -17), ("$.n[3]", 0, 0), ("$.n[4]", null, null), ("$.absent", 19, 19), ("strict $.absent", -17, -17) })
+        {
+            int calls = 0;
+            string Path() { calls++; return path; }
+            Equal(single, SqliteFloatingReturnQueries.LiteralSingle(session, Path), OrdinarySqliteFloatingReturnQueries.LiteralSingle(session, Path));
+            Equal(wide, SqliteFloatingReturnQueries.LiteralDouble(session, Path), OrdinarySqliteFloatingReturnQueries.LiteralDouble(session, Path));
+            if (calls != 4) throw new InvalidDataException("A literal numeric document changed path capture count.");
+        }
         var decimalInput = Sql.Json("""{"n":9.75527957177886534878744040434e23}""");
         Equal(BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd),
             SqliteFloatingReturnQueries.StoredDouble(session, decimalInput, "$.n"),
@@ -79,9 +144,40 @@ internal static class SqliteFloatingReturnConsumer
             catch (InvalidOperationException ex) when (ReferenceEquals(ex, failure)) { }
             if (!trace.SequenceEqual(["second"])) throw new InvalidDataException("COALESCE evaluated a later capture after an exception.");
         }
+        var negative = Sql.Json("""{"n":-9.75527957177886534878744040434e23}""");
+        foreach (var (left, right, pick, filtered, absolute) in new (JsonText?, JsonText?, int, float?, double?)[] {
+            (aboveHalf, negative, 0, BitConverter.UInt32BitsToSingle(0x3f800001), BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            (nonnumeric, good, 1, 19, -17), (null, good, 0, 3.5f, 3.5), (absent, good, 1, 19, 19),
+            (null, null, 1, null, null) })
+        {
+            Equal(filtered, SqliteFloatingReturnQueries.FilteredCoalescedValue(session, left, right),
+                OrdinarySqliteFloatingReturnQueries.FilteredCoalescedValue(session, left, right));
+            Equal(absolute, SqliteFloatingReturnQueries.AbsoluteCaseValue(session, pick, left, right),
+                OrdinarySqliteFloatingReturnQueries.AbsoluteCaseValue(session, pick, left, right));
+        }
         var belowZero = Sql.Json("""{"n":-0.00000000000000000001}""");
         Equal(-1d, SqliteFloatingReturnQueries.FloorDouble(session, belowZero),
             OrdinarySqliteFloatingReturnQueries.FloorDouble(session, belowZero));
+        foreach (var (pick, a, b, path, value, query) in new (int, long?, long?, string, double?, float?)[] {
+            (1, 9007199254740993, 7, "$.v[0]", 9007199254740992d, 9007199254740992f),
+            (0, 7, -16777217, "$.v[0]", -16777217d, -16777216f), (1, null, 13, "$.v[0]", 13, 13),
+            (0, 1, null, "$.v[0]", null, -17), (1, 1, 2, "$.absent", 19, 19),
+            (0, 1, 2, "strict $.absent", -17, -17), (1, 1, 2, "$", -17, -17) })
+        {
+            double? Evaluate(Func<OrmSession, int, Func<long?>, Func<long?>, string, double?> read)
+            {
+                var trace = new List<string>();
+                long? Read(string name, long? n) { trace.Add(name); return n; }
+                var result = read(session, pick, () => Read("first", a), () => Read("second", b), path);
+                if (!trace.SequenceEqual(["first", "second"])) throw new InvalidDataException("Integral document capture order changed.");
+                return result;
+            }
+            Equal(value, Evaluate(SqliteFloatingReturnQueries.IntegralValue), Evaluate(OrdinarySqliteFloatingReturnQueries.IntegralValue));
+            Equal(query, SqliteFloatingReturnQueries.IntegralQuery(session, pick, a, b, path), OrdinarySqliteFloatingReturnQueries.IntegralQuery(session, pick, a, b, path));
+            var chosen = pick == 1 ? a : b;
+            Equal((float?)chosen, SqliteFloatingReturnQueries.MixedValue(session, pick, a, b), OrdinarySqliteFloatingReturnQueries.MixedValue(session, pick, a, b));
+            Equal((double?)chosen ?? -17, SqliteFloatingReturnQueries.MixedQuery(session, pick, a, b), OrdinarySqliteFloatingReturnQueries.MixedQuery(session, pick, a, b));
+        }
         const long aboveIntegerHalf = 4611686293305294849L;
         Equal(BitConverter.UInt32BitsToSingle(0x5e800001), SqliteFloatingReturnQueries.IntegerSingle(session, aboveIntegerHalf),
             OrdinarySqliteFloatingReturnQueries.IntegerSingle(session, aboveIntegerHalf));

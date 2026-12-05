@@ -13,6 +13,8 @@ internal sealed class SqliteWriter : IDialectRules
     {
         switch (node)
         {
+            case ParameterNode { Type.Id.Value: "timetz" } or ColumnNode { Type.Id.Value: "timetz" }:
+                throw SqliteCapabilityTable.Unsupported(writer.Profile, "Sqlite.Type", "timetz", node.Kind + ".Type");
             case LiteralNode literal when SqliteLiteralWriter.Write(literal, writer):
                 return;
             case TruthNode truth:

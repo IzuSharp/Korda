@@ -9,6 +9,36 @@ var id = u.Column("id", SqlTypes.Int64);
 var score = u.Column("score", SqlTypes.Int64);
 var nullableScore = u.Column("score", SqlTypes.NullableInt64);
 var n = Sql.Param("n", SqlTypes.Int64);
+var aliasedInsert = Sql.InsertInto(u, id).Values(Sql.Value(7L, SqlTypes.Int64));
+var aliasError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(aliasedInsert, profile));
+Check(aliasError.Profile == profile && aliasError.ExpressionPath == "Insert.Target.Alias" &&
+    aliasError.Message == "Feature 'InsertTargetAlias' is not supported by profile 'MySql'.", aliasError.Message);
+var keyedTable = Table.Define(Sql.Name("keyed"), [new(["id"], true, true)]);
+var keyedId = keyedTable.Column("id", SqlTypes.Int64);
+var keyedMerge = Sql.MergeInto(keyedTable, keyedId).Key(keyedId).Values(7L);
+var keyError = Fail("KORM-DIALECT-004", () => SqlRenderer.Render(keyedMerge, profile));
+Check(keyError.Profile == profile && keyError.ExpressionPath == "KeyedMerge.Keys" &&
+    keyError.Message == "Conflict policy 'KeyedMerge' cannot preserve its declared target on 'MySql'.", keyError.Message);
+var unsafeSort = Sql.Rand().Asc().NullsLast();
+var orderingError = Fail("KORM-DIALECT-006", () => SqlRenderer.Render(
+    Sql.Select(id).From(u).OrderBy(id.Asc(), unsafeSort), profile));
+Check(orderingError.Operation == "order.nulls" && orderingError.Profile == profile &&
+    orderingError.ExpressionPath == "OrderBy[1].Expression" &&
+    orderingError.Message == "Lowering 'order.nulls' cannot preserve evaluation semantics at 'OrderBy[1].Expression'.", orderingError.Message);
+var orderedWindow = Sql.Window().OrderBy(id.Asc(), unsafeSort);
+var windowError = Fail("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(Sql.RowNumber().Over(orderedWindow)).From(u), profile));
+Check(windowError.ExpressionPath == "Window.OrderBy[1].Expression" &&
+    windowError.Message == "Lowering 'order.nulls' cannot preserve evaluation semantics at 'Window.OrderBy[1].Expression'.", windowError.Message);
+var projectedRandom = Sql.Rand().As("observed");
+var projectedSort = Sql.Select(id, projectedRandom).From(u);
+var projectedLast = SqlRenderer.Render(projectedSort.OrderBy(projectedRandom.Asc().NullsLast()), profile);
+Check(projectedLast.Sql.EndsWith("ORDER BY 2 ASC", StringComparison.Ordinal) &&
+    projectedLast.Sql.Split("RAND()", StringSplitOptions.None).Length == 2, "sort the projected random value once");
+var projectedRank = Sql.RowNumber().Over(Sql.Window().OrderBy(id.Asc())).As("ranked");
+var rankedSort = SqlRenderer.Render(Sql.Select(projectedRank).From(u).OrderBy(projectedRank.Desc().NullsFirst()), profile);
+Check(rankedSort.Sql.EndsWith("ORDER BY 1 DESC", StringComparison.Ordinal), "order by a projected non-null window rank");
+Fail("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(id.As("observed")).From(u)
+    .OrderBy(projectedRandom.Asc().NullsLast()), profile));
 var query = Sql.Select(id.As("Id")).From(u);
 var repeat = SqlRenderer.Render(query.Where(score.Ge(n).Or(id.Eq(n))).OrderBy(id.Asc()), profile);
 Snapshot("mysql-repeat", repeat.Sql,
@@ -65,10 +95,21 @@ foreach (var mode in new[] { 0, 1, 2 })
     if (mode == 0) Check(SqlRenderer.Render(joined, actual).Sql.EndsWith("CROSS JOIN `users` AS `U`", StringComparison.Ordinal), "case-sensitive aliases");
     else Fail("KORM-SCOPE-002", () => SqlRenderer.Render(joined, actual));
 }
-Fail("KORM-DIALECT-003", () => MySqlProfile.Create(3));
+var invalidCaseMode = Fail("KORM-DIALECT-003", () => MySqlProfile.Create(3));
+Check(invalidCaseMode.Operation == "lower_case_table_names" &&
+    invalidCaseMode.Message == "Profile setting 'lower_case_table_names' must be '0, 1 or 2'.", invalidCaseMode.Message);
 foreach (var key in profile.Settings.Keys.Where(key => key != "command_transport"))
-    Fail("KORM-DIALECT-003", () => SqlRenderer.Render(query, profile with { Settings = profile.Settings.Remove(key) }));
-Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile with { Settings = profile.Settings.Remove("command_transport") }));
+{
+    var changed = profile with { Settings = profile.Settings.Remove(key) };
+    var error = Fail("KORM-DIALECT-003", () => SqlRenderer.Render(query, changed));
+    string required = key == "lower_case_table_names" ? "0, 1 or 2" : profile.Settings[key];
+    Check(error.Operation == key && error.Profile == changed && error.Message == $"Profile setting '{key}' must be '{required}'.", error.Message);
+}
+var missingTransport = profile with { Settings = profile.Settings.Remove("command_transport") };
+var transportError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, missingTransport));
+Check(transportError.Operation == "mysql.transport" && transportError.Profile == missingTransport &&
+    transportError.ExpressionPath == "Profile.Settings.command_transport" &&
+    transportError.Message == "Feature 'mysqlconnector.text' is not supported by profile 'MySql'.", transportError.Message);
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile with { Settings = profile.Settings.SetItem("command_transport", "prepared") }));
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile with { MinimumVersion = new Version(8,3,99) }));
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile with { MaximumExclusive = new Version(8,5,1) }));
@@ -83,7 +124,25 @@ var captured = SqlRenderer.RenderAndBind(Sql.Select(Sql.Value("a'\\\0b", SqlType
 Check(captured.Template.Sql == "SELECT @p0 AS `s`", "captured text");
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")), profile));
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("pg", AdvancedTypeCatalog.Jsonb)).From(u), profile));
-Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
+var castError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
+Check(castError.Operation == "mysql.cast" && castError.Profile == profile && castError.ExpressionPath == "Cast.Type" &&
+    castError.Message == "Feature 'CAST(boolean)' is not supported by profile 'MySql'.", castError.Message);
+
+Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u), profile));
+var unsupportedClock = Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime)));
+var unsupportedField = Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u);
+foreach (var (node, storagePath) in new[] { (unsupportedClock.Node, "Parameter.Type"), (unsupportedField.Node, "Column.Type") })
+{
+    var error = Fail("KORM-DIALECT-001", () => profile.Rules!.Lower(node, profile));
+    Check(error.Operation == "mysql.type" && error.Profile == profile && error.ExpressionPath == storagePath &&
+        error.Message == "Feature 'timetz' is not supported by profile 'MySql'.", error.Message);
+}
+var literalError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(new DateOnly(999, 12, 31), SqlTypes.Date)), profile));
+Check(literalError.Operation == "mysql.literal.date" && literalError.ExpressionPath == "Literal.Value" && literalError.Profile == profile &&
+    literalError.Message == "Feature 'mysql.literal.date' is not supported by profile 'MySql'.", literalError.Message);
+var clockError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(unsupportedClock, profile));
+Check(clockError.Operation == "mysql.type" && clockError.Profile == profile && clockError.ExpressionPath == "Parameter.Type" &&
+    clockError.Message == "Feature 'timetz' is not supported by profile 'MySql'.", clockError.Message);
 
 var list = Sql.ListParam("ids", SqlTypes.Int64);
 Fail("KORM-DIALECT-002", () => SqlRenderer.Render(query.Where(id.In(list)), profile, RenderShape.Empty.WithList(list, 65536)));
@@ -112,9 +171,9 @@ static void Check(bool success, string detail)
 {
     if (!success) throw new InvalidOperationException(detail);
 }
-static void Fail(string code, Action action)
+static KordaOrmException Fail(string code, Action action)
 {
     try { action(); }
-    catch (KordaOrmException error) when (error.Code == code) { return; }
+    catch (KordaOrmException error) when (error.Code == code) { return error; }
     throw new InvalidOperationException("Expected " + code);
 }

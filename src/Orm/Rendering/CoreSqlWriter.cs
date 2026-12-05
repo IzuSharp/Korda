@@ -132,11 +132,7 @@ internal static class CoreSqlWriter
         }
         Clause(" HAVING ", select.Having);
         WindowSpecificationWriter.WriteDefinitions(select.Windows, w);
-        if (!select.OrderBy.IsEmpty)
-        {
-            w.Write(" ORDER BY ");
-            Sequence(select.OrderBy, sort => WindowSpecificationWriter.Sort(sort, false, w), w);
-        }
+        WindowSpecificationWriter.WriteQueryOrder(select, w);
         QueryTailWriter.Write(select.Limit, select.Offset, select.LimitWithTies, w);
         ExpansionSqlWriter.WriteLock(select, w);
 

@@ -14,12 +14,36 @@ internal static class SqliteJsonIntegerWriter
         return null;
     }
 
-    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath) =>
+        EndsInInteger(steps, includeInt64: true) || IntegralConstructor(document, steps, dynamicPath);
+
+    internal static bool EndsInInteger(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool includeInt64)
     {
-        if (steps is [.., { Kind: 's' or 'i' or 'l' }]) return true;
-        var item = SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true);
-        return item is not null && SqlSemanticBuilder.RelationalFieldType(item)?.Id.Value is
-            "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64";
+        // Filters retain the original item. The final transforming step fixes its range.
+        for (int index = steps.Count - 1; index >= 0; index--)
+        {
+            var step = steps[index];
+            if (!SqliteJsonFilter.IsFilter(step))
+                return step.Kind is 's' or 'i' || includeInt64 && step.Kind == 'l';
+        }
+        return false;
+    }
+
+    internal static bool IntegralConstructor(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath)
+    {
+        // JSON1 serializes a signed INTEGER without converting to REAL. A
+        // non-transforming selector may retain integers, JSON null or containers.
+        if ((dynamicPath || steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r' || SqliteJsonFilter.IsFilter(step))) &&
+            SqliteJsonFixedInput.EveryScalarLeaf(document, Integer)) return true;
+        if (dynamicPath) return false;
+        return SqliteJsonFixedInput.EveryBranch(document, branch =>
+        {
+            var item = SqliteJsonFixedInput.Select(branch, steps, allowScalarFilters: true, allowScalarChoices: true);
+            return item is not null && SqliteJsonFixedInput.EveryBranch(item, Integer);
+        });
+
+        static bool Integer(SqlNode value) => value is LiteralNode or ParameterNode { ConversionId: null } &&
+            SqlSemanticBuilder.RelationalFieldType(value) is { } type && Bounds(type).HasValue;
     }
 
     internal static readonly string DecimalParts = DecimalInput(null);

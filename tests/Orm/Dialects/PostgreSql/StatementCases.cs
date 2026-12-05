@@ -13,6 +13,28 @@ internal static partial class Program
         var instant = Sql.Literal(new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero).AddTicks(10), SqlTypes.TimestampTz);
         var instantSql = SqlRenderer.Render(Sql.Select(instant.As("t")), Pg);
         Check(instantSql.Sql.Contains("CAST('2025-01-01 00:00:00.000001+00:00' AS timestamp(6) with time zone)"));
+        var offset = Sql.Value(Sql.Param("clock", SqlTypes.OffsetTime));
+        foreach (int precision in Enumerable.Range(0, 7))
+        {
+            var type = SqlTypes.Define<SqlOffsetTime>(SqlTypes.OffsetTime.Descriptor with
+                { Facets = new(Precision: precision) }, SqlTypes.OffsetTime);
+            var cast = SqlRenderer.Render(Sql.Select(offset.Cast(type).As("clock")), Pg);
+            Exact(cast.Sql, $"SELECT CAST($1 AS time({precision}) with time zone) AS \"clock\"");
+            Check(cast.Parameters is [{ Type.Facets.Precision: 6 }] && cast.Result.Columns.Single().Type == type.Descriptor);
+        }
+        var nanoseconds = SqlTypes.Define<SqlOffsetTime>(SqlTypes.OffsetTime.Descriptor with
+            { Facets = new(Precision: 9) }, SqlTypes.OffsetTime);
+        Reject("KORM-TYPE-006", () => SqlRenderer.Render(Sql.Select(offset.Cast(nanoseconds)), Pg));
+        var impreciseColumn = Sql.Select(U.Column("at", nanoseconds)).From(U);
+        var impreciseParameter = Sql.Select(Sql.Value(Sql.Param("clock", nanoseconds)));
+        foreach (var (node, path) in new[] { (impreciseColumn.Node, "Column.Type"), (impreciseParameter.Node, "Parameter.Type") })
+        {
+            var error = Reject("KORM-DIALECT-001", () => Pg.Rules!.Lower(node, Pg));
+            Check(error.Operation == "scalar.offsetTime" && error.Profile == Pg && error.ExpressionPath == path);
+            Exact(error.Message, "Feature 'scalar.offsetTime' is not supported by profile 'PostgreSql'.");
+        }
+        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(impreciseColumn, Pg));
+        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(impreciseParameter, Pg));
         var domain = DomainType<long>.Create(Sql.Name("sp.äce", """q"|:x"""), SqlTypes.Int64, _ => true);
         var f = U.Column("amount", domain.Type);
         Exact(SqlRenderer.Render(Sql.Select(f.Cast(domain.Type).As("n")).From(U), Pg).Sql,
@@ -31,12 +53,27 @@ internal static partial class Program
         var email = Users.Column("email", SqlTypes.Text);
         var insert = Sql.InsertInto(Users, id, name, score, email).Values(Sql.Value(1L, SqlTypes.Int64),
             Sql.Value("Ada2", SqlTypes.Text), Sql.Value(99L, SqlTypes.NullableInt64), Sql.Value("a", SqlTypes.Text));
+        var keyed = Sql.MergeInto(Users, id, name).Key(id).Values(1L, "Ada2");
+        var delta = Sql.NewTable(insert, Sql.Project<long>(id.As("id")));
+        var changedIds = Sql.Select(delta.Column("id", SqlTypes.Int64)).From(delta);
+        string keyedSql = SqlRenderer.Render(keyed, Pg).Sql;
+        string deltaSql = SqlRenderer.Render(changedIds, Pg).Sql;
+        foreach (var upper in new[] { new Version(19, 0, 0), new Version(19, 0, 0, 0) })
+        {
+            var equivalent = Pg with { MaximumExclusive = upper };
+            Exact(SqlRenderer.Render(keyed, equivalent).Sql, keyedSql);
+            Exact(SqlRenderer.Render(changedIds, equivalent).Sql, deltaSql);
+        }
+        var outOfRange = Pg with { MaximumExclusive = new(19, 0, 0, 1) };
+        Reject("KORM-DIALECT-003", () => SqlRenderer.Render(keyed, outOfRange));
         var update = Sql.Set(name, Sql.Excluded(name));
         var command = insert.OnConflict(id).DoUpdate(update).Returning(Sql.Project<Row<long,string>>(id.As("Id"), name.As("Name")));
         var result = SqlRenderer.RenderAndBind(command, Pg);
         Exact(result.Template.Sql, Fixture("pg-upsert"));
         Check(result.Template.Result.Columns is [{ Alias: "Id" }, { Alias: "Name" }]);
-        Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnAnyUniqueKey().DoUpdate(update), Pg));
+        var conflict = Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnAnyUniqueKey().DoUpdate(update), Pg));
+        Check(conflict.ExpressionPath == "Insert.Conflict.Target" && conflict.Profile?.Family == DatabaseFamily.PostgreSql);
+        Exact(conflict.Message, "Conflict policy 'ConflictTarget' cannot preserve its declared target on 'PostgreSql'.");
         var targeted = insert.OnConflict(id).TargetWhere(id.Gt(0L)).DoUpdate(update).ConflictUpdateWhere(name.IsNotNull());
         var sql = SqlRenderer.Render(targeted, Pg).Sql;
         Check(sql.IndexOf(" WHERE ", StringComparison.Ordinal) < sql.IndexOf(" DO UPDATE", StringComparison.Ordinal) &&
@@ -57,6 +94,12 @@ internal static partial class Program
         var r = cte.As("c");
         var query = Sql.Select(r.Column("id", SqlTypes.Int64)).From(r).With(cte);
         var with = SqlRenderer.Render(query, Pg);
+        var nested = query.AsTable("nested_change");
+        var error = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(
+            Sql.Select(nested.Column("id", SqlTypes.Int64)).From(nested), Pg));
+        Check(error.Operation == "DmlCteTopLevel" && error.Profile?.Family == DatabaseFamily.PostgreSql);
+        Check(error.ExpressionPath == "Cte.Body");
+        Exact(error.Message, "Feature 'DmlCteTopLevel' is not supported by profile 'PostgreSql'.");
         var select = (SelectNode)query.Node;
         var recursive = select with { Ctes = [select.Ctes[0] with { Recursive = true }] };
         Reject("KORM-QUERY-002", () => SqlRenderer.Render(new Query<long>(query.Projection, recursive, query.Captured), Pg));

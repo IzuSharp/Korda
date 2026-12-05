@@ -111,7 +111,7 @@ public static class SqlRenderer
         var appliedRules = applied.ToImmutable();
         SemanticValidation.Validate(lowered, active);
         var lists = SemanticValidation.Lists(lowered, shape);
-        var context = new RenderContext(active, snapshot, shape);
+        var context = new RenderContext(active, snapshot, shape, lowered);
         context.Visit(lowered, 0);
         var sql = context.Sql;
         var parameters = context.Parameters;
