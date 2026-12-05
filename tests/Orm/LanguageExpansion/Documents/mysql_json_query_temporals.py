@@ -111,6 +111,17 @@ def narrowed_cases(digits):
         yield "stamp", "9999-12-31 23:59:59.499500", "9999-12-31 23:59:59.5", "2004-05-06 00:00:00"
 
 
+def utc_cases(digits, *, scalar):
+    for name, source, oracle, _ in narrowed_cases(digits):
+        if name == "stamp" and source.startswith(("1999", "2000")):
+            yield source, oracle, oracle
+    yield "1970-01-01 00:00:01.000000", "1970-01-01 00:00:01", "1970-01-01 00:00:01"
+    if digits == 3:
+        yield "2038-01-19 03:14:07.499499", "2038-01-19 03:14:07.499", "2038-01-19 03:14:07.499"
+        yield "2038-01-19 03:14:07.499500", "2038-01-19 03:14:07.500", "2004-05-06 00:00:00"
+    yield None, None if scalar else "2004-05-06 00:00:00", None if scalar else "2004-05-06 00:00:00"
+
+
 def verify_oracle(run):
     expressions, expected = [], []
     narrowed_queries, narrow_expected = [], []
@@ -138,6 +149,19 @@ def verify_oracle(run):
                 expressions.append(f"SELECT coalesce(JSON_QUERY({source},'{path}' RETURNING {wire.replace('datetime','timestamp')} "
                                    f"{wrapper} DEFAULT '{empty}' ON EMPTY DEFAULT '{error}' ON ERROR)::text, 'NULL')")
                 expected.append((name, wire, typename_result(name, doc, empty, error)))
+    utc_queries, utc_expected = [], []
+    for digits in range(6):
+        for form, wrapper in {**WRAPPERS, "scalar": ""}.items():
+            function = "JSON_VALUE" if form == "scalar" else "JSON_QUERY"
+            for value, oracle, _ in utc_cases(digits, scalar=form == "scalar"):
+                arg = "NULL::timestamptz" if value is None else f"timestamptz '{value}+00'"
+                utc_queries.append(f"SELECT COALESCE(({function}(JSON_ARRAY({arg} NULL ON NULL),'$[0]' RETURNING timestamp({digits}) "
+                                   f"with time zone {wrapper} DEFAULT '2004-05-06 00:00:00+00' ON ERROR) AT TIME ZONE 'UTC')::text,'NULL')")
+                utc_expected.append(oracle)
+    for zone in ("UTC", "Asia/Tokyo"):
+        utc_values = run(f"BEGIN; SET LOCAL TIME ZONE '{zone}';\n" + ";\n".join(utc_queries) + "; COMMIT").splitlines()
+        for wanted, value in zip(utc_expected, utc_values, strict=True):
+            assert canonical("datetime", value) == canonical("datetime", wanted), (zone, wanted, value)
     results = run(";\n".join(narrowed_queries)).splitlines()
     for (name, digits, argument, oracle), value in zip(narrow_expected, results, strict=True):
         if name == "clock" and oracle == "24:00:00":
@@ -212,6 +236,21 @@ def verify(client, family, directory, env=None):
                 statements += ["SET @d=" + source, "EXECUTE q USING @d"]
                 expected.append(("value", wire, typename_result(name, doc, empty, error)))
             statements += ["DEALLOCATE PREPARE q"]
+    statements += ["SET @empty='2001-02-03 00:00:00', @bad='2004-05-06 00:00:00'"]
+    for digits in range(6):
+        for form in (*WRAPPERS, "scalar"):
+            query = (directory / f"{prefix}-query-temporal-narrow-utc-{digits}-{form}.sql").read_text()
+            statements += ["SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q"]
+            for value, _, wanted in utc_cases(digits, scalar=form == "scalar"):
+                statements += ["SET @instant=" + ("NULL" if value is None else f"'{value}'"), "EXECUTE q USING @empty,@bad,@instant"]
+                expected.append(("value", "datetime", wanted))
+            statements.append("DEALLOCATE PREPARE q")
+            if form == "scalar":
+                ddl = "CREATE TEMPORARY TABLE utc_result AS " + query
+                statements += ["SET @q=CONVERT(0x" + ddl.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q",
+                               "EXECUTE q USING @empty,@bad,@instant", "DEALLOCATE PREPARE q", "SHOW COLUMNS FROM utc_result",
+                               "DROP TEMPORARY TABLE utc_result"]
+                expected.append(("column", "datetime", f"datetime({digits})" if digits else "datetime"))
     statements.append("CREATE TEMPORARY TABLE temporal_rows(id INT PRIMARY KEY,payload LONGTEXT,missing DATE,invalid DATE)")
     for index, document, empty, error, _ in row_results("lax"):
         source = "NULL" if document is None else "CONVERT(0x" + json.dumps(document).encode().hex() + " USING utf8mb4)"

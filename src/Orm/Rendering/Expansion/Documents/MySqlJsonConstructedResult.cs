@@ -35,16 +35,25 @@ internal static class MySqlJsonConstructedResult
         string converted = result.CalendarDate ? "LEFT(" + value + ",10)" : value;
         string? invalidRange = null;
         if (result.NarrowPrecision is int precision)
-            (converted, invalidRange) = MySqlJsonTemporal.RoundConstructed(value, result.Store, precision);
+            (converted, invalidRange) = MySqlJsonTemporal.RoundConstructed(value, result.Store, precision, utcInstant: target.Id.Value == "timestamptz");
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0" + (omitNull ? " OR " + value + " IS NULL" : "") + " THEN ");
         Outcome(node.OnEmpty);
         // PostgreSQL accepts a single wrapped ISO temporal. A wrapped number
         // cannot be read as NUMERIC, and a serialized JSON null selects ON ERROR.
         string invalid = result.Numeric && query && node.Wrapper == JsonWrapper.Unconditional ? "1=1" : value + " IS NULL";
         if (result.CalendarDate) invalid += " OR " + MySqlJsonTemporal.InvalidDate(converted);
-        if (invalidRange is not null) invalid += " OR " + invalidRange;
+        if (invalidRange is not null)
+        {
+            if (query) invalid += " OR " + invalidRange;
+            else
+            {
+                // JSON_VALUE maps a JSON null to SQL NULL even when ON ERROR has a default.
+                writer.Write(" WHEN " + value + " IS NULL THEN NULL");
+                invalid = invalidRange;
+            }
+        }
         writer.Write(" WHEN " + invalid + " THEN ");
-        if (query) Outcome(node.OnError);
+        if (query || invalidRange is not null) Outcome(node.OnError);
         else writer.Write("NULL");
         writer.Write(" ELSE " + converted + " END AS " + result.Store + ") FROM JSON_TABLE(");
         writer.Visit(omitNull ? document with { NullPolicy = DocumentNullPolicy.Null } : document, 0);
@@ -90,10 +99,10 @@ internal static class MySqlJsonConstructedResult
         }
         if (UtcPrecision(target) is int output)
         {
-            if (UtcPrecision(source) is not int input || input > output || profile.Settings.GetValueOrDefault("time_zone") != "+00:00")
+            if (UtcPrecision(source) is not int input || profile.Settings.GetValueOrDefault("time_zone") != "+00:00")
                 return null;
             return new(FormattableString.Invariant($"DATETIME({output})"), "json-path.constructed-utc",
-                "document.mysql-family.constructed-utc", "clock.utc-datetime");
+                "document.mysql-family.constructed-utc", "clock.utc-datetime", NarrowPrecision: input > output ? output : null);
         }
         var optional = MySqlJsonTemporal.Optional(target) ?? target;
         if (!query || MySqlJsonTemporal.Store(optional) is not { } store) return null;
