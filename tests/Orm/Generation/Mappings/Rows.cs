@@ -90,6 +90,20 @@ internal static class InaccessibleType
     [DbRow]
     private sealed record PrivateDto(long Id);
 }
+#elif BAD_FILE_LOCAL
+file sealed record FileOnly(long Id);
+
+file static class FileLocalScope
+{
+    [DbRow]
+    internal sealed record Item(long Id);
+
+    internal static void Request(IField field)
+    {
+        _ = Sql.Project<Envelope<FileOnly[]>>(field);
+        _ = typeof(Row<FileOnly, long>);
+    }
+}
 #elif BAD_UNMAPPED
 internal sealed record Unconstructible
 {
