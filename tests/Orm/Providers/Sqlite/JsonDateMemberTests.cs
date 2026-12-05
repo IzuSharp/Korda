@@ -20,6 +20,7 @@ internal static partial class Program
         var items = Table.Define(Sql.Name("temporal_value_items"));
         CheckConstructedCalendars(session, items);
         CheckStoredDateColumns(session, profile);
+        CheckFrozenDateRowPaths(session, profile);
         SqlTemplates.DeclareMutation("CREATE TEMP TABLE integer_dates (id INTEGER,doc TEXT)", profile, [])
             .Bind(ParameterValues.Empty).Execute(session);
         SqlTemplates.DeclareMutation("""INSERT INTO integer_dates VALUES (1,'{"v":"240229"}'),(2,'{"v":691231}'),(3,'{"v":100000101}')""", profile, [])
@@ -427,6 +428,61 @@ internal static partial class Program
             var stampRows = Sql.Select(stamps).From(items).OrderBy(id.Asc()).ToList(session);
             Check(dayRows.SequenceEqual(Enumerable.Repeat<DateOnly?>(DateOnly.MaxValue, 5).Prepend(firstDay)) &&
                 stampRows.SequenceEqual(Enumerable.Repeat<DateTime?>(lastStamp, 5).Prepend(DateTime.MinValue)));
+        }
+    }
+
+    private static void CheckFrozenDateRowPaths(OrmSession session, SqlProfile profile)
+    {
+        SqlTemplates.DeclareMutation("CREATE TEMP TABLE day_paths (p TEXT, fallback TEXT)", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        SqlTemplates.DeclareMutation("""
+            INSERT INTO day_paths VALUES ('$.v','1970-01-01'), ('$[0]','1980-01-01'), ('strict $.missing','1990-01-01')
+            """, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        var table = Table.Define(Sql.Name("day_paths"));
+        var selector = table.Column("p", SqlTypes.Text);
+        var fallback = table.Column("fallback", SqlTypes.NullableDate);
+        var slot = Sql.Param("frozen", Sql.GetDataType<JsonText?>());
+        var document = Sql.Value(slot);
+        var leap = new DateOnly(2024, 2, 29);
+        foreach (bool query in new[] { false, true })
+        {
+            var receiver = query ? Sql.JsonQuery(document, selector) : Sql.JsonValue(document, selector);
+            var selected = Sql.Select(receiver.Returning(SqlTypes.NullableDate).NullOnEmpty().DefaultOnError(fallback)).From(table);
+            var template = SqlRenderer.Render(selected, profile);
+            Check(template.Parameters.Count(x => x.Slot == slot.Id) == 1);
+            var source = query ? """[["2024-02-29"]]""" : """{"v":"now","v":"2024-02-29"}""";
+            var actual = template.Bind(ParameterValues.Empty.With(slot, (JsonText?)Sql.Json(source))).ToList(session);
+            Check(template.Bind(ParameterValues.Empty.With(slot, (JsonText?)null)).ToList(session).SequenceEqual(new DateOnly?[3]));
+            if (query)
+            {
+                string nested = new string('[', 64) + "\"2024-02-29\"" + new string(']', 64);
+                var deep = template.Bind(ParameterValues.Empty.With(slot, (JsonText?)JsonText.Parse(nested))).ToList(session);
+                Check(deep.Contains(leap));
+            }
+            DateOnly?[] expected = query
+                ? [null, leap, new DateOnly(1990, 1, 1)]
+                : [leap, new DateOnly(1980, 1, 1), new DateOnly(1990, 1, 1)];
+            Check(actual.Order().SequenceEqual(expected.Order()));
+            if (query)
+            {
+                // A row can select the root. PostgreSQL reads the zone name in
+                // this whole object and returns the date at the root path.
+                var keyed = ParameterValues.Empty.With(slot, (JsonText?)Sql.Json("""{"UTC":"2024-02-29"}"""));
+                try
+                {
+                    template.Bind(keyed);
+                    throw new InvalidOperationException("A root object's date was discarded without a proven conversion.");
+                }
+                catch (KordaOrmException error) when (error.Operation == "document.sqlite.json-path.temporal-domain") { }
+            }
+            var uncertain = ParameterValues.Empty.With(slot, (JsonText?)Sql.Json("""{"v":"2024-02-29","unproved":"now"}"""));
+            try
+            {
+                template.Bind(uncertain);
+                throw new InvalidOperationException("An unknown row selector was treated as a known temporal source.");
+            }
+            catch (KordaOrmException error) when (error.Operation == "document.sqlite.json-path.temporal-domain") { }
+            Check(SqlRenderer.Render(selected.Where(Sql.False()), profile).Bind(uncertain).ToList(session).Count == 0);
         }
     }
 }

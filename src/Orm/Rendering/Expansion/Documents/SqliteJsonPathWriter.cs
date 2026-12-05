@@ -64,7 +64,11 @@ internal static class SqliteJsonPathWriter
         // is safe in either case; a possible dependency on session context is not proof
         // that a row will evaluate the projection.
         bool conditionalDate = fromTable && temporal?.Kind == "date" && !dynamicPath && !strict && steps is [{ Kind: '.' }];
-        if (frozenProjection.HasValue || conditionalDate)
+        bool rowDate = (fromTable || frozenProjection == false) && temporal?.Kind == "date" && path is ColumnNode { ConversionId: null } &&
+            (!query || node.Wrapper is JsonWrapper.Default or JsonWrapper.Without);
+        if (rowDate)
+            boundTemporalMember = new(null, node.ResultType, query) { UnwrappedQuery = query };
+        else if (frozenProjection.HasValue || conditionalDate)
         {
             if (!dynamicPath && !strict && steps is [{ Kind: '.', Path: var memberPath }])
                 boundTemporalMember = new(SqliteJsonFixedInput.MemberName(memberPath), node.ResultType, query);
@@ -185,7 +189,7 @@ internal static class SqliteJsonPathWriter
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
             if (literalFloat) RequireResult((literalNumberText ? "literal-scalar-number." : "literal-number.") + (single ? "float32" : "float64"),
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
-            if (boundTemporalMember is not null) RequireResult((boundTemporalMember.Name is null ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
+            if (boundTemporalMember is not null) RequireResult(rowDate ? "frozen-document-row-date" : (boundTemporalMember.Name is null ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
             if (fixedInterval.HasValue) RequireResult("literal-interval-day-second", "document.sqlite.json1-literal-interval");
             else if (intervalArrays) RequireResult("constructed-array-interval", "document.sqlite.json1-array-interval");
             else if (constructedInterval) RequireResult("constructed-integer-interval", "document.sqlite.json1-integer-interval");
@@ -360,8 +364,9 @@ internal static class SqliteJsonPathWriter
         if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
         else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer, arrayWildcard: boundTemporalMember?.PathSlot is not null);
         writer.Write(")) END FROM (SELECT ");
-        if ((frozenProjection == true || conditionalDate) && boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
+        if ((frozenProjection == true || conditionalDate || rowDate && frozenProjection != false) && boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
             writer.Write(parameterWriter.NextParameter(sourceParameter.Slot, -1, sourceParameter.Type,
+                rowDate ? ParameterValueConstraint.SqliteJsonRowPathDate :
                 conditionalDate ? ParameterValueConstraint.SqliteJsonConditionalDateMember : ParameterValueConstraint.SqliteJsonTemporalMember, boundTemporalMember));
         else writer.Visit(normalizedTemporal ?? document, 0);
         writer.Write(" AS d");

@@ -10,11 +10,25 @@ internal static class SqliteRequiredJsonConsumer
         using (var command = connection.CreateCommand())
         {
             command.CommandText = """
+                CREATE TEMP TABLE IF NOT EXISTS bound_day_paths(p TEXT,fallback TEXT);
+                DELETE FROM bound_day_paths;
+                INSERT INTO bound_day_paths VALUES ('$.v','1970-01-01'),('$[0]','1980-01-01'),('strict $.missing','1990-01-01');
                 CREATE TEMP TABLE IF NOT EXISTS bound_calendar_rows(id INTEGER,day TEXT,fallback TEXT);
                 DELETE FROM bound_calendar_rows;
                 INSERT INTO bound_calendar_rows VALUES (1,'0001-01-01',NULL),(2,NULL,'2000-02-29'),(3,'9999-12-31',NULL);
                 """;
             command.ExecuteNonQuery();
+        }
+        var leap = new DateOnly(2024, 2, 29);
+        foreach (var (read, query) in new (Func<OrmSession, JsonText?, IReadOnlyList<DateOnly?>>, bool)[] {
+            (SqliteRequiredJsonQueries.FrozenRowPathValue, false), (OrdinarySqliteRequiredJsonQueries.FrozenRowPathValue, false),
+            (SqliteRequiredJsonQueries.FrozenRowPathQuery, true), (OrdinarySqliteRequiredJsonQueries.FrozenRowPathQuery, true) })
+        {
+            var doc = query ? Sql.Json("""[["2024-02-29"]]""") : Sql.Json("""{"v":"2024-02-29"}""");
+            DateOnly?[] expected = query ? [null, leap, new DateOnly(1990, 1, 1)]
+                : [leap, new DateOnly(1980, 1, 1), new DateOnly(1990, 1, 1)];
+            if (!read(session, doc).Order().SequenceEqual(expected.Order()))
+                throw new InvalidDataException("A row selector lost its date, cardinality or row default.");
         }
         foreach (var read in new Func<OrmSession, JsonText?, IReadOnlyList<DateOnly?>>[] {
             SqliteRequiredJsonQueries.FrozenTableValue, OrdinarySqliteRequiredJsonQueries.FrozenTableValue,

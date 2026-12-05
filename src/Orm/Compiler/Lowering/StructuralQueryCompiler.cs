@@ -38,9 +38,13 @@ internal static class StructuralQueryCompiler
 
     // The selector is a field of a retained physical table. Its containing SELECT
     // recovers that relation, while the ordinary value input owns the document snapshot.
-    private static bool IsRetainedDocumentPath(IInvocationOperation call) =>
-        Unwrap(call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value) is IInvocationOperation path &&
-        RoutineValueInputs.RetainedColumn(path);
+    private static bool IsRetainedDocumentPath(IInvocationOperation call)
+    {
+        var selector = Unwrap(call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value);
+        var declaration = selector is ILocalReferenceOperation local
+            ? NameInspectionLiteral.UnchangedLocalInitializer(local) : selector;
+        return declaration is IInvocationOperation column && RoutineValueInputs.RetainedColumn(column);
+    }
 
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
         out ImmutableArray<IInvocationOperation> capturedCalls)

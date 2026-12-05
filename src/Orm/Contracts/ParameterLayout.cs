@@ -28,7 +28,9 @@ public enum ParameterValueConstraint
     /// <summary>A member, index or array wildcard selector paired with a frozen SQLite JSON temporal operand.</summary>
     SqliteJsonTemporalPath = 8,
     /// <summary>A frozen date member of a projection that may see no SQLite rows.</summary>
-    SqliteJsonConditionalDateMember = 9
+    SqliteJsonConditionalDateMember = 9,
+    /// <summary>A frozen JSON date source selected by a path supplied by each SQLite row.</summary>
+    SqliteJsonRowPathDate = 10
 }
 
 /// <summary>The selector, receiver and result descriptor for an item selected from a frozen JSON parameter.</summary>
@@ -42,7 +44,7 @@ public sealed record JsonTemporalMemberConstraint(string? Name, SqlTypeDescripto
     public bool UnwrappedQuery { get; init; }
     internal string? ResolvedPath { get; init; }
 
-    internal bool HasSingleSelector => (Name is null ? 0 : 1) + (PathSlot.HasValue ? 1 : 0) + (LiteralPath is null ? 0 : 1) == 1;
+    internal int FrozenSelectorCount => (Name is null ? 0 : 1) + (PathSlot.HasValue ? 1 : 0) + (LiteralPath is null ? 0 : 1);
 }
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>
@@ -241,7 +243,7 @@ internal sealed class TemplateLayout
                 if (profile.Family != DatabaseFamily.Sqlite) throw Diagnostics.Conflict();
                 (requiredTemporalPaths ??= []).Add(occurrence.Slot);
             }
-            if (occurrence.JsonTemporalMember is not null && (occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember
+            if (occurrence.JsonTemporalMember is not null && (occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember or ParameterValueConstraint.SqliteJsonRowPathDate
                 ? profile.Family != DatabaseFamily.Sqlite : profile.Family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)))
                 throw Diagnostics.Conflict();
             if (lists.TryGetValue(occurrence.Slot, out var list))
