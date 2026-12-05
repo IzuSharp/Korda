@@ -28,7 +28,7 @@ internal static class SqliteJsonTemporalLiteral
             {
                 if (element.ValueKind != JsonValueKind.String) return false;
                 var text = element.GetString().AsSpan().Trim(' ');
-                if (!ShortDates(text, out _, out _, out _) && !(text.Length >= 10 &&
+                if (!SqliteJsonFrozenTemporal.ShortDates(text, out _, out _, out _) && !(text.Length >= 10 &&
                     DateOnly.TryParseExact(text[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
                     return false;
                 if (Canonical(element, target.Kind, target.Precision) is null) return false;
@@ -117,7 +117,7 @@ internal static class SqliteJsonTemporalLiteral
             (kind == "time" || !DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
             return "invalid-temporal-literal";
 
-        if (ShortDates(text, out var mdy, out var dmy, out var ymd))
+        if (SqliteJsonFrozenTemporal.ShortDates(text, out var mdy, out var dmy, out var ymd))
         {
             if (kind == "time" && text.Length == 8) return "invalid-temporal-literal";
             var suffix = text[8..];
@@ -140,26 +140,6 @@ internal static class SqliteJsonTemporalLiteral
         if (kind == "timestamptz" && StripOffset(ref text, out var offset) && offset is null &&
             Canonical(item, "timestamp") is not null) return "temporal-session-zone";
         return null;
-    }
-
-    private static bool ShortDates(ReadOnlySpan<char> input, out DateOnly? mdy, out DateOnly? dmy, out DateOnly? ymd)
-    {
-        mdy = dmy = ymd = null;
-        if (input.Length < 8 || input[2] != '/' || input[5] != '/' ||
-            input.Length > 8 && input[8] != ' ' || !Digits(input[..2], out int first) ||
-            !Digits(input.Slice(3, 2), out int second) || !Digits(input.Slice(6, 2), out int last)) return false;
-        mdy = Calendar(last, first, second);
-        dmy = Calendar(last, second, first);
-        ymd = Calendar(first, second, last);
-        return true;
-
-        static DateOnly? Calendar(int shortYear, int month, int day)
-        {
-            // PostgreSQL maps the two-digit year through 2069, then resumes at 1970.
-            int year = shortYear + (shortYear < 70 ? 2000 : 1900);
-            return month is >= 1 and <= 12 && day >= 1 && day <= DateTime.DaysInMonth(year, month)
-                ? new DateOnly(year, month, day) : null;
-        }
     }
 
     internal static bool InvalidCompactClockWithOffset(ReadOnlySpan<char> input)
@@ -188,7 +168,7 @@ internal static class SqliteJsonTemporalLiteral
         // An absolute calendar result requires agreement across MDY, DMY and
         // YMD. A local TIME discards the date, so it only needs every possible
         // order to be valid. The clock parser below excludes named zones.
-        if (ShortDates(input, out var mdy, out var dmy, out var ymd) && mdy is { } localDate && dmy.HasValue && ymd.HasValue &&
+        if (SqliteJsonFrozenTemporal.ShortDates(input, out var mdy, out var dmy, out var ymd) && mdy is { } localDate && dmy.HasValue && ymd.HasValue &&
             (kind == "time" || mdy == dmy && mdy == ymd))
         {
             text = localDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + text[8..];

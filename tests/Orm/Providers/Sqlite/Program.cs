@@ -39,6 +39,7 @@ internal static partial class Program
             Check(await Sql.Select(Sql.PercentileDisc(0.5m).WithinGroupOrderBy(orderedInteger)).SingleAsync(session) == 23m);
             var services = new SqliteServices(SqliteProfile.Create(),SqliteServices.DefaultCodecs);
             Storage(connection,services);
+            JsonDateMembers(session, services.Profile);
             await CurrentInstant(session, connection, services);
             await Intervals(session, connection, services);
             await IntegerValues(session, connection, services);

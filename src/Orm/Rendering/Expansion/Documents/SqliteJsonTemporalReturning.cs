@@ -53,6 +53,30 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     internal bool ProvesDocument(SqlNode node, bool query) => SqliteJsonFixedInput.EveryScalarLeaf(node,
         leaf => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind, singletonArraysOnly: query);
 
+    private const string DaysInMonth = "CASE WHEN m=2 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0)) " +
+        "WHEN m IN (4,6,9,11) THEN 30 ELSE 31 END";
+
+    internal void WriteBoundMember(bool query, ISqlWriter writer)
+    {
+        // Bind checked the selected lexical form. SQL distinguishes an invalid
+        // calendar day, an input error, a missing member and a JSON null.
+        string valid = Kind == "time" ? "length(word)=15" :
+            (Kind == "date" ? "length(word)=10" : "length(word)>=26") +
+                " AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
+        string canonical = Kind switch
+        {
+            "date" or "time" => "word",
+            "timestamptz" => "(replace(substr(word,1,26),' ','T')||'Z')",
+            _ => "replace(word,' ','T')"
+        };
+        writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? "1" : "0")} " +
+            $"WHEN json_type(j)='text' THEN (SELECT CASE WHEN {valid} THEN ");
+        WriteRounded(canonical, writer);
+        writer.Write(" ELSE 1 END FROM (SELECT word,CAST(substr(word,1,4) AS INTEGER) AS y," +
+            "CAST(substr(word,6,2) AS INTEGER) AS m,CAST(substr(word,9,2) AS INTEGER) AS d " +
+            "FROM (SELECT j ->> '$' AS word))) ELSE 1 END");
+    }
+
     internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, ISqlWriter writer)
     {
         // A wrapper leaves a single ISO temporal input unchanged in PostgreSQL.
@@ -108,7 +132,12 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         string yearOverflow = Kind == "timestamptz" ? "abs(-9223372036854775808)" : "'10000-01-01T00:00:00'";
         string carried = time
             ? "CASE WHEN " + whole + "='23:59:59' THEN '24:00:00' ELSE time(" + whole + ",'+1 second') END"
-            : "coalesce(strftime('%Y-%m-%dT%H:%M:%S'," + whole + ",'+1 second')," + yearOverflow + ")";
+            : "CASE WHEN substr(" + whole + ",12,8)<>'23:59:59' THEN substr(" + whole + ",1,11)||" +
+                "time(substr(" + whole + ",12,8),'+1 second') ELSE (SELECT CASE WHEN d<" + DaysInMonth +
+                " THEN printf('%04d-%02d-%02dT00:00:00',y,m,d+1) WHEN m<12 THEN printf('%04d-%02d-01T00:00:00',y,m+1) " +
+                "WHEN y<9999 THEN printf('%04d-01-01T00:00:00',y+1) ELSE " + yearOverflow +
+                " END FROM (SELECT CAST(substr(" + whole + ",1,4) AS INTEGER) AS y,CAST(substr(" + whole +
+                ",6,2) AS INTEGER) AS m,CAST(substr(" + whole + ",9,2) AS INTEGER) AS d)) END";
         writer.Write("(CASE WHEN " + value + " IS NULL THEN NULL WHEN " + rounded + "=1000000 THEN (" + carried +
             ")||'.000000' ELSE " + whole + "||'.'||printf('%06d'," + rounded + ") END)");
         if (Kind == "timestamptz") writer.Write("||'Z'");

@@ -38,6 +38,7 @@ internal static class CarrierChecks
         Reject("KORM-BIND-004", () => SqlArray<byte[]?>.Create(new SqlType<byte[]?>(descriptor with {Nullability = SqlNullability.NonNull}, v => v), [null]));
 
         var bytes = "[true,null]"u8.ToArray();
+        VerifyPostgreSqlJsonbInputs();
         var json = JsonText.ParseUtf8(bytes);
         bytes[1] = 0;
         if (MemoryMarshal.TryGetArray(json.Utf8, out var copy)) copy.Array![copy.Offset] = 0;
@@ -51,6 +52,37 @@ internal static class CarrierChecks
         if (JsonText.Parse(new string(' ',1_048_575) + "0").Utf8.Length != 1_048_576 ||
             JsonText.Parse(new string('[',64) + "0" + new string(']',64)).ToString().Length != 129)
             throw new InvalidOperationException("Inclusive JSON budgets rejected valid input.");
+    }
+
+    private static void VerifyPostgreSqlJsonbInputs()
+    {
+        foreach (string document in new[]
+        {
+            """{"s":"\\u0000","\\u0000":"\ud83d\ude00"}""",
+            "[1e131071,-10e131070,0.0001e131075,1.0e-16382,0e1073741823]",
+            "1e+" + new string('0', 512) + "2",
+            new string('9', 131072),
+            "0." + new string('0', 16382) + "1"
+        })
+            Verify(document, true);
+        foreach (string document in new[]
+        {
+            """{"date":"now","unused":[{"key":"\u0000"}]}""",
+            """{"\u0000":"first","a":4}""",
+            """{"key":1e131072,"key":0}""",
+            """{"key":0,"key":1e131072}""",
+            "-0.001e131075", "0e1073741824", "0E-16384", "1.00e-16382",
+            "1e-" + new string('9', 64),
+            "1" + new string('0', 131072)
+        })
+            Verify(document, false);
+
+        static void Verify(string document, bool expected)
+        {
+            if (JsonText.Parse(document).IsValidPostgreSqlJsonbInput() != expected ||
+                JsonbText.Parse(document).IsValidPostgreSqlJsonbInput() != expected)
+                throw new InvalidOperationException($"Unexpected PostgreSQL jsonb input admission for {document[..Math.Min(document.Length, 80)]}.");
+        }
     }
 
     private static void Reject(string code, Action call)

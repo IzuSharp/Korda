@@ -15,6 +15,7 @@ internal static class ValueChecks
         ListsAndReplay();
         CaptureFailures();
         BindingAndAdmission();
+        TemporalInputContext();
     }
 
     private static readonly SqlProfile Profile = new(DatabaseFamily.Sqlite, new Version(3, 0),
@@ -33,6 +34,29 @@ internal static class ValueChecks
         try { action(); }
         catch (KordaOrmException e) when (e.Code == code) { return e; }
         throw new InvalidOperationException($"Expected {code}");
+    }
+
+    private static void TemporalInputContext()
+    {
+        foreach (bool query in new[] { false, true })
+        {
+            foreach (string kind in new[] { "date", "time", "timestamp", "timestamptz" })
+            {
+                Require(SqlJsonTemporalContext.Missing(" now ", kind, query) == "temporal-transaction-start", "Missing transaction start");
+                string? order = kind == "time" ? null : "temporal-date-order";
+                Require(SqlJsonTemporalContext.Missing("04/02/29 04:05:06+00", kind, query) == order, "Date order or valid clock");
+                Require(SqlJsonTemporalContext.Missing("02/29/04 04:05:06", kind, query) == "temporal-date-order", "Date-order validity");
+                Require(SqlJsonTemporalContext.Missing("04/05/2001 06:07:08+00", kind, query) == "temporal-date-order", "Four-digit last year");
+                Require(SqlJsonTemporalContext.Missing("02/30/2001 06:00:00", kind, query) is null, "Invalid date has no missing context");
+            }
+            Require(SqlJsonTemporalContext.Missing("today", "time", query) is null, "No clock value for today");
+            Require(SqlJsonTemporalContext.Missing("2000-01-01T00:00:00", "timestamptz", query) == "temporal-session-zone", "Source zone");
+            Require(SqlJsonTemporalContext.Missing("2000-01-01T00:00:00Z", "timestamptz", query) is null, "Absolute source");
+            Require(SqlJsonTemporalContext.Missing("2000-01-01 00:00:00 America/New_York", "timestamptz", query) == "temporal-zone-rules", "Named zone");
+            Require(SqlJsonTemporalContext.Missing("2000-01-01 00:00:00 Madeup/Zone", "timestamptz", query) is null, "Unknown zone spelling");
+            Require(SqlJsonTemporalContext.Missing("\tNOW\n", "timestamptz", query) == (query ? null : "temporal-transaction-start"),
+                "Decoded or serialized whitespace");
+        }
     }
 
     private static void FrozenCells()

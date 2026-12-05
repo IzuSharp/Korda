@@ -4,6 +4,38 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static TimeOnly? FrozenTimeValue(OrmSession session, Func<JsonText?> document) => Sql.Select(
+        Sql.JsonValue(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableTime.Precision(3))
+            .NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? FrozenStampValue(OrmSession session, Func<JsonText?> document) => Sql.Select(
+        Sql.JsonValue(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableTimestamp.Precision(3))
+            .NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTimeOffset? FrozenUtcValue(OrmSession session, Func<JsonText?> document) => Sql.Select(
+        Sql.JsonValue(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableTimestampTz)
+            .NullOnEmpty().NullOnError()).Single(session);
+
+    internal static TimeOnly? FrozenTimeQuery(OrmSession session, Func<JsonText?> document) => Sql.Select(
+        Sql.JsonQuery(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableTime.Precision(3))
+            .NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? FrozenStampQuery(OrmSession session, Func<JsonText?> document) => Sql.Select(
+        Sql.JsonQuery(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableTimestamp.Precision(3))
+            .NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTimeOffset? FrozenUtcQuery(OrmSession session, Func<JsonText?> document) => Sql.Select(
+        Sql.JsonQuery(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableTimestampTz)
+            .NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateOnly? FrozenDateValue(OrmSession session, Func<JsonText?> document) => Sql.Select(
+        Sql.JsonValue(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableDate)
+            .NullOnEmpty().DefaultOnError(Sql.Literal((DateOnly?)new DateOnly(1992,1,1), SqlTypes.NullableDate))).Single(session);
+
+    internal static DateOnly? FrozenDateQuery(OrmSession session, Func<JsonText?> document) => Sql.Select(
+        Sql.JsonQuery(Sql.Value(document()), Sql.Literal("$.selected")).Returning(SqlTypes.NullableDate)
+            .NullOnEmpty().DefaultOnError(Sql.Literal((DateOnly?)new DateOnly(1992,1,1), SqlTypes.NullableDate))).Single(session);
+
     internal static DateTimeOffset? ComponentInstant(OrmSession session) => Sql.Select(
         Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":[["2000-02-29","23:45:54.123500-04:30"]]}""")), Sql.Literal("strict $.v[0]"))
             .Returning(SqlTypes.NullableTimestampTz.Precision(3)).WithUnconditionalWrapper().NullOnError()).Single(session);
