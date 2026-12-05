@@ -77,7 +77,7 @@ internal static class MultisetAggregateWriter
             {
                 var key = call.WithinGroup[i];
                 writer.Write(i == 0 ? " ORDER BY " : ", ");
-                WindowSpecificationWriter.Sort(key, boundedRange: false, writer);
+                WindowSpecificationWriter.Sort(key, boundedRange: false, writer, mysqlWindow ? "Window.OrderBy" : "WithinGroup", i);
             }
         }
         void Row()

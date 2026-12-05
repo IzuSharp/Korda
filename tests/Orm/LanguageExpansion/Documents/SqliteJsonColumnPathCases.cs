@@ -15,6 +15,27 @@ internal static class SqliteJsonColumnPathCases
             writer.Render(value.Returning(SqlTypes.NullableText.Length(2)).DefaultOnError(Sql.Literal("no", SqlTypes.NullableText.Length(2))).Node));
         File.WriteAllText(Path.Combine(directory, "sqlite-path-column-binary.sql"),
             writer.Render(value.Returning(SqlTypes.NullableBinary).Node));
+        WriteInputType("smallint", SqlTypes.NullableInt16);
+        WriteInputType("integer", SqlTypes.NullableInt32);
+        WriteInputType("bigint", SqlTypes.NullableInt64);
+        WriteInputType("int8", SqlTypes.NullableInt8);
+        WriteInputType("uint8", SqlTypes.NullableUInt8);
+        WriteInputType("uint16", SqlTypes.NullableUInt16);
+        WriteInputType("uint32", SqlTypes.NullableUInt32);
+        WriteInputType("boolean", SqlTypes.NullableBoolean);
+        WriteInputType("uuid", SqlTypes.NullableUuid);
+        WriteInputType("text", SqlTypes.NullableText);
+        WriteInputType("varchar", SqlTypes.NullableText.Length(2));
+        WriteInputType("binary", SqlTypes.NullableBinary);
+        WriteInputType("json", Sql.NullableJsonType);
+
+        void WriteInputType<T>(string kind, SqlType<T> type)
+        {
+            foreach (var (receiver, field) in new[] { ("value", value.Returning(type)),
+                ("query", Sql.JsonQuery(document, path).Returning(type)) })
+                File.WriteAllText(Path.Combine(directory, $"sqlite-path-input-{receiver}-{kind}.sql"),
+                    "SELECT " + writer.Render(field.NullOnEmpty().NullOnError().Node) + " AS v FROM path_rows");
+        }
         foreach (bool query in new[] { false, true })
         {
             string receiverId = query ? "json-query" : "json-value";

@@ -312,6 +312,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             nameof(SqlTypes.NullableFloat32) => Project<float?>(e => Leaf(e, SqlTypes.NullableFloat32)),
             nameof(SqlTypes.OffsetTime) => Project<SqlOffsetTime>(e => Leaf(e, SqlTypes.OffsetTime)),
             nameof(SqlTypes.NullableOffsetTime) => Project<SqlOffsetTime?>(e => Leaf(e, SqlTypes.NullableOffsetTime)),
+            nameof(SqlTypes.TupleId) => Project<SqlTupleId>(e => Leaf(e, SqlTypes.TupleId)),
+            nameof(SqlTypes.NullableTupleId) => Project<SqlTupleId?>(e => Leaf(e, SqlTypes.NullableTupleId)),
             nameof(SqlTypes.DayToSecond) => Project<TimeSpan>(e => Leaf(e, SqlTypes.DayToSecond)),
             nameof(SqlTypes.NullableDayToSecond) => Project<TimeSpan?>(e => Leaf(e, SqlTypes.NullableDayToSecond)),
             nameof(SqlTypes.Date) => Project<System.DateOnly>(e => Leaf(e, SqlTypes.Date)),

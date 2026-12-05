@@ -22,6 +22,30 @@ internal static class SqliteJsonFixedInput
         _ => accepts(document)
     };
 
+    internal static bool StoredNumericChoice(SqlNode source) => IsChoice(source) && EveryBranch(source, branch =>
+        (branch is ParameterNode { ConversionId: null } or ColumnNode or NamedFunctionNode { Category: FunctionCategory.Scalar }
+            or LiteralNode { Value: TypedLiteral.NullValue }) && SqlSemanticBuilder.RelationalFieldType(branch) is { } type &&
+        (type == Sql.JsonType.Descriptor || type == Sql.NullableJsonType.Descriptor));
+
+    // A root, member or index can select any scalar leaf of a nested document.
+    // QUERY casts that admit one serialized item can require singleton arrays.
+    internal static bool EveryScalarLeaf(SqlNode document, Func<SqlNode, bool> accepts, bool singletonArraysOnly = false)
+    {
+        return EveryBranch(document, Inspect);
+
+        bool Inspect(SqlNode leaf) => leaf switch
+        {
+            JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
+                (!singletonArraysOnly || array.Arguments.Length <= 1) &&
+                array.Arguments.All(value => EveryScalarLeaf(value, accepts, singletonArraysOnly)),
+            JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj when !singletonArraysOnly =>
+                obj.Members.All(member => member.Key is LiteralNode { Value: TypedLiteral.TextValue } &&
+                    EveryScalarLeaf(member.Value, accepts)),
+            LiteralNode or ParameterNode => accepts(leaf),
+            _ => false
+        };
+    }
+
     internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool allowScalarFilters = false, bool allowRowColumns = false, bool allowScalarChoices = false)
     {
         if (!KnownDocument(document, allowRowColumns, allowScalarChoices) || steps.Count == 0) return null;
@@ -59,14 +83,17 @@ internal static class SqliteJsonFixedInput
         _ => FixedScalar(node, allowScalarChoices)
     };
 
-    private static SqlNode? Member(JsonConstructionNode constructor, string path)
+    internal static string MemberName(string path)
     {
         string name = path[2..];
-        if (name[0] == '"')
-        {
-            using var token = JsonDocument.Parse(name);
-            name = token.RootElement.GetString()!;
-        }
+        if (name[0] != '"') return name;
+        using var token = JsonDocument.Parse(name);
+        return token.RootElement.GetString()!;
+    }
+
+    private static SqlNode? Member(JsonConstructionNode constructor, string path)
+    {
+        string name = MemberName(path);
         SqlNode? selected = null;
         foreach (var member in constructor.Members)
         {
@@ -82,13 +109,18 @@ internal static class SqliteJsonFixedInput
     {
         int length = constructor.Arguments.Length;
         if (constructor.NullPolicy == DocumentNullPolicy.Absent && length > 1) return null;
+        return ElementIndex(length, path) is int index ? constructor.Arguments[index] : null;
+    }
+
+    internal static int? ElementIndex(int length, string path)
+    {
         // The path parser normalizes last-based subscripts to SQLite's [#-n].
         bool fromEnd = path.StartsWith("$[#-", StringComparison.Ordinal);
         int start = fromEnd ? 4 : 2;
         if (!int.TryParse(path.AsSpan(start, path.Length - start - 1), NumberStyles.None,
             CultureInfo.InvariantCulture, out int offset)) return null;
         int index = fromEnd ? length - offset : offset;
-        return index >= 0 && index < length ? constructor.Arguments[index] : null;
+        return index >= 0 && index < length ? index : null;
     }
 
 }

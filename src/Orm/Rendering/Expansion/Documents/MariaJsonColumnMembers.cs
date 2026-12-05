@@ -10,12 +10,18 @@ internal static partial class MariaJsonColumnMembers
     // valid near-packet-size JSON value never has to fit in a larger envelope.
     internal static void WriteSources(ColumnNode column, MySqlJsonMemberChain chain, string prefix, ISqlWriter writer, string columns = "")
     {
-        writer.Write("JSON_TABLE((SELECT ");
-        WriteSelection(column, chain, cardinality: true, writer);
-        writer.Write("),'$' COLUMNS(present BIGINT PATH '$')) AS " + prefix + "status CROSS JOIN JSON_TABLE(" +
+        WriteCardinalitySource(column, chain, writer);
+        writer.Write(" AS " + prefix + "status CROSS JOIN JSON_TABLE(" +
             "COALESCE((SELECT ");
         WriteSelection(column, chain, cardinality: false, writer);
         writer.Write("),'null'),'$' COLUMNS(v JSON PATH '$'" + columns + ")) AS " + prefix + "j");
+    }
+
+    internal static void WriteCardinalitySource(ColumnNode column, MySqlJsonMemberChain chain, ISqlWriter writer)
+    {
+        writer.Write("JSON_TABLE((SELECT ");
+        WriteSelection(column, chain, cardinality: true, writer);
+        writer.Write("),'$' COLUMNS(present BIGINT PATH '$'))");
     }
 
     private static void WriteSelection(ColumnNode column, MySqlJsonMemberChain chain, bool cardinality, ISqlWriter writer)

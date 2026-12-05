@@ -68,7 +68,10 @@ internal sealed partial class StructuralSqlOperand
         Field<DateTime?> f => Select(f, second),
         Field<DateTimeOffset> f => Select(f, second),
         Field<DateTimeOffset?> f => Select(f, second),
+        Field<TimeSpan> f => Select(f, second),
+        Field<TimeSpan?> f => Select(f, second),
         Field<SqlTupleId> f => Select(f, second),
+        Field<SqlTupleId?> f => Select(f, second),
         Field<SqlOffsetTime> f => Select(f, second),
         Field<SqlOffsetTime?> f => Select(f, second),
         Field<SqlXml> f => Select(f, second),
@@ -169,8 +172,13 @@ internal sealed partial class StructuralSqlOperand
             {
                 if (argument.Parameter!.Ordinal == 0)
                 {
-                    var closed = TemporalLiteralConstant.Read(argument.Value, QuerySite.DefaultMaxSqlBytes, out _);
-                    raw = closed.HasValue ? closed.Value : Read(argument.Value, argument.Parameter.Type);
+                    if (DocumentScalar.Find(argument.Parameter.Type) is not null)
+                        raw = ReadDocumentLiteral(argument.Value);
+                    else
+                    {
+                        var closed = TemporalLiteralConstant.Read(argument.Value, QuerySite.DefaultMaxSqlBytes, out _);
+                        raw = closed.HasValue ? closed.Value : Read(argument.Value, argument.Parameter.Type);
+                    }
                 }
                 else descriptor = Read(argument.Value, argument.Parameter.Type) as SqlTypeDescriptor;
             }
@@ -183,6 +191,12 @@ internal sealed partial class StructuralSqlOperand
             matcher.Match(method).Binding is not { OperationId: "atom.a02.literal", ReplayRecipeId: "Korda.Orm.Sql.Literal" } binding ||
             call.Arguments is not [{ Value: { } input, Parameter: { } parameter }])
             return null;
+        if (DocumentScalar.Find(parameter.Type) is { } document)
+        {
+            var documentField = ClosedTypedLiteral(document.Descriptor, ReadDocumentLiteral(input), call);
+            recipes.Add(binding.ReplayRecipeId);
+            return documentField;
+        }
         var argumentValue = Read(input, parameter.Type);
         IField? field = parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T,
             TypeArguments: [var underlying] } ? underlying.SpecialType switch
@@ -224,6 +238,15 @@ internal sealed partial class StructuralSqlOperand
         }
         return field;
     }
+    private object? ReadDocumentLiteral(IOperation source)
+    {
+        var value = DocumentLiteralConstant.Read(source, matcher, QuerySite.DefaultMaxSqlBytes, out var used, out var diagnostic);
+        if (!value.HasValue)
+            throw new Unproved(source, diagnostic ?? "ORMPC004", "The document literal requires a valid closed JSON value.");
+        if (used?.ReplayRecipeId is { } recipe) recipes.Add(recipe);
+        return value.Value;
+    }
+
     internal static IField ClosedTypedLiteral(SqlTypeDescriptor descriptor, object? value, IOperation source) =>
         (IField)StructuralDocumentConstructor.WithType(descriptor, new DeclaredLiteral(value, source), source);
 

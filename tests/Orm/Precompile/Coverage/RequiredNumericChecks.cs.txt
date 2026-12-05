@@ -8,6 +8,14 @@ internal static class RequiredChecks
         // Numeric result cases
         DecimalFacets(session, family, NumberQueries.Decimal);
         DecimalFacets(session, family, NumberOff.Decimal);
+        ChoiceQueries.Run(session);
+        Console.WriteLine($"checked-choice\t{family}\tAuto");
+        ChoiceOff.Run(session);
+        Console.WriteLine($"checked-choice\t{family}\tOff");
+        ExactNumberQueries.Run(session);
+        Console.WriteLine($"checked-exact-number\t{family}\tAuto");
+        ExactNumberOff.Run(session);
+        Console.WriteLine($"checked-exact-number\t{family}\tOff");
 
         void Check<T>(string name, bool query, string good, T expected, string overflow, T absent, T bad,
             params Func<OrmSession, Func<JsonText?>, Func<T>, Func<T>, T>[] methods) where T : struct, IEquatable<T>

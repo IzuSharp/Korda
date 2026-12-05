@@ -76,6 +76,7 @@ def verify(directory):
 
 
 def verify_oracle(directory, run):
+    verify_typed_inputs(directory, run)
     docs = [None, 'null', '42', '[]', '{}', '"hello"', '{"items":[1,2,null]}',
             '[{"items":[1]},{"items":[2]}]', '{"items":{"v":7}}',
             '{"items":[{"v":[1,2]}]}', '{"items":[[{"v":"nested"}]]}', '{"items":0,"i\\u0074ems":[7]}']
@@ -103,3 +104,48 @@ def verify_oracle(directory, run):
             values = [value for value, in db.execute("SELECT " + case.read_text() + " FROM path_rows ORDER BY id")]
             for (_,doc,path,*_), actual, want in zip(rows, values, expected, strict=True):
                 assert parsed(actual) == parsed(want), (case.name,doc,path,actual,want)
+
+
+def verify_typed_inputs(directory, run):
+    # Compare the source error order with PostgreSQL and keep the SQLite
+    # JSON, string, byte, discrete integer, Boolean and UUID result domains.
+    inputs = [
+        ('{"n":"7","extra":1e131072}', "22003", "22003"),
+        (r'{"n":"7","extra":"\u0000"}', "22P05", "ok"),
+        (r'{"n":"7","extra":"\ud800"}', "22P02", "22P02"),
+        (r'{"n":"7","extra":1e131072,"extra":"\u0000"}', "22003", "22003"),
+        (r'{"n":"7","extra":"\u0000","extra":1e131072}', "22P05", "22003"),
+        (r'{"n":"7","extra":"\ud800\udc00"}', "ok", "ok"),
+        (r'{"n":"7","extra":"\\u0000"}', "ok", "ok"),
+        ('{"n":"7","extra":1e309}', "ok", "ok"),
+    ]
+    domains = {"smallint": "smallint", "integer": "integer", "bigint": "bigint",
+               "int8": "smallint", "uint8": "smallint", "uint16": "integer", "uint32": "bigint",
+               "boolean": "boolean", "uuid": "uuid", "text": "text", "varchar": "varchar(2)",
+               "binary": "bytea", "json": "jsonb"}
+    rows = ",".join(f"({i},'{doc}')" for i, (doc, _, _) in enumerate(inputs))
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE path_rows(doc TEXT,p TEXT)")
+        for receiver in ("value", "query"):
+            for kind, pgtype in domains.items():
+                sql = f"""CREATE OR REPLACE FUNCTION pg_temp.check_input(d text) RETURNS text LANGUAGE plpgsql AS $$
+                    BEGIN IF JSON_{receiver}(d::json,'$.missing' RETURNING {pgtype} NULL ON EMPTY NULL ON ERROR) IS NULL
+                    THEN RETURN 'ok'; END IF; RETURN 'unexpected'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$;
+                    SELECT pg_temp.check_input(d) FROM (VALUES {rows}) rows(i,d) ORDER BY i;"""
+                observed = run(sql).splitlines()
+                assert observed == [code for _, code, _ in inputs], (receiver, kind, observed)
+                rendered = (directory / f"sqlite-path-input-{receiver}-{kind}.sql").read_text()
+                db.execute("CREATE TEMP VIEW selected AS " + rendered)
+                for doc, _, code in inputs:
+                    db.execute("DELETE FROM path_rows")
+                    db.execute("INSERT INTO path_rows VALUES(?,'$.missing')", (doc,))
+                    assert db.execute("SELECT v FROM selected WHERE 0").fetchall() == []
+                    assert db.execute("SELECT CASE WHEN 0 THEN v ELSE 17 END FROM selected").fetchone() == (17,)
+                    try:
+                        result = db.execute("SELECT v FROM selected").fetchone()
+                    except sqlite3.OperationalError as exc:
+                        assert str(exc) == {"22003": "integer overflow", "22P05": "malformed JSON",
+                                            "22P02": "malformed JSON"}.get(code), (receiver, kind, doc, code, exc)
+                    else:
+                        assert code == "ok" and result == (None,), (receiver, kind, doc, code, result)
+                db.execute("DROP VIEW selected")

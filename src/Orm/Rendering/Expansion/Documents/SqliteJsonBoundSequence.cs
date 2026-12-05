@@ -4,7 +4,7 @@ internal static class SqliteJsonBoundSequence
 {
     // A parameter is validated at Bind. A column can change on every row, so its
     // grammar and index bounds are checked on that row before evaluating the path.
-    internal static void Write(bool wrapMultiple, bool columnPath, ISqlWriter writer)
+    internal static void Write(bool wrapMultiple, bool columnPath, ISqlWriter writer, bool arrayWildcard = false)
     {
         const string identifier = "arg GLOB ('[A-Za-z_'||char(128)||'-'||char(1114111)||']*') AND " +
             "arg NOT GLOB ('*[^A-Za-z_0-9'||char(128)||'-'||char(1114111)||']*')";
@@ -13,6 +13,11 @@ internal static class SqliteJsonBoundSequence
         string member = SqliteJsonObjectMembers.Lookup(candidate,
             """CASE WHEN substr(s.arg,1,1)='"' THEN json_extract(s.arg,'$') ELSE s.arg END""");
         const string whitespace = "char(9,10,13,32)";
+        string wildcard = "s.kind='[' AND trim(s.arg," + whitespace + ")='*'";
+        string iterate = arrayWildcard ? "(" + unwrap + " OR (" + wildcard + " AND json_type(w.item)='array'))" : unwrap;
+        string wildcardValue = arrayWildcard
+            ? "\n                  WHEN " + wildcard + " THEN CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) WHEN NOT c.strict_mode THEN w.item END"
+            : string.Empty;
         // JSON1 accepts isolated escaped UTF-16 surrogates, SQL/JSON path names
         // require Unicode scalar values. Inspect actual escapes only; the same
         // text after an escaped backslash is an ordinary part of the member name.
@@ -61,12 +66,12 @@ internal static class SqliteJsonBoundSequence
             ){{validation}}, walk(i,item,ord) AS (
               SELECT 0,d,''{{(columnPath ? " WHERE (SELECT ok FROM validity) AND typeof(d)='text' AND instr(d,char(0))=0 AND json_valid(d)" : "")}} UNION ALL
               SELECT w.i+1,
-                CASE WHEN s.kind='.' THEN CASE WHEN json_type({{candidate}})='object' THEN {{member}} END
+                CASE WHEN s.kind='.' THEN CASE WHEN json_type({{candidate}})='object' THEN {{member}} END{{wildcardValue}}
                   WHEN json_type(w.item)='array' THEN w.item -> CAST(s.arg AS INTEGER)
                   WHEN NOT c.strict_mode AND s.arg='0' THEN w.item END,
                 w.ord||printf('%010d',a.key)
               FROM walk w JOIN steps s ON s.i=w.i CROSS JOIN config c
-              JOIN json_each(CASE WHEN {{unwrap}} THEN w.item ELSE '[0]' END) a
+              JOIN json_each(CASE WHEN {{iterate}} THEN w.item ELSE '[0]' END) a
               WHERE w.item IS NOT NULL
             )
             SELECT min(item) AS j, CASE WHEN count(item)>1 THEN

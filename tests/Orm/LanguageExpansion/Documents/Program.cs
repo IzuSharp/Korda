@@ -14,6 +14,7 @@ if (args is ["--mysql-json-value", var mysqlDirectory])
     MySqlJsonValueCases.Run(mysqlDirectory);
     MySqlDocumentPathCases.Run(mysqlDirectory, DatabaseFamily.MySql);
     MySqlTemporalPrecisionCases.Run(mysqlDirectory, DatabaseFamily.MySql);
+    MySqlJsonQueryTemporalCases.Run(mysqlDirectory, DatabaseFamily.MySql);
     return;
 }
 if (args is ["--maria-json", var directory])
@@ -25,6 +26,7 @@ if (args is ["--maria-json", var directory])
     OrderedJsonArrayCases.Run(directory, profile);
     MariaJsonCases.Run(directory, profile);
     MySqlTemporalPrecisionCases.Run(directory, DatabaseFamily.MariaDb);
+    MySqlJsonQueryTemporalCases.Run(directory, DatabaseFamily.MariaDb);
     return;
 }
 var pg = new SqlProfile(DatabaseFamily.PostgreSql, new(18,0), new(19,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);
@@ -92,13 +94,18 @@ MySqlJsonValueCases.Run(args[0]);
 SqliteJsonPathCases.Run(args[0]);
 SqliteJsonDocumentChoiceCases.Run(args[0]);
 SqliteJsonDecimalCases.Run(args[0]);
+SqliteJsonStoredIntegerCases.Run(args[0]);
+SqliteJsonStoredFloatCases.Run(args[0]);
+SqliteJsonTemporalItemCases.Run(args[0]);
 SqliteJsonRegexCases.Run(args[0]);
 SqliteJsonColumnPathCases.Run(args[0]);
 SqliteJsonScalarWireCases.Run(args[0]);
 PostgresJsonValueCases.Run(args[0]);
 MySqlDocumentPathCases.Run(args[0], DatabaseFamily.MySql, DatabaseFamily.MariaDb);
 MySqlTemporalPrecisionCases.Run(args[0], DatabaseFamily.MySql);
+MySqlJsonQueryTemporalCases.Run(args[0], DatabaseFamily.MySql);
 MySqlTemporalPrecisionCases.Run(args[0], DatabaseFamily.MariaDb);
+MySqlJsonQueryTemporalCases.Run(args[0], DatabaseFamily.MariaDb);
 DocumentInspectionCases.Run(args[0]);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 
@@ -179,7 +186,7 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
             case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); break;
             case CastNode { ResultType.Id.Value: "int64" } cast when Profile.Family == DatabaseFamily.MariaDb:
                 Write("CAST("); Visit(cast.Value, 0); Write(" AS SIGNED)"); break;
-            case CastNode or FunctionNode { Function: FunctionId.Coalesce } when AtomSqlWriter.TryWrite(node, this): break;
+            case CastNode or NullabilityNode or FunctionNode { Function: FunctionId.Coalesce } when AtomSqlWriter.TryWrite(node, this): break;
             case ArithmeticNode arithmetic: ArithmeticScalarWriter.Write(arithmetic, this); break;
             case NamedFunctionNode { CapabilityId: "fixture.tick" } named:
                 var capabilities = new DialectCapabilitySet("fixtures", "1", Profile,

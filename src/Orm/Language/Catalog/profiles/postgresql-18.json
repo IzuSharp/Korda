@@ -12939,6 +12939,36 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.interval-day-second",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.interval-day-second.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-path.tid",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.tid.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.timetz",
       "State": "Native",
       "ValidatorIds": [
@@ -12950,6 +12980,19 @@
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-path.xml",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {

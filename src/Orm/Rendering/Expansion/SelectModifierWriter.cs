@@ -58,11 +58,7 @@ internal static class SelectModifierWriter
         }
         Clause(" HAVING ", select.Having);
         WindowSpecificationWriter.WriteDefinitions(select.Windows, writer);
-        for (int i = 0; i < select.OrderBy.Length; i++)
-        {
-            writer.Write(i == 0 ? " ORDER BY " : ", ");
-            WindowSpecificationWriter.Sort(select.OrderBy[i], boundedRange: false, writer);
-        }
+        WindowSpecificationWriter.WriteQueryOrder(select, writer);
         QueryTailWriter.Write(select.Limit, select.Offset, select.LimitWithTies, writer);
         ExpansionSqlWriter.WriteLock(select, writer);
 

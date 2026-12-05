@@ -30,7 +30,7 @@ internal sealed partial class StructuralSqlOperand
         {
             var parameter = argument.Parameter!;
             args[parameter.Ordinal] = hasPath && parameter.Ordinal == 1
-                ? ReadOperatorOperand(argument.Value, parameter.Type) : Read(argument.Value, parameter.Type);
+                ? ReadDocumentField(argument.Value, parameter.Type) : Read(argument.Value, parameter.Type);
         }
         bool change = binding.ResultRuleId == "document.closed-change";
         result = change ? StructuralJsonChange.Apply(call.TargetMethod.Name, args, input) : ReadJsonQuery(call.TargetMethod.Name, args, input);

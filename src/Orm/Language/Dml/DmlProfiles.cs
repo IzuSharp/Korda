@@ -16,7 +16,7 @@ internal static partial class DmlValidator
             if (node is CteDefinitionNode { Body: DmlNode } definition &&
                 (profile.Family != DatabaseFamily.PostgreSql || !topLevelDefinition || definition.Recursive ||
                  definition.Materialization != CteMaterialization.Default))
-                throw Unsupported(profile, "KORM-DIALECT-001", "DmlCteTopLevel");
+                throw Unsupported(profile, "KORM-DIALECT-001", "DmlCteTopLevel", "Cte.Body");
 
             if (node is InsertNode { Conflict: { } conflict } insert && conflict.Assignments.Any(a => !a.OmittedKeys.IsEmpty))
             {
@@ -45,34 +45,34 @@ internal static partial class DmlValidator
                 try { QueryValidator.ValidateExpression(item.Expression, [limited.Target.Relation], ctes, "Delete.Returning"); }
                 catch (KordaOrmException error) when (error.Code == "KORM-SCOPE-001")
                 {
-                    throw Unsupported(profile, "KORM-DIALECT-005", "DeleteLimitSourceReturning");
+                    throw Unsupported(profile, "KORM-DIALECT-005", "DeleteLimitSourceReturning", "Delete.Returning");
                 }
             }
         }
         var family = profile.Family;
         bool duplicateKey = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         if (!Ctes(node).IsEmpty && (family == DatabaseFamily.MariaDb || family == DatabaseFamily.MySql && node is InsertNode))
-            throw Unsupported(profile, "KORM-DIALECT-001", "MutationWith");
+            throw Unsupported(profile, "KORM-DIALECT-001", "MutationWith", "With");
 
         if (Returning(node) is { } returning)
         {
             bool unsupported = family == DatabaseFamily.MySql || family == DatabaseFamily.MariaDb &&
                 (node is UpdateNode || node is DeleteNode { Using.IsEmpty: false });
             if (unsupported)
-                throw Unsupported(profile, "KORM-DIALECT-005", node.Kind + "Returning");
+                throw Unsupported(profile, "KORM-DIALECT-005", node.Kind + "Returning", "Returning");
             if (family is DatabaseFamily.Sqlite or DatabaseFamily.MariaDb)
                 foreach (var item in returning.Items)
                 {
                     if (QueryExpressions.ContainsAggregate(item.Expression) || QueryExpressions.ContainsWindow(item.Expression))
-                        throw Unsupported(profile, "KORM-DIALECT-005", "AggregateOrWindowReturning");
+                        throw Unsupported(profile, "KORM-DIALECT-005", "AggregateOrWindowReturning", "Returning");
                     if (family == DatabaseFamily.Sqlite && Descendants(item.Expression, enterQueries: false).Any(expression =>
                         expression is ColumnNode column && column.Relation != returning.Target))
-                        throw Unsupported(profile, "KORM-DIALECT-005", "NonTargetRelation");
+                        throw Unsupported(profile, "KORM-DIALECT-005", "NonTargetRelation", "Returning");
                 }
         }
 
         if (node is DeleteNode { Using.IsEmpty: false } && family == DatabaseFamily.Sqlite)
-            throw Unsupported(profile, "KORM-DIALECT-001", "DeleteUsing");
+            throw Unsupported(profile, "KORM-DIALECT-001", "DeleteUsing", "Delete.Using");
         var names = PostgreSqlDmlNames.For(profile);
         if (node is InsertNode { Columns.Length: > 1 } values)
             DistinctTargets(values.Columns.Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "InsertInto", names);
@@ -96,17 +96,17 @@ internal static partial class DmlValidator
         {
             if (target.Kind != ConflictTargetKind.AnyUniqueKey || conflict.Action != ConflictAction.DoUpdate ||
                 target.Predicate is not null || conflict.UpdateWhere is not null)
-                throw Unsupported(profile, "KORM-DIALECT-004", "AnyUniqueKeyUpdate");
+                throw Unsupported(profile, "KORM-DIALECT-004", "AnyUniqueKeyUpdate", "Insert.Conflict");
             if (profile.Family == DatabaseFamily.MySql && insert.Source is not ValuesSource &&
                 conflict.Assignments.Any(a => Descendants(a.Value).Any(n => n is ExcludedNode)))
-                throw Unsupported(profile, "KORM-DIALECT-004", "ExcludedRequiresValues");
+                throw Unsupported(profile, "KORM-DIALECT-004", "ExcludedRequiresValues", "Insert.Conflict.Assignments");
             CheckOldRowReferences(conflict.Assignments, profile, "OnConflict");
             return;
         }
 
         if (target.Kind == ConflictTargetKind.Constraint && profile.Family == DatabaseFamily.Sqlite ||
             target.Kind == ConflictTargetKind.AnyUniqueKey && conflict.Action == ConflictAction.DoUpdate)
-            throw Unsupported(profile, "KORM-DIALECT-004", "ConflictTarget");
+            throw Unsupported(profile, "KORM-DIALECT-004", "ConflictTarget", "Insert.Conflict.Target");
         if (target.Kind == ConflictTargetKind.Columns)
         {
             string Key(string name) => DmlColumnNames.Key(name, profile.Family);
@@ -126,7 +126,7 @@ internal static partial class DmlValidator
                     unresolved = error;
                 }
             }
-            throw unresolved ?? Unsupported(profile, "KORM-DIALECT-004", "ConflictKey");
+            throw unresolved ?? Unsupported(profile, "KORM-DIALECT-004", "ConflictKey", "Insert.Conflict.Target");
         }
     }
 
@@ -157,7 +157,7 @@ internal static partial class DmlValidator
                 for (int i = 0; i < columns.Length; i++)
                     yield return new(columns[i], select.Projection[i].Expression);
             }
-            else throw Unsupported(profile, "KORM-DIALECT-001", "UpdateRowQuerySingleEvaluation");
+            else throw Unsupported(profile, "KORM-DIALECT-001", "UpdateRowQuerySingleEvaluation", "Update.Assignments");
         }
     }
 
@@ -200,13 +200,13 @@ internal static partial class DmlValidator
         }
     }
 
-    private static KordaOrmException Unsupported(SqlProfile profile, string code, string feature) =>
+    internal static KordaOrmException Unsupported(SqlProfile profile, string code, string feature, string path) =>
         new(code, feature, code switch
         {
             "KORM-DIALECT-004" => $"Conflict policy '{feature}' cannot preserve its declared target on '{profile.Family}'.",
             "KORM-DIALECT-005" => $"RETURNING form '{feature}' is not supported by profile '{profile.Family}'.",
-            _ => $"{feature} is unavailable for {profile.Family}."
-        }) { Profile = profile };
+            _ => $"Feature '{feature}' is not supported by profile '{profile.Family}'."
+        }) { Profile = profile, ExpressionPath = path };
 
     private static IEnumerable<SqlNode> Descendants(SqlNode root, bool enterQueries = true)
     {

@@ -47,7 +47,7 @@ internal static class StructuralQueryCompiler
     {
         bool structuralField = source.Descendants().OfType<IPropertyReferenceOperation>().Any(p =>
             p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.named-columns" or "model.collection" or "mutation.delta-table" or "composite.record-origin");
-        bool retainedAggregate = false;
+        bool retainedAggregate = false, facetedDocumentResult = false;
         bool? retainsWindowTable = null;
         bool capturedWindow = false, operatorModel = false, joinInspection = false;
         bool valueInputs = binding.ResultRuleId == "mutation.returning-model" && StructuralSqlOperand.IsReturningCommand(source);
@@ -95,6 +95,11 @@ internal static class StructuralQueryCompiler
                 owner.ToDisplayString() == typeof(Table).FullName &&
                 column.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Contracts")) structuralField = true;
             if (nested?.OperationId == "document.returning" &&
+                call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value is IInvocationOperation facet &&
+                matcher.Match(facet.TargetMethod).Binding is { ResultRuleId: "metadata.type-inspection" } &&
+                facet.Arguments.Where(a => a.Parameter!.Ordinal > 0).All(a => a.Value.ConstantValue is { HasValue: true, Value: int }))
+                facetedDocumentResult = true;
+            if (nested?.OperationId == "document.returning" &&
                 !call.Arguments.Any(a => a.Parameter?.Ordinal == 0 && Unwrap(a.Value) is IInvocationOperation receiver &&
                     matcher.Match(receiver.TargetMethod).Binding is { ResultRuleId: "document.nullable-value",
                         ParameterRoles: [_, { Role: ArgumentRole.RuntimeValue }] }) ||
@@ -133,6 +138,9 @@ internal static class StructuralQueryCompiler
                 RoutineValueInputs.IsInput(call, matcher)).ToImmutableArray();
             if (values is null || rawValues.Length > values.Count) capturedCalls = rawValues;
         }
+        // A closed RETURNING descriptor can carry precision, scale or length. The structural reader
+        // proves the exact descriptor and reuses it for both the shared renderer and replay.
+        if (facetedDocumentResult && capturedCalls.IsEmpty) structuralField = true;
         if (capturedWindow) return false;
         if (binding.ResultRuleId == "projection.dynamic-record" && source.TargetMethod.Name == nameof(Sql.SelectDynamic))
             return true;

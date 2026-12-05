@@ -11,7 +11,7 @@ internal static class MySqlJsonConstructedResult
         if (node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
-            SqliteJsonFixedInput.Select(document, steps, allowRowColumns: true) is not { } item ||
+            SqliteJsonFixedInput.Select(document, steps, allowRowColumns: true, allowScalarChoices: true) is not { } item ||
             SqlSemanticBuilder.RelationalFieldType(item) is not { } source ||
             Resolve(source, target, query, profile) is not { } result)
             return false;
@@ -29,20 +29,39 @@ internal static class MySqlJsonConstructedResult
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document) + "j";
         string present = alias + ".present";
         string value = alias + ".item";
+        // MySQL JSON_TABLE can round a late timestamp to the next date, even
+        // returning NULL at 9999-12-31. Both calendar conversions use the
+        // date component of the known ISO representation before the final cast.
+        string converted = result.CalendarDate ? "LEFT(" + value + ",10)" : value;
+        string? invalidRange = null;
+        if (result.NarrowPrecision is int precision)
+            (converted, invalidRange) = MySqlJsonTemporal.RoundConstructed(value, result.Store, precision, utcInstant: target.Id.Value == "timestamptz");
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0" + (omitNull ? " OR " + value + " IS NULL" : "") + " THEN ");
         Outcome(node.OnEmpty);
         // PostgreSQL accepts a single wrapped ISO temporal. A wrapped number
         // cannot be read as NUMERIC, and a serialized JSON null selects ON ERROR.
-        writer.Write(result.Numeric && query && node.Wrapper == JsonWrapper.Unconditional ? " WHEN 1=1 THEN " : " WHEN " + value + " IS NULL THEN ");
-        if (query) Outcome(node.OnError);
+        string invalid = result.Numeric && query && node.Wrapper == JsonWrapper.Unconditional ? "1=1" : value + " IS NULL";
+        if (result.CalendarDate) invalid += " OR " + MySqlJsonTemporal.InvalidDate(converted);
+        if (invalidRange is not null)
+        {
+            if (query) invalid += " OR " + invalidRange;
+            else
+            {
+                // JSON_VALUE maps a JSON null to SQL NULL even when ON ERROR has a default.
+                writer.Write(" WHEN " + value + " IS NULL THEN NULL");
+                invalid = invalidRange;
+            }
+        }
+        writer.Write(" WHEN " + invalid + " THEN ");
+        if (query || invalidRange is not null) Outcome(node.OnError);
         else writer.Write("NULL");
-        writer.Write(" ELSE " + value + " END AS " + result.Store + ") FROM JSON_TABLE(");
+        writer.Write(" ELSE " + converted + " END AS " + result.Store + ") FROM JSON_TABLE(");
         writer.Visit(omitNull ? document with { NullPolicy = DocumentNullPolicy.Null } : document, 0);
         string literal = "'" + sqlPath.Replace("'", "''", StringComparison.Ordinal) + "'";
         // MySQL 8.4 JSON_TABLE converts a JSON unsigned integer through Int64
         // when the column is DECIMAL. Read the proven integral digits, including
         // the optional sign, before the outer exact DECIMAL(65,0) cast.
-        string itemStore = result.Numeric ? "VARCHAR(66)" : result.Store;
+        string itemStore = result.Numeric ? "VARCHAR(66)" : result.CalendarDate || result.NarrowPrecision is not null ? "VARCHAR(26)" : result.Store;
         writer.Write(", '$' COLUMNS(present INT EXISTS PATH " + literal + ", item " + itemStore + " PATH " + literal +
             " NULL ON EMPTY NULL ON ERROR)) AS " + alias + ")");
         return true;
@@ -58,7 +77,8 @@ internal static class MySqlJsonConstructedResult
         }
     }
 
-    private sealed record Result(string Store, string Availability, string Lowering, string? Codec = null, bool Numeric = false);
+    private sealed record Result(string Store, string Availability, string Lowering, string? Codec = null,
+        bool Numeric = false, bool CalendarDate = false, int? NarrowPrecision = null);
 
     private static Result? Resolve(SqlTypeDescriptor source, SqlTypeDescriptor target, bool query, SqlProfile profile)
     {
@@ -79,14 +99,28 @@ internal static class MySqlJsonConstructedResult
         }
         if (UtcPrecision(target) is int output)
         {
-            if (UtcPrecision(source) is not int input || input > output || profile.Settings.GetValueOrDefault("time_zone") != "+00:00")
+            if (UtcPrecision(source) is not int input || profile.Settings.GetValueOrDefault("time_zone") != "+00:00")
                 return null;
             return new(FormattableString.Invariant($"DATETIME({output})"), "json-path.constructed-utc",
-                "document.mysql-family.constructed-utc", "clock.utc-datetime");
+                "document.mysql-family.constructed-utc", "clock.utc-datetime", NarrowPrecision: input > output ? output : null);
         }
         var optional = MySqlJsonTemporal.Optional(target) ?? target;
-        return query && MySqlJsonTemporal.Store(optional) is string store && ExactlyRepresentable(source, optional)
-            ? new(store, "json-query.constructed-temporal", "document.mysql-family.constructed-temporal") : null;
+        if (!query || MySqlJsonTemporal.Store(optional) is not { } store) return null;
+        string? inputStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(source) ?? source);
+        bool calendarDate = inputStore == "DATE" && store.StartsWith("DATETIME(", StringComparison.Ordinal) ||
+            store == "DATE" && inputStore?.StartsWith("DATETIME(", StringComparison.Ordinal) == true;
+        var sourceType = MySqlJsonTemporal.Optional(source) ?? source;
+        int? narrowPrecision = null;
+        if (!calendarDate && sourceType != optional)
+        {
+            if (sourceType.Facets.Precision is not (>= 0 and <= 6) ||
+                optional.Facets.Precision is not int precision ||
+                (sourceType with { Facets = sourceType.Facets with { Precision = precision } }) != optional)
+                return null;
+            if (sourceType.Facets.Precision > precision) narrowPrecision = precision;
+        }
+        return new(store, "json-query.constructed-temporal", "document.mysql-family.constructed-temporal",
+            CalendarDate: calendarDate, NarrowPrecision: narrowPrecision);
     }
 
     private static JsonNumberTarget? DeclaredDecimal(SqlTypeDescriptor source)
@@ -112,16 +146,6 @@ internal static class MySqlJsonConstructedResult
         source == SqlTypes.Int64.Descriptor || source == SqlTypes.NullableInt64.Descriptor ||
         source == SqlTypes.UInt64.Descriptor || source == SqlTypes.NullableUInt64.Descriptor ||
         source == SqlTypes.DecimalInteger.Descriptor || source == SqlTypes.NullableDecimalInteger.Descriptor;
-
-    private static bool ExactlyRepresentable(SqlTypeDescriptor source, SqlTypeDescriptor target)
-    {
-        var optional = MySqlJsonTemporal.Optional(source) ?? source;
-        if (optional == target) return true;
-        // A captured temporal has already passed the source precision check. Widening
-        // its fractional precision cannot round at a tie or carry into the next day.
-        return optional.Facets.Precision is int input && target.Facets.Precision is int output &&
-            input >= 0 && input < output && (optional with { Facets = optional.Facets with { Precision = output } }) == target;
-    }
 
     private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.json-table-path.default-scope",
         "A constructed SQL/JSON fallback requires a typed literal, parameter or visible column.");

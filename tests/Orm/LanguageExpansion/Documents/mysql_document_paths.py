@@ -168,9 +168,14 @@ def verify(client, family, directory, env=None):
         assert run.returncode != 0 and "1054" in run.stderr and "j.payload" in run.stderr, run
         executed += 1
 
-    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None, group_limit=None):
+    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None, group_limit=None,
+                unused=None):
         nonlocal executed
         selected = (directory / (prefix + "-path-" + case + ".sql")).read_text()
+        if unused == "case":
+            selected = "SELECT CASE WHEN @take THEN (" + selected + ") ELSE 7 END"
+        elif unused == "no-rows":
+            selected += " FROM (SELECT 1 WHERE @take) AS empty_input"
         representation = document if raw else json.dumps(document, ensure_ascii=False)
         payload = "NULL" if document is None else "CONVERT(0x" + representation.encode().hex() + " USING utf8mb4)"
         if correlated:
@@ -194,9 +199,15 @@ def verify(client, family, directory, env=None):
             arguments = "@doc,@e"
         if case in ("text-captured-missing", "chain-captured-empty", "indexed-captured-empty"):
             arguments = "@e,@doc"
+        # NO_BACKSLASH_ESCAPES permits sending the actual UTF-8 statement without
+        # doubling its size for the server's packet limit.
+        statement = "'" + selected.replace("'", "''") + "'" if case.startswith("checked-decimal-") else (
+            "CONVERT(0x" + selected.encode().hex() + " USING utf8mb4)")
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
-                  "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
+                  "SET @stmt=" + statement + ", @doc=" + payload + "; " +
                   values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
+        if unused is not None:
+            script = "SET @take=0; " + script
         if group_limit is not None:
             script = f"SET SESSION group_concat_max_len={int(group_limit)}; " + script
         if metadata:
@@ -204,6 +215,36 @@ def verify(client, family, directory, env=None):
         executed += 1
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
+    for kind, text, expected in (("value", "0xff", Decimal(255)), ("query", "0xff", None),
+                                 ("value", 7, Decimal(7)), ("query", 7, Decimal(7))):
+        result = execute("checked-decimal-" + kind, {"n": text})
+        assert result.returncode == 0, (kind, result.stderr)
+        value = result.stdout.strip()
+        assert (None if value == "NULL" else Decimal(value)) == expected, (kind, text, value)
+    for kind in ("value", "query"):
+        if mysql:
+            # A materialized parameter used to lose the selected member after
+            # byte 65,535. Both receivers must read the complete bound document.
+            result = execute("checked-decimal-" + kind, {"padding": "x" * 65536, "n": 7})
+            assert result.returncode == 0 and Decimal(result.stdout.strip()) == 7, (kind, result.stderr)
+        for context in ("case", "no-rows"):
+            result = execute("checked-decimal-" + kind, '{"n":7,"unused":1e131072}', raw=True, unused=context)
+            assert result.returncode == 0, (kind, context, result.stderr)
+            value = result.stdout.strip()
+            expected = Decimal(7) if context == "case" else None
+            assert (Decimal(value) if value else None) == expected, (kind, context, value)
+    # The narrow-packet fixture cannot transmit the complete numeric input.
+    # The ordinary server exercises the bound in every supported input radix.
+    if int(limit.stdout.strip()) >= 1024 * 1024:
+        first_unrepresentable = 10 ** 131072
+        for delta, radix in ((-1, "x"), (0, "o"), (1, "b")):
+            value = "0" + radix + format(first_unrepresentable + delta, radix)
+            result = execute("checked-decimal-value", {"n": value})
+            if delta < 0:
+                # PostgreSQL NUMERIC accepts this value. The target DECIMAL cannot store it.
+                assert result.returncode and "(22003)" in result.stderr, (family, radix, result.stderr)
+            else:
+                assert result.returncode == 0 and result.stdout.strip() == "NULL", (family, radix, result.stderr)
     verify_root_subscripts(execute)
     verify_object_members(execute, client, family, env)
 
@@ -980,6 +1021,34 @@ def verify_root_subscripts(execute):
         assert execute(f"range-query-strict-{label}", None).stdout.strip() == "NULL"
 
 
+def _verify_numeric_radix_carries():
+    """Certify the single carry used for each of the six fixed SQL coefficient squares."""
+    base = 1 << 96
+    number = 5 ** 2048
+    for _ in range(6):
+        # Isolate each convolution coefficient in a 256-bit lane. At most
+        # 3,200 products of two 96-bit limbs contribute to any coefficient.
+        raw = number.to_bytes((number.bit_length() + 7) // 8, "little")
+        expanded = b"".join(raw[i:i + 12].ljust(32, b"\0") for i in range(0, len(raw), 12))
+        square = int.from_bytes(expanded, "little") ** 2
+        packed = square.to_bytes((square.bit_length() + 7) // 8, "little")
+        coefficients = [int.from_bytes(packed[i:i + 32], "little") for i in range(0, len(packed), 32)] + [0, 0]
+        carry = 0
+        normalized = bytearray()
+        for i, value in enumerate(coefficients):
+            digit = value % base
+            if i >= 1:
+                digit += coefficients[i - 1] // base % base
+            if i >= 2:
+                digit += coefficients[i - 2] // (base * base)
+            assert digit <= 2 * base - 2
+            carry, low = divmod(digit + carry, base)
+            normalized.extend(low.to_bytes(12, "little"))
+        number *= number
+        assert carry == 0 and int.from_bytes(normalized, "little") == number
+    assert number << 131072 == 10 ** 131072
+
+
 def verify_packet(client, family, directory, env=None):
     """Replay the prepared source at the actual 4096-byte server limit."""
     prefix = "MySql" if family == "mysql" else "MariaDb"
@@ -997,8 +1066,16 @@ def verify_packet(client, family, directory, env=None):
     oversized = run("SELECT OCTET_LENGTH('" + "x" * 65536 + "')")
     packet_errors = ("ERROR 1153 ", "ERROR 2006 ") if family == "mariadb" else ("ERROR 1153 ",)
     assert oversized.returncode and any(line.startswith(packet_errors) for line in oversized.stderr.splitlines()), family
+    _verify_numeric_radix_carries()
     forms = ["direct", "derived", "ctas"]
     checked = 0
+    for receiver in ("value", "query"):
+        query = (directory / f"{prefix}-path-checked-decimal-{receiver}.sql").read_text()
+        result = run("SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
+                     "SET @q=" + quoted(query) + "; PREPARE q FROM @q; "
+                     """SET @doc='{"n":7}'; EXECUTE q USING @doc;""")
+        assert result.returncode == 0 and Decimal(result.stdout.strip()) == 7, (receiver, result.stderr, result.stdout)
+        checked += 1
     if family == "mysql":
         # A small selected value can live beyond ICU's 2 KiB UTF-16 scratch
         # buffer on a connection that accepts a full 4 KiB document.
