@@ -22726,6 +22726,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.stored-document-path-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.checked-number",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mariadb.decimal-integer.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.strict-member-chain.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [

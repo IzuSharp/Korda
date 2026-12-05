@@ -89,6 +89,14 @@ internal static partial class ArrayQueryCases
                 }
                 string? Opaque(OrmSession s, Field<JsonText> document, string key) =>
                     Sql.Select(Sql.JsonGetAttributeAsText(document, key)).First(s);
+                object ReassignedDocument(OrmSession s, bool useOther)
+                {
+                    var rows = Table.Define(Sql.Name("documents"));
+                    var source = rows.Column("first", Sql.GetDataType<JsonText?>());
+                    if (useOther) source = rows.Column("other", Sql.GetDataType<JsonText?>());
+                    return Sql.Select(Sql.JsonQuery(source, rows.Column("selector", SqlTypes.Text))
+                        .Returning(SqlTypes.NullableDecimalInteger).NullOnError()).From(rows).FirstAsync(s);
+                }
             }
             """;
         var text = SourceText.From(methods, Encoding.UTF8, SourceHashAlgorithm.Sha256);

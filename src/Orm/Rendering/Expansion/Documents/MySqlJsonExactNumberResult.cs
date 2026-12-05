@@ -4,6 +4,8 @@ internal static class MySqlJsonExactNumberResult
 {
     internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
     {
+        if (node.Operation == FunctionId.JsonQuery && node.Arguments is [ColumnNode document, ColumnNode pathColumn])
+            return MariaStoredJsonInteger.TryWrite(node, document, pathColumn, writer);
         if (node.Operation is not (FunctionId.JsonValue or FunctionId.JsonQuery) ||
             node.Arguments is not [ParameterNode or LiteralNode, var selector])
             return false;
@@ -140,15 +142,18 @@ internal static class MySqlJsonExactNumberResult
         writer.Write(" AS " + alias + ")");
         return true;
 
-        void Outcome(DocumentOutcome outcome, string? condition = null)
-        {
-            if (outcome.Policy is DocumentOnOutcome.Error or DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
-                writer.Write("(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + (condition ?? present) + " IS NOT NULL)");
-            else if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.BigIntegerValue })
-                writer.Visit(outcome.DefaultValue, 0);
-            else
-                MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);
-        }
+        void Outcome(DocumentOutcome outcome, string? condition = null) =>
+            WriteOutcome(outcome, store, condition ?? present, writer);
+    }
+
+    internal static void WriteOutcome(DocumentOutcome outcome, string store, string condition, ISqlWriter writer)
+    {
+        if (outcome.Policy is DocumentOnOutcome.Error or DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
+            writer.Write("(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + condition + " IS NOT NULL)");
+        else if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.BigIntegerValue })
+            writer.Visit(outcome.DefaultValue, 0);
+        else
+            MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);
     }
 
     private static bool IsSelectionStep(MySqlJsonMemberChain.Step step) =>

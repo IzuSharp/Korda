@@ -52,17 +52,14 @@ internal static class MySqlJsonNumericDocument
         // original number lexeme, including duplicate object members. Its recursive
         // object and array paths cover descendants; the first path covers a scalar root.
         writer.Write("JSON_TABLE((SELECT IF(" + alias + ".raw REGEXP BINARY " +
-            "REPLACE('(?<!#x5c)(?:#x5c#x5c)*+#x5cu0000','#',CHAR(92)) OR EXISTS(SELECT " +
-            "COALESCE(piece.root_token,piece.member_token,piece.element_token) AS t," +
-            "SUBSTRING_INDEX(LOWER((SELECT t)),'e',1) AS mant," +
-            "IF(LOCATE('e',LOWER((SELECT t))),SUBSTRING_INDEX(LOWER((SELECT t)),'e',-1),'0') AS e," +
-            "TRIM(LEADING '-' FROM (SELECT mant)) AS m,IF(LEFT((SELECT e),1)='-',-1,1)*" +
-            "CAST(COALESCE(NULLIF(LEFT(TRIM(LEADING '0' FROM TRIM(LEADING '+' FROM TRIM(LEADING '-' FROM (SELECT e)))),11),''),'0') AS SIGNED) AS exp," +
-            "REPLACE((SELECT m),'.','') AS d,CHAR_LENGTH(SUBSTRING_INDEX((SELECT m),'.',1)) AS beforedot," +
-            "IF(LOCATE('.',(SELECT m)),CHAR_LENGTH(SUBSTRING_INDEX((SELECT m),'.',-1)),0) AS frac " +
+            "REPLACE('(?<!#x5c)(?:#x5c#x5c)*+#x5cu0000','#',CHAR(92)) OR EXISTS(SELECT 1 " +
             "FROM JSON_TABLE(" + alias + ".raw,'$' COLUMNS(NESTED PATH '$' COLUMNS(root_token JSON PATH '$')," +
-            "NESTED PATH '$**.*' COLUMNS(member_token JSON PATH '$'),NESTED PATH '$**[*]' COLUMNS(element_token JSON PATH '$'))) AS piece " +
-            "HAVING t REGEXP '^-?[0-9]' AND (" + OutsideNumeric + ")),'-9223372036854775808','-1') FROM JSON_TABLE(");
+            "NESTED PATH '$**.*' COLUMNS(member_token JSON PATH '$'),NESTED PATH '$**[*]' COLUMNS(element_token JSON PATH '$'))) AS piece CROSS JOIN ");
+        MariaJsonNumericDigits.WritePositions("COALESCE(piece.root_token,piece.member_token,piece.element_token)", writer);
+        writer.Write(" AS digits WHERE digits.exp10>1073741823 OR " +
+            "(CASE WHEN digits.dot=0 THEN 0 ELSE digits.width-digits.dot END)-digits.exp10>16383 OR " +
+            "digits.first_digit>0 AND " + MariaJsonNumericDigits.WholeDigits("digits") + ">131072)," +
+            "'-9223372036854775808','-1') FROM JSON_TABLE(");
         writer.Visit(column, 0);
         writer.Write(",'$' COLUMNS(raw JSON PATH '$')) AS " + alias + "),'$' COLUMNS(present BIGINT PATH '$'))");
     }
