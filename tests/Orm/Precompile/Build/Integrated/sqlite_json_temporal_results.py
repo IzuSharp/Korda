@@ -90,6 +90,29 @@ foreach (int limit in new[] { 32766, 41 })
             throw new InvalidDataException("The SQL/JSON operation must preserve " + reason);
         }
         // Inspect both published call paths in the same pre-existing transaction.
+        void Frozen<T>(Func<OrmSession,Func<JsonText?>,T?>[] calls, string text, T expected) where T : struct
+        {
+            foreach (var read in calls)
+            {
+                int captured = 0;
+                if (!Equals(read(owner, () => { captured++; return Sql.Json(text); }), expected) || captured != 1)
+                    throw new InvalidDataException("A frozen canonical temporal source changed its result or capture count.");
+            }
+        }
+        Frozen<TimeOnly>([NestedTemporalQueries.FrozenTimeValue, OriginalNestedTemporalQueries.FrozenTimeValue,
+            NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery],
+            """{"selected":"12:13:14.123500"}""", new TimeOnly(12,13,14,124));
+        Frozen<DateTime>([NestedTemporalQueries.FrozenStampValue, OriginalNestedTemporalQueries.FrozenStampValue,
+            NestedTemporalQueries.FrozenStampQuery, OriginalNestedTemporalQueries.FrozenStampQuery],
+            """{"selected":"0300-02-28 23:59:59.999501","unselected":"now"}""", new DateTime(300,3,1));
+        var utcCalls = new Func<OrmSession,Func<JsonText?>,DateTimeOffset?>[] {
+            NestedTemporalQueries.FrozenUtcValue, OriginalNestedTemporalQueries.FrozenUtcValue,
+            NestedTemporalQueries.FrozenUtcQuery, OriginalNestedTemporalQueries.FrozenUtcQuery };
+        Frozen(utcCalls, """{"selected":"2020-02-03 12:13:14.123456+00"}""",
+            new DateTimeOffset(2020,2,3,12,13,14,TimeSpan.Zero).AddTicks(1234560));
+        foreach (var read in utcCalls)
+            Check(s => _ = read(s, () => Sql.Json("""{"selected":"2020-02-03 12:13:14.123456"}""")),
+                "document.sqlite.json-path.temporal-session-zone");
         foreach (var (read, query) in new (Func<OrmSession,Func<JsonText?>,DateOnly?>,bool)[] {
             (NestedTemporalQueries.FrozenDateValue, false), (OriginalNestedTemporalQueries.FrozenDateValue, false),
             (NestedTemporalQueries.FrozenDateQuery, true), (OriginalNestedTemporalQueries.FrozenDateQuery, true) })
@@ -344,5 +367,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 96 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 192 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 96
+    assert len(primary) == 102 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 204 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 102

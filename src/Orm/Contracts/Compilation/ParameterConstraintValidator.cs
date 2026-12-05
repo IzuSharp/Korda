@@ -7,14 +7,15 @@ internal static class ParameterConstraintValidator
 {
     internal static void ValidateMetadata(ParameterOccurrence occurrence)
     {
-        if (occurrence.Constraint is ParameterValueConstraint.SqliteJsonValueDateMember or ParameterValueConstraint.SqliteJsonQueryDateMember)
+        if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember)
         {
-            if (occurrence.JsonMember is null || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
+            if (occurrence.JsonTemporalMember is not { Name: not null, ResultType: { } result } ||
+                !SqliteJsonFrozenTemporal.Supports(result) || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
                 occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
                 throw Diagnostics.Conflict();
             return;
         }
-        if (occurrence.JsonMember is not null) throw Diagnostics.Conflict();
+        if (occurrence.JsonTemporalMember is not null) throw Diagnostics.Conflict();
         if (occurrence.Constraint == ParameterValueConstraint.None)
             return;
         bool valid = occurrence.Constraint switch
@@ -46,15 +47,15 @@ internal static class ParameterConstraintValidator
 
     internal static void Validate<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
     {
-        if (occurrence.Constraint == ParameterValueConstraint.None && occurrence.JsonMember is null)
+        if (occurrence.Constraint == ParameterValueConstraint.None && occurrence.JsonTemporalMember is null)
             return;
         ValidateMetadata(occurrence);
         if (type.Descriptor != occurrence.Type)
             throw Diagnostics.Conflict();
-        if (occurrence.JsonMember is { } member)
+        if (occurrence.JsonTemporalMember is { } member)
         {
             if (value is JsonText json)
-                SqliteJsonDateMember.Validate(json, member, occurrence.Constraint == ParameterValueConstraint.SqliteJsonQueryDateMember);
+                SqliteJsonFrozenTemporal.Validate(json, member);
             else if (value is not null) throw Diagnostics.Conflict();
             return;
         }

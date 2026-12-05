@@ -28,7 +28,7 @@ internal static class SqliteJsonTemporalLiteral
             {
                 if (element.ValueKind != JsonValueKind.String) return false;
                 var text = element.GetString().AsSpan().Trim(' ');
-                if (!SqliteJsonDateMember.ShortDates(text, out _, out _, out _) && !(text.Length >= 10 &&
+                if (!SqliteJsonFrozenTemporal.ShortDates(text, out _, out _, out _) && !(text.Length >= 10 &&
                     DateOnly.TryParseExact(text[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
                     return false;
                 if (Canonical(element, target.Kind, target.Precision) is null) return false;
@@ -117,7 +117,7 @@ internal static class SqliteJsonTemporalLiteral
             (kind == "time" || !DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
             return "invalid-temporal-literal";
 
-        if (SqliteJsonDateMember.ShortDates(text, out var mdy, out var dmy, out var ymd))
+        if (SqliteJsonFrozenTemporal.ShortDates(text, out var mdy, out var dmy, out var ymd))
         {
             if (kind == "time" && text.Length == 8) return "invalid-temporal-literal";
             var suffix = text[8..];
@@ -168,7 +168,7 @@ internal static class SqliteJsonTemporalLiteral
         // An absolute calendar result requires agreement across MDY, DMY and
         // YMD. A local TIME discards the date, so it only needs every possible
         // order to be valid. The clock parser below excludes named zones.
-        if (SqliteJsonDateMember.ShortDates(input, out var mdy, out var dmy, out var ymd) && mdy is { } localDate && dmy.HasValue && ymd.HasValue &&
+        if (SqliteJsonFrozenTemporal.ShortDates(input, out var mdy, out var dmy, out var ymd) && mdy is { } localDate && dmy.HasValue && ymd.HasValue &&
             (kind == "time" || mdy == dmy && mdy == ymd))
         {
             text = localDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + text[8..];

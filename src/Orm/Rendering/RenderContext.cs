@@ -49,7 +49,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
         NextParameter(slot, elementIndex, type, constraint, null);
 
-    internal string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint, string? jsonMember)
+    internal string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint, JsonTemporalMemberConstraint? jsonMember)
     {
         string placeholder = CollectParameter(slot, elementIndex, type, constraint, jsonMember);
         return placeholder.Length == 0 ? placeholder : profile.Rules!.FormatParameter(placeholder, type, this);
@@ -64,13 +64,13 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
         ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression);
 
     internal string CollectParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint,
-        string? jsonMember = null)
+        JsonTemporalMemberConstraint? jsonMember = null)
     {
         if (staticOnly) throw ExpansionSelect.Unsupported(Profile, "stored-sql.parameter");
         if (++occurrenceCount > maximumParameters) return string.Empty;
         int ordinal = parameters.Count;
         var name = profile.Placeholders == PlaceholderStyle.Named ? "p" + ordinal.ToString(CultureInfo.InvariantCulture) : "";
-        var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint, JsonMember = jsonMember };
+        var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint, JsonTemporalMember = jsonMember };
         ParameterConstraintValidator.ValidateMetadata(occurrence);
         parameters.Add(occurrence);
         return name.Length == 0 ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "@" + name;

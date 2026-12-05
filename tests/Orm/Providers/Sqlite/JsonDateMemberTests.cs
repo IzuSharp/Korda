@@ -52,6 +52,15 @@ internal static partial class Program
                 throw new InvalidOperationException("Expected SQLite temporal admission at Bind: " + reason);
             }
         }
+        var local = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError();
+        var localTemplate = SqlRenderer.Render(Sql.Select(local), profile);
+        foreach (var (word, day) in new[] { ("0300-02-28 23:59:59.999501", new DateTime(300, 3, 1)),
+            ("0400-02-28 23:59:59.999501", new DateTime(400, 2, 29)) })
+        {
+            JsonText? value = Sql.Json("{\"calendar.day\":\"" + word + "\"}");
+            Check(localTemplate.Bind(ParameterValues.Empty.With(input, value)).Single(session) == day);
+        }
+
         // The engine can skip a filtered projection entirely. Its temporal
         // operator cannot use the eager document constraint.
         try { SqlRenderer.Render(Sql.Select(scalar).Where(Sql.False()), profile); }

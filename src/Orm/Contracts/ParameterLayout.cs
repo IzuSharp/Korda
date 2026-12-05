@@ -21,19 +21,20 @@ public enum ParameterValueConstraint
     SqliteJsonMemberIndexPath = 4,
     /// <summary>A MySQL-family bound JSON path with ASCII members and nonnegative array indices.</summary>
     MySqlJsonMemberIndexPath = 5,
-    /// <summary>A frozen JSON document used by SQLite JSON_VALUE returning DATE at one fixed member.</summary>
-    SqliteJsonValueDateMember = 6,
-    /// <summary>A frozen JSON document used by SQLite JSON_QUERY returning DATE at one fixed member.</summary>
-    SqliteJsonQueryDateMember = 7
+    /// <summary>A SQLite SQL/JSON temporal conversion selects a fixed member of this frozen document.</summary>
+    SqliteJsonTemporalMember = 6
 }
+
+/// <summary>The operation and result descriptor for a fixed member selected from a frozen JSON parameter.</summary>
+public sealed record JsonTemporalMemberConstraint(string Name, SqlTypeDescriptor ResultType, bool IsQuery);
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>
 public sealed record ParameterOccurrence(SlotId Slot, int ElementIndex, int Ordinal, string Name, SqlTypeDescriptor Type)
 {
     /// <summary>Additional constraint imposed at this SQL use.</summary>
     public ParameterValueConstraint Constraint { get; init; }
-    /// <summary>The decoded fixed member name for a JSON document constraint at this physical occurrence.</summary>
-    public string? JsonMember { get; init; }
+    /// <summary>The fixed member, receiver and result type for a temporal conversion at this physical occurrence.</summary>
+    public JsonTemporalMemberConstraint? JsonTemporalMember { get; init; }
 }
 
 /// <summary>The logical list retained by the query even when it has no surviving SQL placeholders.</summary>
@@ -212,7 +213,7 @@ internal sealed class TemplateLayout
             if (occurrence is null || occurrence.Type is null || occurrence.Ordinal != i || occurrence.Name != expectedName)
                 throw Diagnostics.Conflict();
             ParameterConstraintValidator.ValidateMetadata(occurrence);
-            if (occurrence.JsonMember is not null && profile.Family != DatabaseFamily.Sqlite)
+            if (occurrence.JsonTemporalMember is not null && profile.Family != DatabaseFamily.Sqlite)
                 throw Diagnostics.Conflict();
             if (lists.TryGetValue(occurrence.Slot, out var list))
             {

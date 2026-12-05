@@ -94,7 +94,9 @@ internal static partial class StaticTemplateEmitter
     private static string Parameters(RenderedPlan template, PostgresDeclarationRecipe? portable = null) =>
         string.Join(", ", template.Parameters.Select(p =>
         {
-            string member = p.JsonMember is null ? string.Empty : ", JsonMember = " + Literal(p.JsonMember);
+            string member = p.JsonTemporalMember is { } selected
+                ? $", JsonTemporalMember = new {Orm}JsonTemporalMemberConstraint({Literal(selected.Name)}, {Descriptor(selected.ResultType, null, portable)}, {(selected.IsQuery ? "true" : "false")})"
+                : string.Empty;
             return FormattableString.Invariant(
                 $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, null, portable)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint}{member} }}");
         }));
