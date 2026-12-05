@@ -242,7 +242,8 @@ internal static class SqliteJsonLiteralResultCases
         Refuse(Sql.JsonQuery(context, selectedZone).Returning(SqlTypes.NullableTimestampTz).WithConditionalWrapper(), "temporal-session-zone");
         Refuse(Sql.JsonValue(context, selectedStart).Returning(SqlTypes.NullableTime), "temporal-transaction-start");
         Refuse(Sql.JsonQuery(context, Sql.Literal("$.w")).Returning(SqlTypes.NullableDate), "temporal-transaction-start");
-        Refuse(Sql.JsonValue(context, Sql.Literal("$.w")).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Save("relative-array-value", Sql.JsonValue(context, Sql.Literal("$.w")).Returning(SqlTypes.NullableDate)
+            .DefaultOnError(errorDate), "fixed");
         Save("invalid-relative-time", Sql.JsonValue(context, Sql.Literal("$.time")).Returning(SqlTypes.NullableTime)
             .DefaultOnError(Table.Define(Sql.Name("paths")).Column("error_time", SqlTypes.NullableTime)), "fixed");
         Save("invalid-calendar", Sql.JsonQuery(Sql.Literal(Sql.Json("\"2024-02-30\"")), Sql.Literal("$")).Returning(SqlTypes.NullableDate)
