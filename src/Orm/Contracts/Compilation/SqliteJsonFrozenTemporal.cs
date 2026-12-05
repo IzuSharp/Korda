@@ -90,8 +90,7 @@ internal static class SqliteJsonFrozenTemporal
         {
             if (text.Length < 16) return false;
             var offset = text[15..];
-            if (!offset.Equals("Z", StringComparison.OrdinalIgnoreCase) &&
-                !(offset is "+00" or "-00" or "+0000" or "-0000" or "+00:00" or "-00:00")) return false;
+            if (!offset.Equals("Z", StringComparison.OrdinalIgnoreCase) && !NumericOffset(offset)) return false;
             text = text[..15];
         }
         return text.Length == 15 && text[2] == ':' && text[5] == ':' && text[8] == '.' &&
@@ -100,6 +99,22 @@ internal static class SqliteJsonFrozenTemporal
             // Their checked wire outcomes need separate rules.
             int.Parse(text[..2], CultureInfo.InvariantCulture) < 24 && int.Parse(text.Slice(3, 2), CultureInfo.InvariantCulture) < 60 &&
             int.Parse(text.Slice(6, 2), CultureInfo.InvariantCulture) < 60;
+    }
+
+    // A structurally numeric offset can still exceed PostgreSQL's 15:59:59.
+    // The SQL conversion takes ON ERROR for that case before checking the UTC carrier.
+    private static bool NumericOffset(ReadOnlySpan<char> offset)
+    {
+        if (offset.IsEmpty || offset[0] is not ('+' or '-')) return false;
+        var clock = offset[1..];
+        return clock.Length switch
+        {
+            2 or 4 or 6 => DigitsOnly(clock),
+            5 => clock[2] == ':' && DigitsOnly(clock[..2]) && DigitsOnly(clock[3..]),
+            8 => clock[2] == ':' && clock[5] == ':' && DigitsOnly(clock[..2]) &&
+                DigitsOnly(clock.Slice(3, 2)) && DigitsOnly(clock[6..]),
+            _ => false
+        };
     }
 
     private static bool DigitsOnly(ReadOnlySpan<char> text) => !text.ContainsAnyExceptInRange('0', '9');

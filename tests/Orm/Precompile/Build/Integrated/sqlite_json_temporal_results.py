@@ -147,6 +147,10 @@ foreach (int limit in new[] { 32766, 41 })
             NestedTemporalQueries.FrozenUtcQuery, OriginalNestedTemporalQueries.FrozenUtcQuery };
         Frozen(utcCalls, """{"selected":"2020-02-03 12:13:14.123456+00"}""",
             new DateTimeOffset(2020,2,3,12,13,14,TimeSpan.Zero).AddTicks(1234560));
+        Frozen(utcCalls, """{"selected":"0300-03-01 00:00:01.123456+00:00:02"}""",
+            new DateTimeOffset(300,2,28,23,59,59,TimeSpan.Zero).AddTicks(1234560));
+        Frozen(utcCalls, """{"selected":"2024-01-01 12:34:56.123456-000042"}""",
+            new DateTimeOffset(2024,1,1,13,16,56,TimeSpan.Zero).AddTicks(1234560));
         foreach (var read in utcCalls)
             Check(s => _ = read(s, () => Sql.Json("""{"selected":"2020-02-03 12:13:14.123456"}""")),
                 "document.sqlite.json-path.temporal-session-zone");
