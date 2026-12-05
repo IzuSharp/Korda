@@ -656,6 +656,8 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Documents/mysql_document_paths.py"], {"documents.mysql", "documents.mariadb", "documents.postgres"}),
             ([user+"Documents/MySqlTemporalPrecisionCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/mysql_temporal_precision.py"], {"documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/SqliteJsonTemporalLiteral.cs"],
+             {"documents", "documents.postgres", "documents.mysql", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/MySqlJsonPacket.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/MySqlDocumentPathWriter.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlJsonValueCases.cs", user+"Documents/mysql_json_value.py"], {"documents.mysql"}),

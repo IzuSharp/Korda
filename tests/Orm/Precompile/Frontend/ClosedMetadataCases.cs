@@ -20,7 +20,7 @@ internal static class ClosedMetadataCases
         var input = string.Join("\n", positive.Select((item, i) =>
             $"static {resultType} Q{i}(OrmSession s) {{ {item.Setup} return Sql.Select(Sql.Literal({item.Result})).Single(s); }}"));
         input += string.Join("\n", positive.Select((item, i) =>
-            $"public static {resultType} Ordinary{i}() {{ {item.Setup} return {item.Result}; }}"));
+            $"public static ({resultType}, Query<{resultType}>) Ordinary{i}() {{ {item.Setup} var observed = {item.Result}; return (observed, Sql.Select(Sql.Literal(observed))); }}"));
         input += string.Join("\n", negative.Select(n => n.Source));
         var text = SourceText.From("using System.Linq; using Korda.Orm; using Korda.Orm.Execution; class " + name + " {" + input + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -33,9 +33,14 @@ internal static class ClosedMetadataCases
         if (!emitted.Success) throw new InvalidOperationException(string.Join("\n", emitted.Diagnostics));
         image.Position = 0;
         var ordinary = AssemblyLoadContext.Default.LoadFromStream(image).GetType(name)!;
+        var ordinaryQueries = new Query<T>[positive.Count];
         for (int i = 0; i < positive.Count; i++)
-            if (!Equals(ordinary.GetMethod("Ordinary" + i)!.Invoke(null, null), positive[i].Expected))
+        {
+            var (observed, query) = ((T, Query<T>))ordinary.GetMethod("Ordinary" + i)!.Invoke(null, null)!;
+            if (!Equals(observed, positive[i].Expected))
                 throw new InvalidOperationException("Ordinary metadata result differed for " + positive[i].Result);
+            ordinaryQueries[i] = query;
+        }
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
@@ -43,19 +48,16 @@ internal static class ClosedMetadataCases
             !sites.Skip(positive.Count).Select(site => site.Diagnostic?.Code).SequenceEqual(negative.Select(n => n.Code)))
             throw new InvalidOperationException(string.Join("\n", sites.Skip(positive.Count).Select(site => $"{site.Site.Root.Syntax}: {site.Diagnostic?.Code} {site.Diagnostic?.Message} {site.Diagnostic?.OperationId}")));
         var replacements = new List<SiteReplacement>();
-        foreach (var (planSite, sample) in sites.Zip(positive))
+        for (int i = 0; i < positive.Count; i++)
         {
+            var planSite = sites[i];
+            var sample = positive[i];
             var plan = planSite.Plan ?? throw new InvalidOperationException(sample.Result + ": " + planSite.Diagnostic?.Message);
             foreach (var profile in profiles)
             {
-                TemplateId expected = sample.Expected switch
-                {
-                    int number => SqlRenderer.Render(Sql.Select(Sql.Literal(number)), profile.Profile).Id,
-                    bool flag => SqlRenderer.Render(Sql.Select(Sql.Literal(flag)), profile.Profile).Id,
-                    _ => throw new InvalidOperationException(sample.Result)
-                };
-                if (plan.Variants.Single().Templates[profile.Name].TemplateId != expected)
-                    throw new InvalidOperationException(sample.Result);
+                var expected = SqlRenderer.Render(ordinaryQueries[i], profile.Profile);
+                var actual = plan.Variants.Single().Templates[profile.Name];
+                FamilyRenderParity.Check(plan, actual, expected.Id, expected.Sql, expected.Result, expected.Parameters, expected.ListParameters);
             }
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var reason) || replacement is null)
                 throw new InvalidOperationException(sample.Result + ": " + reason);

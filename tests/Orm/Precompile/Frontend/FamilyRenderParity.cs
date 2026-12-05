@@ -48,7 +48,6 @@ internal static class FamilyRenderParity
     internal static void Check(CompiledSitePlan plan, RenderedPlan actual, TemplateId id, string sql,
         ResultShape? result, ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> lists)
     {
-        if (ProfilesByFamily.Count == 0) return;
         var compiledSlots = new Dictionary<SlotId, int>();
         var ordinarySlots = new Dictionary<SlotId, int>();
         if (actual.TemplateId != id || actual.Sql != sql ||
@@ -60,6 +59,7 @@ internal static class FamilyRenderParity
             (!actual.Result!.Columns.SequenceEqual(result.Columns) || !Members(actual.Result.Members, result.Members)))
             throw new InvalidDataException($"Compiled and ordinary rendering differ on {actual.Profile.Family} for {plan.Site.Root.Syntax}.");
 
+        if (ProfilesByFamily.Count == 0) return;
         var receivers = plan.StructuralQuery?.ReceiverOperations ?? plan.StructuralInputQuery?.ReceiverOperations ??
             plan.Ddl?.ReceiverOperations ?? plan.ClosedMutationCommand?.ReceiverOperations;
         foreach (var operation in plan.Site.Root.DescendantsAndSelf())
@@ -117,6 +117,8 @@ internal static class FamilyRenderParity
         var missing = ProfilesByFamily.Where(pair => pair.Value.Count == 0).Select(pair => pair.Key).Order().ToArray();
         if (missing.Length > 0)
             throw new InvalidDataException("No ordinary/compiled render comparison for " + string.Join(", ", missing));
-        Console.WriteLine($"Verified SQL, parameter layouts, result shapes and template IDs for {ProfilesByFamily.Count} families.");
+        var profileCounts = ProfilesByFamily.Values.SelectMany(profiles => profiles).GroupBy(profile => profile)
+            .OrderBy(group => group.Key).Select(group => $"{group.Key}={group.Count()}");
+        Console.WriteLine($"Verified SQL, parameter layouts, result shapes and template IDs for {ProfilesByFamily.Count} families ({string.Join(", ", profileCounts)}).");
     }
 }
