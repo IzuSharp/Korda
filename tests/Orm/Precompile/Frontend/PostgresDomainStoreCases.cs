@@ -95,7 +95,9 @@ internal static class PostgresDomainStoreCases
                 var domain = Sql.Domain(Sql.Name("public", name), SqlTypes.Int64).AsDomainDataType("domain.base");
                 var ordinary = SqlRenderer.Render(Sql.Select(domain.Value(17L)), template.Profile);
                 var differentValue = SqlRenderer.Render(Sql.Select(domain.Value(-1L)), template.Profile);
-                if (descriptor.RuntimeClrType is not null || ordinary.Id != template.TemplateId ||
+                try { _ = descriptor.ClrType; throw new InvalidDataException("The compiler host resolved a runtime domain carrier."); }
+                catch (InvalidOperationException) { }
+                if (ordinary.Id != template.TemplateId ||
                     differentValue.Id != ordinary.Id || !domainFingerprints.Add(template.TemplateId))
                     throw new InvalidOperationException(name + " lost its portable identity or domain-specific template.");
             }
