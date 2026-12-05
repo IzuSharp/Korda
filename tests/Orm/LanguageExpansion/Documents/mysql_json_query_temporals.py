@@ -14,6 +14,11 @@ LITERALS = {
     "clock": ({"v": "09:10:11.123500"}, "$.v", "time(3)", "09:10:11.124"),
     "old": (["1999-12-31T23:59:59.999500"], "$[0]", "datetime(3)", "1999-12-31 23:59:59.999"),
     "new": (["2000-01-01 23:59:59.999500"], "$[0]", "datetime(3)", "2000-01-02 00:00:00.000"),
+    "offset-date": ("2020-02-03 00:15:16.654321+03:30", "$", "date", "2020-02-03"),
+    "offset-clock": ("2020-02-03 00:15:16.654321+03:30", "$", "time(6)", "00:15:16.654321"),
+    "offset-near-midnight": ("2020-02-03 23:45:54.123500-04:30", "$", "datetime(3)", "2020-02-03 23:45:54.124"),
+    "meridiem-clock": ("11:45 PM", "$", "time(3)", "23:45:00"),
+    "meridiem-stamp": ("2020-02-03 11:45 PM", "$", "datetime(6)", "2020-02-03 23:45:00"),
 }
 # PostgreSQL can represent the unrounded year and the following midnight. The
 # MySQL-family provider declares a calendar and fractional upper bound, so its

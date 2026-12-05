@@ -89,7 +89,7 @@ internal static class SqliteJsonTemporalLiteral
             Digits(input.Slice(6, 2), out last);
     }
 
-    private static string? Canonical(JsonElement item, string kind, int precision = 6)
+    internal static string? Canonical(JsonElement item, string kind, int precision = 6)
     {
         if (item.ValueKind != JsonValueKind.String) return null;
         string text = item.GetString()!;

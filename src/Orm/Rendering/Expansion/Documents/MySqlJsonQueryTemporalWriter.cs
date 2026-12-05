@@ -87,6 +87,9 @@ internal static class MySqlJsonQueryTemporalWriter
             _ => null
         };
         if (text is null) return false;
+        bool time = MySqlJsonTemporal.IsTime(store);
+        string kind = store == "DATE" ? "date" : time ? "time" : "timestamp";
+        text = SqliteJsonTemporalLiteral.Canonical(item, kind) ?? text;
         var culture = CultureInfo.InvariantCulture;
         if (store == "DATE")
         {
@@ -96,7 +99,6 @@ internal static class MySqlJsonQueryTemporalWriter
         }
 
         int precision = store[^2] - '0';
-        bool time = MySqlJsonTemporal.IsTime(store);
         DateTime value;
         if (time)
         {

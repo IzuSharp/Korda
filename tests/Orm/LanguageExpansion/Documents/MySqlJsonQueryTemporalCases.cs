@@ -37,6 +37,12 @@ internal static class MySqlJsonQueryTemporalCases
         Boundary("clock-next-day", "23:59:59.999500", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
         Boundary("clock-last", "23:59:59.999499", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
         Boundary("date-too-early", "0999-02-03", SqlTypes.NullableDate, new DateOnly(2004,5,6));
+        Boundary("offset-date", "2020-02-03 00:15:16.654321+03:30", SqlTypes.NullableDate, new DateOnly(2004,5,6));
+        Boundary("offset-clock", "2020-02-03 00:15:16.654321+03:30", SqlTypes.NullableTime, new TimeOnly(4,5,6));
+        Boundary("offset-near-midnight", "2020-02-03 23:45:54.123500-04:30", SqlTypes.NullableTimestamp.Precision(3),
+            new DateTime(2004,5,6));
+        Boundary("meridiem-clock", "11:45 PM", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
+        Boundary("meridiem-stamp", "2020-02-03 11:45 PM", SqlTypes.NullableTimestamp, new DateTime(2004,5,6));
 
         var dateArg = Sql.Param("day", SqlTypes.NullableDate);
         var stampArg = Sql.Param("stamp", SqlTypes.NullableTimestamp);
@@ -97,11 +103,16 @@ internal static class MySqlJsonQueryTemporalCases
         File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-errors.sql"),
             "SELECT " + new TestWriter(profile, _ => { }).Render(checkedType.Node));
 
-        // An arbitrary raw document can select a session-sensitive input such as "now".
-        var rejected = Sql.JsonQuery(stored, Sql.Literal("$.v")).Returning(SqlTypes.NullableDate);
-        try { new TestWriter(profile, _ => throw new InvalidOperationException("Visited an unproved document.")).Render(rejected.Node); }
-        catch (KordaOrmException e) when (e.Operation == "document.json-table-path.returning") { return; }
-        throw new InvalidOperationException("Expected the unrestricted temporal selection to be rejected.");
+        Reject(Sql.JsonQuery(stored, Sql.Literal("$.v")).Returning(SqlTypes.NullableDate).Node);
+        Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"01/02/03 04:05:06"}""")), Sql.Literal("$.v")).Returning(SqlTypes.NullableDate).Node);
+        Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"2020-02-03T00:15:16+03:30"}""")), Sql.Literal("$.v")).Returning(SqlTypes.NullableTime).Node);
+
+        void Reject(SqlNode node)
+        {
+            try { new TestWriter(profile, _ => throw new InvalidOperationException("Visited an unproved document.")).Render(node); }
+            catch (KordaOrmException e) when (e.Operation == "document.json-table-path.returning") { return; }
+            throw new InvalidOperationException("Expected the unproved temporal selection to be rejected.");
+        }
 
         void Write<T>(string name, Field<JsonText?> query, SqlType<T?> type, T empty, T error, params SlotId[] expected) where T : struct
         {
