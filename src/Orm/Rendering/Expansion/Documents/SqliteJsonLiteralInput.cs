@@ -8,7 +8,7 @@ internal static class SqliteJsonLiteralInput
     // The JSON carrier validated its original text. Inspect only a literal that
     // will be written verbatim. A runtime parameter can hold a different domain.
     internal static bool Proves(SqlNode source, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath,
-        Func<JsonElement, bool> accept, bool singletonArraysOnly = false)
+        Func<JsonElement, bool> accept, bool singletonArraysOnly = false, Func<JsonElement, bool>? acceptDocument = null)
     {
         return SqliteJsonFixedInput.EveryBranch(source, branch =>
         {
@@ -18,7 +18,7 @@ internal static class SqliteJsonLiteralInput
             if (literal.Value is not TypedLiteral.TextValue { Value: var text }) return false;
             using var document = JsonDocument.Parse(text);
             var root = document.RootElement;
-            if (EveryItem(root, accept, singletonArraysOnly)) return true;
+            if (EveryItem(root, accept, singletonArraysOnly) || acceptDocument?.Invoke(root) == true) return true;
             return !dynamicPath && steps.Count != 0 && TrySelectPortable(root, steps, out var selected) &&
                 EveryItem(selected, accept, singletonArraysOnly);
         });

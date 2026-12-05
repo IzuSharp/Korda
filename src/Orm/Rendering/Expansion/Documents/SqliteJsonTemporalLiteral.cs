@@ -13,8 +13,27 @@ internal static class SqliteJsonTemporalLiteral
         bool dynamicPath, bool query, SqliteJsonTemporalReturning target)
     {
         if (!SqliteJsonLiteralInput.Proves(source, steps, dynamicPath,
-                value => Canonical(value, target.Kind, target.Precision) is not null, singletonArraysOnly: query)) return null;
+                value => Canonical(value, target.Kind, target.Precision) is not null, singletonArraysOnly: query,
+                acceptDocument: query ? CompleteDateList : null)) return null;
         return Rewrite(source);
+
+        // A member or index can select one complete calendar from this flat
+        // list. Selecting the list supplies multiple complete dates to the
+        // temporal input function, which takes ON ERROR for every date order.
+        bool CompleteDateList(JsonElement root)
+        {
+            if (root.ValueKind != JsonValueKind.Array || root.GetArrayLength() < 2) return false;
+            foreach (var element in root.EnumerateArray())
+            {
+                if (element.ValueKind != JsonValueKind.String) return false;
+                var text = element.GetString().AsSpan();
+                if (!ShortDates(text, out _, out _, out _) && !(text.Length >= 10 &&
+                    DateOnly.TryParseExact(text[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
+                    return false;
+                if (Canonical(element, target.Kind, target.Precision) is null) return false;
+            }
+            return true;
+        }
 
         // The proof admits only immutable JSON literals and their original CASE,
         // COALESCE and nullability wrappers. Leave every condition and operand in

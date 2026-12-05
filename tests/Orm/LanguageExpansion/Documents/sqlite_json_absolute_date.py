@@ -267,7 +267,15 @@ def verify_short_date_order(directory, run):
     with sqlite3.connect(":memory:") as db:
         visits = []
         db.create_function("fallback", 0, lambda: visits.append(1) or "1997-01-01")
-        db.execute("CREATE VIEW paths AS SELECT 1 id, fallback() error_date")
+        db.create_function("empty", 0, lambda: visits.append(2) or "1991-01-01")
+        db.execute("CREATE VIEW paths AS SELECT 1 id, fallback() error_date, empty() empty_date")
+        plural = (directory / "sqlite-literal-short-order-list-default.sql").read_text()
+        for path, outcome, trace in (("$", "1997-01-01", [1]), ("$[1]", "2002-02-02", []), ("$.missing", "1991-01-01", [2])):
+            visits.clear()
+            assert db.execute(plural, (path,)).fetchone() == (outcome,) and visits == trace, (path, trace, visits)
+            reference = run(f"""SELECT JSON_QUERY('{json.dumps(dates)}'::json,'{path}' RETURNING date WITH UNCONDITIONAL WRAPPER
+                DEFAULT DATE '1991-01-01' ON EMPTY DEFAULT DATE '1997-01-01' ON ERROR)""")
+            assert reference == outcome, (path, reference)
         for receiver in ("value", "query"):
             for order, expected in {
                 "MDY": ["2040-01-01", "2000-02-29", "04:05:06", "04:05:06"],
@@ -296,7 +304,7 @@ def verify_short_date_order(directory, run):
                     samples = ["01/01/02 04:05:06.1236", "12/01/09 04:05:06.1236+03:30", "04/06/08 04:05:06.1236-0230",
                                "01/01/31 04:05:06.1236", "02/02/28 04:05:06.1236"]
                 value = json.dumps(samples)
-                paths = [f"$[{i}]" for i in range(len(samples))] + ["$.missing", "strict $.missing"]
+                paths = [f"$[{i}]" for i in range(len(samples))] + ["$", "$.missing", "strict $.missing"]
                 expression = f"JSON_{receiver}('{value}'::json,p::jsonpath RETURNING {pg_type} NULL ON ERROR)"
                 # PostgreSQL formats a standalone time through a same-day timestamp.
                 if kind in ("time", "clock"):

@@ -190,6 +190,10 @@ internal static class SqliteJsonLiteralResultCases
         var shortDateInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + "\"")) + "]"));
         var shortStampInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + " 04:05:06.1236\"")) + "]"));
         var shortClockInput = Sql.Literal(Sql.Json("""["01/01/02 04:05:06.1236","12/01/09 04:05:06.1236+03:30","04/06/08 04:05:06.1236-0230","01/01/31 04:05:06.1236","02/02/28 04:05:06.1236"]"""));
+        Save("short-order-list-default", Sql.JsonQuery(shortDateInput, bound).Returning(SqlTypes.NullableDate)
+            .WithUnconditionalWrapper().DefaultOnEmpty(emptyDate).DefaultOnError(errorDate), "bound");
+        var components = Sql.Literal(Sql.Json("""["2024-02-29","04:05:06"]"""));
+        Refuse(Sql.JsonQuery(components, bound).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         foreach (bool query in new[] { false, true })
         {
             string receiver = query ? "query" : "value";
