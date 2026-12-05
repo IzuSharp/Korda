@@ -60,6 +60,15 @@ foreach (var setting in new[] { "ORACLE", "SIMULTANEOUS_ASSIGNMENT", "HIGH_NOT_P
 var ids = Sql.ListParam("ids", SqlTypes.Int64);
 Reject("KORM-DIALECT-002", () => SqlRenderer.Render(projection.Where(uid.In(ids)), profile, RenderShape.Empty.WithList(ids, 65536)));
 Reject("KORM-DIALECT-003", () => SqlRenderer.Render(projection, profile with { MaximumExclusive = new(12, 0) }));
+foreach (var (minimum, maximum) in new[] { (new Version(11, 8), new Version(11, 8, 0)), (new Version(11, 8, 0), new Version(11, 8, 0, 0)) })
+{
+    var empty = profile with { MinimumVersion = minimum, MaximumExclusive = maximum };
+    try { SqlRenderer.Render(projection, empty); throw new InvalidOperationException("An empty version interval produced SQL."); }
+    catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-003" && error.Operation == "profile.version" &&
+        error.Profile == empty && error.Message == "Profile setting 'version' must be '[11.8.0,11.9.0)'.") { }
+}
+var patchInterval = profile with { MinimumVersion = new Version(11, 8), MaximumExclusive = new Version(11, 8, 1) };
+Check(SqlRenderer.Render(projection, patchInterval).Sql == SqlRenderer.Render(projection, profile).Sql, "nonempty patch interval");
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.Remove("command_transport") }));
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.SetItem("command_transport", "prepared") }));
 var outer = users.As("U");
