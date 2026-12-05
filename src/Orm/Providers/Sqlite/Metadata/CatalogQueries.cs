@@ -1,3 +1,4 @@
+using Korda.Orm.Schema;
 using Microsoft.Data.Sqlite;
 
 namespace Korda.Orm.Sqlite;
@@ -30,9 +31,17 @@ internal sealed class CatalogQueries(SqliteConnection connection, CancellationTo
         cmd.CommandText = sql;
         if (schema != null) cmd.Parameters.AddWithValue("@schema", schema);
         if (name != null) cmd.Parameters.AddWithValue("@name", name);
-        using var reader = cmd.ExecuteReader();
-        var values = new List<T>();
-        while (reader.Read()) { token.ThrowIfCancellationRequested(); values.Add(read(reader)); }
-        return values;
+        try
+        {
+            using var reader = cmd.ExecuteReader();
+            var values = new List<T>();
+            while (reader.Read()) { token.ThrowIfCancellationRequested(); values.Add(read(reader)); }
+            return values;
+        }
+        catch (SqliteException error) when (name is not null)
+        {
+            error.Data[typeof(SchemaQualifiedName)] = new SchemaQualifiedName(null, schema, name);
+            throw;
+        }
     }
 }
