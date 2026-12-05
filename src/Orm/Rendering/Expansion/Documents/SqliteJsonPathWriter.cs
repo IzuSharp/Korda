@@ -57,9 +57,14 @@ internal static class SqliteJsonPathWriter
         bool convertsCalendar = false;
         bool temporalDocument = false;
         JsonTemporalMemberConstraint? boundTemporalMember = null;
+        bool fromTable = false;
         bool? frozenProjection = temporal is not null && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
-            writer is RenderContext ctx ? ctx.FrozenProjectionRuns(node) : null;
-        if (frozenProjection.HasValue)
+            writer is RenderContext ctx ? ctx.FrozenProjectionRuns(node, out fromTable) : null;
+        // A database table can be empty. A frozen DATE with an absolute member
+        // is safe in either case; a possible dependency on session context is not proof
+        // that a row will evaluate the projection.
+        bool conditionalDate = fromTable && temporal?.Kind == "date" && !dynamicPath && !strict && steps is [{ Kind: '.' }];
+        if (frozenProjection.HasValue || conditionalDate)
         {
             if (!dynamicPath && !strict && steps is [{ Kind: '.', Path: var memberPath }])
                 boundTemporalMember = new(SqliteJsonFixedInput.MemberName(memberPath), node.ResultType, query);
@@ -347,9 +352,9 @@ internal static class SqliteJsonPathWriter
         if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
         else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer, arrayWildcard: boundTemporalMember?.PathSlot is not null);
         writer.Write(")) END FROM (SELECT ");
-        if (frozenProjection == true && boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
+        if ((frozenProjection == true || conditionalDate) && boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
             writer.Write(parameterWriter.NextParameter(sourceParameter.Slot, -1, sourceParameter.Type,
-                ParameterValueConstraint.SqliteJsonTemporalMember, boundTemporalMember));
+                conditionalDate ? ParameterValueConstraint.SqliteJsonConditionalDateMember : ParameterValueConstraint.SqliteJsonTemporalMember, boundTemporalMember));
         else writer.Visit(normalizedTemporal ?? document, 0);
         writer.Write(" AS d");
         if (dynamicPath)

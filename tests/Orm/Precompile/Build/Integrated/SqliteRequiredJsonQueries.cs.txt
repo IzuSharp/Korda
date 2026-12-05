@@ -5,6 +5,20 @@ using Korda.Orm.Execution;
 
 internal static class SqliteRequiredJsonQueries
 {
+    internal static IReadOnlyList<DateOnly?> FrozenTableValue(OrmSession session, JsonText? document)
+    {
+        var rows = Table.Define(Sql.Name("bound_calendar_rows"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.v")).Returning(SqlTypes.NullableDate)
+            .NullOnEmpty().NullOnError()).From(rows).ToList(session);
+    }
+
+    internal static IReadOnlyList<DateOnly?> FrozenTableQuery(OrmSession session, JsonText? document)
+    {
+        var rows = Table.Define(Sql.Name("bound_calendar_rows"));
+        return Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.v")).Returning(SqlTypes.NullableDate)
+            .NullOnEmpty().NullOnError()).From(rows).ToList(session);
+    }
+
     internal static DateOnly? CalendarColumnValue(OrmSession session, int key)
     {
         var rows = Table.Define(Sql.Name("bound_calendar_rows"));

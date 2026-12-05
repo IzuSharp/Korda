@@ -58,8 +58,11 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
 
     // Bind can inspect the selected temporal member only when the projection is certain to execute.
     // A known empty page still needs the original SQL, parameter slots and result metadata.
-    internal bool? FrozenProjectionRuns(SqlNode expression)
+    internal bool? FrozenProjectionRuns(SqlNode expression) => FrozenProjectionRuns(expression, out _);
+
+    internal bool? FrozenProjectionRuns(SqlNode expression, out bool fromTable)
     {
+        fromTable = false;
         if (root is not SelectNode
             { Projection: [var projection], From: null or NoTableNode or TableNode, Where: null or TruthNode,
               Having: null, Qualify: null, Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true,
@@ -69,6 +72,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
             return null;
         if (select.Where is TruthNode { Value: false } || select.Limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } })
             return false;
+        fromTable = select.From is TableNode && select.Limit is null && select.Offset is null;
         if (select.From is null or NoTableNode &&
             select.Limit is null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: > 0 } } &&
             select.Offset is null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } })

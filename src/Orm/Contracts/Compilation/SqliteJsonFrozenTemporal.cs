@@ -20,8 +20,9 @@ internal static class SqliteJsonFrozenTemporal
         _ => false
     };
 
-    internal static void Validate(JsonText value, JsonTemporalMemberConstraint constraint, bool mysql = false)
+    internal static void Validate(JsonText value, JsonTemporalMemberConstraint constraint, bool mysql = false, bool conditionalDate = false)
     {
+        KordaOrmException Missing(string reason) => conditionalDate ? Unproven(mysql) : MissingContext(mysql, reason);
         ReadOnlyMemory<byte> bytes;
         try
         {
@@ -73,7 +74,7 @@ internal static class SqliteJsonFrozenTemporal
             !mysql && constraint.ResultType.Id.Value == "timestamp"))
         {
             var date = SqlJsonNumericDate.Classify(item.GetRawText());
-            if (date.Kind == SqlJsonNumericDateKind.NeedsDateOrder) throw MissingContext(mysql, "temporal-date-order");
+            if (date.Kind == SqlJsonNumericDateKind.NeedsDateOrder) throw Missing("temporal-date-order");
             // The SQL conversion on MySQL and MariaDB applies its existing minimum DATE year.
             if (date.Kind == SqlJsonNumericDateKind.ConversionError ||
                 date.Kind == SqlJsonNumericDateKind.CalendarDate && (!mysql || date.Year <= 9999)) return;
@@ -91,13 +92,13 @@ internal static class SqliteJsonFrozenTemporal
                 if (SqlJsonTemporalContext.Missing(calendar, "date", false) is { } needed)
                 {
                     var serialized = textValue.AsSpan().Trim(' ');
-                    if (!constraint.IsQuery || serialized.SequenceEqual(stripped)) throw MissingContext(mysql, needed);
+                    if (!constraint.IsQuery || serialized.SequenceEqual(stripped)) throw Missing(needed);
                     // A trailing escaped vertical tab is accepted after a numeric date or a relative day, but not "now".
                     // Other escaped padding on these individual words makes PostgreSQL take ON ERROR.
                     if (!stripped.Contains(' '))
                     {
                         if (!stripped.Equals("now", StringComparison.OrdinalIgnoreCase) && serialized[^1] == '\v' &&
-                            serialized[..^1].TrimEnd(' ').SequenceEqual(stripped)) throw MissingContext(mysql, needed);
+                            serialized[..^1].TrimEnd(' ').SequenceEqual(stripped)) throw Missing(needed);
                         return;
                     }
                 }
@@ -107,7 +108,7 @@ internal static class SqliteJsonFrozenTemporal
         {
             if (item.ValueKind == JsonValueKind.String &&
                 SqlJsonTemporalContext.Missing(item.GetString()!, constraint.ResultType.Id.Value, false) is { } needed)
-                throw MissingContext(mysql, needed);
+                throw Missing(needed);
             return;
         }
         if (item.ValueKind != JsonValueKind.String) throw Unproven(mysql);
@@ -124,7 +125,7 @@ internal static class SqliteJsonFrozenTemporal
             mysql && kind == "timestamp" && CanonicalShape(text, "date") ||
             kind == "date" && EnglishOrCompactDate(text, mysql)) return;
         if (SqlJsonTemporalContext.Missing(text, kind, constraint.IsQuery) is { } reason)
-            throw MissingContext(mysql, reason);
+            throw Missing(reason);
         if (mysql) throw Unproven(mysql);
 
         var word = text.AsSpan().Trim(' ');
