@@ -35,15 +35,33 @@ internal static class SqliteJsonIntegerWriter
         // non-transforming selector may retain integers, JSON null or containers.
         if ((dynamicPath || steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r' || SqliteJsonFilter.IsFilter(step))) &&
             SqliteJsonFixedInput.EveryScalarLeaf(document, Integer)) return true;
-        if (dynamicPath) return false;
-        return SqliteJsonFixedInput.EveryBranch(document, branch =>
+        return !dynamicPath && SelectsIntegralScalar(document, steps);
+    }
+
+    internal static bool SelectsIntegralScalar(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps) =>
+        SqliteJsonFixedInput.EveryBranch(document, branch =>
         {
             var item = SqliteJsonFixedInput.Select(branch, steps, allowScalarFilters: true, allowScalarChoices: true);
             return item is not null && SqliteJsonFixedInput.EveryBranch(item, Integer);
         });
 
-        static bool Integer(SqlNode value) => value is LiteralNode or ParameterNode { ConversionId: null } &&
-            SqlSemanticBuilder.RelationalFieldType(value) is { } type && Bounds(type).HasValue;
+    private static bool Integer(SqlNode value) => value is LiteralNode or ParameterNode { ConversionId: null } &&
+        SqlSemanticBuilder.RelationalFieldType(value) is { } type && Bounds(type).HasValue;
+
+    internal static void WriteInterval(bool query, bool constructed, ISqlWriter writer)
+    {
+        writer.Write("CASE WHEN j IS NULL THEN NULL ");
+        if (constructed)
+        {
+            // JSON_VALUE preserves a selected JSON null. A serialized container or
+            // JSON null is an elapsed conversion error in the admitted QUERY shapes.
+            if (!query) writer.Write("WHEN j='null' THEN 0 ");
+            writer.Write("WHEN json_type(j)<>'integer' THEN 1 ");
+        }
+        // Inside PostgreSQL's interval range the checked TimeSpan reader still
+        // owns any narrower CLR overflow. Outside it the SQL error policy applies.
+        writer.Write("WHEN CAST(j AS INTEGER) BETWEEN -9223372036854 AND 9223372036854 " +
+            "THEN CAST(CAST(j AS INTEGER) * 1000000 AS TEXT) ELSE 1 END");
     }
 
     internal static readonly string DecimalParts = DecimalInput(null);

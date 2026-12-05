@@ -639,6 +639,8 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Documents/postgres_json_value_defaults.py"], {"documents.postgres"}),
             ([user+"Documents/SqliteJsonDecimalCases.cs"], {"documents", "documents.postgres"}),
             ([user+"Documents/SqliteJsonTemporalItemCases.cs"], {"documents", "documents.postgres"}),
+            ([user+"Documents/SqliteJsonConstructedIntervalCases.cs"], {"documents", "documents.postgres"}),
+            ([user+"Documents/sqlite_json_constructed_intervals.py"], {"documents", "documents.postgres"}),
             ([user+"Documents/sqlite_json_temporal_items.py"], {"documents", "documents.postgres"}),
             *[([user + "Documents/" + name], {"documents", "documents.postgres"}) for name in (
                 "SqliteJsonLiteralResultCases.cs", "SqliteJsonStoredIntegerCases.cs", "SqliteJsonStoredFloatCases.cs",

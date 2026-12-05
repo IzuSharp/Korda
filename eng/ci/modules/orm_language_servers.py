@@ -72,6 +72,7 @@ _FIXTURES = {
         "verify.py", "PostgresJsonValueCases.cs", "DocumentCases.cs", "JsonModelCases.cs",
         "XmlModelCases.cs", "ArrayModelCases.cs", "DocumentInspectionCases.cs", "DocumentProfileCases.cs",
         "SqliteJsonPathCases.cs", "SqliteJsonDocumentChoiceCases.cs", "SqliteJsonDecimalCases.cs", "SqliteJsonTemporalItemCases.cs",
+        "SqliteJsonConstructedIntervalCases.cs", "sqlite_json_constructed_intervals.py",
         "SqliteJsonRegexCases.cs", "SqliteJsonColumnPathCases.cs", "SqliteJsonScalarWireCases.cs",
         "sqlite_json_paths.py", "sqlite_json_doc_choice.py", "sqlite_json_decimal.py", "sqlite_json_regex.py",
         "sqlite_json_temporal_items.py", "SqliteJsonLiteralResultCases.cs", "SqliteJsonStoredIntegerCases.cs",

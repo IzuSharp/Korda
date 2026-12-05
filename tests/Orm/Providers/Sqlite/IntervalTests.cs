@@ -19,6 +19,17 @@ internal static partial class Program
         Check(await Sql.Select(Sql.TimestampDiff(last, DateTime.MinValue).As("value")).SingleAsync(session) == last - DateTime.MinValue);
         Check(await Sql.Select(Sql.TimestampDiffNullable((DateTime?)null, before).As("value")).SingleAsync(session) == null);
 
+        var seconds = Sql.Param("seconds", SqlTypes.NullableInt64);
+        var selector = Sql.Param("member", SqlTypes.Text);
+        var obj = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Value(seconds))).NullOnNull();
+        var typed = Sql.JsonValue(obj, Sql.Value(selector)).Returning(SqlTypes.NullableDayToSecond);
+        var template = SqlRenderer.Render(Sql.Select(typed.DefaultOnEmpty(
+            Sql.Literal((TimeSpan?)TimeSpan.FromSeconds(13), SqlTypes.NullableDayToSecond))), services.Profile);
+        Check(template.Bind(ParameterValues.Empty.With(seconds, (long?)-2).With(selector, "$.v")).Single(session) == TimeSpan.FromSeconds(-2));
+        Check(template.Bind(ParameterValues.Empty.With(seconds, (long?)null).With(selector, "$.v")).Single(session) is null);
+        Check(template.Bind(ParameterValues.Empty.With(seconds, (long?)2).With(selector, "$.missing")).Single(session) == TimeSpan.FromSeconds(13));
+        Check(template.Bind(ParameterValues.Empty.With(seconds, (long?)2).With(selector, "$")).Single(session) is null);
+
         var json = Sql.Literal(Sql.Json("""{"elapsed":"-1 day +02:03:04.555555"}"""));
         var intervalType = SqlTypes.Define(SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 3) },
             SqlTypes.NullableDayToSecond);

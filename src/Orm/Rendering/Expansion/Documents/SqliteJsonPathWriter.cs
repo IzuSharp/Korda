@@ -85,7 +85,10 @@ internal static class SqliteJsonPathWriter
         bool nontemporalItem = (temporal is not null || interval) && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
         var fixedInterval = interval && !dynamicPath ? SqlJsonIntervalLiteral.Select(document, steps, strict, query,
             node.ResultType.Facets.Precision ?? 6) : null;
-        if (interval && !boundedIntegerItem && !wideInterval && !nontemporalItem && fixedInterval is null)
+        bool constructedInterval = interval && (query
+            ? !dynamicPath && SqliteJsonIntegerWriter.SelectsIntegralScalar(document, steps)
+            : SqliteJsonIntegerWriter.IntegralConstructor(document, steps, dynamicPath));
+        if (interval && !boundedIntegerItem && !wideInterval && !nontemporalItem && fixedInterval is null && !constructedInterval)
             throw Reject("returning", "The selected item does not establish an elapsed-time result.");
         if (temporal is not null && boundTemporalMember is null && !integerTemporal && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice, out convertsCalendar)))
         {
@@ -175,6 +178,7 @@ internal static class SqliteJsonPathWriter
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (boundTemporalMember is not null) RequireResult((boundTemporalMember.Name is null ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
             if (fixedInterval.HasValue) RequireResult("literal-interval-day-second", "document.sqlite.json1-literal-interval");
+            else if (constructedInterval) RequireResult("constructed-integer-interval", "document.sqlite.json1-integer-interval");
             else if (interval) RequireResult(nontemporalItem ? "noninterval-items" : wideInterval ? "bigint-interval-day-second" : "integer-interval-day-second",
                 nontemporalItem ? "document.sqlite.json1-interval-conversion-error" : "document.sqlite.json1-integer-interval");
             if (integerTemporal) RequireResult("integer-" + temporal!.Kind, "document.sqlite.json1-typed-temporal");
@@ -290,13 +294,8 @@ internal static class SqliteJsonPathWriter
                 SqlJsonFixedMatch.Error => failure,
                 _ => "'" + selected.Microseconds.ToString(System.Globalization.CultureInfo.InvariantCulture) + "'"
             });
-        else if (wideInterval)
-        {
-            // Beyond PostgreSQL's signed microsecond range the SQL conversion fails.
-            // An in-range SQL result outside TimeSpan still reaches the checked reader.
-            writer.Write("CASE WHEN j IS NULL THEN NULL WHEN CAST(j AS INTEGER) BETWEEN -9223372036854 AND 9223372036854 " +
-                "THEN CAST(CAST(j AS INTEGER) * 1000000 AS TEXT) ELSE 1 END");
-        }
+        else if (wideInterval || constructedInterval)
+            SqliteJsonIntegerWriter.WriteInterval(query, constructedInterval, writer);
         // Each checked Int32 provides whole seconds and fits the microsecond codec.
         // Several wrapped integers repeat the seconds field and follow ON ERROR.
         else if (interval && !nontemporalItem) writer.Write("CASE WHEN j IS NULL THEN NULL ELSE CAST(CAST(j AS INTEGER) * 1000000 AS TEXT) END");

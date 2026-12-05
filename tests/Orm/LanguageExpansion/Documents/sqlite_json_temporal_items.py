@@ -2,6 +2,8 @@
 import json
 import sqlite3
 
+import sqlite_json_constructed_intervals
+
 
 PATHS = {
     "type": "$.v[*].type()", "boolean": "$.v[*].boolean()",
@@ -84,6 +86,7 @@ def verify(directory, run=None):
     verify_input_errors(directory, run)
     verify_integer_temporals(directory, run)
     verify_integer_intervals(directory, run)
+    sqlite_json_constructed_intervals.verify(directory, run)
 
 
 def verify_input_errors(directory, run):
