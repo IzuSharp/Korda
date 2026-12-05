@@ -12969,6 +12969,36 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.int4range",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.int4range"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-path.int8range",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.int8range"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.interval-day-second",
       "State": "Native",
       "ValidatorIds": [

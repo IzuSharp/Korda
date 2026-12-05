@@ -84,22 +84,29 @@ internal static class MySqlJsonConstructedResult
         ParameterNode selector, SqlTypeDescriptor target, bool query, ISqlWriter writer)
     {
         string? store = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(target) ?? target);
+        bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
         if (store is null ||
-            document.Returning is not null || node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without) ||
+            document.Returning is not null || !wrapped && node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without) ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
         // For QUERY, serializing an entire object can make its key part of PostgreSQL date input.
         // Spaces and ASCII punctuation other than signs and decimal points add no date or time token.
-        var column = document switch
+        SqlNode? input = document switch
         {
-            { Operation: FunctionId.JsonArray, Arguments: [ColumnNode c] } => c,
-            { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key }, Value: ColumnNode c }] }
+            { Operation: FunctionId.JsonArray, Arguments: [var element] } => element,
+            { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key }, Value: var element }] }
                 when !key.Value.Contains('\0') && (!query || key.Value.All(ch =>
-                    ch is >= ' ' and <= '~' and not ('+' or '-' or '.') && !char.IsAsciiLetterOrDigit(ch))) => c,
+                    ch is >= ' ' and <= '~' and not ('+' or '-' or '.') && !char.IsAsciiLetterOrDigit(ch))) => element,
             _ => null
         };
-        if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null) return false;
-        string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(column.Type) ?? column.Type);
+        var sourceType = input switch
+        {
+            ColumnNode { ConversionId: null } column => column.Type,
+            ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } parameter => parameter.Type,
+            _ => null
+        };
+        if (selector.Type != SqlTypes.Text.Descriptor || sourceType is null) return false;
+        string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(sourceType) ?? sourceType);
         if (sourceStore is null) return false;
         bool clock = MySqlJsonTemporal.IsTime(sourceStore);
         var capabilities = writer is RenderContext context ? context.Capabilities :
@@ -108,13 +115,15 @@ internal static class MySqlJsonConstructedResult
                 "document.mysql-family.constructed-temporal", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(writer.Profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
-        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document) + "j";
+        string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document);
+        string alias = prefix + "j";
         string present = alias + ".present", value = alias + ".v";
         string item = query ? "CASE WHEN JSON_TYPE(" + value + ")='ARRAY' AND JSON_LENGTH(" + value +
             ")=1 THEN JSON_EXTRACT(" + value + ",'$[0]') ELSE " + value + " END" : value;
-        string source = MySqlStoredJsonPath.Column(column, writer);
+        string binding = prefix + "f";
+        string source = input is ColumnNode stored ? MySqlStoredJsonPath.Column(stored, writer) : binding + ".v";
         var (converted, invalid) = CapturedTemporalValue(source, sourceStore, store,
-            column.Type.Facets.Precision, target.Facets.Precision);
+            sourceType.Facets.Precision, target.Facets.Precision);
         // Preserve the server's serialized width for the declared precision.
         // Only a source scalar can yield a string beginning with a digit.
         string sample = clock ? "'12:34:56'" : "'2000-01-01 00:00:00'";
@@ -122,17 +131,30 @@ internal static class MySqlJsonConstructedResult
             "JSON_UNQUOTE(JSON_EXTRACT(JSON_ARRAY(CAST(" + sample + " AS " + sourceStore + ")),'$[0]'))";
         // Walk the two possible shapes independently so the recursive CTE never has to
         // see the outer row. MariaDB cannot correlate through that derived table.
-        writer.Write("(CASE WHEN " + source + " IS NULL THEN ");
+        bool countSizeItems = wrapped && !MySqlJsonTemporal.IsTime(store);
+        writer.Write("(");
+        if (input is ParameterNode captured)
+        {
+            // Give one prepared placeholder its stock temporal type before walking either JSON shape.
+            writer.Write("WITH " + binding + " AS (SELECT CAST(");
+            writer.Visit(captured, 0);
+            writer.Write(" AS " + sourceStore + ") AS v) SELECT ");
+        }
+        writer.Write("CASE WHEN " + source + " IS NULL THEN ");
         WriteSelected(false);
         writer.Write(" ELSE ");
         WriteSelected(true);
-        writer.Write(" END)");
+        writer.Write(input is ParameterNode ? " END FROM " + binding + ")" : " END)");
         return true;
 
         void WriteSelected(bool hasValue)
         {
             writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
             MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, present, store, writer);
+            // A singleton constructor can yield repetitions of only one item. Of these
+            // sequences, PostgreSQL accepts three size() results of 1 as January 1, 2001.
+            if (countSizeItems)
+                writer.Write(" WHEN " + present + "=3 AND " + alias + ".unit_items=3 THEN '2001-01-01'");
             if (!query && !hasValue)
                 writer.Write(" WHEN " + present + "=1 AND (JSON_TYPE(" + value + ")='NULL' OR " + value + " IS NULL) THEN NULL");
             if (hasValue && converted is not null)
@@ -161,7 +183,7 @@ internal static class MySqlJsonConstructedResult
                 }
                 writer.Write(hasValue ? sample : "NULL");
                 writer.Write(")");
-            });
+            }, countUnitItems: countSizeItems);
             writer.Write(" AS " + alias + ")");
         }
     }

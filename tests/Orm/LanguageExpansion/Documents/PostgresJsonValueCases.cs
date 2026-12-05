@@ -9,6 +9,20 @@ internal static class PostgresJsonValueCases
         var empty = rows.Column("e", SqlTypes.NullableText);
         var error = rows.Column("r", SqlTypes.NullableText);
         var member = Sql.Literal("$.n");
+        WriteRange("int4range", AdvancedTypeCatalog.Int4Range.Type.AsNullable());
+        WriteRange("int8range", AdvancedTypeCatalog.Int8Range.Type.AsNullable());
+
+        void WriteRange<T>(string name, SqlType<T> type)
+        {
+            var source = rows.Column("d", Sql.NullableJsonType);
+            var onEmpty = rows.Column("e", type);
+            var onError = rows.Column("r", type);
+            foreach (var (receiver, field) in new[] { ("value", Sql.JsonValue(source, member).Returning(type)),
+                ("query", Sql.JsonQuery(source, member).Returning(type)) })
+                File.WriteAllText(Path.Combine(directory, $"postgres-integer-range-{name}-{receiver}.sql"),
+                    writer.Render(field.DefaultOnEmpty(onEmpty).DefaultOnError(onError).Node));
+        }
+
         var rowType = SqlTypes.NullableInt32;
         var errorEvent = Sql.Function(new SqlFunctionSignature<int?>(Sql.Name("pg_temp", "observed_default"), rowType,
             "fixture.tick", RoutineVolatility.Volatile, rowType.Descriptor), Sql.Literal((int?)-7, rowType));

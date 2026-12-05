@@ -92,9 +92,7 @@ public static class SqlRenderer
     {
         ArgumentNullException.ThrowIfNull(part);
         ArgumentNullException.ThrowIfNull(profile);
-        var root = SemanticValidation.Validate(part.StatementNode, profile);
-        var dialect = profile.Rules ?? throw new KordaOrmException("KORM-DIALECT-001", "render.requires-profile-factory",
-            $"Fluent rendering requires a profile from {profile.Family}Profile.Create.") { Profile = profile };
+        var (root, dialect) = SemanticValidation.Validate(part.StatementNode, profile);
         var snapshot = dialect.DescribeCapabilities(profile);
         var active = profile with { Rules = new Capability(dialect, snapshot) };
         shape ??= RenderShape.Empty;

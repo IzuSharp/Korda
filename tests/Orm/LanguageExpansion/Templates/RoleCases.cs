@@ -64,7 +64,7 @@ internal static class RoleCases
         }
         var other = profile with { Settings = profile.Settings.SetItem("x01-test", "different") };
         var mismatch = new FixtureWriter(other);
-        Reject("KORM-DIALECT-001", () => SqlFragmentWriter.WriteComplete(cmd.Node.Fragment, mismatch));
+        RejectProfile(other, () => SqlFragmentWriter.WriteComplete(cmd.Node.Fragment, mismatch));
         Check(mismatch.ToString().Length == 0);
 
         FixtureWriter Write(SqlNode node)
@@ -72,11 +72,18 @@ internal static class RoleCases
             var w = new FixtureWriter(profile, true); w.Visit(node, 0); return w;
         }
     }
+    internal static void RejectProfile(SqlProfile profile, Action action)
+    {
+        var error = Reject("KORM-DIALECT-001", action);
+        Check(error.Profile == profile && error.Operation == "Sql.Fragment" && error.ExpressionPath == "Fragment.Profile" &&
+            error.Message == $"Feature 'Sql.Fragment' is not supported by profile '{profile.Family}'.");
+    }
+
     private static SlotId Slot(Field<int> f) => ((ParameterNode)f.Node).Slot;
     private static void Check(bool good) { if (!good) throw new InvalidOperationException("Declared SQL role mismatch."); }
-    private static void Reject(string code, Action act)
+    private static KordaOrmException Reject(string code, Action act)
     {
-        try { act(); } catch (KordaOrmException ex) when (ex.Code == code) { return; }
+        try { act(); } catch (KordaOrmException ex) when (ex.Code == code) { return ex; }
         throw new InvalidOperationException("Expected " + code);
     }
 }

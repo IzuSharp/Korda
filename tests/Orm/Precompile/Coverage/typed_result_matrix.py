@@ -74,6 +74,18 @@ def postgres_wire_sites():
                 # QUERY preserves the quotes of a JSON string. The network input function rejects them.
                 yield method, clr + ("?" if nullable else ""), expression, sample, value if receiver == "Value" else "null", nullable
 
+    for name, clr, lower, upper in (("Int4Range", "int", 1, 4), ("Int8Range", "long", 9007199254740993, 9007199254740998)):
+        for receiver in ("Value", "Query"):
+            for nullable in (False, True):
+                method = receiver + ("Optional" if nullable else "Required") + name
+                target = f"AdvancedTypeCatalog.{name}.Type" + (".AsNullable()" if nullable else "")
+                path = 'Sql.Value(p, SqlTypes.Text)' if nullable else 'Sql.Literal("$.v")'
+                expression = f"Sql.Json{receiver}(Sql.Value(d),{path}).Returning({target}).NullOnError()"
+                sample = f"[{lower},{upper}]" if receiver == "Value" else [lower, upper]
+                expected = (f"SqlRange<{clr}>.Create(RangeBound<{clr}>.Finite({lower}, true), "
+                            f"RangeBound<{clr}>.Finite({upper + 1}, false), System.Collections.Generic.Comparer<{clr}>.Default)")
+                yield method, f"SqlRange<{clr}>" + ("?" if nullable else ""), expression, sample, expected, nullable
+
 
 def write_postgres_wire(directory):
     methods = []
@@ -97,7 +109,7 @@ def write(directory):
     builder = "new NpgsqlSlimDataSourceBuilder(dsn)"
     if program.count(builder) != 1:
         raise ValueError("Expected one PostgreSQL data source builder.")
-    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions().EnableNetworkTypes()")
+    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions().EnableNetworkTypes().EnableRanges()")
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
         raise ValueError("Expected one four-provider dispatch in the physical consumer.")

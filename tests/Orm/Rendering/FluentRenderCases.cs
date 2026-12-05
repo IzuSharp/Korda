@@ -151,7 +151,7 @@ internal static class FluentRenderCases
                 SqlRenderer.Render(Sql.Select(Sql.Literal(2, SqlTypes.Int32)), pg).Id, "Literal bytes");
         var escaped = SqlRenderer.Render(Sql.Select(id.As("x\"y")).From(users), pg);
         Require(escaped.Sql.Contains("\"x\"\"y\"", StringComparison.Ordinal), "Identifier quoting");
-        Fails("KORM-DIALECT-001", () => SqlRenderer.Render(query, pg with { Rules = null }));
+        ProfileFactories();
         Fails("KORM-SCOPE-001", () => SqlRenderer.Render(Sql.Select(id), pg));
 
         var innerTable = users.Where(id.Gt(slot));
@@ -262,7 +262,12 @@ internal static class FluentRenderCases
                 StringComparison.Ordinal) && window.Sql.EndsWith("ORDER BY 1", StringComparison.Ordinal) &&
                 window.Parameters is [{ Ordinal: 0, Slot: var sorted }] && sorted == param.Id, window.Sql);
             var random = Sql.Rand().As("r");
-            Fails("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(random).OrderBy(random.Asc().NullsLast()), profile));
+            var randomOrder = SqlRenderer.Render(Sql.Select(random).OrderBy(random.Asc().NullsLast()), profile);
+            Require(randomOrder.Sql.EndsWith("ORDER BY 1 ASC", StringComparison.Ordinal) &&
+                randomOrder.Sql.Split("RAND()", StringSplitOptions.None).Length == 2, randomOrder.Sql);
+            var nullableRandom = Sql.Rand().NullIf(Sql.Literal(0.5d)).As("r");
+            Fails("KORM-DIALECT-006", () => SqlRenderer.Render(
+                Sql.Select(nullableRandom).OrderBy(nullableRandom.Asc().NullsLast()), profile));
         }
         var mysql = RenderProfiles.For(DatabaseFamily.MySql);
         var cast = SqlRenderer.Render(Sql.Select(Sql.Literal("42").Cast(SqlTypes.Text).As("s")), mysql);
@@ -274,6 +279,31 @@ internal static class FluentRenderCases
             "MySQL decimal precision limit");
     }
 
+    private static void ProfileFactories()
+    {
+        var simple = Sql.Select(Sql.Literal(1).As("value"));
+        var outOfScope = Table.Define(Sql.Name("absent")).Column("value", SqlTypes.Int32);
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+        {
+            var registered = RenderProfiles.For(family);
+            var profile = new SqlProfile(family, registered.MinimumVersion, registered.MaximumExclusive,
+                registered.Placeholders, registered.Settings);
+            var foreign = RenderProfiles.For(family == DatabaseFamily.Sqlite ? DatabaseFamily.PostgreSql : DatabaseFamily.Sqlite);
+            var foreignField = Sql.Fragment(foreign, "{0}", SqlTemplatePart.From(Sql.Literal(1))).AsField(SqlTypes.Int32);
+            foreach (var query in new[] { simple, Sql.Select(foreignField) })
+            {
+                var error = Fails("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile));
+                Require(error.Operation == "render.requires-profile-factory" && error.Profile == profile &&
+                    error.ExpressionPath == "Profile.Rules" &&
+                    error.Message == $"Feature 'Fluent Render without {family}Profile.Create' is not supported by profile '{family}'.",
+                    error.Message);
+            }
+            Fails("KORM-SCOPE-001", () => SqlRenderer.Render(Sql.Select(outOfScope), profile));
+            var declared = SqlTemplates.Declare<int>("SELECT 1", profile, [], simple.Projection.Shape);
+            Require(declared.Sql == "SELECT 1", "Declared SQL accepts a metadata-only profile");
+        }
+    }
+
     private static string DecimalSpelling(SqlProfile profile, int precision, int scale, SqlTypeSpelling spelling)
     {
         var runtime = SqlTypes.Decimal.Descriptor;
@@ -282,10 +312,10 @@ internal static class FluentRenderCases
         return SqlTypeSpellings.Get(metadata, profile, spelling);
     }
 
-    private static void Fails(string diagnostic, Action action)
+    private static KordaOrmException Fails(string diagnostic, Action action)
     {
         try { action(); }
-        catch (KordaOrmException exception) when (exception.Code == diagnostic) { return; }
+        catch (KordaOrmException exception) when (exception.Code == diagnostic) { return exception; }
         throw new InvalidOperationException("Expected " + diagnostic);
     }
 

@@ -41,6 +41,27 @@ internal static class ProfileCases
                 }
             }
 
+            void RejectOperand(IField field, string operation, string path)
+            {
+                try { writer.Render(QueryProjection.Payload(field).Node); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == operation &&
+                    error.Profile == writer.Profile && error.ExpressionPath == path &&
+                    error.Message == $"Feature '{operation}' is not supported by profile '{family}'.") { return; }
+                throw new InvalidOperationException($"Expected {operation} at {path} on {family}.");
+            }
+
+            if (family != DatabaseFamily.PostgreSql)
+            {
+                RejectOperand(Sql.Rank(one, two).WithinGroupOrderBy(id.Asc(), table.Column("other_key", SqlTypes.Int32).Asc()), "rank.multi-key", "WithinGroup");
+                RejectOperand(Sql.Rank(id).WithinGroupOrderBy(id.Asc()), "rank.direct-argument", "Arguments[0]");
+            }
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                var wide = table.Column("high", SqlTypes.NullableInt64);
+                RejectOperand(Sql.Corr(wide, x), "regression.exact-decimal-width", "Arguments[0].Type");
+                RejectOperand(Sql.Corr(y, wide), "regression.exact-decimal-width", "Arguments[1].Type");
+            }
+
             Emit("aggregate.count", Sql.Count(b), "3", false);
             Emit("aggregate.count.asterisk", Sql.Count(Sql.Asterisk()), "5", false);
             Emit("aggregate.count.table", Sql.Count(table), "5", false);

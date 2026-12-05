@@ -43,25 +43,8 @@ internal static class ClrIdentityBuilder
             name = "@platform/net11.0";
             version = culture = token = "";
         }
-        AppendNamed(result, name, version, culture, token, metadataName, levels.Sum(level => level.Arity));
+        ClrTypeIdentity.AppendNamed(result, name, version, culture, token, metadataName, levels.Sum(level => level.Arity));
         foreach (var level in levels)
             foreach (var argument in level.TypeArguments) Append(result, argument, compilation);
-    }
-
-    internal static ClrTypeIdentity ClosedGeneric(string assembly, string version, string token, string name, ClrTypeIdentity element)
-    {
-        const string prefix = "clr1;";
-        var result = new StringBuilder(prefix);
-        AppendNamed(result, assembly, version, "", token, name, 1);
-        result.Append(element.CanonicalName.AsSpan(prefix.Length));
-        return new(result.ToString());
-    }
-
-    private static void AppendNamed(StringBuilder result, string name, string version, string culture, string token, string metadataName, int arity)
-    {
-        result.Append('N');
-        foreach (var part in new[] { name, version, culture, token, metadataName })
-            result.Append(Encoding.UTF8.GetByteCount(part).ToString(CultureInfo.InvariantCulture)).Append(':').Append(part);
-        result.Append(arity.ToString(CultureInfo.InvariantCulture)).Append(';');
     }
 }

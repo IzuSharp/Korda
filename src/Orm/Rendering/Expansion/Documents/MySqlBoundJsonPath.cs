@@ -4,7 +4,7 @@ namespace Korda.Orm;
 // and walk the bound member names and array indices as data in the prepared statement.
 internal static class MySqlBoundJsonPath
 {
-    internal static void Write(SqlNode document, SqlNode path, bool wrapped, ISqlWriter writer, bool keepNumberText = false, Action? writeInput = null)
+    internal static void Write(SqlNode document, SqlNode path, bool wrapped, ISqlWriter writer, bool keepNumberText = false, Action? writeInput = null, bool countUnitItems = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write("(WITH RECURSIVE ");
@@ -77,7 +77,7 @@ internal static class MySqlBoundJsonPath
                 (mysql ? "f.ord" : MySqlBoundIndexRange.OrderBy("finished_rows", false)) + ")" : "1") +
             " AS pos,f.v,f.v IS NULL AS bad FROM finished_rows AS f)");
         if (!mysql && wrapped) WriteMariaWrapped(writer);
-        else MySqlJsonMemberChain.WriteResult("finished", wrapped, writer);
+        else MySqlJsonMemberChain.WriteResult("finished", wrapped, writer, countUnitItems);
     }
     private static void WriteMariaWrapped(ISqlWriter writer)
     {

@@ -8,13 +8,11 @@ internal static class HypotheticalRankWriter
     {
         if (w.Profile.Family == DatabaseFamily.PostgreSql || !SqlSemanticBuilder.Hypothetical(call.Operation)) return false;
         if (call.WithinGroup.Length != 1 || call.Arguments.Length != 1)
-            throw new KordaOrmException("KORM-DIALECT-001", "rank.multi-key",
-                "This hypothetical-rank rule requires one declared ordering key.") { Profile = w.Profile };
+            throw ExpansionSelect.Unsupported(w.Profile, "rank.multi-key", "WithinGroup");
         var order = call.WithinGroup[0];
         var hypothetical = call.Arguments[0];
         if (hypothetical is not (ParameterNode or LiteralNode))
-            throw new KordaOrmException("KORM-DIALECT-001", "rank.direct-argument",
-                "The direct argument must have a group-constant value.") { Profile = w.Profile };
+            throw ExpansionSelect.Unsupported(w.Profile, "rank.direct-argument", "Arguments[0]");
         SqlSemanticBuilder.RequireDuplicable(order.Expression, "rank.key-duplication", w.Profile);
         if (call.Filter is not null) SqlSemanticBuilder.RequireDuplicable(call.Filter, "rank.filter-duplication", w.Profile);
         var descending = order.Direction == SortDirection.Descending;
