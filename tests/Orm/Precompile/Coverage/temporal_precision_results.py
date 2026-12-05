@@ -192,6 +192,27 @@ def write(directory):
             calls = [f'() => WithSelector({json.dumps(path)}, get => {mode}.{name}(s, {key}, get, {empty}, {error}))'
                      for mode in ("PrecisionOff", "PrecisionAuto")]
             mysql.append(f'        Compare("{name}", {expected}, {", ".join(calls)});')
+    for name, sql_type, clr, receiver, construction, wrapper, target, cases in (
+        ("BoundClock", "Time", "TimeOnly", "Value", "Sql.JsonArray(value).NullOnNull()", "", "Time.Precision(3)",
+         (("new TimeOnly(12,34,56,123,500)", "$[0]", "new TimeOnly(12,34,56,124)"),
+          ("new TimeOnly(23,59,59,999,999)", "$[0]", "null"), ("null", "$[0]", "null"))),
+        ("BoundStamp", "Timestamp", "DateTime", "Query", "Sql.JsonArray(value).AbsentOnNull()",
+         ".WithConditionalWrapper()", "Timestamp.Precision(3)",
+         (("new DateTime(1999,12,31,23,59,59,999,500)", "$[*]", "new DateTime(1999,12,31,23,59,59,999)"),
+          ("new DateTime(2024,2,29)", "$[0,0,0].size()", "new DateTime(2001,1,1)"))),
+        ("BoundDay", "Date", "DateOnly", "Query", 'Sql.JsonObject(Sql.JsonEntry(Sql.Literal("!:"), value)).NullOnNull()',
+         ".WithoutWrapper()", "Date",
+         (("new DateOnly(2024,2,29)", "$", "new DateOnly(2024,2,29)"), ("null", "$", "null"))),
+    ):
+        source = f'Sql.Value(input(), SqlTypes.Nullable{sql_type})'
+        document = construction.replace("value", source)
+        methods.append(f'    internal static {clr}? {name}(OrmSession s, Func<{clr}?> input, Func<string> selector) => '
+                       f'Sql.Select(Sql.Json{receiver}({document}, Sql.Value(selector(), SqlTypes.Text)){wrapper}'
+                       f'.Returning(SqlTypes.Nullable{target}).NullOnError()).Single(s);')
+        for value, path, expected in cases:
+            calls = [f'() => WithInputs(({clr}?){value}, {json.dumps(path)}, (v, p) => {mode}.{name}(s, v, p))'
+                     for mode in ("PrecisionOff", "PrecisionAuto")]
+            mysql.append(f'        Compare("{name}", ({clr}?){expected}, {", ".join(calls)});')
     for name, literal, target, result, expected in (
         ("OrdinalDate", '{"v":[["2020-034"]]}', "Date", "DateOnly", "new DateOnly(2020,2,3)"),
         ("EpochDate", '{"v":"epoch"}', "Date", "DateOnly", "new DateOnly(1970,1,1)"),
@@ -332,6 +353,13 @@ internal static class PrecisionChecks
             if (!EqualityComparer<T>.Default.Equals(expected, a) || !EqualityComparer<T>.Default.Equals(expected, b))
                 throw new InvalidDataException($"{label}: expected {expected}, ordinary {a}, compiled {b}");
             observations += 2;
+        }
+        TResult WithInputs<T, TResult>(T input, string path, Func<Func<T>, Func<string>, TResult> query)
+        {
+            string order = "";
+            TResult result = query(() => { order += "v"; return input; }, () => { order += "p"; return path; });
+            if (order != "vp") throw new InvalidDataException("Unexpected source and selector evaluation order: " + order);
+            return result;
         }
         T WithSelector<T>(string path, Func<Func<string>, T> query)
         {

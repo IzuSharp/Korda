@@ -4,12 +4,13 @@ using MySqlConnector;
 
 internal static class JsonTemporalPrecisionTests
 {
-    internal static async Task Run(OrmSession session, MySqlConnection connection)
+    internal static async Task Run(OrmSession session, MySqlConnection connection, SqlProfile profile)
     {
         await ConstructedTemporalQuery(session);
         var path = Sql.Literal("$.n", SqlTypes.Text);
         await CapturedSelector(session);
         await ConstructedDateWithCapturedSelector(session);
+        CheckTemporalParameters(session, profile);
         await StoredTemporalColumns(session, connection);
         await StoredTimestampResults(session, connection);
         long quantum = TimeSpan.TicksPerSecond;
@@ -103,6 +104,53 @@ internal static class JsonTemporalPrecisionTests
             var rows = await Sql.Select(result).From(input).OrderBy(day.Asc().NullsFirst()).ToListAsync(session);
             if (!rows.SequenceEqual(expected))
                 throw new InvalidDataException("A captured selector lost the row's DATE, JSON null, or strict path outcome.");
+        }
+    }
+
+    private static void CheckTemporalParameters(OrmSession session, SqlProfile profile)
+    {
+        var selector = Sql.Param("selector", SqlTypes.Text);
+        var source = Sql.Param("source", SqlTypes.NullableTimestamp);
+        var path = Sql.Value(selector);
+        var array = Sql.JsonArray(Sql.Value(source)).AbsentOnNull();
+        var precision = SqlTypes.NullableTimestamp.Precision(3);
+        var empty = new DateTime(1980, 1, 1);
+        var error = new DateTime(1990, 1, 1);
+        var field = Sql.JsonQuery(array, path).WithConditionalWrapper().Returning(precision)
+            .DefaultOnEmpty(Sql.Literal((DateTime?)empty, precision)).DefaultOnError(Sql.Literal((DateTime?)error, precision));
+        var template = SqlRenderer.Render(Sql.Select(field), profile);
+        if (template.Parameters.IsEmpty || template.Parameters[0].Slot != source.Id ||
+            template.Parameters.Count(parameter => parameter.Slot == source.Id) != 1)
+            throw new InvalidDataException("The temporal source must occupy one placeholder before the selector.");
+        var beforeEpoch = new DateTime(1999, 12, 31, 23, 59, 59, 999, 500);
+        var leapDay = new DateTime(2024, 2, 29, 12, 34, 56, 123, 500);
+        foreach (var (value, selection, expected) in new (DateTime?, string, DateTime?)[]
+        {
+            (beforeEpoch, "$[*]", beforeEpoch.AddTicks(-5000)), (leapDay, "$[*]", leapDay.AddTicks(5000)),
+            (null, "$[*]", empty), (leapDay, "strict $[2]", error),
+            (leapDay, "$[0,0,0].size()", new DateTime(2001, 1, 1))
+        })
+        {
+            var actual = template.Bind(ParameterValues.Empty.With(source, value).With(selector, selection)).Single(session);
+            if (actual != expected || actual is { Kind: not DateTimeKind.Unspecified })
+                throw new InvalidDataException("A rebound temporal input lost its precision, kind or selected outcome.");
+        }
+
+        // The generated binding must leave an outer fallback column's qualifier visible.
+        var date = Sql.Param("date", SqlTypes.NullableDate);
+        var fallback = Sql.Select(Sql.Literal((DateOnly?)new DateOnly(1980, 1, 1)).As("v")).AsTable("f");
+        var member = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("date"), Sql.Value(date))).NullOnNull();
+        var day = Sql.JsonValue(member, path).Returning(SqlTypes.NullableDate)
+            .DefaultOnEmpty(fallback.Column("v", SqlTypes.NullableDate)).ErrorOnError();
+        var dateTemplate = SqlRenderer.Render(Sql.Select(day).From(fallback), profile);
+        var observed = new DateOnly(2024, 2, 29);
+        foreach (var (value, selection, expected) in new (DateOnly?, string, DateOnly?)[]
+        {
+            (observed, "$.date", observed), (null, "$.date", null), (observed, "$.absent", new DateOnly(1980, 1, 1))
+        })
+        {
+            if (dateTemplate.Bind(ParameterValues.Empty.With(date, value).With(selector, selection)).Single(session) != expected)
+                throw new InvalidDataException("A bound date changed JSON null, a selected member or the outer fallback.");
         }
     }
 
