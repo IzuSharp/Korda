@@ -1,5 +1,6 @@
 """Match a grouped join containing a correlated CTE against the original query."""
 from pathlib import Path
+import hashlib
 import json
 import shutil
 
@@ -88,6 +89,11 @@ foreach (int limit in new[] { 32766, 41 }) {
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+    profiles = Path(env["NUGET_PACKAGES"]) / "korda.orm" / version / "tools/net11.0/any/catalog/profiles"
+    verify_auto_sites(sites, custom, profiles)
+
+
+def verify_auto_sites(sites, custom, profiles):
     changing_path, = (s for s in sites if s["source"]["logicalPath"] == "SqliteChangingJsonPath.cs")
     assert changing_path["classification"] == "RuntimeOptimizationMiss" and changing_path["missReasons"] == ["ORMPC004"]
     assert not changing_path["templates"], changing_path
@@ -101,11 +107,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     assert all("subquery.scalar" in outcomes[i]["bindingIds"] for i in (1, 4, 7, 9))
     for site in (outcomes[5], outcomes[8]):
         assert site["classification"] == "Compiled" and "document.json-query" in site["bindingIds"], site
-    refused = outcomes[2]
-    assert refused["classification"] == "RuntimeProfileUnknown" and refused["missReasons"] == ["ORMPC027"] and not refused["templates"], refused
-    assert len(refused["candidates"]) == 1 and refused["candidates"][0]["rejectionReason"] == "Scalar", refused
-    diagnostic, = refused["diagnostics"]
-    assert diagnostic["code"] == "ORMPC027" and diagnostic["source"] == refused["source"], diagnostic
+    verify_unbounded_scalar(outcomes[2], profiles)
 
     dynamic, = (site for site in sites if site["source"]["logicalPath"] == "CorrelatedColumnCopy.cs")
     ordinary, = (site for site in sites if site["source"]["logicalPath"] == "OrdinaryCorrelatedColumnCopy.cs")
@@ -114,3 +116,26 @@ foreach (int limit in new[] { 32766, 41 }) {
     start, size = diagnostic["source"]["start"], diagnostic["source"]["length"]
     assert custom[start:start + size] == 'row.Column("id", type()).Eq(key())'
     assert ordinary["classification"] == "RuntimeExplicit", ordinary
+
+
+def verify_unbounded_scalar(site, profiles):
+    candidates = site["candidates"]
+    if len(candidates) == 1:
+        # The build integration fixture deliberately ships only a SQLite catalog.
+        assert site["classification"] == "RuntimeProfileUnknown" and site["missReasons"] == ["ORMPC027"], site
+        assert not site["templates"] and candidates[0]["rejectionReason"] == "Scalar", site
+        diagnostic, = site["diagnostics"]
+        assert diagnostic["code"] == "ORMPC027" and diagnostic["source"] == site["source"], diagnostic
+        return
+
+    # The complete Korda.Orm package also ships PostgreSQL, which preserves a
+    # multi-row scalar subquery's 21000 error. SQLite would silently take one row.
+    reasons = {"postgresql-18": None, "sqlite-3.45": "Scalar", "mysql-8.4": "document.json-table-path.default-scope",
+               "mariadb-11.8": "document.json-table-path.default-scope"}
+    expected = {"catalog:" + hashlib.sha256((profiles / (name + ".json")).read_bytes()).hexdigest(): reason
+                for name, reason in reasons.items()}
+    assert {candidate["provenance"] for candidate in candidates} == expected.keys(), site
+    assert all(candidate["rejectionReason"] == expected[candidate["provenance"]] for candidate in candidates), site
+    admitted = {candidate["profileIdentity"] for candidate in candidates if candidate["rejectionReason"] is None}
+    assert site["classification"] == "Compiled" and not site["missReasons"] and len(admitted) == 1, site
+    assert {template["profileIdentity"] for template in site["templates"]} == admitted, site
