@@ -209,10 +209,16 @@ internal static partial class Program
             catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start") { }
         }
         var selected = Sql.Select(scalar);
-        foreach (var skipped in new[] { selected.Where(Sql.False()), selected.LimitLiteral(0),
-            selected.LimitLiteral(1).Offset(Sql.Literal(1L)), selected.Limit(1) })
+        var catalog = selected.From(Table.Define(Sql.Name("sqlite_schema")));
+        foreach (var skipped in new[] { selected.Where(Sql.False()), selected.LimitLiteral(0), catalog.Where(Sql.False()), catalog.LimitLiteral(0) })
         {
-            try { SqlRenderer.Render(skipped, profile); }
+            var template = SqlRenderer.Render(skipped, profile);
+            Check(template.Parameters.Any(parameter => parameter.Slot == input.Id));
+            Check(template.Bind(relative).ToList(session).Count == 0);
+        }
+        foreach (var uncertain in new[] { selected.LimitLiteral(1).Offset(Sql.Literal(1L)), selected.Limit(1) })
+        {
+            try { SqlRenderer.Render(uncertain, profile); }
             catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
             throw new InvalidOperationException("A potentially skipped projection installed an unconditional document constraint.");
         }

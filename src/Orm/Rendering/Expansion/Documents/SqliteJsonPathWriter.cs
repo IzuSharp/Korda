@@ -53,8 +53,9 @@ internal static class SqliteJsonPathWriter
         bool temporalChoice = false;
         bool temporalDocument = false;
         JsonTemporalMemberConstraint? boundTemporalMember = null;
-        if (temporal is not null && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
-            writer is RenderContext ctx && ctx.IsSingleProjection(node))
+        bool? frozenProjection = temporal is not null && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
+            writer is RenderContext ctx ? ctx.FrozenProjectionRuns(node) : null;
+        if (frozenProjection.HasValue)
         {
             if (!dynamicPath && !strict && steps is [{ Kind: '.', Path: var memberPath }])
                 boundTemporalMember = new(SqliteJsonFixedInput.MemberName(memberPath), node.ResultType, query);
@@ -300,7 +301,7 @@ internal static class SqliteJsonPathWriter
         if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
         else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer, arrayWildcard: boundTemporalMember?.PathSlot is not null);
         writer.Write(")) END FROM (SELECT ");
-        if (boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
+        if (frozenProjection == true && boundTemporalMember is not null && writer is RenderContext parameterWriter && document is ParameterNode sourceParameter)
             writer.Write(parameterWriter.NextParameter(sourceParameter.Slot, -1, sourceParameter.Type,
                 ParameterValueConstraint.SqliteJsonTemporalMember, boundTemporalMember));
         else writer.Visit(normalizedTemporal ?? document, 0);
@@ -309,8 +310,8 @@ internal static class SqliteJsonPathWriter
         {
             writer.Write(", ");
             writer.Visit(boundPath is null ? path :
-                boundPath with { Constraint = boundTemporalMember?.PathSlot is not null ? ParameterValueConstraint.SqliteJsonTemporalPath :
-                    ParameterValueConstraint.SqliteJsonMemberIndexPath }, 0);
+                boundPath with { Constraint = boundTemporalMember?.PathSlot is null ? ParameterValueConstraint.SqliteJsonMemberIndexPath :
+                    frozenProjection == true ? ParameterValueConstraint.SqliteJsonTemporalPath : ParameterValueConstraint.None }, 0);
             writer.Write(" AS bound_path");
         }
         writer.Write(" LIMIT 1 OFFSET 0)), coalesce(");
