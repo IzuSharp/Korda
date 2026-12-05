@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "98328465eeed9f588e21bc9151eaa54bce720807b9fb767a2cd08df35207aec6";
+    internal const string Hash = "93d09473d407ab5c882fd22d109d5008d63bcfbb7e72d643316a7a3b79785648";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17732,6 +17732,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-utc", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.literal-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.noninterval-item", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.noninterval-item", ExpansionPhase.Dialect, null, ["mysql.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
@@ -25635,6 +25637,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-utc", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.literal-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.noninterval-item", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.noninterval-item", ExpansionPhase.Dialect, null, ["mariadb.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,

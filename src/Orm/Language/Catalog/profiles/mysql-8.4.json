@@ -21733,6 +21733,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.noninterval-item",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.noninterval-item",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mysql.interval-day-second.micros.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.required-text-or-json",
       "State": "Emulated",
       "ValidatorIds": [

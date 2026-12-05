@@ -17,18 +17,7 @@ internal static class MySqlJsonUtcResult
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
             return false;
 
-        var sourceType = node.Arguments[0] switch
-        {
-            ParameterNode { ConversionId: null } parameter => parameter.Type,
-            JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null,
-                Arguments: [ColumnNode { ConversionId: null } item] } when MySqlJsonConstructedResult.FixedWidthInteger(item.Type) =>
-                Sql.JsonType.Descriptor,
-            // MySQL can store binary JSON that exceeds the current connection's packet
-            // limit. Text conversion then loses the input, including NULs in keys or values.
-            ColumnNode { ConversionId: null } column when writer.Profile.Family == DatabaseFamily.MariaDb => column.Type,
-            _ => null
-        };
-        bool rootTypeName = (sourceType == Sql.JsonType.Descriptor || sourceType == Sql.NullableJsonType.Descriptor) &&
+        bool rootTypeName = MySqlJsonNumericDocument.CanValidateRoot(node.Arguments[0], writer.Profile.Family) &&
             chain.Steps is [MySqlJsonMemberChain.ItemMethod { Size: false }];
         string? wire = null;
         string? missingContext = null;
@@ -52,7 +41,7 @@ internal static class MySqlJsonUtcResult
             !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains("clock.utc-datetime"))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
-        MySqlJsonQueryTemporalWriter.WriteResult(node, writer, FormattableString.Invariant($"DATETIME({precision})"), wire, match, rootTypeName: rootTypeName);
+        MySqlJsonQueryTemporalWriter.WriteResult(node, writer, FormattableString.Invariant($"DATETIME({precision})"), wire, match, validateRoot: rootTypeName);
         return true;
     }
 
