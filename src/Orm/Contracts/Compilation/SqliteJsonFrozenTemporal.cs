@@ -83,8 +83,19 @@ internal static class SqliteJsonFrozenTemporal
                 throw MissingContext(mysql, needed);
             return;
         }
-        if (!mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.Number &&
-            UnscaledCompactDate(item.GetRawText())) return;
+        if (!mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.Number)
+        {
+            switch (SqlJsonNumericDate.Classify(item.GetRawText()).Kind)
+            {
+                case SqlJsonNumericDateKind.CalendarDate:
+                case SqlJsonNumericDateKind.ConversionError:
+                    return;
+                case SqlJsonNumericDateKind.NeedsDateOrder:
+                    throw MissingContext(mysql, "temporal-date-order");
+                default:
+                    throw Unproven(mysql);
+            }
+        }
         if (item.ValueKind != JsonValueKind.String) throw Unproven(mysql);
 
         string text = item.GetString()!;
@@ -112,30 +123,6 @@ internal static class SqliteJsonFrozenTemporal
         if (word.Length == 8 && ShortDates(word, out var mdy, out var dmy, out var ymd) &&
             (kind == "time" || mdy is null && dmy is null && ymd is null)) return;
         throw Unproven(mysql);
-    }
-
-    // PostgreSQL jsonb preserves the numeric display scale. 20240229 and
-    // 2.0240229e7 become the same date input, while 20240229.0 retains the dot.
-    private static bool UnscaledCompactDate(ReadOnlySpan<char> number)
-    {
-        if (number.IsEmpty || number[0] == '-') return false;
-        int e = number.IndexOfAny('e', 'E');
-        var mantissa = e < 0 ? number : number[..e];
-        int exponent = 0;
-        if (e >= 0 && !int.TryParse(number[(e + 1)..], NumberStyles.AllowLeadingSign,
-            CultureInfo.InvariantCulture, out exponent)) return false;
-        int point = mantissa.IndexOf('.');
-        int fraction = point < 0 ? 0 : mantissa.Length - point - 1;
-        if (exponent < fraction) return false;
-        bool nonzero = false;
-        int significant = 0;
-        foreach (char c in mantissa)
-        {
-            if (c == '.') continue;
-            nonzero |= c != '0';
-            if (nonzero) significant++;
-        }
-        return nonzero && (long)significant + exponent - fraction is 6 or 8;
     }
 
     private static bool KnownCalendarNumber(ReadOnlySpan<char> token)
