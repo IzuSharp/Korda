@@ -186,7 +186,7 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
             case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); break;
             case CastNode { ResultType.Id.Value: "int64" } cast when Profile.Family == DatabaseFamily.MariaDb:
                 Write("CAST("); Visit(cast.Value, 0); Write(" AS SIGNED)"); break;
-            case CastNode or FunctionNode { Function: FunctionId.Coalesce } when AtomSqlWriter.TryWrite(node, this): break;
+            case CastNode or NullabilityNode or FunctionNode { Function: FunctionId.Coalesce } when AtomSqlWriter.TryWrite(node, this): break;
             case ArithmeticNode arithmetic: ArithmeticScalarWriter.Write(arithmetic, this); break;
             case NamedFunctionNode { CapabilityId: "fixture.tick" } named:
                 var capabilities = new DialectCapabilitySet("fixtures", "1", Profile,
