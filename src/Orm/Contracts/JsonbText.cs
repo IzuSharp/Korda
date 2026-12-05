@@ -7,6 +7,8 @@ public readonly struct JsonbText
 
     private JsonbText(JsonText json) => this.json = json;
 
+    internal bool IsValidPostgreSqlJsonbInput() => json.IsValidPostgreSqlJsonbInput();
+
     /// <summary>Returns an independent copy of the validated UTF-8 content.</summary>
     public ReadOnlyMemory<byte> Utf8 => json.Utf8;
 
