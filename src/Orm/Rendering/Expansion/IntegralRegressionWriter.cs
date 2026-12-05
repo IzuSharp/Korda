@@ -13,12 +13,13 @@ internal sealed class IntegralRegressionWriter(AggregateCallNode call, ISqlWrite
             call.Operation is not (AggregateId.CovarPop or AggregateId.CovarSamp or AggregateId.Corr or
                 AggregateId.RegrSlope or AggregateId.RegrR2 or AggregateId.RegrIntercept or AggregateId.RegrSXY))
             return false;
-        foreach (var arg in call.Arguments)
+        for (int index = 0; index < call.Arguments.Length; index++)
         {
+            var arg = call.Arguments[index];
             if (SqlSemanticBuilder.RelationalFieldType(arg)?.Id.Value is not
                 ("int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32"))
-                throw new KordaOrmException("KORM-DIALECT-001", "regression.exact-decimal-width",
-                    "The paired-moment rewrite requires integer coordinates of at most 32 bits.") { Profile = writer.Profile };
+                throw ExpansionSelect.Unsupported(writer.Profile, "regression.exact-decimal-width",
+                    FormattableString.Invariant($"Arguments[{index}].Type"));
             SqlSemanticBuilder.RequireDuplicable(arg, "regression.pair-repeat", writer.Profile);
         }
         AggregateSqlWriter.RequireRepeatableWindow(window, "regression.pair-repeat", writer.Profile);

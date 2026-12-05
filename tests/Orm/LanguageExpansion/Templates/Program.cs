@@ -28,8 +28,8 @@ var nested = Sql.Fragment(sqlite, "{0} > :min", SqlTemplatePart.From(scalar)).As
 var nestedWriter = new FixtureWriter(sqlite);
 nestedWriter.Visit(nested.Node, 0);
 Check(nestedWriter.Slots.SequenceEqual(writer.Slots.Concat(writer.Slots)), "Nested holes failed to use the active writer.");
-Reject("KORM-DIALECT-001", () => new FixtureWriter(postgres).Visit(scalar.Node, 0));
-Reject("KORM-DIALECT-001", () => new FixtureWriter(sqlite with { MinimumVersion = new(4, 0) }).Visit(scalar.Node, 0));
+foreach (var mismatch in new[] { postgres, sqlite with { MinimumVersion = new(4, 0) } })
+    RoleCases.RejectProfile(mismatch, () => new FixtureWriter(mismatch).Visit(scalar.Node, 0));
 var table = Table.Define(new SqlName(["data"]));
 var shape = ResultShape.Flat([new(0, "value", SqlTypes.Int32.Descriptor)]);
 var tableFragment = Sql.Fragment(sqlite, "(SELECT {0} AS value UNION ALL SELECT {0})", SqlTemplatePart.From(first));

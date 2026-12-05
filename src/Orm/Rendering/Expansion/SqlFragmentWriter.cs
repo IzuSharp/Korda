@@ -35,8 +35,7 @@ internal static class SqlFragmentWriter
     internal static void ValidateProfiles(SqlNode node, SqlProfile profile)
     {
         if (node is SqlFragmentNode fragment && fragment.Profile != profile)
-            throw new KordaOrmException("KORM-DIALECT-001", "Sql.Fragment", "A declared SQL fragment requires its exact profile.")
-                { Profile = profile };
+            throw ExpansionSelect.Unsupported(profile, "Sql.Fragment", "Fragment.Profile");
         foreach (var child in QueryExpressions.Children(node)) ValidateProfiles(child, profile);
     }
 
@@ -51,7 +50,7 @@ internal static class SqlFragmentWriter
     private static void WriteBody(SqlFragmentNode node, ISqlWriter writer, bool parenthesize)
     {
         if (node.Profile != writer.Profile)
-            throw new KordaOrmException("KORM-DIALECT-001", "Sql.Fragment", "A declared SQL fragment requires its exact profile.") { Profile = writer.Profile };
+            throw ExpansionSelect.Unsupported(writer.Profile, "Sql.Fragment", "Fragment.Profile");
         if (parenthesize) writer.Write("(");
         for (int i = 0; i < node.Slots.Length; i++)
         {
