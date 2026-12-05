@@ -63,18 +63,52 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         string valid = Kind == "time" ? "length(word)=15 AND substr(word,3,1)=':' AND substr(word,6,1)=':' AND substr(word,9,1)='.'" :
             (Kind == "date" ? "length(word)=10" : "length(word)>=26") +
                 " AND substr(word,5,1)='-' AND substr(word,8,1)='-' AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
-        string canonical = Kind switch
-        {
-            "date" or "time" => "word",
-            "timestamptz" => "(replace(substr(word,1,26),' ','T')||'Z')",
-            _ => "replace(word,' ','T')"
-        };
+
         writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? "1" : "0")} " +
             $"WHEN json_type(j)='text' THEN (SELECT CASE WHEN {valid} THEN ");
-        WriteRounded(canonical, writer);
+        if (Kind == "timestamptz") WriteBoundInstant(writer);
+        else WriteRounded(Kind == "timestamp" ? "replace(word,' ','T')" : "word", writer);
         writer.Write(" ELSE 1 END FROM (SELECT word,CAST(substr(word,1,4) AS INTEGER) AS y," +
             "CAST(substr(word,6,2) AS INTEGER) AS m,CAST(substr(word,9,2) AS INTEGER) AS d " +
             "FROM (SELECT j ->> '$' AS word))) ELSE 1 END");
+    }
+
+    // SQLite's built-in datetime modifiers lose microseconds and the 3.45
+    // calendar disagrees on proleptic Gregorian centuries. A PostgreSQL offset
+    // shifts a valid local date by at most one day in either direction.
+    private void WriteBoundInstant(ISqlWriter writer)
+    {
+        writer.Write("""
+            coalesce((WITH offset_parts(parts,compact,sign) AS (
+              SELECT replace(substr(word,28),':',''),instr(substr(word,28),':')=0,
+                CASE substr(word,27,1) WHEN '-' THEN -1 ELSE 1 END
+            ), offset_clock(h,mn,s,sign) AS (
+              SELECT CAST(CASE WHEN compact AND length(parts)>2 THEN substr(parts,1,length(parts)-2) ELSE substr(parts,1,2) END AS INTEGER),
+                CAST(CASE WHEN compact AND length(parts)>2 THEN substr(parts,-2) ELSE substr(parts,3,2) END AS INTEGER),
+                CASE WHEN compact THEN 0 ELSE CAST(substr(parts,5,2) AS INTEGER) END,sign FROM offset_parts
+            ), utc_clock(n) AS (
+              SELECT CAST(substr(word,12,2) AS INTEGER)*3600+CAST(substr(word,15,2) AS INTEGER)*60+
+                CAST(substr(word,18,2) AS INTEGER)-sign*(h*3600+mn*60+s)
+              FROM offset_clock WHERE h<=15 AND mn<=59 AND s<=59
+            ), utc_day(stamp,sec) AS (
+              SELECT CASE WHEN n<0 THEN CASE
+                WHEN d>1 THEN printf('%04d-%02d-%02d',y,m,d-1)
+                WHEN m>1 THEN printf('%04d-%02d-%02d',y,m-1,CASE
+                  WHEN m=3 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0))
+                  WHEN m IN (5,7,10,12) THEN 30 ELSE 31 END)
+                WHEN y>1 THEN printf('%04d-12-31',y-1) ELSE abs(-9223372036854775808) END
+              WHEN n>=86400 THEN CASE WHEN d<
+            """ + DaysInMonth + """
+                 THEN printf('%04d-%02d-%02d',y,m,d+1) WHEN m<12 THEN printf('%04d-%02d-01',y,m+1)
+                WHEN y<9999 THEN printf('%04d-01-01',y+1) ELSE abs(-9223372036854775808) END
+              ELSE substr(word,1,10) END,(n+86400)%86400 FROM utc_clock
+            ), utc_value(v) AS MATERIALIZED (
+              SELECT stamp||printf('T%02d:%02d:%02d.',sec/3600,sec/60%60,sec%60)||substr(word,21,6)||'Z'
+              FROM utc_day
+            ) SELECT
+            """ + " ");
+        WriteRounded("v", writer);
+        writer.Write(" FROM utc_value),1)");
     }
 
     internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, ISqlWriter writer)

@@ -113,6 +113,30 @@ internal static partial class Program
             Check(localTemplate.Bind(ParameterValues.Empty.With(input, value)).Single(session) == day);
         }
 
+        var instantType = SqlTypes.NullableTimestampTz.Precision(3);
+        var instantValue = Sql.JsonValue(document, path).Returning(instantType).NullOnError();
+        var instantQuery = Sql.JsonQuery(document, path).Returning(instantType).NullOnError();
+        foreach (var field in new[] { instantValue, instantQuery })
+        {
+            var template = SqlRenderer.Render(Sql.Select(field), profile);
+            DateTimeOffset? Read(string word) => template.Bind(ParameterValues.Empty.With(input,
+                (JsonText?)Sql.Json("{\"calendar.day\":\"" + word + "\"}"))).Single(session);
+            Check(Read("0300-03-01 00:00:01.123456+00:00:02") ==
+                new DateTimeOffset(300, 2, 28, 23, 59, 59, TimeSpan.Zero).AddMilliseconds(123));
+            Check(Read("0400-02-28 23:59:59.999501-00:00:42") == new DateTimeOffset(400, 2, 29, 0, 0, 42, TimeSpan.Zero));
+            Check(Read("2024-01-01 00:00:00.000001+15:59:59") == new DateTimeOffset(2023, 12, 31, 8, 0, 1, TimeSpan.Zero));
+            Check(Read("2024-01-01 12:34:56.123456-000042") ==
+                new DateTimeOffset(2024, 1, 1, 13, 16, 56, TimeSpan.Zero).AddMilliseconds(123));
+            Check(Read("2024-01-01 12:34:56.123456+155959") is null);
+            Check(Read("0001-01-01 00:00:01.000001+16:00") is null);
+            foreach (var word in new[] { "0001-01-01 00:00:01.000001+00:01:00", "9999-12-31 23:59:58.000001-00:01:00" })
+            {
+                try { _ = Read(word); }
+                catch (SqliteException exception) when (exception.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { continue; }
+                throw new InvalidOperationException("The UTC carrier accepted an instant outside years 1 through 9999.");
+            }
+        }
+
         // The engine can skip a filtered projection entirely. Its temporal
         // operator cannot use the eager document constraint.
         try { SqlRenderer.Render(Sql.Select(scalar).Where(Sql.False()), profile); }
