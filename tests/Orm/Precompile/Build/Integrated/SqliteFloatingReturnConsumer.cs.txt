@@ -54,12 +54,30 @@ internal static class SqliteFloatingReturnConsumer
             (null, good, 1, 3.5, null, 3.5), (good, null, 0, 3.5, null, null),
             (absent, good, 1, null, null, null), (null, null, 1, null, null, null) })
         {
-            Equal(coalesced, SqliteFloatingReturnQueries.CoalescedDocument(session, left, right),
-                OrdinarySqliteFloatingReturnQueries.CoalescedDocument(session, left, right));
+            Equal(coalesced, SqliteFloatingReturnQueries.CoalescedDocument(session, () => left, () => right),
+                OrdinarySqliteFloatingReturnQueries.CoalescedDocument(session, () => left, () => right));
             Equal(searched, SqliteFloatingReturnQueries.SearchedDocument(session, pick, left, right),
                 OrdinarySqliteFloatingReturnQueries.SearchedDocument(session, pick, left, right));
             Equal(nested, SqliteFloatingReturnQueries.NestedDocument(session, pick, left, right),
                 OrdinarySqliteFloatingReturnQueries.NestedDocument(session, pick, left, right));
+        }
+        foreach (var read in new Func<OrmSession, Func<JsonText?>, Func<JsonText?>, double?>[] {
+            SqliteFloatingReturnQueries.CoalescedDocument, OrdinarySqliteFloatingReturnQueries.CoalescedDocument })
+        {
+            var trace = new List<string>();
+            JsonText? Read(string name, JsonText? value) { trace.Add(name); return value; }
+            double? result = read(session, () => Read("first", good), () => Read("second", decimalInput));
+            if (result != 3.5 || !trace.SequenceEqual(["second", "first"]))
+                throw new InvalidDataException("COALESCE changed its named argument evaluation or selected field.");
+            trace.Clear();
+            var failure = new InvalidOperationException("failing second argument");
+            try
+            {
+                read(session, () => Read("first", good), () => { trace.Add("second"); throw failure; });
+                throw new InvalidDataException("COALESCE lost the capture exception.");
+            }
+            catch (InvalidOperationException ex) when (ReferenceEquals(ex, failure)) { }
+            if (!trace.SequenceEqual(["second"])) throw new InvalidDataException("COALESCE evaluated a later capture after an exception.");
         }
         var belowZero = Sql.Json("""{"n":-0.00000000000000000001}""");
         Equal(-1d, SqliteFloatingReturnQueries.FloorDouble(session, belowZero),

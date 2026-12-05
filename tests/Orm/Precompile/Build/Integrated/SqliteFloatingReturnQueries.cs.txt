@@ -30,8 +30,8 @@ internal static class SqliteFloatingReturnQueries
             .Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))
             .DefaultOnError(Sql.Literal((float?)-17, SqlTypes.NullableFloat32))).Single(session);
 
-    internal static double? CoalescedDocument(OrmSession session, JsonText? left, JsonText? right) =>
-        Sql.Select(Sql.JsonQuery(Sql.Coalesce(Sql.Value(left), Sql.Value(right)), Sql.Literal("$.n"))
+    internal static double? CoalescedDocument(OrmSession session, System.Func<JsonText?> left, System.Func<JsonText?> right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Coalesce(second: Sql.Value(right()), first: Sql.Value(left())), Sql.Literal("$.n"))
             .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
 
     internal static float? SearchedDocument(OrmSession session, int pick, JsonText? left, JsonText? right) =>
