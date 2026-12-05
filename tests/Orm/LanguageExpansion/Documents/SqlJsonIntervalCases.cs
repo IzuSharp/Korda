@@ -9,6 +9,9 @@ internal static class SqlJsonIntervalCases
             ("fraction", "1.123456"), ("negative", "-12.500000"), ("clock", "\"-25:03:04.123456\""),
             ("mixed", "\"-1 day +02:03:04.555555\""), ("days", "\"1 day -00:00:00.500000\""),
             ("day-only", "\"-10000000 days\""), ("edge", "922337203685.477580"), ("above-clr", "922337203685.477581"),
+            ("iso-plus", "\"PT+1S\""),
+            ("iso-day", "\"P1DT2H3M4.123456S\""), ("iso-signed", "\"P-1DT2H-3M-4.555555S\""),
+            ("iso-week", "\"P2W\""), ("iso-frac", "\"PT-0.500001S\""),
             ("single", "[[12]]"), ("null", "null"), ("boolean", "true"), ("missing", ""), ("strict-missing", "")
         ];
         foreach (var (name, json) in cases)

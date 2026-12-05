@@ -12,10 +12,20 @@ INPUTS = {
     "day-only": ('"-10000000 days"', -10_000_000, 0),
     "edge": ("922337203685.477580", 0, 922_337_203_685_477_580),
     "above-clr": ("922337203685.477581", 0, 922_337_203_685_477_581),
+    "iso-plus": ('"PT+1S"', 0, 0),
+    "iso-day": ('"P1DT2H3M4.123456S"', 1, 7_384_123_456),
+    "iso-signed": ('"P-1DT2H-3M-4.555555S"', -1, 7_015_444_445),
+    "iso-week": ('"P2W"', 14, 0), "iso-frac": ('"PT-0.500001S"', 0, -500_001),
     "single": ("[[12]]", 0, 12_000_000), "null": ("null", 0, 0), "boolean": ("true", 0, 0),
     "missing": ("", 0, 0), "strict-missing": ("", 0, 0),
 }
 WRAPPERS = {"value": "", "query": "", "conditional": "WITH CONDITIONAL WRAPPER", "wrapped": "WITH UNCONDITIONAL WRAPPER"}
+
+
+def conversion_error(name, mode):
+    return (name in ("boolean", "strict-missing", "iso-plus")
+            or name == "single" and mode == "value"
+            or (name == "null" or name.startswith("iso-")) and mode != "value")
 
 
 def cases():
@@ -27,7 +37,7 @@ def cases():
                 want = days * 86_400_000_000 + (-rounded if micros < 0 else rounded)
                 if name == "missing":
                     want = 41 * unit
-                elif name in ("boolean", "strict-missing") or (name == "single" and mode == "value") or (name == "null" and mode != "value"):
+                elif conversion_error(name, mode):
                     want = 43 * unit
                 elif name == "null":
                     want = None
@@ -95,8 +105,7 @@ def verify_sqlite(directory):
             sql = (directory / f"Sqlite-interval-{name}-{digits}-{mode}.sql").read_text()
             before, between, after = sql.split("?")
             unit = 10 ** (6 - digits)
-            expected_calls = (["empty"] if name == "missing" else ["error"] if name in ("boolean", "strict-missing") or
-                              name == "single" and mode == "value" or name == "null" and mode != "value" else [])
+            expected_calls = ["empty"] if name == "missing" else ["error"] if conversion_error(name, mode) else []
             bound = before + "empty_interval(?)" + between + "error_interval(?)" + after
             args = (41 * unit, 43 * unit)
             calls.clear()

@@ -73,7 +73,8 @@ internal static class SqliteJsonFrozenTemporal
                 while (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
             if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False ||
                 !constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array ||
-                SqlJsonElapsedInput.TryMicroseconds(item, constraint.ResultType.Facets.Precision ?? 6, out _, requireInt64DayPart: true))
+                SqlJsonElapsedInput.TryMicroseconds(item, constraint.ResultType.Facets.Precision ?? 6, out _, requireInt64DayPart: true) ||
+                SqlJsonElapsedInput.TryIsoDuration(item, constraint.ResultType.Facets.Precision ?? 6, out _))
                 return;
             throw UnprovenElapsed();
         }
