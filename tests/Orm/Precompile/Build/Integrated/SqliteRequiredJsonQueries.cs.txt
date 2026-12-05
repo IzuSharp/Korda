@@ -1,9 +1,32 @@
 #nullable enable
+using System.Numerics;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
 internal static class SqliteRequiredJsonQueries
 {
+    internal static BigInteger? StoredColumnValue(OrmSession session)
+    {
+        var stored = Table.Define(Sql.Name("stored_documents"));
+        return Sql.Select(Sql.JsonValue(stored.Column("d", Sql.GetDataType<JsonText?>()), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableDecimalInteger).NullOnError()).From(stored).Single(session);
+    }
+
+    internal static BigInteger? StoredColumnQuery(OrmSession session)
+    {
+        var stored = Table.Define(Sql.Name("stored_documents"));
+        return Sql.Select(Sql.JsonQuery(stored.Column("d", Sql.GetDataType<JsonText?>()), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableDecimalInteger).NullOnError()).From(stored).Single(session);
+    }
+
+    internal static BigInteger? StoredChoiceInteger(OrmSession session, Func<JsonText?> left, Func<JsonText?> right, string path) =>
+        Sql.Select(Sql.JsonValue(Sql.Coalesce(second: Sql.Value(right()), first: Sql.Value(left())), Sql.Value(path, SqlTypes.Text))
+            .Returning(SqlTypes.NullableDecimalInteger).NullOnError()).Single(session);
+
+    internal static BigInteger? StoredCaseInteger(OrmSession session, int pick, JsonText? left, JsonText? right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Case().When(Sql.Value(pick).Eq(Sql.One()), Sql.Value(left)).Else(Sql.Value(right)), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableDecimalInteger).NullOnError()).Single(session);
+
     internal static int Value(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int32)).Single(session);
 
@@ -54,6 +77,24 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableInt64)), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
 
+    internal static System.Numerics.BigInteger? StoredIntegerValue(OrmSession session, JsonText? document, string path,
+        System.Numerics.BigInteger? empty, System.Numerics.BigInteger? error) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableDecimalInteger)).DefaultOnError(Sql.Value(error, SqlTypes.NullableDecimalInteger))).Single(session);
+
+    internal static System.Numerics.BigInteger? StoredIntegerQuery(OrmSession session, JsonText? document, string path,
+        System.Numerics.BigInteger? empty, System.Numerics.BigInteger? error) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableDecimalInteger)).DefaultOnError(Sql.Value(error, SqlTypes.NullableDecimalInteger))).Single(session);
+
+    internal static System.Numerics.BigInteger? StoredPositiveInteger(OrmSession session, JsonText? document, System.Numerics.BigInteger? error) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n[*] ? (@ > 0)")).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnError(Sql.Value(error, SqlTypes.NullableDecimalInteger))).Single(session);
+
+    internal static System.Numerics.BigInteger? StoredMemberInteger(OrmSession session, JsonText? document, System.Numerics.BigInteger? error) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("strict $.n.*")).Returning(SqlTypes.NullableDecimalInteger)
+            .WithConditionalWrapper().DefaultOnError(Sql.Value(error, SqlTypes.NullableDecimalInteger))).Single(session);
+
     internal static System.Numerics.BigInteger? WideQuery(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.bigint()"))
             .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
@@ -67,6 +108,29 @@ internal static class SqliteRequiredJsonQueries
             Sql.JsonArray(Sql.Value(left(), SqlTypes.NullableInt64)).NullOnNull()).Else(
             Sql.JsonArray(Sql.Value(right(), SqlTypes.NullableInt64)).NullOnNull()), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
+
+    internal static System.Numerics.BigInteger? IntegerScalarChoice(OrmSession session, int pick, Func<long?> left, Func<long?> right) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Coalesce(
+            Sql.Case().When(Sql.Value(pick).Eq(Sql.One()), Sql.Value(left(), SqlTypes.NullableInt64))
+                .Else(Sql.Value(right(), SqlTypes.NullableInt64)), Sql.Literal((long?)19))).NullOnNull(), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
+
+    internal static System.Numerics.BigInteger? IntegerBoundValue(OrmSession session, string path, long? first, long? last) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(first, SqlTypes.NullableInt64), Sql.Value(last, SqlTypes.NullableInt64))
+            .NullOnNull(), Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDecimalInteger).ErrorOnError()).Single(session);
+
+    internal static System.Numerics.BigInteger? IntegerRowQuery(OrmSession session, long? first, long? last)
+    {
+        var routes = Table.Define(Sql.Name("integer_routes"));
+        var path = routes.Column("p", SqlTypes.Text);
+        return Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(first, SqlTypes.NullableInt64), Sql.Value(last, SqlTypes.NullableInt64))
+            .NullOnNull(), path).Returning(SqlTypes.NullableDecimalInteger).ErrorOnError()).From(routes).Single(session);
+    }
+
+    internal static System.Numerics.BigInteger? IntegerFilteredRange(OrmSession session, long? first, long? last) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(first, SqlTypes.NullableInt64), Sql.Value(last, SqlTypes.NullableInt64))
+            .NullOnNull(), Sql.Literal("$[0 to 1] ? (@ > 0)")).WithConditionalWrapper()
+            .Returning(SqlTypes.NullableDecimalInteger).ErrorOnError()).Single(session);
 
     internal static string? SerializedText(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).WithConditionalWrapper()

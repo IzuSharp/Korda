@@ -1,0 +1,246 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Microsoft.Data.Sqlite;
+
+internal static partial class Program
+{
+    private static void JsonDateMembers(OrmSession session, SqlProfile profile)
+    {
+        var input = Sql.Param("document", Sql.GetDataType<JsonText?>());
+        var document = Sql.Value(input);
+        var path = Sql.Literal("$.\"calendar.day\"");
+        DateOnly? empty = new(1991, 1, 1), error = new(1992, 1, 1), leap = new(2024, 2, 29);
+        SqlTemplates.DeclareMutation("CREATE TEMP TABLE temporal_value_items (id INTEGER, doc TEXT)", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        SqlTemplates.DeclareMutation("""
+            INSERT INTO temporal_value_items VALUES
+            (1,NULL), (2,'{}'), (3,'{"v":[true]}'), (4,'{"v":[null]}'),
+            (5,'{"v":["now"]}'), (6,'{"v":[null,null]}')
+            """, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        var items = Table.Define(Sql.Name("temporal_value_items"));
+        var stored = items.Column("doc", Sql.NullableJsonType);
+        foreach (var (selectorText, expected) in new (string, DateOnly?[])[]
+        {
+            ("$.v[*].type()", [null, empty, error, error, error, error]),
+            ("$.v[*]?(@.type() == \"null\")", [null, empty, empty, null, empty, error])
+        })
+        {
+            var result = Sql.JsonValue(stored, Sql.Literal(selectorText)).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var rows = Sql.Select(result).From(items).OrderBy(items.Column("id", SqlTypes.Int32).Asc()).ToList(session);
+            Check(rows.SequenceEqual(expected));
+        }
+        var scalar = Sql.JsonValue(document, path).Returning(SqlTypes.NullableDate)
+            .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+        var serialized = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableDate)
+            .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+        foreach (var (field, query) in new[] { (scalar, false), (serialized, true) })
+        {
+            var template = SqlRenderer.Render(Sql.Select(field), profile);
+            Check(template.Parameters.Length == 1 && template.Parameters[0].Slot == input.Id);
+            foreach (var (text, result) in new (string?, DateOnly?)[]
+            {
+                (null, null), ("{}", empty), ("""{"calendar.day":null}""", query ? error : null),
+                ("""{"calendar.day":"2024-02-29","unused":"now"}""", leap),
+                ("""{"calendar.day":"now","calendar.day":"2024-02-29"}""", leap),
+                ("""{"calendar.day":[[["2024-02-29"]]]}""", query ? leap : error),
+                ("""{"calendar.day":[700101]}""", query ? new DateOnly(1970, 1, 1) : error),
+                ("""{"calendar.day":[null]}""", error),
+                ("""{"calendar.day":20240229.0}""", error), ("""{"calendar.day":2024.002}""", new DateOnly(2024, 1, 2)),
+                ("""{"calendar.day":1e131071}""", error), ("""{"calendar.day":2147483648.001}""", error),
+                ("""{"calendar.day":42949692961301}""", error),
+                ("""{"calendar.day":300.060}""", new DateOnly(300, 3, 1)),
+                ("""{"calendar.day":300.366}""", new DateOnly(301, 1, 1)), ("""{"calendar.day":5874897.366}""", error),
+                ("""{"calendar.day":20240229}""", leap), ("""{"calendar.day":2.0240229e7}""", leap),
+                ("""{"calendar.day":"Feb 29 2024"}""", leap), ("""{"calendar.day":"29 February 0300"}""", error),
+                ("""{"calendar.day":"epoch"}""", new DateOnly(1970, 1, 1)), ("""{"calendar.day":"00000101"}""", error),
+                ("""{"calendar.day":690101}""", new DateOnly(2069, 1, 1)),
+                ("""{"calendar.day":"700101"}""", new DateOnly(1970, 1, 1)),
+                ("""{"calendar.day":"0300-02-29"}""", error),
+                ("""{"calendar.day":"0400-02-29"}""", new DateOnly(400, 2, 29)),
+                ("""{"calendar.day":"2023-02-29"}""", error), ("""{"calendar.day":false}""", error)
+            })
+            {
+                JsonText? value = text is null ? null : JsonText.Parse(text);
+                Check(template.Bind(ParameterValues.Empty.With(input, value)).Single(session) == result);
+            }
+            foreach (var raw in new[] { "700101.001", "1.20240229e8", "9999.366" })
+            {
+                var outside = (JsonText?)JsonText.Parse("{\"calendar.day\":" + raw + "}");
+                try
+                {
+                    template.Bind(ParameterValues.Empty.With(input, outside)).Single(session);
+                    throw new InvalidOperationException("A valid PostgreSQL date outside the SQLite carrier took ON ERROR.");
+                }
+                catch (SqliteException exception) when (exception.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { }
+            }
+            foreach (var (raw, reason) in new[] { ("0.001", "temporal-date-order"), ("42949692960101", "temporal-domain") })
+            {
+                var otherForm = (JsonText?)JsonText.Parse("{\"calendar.day\":" + raw + "}");
+                try
+                {
+                    template.Bind(ParameterValues.Empty.With(input, otherForm));
+                    throw new InvalidOperationException("A numeric date with an unknown profile result passed the input proof.");
+                }
+                catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path." + reason) { }
+            }
+            var paddedNow = JsonText.Parse("""{"calendar.day":"\tNOW\n"}""");
+            if (query)
+                Check(template.Bind(ParameterValues.Empty.With(input, (JsonText?)paddedNow)).Single(session) == error);
+            else
+            {
+                try
+                {
+                    template.Bind(ParameterValues.Empty.With(input, (JsonText?)paddedNow));
+                    throw new InvalidOperationException("A decoded relative DATE escaped the transaction clock restriction.");
+                }
+                catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start") { }
+            }
+            var invalidDocument = JsonText.Parse("""{"calendar.day":"now","other":1e131072}""");
+            var bound = template.Bind(ParameterValues.Empty.With(input, (JsonText?)invalidDocument));
+            try
+            {
+                _ = bound.Single(session);
+                throw new InvalidOperationException("Expected the document input overflow before selecting its relative date.");
+            }
+            catch (SqliteException exception) when (exception.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { }
+            foreach (var (text, reason) in new[]
+            {
+                ("now", "temporal-transaction-start"), ("01/02/03", "temporal-date-order"),
+                ("Nonesuch", "temporal-domain")
+            })
+            {
+                var value = JsonText.Parse("{\"calendar.day\":\"" + text + "\"}");
+                try { template.Bind(ParameterValues.Empty.With(input, (JsonText?)value)); }
+                catch (KordaOrmException exception) when (exception.Code == "KORM-DIALECT-001" &&
+                    exception.Operation == "document.sqlite.json-path." + reason) { continue; }
+                throw new InvalidOperationException("Expected SQLite temporal admission at Bind: " + reason);
+            }
+        }
+        foreach (var (pathText, text, expected) in new (string, string, DateOnly?)[]
+        {
+            ("$.\"a.b\"", """[{},{"a.b":"2024-02-29"}]""", leap),
+            ("strict $.\"a.b\"", """[{"a.b":"now"}]""", error),
+            ("$.\"a.b\"[1].v", """{"a.b":[{"v":"now"},{"v":"2024-02-29"}]}""", leap),
+            ("$.v[*]", """{"v":["2024-02-29"]}""", leap),
+            ("$.v[*]", """{"v":"2024-02-29"}""", leap),
+            ("$.v[*]", """{"v":["now","2024-02-29"]}""", error),
+            ("$.v[*]", """{"v":[]}""", empty),
+            ("$.v[*].a", """{"v":[{},{"a":"2024-02-29"}]}""", leap),
+            ("strict $.v[*].a", """{"v":[{},{"a":"now"}]}""", error),
+            ("strict $.absent", """{"x":"now"}""", error),
+            ("$", "\"2024-02-29\"", leap)
+        })
+        {
+            var fixedPath = Sql.Literal(pathText);
+            var value = Sql.JsonValue(document, fixedPath).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var query = Sql.JsonQuery(document, fixedPath).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var fixedInputs = ParameterValues.Empty.With(input, (JsonText?)JsonText.Parse(text));
+            foreach (var result in new[] { value, query })
+                Check(SqlRenderer.Render(Sql.Select(result), profile).Bind(fixedInputs).Single(session) == expected);
+        }
+        var selector = Sql.Param("path", SqlTypes.Text);
+        var selectedDate = Sql.JsonValue(document, Sql.Value(selector)).Returning(SqlTypes.NullableDate)
+            .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+        var reusable = SqlRenderer.Render(Sql.Select(selectedDate), profile);
+        var dates = Sql.Json("""{"x":"now","a.b":[{"v":"2031-01-02"},{"v":"2024-02-29"}]}""");
+        var inputs = ParameterValues.Empty.With(input, (JsonText?)dates);
+        foreach (var (pathText, expected) in new (string, DateOnly?)[]
+        {
+            ("$.\"a.b\"[1].v", leap), ("$.\"a.b\"[0].v", new DateOnly(2031,1,2)),
+            ("$.\"a.b\".v", error), ("$.\"a.b\"[ * ].v", error), ("$.absent", empty), ("strict $.absent", error)
+        })
+            Check(reusable.Bind(inputs.With(selector, pathText)).Single(session) == expected);
+        var wildcardDoc = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"v":[{},{"a":"2024-02-29"}]}"""));
+        Check(reusable.Bind(wildcardDoc.With(selector, "$.v[*].a")).Single(session) == leap);
+        var strictDoc = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"v":[{},{"a":"now"}]}"""));
+        Check(reusable.Bind(strictDoc.With(selector, "strict $.v[*].a")).Single(session) == error);
+        try
+        {
+            reusable.Bind(inputs.With(selector, "$.x"));
+            throw new InvalidOperationException("Expected the transaction-start check for the newly selected path.");
+        }
+        catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start")
+        {
+            // A subsequent bind must resolve the fresh path against the same original document.
+            Check(reusable.Bind(inputs.With(selector, "$.\"a.b\"[1].v")).Single(session) == leap);
+        }
+        var local = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError();
+        var localTemplate = SqlRenderer.Render(Sql.Select(local), profile);
+        foreach (var (word, day) in new[] { ("0300-02-28 23:59:59.999501", new DateTime(300, 3, 1)),
+            ("0400-02-28 23:59:59.999501", new DateTime(400, 2, 29)) })
+        {
+            JsonText? value = Sql.Json("{\"calendar.day\":\"" + word + "\"}");
+            Check(localTemplate.Bind(ParameterValues.Empty.With(input, value)).Single(session) == day);
+        }
+
+        var instantType = SqlTypes.NullableTimestampTz.Precision(3);
+        var instantValue = Sql.JsonValue(document, path).Returning(instantType).NullOnError();
+        var instantQuery = Sql.JsonQuery(document, path).Returning(instantType).NullOnError();
+        foreach (var field in new[] { instantValue, instantQuery })
+        {
+            var template = SqlRenderer.Render(Sql.Select(field), profile);
+            DateTimeOffset? Read(string word) => template.Bind(ParameterValues.Empty.With(input,
+                (JsonText?)Sql.Json("{\"calendar.day\":\"" + word + "\"}"))).Single(session);
+            Check(Read("0300-03-01 00:00:01.123456+00:00:02") ==
+                new DateTimeOffset(300, 2, 28, 23, 59, 59, TimeSpan.Zero).AddMilliseconds(123));
+            Check(Read("0400-02-28 23:59:59.999501-00:00:42") == new DateTimeOffset(400, 2, 29, 0, 0, 42, TimeSpan.Zero));
+            Check(Read("2024-01-01 00:00:00.000001+15:59:59") == new DateTimeOffset(2023, 12, 31, 8, 0, 1, TimeSpan.Zero));
+            Check(Read("2024-01-01 12:34:56.123456-000042") ==
+                new DateTimeOffset(2024, 1, 1, 13, 16, 56, TimeSpan.Zero).AddMilliseconds(123));
+            Check(Read("2024-02-29T00:00:00+00:00:01") == new DateTimeOffset(2024, 2, 28, 23, 59, 59, TimeSpan.Zero));
+            Check(Read("2024-02-29T00:00:00.12-00:00:01") ==
+                new DateTimeOffset(2024, 2, 29, 0, 0, 1, TimeSpan.Zero).AddMilliseconds(120));
+            Check(Read("2024-01-01 12:34:56.123456+155959") is null);
+            Check(Read("0001-01-01 00:00:01.000001+16:00") is null);
+            foreach (var word in new[] { "0001-01-01 00:00:01.000001+00:01:00", "9999-12-31 23:59:58.000001-00:01:00" })
+            {
+                try { _ = Read(word); }
+                catch (SqliteException exception) when (exception.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { continue; }
+                throw new InvalidOperationException("The UTC carrier accepted an instant outside years 1 through 9999.");
+            }
+        }
+
+        var always = SqlRenderer.Render(Sql.Select(scalar).Where(Sql.True()), profile);
+        Check(always.Bind(ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"calendar.day":"2024-02-29"}"""))).Single(session) == leap);
+        var wrapped = Sql.JsonQuery(document, Sql.Literal("$.v[*]")).Returning(SqlTypes.NullableDate)
+            .WithConditionalWrapper().NullOnError();
+        var multiple = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"v":["now","2024-02-29"]}"""));
+        try
+        {
+            SqlRenderer.Render(Sql.Select(wrapped), profile).Bind(multiple);
+            throw new InvalidOperationException("A wrapped multi-item conversion used the unwrapped cardinality rule.");
+        }
+        catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { }
+
+        var absolute = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"calendar.day":"2024-02-29"}"""));
+        var relative = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"calendar.day":"now"}"""));
+        foreach (var result in new[] { scalar, serialized })
+        {
+            var retained = SqlRenderer.Render(Sql.Select(result).LimitLiteral(1).Offset(Sql.Literal(0L)), profile);
+            Check(retained.Bind(absolute).Single(session) == leap);
+            try
+            {
+                retained.Bind(relative);
+                throw new InvalidOperationException("The retained projection lost its transaction clock check.");
+            }
+            catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start") { }
+        }
+        var selected = Sql.Select(scalar);
+        var catalog = selected.From(Table.Define(Sql.Name("sqlite_schema")));
+        foreach (var skipped in new[] { selected.Where(Sql.False()), selected.LimitLiteral(0), catalog.Where(Sql.False()), catalog.LimitLiteral(0) })
+        {
+            var template = SqlRenderer.Render(skipped, profile);
+            Check(template.Parameters.Any(parameter => parameter.Slot == input.Id));
+            Check(template.Bind(relative).ToList(session).Count == 0);
+        }
+        foreach (var uncertain in new[] { selected.LimitLiteral(1).Offset(Sql.Literal(1L)), selected.Limit(1) })
+        {
+            try { SqlRenderer.Render(uncertain, profile); }
+            catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
+            throw new InvalidOperationException("A potentially skipped projection installed an unconditional document constraint.");
+        }
+    }
+}

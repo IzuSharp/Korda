@@ -55,7 +55,9 @@ internal static class MySqlLiteralWriter
     private static readonly DateTime InstantMinimum = DateTime.UnixEpoch.AddSeconds(1);
     private static readonly DateTime InstantMaximum = DateTime.UnixEpoch.AddSeconds(int.MaxValue).AddMicroseconds(499999);
 
-    private static KordaOrmException OutsideRange(ISqlWriter writer, string id) =>
-        new("KORM-DIALECT-001", "mysql.literal." + id, "The literal is outside the exact MySQL storage range.")
-            { Profile = writer.Profile };
+    private static KordaOrmException OutsideRange(ISqlWriter writer, string id)
+    {
+        string feature = "mysql.literal." + id;
+        return MySqlLowering.Unsupported(writer.Profile, feature, feature, "Literal.Value");
+    }
 }

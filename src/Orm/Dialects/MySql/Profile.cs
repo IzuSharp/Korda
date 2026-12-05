@@ -25,9 +25,9 @@ public static class MySqlProfile
     {
         if (lowerCaseTableNames is < 0 or > 2)
             throw new KordaOrmException("KORM-DIALECT-003", "lower_case_table_names",
-                "MySQL lower_case_table_names must be 0, 1 or 2.");
+                "Profile setting 'lower_case_table_names' must be '0, 1 or 2'.");
         return new(DatabaseFamily.MySql, new(8, 4, 0), new(8, 5, 0), PlaceholderStyle.Named,
             Settings.Add("lower_case_table_names", lowerCaseTableNames.ToString(CultureInfo.InvariantCulture)))
-            { Rules = MySqlRules.Instance };
+            { Rules = MySqlWriter.Instance };
     }
 }

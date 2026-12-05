@@ -1,4 +1,5 @@
 #nullable enable
+using System.Numerics;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
@@ -6,6 +7,43 @@ internal static class SqliteRequiredJsonConsumer
 {
     internal static void Verify(System.Data.Common.DbConnection connection, OrmSession session)
     {
+        VerifyStoredInteger(session);
+        VerifyStoredInputOrder(connection, session);
+        foreach (var read in new Func<OrmSession, JsonText?, BigInteger?, BigInteger?>[] {
+            SqliteRequiredJsonQueries.StoredPositiveInteger, OrdinarySqliteRequiredJsonQueries.StoredPositiveInteger })
+        {
+            if (read(session, Sql.Json("""{"n":[0,9007199254740993]}"""), -17) != 9007199254740993L ||
+                read(session, Sql.Json("""{"n":[1,2]}"""), -17) != -17 || read(session, Sql.Json("""{"n":[0,-4]}"""), -17) is not null)
+                throw new InvalidDataException("Filtering stored JSON numbers changed an exact integer or its cardinality.");
+            ExpectIntegerOverflow(() => read(session, Sql.Json("""{"n":[0,9223372036854775808]}"""), -17));
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, BigInteger?, BigInteger?>[] {
+            SqliteRequiredJsonQueries.StoredMemberInteger, OrdinarySqliteRequiredJsonQueries.StoredMemberInteger })
+        {
+            if (read(session, Sql.Json("""{"n":{"k":-9223372036854775808.0}}"""), -17) != long.MinValue ||
+                read(session, Sql.Json("""{"n":{"x":1,"y":2}}"""), -17) != -17 || read(session, Sql.Json("""{"n":{}}"""), -17) is not null ||
+                read(session, Sql.Json("{}"), -17) != -17)
+                throw new InvalidDataException("An object wildcard lost the selected exact integer or its wrapper policy.");
+            ExpectIntegerOverflow(() => read(session, Sql.Json("""{"n":{"k":1.5}}"""), -17));
+        }
+        var bigWord = Sql.Json("""{"n":"0x7fffffffffffffff"}""");
+        var bigNumber = Sql.Json("""{"n":9007199254740993}""");
+        foreach (var read in new Func<OrmSession, Func<JsonText?>, Func<JsonText?>, string, BigInteger?>[] {
+            SqliteRequiredJsonQueries.StoredChoiceInteger, OrdinarySqliteRequiredJsonQueries.StoredChoiceInteger })
+        {
+            var trace = new List<string>();
+            JsonText? Capture(string role, JsonText? document) { trace.Add(role); return document; }
+            if (read(session, () => Capture("first", bigWord), () => Capture("second", bigNumber), "$.n") != long.MaxValue ||
+                !trace.SequenceEqual(["second", "first"]) || read(session, () => null, () => null, "$.n") is not null)
+                throw new InvalidDataException("A stored integer choice changed captures, SQL NULL or the integer limit.");
+            ExpectIntegerOverflow(() => read(session, () => Sql.Json("""{"n":9223372036854775808}"""), () => null, "$.n"));
+        }
+        foreach (var read in new Func<OrmSession, int, JsonText?, JsonText?, BigInteger?>[] {
+            SqliteRequiredJsonQueries.StoredCaseInteger, OrdinarySqliteRequiredJsonQueries.StoredCaseInteger })
+        {
+            if (read(session, 1, bigWord, bigNumber) is not null || read(session, 0, bigWord, bigNumber) != 9007199254740993L)
+                throw new InvalidDataException("A chosen QUERY item lost its serialized quotes or exact integer digits.");
+        }
         var epoch = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero);
         foreach (var read in new Func<OrmSession, DateTimeOffset, DateTimeOffset>[] { SqliteRequiredJsonQueries.UtcValue, OrdinarySqliteRequiredJsonQueries.UtcValue })
         {
@@ -76,6 +114,49 @@ internal static class SqliteRequiredJsonConsumer
             }
             if (read(session, 1, () => null, () => 7) is not null)
                 throw new InvalidDataException("A selected JSON null became an integer.");
+        }
+        foreach (var read in new Func<OrmSession, int, Func<long?>, Func<long?>, System.Numerics.BigInteger?>[] {
+            SqliteRequiredJsonQueries.IntegerScalarChoice, OrdinarySqliteRequiredJsonQueries.IntegerScalarChoice })
+        {
+            var order = new List<string>();
+            long? Capture(string name, long? value) { order.Add(name); return value; }
+            if (read(session, 1, () => Capture("min", long.MinValue), () => Capture("odd", 9007199254740993L)) != long.MinValue ||
+                !order.SequenceEqual(["min", "odd"]) || read(session, 0, () => null, () => 9007199254740993L) != 9007199254740993L ||
+                read(session, 1, () => null, () => 17) != 19)
+                throw new InvalidDataException("Integer scalar selection changed capture order, COALESCE, or exact digits.");
+        }
+        foreach (var read in new Func<OrmSession, string, long?, long?, System.Numerics.BigInteger?>[] {
+            SqliteRequiredJsonQueries.IntegerBoundValue, OrdinarySqliteRequiredJsonQueries.IntegerBoundValue })
+        {
+            if (read(session, "$[0]", long.MinValue, null) != long.MinValue ||
+                read(session, "$[1]", null, long.MaxValue) != long.MaxValue ||
+                read(session, "$[0]", null, 19) is not null || read(session, "$[2]", 1, 2) is not null)
+                throw new InvalidDataException("The bound integer selector lost its value or NULL outcome.");
+            try { read(session, "$", 1, 2); throw new InvalidDataException("The container was read as an integer."); }
+            catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1) { }
+        }
+        using (var route = connection.CreateCommand())
+        {
+            route.CommandText = "CREATE TEMP TABLE integer_routes(p TEXT); INSERT INTO integer_routes VALUES('$[1]')";
+            route.ExecuteNonQuery();
+            foreach (var read in new Func<OrmSession, long?, long?, System.Numerics.BigInteger?>[] {
+                SqliteRequiredJsonQueries.IntegerRowQuery, OrdinarySqliteRequiredJsonQueries.IntegerRowQuery })
+            {
+                if (read(session, long.MinValue, 9007199254740993L) != 9007199254740993L)
+                    throw new InvalidDataException("The row-selected JSON_QUERY integer lost precision.");
+                try { read(session, long.MinValue, null); throw new InvalidDataException("A serialized JSON null was read as an integer."); }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1) { }
+            }
+            route.CommandText = "DROP TABLE integer_routes";
+            route.ExecuteNonQuery();
+        }
+        foreach (var read in new Func<OrmSession, long?, long?, System.Numerics.BigInteger?>[] {
+            SqliteRequiredJsonQueries.IntegerFilteredRange, OrdinarySqliteRequiredJsonQueries.IntegerFilteredRange })
+        {
+            if (read(session, -1, 9007199254740993L) != 9007199254740993L || read(session, null, -7) is not null)
+                throw new InvalidDataException("A filtered range changed the selected integer or the empty outcome.");
+            try { read(session, 1, 2); throw new InvalidDataException("A two-item JSON numeric result was accepted."); }
+            catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1) { }
         }
         foreach (var read in new Func<OrmSession, JsonText?, string?>[] { SqliteRequiredJsonQueries.SerializedText, OrdinarySqliteRequiredJsonQueries.SerializedText })
             if (read(session, Sql.Json("""{"n":["🚀"]}""")) != "\"🚀\"" || read(session, Sql.Json("""{"n":[1,2]}""")) != "[1, 2]" ||
@@ -231,6 +312,88 @@ internal static class SqliteRequiredJsonConsumer
             Missing(() => read(session, null));
             Missing(() => read(session, empty));
         }
+    }
+
+    private static void VerifyStoredInputOrder(System.Data.Common.DbConnection connection, OrmSession session)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMP TABLE stored_documents(d TEXT); INSERT INTO stored_documents VALUES (NULL)";
+        command.ExecuteNonQuery();
+        command.CommandText = "UPDATE stored_documents SET d=@document";
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = "@document";
+        command.Parameters.Add(parameter);
+        foreach (var (document, expectedError) in new (string Text, string? Error)[] {
+            ("""{"n":7,"x":"\uD800\uDC00"}""", null), ("""{"n":7,"x":"\\ud800"}""", null),
+            ("""{"n":7,"x":"\ud800","v":1e131072}""", "malformed JSON"),
+            ("""{"n":7,"v":1e131072,"x":"\ud800"}""", "integer overflow"),
+            ("""{"n":7,"v":1e131072,"x":"\u0000"}""", "integer overflow"),
+            ("""{"n":7,"\udc00":1}""", "malformed JSON") })
+        {
+            parameter.Value = document;
+            command.ExecuteNonQuery();
+            foreach (var read in new Func<OrmSession, BigInteger?>[] {
+                SqliteRequiredJsonQueries.StoredColumnValue, OrdinarySqliteRequiredJsonQueries.StoredColumnValue,
+                SqliteRequiredJsonQueries.StoredColumnQuery, OrdinarySqliteRequiredJsonQueries.StoredColumnQuery })
+            {
+                try
+                {
+                    if (read(session) == 7 && expectedError is null) continue;
+                }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (expectedError is not null &&
+                    error.SqliteErrorCode == 1 && error.Message.Contains(expectedError, StringComparison.Ordinal)) { continue; }
+                throw new InvalidDataException("Stored JSON input conversion lost its first failing value.");
+            }
+        }
+        command.CommandText = "DROP TABLE stored_documents";
+        command.ExecuteNonQuery();
+    }
+
+    private static void VerifyStoredInteger(OrmSession session)
+    {
+        Func<OrmSession, JsonText?, string, BigInteger?, BigInteger?, BigInteger?>[] reads = [
+            SqliteRequiredJsonQueries.StoredIntegerValue, OrdinarySqliteRequiredJsonQueries.StoredIntegerValue,
+            SqliteRequiredJsonQueries.StoredIntegerQuery, OrdinarySqliteRequiredJsonQueries.StoredIntegerQuery];
+        for (int index = 0; index < reads.Length; index++)
+        {
+            bool value = index < 2;
+            var read = reads[index];
+            BigInteger? At(string item) => read(session, Sql.Json("{\"n\":" + item + "}"), "$.n", 31, -17);
+            if (At("-9223372036854775808.00") != long.MinValue || At("9223372036854775807") != long.MaxValue ||
+                At("9007199254740993") != 9007199254740993L || At("1.230e2") != 123 ||
+                At("\"0xff\"") != (value ? 255 : -17) || At("null") != (value ? (int?)null : -17) ||
+                At("\"bad\"") != -17 || At("false") != -17 ||
+                read(session, Sql.Json("{}"), "$.missing", 31, -17) != 31 || read(session, null, "$.n", 31, -17) is not null)
+                throw new InvalidDataException("The stored JSON integer lost its NUMERIC result or selected a different outcome.");
+            foreach (var item in new[] { "1.5", "9223372036854775808", "-9223372036854775809", "1e-100", value ? "\"NaN\"" : "1e65" })
+            {
+                ExpectIntegerOverflow(() => At(item));
+            }
+            foreach (var invalid in new[] { """{"n":7,"hidden":1e131072}""", """{"n":7,"hidden":0e-16384}""" })
+                ExpectIntegerOverflow(() => read(session, Sql.Json(invalid), "$.n", 31, -17));
+            foreach (var invalid in new[] { """{"n":7,"hidden":"a\u0000b"}""", """{"n":7,"a\u0000b":1}""" })
+            {
+                try { read(session, Sql.Json(invalid), "$.n", 31, -17); }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1 &&
+                    error.Message.Contains("malformed JSON", StringComparison.Ordinal)) { continue; }
+                throw new InvalidDataException("An unselected nonrepresentable JSON string bypassed input conversion.");
+            }
+            foreach (var valid in new[] { """{"n":7,"hidden":"\\u0000"}""", """{"n":1,"n":7,"hidden":1e131071}""" })
+                if (read(session, Sql.Json(valid), "$.n", 31, -17) != 7)
+                    throw new InvalidDataException("A valid escape, duplicate or numeric boundary changed the selected item.");
+            try { read(session, Sql.Json("[2,3]"), "$[last]", 31, -17); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path.path")
+            { continue; }
+            throw new InvalidDataException("The captured SQLite raw integer path accepted an unsupported relative index.");
+        }
+    }
+
+    private static void ExpectIntegerOverflow(Action read)
+    {
+        try { read(); }
+        catch (Microsoft.Data.Sqlite.SqliteException e) when (e.SqliteErrorCode == 1 && e.Message.Contains("integer overflow", StringComparison.Ordinal))
+        { return; }
+        throw new InvalidDataException("An unrepresentable SQL NUMERIC did not fail checked INTEGER conversion.");
     }
 
     private static void Missing(Action read)

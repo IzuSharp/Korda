@@ -8,6 +8,7 @@ internal static class JsonTemporalPrecisionTests
         await ConstructedTemporalQuery(session);
         var path = Sql.Literal("$.n", SqlTypes.Text);
         await CapturedSelector(session);
+        await ConstructedDateWithCapturedSelector(session);
         long quantum = TimeSpan.TicksPerSecond;
         for (int precision = 0; precision < 6; precision++, quantum /= 10)
         {
@@ -60,6 +61,34 @@ internal static class JsonTemporalPrecisionTests
                 .DefaultOnEmpty(Sql.Value((DateOnly?)missing)).DefaultOnError(Sql.Value((DateOnly?)invalid));
             if (await Sql.Select(field).SingleAsync(session) != expected)
                 throw new Exception("Incorrect temporal outcome for captured JSON selector " + path);
+        }
+    }
+
+    private static async Task ConstructedDateWithCapturedSelector(OrmSession session)
+    {
+        var date = SqlTypes.NullableDate;
+        DateOnly? first = new DateOnly(2000, 1, 1), second = new DateOnly(2024, 2, 29);
+        DateOnly? empty = new DateOnly(1980, 1, 1), error = new DateOnly(1990, 1, 1);
+        var input = Sql.Select(Sql.Value(first, date).As("day"))
+            .UnionAll(Sql.Select(Sql.Value(second, date))).UnionAll(Sql.Select(Sql.Value((DateOnly?)null, date)))
+            .AsTable("j");
+        var day = input.Column("day", date);
+        var array = Sql.JsonArray(day);
+        var obj = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("a.b"), day));
+        foreach (var (operation, expected) in new[]
+        {
+            (Sql.JsonValue(obj.NullOnNull(), Sql.Value("$[0].\"a.b\"")), new[] { null, first, second }),
+            (Sql.JsonValue(obj.AbsentOnNull(), Sql.Value("$.\"a.b\"")), new[] { empty, first, second }),
+            (Sql.JsonQuery(array.NullOnNull(), Sql.Value("$")), new[] { error, first, second }),
+            (Sql.JsonQuery(array.AbsentOnNull(), Sql.Value("$[*]")), new[] { empty, first, second }),
+            (Sql.JsonValue(array.NullOnNull(), Sql.Value("$[0,0]")), new[] { error, error, error }),
+            (Sql.JsonQuery(array.AbsentOnNull(), Sql.Value("strict $[2]")), new[] { error, error, error })
+        })
+        {
+            var result = operation.Returning(date).DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var rows = await Sql.Select(result).From(input).OrderBy(day.Asc().NullsFirst()).ToListAsync(session);
+            if (!rows.SequenceEqual(expected))
+                throw new InvalidDataException("A captured selector lost the row's DATE, JSON null, or strict path outcome.");
         }
     }
 

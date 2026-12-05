@@ -275,7 +275,6 @@ internal static class SqliteJsonPathCases
             "fixture.tick", RoutineVolatility.Volatile, SqlTypes.Text.Descriptor), pathColumn);
         Reject(Sql.JsonValue(input, aggregatePath).Returning(type), "path");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "floating-domain");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimalInteger), "integer-domain");
         Reject(Sql.JsonQuery(input, Sql.Literal("$.n.floor()")).Returning(SqlTypes.DecimalInteger), "integer-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
         Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))

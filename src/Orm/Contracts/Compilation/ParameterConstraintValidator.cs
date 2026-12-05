@@ -7,6 +7,20 @@ internal static class ParameterConstraintValidator
 {
     internal static void ValidateMetadata(ParameterOccurrence occurrence)
     {
+        if (occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.MySqlJsonTemporalMember)
+        {
+            if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || !member.HasSingleSelector ||
+                member.UnwrappedQuery && !member.IsQuery ||
+                member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath,
+                    allowNullCharacter: occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember,
+                    allowArrayWildcard: member.UnwrappedQuery || occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember ||
+                        !member.IsQuery && result.Id.Value != "timestamptz") ||
+                !SqliteJsonFrozenTemporal.Supports(result) || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
+                occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
+                throw Diagnostics.Conflict();
+            return;
+        }
+        if (occurrence.JsonTemporalMember is not null) throw Diagnostics.Conflict();
         if (occurrence.Constraint == ParameterValueConstraint.None)
             return;
         bool valid = occurrence.Constraint switch
@@ -15,7 +29,7 @@ internal static class ParameterConstraintValidator
                 occurrence.Type.ClrIdentity == Int64Identity,
             ParameterValueConstraint.NonNegativeInt32 or ParameterValueConstraint.PercentageInt32 => occurrence.Type.Id.Value == "int32" &&
                 occurrence.Type.ClrIdentity == Int32Identity,
-            ParameterValueConstraint.SqliteJsonMemberIndexPath or ParameterValueConstraint.MySqlJsonMemberIndexPath => occurrence.Type.Id.Value == "text" &&
+            ParameterValueConstraint.SqliteJsonMemberIndexPath or ParameterValueConstraint.SqliteJsonTemporalPath or ParameterValueConstraint.MySqlJsonMemberIndexPath => occurrence.Type.Id.Value == "text" &&
                 occurrence.Type.ClrIdentity == StringIdentity,
             _ => false
         };
@@ -30,26 +44,40 @@ internal static class ParameterConstraintValidator
     private static readonly ClrTypeIdentity Int32Identity =
         ClrTypeIdentity.FromRuntime(typeof(int));
 
+    private static readonly ClrTypeIdentity JsonIdentity = ClrTypeIdentity.FromRuntime(typeof(JsonText));
+    private static readonly ClrTypeIdentity NullableJsonIdentity = ClrTypeIdentity.FromRuntime(typeof(JsonText?));
+
     private static readonly ClrTypeIdentity StringIdentity =
         ClrTypeIdentity.FromRuntime(typeof(string));
 
     internal static void Validate<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
     {
-        if (occurrence.Constraint == ParameterValueConstraint.None)
+        if (occurrence.Constraint == ParameterValueConstraint.None && occurrence.JsonTemporalMember is null)
             return;
         ValidateMetadata(occurrence);
         if (type.Descriptor != occurrence.Type)
             throw Diagnostics.Conflict();
+        if (occurrence.JsonTemporalMember is { } member)
+        {
+            if (member.PathSlot.HasValue && member.ResolvedPath is null) throw Diagnostics.Conflict();
+            if (value is JsonText json)
+                SqliteJsonFrozenTemporal.Validate(json, member, occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember);
+            else if (value is not null) throw Diagnostics.Conflict();
+            return;
+        }
         if (occurrence.Constraint == ParameterValueConstraint.PercentageInt32 && typeof(T) == typeof(int))
         {
             if (Unsafe.As<T, int>(ref value) is < 0 or > 100)
                 throw new KordaOrmException("KORM-BIND-005", "Bind", "The percentage must be between zero and one hundred.");
             return;
         }
-        if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonMemberIndexPath && value is string path)
+        if (occurrence.Constraint is ParameterValueConstraint.SqliteJsonMemberIndexPath or ParameterValueConstraint.SqliteJsonTemporalPath &&
+            value is string path)
         {
-            if (!SqliteMemberIndexPath.Accepts(path))
+            bool wildcard = occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalPath;
+            if (!SqliteMemberIndexPath.Accepts(path, allowArrayWildcard: wildcard))
                 throw new KordaOrmException("KORM-DIALECT-001", "document.sqlite.json-path.path",
+                    wildcard ? "The bound SQLite temporal path requires members, nonnegative indices or array wildcards." :
                     "The bound SQLite SQL/JSON path requires a root, named members and nonnegative array indices.");
             return;
         }

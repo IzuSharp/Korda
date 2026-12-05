@@ -26,12 +26,12 @@ internal static class PostgreSqlTypeNames
             return FormattableString.Invariant($"numeric({facets.Precision},{facets.Scale ?? 0})");
         if (id == "text" && facets is { Precision: null, Scale: null, Length: > 0 and <= 10485760 })
             return FormattableString.Invariant($"varchar({facets.Length})");
-        if (id is "timestamp" or "timestamptz" or "time")
+        if (id is "timestamp" or "timestamptz" or "time" or "timetz")
         {
             if (facets.Length.HasValue || facets.Scale.HasValue || facets.Precision > 6) throw Invalid();
-            return (id == "time" ? "time" : "timestamp") +
+            return (id is "time" or "timetz" ? "time" : "timestamp") +
                 (facets.Precision is int p ? FormattableString.Invariant($"({p})") : "") +
-                (id == "timestamptz" ? " with time zone" : "");
+                (id is "timestamptz" or "timetz" ? " with time zone" : "");
         }
         if (facets != new TypeFacets()) throw Invalid();
         return id switch
