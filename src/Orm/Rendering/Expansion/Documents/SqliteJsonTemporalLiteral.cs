@@ -71,8 +71,9 @@ internal static class SqliteJsonTemporalLiteral
 
         if (kind != "time" && text.Length >= 8 && text[2] == '/' && text[5] == '/' &&
             Digits(text[..2], out int first) && Digits(text.Slice(3, 2), out int second) &&
-            first is >= 1 and <= 12 && second is >= 1 and <= 12 && first != second &&
-            Digits(text.Slice(6, 2), out _) && (text.Length == 8 || text[8] == ' ' && LocalClock(text[9..], false).HasValue))
+            first is >= 1 and <= 12 && second is >= 1 and <= 12 &&
+            Digits(text.Slice(6, 2), out int last) && (first != second || last is >= 1 and <= 12 && last != first) &&
+            (text.Length == 8 || text[8] == ' ' && LocalClock(text[9..], false).HasValue))
             return "temporal-date-order";
 
         // A valid local ISO date or date/time needs the session zone only when interpreted as an instant.
@@ -86,6 +87,15 @@ internal static class SqliteJsonTemporalLiteral
         if (item.ValueKind != JsonValueKind.String) return null;
         string text = item.GetString()!;
         var input = text.AsSpan();
+        // Month/day/year, day/month/year and year/month/day all yield the
+        // same Gregorian date only when all three short fields agree here.
+        if ((input.Length == 8 || input.Length > 8 && input[8] == ' ') && input[2] == '/' && input[5] == '/' &&
+            Digits(input[..2], out int field) && field is >= 1 and <= 12 &&
+            input[..2].SequenceEqual(input.Slice(3, 2)) && input[..2].SequenceEqual(input.Slice(6, 2)))
+        {
+            text = $"20{text[..2]}-{text[..2]}-{text[..2]}{text[8..]}";
+            input = text.AsSpan();
+        }
         if (input.Equals("epoch", StringComparison.OrdinalIgnoreCase))
             return kind switch { "date" => "1970-01-01", "timestamp" => "1970-01-01T00:00:00.000000",
                 "timestamptz" => "1970-01-01T00:00:00.000000Z", _ => null };

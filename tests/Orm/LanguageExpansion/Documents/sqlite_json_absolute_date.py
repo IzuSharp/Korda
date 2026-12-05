@@ -54,6 +54,7 @@ def verify(directory, run):
 
 
 def verify_explicit_offsets(directory, run):
+    verify_short_date_order(directory, run)
     verify_literal_choices(directory, run)
     verify_instant_bounds(directory, run)
     values = ["2000-01-01T00:59:59.999500+01:00", "2024-03-01T01:00:00.000499+01:00",
@@ -236,6 +237,29 @@ def verify_instant_bounds(directory, run):
                     assert value == "outside" and "integer overflow" in str(exc), (case, exc, value)
                 else:
                     assert value != "outside" and row == ((value,) if statement.startswith("SELECT v") else (1,)), (case, row, value)
+
+def verify_short_date_order(directory, run):
+    dates = [f"{n:02}/{n:02}/{n:02}" for n in range(1, 13)]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER)")
+        db.execute("INSERT INTO paths VALUES(1)")
+        for receiver in ("value", "query"):
+            for kind, pg_type, fmt in (("date", "date", "YYYY-MM-DD"), ("time", "time(3)", "HH24:MI:SS.US"),
+                                       ("timestamp", "timestamp(3)", 'YYYY-MM-DD"T"HH24:MI:SS.US')):
+                value = json.dumps(dates if kind == "date" else [d + " 04:05:06.1236" for d in dates])
+                paths = [f"$[{i}]" for i in range(12)] + ["$.missing", "strict $.missing"]
+                expression = f"JSON_{receiver}('{value}'::json,p::jsonpath RETURNING {pg_type} NULL ON ERROR)"
+                # PostgreSQL formats a standalone time through a same-day timestamp.
+                if kind == "time":
+                    expression = f"(date '2000-01-01' + {expression})"
+                selected = ",".join(f"('{p}',{i})" for i, p in enumerate(paths))
+                query = f"SELECT coalesce(to_char({expression},'{fmt}'),'null') FROM (VALUES {selected}) paths(p,i) ORDER BY i"
+                case = (directory / f"sqlite-literal-short-order-{receiver}-{kind}.sql").read_text()
+                actual = [db.execute(case, (p,)).fetchone()[0] or "null" for p in paths]
+                for order in ("MDY", "DMY", "YMD"):
+                    reference = run(f"SET DateStyle='ISO,{order}';" + query).splitlines()
+                    assert actual == reference, (receiver, kind, order, actual, reference)
+
 
 def verify_literal_choices(directory, run):
     west = """'["2000-01-01 00:00:00-0230"]'::json"""

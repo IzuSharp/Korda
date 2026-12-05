@@ -4,6 +4,14 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static DateOnly? ShortDateValue(OrmSession session, Func<string> path) => Sql.Select(
+        Sql.JsonValue(Sql.Literal(Sql.Json("""["01/01/01","12/12/12"]""")), Sql.Value(path()))
+            .Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? ShortDateQuery(OrmSession session, Func<string> path) => Sql.Select(
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""[["12/12/12 04:05:06.1236"]]""")), Sql.Value(path()))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
+
     internal static DateOnly? CalendarDateValue(OrmSession s, Func<string> path) => Sql.Select(
         Sql.JsonValue(Sql.Literal(Sql.Json("""["0001-01-01T00:00:00+14:00","2024-02-29T23:30:45.125-08:00",null]""")), Sql.Value(path()))
             .Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(s);
