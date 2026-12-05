@@ -92,9 +92,13 @@ internal static class MySqlDocumentPathWriter
                 "MariaDB JSON_TABLE issues conversion warnings with a substituted number instead of applying the declared ON ERROR policy.");
         if (!pathResult && (query || number is null && temporal is null))
             throw Guard("returning", "The path requires a registered SQL/JSON result type.");
-        if (number is { } numericTarget && MySqlJsonSelection.NumericValue(node, writer) is { } captured)
+        if ((number.HasValue || temporal is not null) &&
+            MySqlJsonSelection.CapturedValue(node, writer, number.HasValue ? "number" : "temporal") is { } captured)
         {
-            MariaJsonNumberWriter.Write(node, node.Arguments[0], "$", numericTarget, writer, captured);
+            if (number is { } numericTarget)
+                MariaJsonNumberWriter.Write(node, node.Arguments[0], "$", numericTarget, writer, captured);
+            else
+                MariaJsonTemporalWriter.Write(node, node.Arguments[0], "$", temporal!, writer, captured);
             return;
         }
         if (node.Arguments is [LiteralNode or ParameterNode, ParameterNode boundPath] &&

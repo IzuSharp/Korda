@@ -24,8 +24,8 @@ internal static class MySqlJsonValueWriter
                 "date" or "time" or "timestamp" or "timestamptz" => Unsupported("document.mysql.json-value.temporal-domain", "The temporal target requires a supported nullable type and precision with a checked provider domain."),
                 _ => Unsupported("document.mysql.json-value.returning", "JSON_VALUE requires a supported nullable result with its exact facets.")
             }));
-        if (type is not null && JsonNumberTarget.ForReturnType(type) is { } numeric &&
-            MySqlJsonSelection.NumericValue(node, writer) is { } captured)
+        var numeric = type is null ? null : JsonNumberTarget.ForReturnType(type);
+        if (MySqlJsonSelection.CapturedValue(node, writer, numeric is null ? "temporal" : "number") is { } captured)
         {
             MySqlJsonScalarOutcomeWriter.Write(node, node.Arguments[0], "$", result, bounded, writer, captured, numeric);
             return;

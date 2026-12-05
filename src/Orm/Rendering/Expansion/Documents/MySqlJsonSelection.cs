@@ -11,15 +11,15 @@ internal abstract record MySqlJsonSelection
             MySqlBoundJsonPath.Write(document, Selector, wrapped, writer, keepNumberText);
     }
 
-    internal static MySqlJsonSelection? NumericValue(JsonConstructionNode node, ISqlWriter writer)
+    internal static MySqlJsonSelection? CapturedValue(JsonConstructionNode node, ISqlWriter writer, string domain)
     {
         if (node.Arguments is not [ParameterNode or LiteralNode, ParameterNode path] || path.Type != SqlTypes.Text.Descriptor)
             return null;
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-value.checked-path.number",
-                "document.mysql-family.selected-number", ExpansionPhase.Dialect))
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-value.checked-path." + domain,
+                "document.mysql-family.selected-" + domain, ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         return new Captured(path);
     }
