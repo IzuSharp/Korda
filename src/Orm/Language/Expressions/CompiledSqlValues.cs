@@ -7,6 +7,13 @@ namespace Korda.Orm.Compilation;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class CompiledSqlValues
 {
+    /// <summary>Validates and freezes a one-based sequence position at its source call.</summary>
+    public static CapturedParameter<int> CaptureArrayPosition(int index)
+    {
+        SqlSemanticBuilder.RequireArrayPosition(index);
+        return ParameterCapture.Capture(SqlTypes.Int32, index);
+    }
+
     /// <summary>Reads a frozen scalar from a dynamic table record.</summary>
     public static CapturedParameter<T> RecordParameter<T>(SqlTableRecord<DynamicRecord> record, int ordinal, SqlType<T> type) =>
         RecordParameter<DynamicRecord, T>(record, ordinal, type);

@@ -19,6 +19,15 @@ internal static partial class ArrayQueryCases
                 Sql.Literal((int?)3)))))],
             [], "ScalarMembershipAndContainment");
 
+        int position = 1;
+        var table = Table.Define(Sql.Name("adv_array"));
+        VerifyCases(basis, profiles,
+            [Case(() => Sql.Select(Arrays.Element(table.Column("v", Sql.ArrayType(SqlTypes.NullableInt32).Type), position)).From(table)),
+             Case(() => Sql.Select(Arrays.Element(table.Column("v", Sql.ArrayType(SqlTypes.Int32).Type), position, SqlTypes.NullableInt32)).From(table)),
+             Case(() => Sql.Select(Arrays.Element(table.Column("s", Sql.ArrayType(SqlTypes.Text).Type), position)).From(table)),
+             Case(() => Sql.Select(Arrays.Element<string>(table.Column("s", Sql.ArrayType(SqlTypes.Text).Type), position, SqlTypes.Text)).From(table))],
+            [], "OneBasedSequencePosition", ", int position", declarations: "var table = Table.Define(Sql.Name(\"adv_array\"));");
+
         var array = Sql.ArrayType(SqlTypes.Int32);
         var slot = Sql.Param("items", array.Type);
         const string body = "SqlRenderer.Render(Sql.Select(Sql.Cardinality(Integers, Integers.Value(items))), PostgreSqlProfile.Create()).Bind(values(items))";

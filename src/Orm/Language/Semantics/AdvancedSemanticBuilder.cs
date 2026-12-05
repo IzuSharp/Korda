@@ -61,13 +61,30 @@ internal static partial class SqlSemanticBuilder
         return new(array, index, resultType, conversionId);
     }
 
+    internal static void RequireArrayPosition(int index)
+    {
+        if (index <= 0) throw AdvancedSubset("Arrays.Element");
+    }
+
+    internal static Field<T> SequenceElement<T>(IField array, Field<int> index, SqlType<T> result)
+    {
+        var source = QueryProjection.Payload(array);
+        RequireArrayItemType(source.ArrayBaseType, result.Descriptor);
+        return new(result, ArrayElement(source.Node, array.TypeDescriptor, index.Node, index.TypeDescriptor, result.Descriptor),
+            ParameterValues.MergeCaptured(source.Captured, index.Captured));
+    }
+
+    internal static void RequireArrayItemType(SqlTypeDescriptor? declared, SqlTypeDescriptor item)
+    {
+        if (declared is null || declared.Id != item.Id) throw AdvancedSubset("Arrays.ElementType");
+        RequireMatch(declared, item, "Arrays.ElementType", allowNullablePair: true);
+    }
+
     internal static Condition ScalarArrayMembership(IField array, IField value)
     {
         var source = QueryProjection.Payload(array);
         var item = QueryProjection.Payload(value);
-        if (source.ArrayBaseType is not { } declared || declared.Id != value.TypeDescriptor.Id)
-            throw AdvancedSubset("Arrays.ElementType");
-        RequireMatch(declared, value.TypeDescriptor, "Arrays.ElementType", allowNullablePair: true);
+        RequireArrayItemType(source.ArrayBaseType, value.TypeDescriptor);
         return new(ArrayContains(source.Node, array.TypeDescriptor, item.Node, value.TypeDescriptor),
             ParameterValues.MergeCaptured(source.Captured, item.Captured));
     }
