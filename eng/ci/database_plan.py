@@ -1,5 +1,6 @@
 """Choose registered actions and their shared prerequisites before a runner installs tools."""
 
+from language import language
 from runner import Command, ordered
 from modules.orm_language import MODULE as LANGUAGE_TESTS
 from modules.database import PROVIDERS, py, recipes as database_recipes
@@ -76,6 +77,10 @@ def plan_actions(
         if module in PROVIDERS and not full and roles == {"tests"}:
             if not any(p.endswith("/verify.py") for p in paths):
                 actions.discard(module + ".api")
+        if module == "native-checks" and paths and not full and not any(
+            language(p) in {"c", "cpp", "c-header"} for p in paths
+        ):
+            actions.discard("database.native-test-format")
         if module == LANGUAGE_TESTS and language_actions is not None:
             actions.intersection_update(language_actions)
         desired.update(actions)

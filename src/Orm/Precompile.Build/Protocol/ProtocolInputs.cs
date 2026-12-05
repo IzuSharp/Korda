@@ -11,6 +11,7 @@ internal static class ProtocolInputs
                 implementation.HostImplementation.Sha256 != implementation.ApplicationImplementation.Sha256)
                 throw new ProtocolException("ORMPC001", "Incompatible pure implementation cohort.");
 
+        VerifySourceProvenance(request.Sources);
         var seen = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var file in Files(request))
         {
@@ -37,6 +38,20 @@ internal static class ProtocolInputs
             throw Stale();
         if (!profiles.Exists && profiles.ExplicitlyConfigured)
             throw new ProtocolException("ORMPC006", "The configured profiles file is missing.");
+    }
+
+    internal static void VerifySourceProvenance(IEnumerable<SourceInput> sources)
+    {
+        var logical = new Dictionary<string, string>(StringComparer.Ordinal);
+        var physical = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var source in sources)
+        {
+            var file = source.File;
+            if (logical.TryGetValue(file.LogicalPath, out var previous) && previous == file.FullPath)
+                throw Stale();
+            if (!logical.TryAdd(file.LogicalPath, file.FullPath) || !physical.Add(file.FullPath))
+                throw new ProtocolException("ORMPC023", $"Conflicting source-map identity for '{file.LogicalPath}'.");
+        }
     }
 
     private static ProtocolException Stale() => new("ORMPC018", "A compiler input is missing, changed or incorrectly identified.");

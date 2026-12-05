@@ -58,7 +58,7 @@ internal sealed partial class StructuralSqlOperand
     internal static bool IsRetainedRelation(ILocalReferenceOperation local, KnownMethodMatcher matcher) =>
         local.Type is INamedTypeSymbol { Name: nameof(DerivedTable<object>), Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts" } &&
         NameInspectionLiteral.UnchangedLocalInitializer(local) is IInvocationOperation factory &&
-        (matcher.Match(factory.TargetMethod).Binding?.OperationId == "relation.values" ||
+        (matcher.Match(factory.TargetMethod).Binding?.OperationId is "relation.values" or "relation.derived" ||
          (!factory.TargetMethod.IsGenericMethod && matcher.Match(factory.TargetMethod).Binding?.OperationId == "join.divide-by"));
 
     internal static ILocalReferenceOperation? RetainedColumnOwner(IInvocationOperation column, KnownMethodMatcher matcher) =>
@@ -99,14 +99,22 @@ internal sealed partial class StructuralSqlOperand
         using var identities = new RelationId.AllocationScope(-((1L + owner.Local.DeclaringSyntaxReferences[0].Span.Start) << 32));
         if (FrozenValuesOwner is { } retained && !SymbolEqualityComparer.Default.Equals(owner.Local, retained.Local))
             throw UnprovedInput(owner);
-        readingFrozenValues = FrozenValuesOwner is not null;
+        string? operation = matcher.Match(factory.TargetMethod).Binding?.OperationId;
+        // The frozen-row projection knows the capture layout of VALUES constructors.
+        // An arbitrary SELECT body needs its own proof before retaining captured inputs.
+        readingFrozenValues = FrozenValuesOwner is not null && operation != "relation.derived";
         DerivedTable<DynamicRecord> table;
-        if (matcher.Match(factory.TargetMethod).Binding?.OperationId == "join.divide-by")
+        if (operation is "join.divide-by" or "relation.derived")
         {
-            // The original initializer already read its tables and allocated the quotient.
+            // The original initializer already read its inputs and allocated the derived relation.
             // Only accesses within the current terminal should be replayed there.
             int earlierReads = TableReads.Count;
-            table = Read(factory, factory.Type!) as DerivedTable<DynamicRecord> ?? throw UnprovedInput(factory);
+            table = Read(factory, factory.Type!) switch
+            {
+                DerivedTable<DynamicRecord> record => record,
+                DerivedTable<object> projected => new(projected.Node, projected.Shape, projected.Captured),
+                _ => throw UnprovedInput(factory)
+            };
             TableReads.RemoveRange(earlierReads, TableReads.Count - earlierReads);
         }
         else table = ReadValuesRows(factory);

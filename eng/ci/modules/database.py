@@ -267,6 +267,11 @@ def recipes():
         resources=("native",),
     )
     add(
+        "database.native-test-format",
+        py("eng/check_native.py", "format", "--native-test-plan", "{plan}"),
+        resources=("native",),
+    )
+    add(
         "database.native-tests",
         ("ctest", "--test-dir", FULL_NATIVE, "--output-on-failure", "--no-tests=error"),
         needs=("database.native",),
