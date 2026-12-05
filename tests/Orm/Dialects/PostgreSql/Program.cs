@@ -58,6 +58,7 @@ internal static partial class Program
             (Pg with { Placeholders = PlaceholderStyle.Named }, "Profile.Placeholders"),
             (Pg with { Family = DatabaseFamily.MySql }, "Profile.Family"),
             (Pg with { Settings = Pg.Settings.Remove("rules_version") }, "Profile.Settings.rules_version"),
+            (Pg with { Settings = Pg.Settings.Add("server_encoding", "UTF8") }, "Profile.Settings.max_identifier_length"),
             (Pg with { Settings = Pg.Settings.SetItem("standard_conforming_strings", "off") }, "Profile.Settings.standard_conforming_strings"),
             (Pg with { Settings = Pg.Settings.SetItem("max_parameters", "65536") }, "Profile.Settings.max_parameters") })
         {
