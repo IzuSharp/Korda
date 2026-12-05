@@ -115,14 +115,20 @@ internal static partial class ArrayQueryCases
                            from operand in new[] { (Suffix: "", Prefix: ""), (Suffix: "?", Prefix: "Nullable") }
                            select $"object? {receiver}{nullable}{target.Item1}From{operand.Prefix}Value(OrmSession s, {target.Item2}{operand.Suffix} v) => " +
                                $"Sql.Select(Sql.Json{receiver}(Sql.JsonArray(Sql.Value(v, SqlTypes.{operand.Prefix}{target.Item1})), Sql.Literal(\"$[0]\")).Returning(SqlTypes.{nullable}{target.Item1})).Single(s);";
+        var columnsInJson = from target in new[] { "Decimal", "DecimalInteger", "TimestampTz" }
+                            from receiver in new[] { "Value", "Query" }
+                            select $"object {receiver}{target}FromColumn(OrmSession s) {{ " +
+                                "var row = Table.Define(Sql.Name(\"members\")).As(\"j\"); " +
+                                $"return Sql.Select(Sql.Json{receiver}(Sql.JsonArray(row.Column(\"n\", SqlTypes.Nullable{target})), " +
+                                $"Sql.Literal(\"$[0]\")).Returning(SqlTypes.Nullable{target})).From(row).ToList(s); }}";
         var constructedSource = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class ConstructorResults {" +
-            string.Join("\n", constructors) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+            string.Join("\n", constructors.Concat(columnsInJson)) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var constructedTree = CSharpSyntaxTree.ParseText(constructedSource, path: Path.GetFullPath("ConstructorResults.cs"));
         var constructedCompilation = basis.AddSyntaxTrees(constructedTree);
         var constructedSites = FluentFrontend.Analyze(constructedCompilation, constructedTree, constructedTree.FilePath,
             Convert.ToHexStringLower(constructedSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, mysqlProfiles,
             MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
-        if (mysqlProfiles.IsEmpty || constructedSites.Length != 24 || constructedSites.Any(site => site.Plan is not { } plan ||
+        if (mysqlProfiles.IsEmpty || constructedSites.Length != 30 || constructedSites.Any(site => site.Plan is not { } plan ||
             plan.Variants.Single().Templates.Count != mysqlProfiles.Length ||
             !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(constructedCompilation, plan, out _, out _)))
             throw new InvalidDataException("Missing typed constructor result plan: " + string.Join(", ", constructedSites.Select(x => x.Diagnostic)));

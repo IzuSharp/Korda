@@ -23,6 +23,10 @@ internal static class OffsetDateTimeTests
         var forwarded = Sql.Cte("utc_document", Sql.Select(chosen.As("v")));
         var row = forwarded.As("j");
         var result = await Sql.Select(row.Column("v", SqlTypes.TimestampTz)).From(row).With(forwarded).SingleAsync(session);
+        var nested = Sql.JsonArray(Sql.JsonArray(row.Column("v", SqlTypes.TimestampTz)));
+        var correlated = Sql.JsonQuery(nested, Sql.Literal("$[0][0]")).Returning(SqlTypes.TimestampTz);
+        if (!(await Sql.Select(correlated).From(row).With(forwarded).SingleAsync(session)).EqualsExact(expected))
+            throw new Exception("The nested JSON constructor failed to recover its outer UTC timestamp.");
         if (!result.EqualsExact(expected) ||
             !(await Sql.Select(Sql.JsonValue(document, path).Returning(SqlTypes.TimestampTz)).SingleAsync(session)).EqualsExact(expected))
             throw new Exception("SQL/JSON lost the instant or UTC offset of a stored result.");

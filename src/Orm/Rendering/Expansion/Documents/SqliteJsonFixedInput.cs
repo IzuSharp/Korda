@@ -5,9 +5,9 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonFixedInput
 {
-    internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool allowScalarFilters = false)
+    internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool allowScalarFilters = false, bool allowRowColumns = false)
     {
-        if (!FixedDocument(document) || steps.Count == 0) return null;
+        if (!KnownDocument(document, allowRowColumns) || steps.Count == 0) return null;
         SqlNode? value = document;
         foreach (var step in steps)
         {
@@ -23,18 +23,19 @@ internal static class SqliteJsonFixedInput
                 _ => null
             };
         }
-        return value is ParameterNode or LiteralNode ? value : null;
+        return value is ParameterNode or LiteralNode || allowRowColumns && value is ColumnNode { ConversionId: null } ? value : null;
     }
 
-    // An unselected sibling still runs while SQLite builds the document. Only
-    // skip the per-row evaluation check for a tree made entirely of fixed inputs.
-    private static bool FixedDocument(SqlNode node) => node switch
+    // SQLite can skip evaluation only for a fixed tree. A caller rendering the entire
+    // document in row scope can also inspect direct unconverted column operands.
+    private static bool KnownDocument(SqlNode node, bool allowRowColumns) => node switch
     {
         LiteralNode or ParameterNode => true,
+        ColumnNode { ConversionId: null } => allowRowColumns,
         JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj =>
-            obj.Members.All(m => m.Key is LiteralNode { Value: TypedLiteral.TextValue } && FixedDocument(m.Value)),
+            obj.Members.All(m => m.Key is LiteralNode { Value: TypedLiteral.TextValue } && KnownDocument(m.Value, allowRowColumns)),
         JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
-            array.Arguments.All(FixedDocument),
+            array.Arguments.All(item => KnownDocument(item, allowRowColumns)),
         _ => false
     };
 

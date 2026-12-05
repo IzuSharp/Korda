@@ -85,5 +85,35 @@ internal static class JsonIntegerTests
             .Returning(SqlTypes.DecimalInteger)).SingleAsync(session);
         if (nullQuery != limit || nullValue is not null || absentValue != -limit || unsigned != ulong.MaxValue)
             throw new Exception($"Constructed integer QUERY null={nullQuery}, VALUE null={nullValue}, absent={absentValue}, UInt64={unsigned}.");
+
+        const decimal whole = -9999999999999999999999999999m;
+        var integral = Sql.JsonArray(Sql.Value(whole, SqlTypes.Decimal.Precision(28)));
+        var optionalIntegral = Sql.JsonArray(Sql.Value((decimal?)whole, SqlTypes.NullableDecimal.Precision(28, 0)));
+        var numeric = Sql.JsonArray(Sql.Value((decimal?)-0.0000000000000000000000000001m, SqlTypes.NullableDecimal.Precision(28, 28)));
+        if (await Sql.Select(Sql.JsonValue(integral, path).Returning(SqlTypes.DecimalInteger)).SingleAsync(session) != new BigInteger(whole) ||
+            await Sql.Select(Sql.JsonQuery(optionalIntegral, path).Returning(SqlTypes.NullableDecimalInteger)).SingleAsync(session) != new BigInteger(whole) ||
+            await Sql.Select(Sql.JsonQuery(numeric, path).Returning(SqlTypes.Decimal)).SingleAsync(session) != -0.0000000000000000000000000001m)
+            throw new Exception("The declared fixed-point source lost significant digits in a JSON result.");
+        try
+        {
+            _ = await Sql.Select(Sql.JsonQuery(numeric, path).Returning(SqlTypes.DecimalInteger)).SingleAsync(session);
+            throw new Exception("A fractional JSON value was accepted as an exact integer.");
+        }
+        catch (KordaOrmException e) when (e.Code is "KORM-DIALECT-001" or "KORM-MAP-003") { }
+
+        var rows = Sql.Values(Sql.Row(Sql.Value((BigInteger?)null)), Sql.Row(Sql.Value((BigInteger?)(-limit))),
+            Sql.Row(Sql.Value((BigInteger?)limit)));
+        var inputs = Sql.Cte("integer_inputs", Sql.Select(rows.Column("c1", SqlTypes.NullableDecimalInteger).As("n")).From(rows));
+        var row = inputs.As("j");
+        var n = row.Column("n", SqlTypes.NullableDecimalInteger);
+        var fromRow = Sql.JsonArray(n);
+        var collected = await Sql.Select(Sql.JsonValue(fromRow, path).Returning(SqlTypes.NullableDecimalInteger))
+            .From(row).With(inputs).OrderBy(n.Asc()).ToListAsync(session);
+        var absentFromRow = await Sql.Select(Sql.JsonQuery(fromRow.AbsentOnNull(), path).Returning(SqlTypes.DecimalInteger)
+                .DefaultOnEmpty(Sql.Literal(BigInteger.One)))
+            .From(row).With(inputs).OrderBy(n.Asc()).ToListAsync(session);
+        if (!collected.SequenceEqual(new BigInteger?[] { null, -limit, limit }) ||
+            !absentFromRow.SequenceEqual(new[] { BigInteger.One, -limit, limit }))
+            throw new Exception("A JSON_TABLE alias hid its input row or lost its absent-on-null outcome.");
     }
 }
