@@ -185,6 +185,7 @@ internal static class JsonFrozenTemporalTests
                 foreach (var (number, expected) in new (string, DateOnly?)[]
                 {
                     ("20240229", leap), ("2.0240229e7", leap), ("0.20240229e8", leap),
+                    ("999.365", error), ("100.060", error), ("9991231", error),
                     ("999.366", new(1000, 1, 1)), ("2024060e-3", leap), ("2.024060e3", leap), ("2023.366", new(2024, 1, 1)),
                     ("2024.367", error), ("-240229", error), ("24022.9e1", leap), ("690101", new(2069, 1, 1)), ("20230229", error),
                     ("20240229.0", error), ("202402290e-1", error), ("2.02402290e7", error)

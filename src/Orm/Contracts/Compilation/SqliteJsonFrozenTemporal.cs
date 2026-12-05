@@ -73,8 +73,9 @@ internal static class SqliteJsonFrozenTemporal
         {
             var date = SqlJsonNumericDate.Classify(item.GetRawText());
             if (date.Kind == SqlJsonNumericDateKind.NeedsDateOrder) throw MissingContext(mysql, "temporal-date-order");
+            // The SQL conversion on MySQL and MariaDB applies its existing minimum DATE year.
             if (date.Kind == SqlJsonNumericDateKind.ConversionError ||
-                date.Kind == SqlJsonNumericDateKind.CalendarDate && (!mysql || date.Year is >= 1000 and <= 9999)) return;
+                date.Kind == SqlJsonNumericDateKind.CalendarDate && (!mysql || date.Year <= 9999)) return;
             throw Unproven(mysql);
         }
         if (mysql && constraint.ResultType.Id.Value == "date" && item.ValueKind == JsonValueKind.String &&
