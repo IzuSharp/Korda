@@ -11,8 +11,8 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static class ExplicitQueryProof
 {
     internal static ExplicitScalarBinding? Read(IInvocationOperation terminal, IInvocationOperation render, IInvocationOperation bind,
-        IInvocationOperation query, IInvocationOperation profile, MethodBinding renderMethod, MethodBinding bindMethod, ScalarValueType result,
-        SemanticModel model, KnownMethodMatcher matcher, CancellationToken token)
+        IInvocationOperation query, IInvocationOperation profile, MethodBinding renderMethod, MethodBinding bindMethod, ScalarValueType? result,
+        SemanticModel model, KnownMethodMatcher matcher, CancellationToken token, ScopedNestedQuery? nested = null)
     {
         var mixedCalls = query.Descendants().OfType<IInvocationOperation>()
             .Select(call => (Call: call, Binding: matcher.Match(call.TargetMethod).Binding))
@@ -25,9 +25,12 @@ internal static class ExplicitQueryProof
         bool Outer(IOperation value) => rawArgument is null || !rawArgument.Value.Syntax.Span.Contains(value.Syntax.Span);
         var locals = query.Descendants().Where(Outer).OfType<ILocalReferenceOperation>().OrderBy(r => r.Syntax.SpanStart).ToImmutableArray();
         var table = model.Compilation.GetTypeByMetadataName("Korda.Orm.Table");
-        var tables = locals.Where(r => SymbolEqualityComparer.Default.Equals(r.Type, table)).ToImmutableArray();
-        if (mixed && !tables.IsEmpty) return null;
-        var handles = locals.Where(r => !SymbolEqualityComparer.Default.Equals(r.Type, table)).ToImmutableArray();
+        var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
+        bool IsDeclaration(ILocalReferenceOperation read) => SymbolEqualityComparer.Default.Equals(read.Type, table) ||
+            nested is not null && SymbolEqualityComparer.Default.Equals(read.Type?.OriginalDefinition, field);
+        var tables = locals.Where(IsDeclaration).ToImmutableArray();
+        if (mixed && (!tables.IsEmpty || nested is not null)) return null;
+        var handles = locals.Where(read => !IsDeclaration(read)).ToImmutableArray();
         if (handles.IsEmpty || query.DescendantsAndSelf().Where(Outer).Any(op => op is IInstanceReferenceOperation or IParameterReferenceOperation or IAnonymousFunctionOperation))
             return null;
         if (mixed && handles.Any(handle => !mixedCalls[0].Call.Syntax.Span.Contains(handle.Syntax.Span))) return null;
@@ -62,16 +65,17 @@ internal static class ExplicitQueryProof
             symbolic = (rawArgument.Value, frozen);
             raw = new(call, mixedCalls[0].Binding!, rawArgument, carrier, type);
         }
-        var reader = new StructuralSqlOperand(matcher, recipes, known, symbolic);
+        var reader = new StructuralSqlOperand(matcher, recipes, known, symbolic) { ReadProjectedColumns = nested is not null };
         try
         {
-            if (reader.Read(query, query.Type!) is not Query<object> body || !reader.IncludesStructuralQuery ||
-                ids.Used != 0 || body.Projection.Shape.Columns.Length != 1 ||
+            IStatementPart? body = nested is null ? reader.Read(query, query.Type!) as Query<object> : nested.Read(reader, matcher, recipes);
+            if (body is null || nested is null && (!reader.IncludesStructuralQuery || body.DeclaredResult?.Columns.Length != 1) ||
+                ids.Used != 0 ||
                 !tables.Select(r => r.Syntax.Span).ToHashSet().SetEquals(reader.TableReads.Select(r => r.Syntax.Span))) return null;
             recipes.Add(renderMethod.ReplayRecipeId!);
             if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
             return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 1].Value, bindMethod, result, recipes.ToImmutable())
-                { Window = new(body, parameters, inputs, raw) { Declarations = tables } };
+                { Window = new(body, parameters, inputs, raw) { Declarations = tables }, NestedMapping = nested?.Mapping };
         }
         catch (Exception e) when (e is StructuralSqlOperand.Unproved or ArgumentException or KordaOrmException) { return null; }
     }

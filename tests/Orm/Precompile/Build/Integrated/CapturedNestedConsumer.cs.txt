@@ -10,7 +10,7 @@ internal sealed record CaptureRows([property: DbNested(ResultMemberKind.Collecti
 [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Observe original callback order and the rows returned by the query.")]
 internal static class CapturedNestedConsumer
 {
-    internal static void Verify(OrmSession session, DbConnection connection)
+    internal static void Verify(OrmSession session, DbConnection connection, DatabaseFamily family)
     {
         using var table = connection.CreateCommand();
         void Execute(string sql) { table.CommandText = sql; table.ExecuteNonQuery(); }
@@ -31,6 +31,33 @@ internal static class CapturedNestedConsumer
                     !events.SequenceEqual(["outer", "threshold", "session"]))
                     throw new InvalidDataException("Nested captures changed the source order, threshold or duplicates.");
             }
+            Func<Func<Param<int>,ParameterValues>,Func<OrmSession>,CaptureRows> shared = family switch
+            {
+                DatabaseFamily.Sqlite => ordinary ? OrdinarySharedHandle.Sqlite : SharedNestedHandle.Sqlite,
+#if !KORDA_ORM_SQLITE_FIXTURE
+                DatabaseFamily.PostgreSql => ordinary ? OrdinarySharedHandle.PostgreSql : SharedNestedHandle.PostgreSql,
+                DatabaseFamily.MySql => ordinary ? OrdinarySharedHandle.MySql : SharedNestedHandle.MySql,
+                DatabaseFamily.MariaDb => ordinary ? OrdinarySharedHandle.MariaDb : SharedNestedHandle.MariaDb,
+#endif
+                _ => throw new InvalidDataException("Unknown test family.")
+            };
+            foreach (int threshold in new[] { 1, 2 })
+            {
+                events.Clear();
+                var row = shared(handle => { events.Add("bind"); return ParameterValues.Empty.With(handle, threshold); }, Session);
+                if (row.Header.Value1 != threshold || !row.Values.SequenceEqual(threshold == 1 ? new[] { 2, 3, 3 } : new[] { 3, 3 }) ||
+                    !events.SequenceEqual(["bind", "session"]))
+                    throw new InvalidDataException("The shared parameter changed identity or bind order.");
+            }
+            events.Clear();
+            try
+            {
+                shared(_ => { events.Add("bind"); return ParameterValues.Empty.With(Sql.Param("nested threshold", SqlTypes.Int32), 1); }, Session);
+                throw new InvalidDataException("A separately allocated parameter with the same name satisfied the shared handle.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
+            if (!events.SequenceEqual(["bind"]))
+                throw new InvalidDataException("An invalid explicit bind evaluated the terminal receiver.");
             events.Clear();
             int Throw() { events.Add("threshold"); throw new FormatException("nested threshold"); }
             try

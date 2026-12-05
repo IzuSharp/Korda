@@ -2,8 +2,11 @@
 from pathlib import Path
 import shutil
 
+import shared_captures
+
 
 def prepare(app):
+    shared_captures.prepare(app)
     fixtures = Path(__file__).parent
     source = (fixtures / "CapturedNestedCollection.cs.txt").read_text()
     (app / "CapturedNestedCollection.cs").write_text(source)
@@ -12,7 +15,8 @@ def prepare(app):
     shutil.copy2(fixtures / "CapturedNestedConsumer.cs.txt", app / "CapturedNestedConsumer.cs")
 
 
-def check(manifest):
+def check(manifest, expected_families=1):
+    shared_captures.check(manifest, expected_families)
     for filename, classification in (("CapturedNestedCollection.cs", "Compiled"), ("OrdinaryCapturedCollection.cs", "RuntimeExplicit")):
         site, = [s for s in manifest["sites"] if s["source"]["logicalPath"] == filename]
         assert site["classification"] == classification, site

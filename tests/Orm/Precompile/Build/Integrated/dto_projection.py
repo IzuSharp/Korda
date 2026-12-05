@@ -205,6 +205,7 @@ def verify_published(app, env):
         "WideNestedQueries.cs",
         "BudgetedCollections.cs",
         "CapturedNestedCollection.cs",
+        "SharedNestedHandle.cs",
         "CompiledOperatorQueries.cs",
         "CompiledTextPatterns.cs",
         "CompiledConditionals.cs",

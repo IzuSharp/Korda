@@ -35,8 +35,9 @@ internal static partial class ExplicitScalarEmitter
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
 
-        string row = !command && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
-            ? binding.ValueType.SourceKeyword(resultCarrier) : binding.ValueType.Keyword;
+        string row = binding.NestedMapping?.ResultTypeName ??
+            (!command && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
+                ? binding.ValueType!.SourceKeyword(resultCarrier) : binding.ValueType!.Keyword);
         string templateType = command ? Orm + "RenderedMutationTemplate" : $"{Orm}RenderedTemplate<{row}>";
         string planType = command ? Exec + "CompiledCommand<Args>" : $"{Exec}CompiledQuery<Args,{row}>";
         string boundType = command ? Orm + "BoundMutation" : $"{Orm}BoundCommand<{row}>";
@@ -110,8 +111,11 @@ internal static partial class ExplicitScalarEmitter
                 profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
-            string construction = command ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, binding.ValueType.Keyword,
-                binding.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
+            string profileField = "Profile" + i;
+            string construction = command ? StaticTemplateEmitter.Command(template, profileField) :
+                binding.NestedMapping is { } nested ? StaticTemplateEmitter.Nested(template, profileField, row, nested) :
+                StaticTemplateEmitter.Flat(template, profileField, row, binding.ValueType!.Keyword,
+                    binding.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = {ParameterFactoryEmitter.IdentityGuard(i, template, layout)}new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));

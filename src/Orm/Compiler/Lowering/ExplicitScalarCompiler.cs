@@ -17,8 +17,9 @@ internal static class ExplicitScalarCompiler
             return ExplicitListCompiler.Compile(model, site, terminal, source, membership, profiles, rejected, token);
         var row = source.IsCommand ? ((INamedTypeSymbol)source.Handles[0].Type!).TypeArguments.Single() : terminal.TargetMethod.TypeArguments.Single();
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
-        var runtimeType = source.Mutation?.Parameters[0].Descriptor ?? source.ValueType.Descriptor;
-        var descriptor = SqlTypeDescriptor.FromMetadata(runtimeType.Id, identity, runtimeType.Nullability, runtimeType.Facets);
+        var runtimeType = source.ParameterGroup?.Parameters[0].Descriptor ?? source.ValueType!.Descriptor;
+        var descriptor = source.ParameterGroup is not null ? runtimeType :
+            SqlTypeDescriptor.FromMetadata(runtimeType.Id, identity, runtimeType.Nullability, runtimeType.Facets);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
@@ -36,8 +37,8 @@ internal static class ExplicitScalarCompiler
         }
         else if (source.Window is { } window)
         {
-            shape = window.Body.Projection.Shape;
-            node = window.Body.Node;
+            shape = window.Body.DeclaredResult;
+            node = window.Body.StatementNode;
         }
         else
         {
