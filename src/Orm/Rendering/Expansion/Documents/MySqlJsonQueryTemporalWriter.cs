@@ -41,11 +41,11 @@ internal static class MySqlJsonQueryTemporalWriter
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + "j";
         string present = alias + ".present";
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
-        Outcome(node.OnEmpty);
+        Outcome(node.OnEmpty, empty: true);
         if (wire is not null)
             writer.Write(" WHEN " + present + "=1 THEN '" + wire + "'");
         writer.Write(" ELSE ");
-        Outcome(node.OnError);
+        Outcome(node.OnError, empty: false);
         writer.Write(" END AS " + store + ") FROM ");
         // A fixed literal and a fixed selector proved a single result. Keep both
         // SQL defaults in their original lazy branches without sending a possibly
@@ -55,11 +55,15 @@ internal static class MySqlJsonQueryTemporalWriter
         writer.Write(" AS " + alias + ")");
         return true;
 
-        void Outcome(DocumentOutcome outcome)
+        void Outcome(DocumentOutcome outcome, bool empty)
         {
             if (outcome.Policy == DocumentOnOutcome.Error)
             {
-                writer.Write("CAST(18446744073709551615 AS UNSIGNED)+IF(" + present + " IS NULL,0,1)");
+                if (profile.Family == DatabaseFamily.MariaDb)
+                    writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + present + " IS NOT NULL)");
+                else if (empty)
+                    writer.Write("JSON_VALUE(JSON_OBJECT('present'," + present + "), '$.missing' RETURNING DATE ERROR ON EMPTY)");
+                else writer.Write("CAST(18446744073709551615 AS UNSIGNED)+IF(" + present + " IS NULL,0,1)");
                 return;
             }
             MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);

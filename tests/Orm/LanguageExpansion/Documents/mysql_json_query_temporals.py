@@ -86,3 +86,11 @@ def verify(client, family, directory, env=None):
             assert row.split("\t")[1].lower() == wanted, (family, row, wanted)
         else:
             assert canonical(wire, row) == canonical(wire, wanted), (family, wire, row, wanted)
+
+    source = (directory / f"{prefix}-query-temporal-errors.sql").read_text()
+    for document, mysql_code in (({}, "3966 (22035)"), ({"v": False}, "1690 (22003)")):
+        q = ("SET @q=CONVERT(0x" + source.encode().hex() + " USING utf8mb4),@d=CONVERT(0x" +
+             json.dumps(document).encode().hex() + " USING utf8mb4); PREPARE q FROM @q; EXECUTE q USING @d;")
+        result = subprocess.run([*client, "--batch", "--skip-column-names"], input=q, capture_output=True, text=True, env=env)
+        code = mysql_code if family == "mysql" else "1242 (21000)"
+        assert result.returncode and code in result.stderr, (family, document, code, result.stderr)

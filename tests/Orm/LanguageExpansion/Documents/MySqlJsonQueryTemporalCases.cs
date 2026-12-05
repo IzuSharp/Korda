@@ -26,6 +26,11 @@ internal static class MySqlJsonQueryTemporalCases
         Write("multiple-type", Sql.JsonQuery(stored, Sql.Literal("$.v[*].type()")), SqlTypes.NullableTimestamp,
             new DateTime(2001,2,3,1,2,3), new DateTime(2004,5,6,4,5,6), raw.Id);
 
+        var checkedType = Sql.JsonQuery(stored, Sql.Literal("$.v.type()")).Returning(SqlTypes.NullableDate)
+            .ErrorOnEmpty().ErrorOnError();
+        File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-errors.sql"),
+            "SELECT " + new TestWriter(profile, _ => { }).Render(checkedType.Node));
+
         // An arbitrary raw document can select a session-sensitive input such as "now".
         var rejected = Sql.JsonQuery(stored, Sql.Literal("$.v")).Returning(SqlTypes.NullableDate);
         try { new TestWriter(profile, _ => throw new InvalidOperationException("Visited an unproved document.")).Render(rejected.Node); }
