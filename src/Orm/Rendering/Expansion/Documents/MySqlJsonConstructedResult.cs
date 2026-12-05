@@ -8,6 +8,9 @@ internal static class MySqlJsonConstructedResult
         if ((!query && node.Operation != FunctionId.JsonValue) || node.Returning is not { } target)
             return false;
         var profile = writer.Profile;
+        if (node.Arguments is [JsonConstructionNode constructed, ParameterNode { ConversionId: null,
+                Constraint: ParameterValueConstraint.None } selector] && TryCapturedTemporal(node, constructed, selector, target, query, writer))
+            return true;
         if (node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
@@ -75,6 +78,110 @@ internal static class MySqlJsonConstructedResult
             else
                 MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, result.Store, Unsupported), outcome, result.Store);
         }
+    }
+
+    private static bool TryCapturedTemporal(JsonConstructionNode node, JsonConstructionNode document,
+        ParameterNode selector, SqlTypeDescriptor target, bool query, ISqlWriter writer)
+    {
+        string? store = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(target) ?? target);
+        if (store is null ||
+            document.Returning is not null || node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without) ||
+            node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
+            node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
+        // For QUERY, serializing an entire object can make its key part of PostgreSQL date input.
+        // Spaces and ASCII punctuation other than signs and decimal points add no date or time token.
+        var column = document switch
+        {
+            { Operation: FunctionId.JsonArray, Arguments: [ColumnNode c] } => c,
+            { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key }, Value: ColumnNode c }] }
+                when !key.Value.Contains('\0') && (!query || key.Value.All(ch =>
+                    ch is >= ' ' and <= '~' and not ('+' or '-' or '.') && !char.IsAsciiLetterOrDigit(ch))) => c,
+            _ => null
+        };
+        if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null) return false;
+        string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(column.Type) ?? column.Type);
+        if (sourceStore is null) return false;
+        bool clock = MySqlJsonTemporal.IsTime(sourceStore);
+        var capabilities = writer is RenderContext context ? context.Capabilities :
+            writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-query.constructed-temporal",
+                "document.mysql-family.constructed-temporal", ExpansionPhase.Dialect))
+            throw ExpansionSelect.Unsupported(writer.Profile, "document.returning.unimplemented-or-invalid-rule");
+        MySqlJsonOutcomePolicy.Validate(node, writer);
+        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document) + "j";
+        string present = alias + ".present", value = alias + ".v";
+        string item = query ? "CASE WHEN JSON_TYPE(" + value + ")='ARRAY' AND JSON_LENGTH(" + value +
+            ")=1 THEN JSON_EXTRACT(" + value + ",'$[0]') ELSE " + value + " END" : value;
+        string source = MySqlStoredJsonPath.Column(column, writer);
+        var (converted, invalid) = CapturedTemporalValue(source, sourceStore, store,
+            column.Type.Facets.Precision, target.Facets.Precision);
+        // Preserve the server's serialized width for the declared precision.
+        // Only a source scalar can yield a string beginning with a digit.
+        string sample = clock ? "'12:34:56'" : "'2000-01-01 00:00:00'";
+        sample = sourceStore == "DATE" ? "'2000-01-01'" :
+            "JSON_UNQUOTE(JSON_EXTRACT(JSON_ARRAY(CAST(" + sample + " AS " + sourceStore + ")),'$[0]'))";
+        // Walk the two possible shapes independently so the recursive CTE never has to
+        // see the outer row. MariaDB cannot correlate through that derived table.
+        writer.Write("(CASE WHEN " + source + " IS NULL THEN ");
+        WriteSelected(false);
+        writer.Write(" ELSE ");
+        WriteSelected(true);
+        writer.Write(" END)");
+        return true;
+
+        void WriteSelected(bool hasValue)
+        {
+            writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
+            MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, present, store, writer);
+            if (!query && !hasValue)
+                writer.Write(" WHEN " + present + "=1 AND (JSON_TYPE(" + value + ")='NULL' OR " + value + " IS NULL) THEN NULL");
+            if (hasValue && converted is not null)
+            {
+                string selected = "JSON_TYPE(" + item + ")='STRING' AND LEFT(JSON_UNQUOTE(" + item + "),1) BETWEEN '0' AND '9'";
+                if (query && document.Operation == FunctionId.JsonObject)
+                    selected += " OR JSON_TYPE(" + item + ")='OBJECT'";
+                writer.Write(" WHEN " + present + "=1 AND (" + selected + ") AND NOT (" + invalid + ") THEN " + converted);
+            }
+            writer.Write(" ELSE ");
+            MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, present, store, writer);
+            writer.Write(" END AS " + store + ") FROM ");
+            MySqlBoundJsonPath.Write(document, selector, false, writer, writeInput: () =>
+            {
+                bool array = document.Operation == FunctionId.JsonArray;
+                if (!hasValue && document.NullPolicy == DocumentNullPolicy.Absent)
+                {
+                    writer.Write(array ? "'[]'" : "'{}'");
+                    return;
+                }
+                writer.Write(array ? "JSON_ARRAY(" : "JSON_OBJECT(");
+                if (!array)
+                {
+                    writer.Visit(document.Members[0].Key, 0);
+                    writer.Write(",");
+                }
+                writer.Write(hasValue ? sample : "NULL");
+                writer.Write(")");
+            });
+            writer.Write(" AS " + alias + ")");
+        }
+    }
+
+    private static (string? Value, string? Invalid) CapturedTemporalValue(string source, string sourceStore,
+        string store, int? sourcePrecision, int? resultPrecision)
+    {
+        if (store == "DATE")
+        {
+            // The JSON representation of a time supplies no calendar day.
+            if (MySqlJsonTemporal.IsTime(sourceStore)) return (null, null);
+            string day = sourceStore == "DATE" ? source : "DATE(" + source + ")";
+            return (day, MySqlJsonTemporal.InvalidDate(day));
+        }
+        // PostgreSQL TIMESTAMP input needs a calendar day. Its TIME input
+        // rejects the full ISO date and T separator of a JSON local timestamp.
+        if (MySqlJsonTemporal.IsTime(sourceStore) != MySqlJsonTemporal.IsTime(store)) return (null, null);
+        if (resultPrecision is int precision && sourcePrecision > precision)
+            return MySqlJsonTemporal.RoundConstructed(source, store, precision, utcInstant: false);
+        return (source, MySqlJsonTemporal.InvalidResult(source, store));
     }
 
     private sealed record Result(string Store, string Availability, string Lowering, string? Codec = null,
