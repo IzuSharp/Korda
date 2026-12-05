@@ -88,7 +88,12 @@ internal static class JsonFrozenUtcTests
             ("{\"padding\":\"" + new string('x', 70_000) + "\",\"n\":\"\\u0000\"}", true)
         };
         if (profile.Family == DatabaseFamily.MariaDb)
-            documents.Add(("""{"n":1e131072}""", true));
+        {
+            documents.Add(("""{"n":1e131072,"n":1}""", true));
+            string numbers = string.Join(',', Enumerable.Repeat("1", 1200));
+            documents.Add(("[" + numbers + ",0e-16383]", false));
+            documents.Add(("[" + numbers + ",[0e-16384]]", true));
+        }
         for (int i = 0; i < documents.Count; i++)
         {
             index.Value = i;

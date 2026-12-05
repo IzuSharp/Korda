@@ -43,6 +43,16 @@ internal static class MySqlJsonUtcLiteralCases
             }
         }
 
+        if (family == DatabaseFamily.MariaDb)
+        {
+            var stored = Table.Define(Sql.Name("utc_packet")).As("j");
+            var payload = stored.Column("payload", Sql.NullableJsonType);
+            var field = Sql.JsonQuery(payload, Sql.Literal("$.type()")).Returning(SqlTypes.NullableTimestampTz).NullOnError();
+            var selected = SqlRenderer.Render(Sql.Select(field).From(stored),
+                profile with { Rules = new MySqlDocumentPathCases.ColumnRules() });
+            File.WriteAllText(Path.Combine(directory, "MariaDb-utc-stored-type.sql"), selected.Sql);
+        }
+
         var source = Sql.Param("document", Sql.NullableJsonType);
         var absent = Sql.Param("absent", SqlTypes.NullableTimestampTz);
         var invalid = Sql.Param("invalid", SqlTypes.NullableTimestampTz);
