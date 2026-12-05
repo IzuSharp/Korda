@@ -19,8 +19,13 @@ CASES = (
     ("UInt64", "ulong", "18446744073709551615", "ulong.MaxValue", "18446744073709551616", "7uL", "9uL"),
     ("Float32", "float", "1.00000011920928955078125", "float.BitIncrement(1f)", "3.4028236e38", "-7.25f", "9.25f"),
     ("Float64", "double", "1.0000000000000002", "double.BitIncrement(1d)", "1e309", "-7.25", "9.25"),
+    ("Decimal3", "decimal", "-9.5", "-10m", "999.5", "-7m", "9m"),
     ("Decimal", "decimal", "9.995", "10.00m", "99999.995", "-7.25m", "9.25m"),
 )
+
+
+def target(name):
+    return {"Decimal": "SqlTypes.Decimal.Precision(7,2)", "Decimal3": "SqlTypes.Decimal.Precision(3)"}.get(name, "SqlTypes." + name)
 
 
 def calls():
@@ -33,7 +38,7 @@ def calls():
 def sources():
     methods, checks = [], []
     for receiver, name, method, clr, raw, expected, overflow, empty, error in calls():
-        descriptor = "SqlTypes." + name + (".Precision(7,2)" if name == "Decimal" else "")
+        descriptor = target(name)
         methods.append(f"    internal static {clr} {method}(OrmSession s, Func<JsonText?> doc, Func<{clr}> empty, Func<{clr}> error) => "
                        f'Sql.Select(Sql.Json{receiver}(Sql.Value(doc()),Sql.Literal("$.n")).Returning({descriptor})'
                        f".DefaultOnEmpty(Sql.Value(empty(),{descriptor})).DefaultOnError(Sql.Value(error(),{descriptor}))).Single(s);")
@@ -42,7 +47,7 @@ def sources():
                       f"NumberQueries.{method},NumberOff.{method});")
     for receiver in ("Value", "Query"):
         for name, clr, raw, expected, _, empty, error in CASES:
-            descriptor = "SqlTypes." + name + (".Precision(7,2)" if name == "Decimal" else "")
+            descriptor = target(name)
             method = "Changing" + receiver + name
             query = "true" if receiver == "Query" else "false"
             methods.append(f"    internal static {clr} {method}(OrmSession s, Func<JsonText?> doc, Func<string> selector, Func<{clr}> empty, Func<{clr}> error) => "
@@ -56,6 +61,15 @@ def sources():
                              f'internal static class {name}\n{{\n' + "\n".join(methods) + "\n}\n")
     template = Path(__file__).with_name("RequiredNumericChecks.cs.txt").read_text()
     yield "RequiredChecks.cs", template.replace("        // Numeric result cases\n", "\n".join(checks) + "\n")
+    for prefix, fixture in (("Choice", "JsonChoiceResultTests"), ("ExactNumber", "JsonPathExactNumberTests")):
+        source = (CORPUS.parents[1] / "Providers/MySql" / (fixture + ".cs")).read_text()
+        declaration = "internal static class " + fixture
+        if source.count(declaration) != 1:
+            raise ValueError(f"Missing the provider fixture {fixture}.")
+        for suffix, policy in (("Queries", "Auto"), ("Off", "Off")):
+            name = prefix + suffix
+            yield name + ".cs", source.replace(declaration,
+                f'[SqlPrecompile(SqlPrecompilePolicy.{policy}, Reason="Compare typed JSON results.")]\ninternal static class {name}')
 
 
 def write(directory):
@@ -77,11 +91,14 @@ def check(directory, profiles):
         actual = (directory / "consumer" / name).read_bytes()
         if code.encode() != actual or hashlib.sha256(actual).hexdigest() != coverage.get(name):
             raise ValueError(f"Unexpected source or manifest checksum for {name}.")
-    candidates = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "NumberQueries.cs"]
-    controls = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "NumberOff.cs"]
-    if len(candidates) != len(tuple(calls())) + 2 * len(CASES) or len(controls) != len(candidates) or any(
-            site["classification"] != "RuntimeExplicit" or site["templates"] for site in controls):
-        raise ValueError("Missing required numeric sites or rewritten ordinary controls.")
+    candidates = []
+    for prefix, count in (("Number", len(tuple(calls())) + 2 * len(CASES)), ("Choice", 3), ("ExactNumber", 16)):
+        compiled = [s for s in manifest["sites"] if s["source"]["logicalPath"] == prefix + "Queries.cs"]
+        controls = [s for s in manifest["sites"] if s["source"]["logicalPath"] == prefix + "Off.cs"]
+        if len(compiled) != count or len(controls) != count or any(
+                s["classification"] != "RuntimeExplicit" or s["templates"] for s in controls):
+            raise ValueError(f"Missing {prefix} query sites or rewritten ordinary controls.")
+        candidates.extend(compiled)
     for family in ("MySql", "MariaDb"):
         profile = profiles / (PROFILES[family] + ".json")
         provenance = "catalog:" + hashlib.sha256(profile.read_bytes()).hexdigest()
@@ -111,7 +128,10 @@ def check(directory, profiles):
                              ("selected-empty-width", "DE"), ("selected-error-scale", "DER")):
             expected[("checked-decimal-facet", family, label, trace)] = 2
         lines = (directory / (family + ".log")).read_text().splitlines()
-        actual = Counter(tuple(line.split("\t")) for line in lines if line.startswith(("checked-number\t", "checked-number-throw\t", "checked-decimal-facet\t", "checked-changing-number\t", "checked-changing-throw\t")))
+        for mode in ("Auto", "Off"):
+            expected[("checked-choice", family, mode)] = 1
+            expected[("checked-exact-number", family, mode)] = 1
+        actual = Counter(tuple(line.split("\t")) for line in lines if line.startswith(("checked-number\t", "checked-number-throw\t", "checked-decimal-facet\t", "checked-changing-number\t", "checked-changing-throw\t", "checked-choice\t", "checked-exact-number\t")))
         if actual != expected or not any(line.startswith(family + " ") and line.endswith(" dynamic=False JSON path policies verified") for line in lines):
             raise ValueError(f"{family} did not complete every result and capture-order case through both readers.")
         print(f"{family} passed {actual.total()} typed result, SQL NULL and capture-order observations.")

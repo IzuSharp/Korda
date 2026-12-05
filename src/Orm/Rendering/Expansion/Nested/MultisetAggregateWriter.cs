@@ -49,9 +49,9 @@ internal static class MultisetAggregateWriter
         if (maria)
         {
             foreach (var argument in call.Arguments)
-                if (argument is NestedRowNode or NestedMultisetNode) MultisetQueryWriter.CheckStable(argument);
+                if (argument is NestedRowNode or NestedMultisetNode) MultisetQueryWriter.CheckStable(argument, writer.Profile);
                 else if (!CanRepeatCell(argument))
-                    throw Error("KORM-NESTED-004", "The MariaDB byte-budget guard requires repeatable nested cells.");
+                    throw MultisetQueryWriter.UnsupportedFeature("MultisetAgg", writer.Profile);
             writer.Write("CASE WHEN COUNT(*) = 0 THEN JSON_ARRAY() WHEN SUM(OCTET_LENGTH(");
             Row(); writer.Write(")) + COUNT(*) + 1 > LEAST(");
             writer.Write(shape.Budget.MaxBytes.ToString(CultureInfo.InvariantCulture));
@@ -77,7 +77,7 @@ internal static class MultisetAggregateWriter
             {
                 var key = call.WithinGroup[i];
                 writer.Write(i == 0 ? " ORDER BY " : ", ");
-                WindowSpecificationWriter.Sort(key, boundedRange: false, writer);
+                WindowSpecificationWriter.Sort(key, boundedRange: false, writer, mysqlWindow ? "Window.OrderBy" : "WithinGroup", i);
             }
         }
         void Row()
@@ -103,20 +103,20 @@ internal static class MultisetAggregateWriter
             if (c.LogicalType.Facets.Domain is not null || c.LogicalType.Facets.ElementType is not null ||
                 c.ConversionId is not (null or "cast.int16.checked" or "cast.int32.checked" or "aggregate.int-sum.decimal" or "aggregate.numeric-avg.decimal"
                     or "aggregate.decimal-sum.decimal" or "aggregate.floating.double"))
-                throw Error("KORM-NESTED-006", "The cell has no static encoding for its type and conversion.");
+                throw UnsupportedCell(id);
             void Visit() => writer.Visit(value, 0);
             switch (id)
             {
                 case "int16": case "int32": case "int64": case "text": case "float32": case "float64": Visit(); break;
                 case "boolean":
                     if (pg) { Visit(); break; }
-                    if (!CanRepeatCell(value)) throw Error("KORM-NESTED-004", "The Boolean discriminator requires a repeatable cell.");
+                    if (!CanRepeatCell(value)) throw MultisetQueryWriter.UnsupportedFeature("MultisetAgg", writer.Profile);
                     StartJson(); writer.Write("CASE WHEN "); Visit(); writer.Write(" IS NULL THEN NULL ELSE CASE "); Visit();
                     writer.Write(" WHEN 1 THEN 'true' WHEN 0 THEN 'false' ELSE '{\"$korda_invalid_boolean\":true}' END END"); EndJson(); break;
                 case "uuid":
                     writer.Write(pg ? "lower(CAST(" : "lower("); Visit(); writer.Write(pg ? " AS text))" : ")"); break;
                 case "date": case "time": case "timestamp": case "timestamptz":
-                    if (c.LogicalType.Facets.Precision is > 6) throw Error("KORM-NESTED-006", "The temporal cell exceeds microsecond precision.");
+                    if (c.LogicalType.Facets.Precision is > 6) throw UnsupportedCell(id);
                     if (sqlite) { Visit(); break; }
                     if (pg)
                     {
@@ -127,7 +127,7 @@ internal static class MultisetAggregateWriter
                     else
                     {
                         if (id == "timestamptz" && writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00")
-                            throw Error("KORM-NESTED-006", "UTC instant encoding requires a verified UTC session.");
+                            throw UnsupportedCell(id);
                         writer.Write(id == "time" ? "TIME_FORMAT(" : "DATE_FORMAT("); Visit();
                         writer.Write(id switch { "date" => ", '%Y-%m-%d')", "time" => ", '%H:%i:%s.%f')",
                             "timestamp" => ", '%Y-%m-%dT%H:%i:%s.%f')", _ => ", '%Y-%m-%dT%H:%i:%s.%fZ')" });
@@ -137,7 +137,7 @@ internal static class MultisetAggregateWriter
                     if (sqlite && c.ConversionId != "aggregate.int-sum.decimal")
                     {
                         if (c.ConversionId != null || value is not (ColumnNode or LiteralNode or ParameterNode))
-                            throw Error("KORM-NESTED-006", "SQLite nested decimal requires the validated decimal TEXT storage or an exact integer SUM.");
+                            throw UnsupportedCell(id);
                         Visit(); break;
                     }
                     writer.Write("CAST("); Visit();
@@ -146,22 +146,25 @@ internal static class MultisetAggregateWriter
                     if (pg) { writer.Write("upper(encode("); Visit(); writer.Write(", 'hex'))"); }
                     else if (sqlite)
                     {
-                        if (!CanRepeatCell(value)) throw Error("KORM-NESTED-004", "The binary NULL guard requires a repeatable cell.");
+                        if (!CanRepeatCell(value)) throw MultisetQueryWriter.UnsupportedFeature("MultisetAgg", writer.Profile);
                         writer.Write("CASE WHEN "); Visit(); writer.Write(" IS NULL THEN NULL ELSE hex("); Visit(); writer.Write(") END");
                     }
                     else { writer.Write("HEX("); Visit(); writer.Write(")"); }
                     break;
                 case "json": case "pg.jsonb":
                     if (id == "pg.jsonb" && !pg) throw Error("KORM-DIALECT-001", "The cell's JSONB identity requires PostgreSQL.");
-                    if (!CanRepeatCell(value)) throw Error("KORM-NESTED-004", "A JSON presence discriminator requires a repeatable cell.");
+                    if (!CanRepeatCell(value)) throw MultisetQueryWriter.UnsupportedFeature("MultisetAgg", writer.Profile);
                     if (!pg) StartJson();
                     writer.Write(pg ? "jsonb_build_array(CASE WHEN " : "JSON_ARRAY(CASE WHEN "); Visit(); writer.Write(" IS NULL THEN 0 ELSE 1 END, ");
                     if (!pg) StartJson(); Visit(); if (!pg) EndJson(); writer.Write(")"); if (!pg) EndJson(); break;
-                default: throw Error("KORM-NESTED-006", "The collection cell requires its selected closed transport conversion.");
+                default: throw UnsupportedCell(id);
             }
         }
         void StartJson() => writer.Write(sqlite ? "json(" : mysql ? "CAST(" : "JSON_EXTRACT(");
         void EndJson() => writer.Write(sqlite ? ")" : mysql ? " AS JSON)" : ", '$')");
+        KordaOrmException UnsupportedCell(string type) =>
+            new("KORM-NESTED-006", "MultisetAgg", $"Nested cell '{type}' has no lossless encoding for '{family}'.")
+                { Profile = writer.Profile };
         KordaOrmException Error(string code, string detail) => new(code, "MultisetAgg", detail) { Profile = writer.Profile };
     }
 }

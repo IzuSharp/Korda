@@ -19,7 +19,7 @@ internal sealed class SqliteLowering(SqlNode root, SqlProfile profile) : SqlTree
         // SQLite JSON table-valued functions can read preceding tables without a LATERAL keyword.
         if (node is RelationDecorationNode { Lateral: true } or TableFunctionNode { Lateral: true,
             Operation: not (TableFunctionKind.JsonEach or TableFunctionKind.JsonTree) })
-            throw new KordaOrmException("KORM-DIALECT-001", "Lateral", "SQLite has no explicit LATERAL relation.") { Profile = profile };
+            throw SqliteCapabilityTable.Unsupported(profile, "Lateral", "LATERAL", "Relation.Lateral");
         var rewritten = Children(node);
         if (rewritten is not SetNode set) return rewritten;
         return set with { Left = WrapSetOperand(set.Left), Right = WrapSetOperand(set.Right) };

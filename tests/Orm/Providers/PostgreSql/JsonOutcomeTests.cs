@@ -3,6 +3,44 @@ using Korda.Orm.Execution;
 
 internal static partial class Program
 {
+    private static void JsonNullRows(Npgsql.NpgsqlConnection connection, OrmSession session)
+    {
+        using var setup = connection.CreateCommand();
+        setup.CommandText = """
+            CREATE TEMP TABLE kordajson_rows(i integer, d json, e integer, r integer,
+                je json DEFAULT '[]', jr json DEFAULT 'null', be jsonb DEFAULT '[]', br jsonb DEFAULT 'null');
+            INSERT INTO kordajson_rows(i,d,e,r) VALUES (1,'{"n":[1,2]}',3,-7),(2,NULL,3,-7),(3,NULL,3,-7),
+                (4,'{"n":9}',3,-7),(5,'{}',3,-7),(6,NULL,3,-7)
+            """;
+        setup.ExecuteNonQuery();
+        var rows = Table.Define(Sql.Name("kordajson_rows"));
+        var document = rows.Column("d", Sql.GetDataType<JsonText?>());
+        var member = Sql.Literal("$.n");
+        int?[] expected = [-7, null, null, 9, 3, null];
+        foreach (var receiver in new[] { Sql.JsonValue(document, member), Sql.JsonQuery(document, member) })
+        {
+            var result = receiver.Returning(SqlTypes.NullableInt32);
+            var literal = result.DefaultOnEmpty(Sql.Literal((int?)3, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)-7, SqlTypes.NullableInt32));
+            var correlated = result.DefaultOnEmpty(rows.Column("e", SqlTypes.NullableInt32))
+                .DefaultOnError(rows.Column("r", SqlTypes.NullableInt32));
+            foreach (var projection in new[] { literal, correlated })
+                Check(Sql.Select(projection).From(rows).OrderBy(rows.Column("i", SqlTypes.Int32)).ToList(session).SequenceEqual(expected));
+        }
+        // SQL/JSON null, a response containing JSON null, and a valid scalar on
+        // the following row must remain distinguishable through a correlated default.
+        var json = Sql.GetDataType<JsonText?>();
+        var binary = Sql.GetDataType<JsonbText?>();
+        var raw = Sql.JsonValue(document, member).Returning(json)
+            .DefaultOnEmpty(rows.Column("je", json)).DefaultOnError(rows.Column("jr", json));
+        var rawBinary = Sql.JsonValue(document, member).Returning(binary)
+            .DefaultOnEmpty(rows.Column("be", binary)).DefaultOnError(rows.Column("br", binary));
+        var order = rows.Column("i", SqlTypes.Int32);
+        string?[] wanted = ["null", null, null, "9", "[]", null];
+        Check(Sql.Select(raw).From(rows).OrderBy(order).ToList(session).Select(v => v?.JsonData()).SequenceEqual(wanted));
+        Check(Sql.Select(rawBinary).From(rows).OrderBy(order).ToList(session).Select(v => v?.JsonData()).SequenceEqual(wanted));
+    }
+
     private static void JsonOutcomeDefaults(OrmSession session)
     {
         var document = Sql.Value(Sql.Json("{\"bad\":\"text\"}"));
@@ -39,12 +77,69 @@ internal static partial class Program
             VerifyScalarTarget(Fraction(SqlTypes.NullableOffsetTime), "\"12:23:34.123456+01:02:03\"",
                 new SqlOffsetTime(clock.Ticks * 100, 3723), "\"invalid clock\"", new SqlOffsetTime(86_400_000_000_000, -3599));
         }
+        var duration = TimeSpan.FromDays(1) + TimeSpan.FromMicroseconds(7_384_123_456);
+        VerifyScalarTarget(SqlTypes.NullableDayToSecond, "\"1 day 02:03:04.123456\"", duration,
+            "\"not an interval\"", TimeSpan.FromMicroseconds(-1));
+        VerifyScalarTarget(SqlTypes.NullableTupleId, "\"(65537,258)\"", new SqlTupleId(65537, 258),
+            "\"not a tid\"", new SqlTupleId(0, 1));
+        var wireDocument = Sql.Value(Sql.Json("""{"elapsed":"-00:00:01.123456","tid":"(65537,258)","calendar":"1 month"}"""));
+        foreach (var receiver in new[] { Sql.JsonValue(wireDocument, "$.elapsed"), Sql.JsonQuery(wireDocument, "$.elapsed") })
+        {
+            var precision = SqlTypes.Define(SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 3) },
+                SqlTypes.NullableDayToSecond);
+            Check(Sql.Select(receiver.Returning(precision)).Single(session) == TimeSpan.FromMilliseconds(-1123));
+        }
+        Check(Sql.Select(Sql.JsonQuery(wireDocument, "$.tid").Returning(SqlTypes.TupleId)).Single(session) == new SqlTupleId(65537, 258));
+        foreach (var receiver in new[] { Sql.JsonValue(wireDocument, "$.calendar"), Sql.JsonQuery(wireDocument, "$.calendar") })
+        {
+            try
+            {
+                Sql.Select(receiver.Returning(SqlTypes.NullableDayToSecond).NullOnError()).Single(session);
+                throw new InvalidDataException("A SQL interval with calendar months was read as a TimeSpan.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
+        }
         var selectedDate = Sql.Value(Sql.Json("""{"good":"2024-02-29","bad":"2023-02-29"}"""));
         Field<DateOnly?> QueryDate(string path) => Sql.JsonQuery(selectedDate, path).Returning(SqlTypes.NullableDate);
         Check(Sql.Select(QueryDate("$.good")).Single(session) == new DateOnly(2024, 2, 29));
         Check(Sql.Select(QueryDate("$.bad").DefaultOnError(Sql.Value((DateOnly?)new DateOnly(2000, 1, 1))))
             .Single(session) == new DateOnly(2000, 1, 1));
         Check(Sql.Select(QueryDate("$.absent")).Single(session) is null);
+        var xml = SqlTypes.NullableReference(SqlXml.Type);
+        var xmlInput = Sql.Value(Sql.Json("""{"valid":"<n/>","invalid":"<broken>","nil":null}"""));
+        var xmlDefault = Sql.Value(SqlXml.ValueOf("<fallback/>"), SqlXml.Type);
+        var valueXml = Sql.JsonValue(xmlInput, "$.valid").Returning(xml);
+        var queryXml = Sql.JsonQuery(xmlInput, "$.valid").Returning(xml);
+        Check(Sql.Select(valueXml).Single(session)?.Data == "<n/>");
+        // The native JSON_QUERY keeps the quotes of a selected JSON string.
+        Check(Sql.Select(queryXml).Single(session)?.Data == "\"<n/>\"");
+        Check(Sql.Select(Sql.JsonQuery(xmlInput, "$.invalid").Returning(SqlXml.Type)
+            .DefaultOnError(xmlDefault)).Single(session).Data == "<fallback/>");
+        Check(Sql.Select(Sql.JsonValue(xmlInput, "$.missing").Returning(SqlXml.Type)
+            .DefaultOnEmpty(xmlDefault)).Single(session).Data == "<fallback/>");
+        Check(Sql.Select(Sql.JsonValue(xmlInput, "$.nil").Returning(xml).NullOnError()).Single(session) is null);
+        RequiredDefault(SqlXml.Type, SqlXml.ValueOf("<empty/>"), SqlXml.ValueOf("<error/>"));
+        RequiredDefault(SqlTypes.TupleId, new SqlTupleId(0, 1), new SqlTupleId(42, 3));
+        RequiredDefault(SqlTypes.DayToSecond, TimeSpan.FromMicroseconds(1), TimeSpan.FromDays(-2));
+        RequiredDefault(SqlTypes.Boolean, true, false);
+        RequiredDefault(SqlTypes.Int32, int.MinValue, 0);
+        RequiredDefault(SqlTypes.Float32, -1.25f, 0f);
+        RequiredDefault(SqlTypes.Text.Length(3), "abc", "xy");
+        RequiredDefault(SqlTypes.Date, new DateOnly(2024, 2, 29), new DateOnly(2000, 1, 1));
+        RequiredDefault(SqlTypes.OffsetTime, new SqlOffsetTime(86_400_000_000_000L, 0), new SqlOffsetTime(0, -3723));
+
+        void RequiredDefault<T>(SqlType<T> type, T empty, T error)
+        {
+            var values = Sql.Cte("defaults", Sql.Select(Sql.Value(empty, type).As("e"), Sql.Value(error, type).As("r")));
+            var row = values.As("v");
+            var d = Sql.Value(Sql.Json("""{"bad":{"x":42}}"""));
+            Field<T> Value(string path) => Sql.JsonValue(d, path).Returning(type)
+                .DefaultOnEmpty(row.Column("e", type)).DefaultOnError(row.Column("r", type));
+            var emptyResult = Sql.Select(Value("$.absent")).From(row).With(values).Single(session);
+            var invalidResult = Sql.Select(Value("$.bad")).From(row).With(values).Single(session);
+            Check(EqualityComparer<T>.Default.Equals(emptyResult, empty) && EqualityComparer<T>.Default.Equals(invalidResult, error));
+        }
+
         var binary = Sql.JsonbValue(Sql.Value(Sql.Jsonb("{}")), "$.absent");
         Check(Sql.Select(binary.DefaultOnEmpty(Sql.Value((JsonbText?)Sql.Jsonb("[42]")))).Single(session)?.JsonData() == "[42]");
 

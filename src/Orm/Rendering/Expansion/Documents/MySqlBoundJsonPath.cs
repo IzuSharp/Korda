@@ -4,14 +4,14 @@ namespace Korda.Orm;
 // and walk the bound member names and array indices as data in the prepared statement.
 internal static class MySqlBoundJsonPath
 {
-    internal static void Write(SqlNode document, SqlNode path, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
+    internal static void Write(SqlNode document, SqlNode path, bool wrapped, ISqlWriter writer, bool keepNumberText = false, Action? writeInput = null)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write("(WITH RECURSIVE ");
         if (mysql && keepNumberText)
         {
             writer.Write("supplied AS (SELECT CONCAT(CONVERT(");
-            MySqlJsonScalarText.WriteDocumentText(document, writer);
+            MySqlJsonScalarText.WriteDocumentText(document, writer, writeInput);
             writer.Write(" USING utf8mb4),REPEAT('',@@max_allowed_packet)) AS doc,");
             MySqlStoredJsonPath.WritePath(path, writer);
             writer.Write(" AS path LIMIT 1), tails AS (SELECT doc,path,REGEXP_REPLACE(SUBSTRING(path,LOCATE('$',path)+1)," +
@@ -32,7 +32,7 @@ internal static class MySqlBoundJsonPath
         else
         {
             writer.Write("raw AS (SELECT ");
-            MySqlJsonScalarText.Input(document, writer, false);
+            MySqlJsonScalarText.Input(document, writer, false, writeInput: writeInput);
             writer.Write(" AS doc,");
             MySqlStoredJsonPath.WritePath(path, writer);
             writer.Write(" AS path LIMIT 1),");
@@ -73,8 +73,9 @@ internal static class MySqlBoundJsonPath
             "JOIN JSON_TABLE(COALESCE(CASE WHEN " + expand + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
             "WHERE w.v IS NOT NULL AND " + MySqlBoundIndexRange.Keep("s.strict_mode") + "),finished_rows AS (SELECT w.ord,w.v FROM walk AS w " +
             "JOIN tokens AS t ON w.i=t.i WHERE (t.tail='' AND w.v IS NOT NULL) OR (t.strict_mode AND w.v IS NULL))," +
-            "finished AS (SELECT ROW_NUMBER() OVER(ORDER BY " + (mysql ? "f.ord" : MySqlBoundIndexRange.OrderBy("finished_rows", false)) +
-            ") AS pos,f.v,f.v IS NULL AS bad FROM finished_rows AS f)");
+            "finished AS (SELECT " + (wrapped ? "ROW_NUMBER() OVER(ORDER BY " +
+                (mysql ? "f.ord" : MySqlBoundIndexRange.OrderBy("finished_rows", false)) + ")" : "1") +
+            " AS pos,f.v,f.v IS NULL AS bad FROM finished_rows AS f)");
         if (!mysql && wrapped) WriteMariaWrapped(writer);
         else MySqlJsonMemberChain.WriteResult("finished", wrapped, writer);
     }

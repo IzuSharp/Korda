@@ -20,7 +20,27 @@ public enum ParameterValueConstraint
     /// <summary>A SQLite SQL/JSON path composed of a root, named members and nonnegative array indices.</summary>
     SqliteJsonMemberIndexPath = 4,
     /// <summary>A MySQL-family bound JSON path with ASCII members and nonnegative array indices.</summary>
-    MySqlJsonMemberIndexPath = 5
+    MySqlJsonMemberIndexPath = 5,
+    /// <summary>A SQLite SQL/JSON temporal conversion selects an item from this frozen document.</summary>
+    SqliteJsonTemporalMember = 6,
+    /// <summary>A MySQL-family SQL/JSON temporal conversion selects an item from a frozen document.</summary>
+    MySqlJsonTemporalMember = 7,
+    /// <summary>A member, index or array wildcard selector paired with a frozen SQLite JSON temporal operand.</summary>
+    SqliteJsonTemporalPath = 8
+}
+
+/// <summary>The selector, receiver and result descriptor for an item selected from a frozen JSON parameter.</summary>
+public sealed record JsonTemporalMemberConstraint(string? Name, SqlTypeDescriptor ResultType, bool IsQuery)
+{
+    /// <summary>The immutable path capture when this occurrence uses a parameterized selector.</summary>
+    public SlotId? PathSlot { get; init; }
+    /// <summary>A fixed root, member or index path when no single lax member name identifies the selector.</summary>
+    public string? LiteralPath { get; init; }
+    /// <summary>Multiple items take this unwrapped JSON_QUERY's path error before its result conversion.</summary>
+    public bool UnwrappedQuery { get; init; }
+    internal string? ResolvedPath { get; init; }
+
+    internal bool HasSingleSelector => (Name is null ? 0 : 1) + (PathSlot.HasValue ? 1 : 0) + (LiteralPath is null ? 0 : 1) == 1;
 }
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>
@@ -28,6 +48,8 @@ public sealed record ParameterOccurrence(SlotId Slot, int ElementIndex, int Ordi
 {
     /// <summary>Additional constraint imposed at this SQL use.</summary>
     public ParameterValueConstraint Constraint { get; init; }
+    /// <summary>The fixed member, receiver and result type for a temporal conversion at this physical occurrence.</summary>
+    public JsonTemporalMemberConstraint? JsonTemporalMember { get; init; }
 }
 
 /// <summary>The logical list retained by the query even when it has no surviving SQL placeholders.</summary>
@@ -198,6 +220,8 @@ internal sealed class TemplateLayout
         }
 
         var scalarTypes = new Dictionary<SlotId, SqlTypeDescriptor>();
+        HashSet<SlotId>? pathInputs = null;
+        HashSet<SlotId>? requiredTemporalPaths = null;
         for (int i = 0; i < Parameters.Length; i++)
         {
             var occurrence = Parameters[i];
@@ -206,6 +230,18 @@ internal sealed class TemplateLayout
             if (occurrence is null || occurrence.Type is null || occurrence.Ordinal != i || occurrence.Name != expectedName)
                 throw Diagnostics.Conflict();
             ParameterConstraintValidator.ValidateMetadata(occurrence);
+            if (profile.Family == DatabaseFamily.Sqlite
+                ? occurrence.Constraint is ParameterValueConstraint.SqliteJsonMemberIndexPath or ParameterValueConstraint.SqliteJsonTemporalPath
+                : occurrence.Constraint == ParameterValueConstraint.MySqlJsonMemberIndexPath)
+                (pathInputs ??= []).Add(occurrence.Slot);
+            if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalPath)
+            {
+                if (profile.Family != DatabaseFamily.Sqlite) throw Diagnostics.Conflict();
+                (requiredTemporalPaths ??= []).Add(occurrence.Slot);
+            }
+            if (occurrence.JsonTemporalMember is not null && (occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember
+                ? profile.Family != DatabaseFamily.Sqlite : profile.Family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)))
+                throw Diagnostics.Conflict();
             if (lists.TryGetValue(occurrence.Slot, out var list))
             {
                 if (occurrence.Type != list.ElementType || occurrence.ElementIndex < 0 || occurrence.ElementIndex >= list.Count)
@@ -218,6 +254,13 @@ internal sealed class TemplateLayout
                 scalarTypes[occurrence.Slot] = occurrence.Type;
             }
         }
+        foreach (var occurrence in Parameters)
+        {
+            if (occurrence.JsonTemporalMember?.PathSlot is not { } path) continue;
+            if (pathInputs?.Contains(path) != true) throw Diagnostics.Conflict();
+            requiredTemporalPaths?.Remove(path);
+        }
+        if (requiredTemporalPaths is { Count: > 0 }) throw Diagnostics.Conflict();
     }
 }
 

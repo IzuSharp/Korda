@@ -1,3 +1,4 @@
+using System.Numerics;
 using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
@@ -28,6 +29,8 @@ internal static class StructuralFieldDispatch
             Field<int?> field => operation.Run(field),
             Field<long> field => operation.Run(field),
             Field<long?> field => operation.Run(field),
+            Field<BigInteger> field => operation.Run(field),
+            Field<BigInteger?> field => operation.Run(field),
             Field<float> field => operation.Run(field),
             Field<float?> field => operation.Run(field),
             Field<double> field => operation.Run(field),
@@ -38,10 +41,18 @@ internal static class StructuralFieldDispatch
             Field<bool?> field => operation.Run(field),
             Field<DateOnly> field => operation.Run(field),
             Field<DateOnly?> field => operation.Run(field),
+            Field<TimeSpan> field => operation.Run(field),
+            Field<TimeSpan?> field => operation.Run(field),
+            Field<SqlTupleId> field => operation.Run(field),
+            Field<SqlTupleId?> field => operation.Run(field),
             Field<TimeOnly> field => operation.Run(field),
             Field<TimeOnly?> field => operation.Run(field),
+            Field<SqlOffsetTime> field => operation.Run(field),
+            Field<SqlOffsetTime?> field => operation.Run(field),
             Field<DateTime> field => operation.Run(field),
             Field<DateTime?> field => operation.Run(field),
+            Field<DateTimeOffset> field => operation.Run(field),
+            Field<DateTimeOffset?> field => operation.Run(field),
             Field<Guid> field => operation.Run(field),
             Field<Guid?> field => operation.Run(field),
             Field<byte[]> field => operation.Run(field),

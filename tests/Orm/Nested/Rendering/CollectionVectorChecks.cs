@@ -113,7 +113,8 @@ internal static partial class CollectionSourceChecks
             SqlRenderer.Render(Sql.Select(Nested.Multiset(Source(mayRaise)).As("rows")).From(parents), maria);
             throw new Exception("The MariaDB payload guard duplicated a potentially failing scalar cell.");
         }
-        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "MultisetAgg") { }
+        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "MultisetAgg" &&
+            error.Profile == maria && error.Message == $"Nested query feature 'MultisetAgg' has no accepted lowering for '{maria.Family}'.") { }
 
         var many = Sql.Scalar(Sql.Select(other.Column("value", SqlTypes.Int64)).From(other));
         try
@@ -127,7 +128,17 @@ internal static partial class CollectionSourceChecks
             SqlRenderer.Render(Sql.Select(Nested.Multiset(Sql.Select(Sql.Rand().Nullable())).As("rows")), profile);
             throw new Exception("A volatile JSON cell reached the collection renderer.");
         }
-        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "collection.stability") { }
+        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "collection.stability" &&
+            error.Profile == profile && error.Message == $"Nested query feature 'collection.stability' has no accepted lowering for '{profile.Family}'.") { }
+
+        try
+        {
+            var decimalCell = Sql.Coalesce(Sql.Literal(1m), Sql.Literal(2m));
+            SqlRenderer.Render(Sql.Select(Nested.Multiset(Sql.Select(decimalCell)).As("rows")), profile);
+            throw new Exception("An unverified decimal expression reached SQLite nested JSON encoding.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-006" && error.Operation == "MultisetAgg" &&
+            error.Profile == profile && error.Message == "Nested cell 'decimal' has no lossless encoding for 'Sqlite'.") { }
     }
 
     private static void CheckNestedCaptures(SqliteConnection db, Table parents, Table children, SqlProfile profile, MappingServices services)

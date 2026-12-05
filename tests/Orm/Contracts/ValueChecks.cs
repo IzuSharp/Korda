@@ -15,6 +15,8 @@ internal static class ValueChecks
         ListsAndReplay();
         CaptureFailures();
         BindingAndAdmission();
+        TemporalInputContext();
+        NumericDates();
     }
 
     private static readonly SqlProfile Profile = new(DatabaseFamily.Sqlite, new Version(3, 0),
@@ -33,6 +35,45 @@ internal static class ValueChecks
         try { action(); }
         catch (KordaOrmException e) when (e.Code == code) { return e; }
         throw new InvalidOperationException($"Expected {code}");
+    }
+
+    private static void NumericDates()
+    {
+        foreach (var (token, year, month, day) in new[]
+        {
+            ("690101", 2069, 1, 1), ("700101", 1970, 1, 1), ("2.0240229e7", 2024, 2, 29),
+            ("2024.060", 2024, 2, 29), ("300.366", 301, 1, 1), ("700101.001", 700101, 1, 1),
+            ("1.20240229e8", 12024, 2, 29)
+        })
+            Require(SqlJsonNumericDate.Classify(token) == new SqlJsonNumericDate(SqlJsonNumericDateKind.CalendarDate, year, month, day), token);
+        foreach (string token in new[] { "20240229.0", "2.02402290e7", "-20240229", "5874897.366", "20230229" })
+            Require(SqlJsonNumericDate.Classify(token).Kind == SqlJsonNumericDateKind.ConversionError, token);
+        Require(SqlJsonNumericDate.Classify("0.001").Kind == SqlJsonNumericDateKind.NeedsDateOrder, "Two-digit ordinal date order");
+        foreach (string token in new[] { "42949692960101", "2147483647.001" })
+            Require(SqlJsonNumericDate.Classify(token).Kind == SqlJsonNumericDateKind.Unproven, "PostgreSQL year overflow");
+    }
+
+    private static void TemporalInputContext()
+    {
+        foreach (bool query in new[] { false, true })
+        {
+            foreach (string kind in new[] { "date", "time", "timestamp", "timestamptz" })
+            {
+                Require(SqlJsonTemporalContext.Missing(" now ", kind, query) == "temporal-transaction-start", "Missing transaction start");
+                string? order = kind == "time" ? null : "temporal-date-order";
+                Require(SqlJsonTemporalContext.Missing("04/02/29 04:05:06+00", kind, query) == order, "Date order or valid clock");
+                Require(SqlJsonTemporalContext.Missing("02/29/04 04:05:06", kind, query) == "temporal-date-order", "Date-order validity");
+                Require(SqlJsonTemporalContext.Missing("04/05/2001 06:07:08+00", kind, query) == "temporal-date-order", "Four-digit last year");
+                Require(SqlJsonTemporalContext.Missing("02/30/2001 06:00:00", kind, query) is null, "Invalid date has no missing context");
+            }
+            Require(SqlJsonTemporalContext.Missing("today", "time", query) is null, "No clock value for today");
+            Require(SqlJsonTemporalContext.Missing("2000-01-01T00:00:00", "timestamptz", query) == "temporal-session-zone", "Source zone");
+            Require(SqlJsonTemporalContext.Missing("2000-01-01T00:00:00Z", "timestamptz", query) is null, "Absolute source");
+            Require(SqlJsonTemporalContext.Missing("2000-01-01 00:00:00 America/New_York", "timestamptz", query) == "temporal-zone-rules", "Named zone");
+            Require(SqlJsonTemporalContext.Missing("2000-01-01 00:00:00 Madeup/Zone", "timestamptz", query) is null, "Unknown zone spelling");
+            Require(SqlJsonTemporalContext.Missing("\tNOW\n", "timestamptz", query) == (query ? null : "temporal-transaction-start"),
+                "Decoded or serialized whitespace");
+        }
     }
 
     private static void FrozenCells()

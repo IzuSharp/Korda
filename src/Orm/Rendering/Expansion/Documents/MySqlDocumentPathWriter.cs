@@ -11,7 +11,23 @@ internal static class MySqlDocumentPathWriter
     // for the required and nullable forms of these two built-in result types.
     internal static SqlTypeDescriptor WireType(SqlTypeDescriptor type) =>
         type == SqlTypes.Text.Descriptor ? SqlTypes.NullableText.Descriptor :
+        type.Nullability == SqlNullability.NonNull && JsonConstructorResult.CharacterLimit(type) is int width and <= 10485760
+            ? SqlTypes.NullableText.Length(width).Descriptor :
         type == Sql.JsonType.Descriptor ? Sql.NullableJsonType.Descriptor : type;
+
+    internal static JsonConstructionNode RequiredTextWire(JsonConstructionNode node, ISqlWriter writer)
+    {
+        if (node.Returning is not { Nullability: SqlNullability.NonNull } required) return node;
+        var optional = WireType(required);
+        if (optional == required) return node;
+        var profile = writer.Profile;
+        var capabilities = writer is RenderContext context ? context.Capabilities :
+            profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-path.required-text-or-json",
+                "document.json-table-path.required-result", ExpansionPhase.Dialect))
+            throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
+        return node with { Returning = optional, ResultType = optional };
+    }
 
     // SQL extraction may return NULL. The projection keeps its required logical
     // descriptor so the ordinary and compiled readers report the same failure.
@@ -57,19 +73,10 @@ internal static class MySqlDocumentPathWriter
         if (node.Arguments is [_, LiteralNode { Value: TypedLiteral.TextValue selector }] &&
             selector.Value.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
-        if (node.Returning is { } required && WireType(required) != required)
-        {
-            var profile = writer.Profile;
-            var capabilities = writer is RenderContext context ? context.Capabilities :
-                profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-            if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-path.required-text-or-json",
-                    "document.json-table-path.required-result", ExpansionPhase.Dialect))
-                throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
-            node = node with { Returning = WireType(required), ResultType = WireType(required) };
-        }
+        node = RequiredTextWire(node, writer);
         MySqlJsonOutcomePolicy.Validate(node, writer);
         bool query = node.Operation == FunctionId.JsonQuery;
-        if (query && MySqlJsonQueryNumberWriter.TryWrite(node, writer)) return;
+        if (query && (MySqlJsonQueryNumberWriter.TryWrite(node, writer) || MySqlJsonQueryTemporalWriter.TryWrite(node, writer))) return;
         var type = node.Returning ?? node.ResultType;
         bool boolean = MySqlJsonBoolean.Accepts(type);
         if (boolean) MySqlJsonBoolean.Require(writer, "json-path.scalar.boolean");

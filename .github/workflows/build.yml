@@ -93,11 +93,13 @@ jobs:
         if: contains(fromJSON(inputs.resources), 'native')
         env:
           NEED_PG: ${{ contains(fromJSON(inputs.resources), 'pg-tools') }}
+          NEED_ORM_PG: ${{ contains(fromJSON(inputs.resources), 'orm-postgres-server') }}
           NEED_QEMU: ${{ contains(fromJSON(inputs.resources), 'qemu') }}
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends zstd libssl-dev
           if [ "$NEED_PG" = true ]; then sudo apt-get install -y zlib1g-dev bison flex python3-cryptography; fi
+          if [ "$NEED_ORM_PG" = true ]; then sudo apt-get install -y libxml2-dev; fi
           if [ "$NEED_QEMU" = true ]; then sudo apt-get install -y qemu-user; fi
           python3 eng/cpp_toolchain.py
           bash eng/ci/sccache.sh install
@@ -112,7 +114,11 @@ jobs:
             sccache-linux-x64-v017-${{ hashFiles('native/dependencies.lock.json', 'CMakePresets.json') }}-
       - id: pg
         if: contains(fromJSON(inputs.resources), 'pg-tools')
-        run: echo "key=$(python3 eng/postgres-cache-key.py full)" >> "$GITHUB_OUTPUT"
+        env:
+          PG_PROFILE: ${{ contains(fromJSON(inputs.resources), 'orm-postgres-server') && 'orm' || 'full' }}
+        run: |
+          echo "profile=$PG_PROFILE" >> "$GITHUB_OUTPUT"
+          echo "key=$(python3 eng/postgres-cache-key.py "$PG_PROFILE")" >> "$GITHUB_OUTPUT"
       - name: Restore exact PostgreSQL installation
         if: steps.pg.outputs.key
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
@@ -121,7 +127,9 @@ jobs:
           path: artifacts/postgres-tools/install
       - name: Prepare pinned PostgreSQL tools for real TLS and process fault oracles
         if: steps.pg.outputs.key
-        run: bash eng/postgres-tools.sh
+        env:
+          PG_PROFILE: ${{ steps.pg.outputs.profile }}
+        run: bash eng/postgres-tools.sh "$PG_PROFILE"
       - name: Prepare PostgreSQL extensions for the ORM fixtures
         if: contains(fromJSON(inputs.resources), 'orm-postgres-server')
         run: python3 tests/Orm/Providers/PostgreSql/prepare_contrib.py artifacts/postgres-tools

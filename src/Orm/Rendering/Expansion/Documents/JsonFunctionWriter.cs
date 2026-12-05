@@ -16,6 +16,12 @@ internal static class JsonFunctionWriter
     // existing CLR codecs independently validate the precision of a read.
     internal static string? PathNumericType(SqlTypeDescriptor type)
     {
+        // PostgreSQL supplies the same integer wire type used for an ordinary
+        // field. Its registered reader checks the narrower CLR range at Read.
+        if (type == SqlTypes.Int8.Descriptor || type == SqlTypes.NullableInt8.Descriptor ||
+            type == SqlTypes.UInt8.Descriptor || type == SqlTypes.NullableUInt8.Descriptor) return "smallint";
+        if (type == SqlTypes.UInt16.Descriptor || type == SqlTypes.NullableUInt16.Descriptor) return "integer";
+        if (type == SqlTypes.UInt32.Descriptor || type == SqlTypes.NullableUInt32.Descriptor) return "bigint";
         if (type == SqlTypes.DecimalInteger.Descriptor || type == SqlTypes.NullableDecimalInteger.Descriptor) return "numeric";
         if (type.Id.Value != "decimal") return null;
         var plain = type with { Facets = type.Facets with { Precision = null, Scale = null } };
@@ -28,15 +34,24 @@ internal static class JsonFunctionWriter
     internal static string PathReturningType(SqlTypeDescriptor type)
     {
         if (PathNumericType(type) is { } numeric) return numeric;
+        if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "pg_catalog.tid";
+        if (type == SqlXml.Type.Descriptor || type == SqlTypes.NullableReference(SqlXml.Type).Descriptor) return "xml";
         if (JsonConstructorResult.Binary(type)) return "bytea";
         if (JsonConstructorResult.CharacterLimit(type) is { } length) return FormattableString.Invariant($"varchar({length})");
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "date";
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "uuid";
+        if (type.Facets.Precision is null && type.Id.Value == "interval-day-second")
+        {
+            var standard = type with { Facets = type.Facets with { Precision = 6 } };
+            if (standard == SqlTypes.DayToSecond.Descriptor || standard == SqlTypes.NullableDayToSecond.Descriptor)
+                return "interval day to second";
+        }
         if (type.Facets.Precision is int precision and >= 0 and <= 6)
         {
             var full = type with { Facets = type.Facets with { Precision = 6 } };
             string digits = precision.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (full == SqlTypes.DayToSecond.Descriptor || full == SqlTypes.NullableDayToSecond.Descriptor) return $"interval day to second({digits})";
             if (full == SqlTypes.Time.Descriptor || full == SqlTypes.NullableTime.Descriptor) return $"time({digits})";
             if (full == SqlTypes.OffsetTime.Descriptor || full == SqlTypes.NullableOffsetTime.Descriptor) return $"time({digits}) with time zone";
             if (full == SqlTypes.Timestamp.Descriptor || full == SqlTypes.NullableTimestamp.Descriptor) return $"timestamp({digits})";
@@ -67,19 +82,58 @@ internal static class JsonFunctionWriter
             else if (!MySqlJsonPacket.TryWriteUnary(node,writer)) WriteConstructor();
             return;
         }
+        if (op is FunctionId.JsonQuery or FunctionId.JsonValue or FunctionId.JsonbQuery or FunctionId.JsonbValue &&
+            node.Returning is { } returning && (returning.Id.Value == "timetz" ||
+                pg && returning.Id.Value is "xml" or "interval-day-second" or "postgresql.tid"))
+        {
+            var profile = writer.Profile;
+            var capabilities = writer is RenderContext context ? context.Capabilities :
+                profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+            var (shape, codec) = returning.Id.Value switch
+            {
+                "interval-day-second" => ("interval-day-second", "postgresql.interval-day-second.exact.v1"),
+                "postgresql.tid" => ("tid", "postgresql.tid.exact.v1"),
+                "xml" => ("xml", null),
+                _ => ("timetz", "postgresql.timetz.exact.v1")
+            };
+            var rule = capabilities.Require("document.returning", "json-path." + shape);
+            if (!pg || profile.MinimumVersion.Major != 18 || rule.State != SqlCapabilityState.Native ||
+                codec is not null && !rule.RequiredCodecIds.Contains(codec))
+                throw ExpansionSelect.Unsupported(profile, rule.ReasonId ?? "document.returning." + shape);
+            // Reject mismatched carriers and facets before generating SQL. Retain
+            // the existing diagnostic for the time-with-time-zone profile.
+            if (shape == "timetz")
+            {
+                var full = returning with { Facets = returning.Facets with { Precision = 6 } };
+                if (returning.Facets.Precision is not (>= 0 and <= 6) ||
+                    full != SqlTypes.OffsetTime.Descriptor && full != SqlTypes.NullableOffsetTime.Descriptor)
+                    throw ExpansionSelect.Unsupported(profile, rule.ReasonId ?? "document.returning.timetz");
+            }
+        }
         if (options && sqlite && op is FunctionId.JsonQuery or FunctionId.JsonValue)
         {
             SqliteJsonPathWriter.Write(node, writer);
             return;
         }
         if (pg && options && PostgresJsonPathDefaults.TryWrite(node, writer)) return;
-        if (options && op == FunctionId.JsonValue && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-            node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
+        if (options && op is FunctionId.JsonValue or FunctionId.JsonQuery && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+        {
+            node = MySqlDocumentPathWriter.RequiredTextWire(node, writer);
+            if (op == FunctionId.JsonValue)
+            {
+                if (node.Returning?.Id.Value == "date" && MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return;
+                if (writer is RenderContext context) MySqlBoundJsonQueryTemporal.CheckValueContext(node, context);
+                node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
+            }
+        }
+        if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && op is FunctionId.JsonValue or FunctionId.JsonQuery &&
+            node.Returning?.Id.Value == "timestamptz" && MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return;
         var pathResult = MySqlDocumentPathWriter.WireType(node.Returning ?? node.ResultType);
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
             op is FunctionId.JsonValue or FunctionId.JsonQuery && MySqlJsonScalarWire.TryWrite(node, writer)) return;
         if (options && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
-            MySqlJsonQueryTemporal.TryWrite(node, writer)) return;
+            (MySqlJsonConstructedResult.TryWrite(node, writer) || MySqlJsonUtcResult.TryWrite(node, writer) ||
+             MySqlJsonExactNumberResult.TryWrite(node, writer))) return;
         if (options && mysql && op == FunctionId.JsonValue &&
             pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor &&
             !JsonConstructorResult.Binary(pathResult) && !MySqlJsonBoolean.Accepts(pathResult) && !MySqlJsonUuid.Accepts(pathResult) && MySqlJsonCharacter.Width(node) is null)
@@ -127,6 +181,17 @@ internal static class JsonFunctionWriter
                 }
                 else if (pg)
                 {
+                    // PostgreSQL 18.0 can reuse the previous row's outcome on a SQL NULL input
+                    // (upstream bug 19621, fixed in 18.7). Revisiting a physical column adds
+                    // no parameter or SQL evaluation. Keep other document expressions single-use.
+                    bool guardColumn = node.Arguments[0] is ColumnNode &&
+                        (HasNonNullOutcome(node.OnEmpty) || HasNonNullOutcome(node.OnError));
+                    if (guardColumn)
+                    {
+                        writer.Write("(CASE WHEN ");
+                        Arg(0);
+                        writer.Write(" IS NULL THEN NULL ELSE ");
+                    }
                     writer.Write(query ? "JSON_QUERY(" : "JSON_VALUE(");
                     Arg(0); writer.Write(", "); Arg(1);
                     ReturnType(node.Returning ?? node.ResultType);
@@ -135,7 +200,7 @@ internal static class JsonFunctionWriter
                             JsonWrapper.Unconditional => " WITH UNCONDITIONAL WRAPPER", _ => throw Unsupported("json.wrapper") });
                     Outcome(node.OnEmpty, " ON EMPTY");
                     Outcome(node.OnError, " ON ERROR");
-                    writer.Write(")");
+                    writer.Write(guardColumn ? ") END)" : ")");
                 }
                 else if (sqlite) { writer.Write("("); Arg(0); writer.Write(" -> "); Arg(1); writer.Write(")"); }
                 else Call("JSON_EXTRACT");
@@ -283,7 +348,11 @@ internal static class JsonFunctionWriter
                     // A bare parameter or column is rejected. Keep a single visit and its SQL NULL.
                     var (open, close) = pathResult.Id.Value switch
                     {
+                        _ when PathNumericType(pathResult) is not null => ("(+(", "))"),
                         "int16" or "int32" or "int64" or "float32" or "float64" => ("(+(", "))"),
+                        "postgresql.tid" => ("pg_catalog.tidin(pg_catalog.tidout(", "))"),
+                        "xml" => ("pg_catalog.xml_in(pg_catalog.xml_out(", "))"),
+                        "interval-day-second" => ("((", ") OPERATOR(pg_catalog.+) INTERVAL '0')"),
                         "uuid" => ("pg_catalog.uuid_in(pg_catalog.uuid_out(", "))"),
                         "date" => ("pg_catalog.date_in(pg_catalog.date_out(", "))"),
                         // Adding a zero interval would fold the valid timetz endpoint 24:00 to 00:00.
@@ -313,4 +382,7 @@ internal static class JsonFunctionWriter
         KordaOrmException Unsupported(string reason) => new("KORM-DIALECT-001", reason,
             "This profile has no implemented SQL/JSON form for the requested operation and options.") { Profile = writer.Profile };
     }
+
+    private static bool HasNonNullOutcome(DocumentOutcome outcome) =>
+        outcome.Policy is DocumentOnOutcome.Value or DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject;
 }

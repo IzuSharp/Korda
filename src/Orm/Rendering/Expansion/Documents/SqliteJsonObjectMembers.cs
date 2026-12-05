@@ -10,7 +10,8 @@ internal static class SqliteJsonObjectMembers
     // visits object keys by UTF-8 byte length and then by their bytes.
     // A UTF-16 database stores text-to-BLOB casts in its own byte order. Compute
     // equivalent UTF-8 lengths and code-point sort keys in that case, including
-    // embedded NULs and supplementary characters. UTF-8 uses the original bytes.
+    // embedded NULs and supplementary characters. unicode() reports NULL for NUL,
+    // which advances one code unit and formats as 000000. UTF-8 uses the original bytes.
     private static string ReadMembers(string item) => $$"""
         WITH RECURSIVE object_input(doc,unit) AS MATERIALIZED (SELECT CAST(json({{item}}) AS BLOB),length(CAST('a' AS BLOB))),
         scan(pos,depth,quoted,escaped) AS (
@@ -39,11 +40,11 @@ internal static class SqliteJsonObjectMembers
         , latest(label,raw,choice) AS (
           SELECT label,raw,row_number() OVER(PARTITION BY label ORDER BY pos DESC) FROM member
         ), wide(label,raw,bytes,pos,cp,sort,width) AS (
-          SELECT label,raw,CAST(label AS BLOB),1,coalesce(unicode(label),0),'',0 FROM latest,object_input WHERE choice=1 AND unit=2
+          SELECT label,raw,CAST(label AS BLOB),1,unicode(label),'',0 FROM latest,object_input WHERE choice=1 AND unit=2
           UNION ALL
-          SELECT label,raw,bytes,pos+CASE WHEN cp<65536 THEN 2 ELSE 4 END,
-            coalesce(unicode(CAST(substr(bytes,pos+CASE WHEN cp<65536 THEN 2 ELSE 4 END) AS TEXT)),0),
-            sort||printf('%06x',cp),width+CASE WHEN cp<128 THEN 1 WHEN cp<2048 THEN 2 WHEN cp<65536 THEN 3 ELSE 4 END
+          SELECT label,raw,bytes,pos+CASE WHEN cp>=65536 THEN 4 ELSE 2 END,
+            unicode(CAST(substr(bytes,pos+CASE WHEN cp>=65536 THEN 4 ELSE 2 END) AS TEXT)),
+            sort||printf('%06x',cp),width+CASE WHEN cp>=65536 THEN 4 WHEN cp>=2048 THEN 3 WHEN cp>=128 THEN 2 ELSE 1 END
           FROM wide WHERE pos<=length(bytes)
         ), ranked(label,raw,width,sort) AS (
           SELECT label,raw,length(CAST(label AS BLOB)),hex(CAST(label AS BLOB)) FROM latest,object_input WHERE choice=1 AND unit=1

@@ -5,10 +5,12 @@ internal readonly record struct SqliteJsonItemMethods(bool NeedsErrors, bool Has
     internal const string Opcodes = ",'a','f','c','q','b','i','l'";
     internal const string Predicate = "s.op IN ('a','f','c','q','b','i','l')";
 
+    internal static bool ConvertsNumericItem(char kind) => kind is 'a' or 'f' or 'c' or 'q' or 'b' or 'i' or 'l';
+
     internal static SqliteJsonItemMethods For(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
         bool conversions = steps.Any(step => step.Kind is 'q' or 'b' or 'i' or 'l');
-        return new(conversions || steps.Any(step => step.Kind is 'a' or 'f' or 'c'), conversions);
+        return new(conversions || steps.Any(step => ConvertsNumericItem(step.Kind)), conversions);
     }
 
     // Integer methods round numeric items but parse string items as integer input.

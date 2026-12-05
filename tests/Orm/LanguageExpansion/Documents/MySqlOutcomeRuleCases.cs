@@ -20,6 +20,10 @@ internal static class MySqlOutcomeRuleCases
         foreach (var pair in new (SqlNode Required, SqlNode Optional)[] {
             (requiredText.Node, scalar.NullOnError().Node),
             (requiredJson.Node, query.NullOnError().Node),
+            (Sql.JsonValue(document, path).Returning(SqlTypes.Text.Length(3)).Node,
+                Sql.JsonValue(document, path).Returning(SqlTypes.NullableText.Length(3)).Node),
+            (Sql.JsonQuery(document, path).Returning(SqlTypes.Text.Length(3)).Node,
+                Sql.JsonQuery(document, path).Returning(SqlTypes.NullableText.Length(3)).Node),
             (Sql.JsonArray(requiredJson).Node, Sql.JsonArray(query.NullOnError()).Node) })
         {
             var renderer = new TestWriter(profile, _ => { });

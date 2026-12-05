@@ -20,6 +20,7 @@ import maria_json, mysql_document_paths, mysql_json_value, mysql_temporal_precis
 
 sys.path.insert(0, str(ROOT / "eng/ci"))
 from modules.orm_language_servers import SERVER_SUITES
+from Documents.verify import verify_postgres
 
 ENGINE = {"postgres": "PostgreSql", "mysql": "MySql", "mariadb": "MariaDb"}
 # ADO.NET connection strings quote values by doubling the enclosing quote.
@@ -160,6 +161,10 @@ def main():
             cases = work / "server.json"
             subprocess.run([binary, "--server", args.family, cases], check=True)
             server_checks.verify_engine(cases, ENGINE[args.family], client, env, probe_server_key=True)
+        elif args.family == "postgres":
+            directory = work / "sql"
+            subprocess.run([binary, directory], check=True)
+            verify_postgres(client, directory, env)
         else:
             directory = work / "sql"
             mysql = args.family == "mysql"

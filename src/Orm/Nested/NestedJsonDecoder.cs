@@ -39,6 +39,8 @@ public static class NestedJsonDecoder
         try
         {
             if (!reader.Read()) throw NestedDiagnostics.Payload(context);
+            if (reader.TokenType == JsonTokenType.StartObject)
+                ReadError(ref reader, context, completePayload: true);
             var elements = ReadCollectionValue(ref reader, context, readElement);
             if (reader.Read()) throw NestedDiagnostics.Payload(context);
             return elements;
@@ -85,11 +87,12 @@ public static class NestedJsonDecoder
         throw NestedDiagnostics.Payload(context);
     }
 
-    private static void ReadError(ref Utf8JsonReader reader, NestedReadContext context)
+    private static void ReadError(ref Utf8JsonReader reader, NestedReadContext context, bool completePayload = false)
     {
         if (reader.Read() && reader.TokenType == JsonTokenType.PropertyName && reader.ValueTextEquals("$korda_error"u8)
             && reader.Read() && reader.TokenType == JsonTokenType.String && reader.ValueTextEquals("nested-budget"u8)
-            && reader.Read() && reader.TokenType == JsonTokenType.EndObject)
+            && reader.Read() && reader.TokenType == JsonTokenType.EndObject
+            && (!completePayload || !reader.Read()))
             throw NestedDiagnostics.Budget(context);
         throw NestedDiagnostics.Payload(context);
     }

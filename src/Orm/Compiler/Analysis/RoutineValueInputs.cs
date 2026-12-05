@@ -41,14 +41,15 @@ internal static class RoutineValueInputs
         if (scalar is null) return null;
         if (captured == scalar.Descriptor) return scalar.Descriptor;
         if (captured == scalar.InferredDescriptor) return scalar.InferredDescriptor;
-        if (scalar.Descriptor.Id.Value is "time" or "timestamp" && captured.Facets.Precision is int digits)
+        if (scalar.Descriptor.Id.Value is "time" or "timestamp" or "timestamptz" && captured.Facets.Precision is int digits)
         {
             var temporal = SqlTypeInspection.SetPrecision(scalar.Descriptor, digits);
             return temporal == captured ? temporal : null;
         }
-        if (scalar.Carrier == SpecialType.System_Decimal && captured.Facets is { Precision: int precision, Scale: int scale })
+        if (scalar.Carrier == SpecialType.System_Decimal && captured.Facets.Precision is int precision)
         {
-            var number = SqlTypeInspection.SetPrecisionScale(scalar.Descriptor, precision, scale);
+            var number = captured.Facets.Scale is int scale ? SqlTypeInspection.SetPrecisionScale(scalar.Descriptor, precision, scale) :
+                SqlTypeInspection.SetPrecision(scalar.Descriptor, precision);
             return number == captured ? number : null;
         }
         if (scalar.Carrier != SpecialType.System_String || captured.Facets.Length is not { } width) return null;
