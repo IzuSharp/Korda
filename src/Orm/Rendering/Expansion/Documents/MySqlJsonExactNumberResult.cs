@@ -47,6 +47,15 @@ internal static class MySqlJsonExactNumberResult
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported);
         string alias = prefix + "j";
         string present = alias + ".present";
+        bool validateInput = checkedNumber && node.Arguments[0] is ParameterNode;
+        if (validateInput)
+        {
+            // Evaluate the checked conversion only in the selected SQL expression.
+            // A throwing subquery can otherwise run in an unselected outer CASE.
+            writer.Write("(CASE WHEN ABS(");
+            MySqlJsonNumericDocument.WriteValidityOperand(node.Arguments[0], writer);
+            writer.Write(")=0 THEN ");
+        }
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty);
         if (selectedNumber && node.Operation == FunctionId.JsonValue)
@@ -87,7 +96,7 @@ internal static class MySqlJsonExactNumberResult
             else MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], bound, chain, writer);
             writer.Write(" AS " + alias);
             JsonNumberDigits.Write(prefix, 65, writer, trackTrailingDigits: true);
-            writer.Write(")");
+            writer.Write(validateInput ? ") END)" : ")");
             return true;
         }
         if (bound is not null)

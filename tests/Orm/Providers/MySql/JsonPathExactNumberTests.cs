@@ -148,6 +148,17 @@ internal static class JsonPathExactNumberTests
             MustOverflow(() => StoredValueInteger(session, StringDocument(word), "$.n"), word);
         MustOverflow(() => StoredValueDecimal(session, StringDocument("1e-29")), "decimal string scale");
 
+        foreach (string raw in new[] { """{"n":7,"unused":1e131072}""", """{"n":7,"unused":[0e-16384]}""",
+            """{"n":7,"unused":"\u0000"}""", """{"n":7,"\u0000":1}""" })
+        {
+            var invalid = JsonText.Parse(raw);
+            MustOverflow(() => StoredValueDecimal(session, invalid), raw);
+            MustOverflow(() => StoredInteger(session, invalid, "$.n"), raw);
+        }
+        var valid = JsonText.Parse("""{"n":3,"unused":["\\u0000","1e131072",1e309],"n":7}""");
+        if (StoredValueDecimal(session, valid) != 7m || StoredInteger(session, valid, "$.n") != 7)
+            throw new InvalidDataException("A valid unselected member changed the checked numeric result.");
+
         foreach (var (selector, value, query) in new (string, BigInteger?, decimal?)[]
         {
             ("$.hex", 255, -23m), ("$.whole", 7, 7m), ("$.bad", -23, -23m),
