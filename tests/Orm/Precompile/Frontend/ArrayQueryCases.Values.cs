@@ -11,6 +11,13 @@ internal static partial class ArrayQueryCases
             [Case(() => Sql.Select(Sql.Cardinality(Integers, Integers.Value(RuntimeArray))))],
             ["array.captured-value"], "WholeArrayCapture", ", SqlArray<int> RuntimeArray");
 
+        int first = 7, second = -3;
+        VerifyCases(basis, profiles,
+            [Case(() => Sql.Select(Sql.ArrayGet(Integers, Sql.Array(Integers, Sql.Value(first)), Sql.One(), SqlTypes.NullableInt32))),
+             Case(() => Sql.Select(Sql.ArrayGet(Integers, Sql.Array(Integers,
+                 (IEnumerable<Field<int>>)[Sql.Value(first), Sql.Value(second)]), Sql.Two(), SqlTypes.NullableInt32)))],
+            [], "FixedArrayElementCaptures", ", int first, int second");
+
         var array = Sql.ArrayType(SqlTypes.Int32);
         var slot = Sql.Param("items", array.Type);
         const string body = "SqlRenderer.Render(Sql.Select(Sql.Cardinality(Integers, Integers.Value(items))), PostgreSqlProfile.Create()).Bind(values(items))";

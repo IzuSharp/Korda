@@ -45,6 +45,30 @@ internal static class FrontendCaptureConsumer
             try { _=compiled ? CompiledFrontendCaptures.Required(Required,Later,Open) : OrdinaryFrontendCaptures.Required(Required,Later,Open); throw new Exception("A required null input survived."); }
             catch (KordaOrmException e) when (e.Code == "KORM-BIND-004" && events.SequenceEqual(["first"])) { }
             events.Clear();
+            int? Convert(string? text)
+            {
+                events.Add("convert");
+                return text == "ok" ? 7 : throw new FormatException("observed conversion");
+            }
+            int? Converted(string? text) => compiled ? CompiledFrontendCaptures.Converted(text,Convert,Open)
+                : OrdinaryFrontendCaptures.Converted(text,Convert,Open);
+            try { _ = Converted(null); throw new Exception("A null-rejecting conversion accepted NULL."); }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-004" && events.Count == 0) { }
+            try { _ = Converted("bad"); throw new Exception("The throwing conversion returned."); }
+            catch (KordaOrmException e) when (e.Code == "KORM-TYPE-005" && e.InnerException is FormatException &&
+                events.SequenceEqual(["convert"])) { }
+            events.Clear();
+            if (Converted("ok") != 7 || !events.SequenceEqual(["convert","session"]))
+                throw new Exception("The successful conversion or session getter ran out of order.");
+            events.Clear();
+            JsonText? Malformed() { events.Add("parse"); return JsonText.Parse("{"); }
+            try
+            {
+                _ = compiled ? CompiledFrontendCaptures.Document(Malformed,Open) : OrdinaryFrontendCaptures.Document(Malformed,Open);
+                throw new Exception("Malformed JSON reached SQL execution.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-TYPE-002" && events.SequenceEqual(["parse"])) { }
+            events.Clear();
             var list = new List<int> {1,2};
             IEnumerable<int> Read() { events.Add("enumerate"); foreach(int value in list) yield return value; }
             ParameterValues Bind(ListParam<int> handle) { events.Add("bind"); return ParameterValues.Empty.WithList(handle,Read()); }

@@ -19,6 +19,13 @@ internal static class CompiledFrontendCaptures
     internal static bool? Required(Func<string> get, Func<string> later, Func<OrmSession> session) =>
         Sql.Select(Sql.Field(Sql.Value(get(), SqlTypes.Text).Eq(Sql.Value(later(), SqlTypes.Text)))).Single(session());
 
+    internal static int? Converted(string? input, Func<string?,int?> convert, Func<OrmSession> session) =>
+        Sql.Select(Sql.ValueAs(input, StaticConversion<string?,int?>.Create("observed.read",
+            SqlTypes.NullableText, SqlTypes.NullableInt32, static number => number?.ToString(), convert))).Single(session());
+
+    internal static JsonText? Document(Func<JsonText?> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(read())).Single(session());
+
     internal static bool? List(SqlProfile profile, Func<ListParam<int>,ParameterValues> bind, Func<OrmSession> session)
     {
         var items = Sql.ListParam("items", SqlTypes.Int32);

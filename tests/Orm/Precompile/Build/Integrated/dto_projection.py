@@ -69,7 +69,7 @@ def verify_frontend_captures(manifest):
     for source, classification in (("CompiledFrontendCaptures.cs", "Compiled"), ("OrdinaryFrontendCaptures.cs", "RuntimeExplicit")):
         sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == source]
         endpoints = [s["bindingIds"][0] for s in sites]
-        expected = ["execution.single"] * 5 + ["execution.first"]
+        expected = ["execution.single"] * 7 + ["execution.first"]
         if classification == "RuntimeExplicit":
             expected += ["execution.bind", "execution.render"]
         assert endpoints == expected and all(s["classification"] == classification for s in sites), sites
