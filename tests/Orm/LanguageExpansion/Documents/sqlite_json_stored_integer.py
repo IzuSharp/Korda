@@ -86,6 +86,16 @@ def verify_document_conversion(directory, run):
         ('{"n":7,"hidden":"1e131072"}', "7"), ('{"n":7,"hidden":1e131071}', "7"),
         ('{"n":7,"hidden":1e-16383}', "7"), ('{"n":7,"hidden":0e1073741823}', "7"),
     ]
+    # A stored JSON column can contain input which the public JsonText carrier rejects.
+    # PostgreSQL reports the first input-conversion error in document order.
+    inputs.extend([
+        (r'{"n":7,"x":"\ud800"}', "22P02"), (r'{"n":7,"x":"\udc00"}', "22P02"),
+        (r'{"n":7,"\ud800":1}', "22P02"), (r'{"n":7,"x":"\ud800\u000a"}', "22P02"),
+        (r'{"n":7,"x":"\uDFFF"}', "22P02"), (r'{"n":7,"x":"\ud800\udfff"}', "7"),
+        (r'{"n":7,"x":"\\ud800"}', "7"), (r'{"n":7,"x":"\uD800\uDC00"}', "7"),
+        (r'{"n":7,"h":1e131072,"x":"\u0000"}', "22003"), (r'{"n":7,"x":"\u0000","h":1e131072}', "22P05"),
+        (r'{"n":7,"h":1e131072,"x":"\ud800"}', "22003"), (r'{"n":7,"x":"\ud800","h":1e131072}', "22P02"),
+    ])
     for padding in (125, 126, 127, 128, 129):
         # Put an escape, a quoted numeric-looking token and real input on both
         # sides of the scanner's block boundary, including UTF-16 databases.
@@ -120,7 +130,7 @@ def verify_document_conversion(directory, run):
                         try:
                             row = db.execute("SELECT n FROM (" + sql + ") WHERE n IS NOT NULL", args).fetchone()
                         except sqlite3.OperationalError as error:
-                            assert str(error) == {"22003": "integer overflow", "22P05": "malformed JSON"}.get(outcome), (doc, error, outcome)
+                            assert str(error) == {"22003": "integer overflow", "22P05": "malformed JSON", "22P02": "malformed JSON"}.get(outcome), (doc, error, outcome)
                         else:
                             assert outcome == "7" and row == (7,), (receiver, kind, doc, outcome, row)
                         assert not calls, (receiver, kind, calls)
@@ -143,7 +153,7 @@ def verify_document_conversion(directory, run):
                     try:
                         value, = db.execute("SELECT v FROM result WHERE v IS NOT NULL").fetchone()
                     except sqlite3.OperationalError as error:
-                        assert str(error) == {"22003": "integer overflow", "22P05": "malformed JSON"}.get(outcome), (name, doc, outcome, error)
+                        assert str(error) == {"22003": "integer overflow", "22P05": "malformed JSON", "22P02": "malformed JSON"}.get(outcome), (name, doc, outcome, error)
                     else:
                         assert outcome == "7" and Decimal(str(value)) == 7, (name, doc, outcome, value)
                     assert not defaults

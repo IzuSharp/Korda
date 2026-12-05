@@ -8,6 +8,7 @@ internal static class SqliteRequiredJsonConsumer
     internal static void Verify(System.Data.Common.DbConnection connection, OrmSession session)
     {
         VerifyStoredInteger(session);
+        VerifyStoredInputOrder(connection, session);
         foreach (var read in new Func<OrmSession, JsonText?, BigInteger?, BigInteger?>[] {
             SqliteRequiredJsonQueries.StoredPositiveInteger, OrdinarySqliteRequiredJsonQueries.StoredPositiveInteger })
         {
@@ -311,6 +312,41 @@ internal static class SqliteRequiredJsonConsumer
             Missing(() => read(session, null));
             Missing(() => read(session, empty));
         }
+    }
+
+    private static void VerifyStoredInputOrder(System.Data.Common.DbConnection connection, OrmSession session)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMP TABLE stored_documents(d TEXT); INSERT INTO stored_documents VALUES (NULL)";
+        command.ExecuteNonQuery();
+        command.CommandText = "UPDATE stored_documents SET d=@document";
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = "@document";
+        command.Parameters.Add(parameter);
+        foreach (var (document, expectedError) in new (string Text, string? Error)[] {
+            ("""{"n":7,"x":"\uD800\uDC00"}""", null), ("""{"n":7,"x":"\\ud800"}""", null),
+            ("""{"n":7,"x":"\ud800","v":1e131072}""", "malformed JSON"),
+            ("""{"n":7,"v":1e131072,"x":"\ud800"}""", "integer overflow"),
+            ("""{"n":7,"v":1e131072,"x":"\u0000"}""", "integer overflow"),
+            ("""{"n":7,"\udc00":1}""", "malformed JSON") })
+        {
+            parameter.Value = document;
+            command.ExecuteNonQuery();
+            foreach (var read in new Func<OrmSession, BigInteger?>[] {
+                SqliteRequiredJsonQueries.StoredColumnValue, OrdinarySqliteRequiredJsonQueries.StoredColumnValue,
+                SqliteRequiredJsonQueries.StoredColumnQuery, OrdinarySqliteRequiredJsonQueries.StoredColumnQuery })
+            {
+                try
+                {
+                    if (read(session) == 7 && expectedError is null) continue;
+                }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (expectedError is not null &&
+                    error.SqliteErrorCode == 1 && error.Message.Contains(expectedError, StringComparison.Ordinal)) { continue; }
+                throw new InvalidDataException("Stored JSON input conversion lost its first failing value.");
+            }
+        }
+        command.CommandText = "DROP TABLE stored_documents";
+        command.ExecuteNonQuery();
     }
 
     private static void VerifyStoredInteger(OrmSession session)

@@ -5,6 +5,20 @@ using Korda.Orm.Execution;
 
 internal static class SqliteRequiredJsonQueries
 {
+    internal static BigInteger? StoredColumnValue(OrmSession session)
+    {
+        var stored = Table.Define(Sql.Name("stored_documents"));
+        return Sql.Select(Sql.JsonValue(stored.Column("d", Sql.GetDataType<JsonText?>()), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableDecimalInteger).NullOnError()).From(stored).Single(session);
+    }
+
+    internal static BigInteger? StoredColumnQuery(OrmSession session)
+    {
+        var stored = Table.Define(Sql.Name("stored_documents"));
+        return Sql.Select(Sql.JsonQuery(stored.Column("d", Sql.GetDataType<JsonText?>()), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableDecimalInteger).NullOnError()).From(stored).Single(session);
+    }
+
     internal static BigInteger? StoredChoiceInteger(OrmSession session, Func<JsonText?> left, Func<JsonText?> right, string path) =>
         Sql.Select(Sql.JsonValue(Sql.Coalesce(second: Sql.Value(right()), first: Sql.Value(left())), Sql.Value(path, SqlTypes.Text))
             .Returning(SqlTypes.NullableDecimalInteger).NullOnError()).Single(session);
