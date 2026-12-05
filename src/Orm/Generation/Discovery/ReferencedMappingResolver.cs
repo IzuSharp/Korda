@@ -76,7 +76,7 @@ internal static class ReferencedMappingResolver
         int index = row ? 1 : 0;
         if (arguments.Length != index + 2 || arguments[index].Value is not INamedTypeSymbol registrar ||
             arguments[index + 1].Value is not string identity || !(row ? IsDigest(identity) : ValidInventory(identity)) ||
-            !Closed(registrar) || !PublicChain(registrar) || !registrar.IsStatic ||
+            !PortableTypeIdentity.Closed(registrar) || !PublicChain(registrar) || !registrar.IsStatic ||
             !registrar.GetMembers("EnsureRegistered").OfType<IMethodSymbol>().Any(ValidMethod))
             return false;
 
@@ -90,7 +90,7 @@ internal static class ReferencedMappingResolver
 
         if (row)
         {
-            if (arguments[0].Value is not INamedTypeSymbol result || !Closed(result))
+            if (arguments[0].Value is not INamedTypeSymbol result || !PortableTypeIdentity.Closed(result))
                 return false;
             if (builtIn && (!ResultUsageDiscovery.IsBuiltInRow(result) ||
                 !Enumerable.SequenceEqual<ITypeSymbol>(result.TypeArguments, registrar.TypeArguments, SymbolEqualityComparer.Default)))
@@ -111,14 +111,6 @@ internal static class ReferencedMappingResolver
 
     private static bool PublicChain(INamedTypeSymbol type) => type.DeclaredAccessibility == Accessibility.Public
         && (type.ContainingType is null || PublicChain(type.ContainingType));
-
-    private static bool Closed(ITypeSymbol type) => type switch
-    {
-        IArrayTypeSymbol array => Closed(array.ElementType),
-        INamedTypeSymbol named => !named.IsUnboundGenericType && named.TypeKind != TypeKind.Error
-            && (named.ContainingType is null || Closed(named.ContainingType)) && named.TypeArguments.All(Closed),
-        _ => false
-    };
 
     private const string RawInventoryPrefix = "raw-bindings-v1:";
     private static bool ValidInventory(string value) => value.StartsWith(RawInventoryPrefix, StringComparison.Ordinal)

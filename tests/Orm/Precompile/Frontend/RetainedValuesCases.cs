@@ -41,6 +41,20 @@ internal static class RetainedValuesCases
                     var bytes = table.Column("c3", SqlTypes.NullableBinary);
                     return Sql.Select(count, text, bytes).From(table).ToList(session);
                 }
+                static List<int> Correlated(OrmSession session)
+                {
+                    var items = Table.Define(Sql.Name("items"));
+                    var next = Sql.Select(items.Column("i", SqlTypes.Int32).As("value")).AsTable("next");
+                    return Sql.Select(next.Column("value", SqlTypes.Int32)).From(items)
+                        .Join(next, Sql.True(), JoinKind.LateralInner).OrderBy(items.Column("i", SqlTypes.Int32).Asc()).ToList(session);
+                }
+                static List<int> UnknownAlias(OrmSession session, string alias)
+                {
+                    var items = Table.Define(Sql.Name("items"));
+                    var next = Sql.Select(items.Column("i", SqlTypes.Int32).As("value")).AsTable(alias);
+                    return Sql.Select(next.Column("value", SqlTypes.Int32)).From(items)
+                        .Join(next, Sql.True(), JoinKind.LateralInner).ToList(session);
+                }
                 static List<int> OtherOwner(OrmSession session)
                 {
                     var other = Sql.Values(Sql.Row(Sql.One()));
@@ -58,7 +72,8 @@ internal static class RetainedValuesCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 3 || sites[0].Plan is not { } plan || sites[1].Plan is not { } captured || sites[2].Plan is not null)
+        if (sites.Length != 5 || sites[0].Plan is not { } plan || sites[1].Plan is not { } captured ||
+            sites[2].Plan is not { } correlated || sites[3].Plan is not null || sites[4].Plan is not null)
             throw new InvalidOperationException("Retained VALUES ownership: " + string.Join(", ", sites.Select(s => s.Diagnostic?.ToString() ?? "compiled")));
         var ordinaryRow = Sql.Row(Sql.Literal(2), Sql.Literal("x", SqlTypes.Text), Sql.Literal(3L));
         var table = Sql.Values(ordinaryRow, ordinaryRow);
@@ -74,7 +89,25 @@ internal static class RetainedValuesCases
             throw new InvalidOperationException("Repeated VALUES rows must reuse the original five frozen scalars at eight SQL occurrences.");
         if (!CompiledSiteEmitter.TryEmit(compilation, captured, out var frozen, out reason) || frozen is null)
             throw new InvalidOperationException(reason);
-        var rewritten = RewriteVerifier.Apply(compilation, [replacement, frozen]);
+        var items = Table.Define(Sql.Name("items"));
+        var next = Sql.Select(items.Column("i", SqlTypes.Int32).As("value")).AsTable("next");
+        var joined = Sql.Select(next.Column("value", SqlTypes.Int32)).From(items)
+            .Join(next, Sql.True(), JoinKind.LateralInner).OrderBy(items.Column("i", SqlTypes.Int32).Asc());
+        foreach (var profile in profiles)
+        {
+            if (profile.Profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.MySql)
+            {
+                var expected = SqlRenderer.Render(joined, profile.Profile);
+                var actual = correlated.Variants.Single().Templates[profile.Name];
+                if (actual.Sql != expected.Sql || actual.TemplateId != expected.Id)
+                    throw new InvalidOperationException("The lateral projection changed its column identity.");
+            }
+            else if (!sites[2].RejectedProfiles.Any(p => p.Candidate.Name == profile.Name))
+                throw new InvalidOperationException("A correlated derived relation was emitted on " + profile.Name);
+        }
+        if (!CompiledSiteEmitter.TryEmit(compilation, correlated, out var lateral, out reason) || lateral is null)
+            throw new InvalidOperationException(reason);
+        var rewritten = RewriteVerifier.Apply(compilation, [replacement, frozen, lateral]);
         if (rewritten.GetDiagnostics().FirstOrDefault(d => d.Id == "CS8620") is { } nullability)
             throw new InvalidOperationException(nullability.ToString());
     }

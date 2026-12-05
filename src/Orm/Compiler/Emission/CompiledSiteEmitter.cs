@@ -191,6 +191,7 @@ internal static class CompiledSiteEmitter
             ? terminal!.RowType.ToDisplayString(rowFormat)
             : plan.DtoProjection?.ResultTypeName ?? plan.StructuralInputQuery?.DtoResultType ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
+        ImmutableArray<(LocalDeclarationStatementSyntax Original, StatementSyntax Replacement)> declarations = [];
         string helpers, replayQuery;
         ImmutableArray<(InvocationExpressionSyntax, ExpressionSyntax)> branchAssignments = [];
         if (plan.FiniteQuery is { } finite)
@@ -200,9 +201,8 @@ internal static class CompiledSiteEmitter
         }
         else if (plan.FixedCte is { } fixedCte)
         {
-            edits = [new(query.Span, "new " + qualified + ".Args()")];
-            helpers = FixedCteEmitter.Helpers(fixedCte);
-            replayQuery = "Replay()";
+            (edits, helpers, declarations) = FixedCteEmitter.Build(fixedCte, qualified);
+            replayQuery = "field.Replay()";
         }
         else if (plan.ClosedMutationCommand is { StructuralRelationCount: { } relationCount } writable)
         {
@@ -266,7 +266,7 @@ internal static class CompiledSiteEmitter
             helpers += $"\n    internal static Args Discard<T>({Orm}CapturedParameter<T> value) => default;\n";
         }
         var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync", terminal?.IsTypedRow == true, DispatchInstrumentation.For(compilation));
-        output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
+        output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, Declarations = declarations };
         missReason = null;
         return true;
     }

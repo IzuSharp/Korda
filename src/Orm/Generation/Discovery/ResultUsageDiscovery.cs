@@ -121,6 +121,10 @@ internal static class ResultUsageDiscovery
 
     internal static ResultDemand Demand(INamedTypeSymbol row, Compilation compilation, Location location, bool terminal)
     {
+        // Binding in the requesting file can see file-local names that the generated registrar cannot.
+        if (PortableTypeIdentity.ContainsFileLocalType(row))
+            return new(null, null, Diagnostic.Create(OrmGeneratorDiagnostics.UnsupportedType, location,
+                "The generated mapping cannot reference a file-local type: " + row), PortableTypeIdentity.FromSymbol(row));
         if (PortableTypeIdentity.Closed(row) && location.SourceTree is { } tree)
         {
             var syntax = SyntaxFactory.ParseTypeName(row.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));

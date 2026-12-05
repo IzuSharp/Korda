@@ -31,6 +31,21 @@ internal static class FixedCteProjectionCases
                 sample++;
             }
         }
+        foreach (string suffix in new[] { "", ".Materialize(CteMaterialization.Materialized)", ".Materialize(CteMaterialization.NotMaterialized)" })
+        {
+            string declarations = $"var t = Sql.Cte(\"q\", Sql.Select(Sql.Literal(type:SqlTypes.Int32, value:12).As(\"entry\")).Where(Sql.False())){suffix}; var r = t.As(\"r\");";
+            const string query = "Sql.Select(r.Column(\"entry\", SqlTypes.Int32)).From(r).With(t)";
+            methods.Add($"public static Query<int> Ordinary{sample}() {{ {declarations} return {query}; }}");
+            methods.Add($"public static int Execute{sample}(OrmSession s) {{ {declarations} return {query}.Single(s); }}");
+            sample++;
+        }
+        const string rawAlias = "\"\"\"\nentry\n\"\"\"";
+        string rawDeclaration = $"var t = Sql.Cte(\"q\", Sql.Select(Sql.Literal(19).As({rawAlias}))); var r = t.As({rawAlias});";
+        const string rawQuery = "Sql.Select(r.Column(\"entry\", SqlTypes.Int32)).From(r).With(t)";
+        methods.Add($"public static Query<int> Ordinary{sample}() {{ {rawDeclaration} return {rawQuery}; }}");
+        methods.Add($"public static int Execute{sample}(OrmSession s) {{ {rawDeclaration} return {rawQuery}.Single(s); }}");
+        methods.Add("public static int AfterRawLiteral() => 19;");
+        sample++;
         const string header = "Sql.WithRecursive(\"prior\", \"inner\").As(Sql.Select(Sql.Literal(77)))";
         for (int degree = 1; degree <= 22; degree++)
         {
@@ -118,6 +133,10 @@ internal static class FixedCteProjectionCases
                 throw new InvalidOperationException("Cannot emit fixed CTE: " + reason);
             rewritten.Add(replacement);
         }
-        _ = RewriteVerifier.Apply(compilation, rewritten);
+        var updated = RewriteVerifier.Apply(compilation, rewritten).SyntaxTrees.Single(t => t.FilePath == tree.FilePath);
+        static int NextLine(SyntaxTree source) => source.GetRoot().DescendantTokens()
+            .Single(t => t.ValueText == "AfterRawLiteral").GetLocation().GetMappedLineSpan().StartLinePosition.Line;
+        if (NextLine(updated) != NextLine(tree))
+            throw new InvalidOperationException("Moving multiline raw aliases changed the next user statement's source line.");
     }
 }
