@@ -475,7 +475,7 @@ def verify(db, directory):
     calls.clear()
     db.create_function("tick_child", 1, lambda word: calls.append(word) or word)
     db.execute("CREATE TABLE default_parent(parent_key INTEGER,parent_doc TEXT)")
-    db.execute("CREATE TABLE default_child(child_key INTEGER,child_word TEXT)")
+    db.execute("CREATE TABLE default_child(child_key INTEGER NOT NULL,child_word TEXT)")
     db.executemany("INSERT INTO default_parent VALUES (?,?)", [
         (0, '{}'), (1, '{}'), (3, '{}'), (0, '{"n":"actual"}'),
         (0, '{"n":null}'), (0, '{"n":[]}'), (0, None)])
@@ -501,3 +501,15 @@ def verify(db, directory):
     rows = db.execute("SELECT rank() OVER (ORDER BY word),result FROM default_ties ORDER BY result").fetchall()
     assert rows == [(1, "lower"), (1, "upper")], rows
     assert db.execute("SELECT count(*) FROM default_ties WHERE word='a'").fetchone() == (2,)
+
+    db.execute("DROP TABLE default_child")
+    db.execute("CREATE TABLE default_child(child_key INTEGER COLLATE NOCASE NOT NULL,child_word TEXT)")
+    db.execute("CREATE UNIQUE INDEX child_key_order ON default_child(child_key COLLATE BINARY)")
+    db.executemany("INSERT INTO default_child VALUES (?,?)",
+                   [(1, "first"), (2, "changed"), ("a", "lower"), ("A", "upper"), (b"a", "blob")])
+    ranks = db.execute("SELECT rank() OVER (ORDER BY child_key), child_word FROM default_child "
+                       "WHERE child_key >= 0 ORDER BY child_key, child_word").fetchall()
+    assert ranks == [(1, "first"), (2, "changed"), (3, "lower"), (3, "upper"), (5, "blob")], ranks
+    db.execute("DELETE FROM default_child WHERE typeof(child_key) = 'integer'")
+    # Non-numeric values cannot win the bounded numeric selection, even if they are the only remaining rows.
+    assert db.execute(sql("independent-error") + " FROM default_parent WHERE parent_doc=?", ('{"n":[]}',)).fetchone() == (None,)
