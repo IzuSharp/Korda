@@ -27,6 +27,8 @@ internal static partial class Program
                 ("""{"calendar.day":[700101]}""", query ? new DateOnly(1970, 1, 1) : error),
                 ("""{"calendar.day":[null]}""", error),
                 ("""{"calendar.day":20240229.0}""", error), ("""{"calendar.day":2024.002}""", new DateOnly(2024, 1, 2)),
+                ("""{"calendar.day":1e131071}""", error), ("""{"calendar.day":2147483648.001}""", error),
+                ("""{"calendar.day":42949692961301}""", error),
                 ("""{"calendar.day":300.060}""", new DateOnly(300, 3, 1)),
                 ("""{"calendar.day":300.366}""", new DateOnly(301, 1, 1)), ("""{"calendar.day":5874897.366}""", error),
                 ("""{"calendar.day":20240229}""", leap), ("""{"calendar.day":2.0240229e7}""", leap),
