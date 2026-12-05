@@ -16,7 +16,8 @@ def check_manifest(manifest):
     sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "ReusableTemplateQueries.cs"]
     compiled = [s for s in sites if s["classification"] == "Compiled"]
     refused = [s for s in sites if s["missReasons"] == ["ORMPC003"]]
-    assert len(sites) == 4 and len(compiled) == 2 and len(refused) == 2, sites
+    assert len(sites) == 9 and len(compiled) == 2 and len(refused) == 7, sites
+    assert all(s["classification"] == "RuntimeDynamic" and not s["templates"] for s in refused)
     assert all(s["templates"] and "execution.bind" in s["bindingIds"] for s in compiled)
     assert compiled[0]["siteId"] != compiled[1]["siteId"]
 
@@ -26,7 +27,7 @@ def verify(root, config, version, env, run):
     app.mkdir(exist_ok=True)
     shutil.copyfile(config, app / "NuGet.Config")
     prepare(app)
-    (app / "Program.cs").write_text("ReusableTemplateConsumer.Verify();")
+    (app / "Program.cs").write_text("await ReusableTemplateConsumer.Verify();")
     project = app / "Probe.csproj"
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
 <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>

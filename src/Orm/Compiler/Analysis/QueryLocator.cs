@@ -44,9 +44,13 @@ internal static class QueryLocator
                 _ => null,
             };
             if (name is null || !Names.Contains(name.Identifier.ValueText)) continue;
-            if (model.GetOperation(call, token) is IInvocationOperation invocation &&
-                owners.Contains(KnownMethodMatcher.Definition(invocation.TargetMethod).ContainingType))
-                yield return invocation;
+            if (model.GetOperation(call, token) is not IInvocationOperation invocation) continue;
+            var method = KnownMethodMatcher.Definition(invocation.TargetMethod);
+            if (!owners.Contains(method.ContainingType)) continue;
+            // AsCommand constructs an entry; dispatch of that already-bound entry belongs to C09.
+            if (method is { ContainingType.Name: "ExecutionCommandExtensions", Name: "Execute" or "ExecuteAsync" })
+                continue;
+            yield return invocation;
         }
     }
 }
