@@ -12,6 +12,9 @@ internal static class SqliteFloatingReturnConsumer
             if (Bits(expected) != Bits(compiled) || Bits(expected) != Bits(ordinary))
                 throw new InvalidDataException($"Expected SQLite floating result bits {Bits(expected)}, got {Bits(compiled)} / {Bits(ordinary)}.");
         }
+        Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.MixedLiteralSingle(session),
+            OrdinarySqliteFloatingReturnQueries.MixedLiteralSingle(session));
+        Equal(1.0000000596046448, SqliteFloatingReturnQueries.MixedLiteralDouble(session), OrdinarySqliteFloatingReturnQueries.MixedLiteralDouble(session));
         foreach (var (path, single, wide) in new (string,float?,double?)[] {
             ("$.n[0]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
             ("$.n[1]", (float)9.755279571778865e23, BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),

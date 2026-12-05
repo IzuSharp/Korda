@@ -32,6 +32,10 @@ foreach (int limit in new[] { 32766, 41 })
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     TemporalCarrierChecks.Run(session, DatabaseFamily.Sqlite);
+    if (NestedTemporalQueries.MixedLiteralDateValue(session) != new DateOnly(2024,2,29) || OriginalNestedTemporalQueries.MixedLiteralDateValue(session) != new DateOnly(2024,2,29))
+        throw new InvalidDataException("The fixed member in a mixed document changed its date.");
+    if (NestedTemporalQueries.MixedLiteralDateQuery(session) != new DateOnly(2024,2,29) || OriginalNestedTemporalQueries.MixedLiteralDateQuery(session) != new DateOnly(2024,2,29))
+        throw new InvalidDataException("The fixed member in a mixed document changed its date.");
     void Static<T>(Func<OrmSession,Func<string>,T?> compiled,Func<OrmSession,Func<string>,T?> original,string path,T expected) where T : struct
     {
         foreach (var read in new[] { compiled, original })
@@ -136,5 +140,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 71 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 142 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 71
+    assert len(primary) == 73 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 146 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 73

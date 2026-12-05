@@ -55,7 +55,7 @@ internal static class SqliteJsonPathWriter
             if (dynamicPath || steps.All(step => step.Kind is '.' or '['))
             {
                 temporalDocument = temporal.ProvesDocument(document, query);
-                literalTemporal = !temporalDocument && SqliteJsonLiteralInput.AllItems(document,
+                literalTemporal = !temporalDocument && SqliteJsonLiteralInput.Proves(document, steps, dynamicPath,
                     item => SqliteJsonLiteralInput.Temporal(item, temporal.Kind), singletonArraysOnly: query);
             }
             if (!temporalDocument && !literalTemporal)
@@ -75,7 +75,7 @@ internal static class SqliteJsonPathWriter
         {
             integralFloat = SqliteJsonIntegerWriter.IntegralConstructor(document, steps, dynamicPath);
             literalFloat = !integralFloat && !query && (dynamicPath || steps.All(step => step.Kind is '.' or '[')) &&
-                SqliteJsonLiteralInput.AllItems(document, SqliteJsonLiteralInput.Number);
+                SqliteJsonLiteralInput.Proves(document, steps, dynamicPath, SqliteJsonLiteralInput.Number);
             if (!integralFloat && !literalFloat)
                 throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
         }
