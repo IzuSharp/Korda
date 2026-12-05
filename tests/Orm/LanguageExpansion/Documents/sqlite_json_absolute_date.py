@@ -198,6 +198,7 @@ def verify_session_inputs(directory, run):
         db.execute("CREATE VIEW paths AS SELECT id, observed(e_time) AS error_time, observed(e_date) AS error_date FROM defaults")
         assert db.in_transaction
         for name, value in (("invalid-relative-time", "07:08:09.000000"), ("invalid-calendar", "1999-02-28"),
+                            ("compact-offset-query", "1999-02-28"), ("compact-offset-value", "1999-02-28"),
                             ("epoch-instant", "1970-01-01T00:00:00.000000Z")):
             sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
             calls.clear()

@@ -216,6 +216,11 @@ internal static class SqliteJsonLiteralResultCases
             .DefaultOnError(Table.Define(Sql.Name("paths")).Column("error_time", SqlTypes.NullableTime)), "fixed");
         Save("invalid-calendar", Sql.JsonQuery(Sql.Literal(Sql.Json("\"2024-02-30\"")), Sql.Literal("$")).Returning(SqlTypes.NullableDate)
             .DefaultOnError(errorDate), "fixed");
+        var compactOffset = Sql.Literal(Sql.Json("""{"time":"2000-02-29 040506-00:00:42"}"""));
+        Save("compact-offset-query", Sql.JsonQuery(compactOffset, Sql.Literal("$.time")).Returning(SqlTypes.NullableDate)
+            .ErrorOnEmpty().DefaultOnError(errorDate), "fixed");
+        Save("compact-offset-value", Sql.JsonValue(compactOffset, Sql.Literal("$.time")).Returning(SqlTypes.NullableDate)
+            .ErrorOnEmpty().DefaultOnError(errorDate), "fixed");
         Save("epoch-instant", Sql.JsonValue(Sql.Literal(Sql.Json("\"epoch\"")), Sql.Literal("$")).Returning(SqlTypes.NullableTimestampTz)
             .ErrorOnError(), "fixed");
         Refuse(Sql.JsonQuery(context, Sql.Literal("$.invalid")).Returning(SqlTypes.NullableDate), "temporal-domain");

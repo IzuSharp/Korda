@@ -114,6 +114,7 @@ internal static class MySqlJsonQueryTemporalWriter
             _ => null
         };
         if (text is null) return false;
+        if (item.ValueKind == JsonValueKind.String && SqliteJsonTemporalLiteral.InvalidCompactClockWithOffset(text)) return true;
         bool time = MySqlJsonTemporal.IsTime(store);
         string kind = store == "DATE" ? "date" : time ? "time" : "timestamp";
         text = SqliteJsonTemporalLiteral.Canonical(item, kind) ?? text;
