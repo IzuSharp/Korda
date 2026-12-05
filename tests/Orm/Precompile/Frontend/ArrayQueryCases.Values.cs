@@ -7,6 +7,12 @@ internal static partial class ArrayQueryCases
 {
     internal static void VerifyArrayValues(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        int? delta = 2;
+        VerifyCases(basis, profiles, [Case(() => Sql.Select(Sql.ArrayMap(Sql.ArrayType(SqlTypes.NullableInt32),
+            Sql.Array(Sql.ArrayType(SqlTypes.NullableInt32), Sql.Literal((int?)1), Sql.Literal((int?)2),
+                Sql.Literal((int?)null, SqlTypes.NullableInt32)), Sql.ArrayType(SqlTypes.NullableInt64),
+            Sql.Lambda("item", SqlTypes.NullableInt32, item => item.Add(Sql.Value(delta, SqlTypes.NullableInt32))))))],
+            [], "NullableArrayLambda", ", int? delta");
         VerifyCases(basis, profiles,
             [Case(() => Sql.Select(Sql.Cardinality(Integers, Integers.Value(RuntimeArray))))],
             ["array.captured-value"], "WholeArrayCapture", ", SqlArray<int> RuntimeArray");

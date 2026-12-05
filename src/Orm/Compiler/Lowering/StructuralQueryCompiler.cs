@@ -97,7 +97,7 @@ internal static class StructuralQueryCompiler
                 !call.Arguments.Any(a => a.Parameter?.Ordinal == 0 && Unwrap(a.Value) is IInvocationOperation receiver &&
                     matcher.Match(receiver.TargetMethod).Binding is { ResultRuleId: "document.nullable-value",
                         ParameterRoles: [_, { Role: ArgumentRole.RuntimeValue }] }) ||
-                rule is "routine.closed" or "aggregate.filter" or "document.closed-constructor" or "document.closed-query" or "document.closed-access" or
+                rule is "routine.closed" or "array.closed-lambda" or "aggregate.filter" or "document.closed-constructor" or "document.closed-query" or "document.closed-access" or
                 "document.closed-change" or "document.closed-outcome" || nested?.OperationId == "query.qualify" ||
                 DocumentScalar.OptionalDefault(nested?.OperationId) && call.Arguments.Any(a =>
                     a.Parameter?.Ordinal == 1 && a.Value.ConstantValue is not { HasValue: true, Value: null }))

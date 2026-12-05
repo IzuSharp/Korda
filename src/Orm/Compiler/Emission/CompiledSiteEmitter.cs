@@ -54,6 +54,7 @@ internal static class CompiledSiteEmitter
         if (!plan.IsNonQuery)
         {
             if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow || terminal.IsArrayRow) && plan.StructuralQuery is not null) &&
+                !(terminal.IsArrayRow && plan.StructuralInputQuery is not null) &&
                 !(terminal.IsTypedRow && plan.StructuralInputQuery?.RetainedValuesTable is not null) && plan.ScalarExpression?.Declaration?.UsesPortableCarrier != true && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
