@@ -21616,6 +21616,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.constructed-temporal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.constructed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.fixed-path.exact-number",
       "State": "Emulated",
       "ValidatorIds": [
