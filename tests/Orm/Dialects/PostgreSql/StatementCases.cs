@@ -13,6 +13,20 @@ internal static partial class Program
         var instant = Sql.Literal(new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero).AddTicks(10), SqlTypes.TimestampTz);
         var instantSql = SqlRenderer.Render(Sql.Select(instant.As("t")), Pg);
         Check(instantSql.Sql.Contains("CAST('2025-01-01 00:00:00.000001+00:00' AS timestamp(6) with time zone)"));
+        var offset = Sql.Value(Sql.Param("clock", SqlTypes.OffsetTime));
+        foreach (int precision in Enumerable.Range(0, 7))
+        {
+            var type = SqlTypes.Define<SqlOffsetTime>(SqlTypes.OffsetTime.Descriptor with
+                { Facets = new(Precision: precision) }, SqlTypes.OffsetTime);
+            var cast = SqlRenderer.Render(Sql.Select(offset.Cast(type).As("clock")), Pg);
+            Exact(cast.Sql, $"SELECT CAST($1 AS time({precision}) with time zone) AS \"clock\"");
+            Check(cast.Parameters is [{ Type.Facets.Precision: 6 }] && cast.Result.Columns.Single().Type == type.Descriptor);
+        }
+        var nanoseconds = SqlTypes.Define<SqlOffsetTime>(SqlTypes.OffsetTime.Descriptor with
+            { Facets = new(Precision: 9) }, SqlTypes.OffsetTime);
+        Reject("KORM-TYPE-006", () => SqlRenderer.Render(Sql.Select(offset.Cast(nanoseconds)), Pg));
+        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(U.Column("at", nanoseconds)).From(U), Pg));
+        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", nanoseconds))), Pg));
         var domain = DomainType<long>.Create(Sql.Name("sp.äce", """q"|:x"""), SqlTypes.Int64, _ => true);
         var f = U.Column("amount", domain.Type);
         Exact(SqlRenderer.Render(Sql.Select(f.Cast(domain.Type).As("n")).From(U), Pg).Sql,

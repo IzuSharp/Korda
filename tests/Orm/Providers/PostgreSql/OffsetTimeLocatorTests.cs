@@ -21,6 +21,13 @@ internal static partial class Program
         Check(await Sql.Select(locator.As("position")).From(heap).Where(sameRow).SingleAsync(session) == tupleId);
         Check(await Sql.Select(clock.As("clock")).From(heap).Where(sameRow).SingleAsync(session) == microseconds);
 
+        var milliseconds = SqlTypes.Define<SqlOffsetTime>(SqlTypes.OffsetTime.Descriptor with
+            { Facets = new(Precision: 3) }, SqlTypes.OffsetTime);
+        var rounded = Sql.Select(clock.Cast(milliseconds).As("clock")).From(heap).Where(sameRow);
+        Check(await rounded.SingleAsync(session) == new SqlOffsetTime(3_723_123_000_000L, -3_723));
+        Check(await Sql.Select(Sql.OffsetTime(endOfDay).Cast(milliseconds)).SingleAsync(session) == endOfDay);
+        Check(await Sql.Select(Sql.OffsetTimeNullable((SqlOffsetTime?)null).Cast(SqlTypes.Nullable(milliseconds))).SingleAsync(session) is null);
+
         var tokyoNow = await Sql.Select(Sql.CurrentOffsetTime().As("tokyo_now")).SingleAsync(session);
         Check(tokyoNow.OffsetSeconds == 9 * 3600 && tokyoNow.NanosecondsOfDay is >= 0 and <= 86_400_000_000_000L &&
               tokyoNow.NanosecondsOfDay % 1000 == 0);

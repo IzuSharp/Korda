@@ -13,6 +13,9 @@ internal sealed class SqliteWriter : IDialectRules
     {
         switch (node)
         {
+            case ParameterNode { Type.Id.Value: "timetz" } or ColumnNode { Type.Id.Value: "timetz" }:
+                throw new KordaOrmException("KORM-DIALECT-001", "Sqlite.Type", "SQLite has no offset-preserving time codec.")
+                    { Profile = writer.Profile, ExpressionPath = node.Kind.ToString() };
             case LiteralNode literal when SqliteLiteralWriter.Write(literal, writer):
                 return;
             case TruthNode truth:

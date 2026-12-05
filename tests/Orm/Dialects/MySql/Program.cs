@@ -85,6 +85,9 @@ Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("pg", AdvancedTypeCatalog.Jsonb)).From(u), profile));
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
 
+Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u), profile));
+Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+
 var list = Sql.ListParam("ids", SqlTypes.Int64);
 Fail("KORM-DIALECT-002", () => SqlRenderer.Render(query.Where(id.In(list)), profile, RenderShape.Empty.WithList(list, 65536)));
 var ranked = SqlRenderer.Render(query.DistinctOn(id).OrderBy(id.Asc()), profile);
