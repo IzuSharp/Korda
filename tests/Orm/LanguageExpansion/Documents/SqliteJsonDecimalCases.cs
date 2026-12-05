@@ -81,6 +81,45 @@ internal static class SqliteJsonDecimalCases
         }
         var unsafeChoice = Sql.Case().When(pick, boundary).Else(Sql.JsonArray(Sql.Literal("9223372036854775808")));
         Reject(Sql.JsonValue(unsafeChoice, element).Returning(SqlTypes.DecimalInteger), "integer-domain");
+        var scalarChoice = Sql.Case().When(pick, Sql.Literal((long?)long.MinValue)).Else(Sql.Literal((long?)9007199254740993L));
+        var chosenScalar = Sql.Coalesce(Sql.Literal((long?)null), scalarChoice);
+        var items = Sql.JsonArray(chosenScalar, Sql.Literal(long.MaxValue), Sql.Literal((long?)null)).NullOnNull();
+        var integers = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("ids"), items));
+        var rowPath = rows.Column("d", SqlTypes.Text);
+        var boundPath = Sql.Value(Sql.Param("selector", SqlTypes.Text));
+        foreach (var (source, selector) in new (string, Field<string>)[] {
+            ("fixed", Sql.Literal("$.ids[0]")), ("row", rowPath), ("bound", boundPath) })
+        {
+            foreach (var (receiver, selected) in new[] {
+                ("value", Sql.JsonValue(integers, selector)), ("query", Sql.JsonQuery(integers, selector)) })
+            {
+                var target = SqlTypes.NullableDecimalInteger;
+                var projection = selected.Returning(target)
+                    .DefaultOnEmpty(rows.Column("empty_result", target))
+                    .DefaultOnError(rows.Column("error_result", target));
+                var occurrence = 0;
+                var scoped = new TestWriter(profile, p =>
+                {
+                    if (p.Constraint != ParameterValueConstraint.SqliteJsonMemberIndexPath)
+                        throw new InvalidOperationException("The bound integer selector lost its path constraint.");
+                    occurrence++;
+                });
+                File.WriteAllText(Path.Combine(directory, $"sqlite-json-integer-selection-{source}-{receiver}.sql"),
+                    "SELECT " + scoped.Render(projection.Node) + " AS n FROM " +
+                    "(SELECT d,e,71 AS empty_result,-73 AS error_result FROM decimal_inputs) AS decimal_inputs");
+                if (occurrence != (source == "bound" ? 1 : 0))
+                    throw new InvalidOperationException("The selector was bound more than once or outside the parameter path.");
+            }
+        }
+        // The SQLite affinity of a stored column does not guarantee its storage class.
+        var parameter = Sql.Param("converted", SqlTypes.Int64);
+        var converted = new Field<long>(parameter.Type, new ParameterNode(parameter.Id, parameter.Type.Descriptor)
+            { ConversionId = "fixture.custom-storage" }, ParameterValues.Empty);
+        Reject(Sql.JsonValue(Sql.JsonArray(converted), rowPath).Returning(SqlTypes.DecimalInteger), "integer-domain");
+        Reject(Sql.JsonValue(Sql.JsonArray(rows.Column("e", SqlTypes.Int64)), rowPath)
+            .Returning(SqlTypes.DecimalInteger), "integer-domain");
+        Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Literal(1L), Sql.Literal(ulong.MaxValue)), rowPath)
+            .Returning(SqlTypes.NullableDecimalInteger), "integer-domain");
         Reject(Sql.JsonQuery(document, Sql.Literal("$.n.bigint() ? (exists (@)).abs()")).Returning(SqlTypes.DecimalInteger), "integer-domain");
         var unbounded = query.Returning(SqlTypes.NullableDecimal);
         File.WriteAllText(Path.Combine(directory, "sqlite-json-decimal-unbounded.sql"),
