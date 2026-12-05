@@ -38,7 +38,7 @@ internal sealed record ServerProfile(SqlProfile Profile, Version ServerVersion, 
     }
 
     internal static async Task<ServerProfile> ReadAsync(MySqlConnection connection, DatabaseFamily family,
-        MySqlTransaction? transaction, CommandOptions? options, CancellationToken cancellationToken)
+        MySqlTransaction? transaction, CommandOptions? options, CancellationToken cancellationToken, bool requireIdle = false)
     {
         RequireFamily(family);
         cancellationToken.ThrowIfCancellationRequested();
@@ -51,7 +51,7 @@ internal sealed record ServerProfile(SqlProfile Profile, Version ServerVersion, 
         command.CommandText = """
             SELECT VERSION(), @@version_comment, @@session.sql_mode, @@session.character_set_connection,
                    @@lower_case_table_names, @@session.time_zone, @@session.group_concat_max_len,
-                   @@have_compress, @@session.block_encryption_mode /*M! , @@session.old_passwords */
+                   @@have_compress, @@session.block_encryption_mode /*M! , @@session.old_passwords, @@session.in_transaction */
             """;
         await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         if (!await reader.ReadAsync(cancellationToken).ConfigureAwait(false)) throw OrmSession.Incompatible();
@@ -62,6 +62,7 @@ internal sealed record ServerProfile(SqlProfile Profile, Version ServerVersion, 
             comment.Contains("MariaDB", StringComparison.OrdinalIgnoreCase)) ||
             !maria && !comment.Contains("MySQL", StringComparison.OrdinalIgnoreCase))
             throw OrmSession.Incompatible();
+        if (maria && requireIdle && reader.GetInt32(10) != 0) throw OrmSession.Incompatible();
         if (maria && versionText.StartsWith("5.5.5-", StringComparison.Ordinal)) versionText = versionText[6..];
         var version = versionText.AsSpan();
         int suffix = version.IndexOf('-');

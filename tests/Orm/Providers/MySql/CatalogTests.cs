@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Korda.Orm;
 using Korda.Orm.Execution.Metadata;
 using Korda.Orm.MySql;
 using Korda.Orm.Schema;
@@ -6,6 +7,51 @@ using MySqlConnector;
 
 internal static class CatalogTests
 {
+    internal static async Task CheckTransactionAdmission(MySqlConnection connection, SchemaReadOptions options)
+    {
+        var catalog = new MySqlCatalogReader();
+        await using var command = connection.CreateCommand();
+        await using (var transaction = await connection.BeginTransactionAsync())
+        {
+            try
+            {
+                await catalog.ReadAsync(connection, options);
+                throw new InvalidDataException("Catalog acquisition accepted a caller-owned ADO.NET transaction.");
+            }
+            catch (InvalidOperationException) { }
+            command.Transaction = transaction;
+            command.CommandText = "SELECT 1";
+            if (Convert.ToInt32(await command.ExecuteScalarAsync()) != 1)
+                throw new InvalidDataException("The caller's transaction was unusable after catalog rejection.");
+            await transaction.RollbackAsync();
+        }
+
+        if (options.Profile.Family != DatabaseFamily.MariaDb) return;
+        command.Transaction = null;
+        foreach (string mode in new[] { "READ ONLY", "READ WRITE" })
+        {
+            command.CommandText = "START TRANSACTION " + mode;
+            await command.ExecuteNonQueryAsync();
+            try
+            {
+                try
+                {
+                    await catalog.ReadAsync(connection, options);
+                    throw new InvalidDataException("Catalog acquisition accepted a SQL-opened MariaDB transaction.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-EXEC-001") { }
+                command.CommandText = "SELECT @@session.in_transaction";
+                if (Convert.ToInt32(await command.ExecuteScalarAsync()) != 1)
+                    throw new InvalidDataException("Catalog acquisition changed the caller's MariaDB transaction.");
+            }
+            finally
+            {
+                command.CommandText = "ROLLBACK";
+                await command.ExecuteNonQueryAsync();
+            }
+        }
+    }
+
     internal static async Task CheckTemporaryTables(MySqlConnection connection, SchemaReadOptions options)
     {
         await using var command = connection.CreateCommand();

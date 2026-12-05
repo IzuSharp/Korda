@@ -143,6 +143,7 @@ try
     var reader = new MySqlCatalogReader();
     var catalogOptions = new SchemaReadOptions(profile,[new("*",db.Database,"korda_driver_*")],[],
         new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record);
+    await CatalogTests.CheckTransactionAdmission(db, catalogOptions);
     var snapshot = await reader.ReadAsync(db,catalogOptions);
     await CatalogTests.CheckTemporaryTables(db, catalogOptions);
     await CatalogTests.CheckCoherence(db,endpoint,catalogOptions);

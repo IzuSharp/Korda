@@ -49,7 +49,7 @@ public sealed class MySqlCatalogReader : ISchemaCatalogReader
         SchemaReadOptions options, CancellationToken token)
     {
         var family = options.Profile.Family;
-        var verified = await ServerProfile.ReadAsync(db,family,null,null,token).ConfigureAwait(false);
+        var verified = await ServerProfile.ReadAsync(db,family,null,null,token, requireIdle: true).ConfigureAwait(false);
         if (options.Profile != verified.Profile) throw OrmSession.Incompatible();
         var tables = new Dictionary<SchemaQualifiedName,Relation>();
         var types = new Dictionary<SchemaId,SchemaType>();
