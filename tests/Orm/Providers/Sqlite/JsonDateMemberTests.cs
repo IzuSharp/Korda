@@ -127,6 +127,9 @@ internal static partial class Program
             Check(Read("2024-01-01 00:00:00.000001+15:59:59") == new DateTimeOffset(2023, 12, 31, 8, 0, 1, TimeSpan.Zero));
             Check(Read("2024-01-01 12:34:56.123456-000042") ==
                 new DateTimeOffset(2024, 1, 1, 13, 16, 56, TimeSpan.Zero).AddMilliseconds(123));
+            Check(Read("2024-02-29T00:00:00+00:00:01") == new DateTimeOffset(2024, 2, 28, 23, 59, 59, TimeSpan.Zero));
+            Check(Read("2024-02-29T00:00:00.12-00:00:01") ==
+                new DateTimeOffset(2024, 2, 29, 0, 0, 1, TimeSpan.Zero).AddMilliseconds(120));
             Check(Read("2024-01-01 12:34:56.123456+155959") is null);
             Check(Read("0001-01-01 00:00:01.000001+16:00") is null);
             foreach (var word in new[] { "0001-01-01 00:00:01.000001+00:01:00", "9999-12-31 23:59:58.000001-00:01:00" })

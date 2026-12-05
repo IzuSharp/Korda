@@ -84,25 +84,26 @@ internal static class SqliteJsonFrozenTemporal
         throw Unproven(mysql);
     }
 
-    private static bool CanonicalShape(ReadOnlySpan<char> text, string kind)
+    internal static bool CanonicalShape(ReadOnlySpan<char> text, string kind)
     {
         bool day = text.Length >= 10 && text[4] == '-' && text[7] == '-' && DigitsOnly(text[..4]) &&
             !text.StartsWith("0000") && DigitsOnly(text.Slice(5, 2)) && DigitsOnly(text.Slice(8, 2));
         if (kind == "date") return day && text.Length == 10;
         if (kind != "time")
         {
-            if (!day || text.Length < 26 || text[10] is not (' ' or 'T')) return false;
+            if (!day || text.Length < 19 || text[10] is not (' ' or 'T')) return false;
             text = text[11..];
         }
         if (kind == "timestamptz")
         {
-            if (text.Length < 16) return false;
-            var offset = text[15..];
+            int start = text.IndexOfAny("+-Zz");
+            if (start < 8) return false;
+            var offset = text[start..];
             if (!offset.Equals("Z", StringComparison.OrdinalIgnoreCase) && !NumericOffset(offset)) return false;
-            text = text[..15];
+            text = text[..start];
         }
-        return text.Length == 15 && text[2] == ':' && text[5] == ':' && text[8] == '.' &&
-            DigitsOnly(text[..2]) && DigitsOnly(text.Slice(3, 2)) && DigitsOnly(text.Slice(6, 2)) && DigitsOnly(text[9..]) &&
+        return (text.Length == 8 || text.Length is >= 10 and <= 15 && text[8] == '.' && DigitsOnly(text[9..])) &&
+            text[2] == ':' && text[5] == ':' && DigitsOnly(text[..2]) && DigitsOnly(text.Slice(3, 2)) && DigitsOnly(text.Slice(6, 2)) &&
             // PostgreSQL accepts an end-of-day clock and can normalize leap seconds.
             // Their checked wire outcomes need separate rules.
             int.Parse(text[..2], CultureInfo.InvariantCulture) < 24 && int.Parse(text.Slice(3, 2), CultureInfo.InvariantCulture) < 60 &&

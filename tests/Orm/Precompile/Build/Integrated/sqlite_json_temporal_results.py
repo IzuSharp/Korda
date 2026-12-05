@@ -151,6 +151,15 @@ foreach (int limit in new[] { 32766, 41 })
             new DateTimeOffset(300,2,28,23,59,59,TimeSpan.Zero).AddTicks(1234560));
         Frozen(utcCalls, """{"selected":"2024-01-01 12:34:56.123456-000042"}""",
             new DateTimeOffset(2024,1,1,13,16,56,TimeSpan.Zero).AddTicks(1234560));
+        Frozen(utcCalls, """{"selected":"2024-02-29T00:00:00+00:00:01"}""", new DateTimeOffset(2024,2,28,23,59,59,TimeSpan.Zero));
+        Frozen(utcCalls, """{"selected":"2024-02-29T00:00:00.12-00:00:01"}""",
+            new DateTimeOffset(2024,2,29,0,0,1,TimeSpan.Zero).AddMilliseconds(120));
+        Frozen<TimeOnly>([NestedTemporalQueries.FrozenTimeValue, OriginalNestedTemporalQueries.FrozenTimeValue,
+            NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery],
+            """{"selected":"12:13:14"}""", new TimeOnly(12,13,14));
+        Frozen<DateTime>([NestedTemporalQueries.FrozenStampValue, OriginalNestedTemporalQueries.FrozenStampValue,
+            NestedTemporalQueries.FrozenStampQuery, OriginalNestedTemporalQueries.FrozenStampQuery],
+            """{"selected":"0300-02-28T23:59:59.1"}""", new DateTime(300,2,28,23,59,59).AddMilliseconds(100));
         foreach (var read in utcCalls)
             Check(s => _ = read(s, () => Sql.Json("""{"selected":"2020-02-03 12:13:14.123456"}""")),
                 "document.sqlite.json-path.temporal-session-zone");
