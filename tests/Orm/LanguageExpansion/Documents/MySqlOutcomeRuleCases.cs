@@ -58,11 +58,11 @@ internal static class MySqlOutcomeRuleCases
         catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule")
         { refused = true; }
         if (!refused) throw new Exception("A numeric JSON_VALUE accepted a changed selection rule.");
-        var temporalRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.checked-path.temporal");
+        var capturedTemporalRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.checked-path.temporal");
         var dynamicDate = Sql.JsonValue(document, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableDate);
         foreach (var (capability, operation) in new[] {
             (valueRule, "document.returning"),
-            (temporalRule with { LoweringRuleId = valueRule.LoweringRuleId }, "document.returning.unimplemented-or-invalid-rule") })
+            (capturedTemporalRule with { LoweringRuleId = valueRule.LoweringRuleId }, "document.returning.unimplemented-or-invalid-rule") })
         {
             var changed = profile with { Rules = new WrongRule(capability) };
             try { _ = new TestWriter(changed, _ => throw new Exception("Rejected temporal selector read an operand.")).Render(dynamicDate.Node); }
