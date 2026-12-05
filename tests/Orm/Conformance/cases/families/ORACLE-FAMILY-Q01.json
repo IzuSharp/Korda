@@ -64,7 +64,7 @@
     "reason": "Each author group is ordered by descending price and the unique book ID.",
     "ruleId": "distinct-on-first-row",
     "expectedKorda": "Use native DISTINCT ON on PostgreSQL; each other profile filters the rank in a derived table and hides it from the visible degree.",
-    "upstreamBehavior": "SelectQueryImpl uses its own hidden aliases and projection/order rewriting on emulated profiles."
+    "upstreamBehavior": "On SQLite the pinned renderer puts author_id, price and id in the outer ORDER BY after projecting only Id and AuthorId. SQLite 3.45.3 rejects the unprojected author_id."
   },
   "rowComparison": {
     "mode": "ordered",
