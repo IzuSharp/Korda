@@ -32,6 +32,9 @@ internal static class PostgresJsonPathDefaults
         string onError = SelectedOutcome(node.OnError, false);
         string onEmpty = SelectedOutcome(node.OnEmpty, true);
         string probe = "DEFAULT CAST(" + marker + " AS " + result + ")";
+        // PostgreSQL 18.0 can retain a JSON-valued subquery's previous SQL NULL flag
+        // across rescans. CASE establishes the observed result for the current row.
+        string observed = "CASE WHEN d IS NOT NULL THEN " + native + " NULL ON EMPTY NULL ON ERROR) END";
         // Only probe when the native result is SQL NULL. A non-null probe default
         // then identifies its outcome without colliding with a legitimate result,
         // even if a successful conversion returns the marker itself or SQL NULL.
@@ -39,7 +42,7 @@ internal static class PostgresJsonPathDefaults
             "] WHEN v IS NOT NULL THEN ARRAY[v::" + carrier + "] WHEN " +
             native + " " + probe + " ON EMPTY NULL ON ERROR) IS NOT NULL THEN " + onEmpty + " WHEN " +
             native + " NULL ON EMPTY " + probe + " ON ERROR) IS NOT NULL THEN " + onError + " ELSE ARRAY[v::" + carrier +
-            "] END FROM (SELECT d,p," + native + " NULL ON EMPTY NULL ON ERROR) AS v FROM (SELECT ");
+            "] END FROM (SELECT d,p," + observed + " AS v FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d, CAST(");
         writer.Visit(path, 0);

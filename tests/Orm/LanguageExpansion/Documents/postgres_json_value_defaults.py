@@ -136,9 +136,11 @@ def verify_typed_values(directory, run, paths, documents, literal):
                     ef, rf = f"{literal(empty)}::{target}", f"{literal(error)}::{target}"
                     native = f"JSON_VALUE(d,{literal(path)} RETURNING {target} DEFAULT {ef} ON EMPTY DEFAULT {rf} ON ERROR)"
                     cast = "::text" if target == "json" else ""
+                    # PG 18.0 can carry a preceding NULL into a native JSON expression in a predicate.
+                    # The result of a SQL NULL document is defined independently of its outcome defaults.
                     def compare(actual, expected, wrapper):
                         queries.append(f"SELECT count(*) FROM (VALUES {rows}) docs(d) CROSS JOIN (SELECT {ef} AS e,{rf} AS r) defaults "
-                                       f"WHERE ({actual}){cast} IS DISTINCT FROM ({expected}){cast}")
+                                       f"WHERE ({actual}){cast} IS DISTINCT FROM (CASE WHEN d IS NOT NULL THEN {expected} END){cast}")
                         identities.append((path, empty, error, wrapper))
                     compare(expression, native, "scalar")
                     for label, wrapping in (("without", "WITHOUT WRAPPER"), ("conditional", "WITH CONDITIONAL WRAPPER"),
