@@ -11,6 +11,10 @@ using TestProducer;
 [assembly: CompiledRow(typeof(string), typeof(WrongRegistrar), Evidence.RowIdentity)]
 #elif OPEN_ROW
 [assembly: CompiledRow(typeof(List<>), typeof(RowRegistrar), Evidence.RowIdentity)]
+#elif VOID_ROW
+[assembly: CompiledRow(typeof(void), typeof(RowRegistrar), Evidence.RowIdentity)]
+#elif REF_LIKE_ROW
+[assembly: CompiledRow(typeof(Span<int>), typeof(RowRegistrar), Evidence.RowIdentity)]
 #elif INVALID_HASH
 [assembly: CompiledRawBindings(typeof(RawRegistrar), "invalid")]
 #endif
