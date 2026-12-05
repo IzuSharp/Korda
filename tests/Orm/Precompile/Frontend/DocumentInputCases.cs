@@ -59,6 +59,10 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(AdvancedTypeCatalog.Citext.Type.AsNullableReference()))),
             Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(AdvancedTypeCatalog.Ltree.Type))),
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(AdvancedTypeCatalog.Ltree.Type.AsNullableReference()))),
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(AdvancedTypeCatalog.Hstore.Type).NullOnError())),
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(AdvancedTypeCatalog.Hstore.Type.AsNullableReference()).NullOnError())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(AdvancedTypeCatalog.Hstore.Type).NullOnError())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(AdvancedTypeCatalog.Hstore.Type.AsNullableReference()).NullOnError())),
             Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(AdvancedTypeCatalog.Hstore.Type))),
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(AdvancedTypeCatalog.Hstore.Type.AsNullableReference())))
         ], [], "PostgresJsonExtensions", ", JsonText? OptionalDocument, string RuntimePath");

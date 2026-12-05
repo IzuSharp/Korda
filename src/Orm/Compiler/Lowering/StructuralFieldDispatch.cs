@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Numerics;
 using Microsoft.CodeAnalysis;
 
@@ -43,6 +44,7 @@ internal static class StructuralFieldDispatch
             Field<DateOnly?> field => operation.Run(field),
             Field<TimeSpan> field => operation.Run(field),
             Field<TimeSpan?> field => operation.Run(field),
+            Field<ImmutableDictionary<string, string?>> field => operation.Run(field),
             Field<SqlRange<int>> field => operation.Run(field),
             Field<SqlRange<int>?> field => operation.Run(field),
             Field<SqlRange<long>> field => operation.Run(field),
