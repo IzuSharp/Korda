@@ -19,9 +19,8 @@ internal static class SqliteJsonPathWriter
         bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor || node.ResultType == SqlTypes.Boolean.Descriptor;
         bool bigInteger = node.ResultType == SqlTypes.DecimalInteger.Descriptor || node.ResultType == SqlTypes.NullableDecimalInteger.Descriptor;
         var bounds = SqliteJsonIntegerWriter.Bounds(bigInteger ? SqlTypes.Int64.Descriptor : node.ResultType);
-        var defaultPrecision = node.ResultType with { Facets = node.ResultType.Facets with { Precision = 6 } };
-        bool interval = (node.ResultType.Facets.Precision ?? 6) is >= 0 and <= 6 &&
-            (defaultPrecision == SqlTypes.NullableDayToSecond.Descriptor || defaultPrecision == SqlTypes.DayToSecond.Descriptor);
+        bool interval = node.ResultType.Id.Value == "interval-day-second" &&
+            SqliteJsonFrozenTemporal.Supports(node.ResultType, sqlite: true);
         bool integral = boolean || bounds.HasValue || interval;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor || node.ResultType == SqlTypes.Uuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
