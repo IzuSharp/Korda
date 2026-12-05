@@ -27,6 +27,19 @@ internal static partial class Program
         throw new InvalidOperationException("Expected diagnostic " + code + (path is null ? "" : " at " + path));
     }
 
+    private static void RejectFeature(SqlNode node, SqlProfile profile, string operation, string path)
+    {
+        try { RelationalValidator.ValidateProfile(node, profile); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001")
+        {
+            Require(e.Operation == operation && e.Profile == profile && e.ExpressionPath == path &&
+                e.Message == $"Feature '{operation}' is not supported by profile '{profile.Family}'.",
+                $"Unexpected {operation} diagnostic at {e.ExpressionPath}: {e.Message}");
+            return;
+        }
+        throw new InvalidOperationException("Expected an unsupported relational feature: " + operation);
+    }
+
     private static Field<int> Number(int value, string alias = "n") => Sql.Literal(value, SqlTypes.Int32).As(alias);
     private static Table TableNamed(string name) => Table.Define(new([name]));
     private static SqlProfile Profile(DatabaseFamily family, string transport = "mysqlconnector.text") =>
@@ -55,13 +68,13 @@ internal static partial class Program
         var cast = Sql.Select(Number(3).Cast(SqlTypes.Int32));
         Reject("KORM-QUERY-002", () => left.Union(cast), "Set.Columns[0].ConversionId");
 
-        foreach (var operation in new[] { left.IntersectAll(right), left.ExceptAll(right) })
+        foreach (var (operation, feature) in new[] { (left.IntersectAll(right), "IntersectAll"), (left.ExceptAll(right), "ExceptAll") })
         {
             foreach (var family in Enum.GetValues<DatabaseFamily>())
             {
                 var profile = Profile(family);
                 if (family == DatabaseFamily.Sqlite)
-                    Reject("KORM-DIALECT-001", () => RelationalValidator.ValidateProfile(operation.Node, profile));
+                    RejectFeature(operation.Node, profile, feature, "Set.Operation");
                 else RelationalValidator.ValidateProfile(operation.Node, profile);
             }
         }
@@ -106,7 +119,7 @@ internal static partial class Program
         {
             var tree = one.With(hinted).Node;
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-                Reject("KORM-DIALECT-001", () => RelationalValidator.ValidateProfile(tree, Profile(family)));
+                RejectFeature(tree, Profile(family), "Cte.Materialize", "Cte.Materialization");
             else RelationalValidator.ValidateProfile(tree, Profile(family));
         }
     }

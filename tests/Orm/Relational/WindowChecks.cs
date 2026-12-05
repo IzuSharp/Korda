@@ -43,10 +43,11 @@ internal static partial class Program
         foreach (var family in Enum.GetValues<DatabaseFamily>())
         {
             var profile = Profile(family);
-            foreach (var node in new[] { groups.Node, rows.Exclude(WindowExclusion.NoOthers).Node })
+            foreach (var (node, path) in new[] { (groups.Node, "Window.Frame.Unit"),
+                (rows.Exclude(WindowExclusion.NoOthers).Node, "Window.Frame.Exclusion") })
             {
                 if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-                    Reject("KORM-DIALECT-001", () => RelationalValidator.ValidateProfile(node, profile));
+                    RejectFeature(node, profile, "Window.Frame", path);
                 else RelationalValidator.ValidateProfile(node, profile);
             }
         }
@@ -105,13 +106,13 @@ internal static partial class Program
             var dynamic = simple.RowsBetween(bound, WindowBound.CurrentRow);
             RelationalValidator.ValidateProfile(dynamic.Node, profile);
             if (family == DatabaseFamily.MariaDb)
-                Reject("KORM-DIALECT-001", () => RelationalValidator.ValidateProfile(dynamic.Node, Profile(family, "prepared")));
+                RejectFeature(dynamic.Node, Profile(family, "prepared"), "Window.Frame.ParameterTransport", "Window.Frame.Start.OffsetExpression");
             var arithmetic = simple.RowsBetween(WindowBound.Preceding(frozen.Add(1L)), WindowBound.CurrentRow);
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-                Reject("KORM-DIALECT-001", () => RelationalValidator.ValidateProfile(arithmetic.Node, profile));
+                RejectFeature(arithmetic.Node, profile, "Window.Frame.OffsetExpression", "Window.Frame.Start.OffsetExpression");
             else RelationalValidator.ValidateProfile(arithmetic.Node, profile);
-            var variable = simple.RowsBetween(WindowBound.Preceding(table.Column("delta", SqlTypes.Int64)), WindowBound.CurrentRow);
-            Reject("KORM-DIALECT-001", () => RelationalValidator.ValidateProfile(variable.Node, profile));
+            var variable = simple.RowsBetween(WindowBound.CurrentRow, WindowBound.Following(table.Column("delta", SqlTypes.Int64)));
+            RejectFeature(variable.Node, profile, "Window.Frame.OffsetExpression", "Window.Frame.End.OffsetExpression");
         }
     }
 }

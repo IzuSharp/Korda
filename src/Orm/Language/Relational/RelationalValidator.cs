@@ -132,38 +132,40 @@ internal static class RelationalValidator
                 break;
             case CteDefinitionNode { Materialization: not CteMaterialization.Default } cte
                 when cte.Body is DmlNode || profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb:
-                Unsupported("Cte.Materialize");
+                Unsupported("Cte.Materialize", "Cte.Materialization");
                 break;
             case SetNode { Operation: SetOperationKind.IntersectAll or SetOperationKind.ExceptAll } set
                 when profile.Family == DatabaseFamily.Sqlite:
-                Unsupported(set.Operation.ToString());
+                Unsupported(set.Operation.ToString(), "Set.Operation");
                 break;
             case WindowNode { Frame: { } frame }:
                 if ((frame.Unit == WindowFrameUnit.Groups || frame.Exclusion.HasValue) &&
                     profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-                    Unsupported("Window.Frame");
-                CheckOffset(frame.Start.OffsetExpression);
-                CheckOffset(frame.End.OffsetExpression);
+                    Unsupported("Window.Frame", frame.Unit == WindowFrameUnit.Groups ? "Window.Frame.Unit" : "Window.Frame.Exclusion");
+                CheckOffset(frame.Start.OffsetExpression, "Window.Frame.Start.OffsetExpression");
+                CheckOffset(frame.End.OffsetExpression, "Window.Frame.End.OffsetExpression");
                 break;
         }
         foreach (var child in QueryExpressions.Children(node))
             ValidateProfile(child, profile);
 
-        void Unsupported(string operation) =>
-            throw new KordaOrmException("KORM-DIALECT-001", operation, "The selected profile does not support this relational feature.") { Profile = profile };
+        void Unsupported(string operation, string path) =>
+            throw new KordaOrmException("KORM-DIALECT-001", operation,
+                $"Feature '{operation}' is not supported by profile '{profile.Family}'.")
+                { Profile = profile, ExpressionPath = path };
 
-        void CheckOffset(SqlNode? expression)
+        void CheckOffset(SqlNode? expression, string path)
         {
             if (expression is null or LiteralNode) return;
             if (expression is ParameterNode)
             {
                 if (profile.Family == DatabaseFamily.MariaDb &&
                     (!profile.Settings.TryGetValue("command_transport", out var transport) || transport != "mysqlconnector.text"))
-                    Unsupported("Window.Frame.ParameterTransport");
+                    Unsupported("Window.Frame.ParameterTransport", path);
                 return;
             }
             if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb || !ConstantOffset(expression))
-                Unsupported("Window.Frame.OffsetExpression");
+                Unsupported("Window.Frame.OffsetExpression", path);
         }
     }
 
