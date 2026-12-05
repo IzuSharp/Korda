@@ -86,13 +86,24 @@ def verify(directory, run):
                             "9223372036854775808", '"-17"', '"NaN"', "null", "true", "[]", "{}"]] + ["{}", None]
         db.executemany("INSERT INTO decimal_inputs(d) VALUES(?)", [(d,) for d in integer_sources])
         values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(integer_sources))
+        for name, path in (("", "$.n.bigint()"), ("positive-", "$.n.bigint() ? (@ > 0)"),
+                           ("sized-", "$.n.size() ? (exists (@))"),
+                           ("nonnegative-", '$.n.integer() ? (@.type() == "number") ? (@ >= 0)')):
+            for receiver in ("value", "query"):
+                sql = (directory / f"sqlite-json-bounded-bigint-{name}{receiver}.sql").read_text()
+                expected = json.loads(run(f"""SELECT json_agg((JSON_{receiver}(d::json, '{path}' RETURNING numeric))::text ORDER BY i)
+                    FROM (VALUES {values}) input(i,d)"""))
+                actual = db.execute(sql + " ORDER BY rowid").fetchall()
+                for source, (value,), reference in zip(integer_sources, actual, expected, strict=True):
+                    assert value == (int(reference) if reference is not None else None), (path, receiver, source, value, reference)
+        db.execute("DELETE FROM decimal_inputs")
+        db.executemany("INSERT INTO decimal_inputs(e) VALUES(?)", [(1,), (0,), (None,)])
         for receiver in ("value", "query"):
-            sql = (directory / f"sqlite-json-bounded-bigint-{receiver}.sql").read_text()
-            expected = json.loads(run(f"""SELECT json_agg((JSON_{receiver}(d::json, '$.n.bigint()' RETURNING numeric))::text ORDER BY i)
-                FROM (VALUES {values}) input(i,d)"""))
-            actual = db.execute(sql + " ORDER BY rowid").fetchall()
-            for source, (value,), reference in zip(integer_sources, actual, expected, strict=True):
-                assert value == (int(reference) if reference is not None else None), (receiver, source, value, reference)
+            sql = (directory / f"sqlite-json-bounded-bigint-choice-{receiver}.sql").read_text()
+            chosen = "coalesce(CASE WHEN e=1 THEN '[-9223372036854775808]'::jsonb ELSE '[9007199254740993]'::jsonb END,'[9007199254740993]'::jsonb)"
+            expected = json.loads(run(f"""SELECT json_agg((JSON_{receiver}({chosen}, '$[0]' RETURNING numeric))::text ORDER BY i)
+                FROM (VALUES (1,1),(2,0),(3,NULL)) input(i,e)"""))
+            assert [v for (v,) in db.execute(sql + " ORDER BY rowid")] == [int(v) for v in expected]
         for precision, scale in [(1, 0), (6, 2), (12, 6), (28, 14), (28, 28), (28, 0)]:
             high = "9" * (precision-scale) or "0"
             high += "." + "9" * scale if scale else "."

@@ -16,7 +16,30 @@ internal static class SqliteJsonIntegerWriter
 
     internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
-        if (steps is [.., { Kind: 's' or 'i' or 'l' }]) return true;
+        // Filters keep their input item intact, including a signed range established
+        // by size(), integer() or bigint(). A later transformation starts a new proof.
+        for (int index = steps.Count - 1; index >= 0; index--)
+        {
+            if (steps[index].Kind is 's' or 'i' or 'l') return true;
+            if (!SqliteJsonFilter.IsFilter(steps[index])) break;
+        }
+        return BoundedDocument(document, steps);
+    }
+
+    private static bool BoundedDocument(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    {
+        // Each selected branch must supply a bounded integer at the same path.
+        // The renderer still evaluates the original conditions and arguments.
+        switch (document)
+        {
+            case NullabilityNode { ConversionId: null } nullable:
+                return BoundedDocument(nullable.Value, steps);
+            case FunctionNode { Function: FunctionId.Coalesce, Distinct: false, ConversionId: null } choice:
+                return choice.Arguments.Length >= 2 && choice.Arguments.All(branch => BoundedDocument(branch, steps));
+            case CaseNode { ConversionId: null } choice:
+                return !choice.Branches.IsEmpty && choice.Branches.All(branch => BoundedDocument(branch.Result, steps)) &&
+                    (choice.Else is null || BoundedDocument(choice.Else, steps));
+        }
         var item = SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true);
         return item is not null && SqlSemanticBuilder.RelationalFieldType(item)?.Id.Value is
             "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64";

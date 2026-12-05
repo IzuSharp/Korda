@@ -58,6 +58,16 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.bigint()"))
             .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
 
+    internal static System.Numerics.BigInteger? FilteredInteger(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n.bigint() ? (@ > 0)"))
+            .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
+
+    internal static System.Numerics.BigInteger? IntegerChoice(OrmSession session, int pick, Func<long?> left, Func<long?> right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Case().When(Sql.Value(pick).Eq(Sql.One()),
+            Sql.JsonArray(Sql.Value(left(), SqlTypes.NullableInt64)).NullOnNull()).Else(
+            Sql.JsonArray(Sql.Value(right(), SqlTypes.NullableInt64)).NullOnNull()), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
+
     internal static string? SerializedText(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).WithConditionalWrapper()
             .Returning(SqlTypes.NullableText.Length(7)).DefaultOnError(Sql.Literal("bad", SqlTypes.NullableText.Length(7)))).Single(session);
