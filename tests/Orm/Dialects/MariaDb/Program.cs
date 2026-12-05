@@ -12,6 +12,19 @@ var u = users.As("u");
 var uid = u.Column("id", SqlTypes.Int64);
 var uscore = u.Column("score", SqlTypes.NullableInt32);
 var slot = Sql.Param("id", SqlTypes.Int64);
+var unsafeSort = Sql.Rand().Asc().NullsLast();
+var orderingError = Reject("KORM-DIALECT-006", () => SqlRenderer.Render(
+    Sql.Select(uid).From(u).OrderBy(uid.Asc(), unsafeSort), profile));
+Check(orderingError.Operation == "order.nulls" && orderingError.Profile == profile &&
+    orderingError.ExpressionPath == "OrderBy[1].Expression" &&
+    orderingError.Message == "Lowering 'order.nulls' cannot preserve evaluation semantics at 'OrderBy[1].Expression'.", orderingError.Message);
+var orderedWindow = Sql.Window().OrderBy(uid.Asc(), unsafeSort);
+var windowError = Reject("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(Sql.RowNumber().Over(orderedWindow)).From(u), profile));
+Check(windowError.ExpressionPath == "Window.OrderBy[1].Expression" &&
+    windowError.Message == "Lowering 'order.nulls' cannot preserve evaluation semantics at 'Window.OrderBy[1].Expression'.", windowError.Message);
+var orderedMultiset = Sql.MultisetAgg(uid).OrderBy(uid.Asc(), unsafeSort);
+var aggregateError = Reject("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(orderedMultiset).From(u), profile));
+Check(aggregateError.ExpressionPath == "WithinGroup[1].Expression", aggregateError.Message);
 var projectedRandom = Sql.Rand().As("observed");
 var projectedSort = Sql.Select(uid, projectedRandom).From(u);
 var projectedLast = SqlRenderer.Render(projectedSort.OrderBy(projectedRandom.Asc().NullsLast()), profile);

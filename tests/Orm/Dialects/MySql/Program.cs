@@ -9,6 +9,16 @@ var id = u.Column("id", SqlTypes.Int64);
 var score = u.Column("score", SqlTypes.Int64);
 var nullableScore = u.Column("score", SqlTypes.NullableInt64);
 var n = Sql.Param("n", SqlTypes.Int64);
+var unsafeSort = Sql.Rand().Asc().NullsLast();
+var orderingError = Fail("KORM-DIALECT-006", () => SqlRenderer.Render(
+    Sql.Select(id).From(u).OrderBy(id.Asc(), unsafeSort), profile));
+Check(orderingError.Operation == "order.nulls" && orderingError.Profile == profile &&
+    orderingError.ExpressionPath == "OrderBy[1].Expression" &&
+    orderingError.Message == "Lowering 'order.nulls' cannot preserve evaluation semantics at 'OrderBy[1].Expression'.", orderingError.Message);
+var orderedWindow = Sql.Window().OrderBy(id.Asc(), unsafeSort);
+var windowError = Fail("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(Sql.RowNumber().Over(orderedWindow)).From(u), profile));
+Check(windowError.ExpressionPath == "Window.OrderBy[1].Expression" &&
+    windowError.Message == "Lowering 'order.nulls' cannot preserve evaluation semantics at 'Window.OrderBy[1].Expression'.", windowError.Message);
 var projectedRandom = Sql.Rand().As("observed");
 var projectedSort = Sql.Select(id, projectedRandom).From(u);
 var projectedLast = SqlRenderer.Render(projectedSort.OrderBy(projectedRandom.Asc().NullsLast()), profile);
