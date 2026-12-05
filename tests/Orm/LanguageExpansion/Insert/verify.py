@@ -58,6 +58,19 @@ internal static partial class Program
 """ + "\n".join(rows) + "\nran = true;\n}\n}\n")
 
 
+def verify_mysql_keys(sql, family, run):
+    for label, expected in [("conflict-key", "ALICE"), ("unique-key", "Alice"),
+                            ("primary-key", "Alice"), ("previous", "Reserved")]:
+        statement = (sql / family / (label + ".sql")).read_text()
+        rows = run(f"""CREATE TEMPORARY TABLE scores(name varchar(30) CHARACTER SET utf8mb4
+                           COLLATE utf8mb4_unicode_ci PRIMARY KEY, score bigint);
+                       INSERT INTO scores VALUES('Alice',1);
+                       SET @p0='ALICE',@p1='Reserved';
+                       {statement};
+                       SELECT concat(name,':',score) FROM scores;""")
+        assert rows == [expected + ":7"], (family, label, rows)
+
+
 def run_servers(sql, args):
     def read(family, name):
         return (sql / family / (name + ".sql")).read_text()
@@ -124,18 +137,20 @@ def run_servers(sql, args):
         if family == "MariaDb":
             script += read(family,"returning") + ";\n"
         script += "SELECT id FROM defaults_table; SELECT id,price FROM books ORDER BY id;"
-        rows = subprocess.check_output(["docker","exec","-i",container,client,"-uroot","-BN","mysql"],
-                                       input=script, text=True).splitlines()
+        def run_sql(statement):
+            return subprocess.check_output(["docker","exec","-i",container,client,"-uroot","-BN","mysql"],
+                                           input=statement, text=True).splitlines()
+        rows = run_sql(script)
         expected = ["7","1\t7","2\t200"]
         if family == "MariaDb":
             expected = ["9",*expected,"9\t900"]
         assert rows == ["1\t-1","2\t5",*expected], rows
+        verify_mysql_keys(sql, family, run_sql)
         if family == "MariaDb":
             for option, expected in [("all","11\t110\t1100"), ("fields","1100\t110"), ("identity","11")]:
                 statements = (SCHEMA + read(family,"store-insert-"+option) + "; " +
                               read(family,"store-delete-"+option) + "; SELECT COUNT(*) FROM books;")
-                rows = subprocess.check_output(["docker","exec","-i",container,client,"-uroot","-BN","mysql"],
-                                               input=statements,text=True).splitlines()
+                rows = run_sql(statements)
                 assert rows == [expected,expected,"0"],(option,rows)
             print("MariaDB verified INSERT and DELETE RETURNING all columns, ordered fields and declared identity.")
         print(f"{family} verified VALUES, its native incoming-row reference, defaults and returning policy.")
