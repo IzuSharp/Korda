@@ -191,7 +191,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         WriteResult(previous, wrapped, writer);
     }
 
-    internal static void WriteResult(string previous, bool wrapped, ISqlWriter writer)
+    internal static void WriteResult(string previous, bool wrapped, ISqlWriter writer, bool countUnitItems = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(", hits AS (SELECT COUNT(*) AS n,COALESCE(MAX(bad),0) AS bad FROM " + previous + ")");
@@ -227,7 +227,13 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
                 "COALESCE(JSON_LENGTH(packed.vals),0)<>hits.n THEN " +
                 "(SELECT NULL FROM (SELECT 1 UNION ALL SELECT 2) AS over_limit WHERE hits.n>1) ELSE packed.vals END");
         }
-        writer.Write(" END AS v FROM d CROSS JOIN hits");
+        writer.Write(" END AS v");
+        if (countUnitItems)
+        {
+            writer.Write(",CASE WHEN hits.n=3 AND hits.bad=0 THEN (SELECT COUNT(*) FROM " + previous +
+                " WHERE JSON_TYPE(v) IN ('INTEGER','UNSIGNED INTEGER') AND JSON_UNQUOTE(v)='1') END AS unit_items");
+        }
+        writer.Write(" FROM d CROSS JOIN hits");
         if (wrapped && !mysql) writer.Write(" CROSS JOIN sizes CROSS JOIN packed");
         writer.Write(")");
     }
