@@ -103,7 +103,31 @@ internal static class GeneratedReadChecks
             if (!services.ReadOrdinals.SequenceEqual([0,1]))
                 throw new Exception("A present child must read the discriminator and its required field.");
             var batchCommand = DapperAotExtensions.Command(connection, batch.Sql, CommandType.Text, -1, CommandFactory.Simple);
-            collected = batchCommand.QuerySingle(default, Mapping<BatchOfParents>.Get().Bind(batch.Result, services)).Parents;
+            var batchFactory = Mapping<BatchOfParents>.Get().Bind(batch.Result, services);
+            collected = batchCommand.QuerySingle(default, batchFactory).Parents;
+            var optionalCell = batch.Result.Members.Single().Nested!.JsonMembers.Single(cell => cell.Name == "Address");
+            const string optionalPath = "result.Parents.Address";
+            foreach (var malformed in new[] { "null", "[]", "[0,{}]", "[1,[null],null]", "[null,null]", "[2,null]" })
+            {
+                bool badPresence = malformed is "[null,null]" or "[2,null]";
+                var expectedCode = badPresence ? "KORM-NESTED-002" : "KORM-NESTED-003";
+                var expectedMessage = badPresence
+                    ? $"Nested presence at '{optionalPath}' must be 0 or 1."
+                    : $"Nested payload at '{optionalPath}' does not match shape '{optionalCell.Nested!.Id}'.";
+                var sql = $"""
+                    SELECT json_set(({batch.Sql}), '$[0][{optionalCell.CellIndex}]', json('{malformed}'))
+                    AS "{batch.Result.Columns.Single().Alias}"
+                    """;
+                var corrupt = DapperAotExtensions.Command(connection, sql, CommandType.Text, -1, CommandFactory.Simple);
+                try { corrupt.QuerySingle(default, batchFactory); }
+                catch (KordaOrmException error) when (error.Code == expectedCode)
+                {
+                    if (error.ExpressionPath != optionalPath || error.Message != expectedMessage)
+                        throw new Exception($"Malformed optional envelope {malformed} reported {error.Message}", error);
+                    continue;
+                }
+                throw new Exception($"Accepted malformed optional envelope {malformed}.");
+            }
             var groupCommand = DapperAotExtensions.Command(connection, group.Sql, CommandType.Text, -1, CommandFactory.Simple);
             values = groupCommand.QuerySingle(default, documentFactory).Values;
 
