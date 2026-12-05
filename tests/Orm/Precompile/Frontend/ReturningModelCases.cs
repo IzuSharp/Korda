@@ -86,6 +86,7 @@ internal static class ReturningModelCases
                     if (compiled.TemplateId != ordinary.Id || compiled.Sql != ordinary.Sql || !compiled.Result!.Columns.SequenceEqual(ordinary.Result!.Columns) ||
                         !compiled.Result.Members.SequenceEqual(ordinary.Result.Members) || !compiled.Parameters.SequenceEqual(ordinary.Parameters))
                         throw new InvalidDataException(fixture.Expression + " changed the RETURNING shape on " + profile.Name);
+                    FamilyRenderParity.Check(plan, compiled, ordinary.Id, ordinary.Sql, ordinary.Result, ordinary.Parameters, ordinary.Lists);
                 }
                 catch (KordaOrmException error) when (error.Code.StartsWith("KORM-DIALECT-", StringComparison.Ordinal))
                 {
@@ -123,10 +124,10 @@ internal static class ReturningModelCases
         if (!failures.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008"]))
             throw new InvalidDataException("Incorrect RETURNING refusals: " + string.Join(", ", failures.Select(site => site.Diagnostic?.Code)));
 
-        static (TemplateId Id, string Sql, ResultShape Result, ImmutableArray<ParameterOccurrence> Parameters) Read<T>(ReturningMutation<T> mutation, SqlProfile profile)
+        static (TemplateId Id, string Sql, ResultShape Result, ImmutableArray<ParameterOccurrence> Parameters, ImmutableArray<ListParameterShape> Lists) Read<T>(ReturningMutation<T> mutation, SqlProfile profile)
         {
             var ordinary = SqlRenderer.Render(mutation, profile);
-            return (ordinary.Id, ordinary.Sql, ordinary.Result, ordinary.Parameters);
+            return (ordinary.Id, ordinary.Sql, ordinary.Result, ordinary.Parameters, ordinary.ListParameters);
         }
     }
 }

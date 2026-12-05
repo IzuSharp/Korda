@@ -8,6 +8,8 @@ using Microsoft.Data.Sqlite;
 
 if (args is ["--sqlite-drift", var endpointVariable, var snapshotPath])
     return await ConcurrentDdl.Run(endpointVariable, snapshotPath);
+if (args is ["--access-failure", var failure, var destination])
+    return await AcquisitionFailures.Run(failure, destination);
 
 var directory = Path.Combine(args[0], "snapshot-lifecycle");
 Directory.CreateDirectory(directory);

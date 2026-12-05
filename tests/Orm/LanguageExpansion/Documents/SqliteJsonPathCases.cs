@@ -43,6 +43,10 @@ internal static class SqliteJsonPathCases
             Emit(name + "-error-error", flag.NullOnEmpty().ErrorOnError(), doc);
         }
         TypedValue("uuid", SqlTypes.NullableUuid);
+        TypedValue("int8", SqlTypes.NullableInt8);
+        TypedValue("uint8", SqlTypes.NullableUInt8);
+        TypedValue("uint16", SqlTypes.NullableUInt16);
+        TypedValue("uint32", SqlTypes.NullableUInt32);
         TypedValue("int16", SqlTypes.NullableInt16);
         TypedValue("int32", SqlTypes.NullableInt32);
         TypedValue("int64", SqlTypes.NullableInt64);
@@ -60,6 +64,10 @@ internal static class SqliteJsonPathCases
         }
         TypedQuery("uuid", SqlTypes.NullableUuid);
         TypedQuery("boolean", SqlTypes.NullableBoolean);
+        TypedQuery("int8", SqlTypes.NullableInt8);
+        TypedQuery("uint8", SqlTypes.NullableUInt8);
+        TypedQuery("uint16", SqlTypes.NullableUInt16);
+        TypedQuery("uint32", SqlTypes.NullableUInt32);
         TypedQuery("int16", SqlTypes.NullableInt16);
         TypedQuery("int32", SqlTypes.NullableInt32);
         TypedQuery("int64", SqlTypes.NullableInt64);
@@ -81,6 +89,10 @@ internal static class SqliteJsonPathCases
         var errorWord = Tick("tick_error", errorText);
         Emit("word-fallbacks", text.DefaultOnEmpty(Sql.TrimNullable(emptyWord))
             .DefaultOnError(Sql.ReplaceNullable(errorWord, Sql.Literal((string?)"x", SqlTypes.NullableText))), doc, emptyText, errorText);
+        var start = Sql.Literal((int?)2, SqlTypes.NullableInt32);
+        var length = Sql.Literal((int?)1, SqlTypes.NullableInt32);
+        Emit("slice-fallbacks", text.Default(Sql.SubstringNullable(emptyWord, start)).OnEmpty()
+            .Default(Sql.SubstringNullable(errorWord, start, length)).OnError(), doc, emptyText, errorText);
         Emit("length-fallbacks", Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32)
             .DefaultOnEmpty(Sql.CharLengthNullable(emptyWord)).DefaultOnError(Sql.CharLengthNullable(errorWord)), doc, emptyText, errorText);
         var pick = Sql.Value(Sql.Param("pick", SqlTypes.Int32));
@@ -145,6 +157,14 @@ internal static class SqliteJsonPathCases
         var keyed = Table.Define(Sql.Name("default_child"), [new TableKeyDefinition(["child_key"], false, true)]);
         var keyedId = keyed.Column("child_key", SqlTypes.Int32);
         var keyedWord = keyed.Column("child_word", SqlTypes.NullableText);
+        var childDocument = keyed.Column("child_doc", type);
+        var independentDocument = Sql.Scalar(Sql.Select(childDocument).From(keyed).Where(keyedId.Eq(Sql.Literal(1))));
+        var rowDocument = Sql.Scalar(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
+            .Where(keyedId.Eq(threshold)).LimitLiteral(1));
+        Emit("independent-source-document", Sql.JsonValue(independentDocument, path).NullOnError());
+        Emit("independent-row-document", Sql.JsonQuery(rowDocument, path).NullOnEmpty());
+        Reject(Sql.JsonValue(Sql.Scalar(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
+            .Where(keyedId.Eq(Sql.Literal(1)))), path).NullOnError(), "evaluation");
         var word = Sql.ScalarReference(Sql.Select(emptyText));
         var exact = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).Where(keyedId.Eq(Sql.Literal(2))));
         var orderedRows = Sql.Select(keyedWord).From(keyed);
@@ -256,9 +276,14 @@ internal static class SqliteJsonPathCases
             .DefaultOnError(Sql.Literal((string?)"error", SqlTypes.NullableText));
         Emit("parameter-value", boundValue, doc, parameterPath);
         Emit("parameter-query", Sql.JsonQuery(input, parameterPath).WithConditionalWrapper().Returning(type), doc, parameterPath);
-        Reject(Sql.JsonValue(input, Table.Define(Sql.Name("paths")).Column("path", SqlTypes.Text)).Returning(type), "path");
-        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
+        var pathColumn = Table.Define(Sql.Name("paths")).Column("path", SqlTypes.Text);
+        Reject(Sql.JsonValue(input, Tick("tick_path", Sql.Literal("$.n", SqlTypes.Text))).Returning(type), "path");
+        var aggregatePath = Sql.Aggregate(new SqlFunctionSignature<string>(Sql.Name("group_path"), SqlTypes.Text,
+            "fixture.tick", RoutineVolatility.Volatile, SqlTypes.Text.Descriptor), pathColumn);
+        Reject(Sql.JsonValue(input, aggregatePath).Returning(type), "path");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "floating-domain");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimalInteger), "integer-domain");
+        Reject(Sql.JsonQuery(input, Sql.Literal("$.n.floor()")).Returning(SqlTypes.DecimalInteger), "integer-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
         Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
@@ -278,6 +303,30 @@ internal static class SqliteJsonPathCases
             if (slots.Count != 2 || slots.Any(slot => slot != stamp.Node))
                 throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
         }
+        var utc = Sql.Value(Sql.Param("utc", SqlTypes.NullableTimestampTz));
+        var utcPath = Sql.Literal("$[0]");
+        var utcArray = Sql.JsonArray(utc);
+        for (int precision = 0; precision <= 6; precision++)
+        {
+            var target = SqlTypes.NullableTimestampTz.Precision(precision);
+            var utcFallback = Sql.Value(Sql.Param("utcFallback", target));
+            var valueResult = Sql.JsonValue(utcArray, Sql.Literal("$[0] ? (@ != null)")).Returning(target)
+                .DefaultOnEmpty(utcFallback);
+            var queryResult = Sql.JsonQuery(utcArray, utcPath).Returning(target)
+                .DefaultOnError(utcFallback);
+            foreach (var (label, field) in new[] { ("value", valueResult), ("query", queryResult) })
+            {
+                var slots = new List<ParameterNode>();
+                var writer = new TestWriter(profile, slots.Add);
+                var sql = "SELECT " + writer.Render(field.Node);
+                if (field.TypeDescriptor != target.Descriptor || !slots.SequenceEqual(new[] { utc.Node, utcFallback.Node }))
+                    throw new InvalidOperationException("The UTC result changed its precision or parameter order.");
+                File.WriteAllText(Path.Combine(directory, $"sqlite-path-utc-{label}-{precision}.sql"), sql);
+            }
+        }
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonArray(stamp), utcPath).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        Reject(Sql.JsonQuery(utcArray, utcPath).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(nested, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(Sql.JsonArray(stamp, Sql.Literal("other")), Sql.Literal("$[*]"))
             .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
@@ -287,25 +336,165 @@ internal static class SqliteJsonPathCases
             Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), stamp), Sql.JsonEntry(Sql.Literal("other"), Tick("unused", stamp))),
             Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "returning");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
+        var constructed = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(Sql.Literal(7))));
+        var paths = new[] { ("present", "$.n[0]"), ("missing", "$.absent"), ("error", "strict $.absent") };
+        foreach (var (state, literal) in paths)
+        {
+            var itemPath = Sql.Literal(literal);
+            foreach (var (name, field) in new[] { ("value", Sql.JsonValue(constructed, itemPath)), ("query", Sql.JsonQuery(constructed, itemPath)) })
+            {
+                string label = "independent-constructor-" + name + "-" + state;
+                Emit(label + "-null-empty", field.NullOnEmpty());
+                Emit(label + "-error-empty", field.ErrorOnEmpty());
+                Emit(label + "-null-error", field.NullOnError());
+                Emit(label + "-error-error", field.ErrorOnError());
+            }
+        }
+        Emit("constructor-observed", Sql.JsonValue(Sql.JsonArray(input), Sql.Literal("$[0]")).NullOnError(), doc);
+        Reject(Sql.JsonValue(Sql.JsonArray(Tick("tick_doc", doc)), path).NullOnEmpty(), "evaluation");
+        var getter = Sql.JsonGetAttribute(Tick("tick_empty", empty), Sql.Literal("fallback"));
+        Emit("getter-value-empty", value.Default(getter).OnEmpty(), doc, empty);
+        Emit("getter-value-error", value.Default(getter).OnError(), doc, empty);
+        Emit("getter-query-empty", query.DefaultOnEmpty(getter), doc, empty);
+        Emit("getter-query-error", query.DefaultOnError(getter), doc, empty);
+        var groupTable = Table.Define(Sql.Name("policy_groups"));
+        var groupValue = groupTable.Column("n", SqlTypes.Int32);
+        var firstItem = Sql.Literal("$[0]");
+        var fixedArray = Sql.JsonArray(Sql.Select(Sql.Literal(7)));
+        Emit("independent-array-query", Sql.JsonValue(fixedArray, firstItem).ErrorOnEmpty());
+        var orderedArray = Sql.JsonArray(Sql.Select(groupValue).From(groupTable).OrderBy(groupValue.Desc()));
+        Emit("independent-ordered-array-query", Sql.JsonQuery(orderedArray, firstItem).NullOnError());
+        var grouped = Sql.JsonArrayAgg(Tick("tick_group", groupValue));
+        Emit("independent-grouped-array", Sql.JsonQuery(grouped, firstItem).NullOnEmpty());
+        Reject(Sql.JsonQuery(Sql.JsonArrayAgg(Sql.Literal(7)), firstItem).NullOnEmpty(), "evaluation");
+        Reject(Sql.JsonQuery(Sql.JsonArrayAgg(groupValue).Over(), firstItem).NullOnEmpty(), "evaluation");
+        var nestedResult = Sql.JsonGetAttribute(doc, Sql.Literal("nested"));
+        Emit("independent-getter-input", Sql.JsonValue(nestedResult, path).ErrorOnEmpty(), doc);
+        var integerInput = Sql.Value(Sql.Param("float_source", SqlTypes.NullableInt64));
+        var fallbackReal = Sql.Value(Sql.Param("float_default", SqlTypes.NullableFloat64));
+        var numericDocument = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(integerInput).NullOnNull()));
+        var numericPath = Sql.Literal("$.n[0]");
+        var floatingValue = Sql.JsonValue(numericDocument, numericPath).Returning(SqlTypes.NullableFloat64);
+        var floatingQuery = Sql.JsonQuery(numericDocument, numericPath).Returning(SqlTypes.NullableFloat64);
+        Emit("independent-float-value", floatingValue.DefaultOnError(fallbackReal), integerInput, fallbackReal);
+        Emit("independent-float-query", floatingQuery.DefaultOnError(fallbackReal), integerInput, fallbackReal);
+        Emit("independent-float-wrapped", floatingQuery.WithUnconditionalWrapper().DefaultOnError(fallbackReal),
+            integerInput, fallbackReal);
+        Emit("independent-float-absent", Sql.JsonValue(Sql.JsonArray(), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64).Default(fallbackReal).OnEmpty(), fallbackReal);
+        var half = Sql.JsonValue(Sql.JsonArray(Sql.Literal(0.5)), Sql.Literal("$[0]")).Returning(SqlTypes.NullableFloat64);
+        Emit("independent-float-literal", half);
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        var singleFallback = Sql.Value(Sql.Param("single_default", SqlTypes.NullableFloat32));
+        Emit("independent-single-constructed", Sql.JsonValue(numericDocument, numericPath)
+            .Returning(SqlTypes.NullableFloat32).DefaultOnError(singleFallback), integerInput, singleFallback);
+        Emit("independent-single-missing", Sql.JsonValue(Sql.JsonArray(), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat32).Default(singleFallback).OnEmpty(), singleFallback);
+        Emit("float-single-stored", Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32)
+            .DefaultOnError(singleFallback), doc, singleFallback);
+        Emit("independent-float-single-root", Sql.JsonQuery(doc, Sql.Literal("$")).Returning(SqlTypes.NullableFloat32)
+            .DefaultOnError(singleFallback), doc, singleFallback);
+        foreach (string method in new[] { "abs", "floor", "ceiling", "size", "integer", "bigint" })
+        {
+            var methodPath = Sql.Literal("$.v." + method + "()");
+            foreach (var (name, field) in new[] { ("value", Sql.JsonValue(doc, methodPath)), ("query", Sql.JsonQuery(doc, methodPath)) })
+            {
+                Emit($"independent-numeric-item-{name}-{method}-float64", field.Returning(SqlTypes.NullableFloat64)
+                    .DefaultOnError(fallbackReal), doc, fallbackReal);
+                Emit($"independent-numeric-item-{name}-{method}-float32", field.Returning(SqlTypes.NullableFloat32)
+                    .DefaultOnError(singleFallback), doc, singleFallback);
+            }
+        }
+        foreach (var (label, expression) in new[] {
+            ("item", "$.v ? (@ != null)"), ("member", "$.rows[*] ? (@.keep == true).v"),
+            ("strict", "strict $.v[*] ? (@ > 0)"), ("type", "$.v.type()"),
+            ("string", "$.v.string()"), ("boolean", "$.v.boolean()"), ("regex", "$.v ? (@ like_regex \"^NaN$\")") })
+        {
+            var projected = Sql.JsonQuery(doc, Sql.Literal(expression, SqlTypes.Text));
+            var emptySingle = Sql.Value(Sql.Param("empty_single", SqlTypes.NullableFloat32));
+            var emptyDouble = Sql.Value(Sql.Param("empty_double", SqlTypes.NullableFloat64));
+            Emit("independent-float-path-" + label + "-float32", projected.Returning(SqlTypes.NullableFloat32)
+                .DefaultOnEmpty(emptySingle).DefaultOnError(singleFallback), doc, emptySingle, singleFallback);
+            Emit("independent-float-path-" + label + "-float64", projected.Returning(SqlTypes.NullableFloat64)
+                .DefaultOnEmpty(emptyDouble).DefaultOnError(fallbackReal), doc, emptyDouble, fallbackReal);
+        }
+        Reject(Sql.JsonValue(doc, Sql.Literal("$.v.string()")).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        var stored = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat64);
+        Emit("float-stored", stored.DefaultOnError(fallbackReal), doc, fallbackReal);
+        Emit("float-stored-wrapped", stored.WithUnconditionalWrapper().DefaultOnError(fallbackReal), doc, fallbackReal);
+        Emit("independent-float-root", Sql.JsonQuery(doc, Sql.Literal("$")).Returning(SqlTypes.NullableFloat64)
+            .DefaultOnError(fallbackReal), doc, fallbackReal);
+        Reject(Sql.JsonQuery(Tick("tick_doc", doc), path).Returning(SqlTypes.NullableFloat64), "evaluation");
+        Reject(Sql.JsonValue(Sql.JsonArray(Sql.Literal(1.0000000000000002)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64), "floating-domain");
+        var required = Sql.JsonValue(doc, path).Returning(SqlTypes.Int64);
+        var requiredJson = Sql.JsonQuery(doc, path).Returning(Sql.JsonType);
+        WriteRequired("int64", required, SqlTypes.Int64);
+        WriteRequired("json", requiredJson, Sql.JsonType);
+        WriteRequired("int64-default", required.DefaultOnEmpty(Sql.Literal(13L)).DefaultOnError(Sql.Literal(-7L)), SqlTypes.Int64);
+
+        void WriteRequired<T>(string label, Field<T> field, SqlType<T> target)
+        {
+            if (field.TypeDescriptor != target.Descriptor || target.Descriptor.Nullability != SqlNullability.NonNull)
+                throw new InvalidOperationException("The required result descriptor changed: " + label);
+            var slots = new List<ParameterNode>();
+            var sql = new TestWriter(profile, slots.Add).Render(field.Node);
+            if (slots is not [var capture] || capture != doc.Node)
+                throw new InvalidOperationException("The required result changed document capture: " + label);
+            File.WriteAllText(Path.Combine(directory, "sqlite-path-required-" + label + ".sql"), "SELECT " + sql);
+        }
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
             Reject(Sql.JsonValue(input, Sql.Literal(invalid, SqlTypes.Text)).Returning(type), "path");
-        Reject(Sql.JsonValue(input, path).Returning(Sql.JsonType), "returning");
+
         Reject(Sql.JsonValue(Tick("tick_doc", doc), path).Returning(type), "evaluation");
         var aggregate = Sql.Aggregate(new SqlFunctionSignature<JsonText?>(Sql.Name("group_json"), type, "fixture.tick",
             RoutineVolatility.Volatile, type.Descriptor), doc);
+        Reject(value.DefaultOnEmpty(Sql.JsonGetAttribute(aggregate, Sql.Literal("fallback"))), "default");
         Reject(value.DefaultOnError(aggregate), "default");
         Reject(value.DefaultOnError(Sql.Coalesce(aggregate, empty)), "default");
+        Reject(text.Default(Sql.SubstringNullable(emptyWord, Sql.Max(start))).OnEmpty(), "default");
+        Reject(text.Default(Sql.SubstringNullable(errorWord, Sql.RowNumber().Over().Cast(SqlTypes.NullableInt32))).OnError(), "default");
         Reject(Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", doc)), path).Returning(type), "evaluation");
         Reject(value, "profile", profile with { MinimumVersion = new Version(3, 40) });
         var caps = ExpansionCatalog.Describe(profile);
+        foreach (var receiver in new[] { "json-value", "json-query" })
+        {
+            foreach (var operation in new[] { "document.returning", "document." + receiver })
+                if (caps.Require(operation, "sqlite." + receiver + ".required-result") is not
+                    { State: SqlCapabilityState.Emulated, LoweringRuleId: "document.sqlite.json1-required-result" })
+                    throw new InvalidOperationException("Missing required SQLite result: " + receiver);
+        }
+        foreach (var id in new[] { "document.null-on-empty", "document.error-on-empty", "document.null-on-error", "document.error-on-error" })
+        {
+            var entry = caps.Require(id, "default");
+            if (entry is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect,
+                    LoweringRuleId: "document.sqlite.json1-path-outcome" } ||
+                !entry.ValidatorIds.Contains("document.sqlite.json-path.evaluation"))
+                throw new InvalidOperationException("Missing validated SQLite path outcome: " + id);
+        }
+        foreach (var id in new[] { "document.default-on-empty", "document.default-on-error" })
+        {
+            var entry = caps.Require(id, "default");
+            if (entry is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect,
+                    LoweringRuleId: "document.sqlite.json1-lazy-default" } ||
+                !entry.ValidatorIds.Contains("document.sqlite.json-path.default"))
+                throw new InvalidOperationException("Missing lazy SQLite path fallback: " + id);
+        }
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
             if (id != "document.json-value" && caps.Require(id, "sqlite.json-query.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated ||
                 id != "document.json-query" && caps.Require(id, "sqlite.json-value.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated)
                 throw new InvalidOperationException("Missing bound SQLite JSON path capability for " + id);
+            foreach (string receiver in new[] { "json-query", "json-value" })
+                if ((id == "document." + receiver || id is not ("document.json-value" or "document.json-query")) &&
+                    new[] { "float32", "float64" }.Any(width =>
+                        caps.Require(id, $"sqlite.{receiver}.numeric-item-result.nullable-{width}").State != SqlCapabilityState.Emulated))
+                    throw new InvalidOperationException("Missing SQLite floating path method capability for " + id);
+            if (id != "document.json-value" && new[] { "stored-single-target", "stored-bound-member-index" }.Any(scope =>
+                caps.Require(id, "sqlite.json-query." + scope + ".nullable-float64").State != SqlCapabilityState.Emulated ||
+                caps.Require(id, "sqlite.json-query." + scope + ".nullable-float32").State != SqlCapabilityState.Emulated))
+                throw new InvalidOperationException("Missing SQLite stored JSON floating result capability for " + id);
             foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps", "array-subscripts", "strict-steps" })
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
@@ -329,6 +518,12 @@ internal static class SqliteJsonPathCases
                 : "SELECT " + writer.Render(field.Node);
             var expectedType = typeof(T) == typeof(string) ? SqlTypes.NullableText.Descriptor :
                 typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor :
+                typeof(T) == typeof(float?) ? SqlTypes.NullableFloat32.Descriptor :
+                typeof(T) == typeof(double?) ? SqlTypes.NullableFloat64.Descriptor :
+                typeof(T) == typeof(sbyte?) ? SqlTypes.NullableInt8.Descriptor :
+                typeof(T) == typeof(byte?) ? SqlTypes.NullableUInt8.Descriptor :
+                typeof(T) == typeof(ushort?) ? SqlTypes.NullableUInt16.Descriptor :
+                typeof(T) == typeof(uint?) ? SqlTypes.NullableUInt32.Descriptor :
                 typeof(T) == typeof(short?) ? SqlTypes.NullableInt16.Descriptor :
                 typeof(T) == typeof(int?) ? SqlTypes.NullableInt32.Descriptor :
                 typeof(T) == typeof(long?) ? SqlTypes.NullableInt64.Descriptor :

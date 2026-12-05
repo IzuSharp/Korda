@@ -154,8 +154,8 @@ public static partial class QueryOperations
     internal static Query<T> WithLock<T>(Query<T> query, LockStrength strength, ImmutableArray<RelationId> of) =>
         Replace(query, SqlSemanticBuilder.Lock(query.Node, strength, of));
 
-    internal static Query<T> WithWait<T>(Query<T> query, LockWait wait, int? seconds = null) =>
-        Replace(query, SqlSemanticBuilder.Wait(query.Node, wait, seconds));
+    internal static Query<T> WithWait<T>(Query<T> query, LockWait wait, int? seconds = null, bool replacePolicy = false) =>
+        Replace(query, SqlSemanticBuilder.Wait(query.Node, wait, seconds, replacePolicy));
 
     private static (ImmutableArray<SqlNode> Nodes, ParameterValues Captures) Fields(IField[] fields)
     {

@@ -6,6 +6,29 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
 {
     internal const string MaximumSingle = "3.4028234663852886e38";
 
+    private static readonly Dictionary<SqlTypeDescriptor, SqlTypeDescriptor> RequiredNumbers = new()
+    {
+        [SqlTypes.Int8.Descriptor] = SqlTypes.NullableInt8.Descriptor,
+        [SqlTypes.UInt8.Descriptor] = SqlTypes.NullableUInt8.Descriptor,
+        [SqlTypes.Int16.Descriptor] = SqlTypes.NullableInt16.Descriptor,
+        [SqlTypes.UInt16.Descriptor] = SqlTypes.NullableUInt16.Descriptor,
+        [SqlTypes.Int32.Descriptor] = SqlTypes.NullableInt32.Descriptor,
+        [SqlTypes.UInt32.Descriptor] = SqlTypes.NullableUInt32.Descriptor,
+        [SqlTypes.Int64.Descriptor] = SqlTypes.NullableInt64.Descriptor,
+        [SqlTypes.UInt64.Descriptor] = SqlTypes.NullableUInt64.Descriptor,
+        [SqlTypes.Float32.Descriptor] = SqlTypes.NullableFloat32.Descriptor,
+        [SqlTypes.Float64.Descriptor] = SqlTypes.NullableFloat64.Descriptor
+    };
+
+    internal static SqlTypeDescriptor? OptionalNumber(SqlTypeDescriptor required)
+    {
+        if (RequiredNumbers.TryGetValue(required, out var optional)) return optional;
+        if (required.Id.Value != "decimal" || required != (SqlTypes.Decimal.Descriptor with { Facets = required.Facets }))
+            return null;
+        optional = SqlTypes.NullableDecimal.Descriptor with { Facets = required.Facets };
+        return FacetedDecimal(optional) is null ? null : optional;
+    }
+
     internal string? WideDecimal => Store.StartsWith("DECIMAL(", StringComparison.Ordinal)
         ? FormattableString.Invariant($"DECIMAL(65,{Scale})") : null;
 
@@ -22,7 +45,7 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
             _ => null
         };
 
-    internal static JsonNumberTarget? ForMariaDb(SqlTypeDescriptor type)
+    internal static JsonNumberTarget? ForReturnType(SqlTypeDescriptor type)
     {
         if (type == SqlTypes.NullableFloat64.Descriptor) return new("DOUBLE", "-1.7976931348623157e308", "1.7976931348623157e308");
         if (type == SqlTypes.NullableFloat32.Descriptor) return new("DOUBLE", "-" + MaximumSingle, MaximumSingle);

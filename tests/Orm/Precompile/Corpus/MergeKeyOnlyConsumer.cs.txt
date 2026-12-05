@@ -4,6 +4,39 @@ using Korda.Orm.Execution;
 
 internal static class MergeKeyOnlyConsumer
 {
+    internal static void VerifyPositional(DbConnection db, OrmSession session, DatabaseFamily family,
+        Func<OrmSession,int> apply)
+    {
+        using var command = db.CreateCommand();
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        Execute("CREATE TEMPORARY TABLE IF NOT EXISTS merge_key_positional (id INTEGER NOT NULL, v INTEGER DEFAULT 901 PRIMARY KEY)");
+        foreach (bool matched in new[] { true, false })
+        {
+            Execute("DELETE FROM merge_key_positional");
+            if (matched) Execute("INSERT INTO merge_key_positional(id,v) VALUES(41,201)");
+            if (family == DatabaseFamily.PostgreSql)
+            {
+                if (apply(session) != 1) throw new InvalidDataException("The positional MERGE did not affect exactly one row.");
+            }
+            else
+            {
+                bool sqlite = family == DatabaseFamily.Sqlite;
+                try { apply(session); throw new InvalidDataException("An unsupported positional MERGE was executed."); }
+                catch (KordaOrmException e) when (e.Code == (sqlite ? "KORM-DIALECT-001" : "KORM-DIALECT-004") &&
+                    e.Operation == (sqlite ? "Merge" : "KeyedMerge")) { }
+            }
+            command.CommandText = "SELECT id,v FROM merge_key_positional";
+            using var rows = command.ExecuteReader();
+            if (!matched && family != DatabaseFamily.PostgreSql)
+            {
+                if (rows.Read()) throw new InvalidDataException("A rejected positional MERGE inserted a row.");
+            }
+            else if (!rows.Read() || rows.GetInt32(0) != (family == DatabaseFamily.PostgreSql ? 201 : 41) ||
+                rows.GetInt32(1) != (matched ? 201 : 901) || rows.Read())
+                throw new InvalidDataException("The positional MERGE changed the wrong target or match key.");
+        }
+    }
+
     internal static void Verify(DbConnection db, OrmSession session, Func<OrmSession,int> apply)
     {
         using var command = db.CreateCommand();

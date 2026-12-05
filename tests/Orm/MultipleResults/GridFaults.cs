@@ -10,44 +10,116 @@ internal static class GridFaults
 {
     internal static async Task Run()
     {
+        await RowlessStatuses();
+        await ReaderCreationFailure();
         foreach (bool failDuringRead in new[] { false, true })
         {
-            using var connection = new RecordingBatchConnection();
-            var services = new ProtocolServices();
-            var session = OrmSession.Borrow(connection, services.Profile, services);
-            var fault = new IOException(failDuringRead ? "read" : "navigation");
-            var readerDispose = new IOException("reader release");
-            var batchDispose = new IOException("batch release");
-            var reader = new FaultReader(failDuringRead, fault, readerDispose);
-            connection.OpenReader = () => reader;
-            connection.OnBatchDispose = () => throw batchDispose;
-            var command = new ExecutionCommand("select grid", services.Profile, CommandType.Text, new(),
-                new RuntimeExecutionArguments(new(new("fault"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
-            await using var grid = await BatchPlan.Create(command).QueryMultipleAsync(session);
-            try { await grid.ReadAsync<long>(); throw new InvalidDataException("Expected injected failure."); }
-            catch (IOException failure) when (ReferenceEquals(failure, fault))
-            {
-                if (failure.Data["KordaCleanupException"] is not IReadOnlyList<Exception> cleanup ||
-                    !cleanup.SequenceEqual([readerDispose, batchDispose])) throw new InvalidDataException("Cleanup order changed.");
-            }
-            if (grid.IsCompleted || reader.Navigations != (failDuringRead ? 0 : 1) || reader.Disposals != 1 ||
-                connection.Disposals != 1 || connection.State != ConnectionState.Closed)
-                throw new InvalidDataException("Failure performed extra navigation or left an owner open.");
-            await grid.DisposeAsync();
-            await session.DisposeAsync();
+            await ReaderFailure(failDuringRead, cancel: false);
+            await ReaderFailure(failDuringRead, cancel: true);
         }
     }
 
-    private sealed class FaultReader(bool failRead, Exception primary, Exception dispose) : DbDataReader
+    private static async Task RowlessStatuses()
+    {
+        using var status = new DataTable();
+        using var empty = new DataTable();
+        empty.Columns.Add("amount", typeof(long));
+        using var rows = empty.Clone();
+        rows.Rows.Add(19L);
+        using var connection = new RecordingBatchConnection { OpenReader = () => new DataTableReader([status, empty, status, rows, status]) };
+        var services = new ProtocolServices();
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        var command = new ExecutionCommand("select grid", services.Profile, CommandType.Text, new(),
+            new RuntimeExecutionArguments(new(new("rowless-status"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
+        await using var grid = await BatchPlan.Create(command).QueryMultipleAsync(session);
+        if (grid.ResultIndex != 0 || (await grid.ReadAsync<long>()).Count != 0 || services.Bindings != 0 || grid.ResultIndex != 1)
+            throw new InvalidDataException("A zero-column status or empty rowset consumed the wrong ordinal or bound a reader.");
+        if (grid.ReadSingle<long>() != 19 || grid.ResultIndex != 2)
+            throw new InvalidDataException("The final rowset or trailing zero-column status changed its ordinal.");
+        await grid.CompleteAsync();
+        if (!grid.IsCompleted || connection.Disposals != 1 || connection.State != ConnectionState.Closed)
+            throw new InvalidDataException("Trailing rowless status prevented normal completion.");
+    }
+
+    private static async Task ReaderFailure(bool failDuringRead, bool cancel)
+    {
+        using var connection = new RecordingBatchConnection();
+        var services = new ProtocolServices();
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        using var stop = new CancellationTokenSource();
+        Exception fault = cancel ? new OperationCanceledException(stop.Token) : new IOException(failDuringRead ? "read" : "navigation");
+        var readerDispose = new IOException("reader release");
+        var batchDispose = new IOException("batch release");
+        Exception Fail(CancellationToken token)
+        {
+            if (token != stop.Token) throw new InvalidDataException("The grid lost the caller's cancellation token.");
+            if (cancel) stop.Cancel();
+            return fault;
+        }
+        var reader = new FaultReader(failDuringRead, Fail, readerDispose);
+        connection.OpenReader = () => reader;
+        connection.OnBatchDispose = () => throw batchDispose;
+        var command = new ExecutionCommand("select grid", services.Profile, CommandType.Text, new(),
+            new RuntimeExecutionArguments(new(new("fault"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
+        var plan = BatchPlan.Create(command);
+        var preCancelled = new CancellationToken(true);
+        try { await plan.QueryMultipleAsync(session, cancellationToken: preCancelled); throw new InvalidDataException("Pre-cancelled grid opened."); }
+        catch (OperationCanceledException error) when (error.CancellationToken == preCancelled) { }
+        if (connection.Batches != 0) throw new InvalidDataException("Pre-cancelled acquisition created a batch.");
+        await using var grid = await plan.QueryMultipleAsync(session);
+        try { await grid.ReadAsync<long>(stop.Token); throw new InvalidDataException("Expected injected failure."); }
+        catch (Exception failure) when (ReferenceEquals(failure, fault))
+        {
+            if (failure.Data["KordaCleanupException"] is not IReadOnlyList<Exception> cleanup ||
+                !cleanup.SequenceEqual([readerDispose, batchDispose])) throw new InvalidDataException("Cleanup order changed.");
+        }
+        if (grid.IsCompleted || reader.Navigations != (failDuringRead ? 0 : 1) || reader.Disposals != 1 ||
+            connection.Disposals != 1 || connection.State != ConnectionState.Closed)
+            throw new InvalidDataException("Failure performed extra navigation or left an owner open.");
+        try { await BatchPlan.Create(command).QueryMultipleAsync(session); throw new InvalidDataException("A failed entry was admitted twice."); }
+        catch (InvalidOperationException error) when (Equals(error.Data["KordaCode"], "KORM-BATCH-ENTRY")) { }
+        if (connection.Batches != 1) throw new InvalidDataException("Retry dispatched a claimed entry.");
+        await grid.DisposeAsync();
+        if (reader.Disposals != 1 || connection.Disposals != 1) throw new InvalidDataException("Repeated disposal released an owner twice.");
+    }
+
+    private sealed class ReadOnlyDataFailure() : IOException("reader acquisition failed")
+    {
+        public override IDictionary Data { get; } = new System.Collections.ObjectModel.ReadOnlyDictionary<object, object>(
+            new Dictionary<object, object>());
+    }
+
+    private static async Task ReaderCreationFailure()
+    {
+        using var connection = new RecordingBatchConnection();
+        var services = new ProtocolServices();
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        var primary = new ReadOnlyDataFailure();
+        connection.OpenReader = () => throw primary;
+        connection.OnBatchDispose = () => throw new IOException("owner disposal failed");
+        var command = new ExecutionCommand("select grid", services.Profile, CommandType.Text, new(),
+            new RuntimeExecutionArguments(new(new("initialization"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
+        try { await BatchPlan.Create(command).QueryMultipleAsync(session); throw new InvalidDataException("Expected reader acquisition to fail."); }
+        catch (IOException error) when (ReferenceEquals(error, primary)) { }
+        if (connection.Batches != 1 || connection.Disposals != 1 || connection.State != ConnectionState.Closed)
+            throw new InvalidDataException("A failed reader acquisition left its batch or connection open.");
+
+        connection.OnBatchDispose = null;
+        var followup = SqlTemplates.DeclareMutation("update sample set n=1", services.Profile, []).Bind(ParameterValues.Empty);
+        if (BatchPlan.Create(followup.AsCommand()).Execute(session).RecordsAffected != 1)
+            throw new InvalidDataException("The failed reader acquisition retained its session lease.");
+    }
+
+    private sealed class FaultReader(bool failRead, Func<CancellationToken, Exception> fail, Exception dispose) : DbDataReader
     {
         internal int Navigations, Disposals;
         public override int FieldCount => 1;
         public override Task<bool> ReadAsync(CancellationToken token)
-            => failRead ? Task.FromException<bool>(primary) : Task.FromResult(false);
+            => failRead ? Task.FromException<bool>(fail(token)) : Task.FromResult(false);
         public override Task<bool> NextResultAsync(CancellationToken token)
         {
             Navigations++;
-            return Task.FromException<bool>(primary);
+            return Task.FromException<bool>(fail(token));
         }
         public override ValueTask DisposeAsync()
         {

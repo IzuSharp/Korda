@@ -6,6 +6,7 @@ internal sealed class ScopeFrame(ScopeFrame? parent, SqlProfile profile)
 {
     private readonly Dictionary<RelationId, SqlName> relations = [];
     private readonly Dictionary<CteId, string> ctes = [];
+    private readonly Dictionary<RelationId, TableNode> readTables = [];
     private readonly HashSet<string> relationNames = new(StringComparer.Ordinal);
     private readonly HashSet<string> cteNames = new(StringComparer.Ordinal);
 
@@ -30,8 +31,8 @@ internal sealed class ScopeFrame(ScopeFrame? parent, SqlProfile profile)
             case SelectNode select:
                 CheckResultNames(select.Projection.Select(p => p.Alias), profile);
                 frame.Definitions(select.Ctes);
-                if (select.From is not null) frame.Bind(select.From);
-                foreach (var join in select.Joins) frame.Bind(join.Right);
+                if (select.From is not null) frame.Bind(select.From, read: true);
+                foreach (var join in select.Joins) frame.Bind(join.Right, read: true);
                 break;
             case SetNode set:
                 frame.Definitions(set.Ctes);
@@ -57,12 +58,12 @@ internal sealed class ScopeFrame(ScopeFrame? parent, SqlProfile profile)
         }
     }
 
-    private void Bind(SqlNode source)
+    private void Bind(SqlNode source, bool read = false)
     {
         if (source is JoinedRelationNode group)
         {
-            Bind(group.Left);
-            Bind(group.Join.Right);
+            Bind(group.Left, read);
+            Bind(group.Join.Right, read);
             return;
         }
         var (relation, name) = source switch
@@ -79,6 +80,15 @@ internal sealed class ScopeFrame(ScopeFrame? parent, SqlProfile profile)
             _ => throw new KordaOrmException("KORM-SCOPE-001", "Render", "Unknown relation declaration.")
         };
         if (!relationNames.Add(RelationKey(name)) || !relations.TryAdd(relation, name)) throw DuplicateName();
+        if (read && source is TableNode table) readTables.Add(relation, table);
+    }
+
+    private bool HasCte(string name) => cteNames.Contains(ComparisonKey(name)) || parent?.HasCte(name) == true;
+
+    internal TableNode? ReadTable(RelationId id)
+    {
+        TableNode? table = relations.ContainsKey(id) ? readTables.GetValueOrDefault(id) : parent?.ReadTable(id);
+        return table?.Name.Segments.Length == 1 && HasCte(table.Name.Segments[0]) ? null : table;
     }
 
     internal SqlName Relation(RelationId id)

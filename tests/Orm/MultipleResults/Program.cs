@@ -44,6 +44,24 @@ internal static class Program
             grid.Complete();
             Require(grid.IsCompleted && db.State == ConnectionState.Closed);
         }
+        RowMappings<long, long>.EnsureRegistered();
+        foreach (bool asynchronous in new[] { false, true })
+        {
+            var mapped = Raw("select 7 as Value2, 3 as Value1 union all select 11,5; select 13; " +
+                "select 0 as Value1, 0 as Value2 where 0; select 17");
+            await using var grid = asynchronous ? await mapped.QueryMultipleAsync(session) : mapped.QueryMultiple(session);
+            int before = services.Bindings;
+            var rows = asynchronous ? await grid.ReadAsync<Row<long, long>>() : grid.Read<Row<long, long>>();
+            Require(rows.SequenceEqual([new Row<long, long>(3, 7), new Row<long, long>(5, 11)]) &&
+                grid.ResultIndex == 1 && services.Bindings == before + 2);
+            Require((asynchronous ? await grid.ReadSingleAsync<long>() : grid.ReadSingle<long>()) == 13 && grid.ResultIndex == 2);
+            int afterScalar = services.Bindings;
+            var emptyRows = asynchronous ? await grid.ReadAsync<Row<long, long>>() : grid.Read<Row<long, long>>();
+            Require(emptyRows.Count == 0 && grid.ResultIndex == 3 && services.Bindings == afterScalar);
+            Require((asynchronous ? await grid.ReadSingleAsync<long>() : grid.ReadSingle<long>()) == 17 && grid.ResultIndex == 4);
+            if (asynchronous) await grid.CompleteAsync(); else grid.Complete();
+            Require(grid.IsCompleted && db.State == ConnectionState.Closed);
+        }
         using (var grid = Raw("select 10 union all select 20; select 30").QueryMultiple(session))
         {
             var rows = grid.Stream<long>();
@@ -67,6 +85,8 @@ internal static class Program
         Require(triple.Item1.Single() == 1 && triple.Item2.Single() == 2 && triple.Item3.Single() == 3);
         Code("KORM-GRID-EXTRA", () => Raw("select 1; select 2; select 3").QueryMultiple<long, long>(session));
         Code("KORM-GRID-MISSING", () => Raw("select 1").QueryMultiple<long, long>(session));
+        Code("KORM-GRID-EXTRA", () => Raw("select 1; select 2; select 3; select 4").QueryMultiple<long, long, long>(session));
+        Code("KORM-GRID-MISSING", () => Raw("select 1; select 2").QueryMultiple<long, long, long>(session));
         Require(db.State == ConnectionState.Closed);
         var unknown = Raw("select 1; select 2");
         Code("KORM-MAP-001", () => _ = unknown.QueryMultipleAsync<long, Unregistered>(session));
@@ -102,8 +122,18 @@ internal static class Program
             Require(grid.ReadFirst<long>() == 7);
             await grid.CompleteAsync();
         }
-        using (var grid = BatchPlan.Create().QueryMultiple(session))
+        var emptyPlan = BatchPlan.Create();
+        var preCancelled = new CancellationToken(true);
+        try { await emptyPlan.QueryMultipleAsync(session, cancellationToken: preCancelled); throw new InvalidDataException(); }
+        catch (OperationCanceledException error) when (error.CancellationToken == preCancelled) { }
+        using (var grid = emptyPlan.QueryMultiple(session))
             Require(grid.IsCompleted && grid.ResultIndex == 0 && db.State == ConnectionState.Closed);
+        Code("KORM-GRID-MISSING", () => BatchPlan.Create().QueryMultiple<long, long>(session));
+        var disposed = OrmSession.Borrow(db, services.Profile, services);
+        await disposed.DisposeAsync();
+        try { BatchPlan.Create().QueryMultiple(disposed); throw new InvalidDataException(); }
+        catch (ObjectDisposedException) { }
+
 
         db.Open();
         using var command = db.CreateCommand();
@@ -123,6 +153,14 @@ internal static class Program
             catch (SqliteException) { }
             Require(!late.IsCompleted);
         }
+        var laterWrite = SqlTemplates.DeclareMutation("insert into witness values(89)", services.Profile, [])
+            .Bind(ParameterValues.Empty).AsCommand();
+        using (var failed = BatchPlan.Create(Strict("select 9 as wrong_alias"), laterWrite).QueryMultiple(session))
+        {
+            Code("KORM-MAP-002", () => failed.Read<long>());
+            Require(!failed.IsCompleted);
+        }
+        Require((long)command.ExecuteScalar()! == 17);
         var transactional = BatchPlan.Create(Raw("insert into witness values(23); select 1; select 2"));
         await using (var incomplete = await transactional.QueryMultipleAsync(session, new(TransactionMode: BatchTransactionMode.Atomic)))
         {

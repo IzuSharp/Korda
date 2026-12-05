@@ -47,7 +47,8 @@ public sealed class SqliteCatalogReader : ISchemaCatalogReader
             var kind = table.Kind switch { "table" => SchemaRelationKind.Table, "view" => SchemaRelationKind.View, _ => throw DdlScanner.Unsupported() };
             var qualified = new SchemaQualifiedName(null, table.Schema, table.Name);
             var id = SchemaIdentity.Relation(kind, qualified);
-            var ddl = q.Query($"SELECT sql FROM {CatalogQueries.Quote(table.Schema)}.sqlite_schema WHERE name=@name", r => r.GetString(0), name: table.Name);
+            var ddl = q.Query($"SELECT sql FROM {CatalogQueries.Quote(table.Schema)}.sqlite_schema WHERE name=@name AND type IN ('table','view')",
+                r => r.GetString(0), name: table.Name);
             if (ddl.Count != 1) throw Changed();
             var scanner = kind == SchemaRelationKind.Table ? new DdlScanner(ddl[0]) : null;
             var fields = q.Query(CatalogQueries.Columns, r => (Ordinal:r.GetInt32(0), Name:r.GetString(1), Type:r.GetString(2),
@@ -105,6 +106,7 @@ public sealed class SqliteCatalogReader : ISchemaCatalogReader
                 r.Name.Name.Equals(first.Target,StringComparison.OrdinalIgnoreCase)) ?? throw InvalidReference();
             var primary = target.Keys.SingleOrDefault(k => k.Kind == SchemaKeyKind.Primary);
             var from = group.Select(r => Named(source, r.From).Id).ToImmutableArray();
+            if (first.To is null && primary?.Columns.Length != from.Length) throw InvalidReference();
             var to = group.Select((r,i) => r.To != null ? Named(target, r.To) :
                 primary != null && i < primary.Columns.Length ? target.Columns.Single(c => c.Id == primary.Columns[i]) : throw InvalidReference()).ToArray();
             var ids = to.Select(c => c.Id).ToImmutableArray();

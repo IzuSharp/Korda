@@ -53,6 +53,9 @@ internal static class PostgresDomainStoreCases
         static string Domain(string name, string store) =>
             $"Sql.Domain(Sql.Name(\"public\",\"{name}\"), {store}).AsDomainDataType(\"domain.base\")";
         var declarations = stores.Select(s => (Name: s.Store, s.Carrier, Source: Domain(s.Store, "SqlTypes." + s.Store), s.Type)).ToList();
+        string[] idDomains = ["invoice_id", "customer_id"];
+        foreach (string id in idDomains)
+            declarations.Add((id, "long", Domain(id, "SqlTypes.Int64"), SqlTypes.Int64.Descriptor));
         declarations.Add(("Price", "decimal", Domain("Price", "SqlTypes.Decimal.Precision(12,4)"), SqlTypes.Decimal.Precision(12,4).Descriptor));
         declarations.Add(("Token", "string", Domain("Token", "SqlTypes.Text.Length(8)"), SqlTypes.Text.Length(8).Descriptor));
         // Direct factories use the facets explicitly supplied by the caller. TIME has a distinct default store precision.
@@ -74,6 +77,7 @@ internal static class PostgresDomainStoreCases
             catalog.Bindings, catalog.Matches, default);
         if (sites.Length != declarations.Count) throw new InvalidOperationException("Missing domain source site.");
         var edits = new List<SiteReplacement>();
+        var domainFingerprints = new HashSet<TemplateId>();
         for (int i = 0; i < declarations.Count; i++)
         {
             var (name, _, _, type) = declarations[i];
@@ -86,6 +90,17 @@ internal static class PostgresDomainStoreCases
                 result.ConversionId != "domain.base" || template.Parameters.Single().Type != descriptor ||
                 template.Profile.Family != DatabaseFamily.PostgreSql)
                 throw new InvalidOperationException(name + " lost its domain or base identity.");
+            if (idDomains.Contains(name))
+            {
+                var domain = Sql.Domain(Sql.Name("public", name), SqlTypes.Int64).AsDomainDataType("domain.base");
+                var ordinary = SqlRenderer.Render(Sql.Select(domain.Value(17L)), template.Profile);
+                var differentValue = SqlRenderer.Render(Sql.Select(domain.Value(-1L)), template.Profile);
+                try { _ = descriptor.ClrType; throw new InvalidDataException("The compiler host resolved a runtime domain carrier."); }
+                catch (InvalidOperationException) { }
+                if (ordinary.Id != template.TemplateId ||
+                    differentValue.Id != ordinary.Id || !domainFingerprints.Add(template.TemplateId))
+                    throw new InvalidOperationException(name + " lost its portable identity or domain-specific template.");
+            }
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var miss)) throw new InvalidOperationException(name + " " + miss);
             edits.Add(edit);
         }

@@ -91,7 +91,7 @@ internal static partial class WindowQueryCases
         static (Expected, string[]) Inspect<T>(Query<T> source, SqlProfile profile, Dictionary<SlotId, string> slots, bool containsRaw = false)
         {
             var template = SqlRenderer.Render(source, profile);
-            return (new(template.Id, template.Sql, template.Result, template.AppliedRuleIds, template.Parameters),
+            return (new(template.Id, template.Sql, template.Result, template.AppliedRuleIds, template.Parameters, template.ListParameters),
                 template.Parameters.Select(p => containsRaw ? slots.GetValueOrDefault(p.Slot, "raw") : slots[p.Slot]).ToArray());
         }
     }

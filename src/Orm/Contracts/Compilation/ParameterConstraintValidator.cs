@@ -15,7 +15,7 @@ internal static class ParameterConstraintValidator
                 occurrence.Type.ClrIdentity == Int64Identity,
             ParameterValueConstraint.NonNegativeInt32 or ParameterValueConstraint.PercentageInt32 => occurrence.Type.Id.Value == "int32" &&
                 occurrence.Type.ClrIdentity == Int32Identity,
-            ParameterValueConstraint.SqliteJsonMemberIndexPath => occurrence.Type.Id.Value == "text" &&
+            ParameterValueConstraint.SqliteJsonMemberIndexPath or ParameterValueConstraint.MySqlJsonMemberIndexPath => occurrence.Type.Id.Value == "text" &&
                 occurrence.Type.ClrIdentity == StringIdentity,
             _ => false
         };
@@ -51,6 +51,14 @@ internal static class ParameterConstraintValidator
             if (!SqliteMemberIndexPath.Accepts(path))
                 throw new KordaOrmException("KORM-DIALECT-001", "document.sqlite.json-path.path",
                     "The bound SQLite SQL/JSON path requires a root, named members and nonnegative array indices.");
+            return;
+        }
+        if (occurrence.Constraint == ParameterValueConstraint.MySqlJsonMemberIndexPath && value is string mysqlPath)
+        {
+            if (!SqliteMemberIndexPath.Accepts(mysqlPath, allowNullCharacter: false, allowArrayWildcard: true,
+                allowItemMethods: true, allowRelativeIndex: true, allowIndexRange: true, allowSubscriptList: true))
+                throw new KordaOrmException("KORM-DIALECT-001", "document.json-table-path.path-parameter",
+                    "The bound MySQL-family SQL/JSON path requires member names without a null character, nonnegative Int32 indices, last-relative indices, inclusive index ranges and ordered subscript lists, array wildcards or type() and size() item methods.");
             return;
         }
         bool negative = occurrence.Constraint switch

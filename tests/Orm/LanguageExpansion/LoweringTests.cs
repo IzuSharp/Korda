@@ -85,6 +85,23 @@ static class LoweringTests
             ((SelectNode)changed.Of().Node).LockClause!.Of.IsEmpty, "Lock enable/disable/default rules.");
         Reject(() => locked.Of(AuthorTable), "KORM-QUERY-002");
         Reject(() => locked.Of(Sql.Literal(1)), "KORM-QUERY-002");
+        var plain = Sql.Select(AuthorId).From(AuthorTable).Join(Book, AuthorId.Eq(Author));
+        var immediate = plain.SetForLockModeNoWait();
+        var bounded = plain.ForShare(Book, AuthorTable).SetForLockModeWait(4);
+        var skip = bounded.SetForLockModeSkipLocked();
+        var noWait = skip.SetForLockModeNoWait();
+        Expect(((SelectNode)plain.Node).LockClause is null &&
+            ((SelectNode)immediate.Node).LockClause is { Strength: LockStrength.Update, Of.IsEmpty: true, Wait: LockWait.NoWait, WaitSeconds: null },
+            "The first wait setter must create an update lock without modifying the original SELECT.");
+        var previous = ((SelectNode)bounded.Node).LockClause!;
+        Expect(previous is { Strength: LockStrength.Share, Wait: LockWait.WaitFor, WaitSeconds: 4 } &&
+            previous.Of.SequenceEqual([Book.Id, AuthorTable.Id]) &&
+            ((SelectNode)skip.Node).LockClause == (previous with { Wait = LockWait.SkipLocked, WaitSeconds = null }) &&
+            ((SelectNode)noWait.Node).LockClause == (previous with { Wait = LockWait.NoWait, WaitSeconds = null }),
+            "Replacing a wait must preserve strength and target order and clear the previous timeout.");
+        Reject(() => plain.SetForLockModeWait(-1), "KORM-QUERY-002");
+        Reject(() => plain.NoWait(), "KORM-QUERY-002");
+        Reject(() => plain.ForUpdate().NoWait().SkipLocked(), "KORM-QUERY-002");
         var writer = new LockWriter(Pg);
         ExpansionSqlWriter.WriteLock((SelectNode)changed.Node, writer);
         Expect(writer.Text.Contains("FOR KEY SHARE", StringComparison.Ordinal) && writer.Text.EndsWith(" NOWAIT", StringComparison.Ordinal),

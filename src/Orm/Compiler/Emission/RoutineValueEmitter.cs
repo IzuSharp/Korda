@@ -55,7 +55,7 @@ internal static class RoutineValueEmitter
         {
             var first = group.MinBy(read => read.Syntax.SpanStart)!;
             string field = "Source" + fields.Count;
-            string type = first.Type!.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            string type = first.Local.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(StructuralInputEmitter.TypeName);
             fields.Add($"internal readonly {type} {field};");
             parameters.Add($"{type} {field}");
             assignments.Add($"this.{field} = {field};");

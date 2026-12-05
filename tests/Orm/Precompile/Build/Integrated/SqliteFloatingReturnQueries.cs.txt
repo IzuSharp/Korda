@@ -1,0 +1,74 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SqliteFloatingReturnQueries
+{
+    internal static float? AbsoluteSingle(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n.abs()"))
+            .Returning(SqlTypes.NullableFloat32).NullOnError()).Single(session);
+
+    internal static double? FloorDouble(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.floor()"))
+            .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
+
+    internal static double? StoredDouble(OrmSession session, JsonText? document, string path) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Value(path, SqlTypes.Text))
+            .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
+
+    internal static float? StoredSingle(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableFloat32).NullOnError()).Single(session);
+
+    internal static double? FilteredMember(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.rows[*] ? (@.keep == true).v"))
+            .Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
+            .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64))).Single(session);
+
+    internal static float? PositiveItem(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("strict $.n[*] ? (@ > 0)"))
+            .Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)19, SqlTypes.NullableFloat32))
+            .DefaultOnError(Sql.Literal((float?)-17, SqlTypes.NullableFloat32))).Single(session);
+
+    internal static double? CoalescedDocument(OrmSession session, System.Func<JsonText?> left, System.Func<JsonText?> right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Coalesce(second: Sql.Value(right()), first: Sql.Value(left())), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
+
+    internal static float? SearchedDocument(OrmSession session, int pick, JsonText? left, JsonText? right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Case().When(Sql.Value(pick).Eq(Sql.Literal(1)), Sql.Value(left)).Else(Sql.Value(right)),
+            Sql.Literal("$.n")).Returning(SqlTypes.NullableFloat32).NullOnError()).Single(session);
+
+    internal static double? NestedDocument(OrmSession session, int pick, JsonText? left, JsonText? right) =>
+        Sql.Select(Sql.JsonQuery(Sql.Coalesce(Sql.Case(Sql.Value(pick))
+            .When(Sql.Literal(1), Sql.Value(left)).Else(Sql.Value(right)), Sql.Value(right)), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
+
+    internal static double? ItemType(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.type()"))
+            .Returning(SqlTypes.NullableFloat64).DefaultOnEmpty(Sql.Literal((double?)19, SqlTypes.NullableFloat64))
+            .DefaultOnError(Sql.Literal((double?)-17, SqlTypes.NullableFloat64))).Single(session);
+
+    internal static float? IntegerSingle(OrmSession session, long? number) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).NullOnNull(), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat32)).Single(session);
+
+    internal static double? Half(OrmSession session) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Literal(0.5)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64)).Single(session);
+
+    internal static double? Value(OrmSession session, long? number, double? fallback) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).NullOnNull(), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64).Default(Sql.Value(fallback, SqlTypes.NullableFloat64)).OnEmpty()).Single(session);
+
+    internal static double? Missing(OrmSession session, double? fallback) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(), Sql.Literal("$[0]")).Returning(SqlTypes.NullableFloat64)
+            .Default(Sql.Value(fallback, SqlTypes.NullableFloat64)).OnEmpty()).Single(session);
+
+    internal static double? Query(OrmSession session, long? number, double? fallback) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).NullOnNull())),
+            Sql.Literal("$.n[0]")).Returning(SqlTypes.NullableFloat64).DefaultOnError(Sql.Value(fallback, SqlTypes.NullableFloat64))).Single(session);
+
+    internal static double? Wrapped(OrmSession session, long? number, double? fallback) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(number, SqlTypes.NullableInt64)).NullOnNull(), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64).WithUnconditionalWrapper().DefaultOnError(Sql.Value(fallback, SqlTypes.NullableFloat64))).Single(session);
+}

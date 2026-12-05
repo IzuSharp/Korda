@@ -62,6 +62,29 @@ internal static class MySqlJsonValueCases
             if (count != 1) throw new Exception("The DOUBLE correction evaluated its document more than once.");
             File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + ".sql"), "SELECT " + sql);
         }
+        var amountType = SqlTypes.NullableDecimal.Precision(28, 4);
+        foreach (string selector in new[] { "$.inner.amount", "strict $.items[0].amount", "$.items[*].amount" })
+        {
+            var numberPath = Sql.Literal(selector, SqlTypes.Text);
+            string suffix = selector switch { "$.inner.amount" => "member", "$.items[*].amount" => "all", _ => "index" };
+            var amount = Sql.JsonValue(input, numberPath).Returning(amountType)
+                .DefaultOnEmpty(Sql.Literal((decimal?)-5.5m, amountType)).DefaultOnError(Sql.Literal((decimal?)-7.25m, amountType));
+            var real = Sql.JsonValue(input, numberPath).Returning(SqlTypes.NullableFloat64)
+                .DefaultOnEmpty(Sql.Literal((double?)-5.5, SqlTypes.NullableFloat64)).DefaultOnError(Sql.Literal((double?)-7.25, SqlTypes.NullableFloat64));
+            WriteChain("decimal", amount.Node);
+            WriteChain("float", real.Node);
+            void WriteChain(string typeName, SqlNode candidate)
+            {
+                int visits = 0;
+                string sql = new TestWriter(profile, slot =>
+                {
+                    if (slot.Slot != document.Id) throw new Exception("A numeric path replaced its document bind.");
+                    visits++;
+                }).Render(candidate);
+                if (visits != 1) throw new Exception("A numeric path must visit the input document once.");
+                File.WriteAllText(Path.Combine(directory, $"mysql-json-value-chain-{suffix}-{typeName}.sql"), "SELECT " + sql);
+            }
+        }
         var date = Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate);
         EmitChecked("date", date, Sql.Literal<DateOnly?>(new DateOnly(1000, 1, 1), SqlTypes.NullableDate),
             Sql.Literal<DateOnly?>(DateOnly.MaxValue, SqlTypes.NullableDate), Sql.Literal<DateOnly?>(null, SqlTypes.NullableDate));
@@ -136,13 +159,14 @@ internal static class MySqlJsonValueCases
             if (caps.Require(id, "mysql.json-value.parameter-default").ReasonId != "document.mysql.json-value.default")
                 throw new Exception("The general MySQL JSON_VALUE parameter-default cell must retain its unsupported classification.");
 
-        Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.path");
+        Reject(Sql.JsonValue(input, Sql.Upper(Sql.Value("$.n", SqlTypes.Text))).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.path");
         var longParameter = Sql.Value((long?)-7, SqlTypes.NullableInt64);
         Reject(value.DefaultOnError(Sql.Coalesce(longParameter, longParameter)), "document.mysql.json-value.default");
         Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt64).DefaultOnError(longParameter),
             "document.mysql.json-value.path-cardinality");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.mysql.json-value.returning");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "document.mysql.json-value.returning");
+        var domain = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Facets = new(Domain: "rating") });
+        Reject(Sql.JsonValue(input, path).Returning(domain), "document.mysql.json-value.returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Decimal.Precision(29, 2)), "document.mysql.json-value.decimal-facets");
 
         void EmitBound<T>(string name, string category, Field<T> value)
         {

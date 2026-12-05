@@ -1,0 +1,220 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SqliteRequiredJsonConsumer
+{
+    internal static void Verify(System.Data.Common.DbConnection connection, OrmSession session)
+    {
+        var epoch = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        foreach (var read in new Func<OrmSession, DateTimeOffset, DateTimeOffset>[] { SqliteRequiredJsonQueries.UtcValue, OrdinarySqliteRequiredJsonQueries.UtcValue })
+        {
+            if (!read(session, epoch.AddTicks(-5000)).EqualsExact(epoch.AddMilliseconds(-1)) ||
+                !read(session, epoch.AddTicks(5000)).EqualsExact(epoch.AddMilliseconds(1)))
+                throw new InvalidDataException("The required UTC result rounded a timestamp tie in the wrong direction.");
+            try { read(session, epoch.ToOffset(TimeSpan.FromHours(1))); }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-005" && e.Operation == "Capture") { continue; }
+            throw new InvalidDataException("The UTC input accepted an unsupported offset.");
+        }
+        foreach (var read in new Func<OrmSession, DateTimeOffset?, DateTimeOffset?>[] { SqliteRequiredJsonQueries.UtcQuery, OrdinarySqliteRequiredJsonQueries.UtcQuery })
+            if (read(session, null) is not null || read(session, epoch.AddTicks(-4990)) is not { } near || !near.EqualsExact(epoch))
+                throw new InvalidDataException("The nullable UTC result lost its null state or nearest instant.");
+        foreach (var read in new Func<OrmSession, JsonText?, sbyte>[] { SqliteRequiredJsonQueries.SignedByte, OrdinarySqliteRequiredJsonQueries.SignedByte })
+        {
+            if (read(session, Sql.Json("""{"n":"-0x80"}""")) != sbyte.MinValue || read(session, Sql.Json("""{"n":128}""")) != -7)
+                throw new InvalidDataException("A checked signed byte failed at its conversion boundary.");
+            Missing(() => read(session, null));
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, uint?>[] { SqliteRequiredJsonQueries.UnsignedQuery, OrdinarySqliteRequiredJsonQueries.UnsignedQuery })
+            if (read(session, Sql.Json("""{"n":4294967295}""")) != uint.MaxValue || read(session, Sql.Json("""{"n":-1}""")) != 17 ||
+                read(session, Sql.Json("""{"n":"9"}""")) != 17 || read(session, Sql.Json("{}")) is not null)
+                throw new InvalidDataException("The unsigned query result lost its range or JSON token kind.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal>[] { SqliteRequiredJsonQueries.Decimal, OrdinarySqliteRequiredJsonQueries.Decimal })
+        {
+            if (read(session, Sql.Json("""{"n":99999999999999.123456789012345}""")) != 99999999999999.12345678901235m ||
+                read(session, Sql.Json("""{"n":99999999999999.999999999999995}""")) != -7m ||
+                read(session, Sql.Json("""{"n":"1.2"}""")) != -7m)
+                throw new InvalidDataException("A fixed decimal lost a significant digit or selected the wrong policy.");
+            Missing(() => read(session, null));
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.Fraction, OrdinarySqliteRequiredJsonQueries.Fraction })
+            if (read(session, Sql.Json("""{"n":-1.5e-28}""")) != -0.0000000000000000000000000002m ||
+                read(session, Sql.Json("""{"n":0.00010000}""")) != 0.0001m || read(session, Sql.Json("{}")) is not null)
+                throw new InvalidDataException("The fractional decimal changed its midpoint, scale or null result.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.AbsoluteDecimal, OrdinarySqliteRequiredJsonQueries.AbsoluteDecimal })
+            if (read(session, Sql.Json("""{"n":-12.345}""")) != 12.35m || read(session, Sql.Json("""{"n":"NaN"}""")) != -7m ||
+                read(session, Sql.Json("""{"n":9999.995}""")) != -7m || read(session, null) is not null)
+                throw new InvalidDataException("The numeric path method lost decimal conversion or its selected policy.");
+        foreach (var read in new Func<OrmSession, long, decimal>[] { SqliteRequiredJsonQueries.IntegerDecimal, OrdinarySqliteRequiredJsonQueries.IntegerDecimal })
+            if (read(session, long.MinValue) != long.MinValue || read(session, long.MaxValue) != long.MaxValue)
+                throw new InvalidDataException("The typed integer constructor lost an exact decimal endpoint.");
+        foreach (var read in new Func<OrmSession, long?, System.Numerics.BigInteger?>[] { SqliteRequiredJsonQueries.WideValue, OrdinarySqliteRequiredJsonQueries.WideValue })
+            if (read(session, long.MinValue) != long.MinValue || read(session, long.MaxValue) != long.MaxValue || read(session, null) is not null)
+                throw new InvalidDataException("The wide CLR integer lost a proven SQLite integer value.");
+        foreach (var read in new Func<OrmSession, JsonText?, System.Numerics.BigInteger?>[] { SqliteRequiredJsonQueries.WideQuery, OrdinarySqliteRequiredJsonQueries.WideQuery })
+            if (read(session, Sql.Json("""{"n":9223372036854775807}""")) != long.MaxValue ||
+                read(session, Sql.Json("""{"n":9223372036854775808}""")) is not null || read(session, null) is not null)
+                throw new InvalidDataException("A bounded bigint path lost its value or overflow outcome.");
+        foreach (var read in new Func<OrmSession, JsonText?, string?>[] { SqliteRequiredJsonQueries.SerializedText, OrdinarySqliteRequiredJsonQueries.SerializedText })
+            if (read(session, Sql.Json("""{"n":["🚀"]}""")) != "\"🚀\"" || read(session, Sql.Json("""{"n":[1,2]}""")) != "[1, 2]" ||
+                read(session, Sql.Json("""{"n":[1,2,3]}""")) != "bad" || read(session, Sql.Json("{}")) is not null)
+                throw new InvalidDataException("The bounded JSON_QUERY result lost JSON serialization, wrapper, or its selected outcome.");
+        foreach (var read in new Func<OrmSession, JsonText?, byte[]?>[] { SqliteRequiredJsonQueries.SerializedBytes, OrdinarySqliteRequiredJsonQueries.SerializedBytes })
+            if (read(session, Sql.Json("""{"n":[{"long":0,"z":1.20}]}""")) is not { } bytes ||
+                !bytes.AsSpan().SequenceEqual("""{"z": 1.20, "long": 0}"""u8) ||
+                read(session, Sql.Json("""{"n":["a\nb"]}""")) is not null || read(session, null) is not null)
+                throw new InvalidDataException("The serialized bytea result changed its bytes, escape failure, or SQL NULL.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.UnboundedDecimal, OrdinarySqliteRequiredJsonQueries.UnboundedDecimal })
+        {
+            if (read(session, Sql.Json("""{"n":79228162514264337593543950335}""")) != decimal.MaxValue ||
+                read(session, Sql.Json("""{"n":-1e-28}""")) != -0.0000000000000000000000000001m ||
+                read(session, Sql.Json("""{"n":7922816251426433759354395100.0}""")) != 7922816251426433759354395100m ||
+                read(session, Sql.Json("""{"n":-7922.8162514264337593544011590}""")) != -7922.816251426433759354401159m ||
+                read(session, Sql.Json("""{"n":"NaN"}""")) != -7m || read(session, Sql.Json("{}")) is not null)
+                throw new InvalidDataException("A decimal result changed its digits, input kind or selected outcome.");
+            foreach (string payload in new[] { "79228162514264337593543950336", "79228162514264337593543950335.0", "0e-250", "1e-29" })
+            {
+                try { read(session, Sql.Json("{\"n\":" + payload + "}")); }
+                catch (KordaOrmException e) when (e.Code == "KORM-TYPE-005" && e.Operation == "Read") { continue; }
+                throw new InvalidDataException("An unrepresentable decimal bypassed its read boundary.");
+            }
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.IntegralPrecision, OrdinarySqliteRequiredJsonQueries.IntegralPrecision })
+            if (read(session, Sql.Json("""{"n":-1.5}""")) != 2m || read(session, Sql.Json("""{"n":999.5}""")) is not null)
+                throw new InvalidDataException("A precision-only decimal did not use scale zero.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.ScalarDecimal, OrdinarySqliteRequiredJsonQueries.ScalarDecimal })
+        {
+            if (read(session, Sql.Json("""{"n":"-.125e+1"}""")) != -1.25m ||
+                read(session, Sql.Json("""{"n":" +0X_2a "}""")) != 42m ||
+                read(session, Sql.Json("""{"n":"0b_10_1"}""")) != 5m ||
+                read(session, Sql.Json("""{"n":"9_999.995"}""")) != -7m ||
+                read(session, Sql.Json("""{"n":"Infinity"}""")) != -7m ||
+                read(session, Sql.Json("""{"n":"1e1073741824"}""")) != -7m ||
+                read(session, Sql.Json("""{"n":null}""")) is not null ||
+                read(session, Sql.Json("{}")) is not null)
+                throw new InvalidDataException("A stored numeric string selected a different value or outcome.");
+            try { read(session, Sql.Json("""{"n":"NaN"}""")); }
+            catch (KordaOrmException e) when (e.Code == "KORM-TYPE-005" && e.Operation == "Read") { continue; }
+            throw new InvalidDataException("The selected SQL NUMERIC NaN did not reach the decimal reader.");
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.FilteredDecimal, OrdinarySqliteRequiredJsonQueries.FilteredDecimal })
+            if (read(session, Sql.Json("""{"n":[null,2.50]}""")) != 2.50m ||
+                read(session, Sql.Json("""{"n":[1,2]}""")) != -7m ||
+                read(session, Sql.Json("""{"n":"NaN"}""")) != 3m || read(session, null) is not null)
+                throw new InvalidDataException("The filtered Decimal changed the retained sequence or its defaults.");
+        foreach (var read in new Func<OrmSession, JsonText?, float?>[] { SqliteRequiredJsonQueries.StrictFilteredSingle, OrdinarySqliteRequiredJsonQueries.StrictFilteredSingle })
+            if (read(session, Sql.Json("""{"n":1.000000059604644775390625000000001}""")) != float.BitIncrement(1f) ||
+                read(session, Sql.Json("{}")) != -7f || read(session, Sql.Json("""{"n":[1,2]}""")) != 3f ||
+                read(session, Sql.Json("""{"n":"NaN"}""")) != 3f || read(session, null) is not null)
+                throw new InvalidDataException("The strict numeric filter changed Single rounding or the empty/error distinction.");
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.StoredDecimal, OrdinarySqliteRequiredJsonQueries.StoredDecimal })
+        {
+            if (read(session, Sql.Json("""{"n":"+0x_ff"}""")) != 255m ||
+                read(session, Sql.Json("""{"n":"-0xffffffffffffffffffffffff"}""")) != decimal.MinValue ||
+                read(session, Sql.Json("""{"n":" -.5e+2 "}""")) != -50m ||
+                read(session, Sql.Json("""{"n":"+NaN"}""")) != -7m || read(session, Sql.Json("""{"n":"1e-16384"}""")) != -7m ||
+                read(session, Sql.Json("{}")) != 3m || read(session, null) is not null)
+                throw new InvalidDataException("A stored NUMERIC spelling changed the selected value or SQL/JSON outcome.");
+            foreach (var document in new[] { """{"n":"NaN"}""", """{"n":"-inf"}""", """{"n":"0x1000000000000000000000000"}""" })
+            {
+                try { read(session, Sql.Json(document)); }
+                catch (KordaOrmException e) when (e.Code == "KORM-TYPE-005" && e.Operation == "Read") { continue; }
+                throw new InvalidDataException("A successful NUMERIC outside System.Decimal failed in the wrong phase.");
+            }
+        }
+        var empty = Sql.Json("{}");
+        using var setup = connection.CreateCommand();
+        setup.CommandText = "CREATE TEMP TABLE IF NOT EXISTS json_typed_defaults(v TEXT)";
+        setup.ExecuteNonQuery();
+        setup.CommandText = "DELETE FROM json_typed_defaults";
+        using var insert = connection.CreateCommand();
+        insert.CommandText = "INSERT INTO json_typed_defaults VALUES(@value)";
+        var parameter = insert.CreateParameter();
+        parameter.ParameterName = "@value";
+        insert.Parameters.Add(parameter);
+        foreach (var read in new Func<OrmSession, JsonText?, decimal?>[] { SqliteRequiredJsonQueries.DecimalValueDefault,
+            OrdinarySqliteRequiredJsonQueries.DecimalValueDefault, SqliteRequiredJsonQueries.DecimalQueryDefault,
+            OrdinarySqliteRequiredJsonQueries.DecimalQueryDefault })
+        {
+            var error = Sql.Json("""{"n":"bad"}""");
+            var item = Sql.Json("""{"n":12.50}""");
+            Store("1.245");
+            if (read(session, empty) != 1.25m || read(session, error) != 1.25m ||
+                read(session, item) != 12.50m || read(session, null) is not null) throw new InvalidDataException("Decimal default scale changed.");
+            Store("-1.245");
+            if (read(session, empty) != -1.25m || read(session, error) != -1.25m) throw new InvalidDataException("Negative decimal default rounded incorrectly.");
+            Store("9999.995");
+            foreach (var doc in new[] { empty, error })
+            {
+                try { read(session, doc); }
+                catch (Microsoft.Data.Sqlite.SqliteException e) when (e.SqliteErrorCode == 1 && e.Message.Contains("malformed JSON")) { continue; }
+                throw new InvalidDataException("An overflowing selected decimal default succeeded.");
+            }
+            if (read(session, item) != 12.50m || read(session, null) is not null) throw new InvalidDataException("An unused decimal default ran.");
+            Store(null);
+            if (read(session, empty) is not null || read(session, error) is not null) throw new InvalidDataException("A SQL NULL default became a value.");
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, string?>[] { SqliteRequiredJsonQueries.BoundedTextDefault, OrdinarySqliteRequiredJsonQueries.BoundedTextDefault })
+        {
+            var error = Sql.Json("""{"n":123}""");
+            Store("🐾x  ");
+            if (read(session, empty) != "🐾x" || read(session, error) != "🐾x") throw new InvalidDataException("A width-2 fallback lost Unicode or retained excess spaces.");
+            Store("abc");
+            foreach (var doc in new[] { empty, error })
+            {
+                try { read(session, doc); }
+                catch (Microsoft.Data.Sqlite.SqliteException e) when (e.SqliteErrorCode == 1 && e.Message.Contains("malformed JSON")) { continue; }
+                throw new InvalidDataException("The selected text default exceeded its declared width.");
+            }
+            if (read(session, Sql.Json("""{"n":"ok"}""")) != "ok" || read(session, null) is not null)
+                throw new InvalidDataException("An unused text default ran.");
+            Store(null);
+            if (read(session, empty) is not null) throw new InvalidDataException("A SQL NULL default became text.");
+        }
+        void Store(string? value)
+        {
+            setup.ExecuteNonQuery();
+            parameter.Value = (object?)value ?? DBNull.Value;
+            insert.ExecuteNonQuery();
+        }
+        var time = new TimeOnly(1, 2, 3, 456, 789);
+        foreach (var read in new Func<OrmSession, TimeOnly, TimeOnly>[] { SqliteRequiredJsonQueries.Time, OrdinarySqliteRequiredJsonQueries.Time })
+            if (read(session, time) != new TimeOnly(1, 2, 3, 457))
+                throw new InvalidDataException("The required time projection lost millisecond rounding.");
+        var one = Sql.Json("""{"n":7}""");
+        var itemNull = Sql.Json("""{"n":null}""");
+        var array = Sql.Json("""{"n":[1,2]}""");
+        foreach (var method in new Func<OrmSession, JsonText?, int>[] { SqliteRequiredJsonQueries.Value, OrdinarySqliteRequiredJsonQueries.Value })
+            CheckInteger((s, d) => method(s, d));
+        foreach (var method in new Func<OrmSession, JsonText?, long>[] { SqliteRequiredJsonQueries.Query, OrdinarySqliteRequiredJsonQueries.Query })
+            CheckInteger(method);
+        void CheckInteger(Func<OrmSession, JsonText?, long> read)
+        {
+            if (read(session, one) != 7) throw new InvalidDataException("The required integer result lost its value.");
+            foreach (var input in new JsonText?[] { empty, itemNull, array, null })
+                Missing(() => read(session, input));
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, short>[] { SqliteRequiredJsonQueries.Default, OrdinarySqliteRequiredJsonQueries.Default })
+        {
+            if (read(session, one) != 7 || read(session, empty) != 13 || read(session, array) != -7)
+                throw new InvalidDataException("The staged required integer selected the wrong branch.");
+            Missing(() => read(session, null));
+            Missing(() => read(session, itemNull));
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, JsonText>[] { SqliteRequiredJsonQueries.Token, OrdinarySqliteRequiredJsonQueries.Token })
+        {
+            foreach (var (source, expected) in new[] { (one, "7"), (itemNull, "null"), (array, "[1,2]") })
+                if (System.Text.Encoding.UTF8.GetString(read(session, source).Utf8.Span) != expected)
+                    throw new InvalidDataException("The required JSON result changed its token.");
+            Missing(() => read(session, null));
+            Missing(() => read(session, empty));
+        }
+    }
+
+    private static void Missing(Action read)
+    {
+        try { read(); }
+        catch (KordaOrmException error) when (error.Code == "KORM-MAP-003" && error.Operation == "Read") { return; }
+        throw new InvalidDataException("SQL NULL must fail while reading the required projection.");
+    }
+}

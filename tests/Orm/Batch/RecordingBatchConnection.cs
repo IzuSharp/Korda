@@ -6,7 +6,7 @@ using Microsoft.Data.Sqlite;
 namespace Korda.Orm.Testing;
 
 /// <summary>An observable DbBatch transport for deterministic sequencing and cleanup faults.</summary>
-public sealed class RecordingBatchConnection() : SqliteConnection("Data Source=:memory:")
+public class RecordingBatchConnection() : SqliteConnection("Data Source=:memory:")
 {
     public Action<DbBatch, CancellationToken>? OnExecute { get; set; }
     public Func<DbDataReader>? OpenReader { get; set; }

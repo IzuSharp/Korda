@@ -2,11 +2,12 @@ using Korda.Orm;
 using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
 using Microsoft.Data.Sqlite;
+using System.Data.Common;
 
 [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary reference for template identity and single execution.")]
 internal static class ReusableTemplateConsumer
 {
-    internal static void Verify()
+    internal static async Task Verify()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
         db.Open();
@@ -52,19 +53,58 @@ internal static class ReusableTemplateConsumer
                 };
                 if (!events.SequenceEqual(expectedEvents)) throw new InvalidDataException(string.Join(",", events));
             }
-            foreach (bool ordinary in new[] { false, true })
+            await VerifyOwnership(db, profile, session);
+        }
+    }
+
+    internal static async Task VerifyOwnership(DbConnection db, SqlProfile profile, OrmSession session)
+    {
+        using var sql = db.CreateCommand();
+        sql.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS bound_ownership (n BIGINT NOT NULL)";
+        sql.ExecuteNonQuery();
+        var table = Table.Define(Sql.Name("bound_ownership"));
+        var column = table.Column("n", SqlTypes.Int64);
+        foreach (bool ordinary in new[] { false, true })
+        {
+            var p = Sql.Param("escaped", SqlTypes.Int32);
+            var template = SqlRenderer.Render(Sql.Select(Sql.Value(p)), profile);
+            BoundCommand<int> Fresh() => template.Bind(ParameterValues.Empty.With(p, 91));
+            var read = Fresh();
+            var output = new List<int>();
+            try
             {
-                var p = Sql.Param("escaped", SqlTypes.Int32);
-                var one = SqlRenderer.Render(Sql.Select(Sql.Value(p)), profile).Bind(ParameterValues.Empty.With(p, 91));
-                var output = new List<int>();
-                try
-                {
-                    if (ordinary) OrdinaryTemplateQueries.Escaped(one, session, output.Add);
-                    else ReusableTemplateQueries.Escaped(one, session, output.Add);
-                    throw new InvalidDataException("Escaping the bound command created another invocation.");
-                }
-                catch (KordaOrmException e) when (e.Code == "KORM-EXEC-006" && output.SequenceEqual([91])) { }
+                if (ordinary) OrdinaryTemplateQueries.Escaped(read, session, output.Add);
+                else ReusableTemplateQueries.Escaped(read, session, output.Add);
+                throw new InvalidDataException("Escaping the bound command created another invocation.");
             }
+            catch (KordaOrmException e) when (e.Code == "KORM-EXEC-006" && output.SequenceEqual([91])) { }
+
+            output.Clear();
+            var stream = Fresh();
+            try
+            {
+                if (ordinary) await OrdinaryTemplateQueries.Streamed(stream, session, output.Add);
+                else await ReusableTemplateQueries.Streamed(stream, session, output.Add);
+                throw new InvalidDataException("An early stream disposal restored bound-command ownership.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-EXEC-006" && output.SequenceEqual([91])) { }
+
+            sql.CommandText = "DELETE FROM bound_ownership";
+            sql.ExecuteNonQuery();
+            sql.CommandText = "INSERT INTO bound_ownership VALUES (0)";
+            sql.ExecuteNonQuery();
+            var write = SqlRenderer.RenderAndBind(Sql.Update(table).Set(column, column.Add(1L)).AllRows(), profile);
+            output.Clear();
+            try
+            {
+                if (ordinary) await OrdinaryTemplateQueries.Transferred(write, session, output.Add);
+                else await ReusableTemplateQueries.Transferred(write, session, output.Add);
+                throw new InvalidDataException("A transferred mutation obtained a second execution.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-EXEC-006" && output.SequenceEqual([1])) { }
+            sql.CommandText = "SELECT n FROM bound_ownership";
+            if (Convert.ToInt32(sql.ExecuteScalar()) != 1 || await Fresh().FirstAsync(session) != 91)
+                throw new InvalidDataException("A transferred write ran twice or its session failed to admit a fresh query.");
         }
     }
 }

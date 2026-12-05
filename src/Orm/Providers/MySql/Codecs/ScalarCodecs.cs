@@ -56,6 +56,12 @@ internal static class ScalarCodecs
         Func<MySqlDbColumn, bool> json = family == DatabaseFamily.MySql ? c => c.ProviderType == MySqlDbType.JSON : Text;
         Add("json", MySqlDbType.JSON, (r,i) => JsonText.Parse(r.GetString(i)), v => v.ToString(), v => JsonText.Parse((string)v), json);
 
+        // MySQL's native JSON representation rounds large decimal coefficients. Only
+        // a projection proven to serialize a JSON_QUERY result may read a text column.
+        if (family == DatabaseFamily.MySql)
+            Add("json", MySqlDbType.JSON, (r,i) => JsonText.Parse(r.GetString(i)),
+                accepts: c => c.ProviderType == MySqlDbType.JSON || Text(c), readOnly: "mysql.json-query.text");
+
         Register(new ScalarCodec<string>("text", MySqlDbType.Text, Text, (r,i) => r.GetString(i), v => v, v => (string)v), "text");
         Register(new ScalarCodec<byte[]>("binary", MySqlDbType.Blob, Binary, (r,i) => r.GetFieldValue<byte[]>(i).ToArray(),
             v => v, v => ((byte[])v).ToArray()), "binary");

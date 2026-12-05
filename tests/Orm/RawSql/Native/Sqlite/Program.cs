@@ -8,10 +8,17 @@ Require(!RuntimeFeature.IsDynamicCodeSupported);
 await using var session = await SqliteSession.OpenAsync("Data Source=:memory:");
 Require(Queries.Repeat(session, 3) == 6);
 await DynamicStorageChecks.Run(session);
+AnonymousBindingChecks.Run(session);
+string requiredText = "shared";
+Require(session.QuerySingle<string>("SELECT @sharedText", new { sharedText = requiredText }) == requiredText);
 string sql = "SELECT '@age' AS Name, @age + @age AS Id /* @absent */";
 var values = new Counting();
 var result = await session.QueryAsync<Record>(sql, values);
 Require(result.Single() == new Record(14, "@age") && values.Reads == 1);
+var fluentRecord = Sql.Select(Sql.Project<Record>(
+    Sql.Value(14, SqlTypes.Int32).As("Id"),
+    Sql.Value("@age", SqlTypes.Text).As("Name"))).Single(session);
+Require(fluentRecord == result.Single());
 var stream = session.Stream<Record>(sql, values);
 Require(values.Reads == 2);
 Require(stream.First().Id == 14 && values.Reads == 2);

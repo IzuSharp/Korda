@@ -21,7 +21,7 @@ fi
 case "$*" in
     "--mode contracts") run python3 compile.py contracts; exit ;;
     "--mode generator") run python3 compile.py generator; exit ;;
-    "--mode native --provider sqlite") projects=(Contracts/Contracts.csproj Native/Sqlite/RawSqlite.csproj) ;;
+    "--mode native --provider sqlite") projects=(Contracts/Contracts.csproj Native/Sqlite/RawSqlite.csproj Generator/External/Consumer/Consumer.csproj) ;;
     "--mode native --provider postgresql") projects=(Native/Postgres/RawPostgres.csproj) ;;
     "--mode native --provider mysql") projects=(Native/MySql/RawMySql.csproj) ;;
     "--mode native --provider mariadb") projects=(Native/MariaDb/RawMariaDb.csproj) ;;

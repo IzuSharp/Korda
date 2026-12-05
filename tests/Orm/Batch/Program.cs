@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using System.Data;
 using System.Data.Common;
 using System.Runtime.CompilerServices;
@@ -19,17 +18,6 @@ internal static class Program
         catch (KordaOrmException failure) when (failure.Code == code) { return; }
         catch (Exception failure) when (Equals(failure.Data["KordaCode"], code)) { return; }
         throw new InvalidDataException($"Expected {code}.");
-    }
-
-    private sealed class OutputArguments(OutputValue<long> output, IOutputSlot? claim = null) : ExecutionArguments<BoundArguments>(
-        new(new("output"), [], ParameterValues.Empty))
-    {
-        public override ImmutableArray<IOutputSlot> OutputSlots => [claim ?? output];
-        public override void Preflight(ProviderServices services, CommandType commandType) { }
-        public override void Bind(in ParameterTarget target, ProviderServices services) { }
-        public override void CaptureOutputs(in ParameterTarget target, ProviderServices services, PendingOutputValues pending)
-            => pending.Stage(output, 31L);
-        protected override Dapper.CommandFactory<BoundArguments> Factory(ProviderServices services) => services.Commands;
     }
 
     private sealed class CancelOnClaim(CancellationTokenSource source) : IOutputSlot
@@ -91,6 +79,35 @@ internal static class Program
         }
     }
 
+    private sealed class CountConnection() : SqliteConnection("Data Source=:memory:")
+    {
+        internal int Creations;
+        protected override DbCommand CreateDbCommand()
+        {
+            Creations++;
+            return new CountCommand(this);
+        }
+
+        private sealed class CountCommand(CountConnection owner) : SqliteCommand("", owner)
+        {
+            public override int ExecuteNonQuery() => checked((int)(long)Parameters[0].Value!);
+        }
+    }
+
+    private static async Task RepeatWithUnknownCount(ProtocolServices services)
+    {
+        using var connection = new CountConnection();
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        var input = Sql.Param("count", SqlTypes.Int64);
+        var template = SqlTemplates.DeclareMutation("update sample set n=@p0", services.Profile,
+            [new(input.Id, -1, 0, "p0", input.Type.Descriptor)]);
+        var sets = new long[] { 2, -1, 5 }.Select(count => ParameterValues.Empty.With(input, count)).ToArray();
+        var result = BatchPlan.Repeat(template, sets).Execute(session);
+        Require(result.Kind == BatchExecutionKind.Sequential && result.Outcome == BatchOutcome.Completed);
+        Require(result.RecordsAffected is null && result.Commands.Select(item => item.RecordsAffected).SequenceEqual([2, -1, 5]));
+        Require(connection.Creations == 1 && connection.State == ConnectionState.Closed);
+    }
+
     private static void SequentialFailure(ProtocolServices services)
     {
         var execute = new IOException("execute");
@@ -111,6 +128,8 @@ internal static class Program
     {
         if (args.Contains("native")) Require(!RuntimeFeature.IsDynamicCodeSupported);
         var services = new ProtocolServices();
+        await BatchFailureCases.Run();
+        await RepeatWithUnknownCount(services);
         SequentialFailure(services);
         await NativeBatch(services);
         await AdmissionRaces(services);
@@ -128,9 +147,11 @@ internal static class Program
         // A previously consumed destination is visible before admission. The prefix remains executable.
         BatchPlan.Create(validPrefix).Execute(session);
         var empty = BatchPlan.Create();
+        try { _ = empty.ExecuteAsync(session, cancellationToken: new CancellationToken(true)); throw new InvalidDataException(); }
+        catch (OperationCanceledException ex) { Require(ex.CancellationToken.IsCancellationRequested); }
         Code("KORM-BATCH-CAPABILITY", () => empty.Execute(session, new(BatchTransport.NativeRequired)));
         Code("KORM-BATCH-OPTIONS", () => empty.Execute(session, new(TransactionMode: BatchTransactionMode.Existing)));
-        Require(empty.Execute(session).RecordsAffected == 0 && connection.State == ConnectionState.Closed);
+        Require(empty.Execute(session) is { RecordsAffected: 0, Commands.Length: 0 } && connection.State == ConnectionState.Closed);
         Code("KORM-BATCH-ENTRY", () => empty.Execute(session));
         var borrowed = Entry("create table sample(n integer unique)");
         Code("KORM-BATCH-ENTRY", () => BatchPlan.Create(borrowed, borrowed));
@@ -216,6 +237,14 @@ internal static class Program
         var template = SqlTemplates.DeclareMutation("update example set n=@p0", services.Profile,
             [new(value.Id, -1, 0, "p0", value.Type.Descriptor)]);
         ExecutionCommand Entry(long n) => template.Bind(ParameterValues.Empty.With(value, n)).AsCommand();
+        var optionsProbe = SqlTemplates.DeclareMutation("select 1", services.Profile, []);
+        var valid = optionsProbe.Bind(ParameterValues.Empty).AsCommand();
+        Code("KORM-BATCH-ENTRY", () => BatchPlan.Create(valid, null!));
+        var plan = BatchPlan.Create(valid);
+        Code("KORM-BATCH-OPTIONS", () => plan.Execute(session, new(TimeoutSeconds: -1)));
+        Require(connection.Batches == 0 && connection.State == ConnectionState.Closed);
+        Require(plan.Execute(session, new(BatchTransport.Sequential)).Kind == BatchExecutionKind.Sequential);
+        Require(connection.Batches == 0 && connection.State == ConnectionState.Closed);
         using var cts = new CancellationTokenSource();
         connection.OnExecute = (batch, token) =>
         {
@@ -227,7 +256,12 @@ internal static class Program
                 first.Parameters[0] != second.Parameters[0] && (long)first.Parameters[0].Value! == 5 &&
                 (long)second.Parameters[0].Value! == 7);
         };
-        var result = await BatchPlan.Create(Entry(5), Entry(7)).ExecuteAsync(session, cancellationToken: cts.Token);
+        var prefix = Entry(5);
+        var wrongProfile = services.Profile with { MinimumVersion = new Version(3, 46) };
+        var last = SqlTemplates.DeclareMutation("update example set n=1", wrongProfile, []).Bind(ParameterValues.Empty).AsCommand();
+        Code("KORM-EXEC-001", () => BatchPlan.Create(prefix, last).Execute(session));
+        Require(connection.Batches == 0 && connection.State == ConnectionState.Closed);
+        var result = await BatchPlan.Create(prefix, Entry(7)).ExecuteAsync(session, cancellationToken: cts.Token);
         Require(result.Kind == BatchExecutionKind.ProviderBatch && result.RecordsAffected == 2 &&
             result.Commands.Select(c => c.RecordsAffected).SequenceEqual([1, 1]) && connection.State == ConnectionState.Closed);
         var primary = new InvalidDataException("provider");
@@ -245,7 +279,21 @@ internal static class Program
         connection.OnBatchDispose = connection.OnClose = null;
         Require(connection.Batches == 2 && connection.Disposals == 2 && connection.State == ConnectionState.Closed);
         connection.OnExecute = null;
-        BatchPlan.Create(Entry(2)).Execute(session);
+        var delayed = new OutputValue<long>();
+        var withOutput = new ExecutionCommand("select output", services.Profile, CommandType.Text, new(),
+            new OutputArguments(delayed), ExecutionResultContract.UnknownRaw);
+        connection.OnBatchDispose = () =>
+        {
+            Require(!delayed.IsAvailable);
+            throw disposing;
+        };
+        try { BatchPlan.Create(withOutput).Execute(session); throw new InvalidDataException("Expected owner disposal to fail."); }
+        catch (InvalidOperationException error) when (ReferenceEquals(error, disposing)) { }
+        Require(!delayed.IsAvailable && connection.State == ConnectionState.Closed);
+        connection.OnBatchDispose = null;
+        connection.OnExecute = (batch, _) => Require(batch.Timeout == 0);
+        var unlimited = BatchPlan.Create(Entry(2)).Execute(session, new(BatchTransport.NativeRequired, TimeoutSeconds: 0));
+        Require(unlimited.Kind == BatchExecutionKind.ProviderBatch && connection.State == ConnectionState.Closed);
         await session.DisposeAsync();
     }
 }

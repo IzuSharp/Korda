@@ -78,6 +78,18 @@ with tempfile.TemporaryDirectory() as directory:
                     "-p:RestoreLockedMode=true"], check=True)
     subprocess.run(["dotnet", str(lifecycle_project / "bin/Release/net11.0/Korda.Orm.SchemaTool.LifecycleTests.dll"),
                     str(root)], check=True)
+    previous = root / "protected" / "snapshot.json"
+    previous.parent.mkdir()
+    previous.write_bytes(SNAPSHOT.read_bytes())
+    fixture = lifecycle_project / "bin/Release/net11.0/Korda.Orm.SchemaTool.LifecycleTests.dll"
+    canary = "schema-endpoint-private-8842"
+    for failure, mode in (("unreachable", "ReadWrite"), ("denied", "ReadWriteCreate")):
+        settings = f"Data Source={root / (canary + '.db')};Mode={mode};Pooling=False"
+        result = subprocess.run(["dotnet", fixture, "--access-failure", failure, previous], capture_output=True,
+                                text=True, env=os.environ | {"KORDA_SCHEMA_ACCESS_FIXTURE": settings})
+        assert result.returncode == 3 and not result.stdout and result.stderr.strip(), (failure, result.returncode)
+        assert canary not in result.stderr and previous.read_bytes() == SNAPSHOT.read_bytes()
+        assert list(previous.parent.iterdir()) == [previous]
     run("--help")
     run("--version")
     run("validate", "--input", SNAPSHOT)

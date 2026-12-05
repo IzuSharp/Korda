@@ -1,11 +1,9 @@
-using System.Globalization;
-
 namespace Korda.Orm;
 
 internal static class MariaJsonNumberWriter
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string sqlPath,
-        JsonNumberTarget target, ISqlWriter writer, MySqlJsonMemberChain? chain = null)
+        JsonNumberTarget target, ISqlWriter writer, MySqlJsonSelection? chain = null)
     {
         // The enclosing SELECT has already bound each outer column. Keep the three private
         // JSON_TABLE aliases disjoint even when an outer table uses one of the same names.
@@ -46,17 +44,11 @@ internal static class MariaJsonNumberWriter
         // A FLOAT sent directly as text loses low bits. The existing checked Single reader accepts its exact widening.
         writer.Write(floating ? $" ELSE {prefix}j.w" : $" ELSE {prefix}k.n");
         writer.Write(single ? " END AS FLOAT) AS DOUBLE)" : $" END AS {target.Store})");
-        if (mariaColumn)
+        if (chain is not null)
         {
             writer.Write(" FROM ");
-            MariaJsonColumnMembers.WriteSources((ColumnNode)document, chain!, prefix, writer);
-        }
-        else if (chain is not null)
-        {
-            writer.Write(" FROM (SELECT picked.present, decoded.v, decoded.t FROM ");
-            chain.WriteScalarInput(document, writer);
-            writer.Write(" AS picked CROSS JOIN JSON_TABLE(COALESCE(picked.v,'null'),'$' COLUMNS(" +
-                "v JSON PATH '$', t LONGTEXT PATH '$' NULL ON ERROR)) AS decoded) AS " + prefix + "j");
+            chain.WriteMariaScalarSources(document, prefix, ", t LONGTEXT PATH '$' NULL ON ERROR" +
+                (floating ? ",w DOUBLE PATH '$' NULL ON ERROR" : ""), writer);
         }
         else
         {
@@ -67,7 +59,7 @@ internal static class MariaJsonNumberWriter
             if (floating) writer.Write(", w DOUBLE PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR");
             writer.Write($")) AS {prefix}j");
         }
-        if (!floating) WriteNumber(target, prefix, writer);
+        if (!floating) JsonNumberDigits.WriteRoundedDecimal(target, prefix, writer);
         else if (!single) JsonNumberDigits.Write(prefix, 309, writer, $"ABS({prefix}j.w)={target.Maximum}");
         writer.Write(")");
     }
@@ -80,22 +72,6 @@ internal static class MariaJsonNumberWriter
             _ => "document.maria.json-value.decimal-default"
         },
         "The numeric outcome requires a typed literal, parameter or qualified outer column.");
-
-    private static void WriteNumber(JsonNumberTarget target, string prefix, ISqlWriter writer)
-    {
-        // DECIMAL(65,0) truncates the mantissa before applying a large opposing exponent.
-        // Keep all target digits and one rounding digit, then normalize the short coefficient before conversion.
-        int integerDigits = target.Precision - target.Scale;
-        string highest = (integerDigits - 1).ToString(CultureInfo.InvariantCulture);
-        string lowest = (-target.Scale - 1).ToString(CultureInfo.InvariantCulture);
-        string overflowExponent = integerDigits.ToString(CultureInfo.InvariantCulture);
-        string scale = target.Scale.ToString(CultureInfo.InvariantCulture);
-        JsonNumberDigits.Write(prefix, target.Precision + 1, writer);
-        writer.Write($" CROSS JOIN JSON_TABLE(CASE WHEN JSON_TYPE({prefix}j.v)='BOOLEAN' THEN {prefix}j.v WHEN {prefix}s.sig IS NULL THEN 'null'" +
-            $" WHEN {prefix}s.sig='' OR {prefix}s.dot_pos+{prefix}s.exp10 < " + lowest + $" THEN '0' WHEN {prefix}s.dot_pos+{prefix}s.exp10 > " + highest + " THEN '1e" + overflowExponent + "'" +
-            $" ELSE CONCAT(IF({prefix}s.neg,'-',''),LEFT({prefix}s.sig,1),'.',COALESCE(NULLIF(SUBSTRING({prefix}s.sig,2),''),'0')," +
-            $"'e',{prefix}s.dot_pos+{prefix}s.exp10) END, '$' COLUMNS(n DECIMAL(65," + scale + $") PATH '$' NULL ON ERROR)) AS {prefix}k");
-    }
 
     private static void WriteOutcome(string? sql, DocumentOutcome outcome, JsonNumberTarget target, ISqlWriter writer)
     {
