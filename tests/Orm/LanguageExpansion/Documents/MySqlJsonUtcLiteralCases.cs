@@ -10,6 +10,11 @@ internal static class MySqlJsonUtcLiteralCases
             ("array", """{"v":[["2000-01-01T00:00:00.123456+05:45"]]}""", 6),
             ("json-null", """{"v":null}""", 6), ("missing", "{}", 6), ("strict", "{}", 6),
             ("split-negative", """{"v":"2000-02-29 040506-04:30"}""", 6),
+            ("epoch", """{"v":"epoch"}""", 6),
+            ("before-minimum", """{"v":"1970-01-01T00:00:00.999999Z"}""", 6),
+            ("round-into-wire", """{"v":"1970-01-01T05:45:00.999999+05:45"}""", 0),
+            ("after-maximum", """{"v":"2038-01-19T03:14:07.500000Z"}""", 6),
+            ("round-out-of-wire", """{"v":"2038-01-18T22:14:07.499999-05"}""", 5),
             ("minimum", """{"v":"1970-01-01T05:45:01+05:45"}""", 6),
             ("maximum", """{"v":"2038-01-18T22:14:07.499999-05"}""", 6)
         ];
@@ -95,7 +100,7 @@ internal static class MySqlJsonUtcLiteralCases
         Reject(Sql.JsonValue(Sql.Value(source), selector).Returning(SqlTypes.NullableTimestampTz).Node, null);
         Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"now"}""")), Sql.Value(Sql.Param("path", SqlTypes.Text))).Returning(SqlTypes.NullableTimestampTz).Node, null);
         Reject(Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":"now","bad":1e131072}""")), selector).Returning(SqlTypes.NullableTimestampTz).Node, null);
-        foreach (var token in new[] { "epoch", "infinity", "1970-01-01T00:00:00.999999Z", "2038-01-19T03:14:07.500000Z" })
+        foreach (var token in new[] { "infinity", "0001-01-01T00:00:00Z" })
         {
             var document = Sql.Literal(Sql.Json("\"" + token + "\""));
             foreach (var field in new[] { Sql.JsonValue(document, Sql.Literal("$")), Sql.JsonQuery(document, Sql.Literal("$")) })
