@@ -36,12 +36,47 @@ internal static class SqlJsonIntervalCases
             }
         }
 
+        if (family == DatabaseFamily.Sqlite)
+            WriteBound(directory, profile with { Rules = new MySqlDocumentPathCases.ColumnRules() });
+
         foreach (string json in new[] { "\"1 month\"", "\"-1 day 02:03:04\"", "\"-0 day 02:03:04\"" })
         {
             var result = Sql.JsonValue(Sql.Literal(Sql.Json(json)), Sql.Literal("$")).Returning(SqlTypes.NullableDayToSecond);
             try { new TestWriter(profile).Render(result.NullOnError().Node); }
             catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { continue; }
             throw new InvalidOperationException("An interval outside the proven wire or input domain was admitted.");
+        }
+    }
+
+    private static void WriteBound(string directory, SqlProfile profile)
+    {
+        var document = Sql.Param("elapsed_document", Sql.NullableJsonType);
+        var selector = Sql.Param("elapsed_path", SqlTypes.Text);
+        foreach (int digits in Enumerable.Range(0, 7))
+        {
+            var target = SqlTypes.Define(SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: digits) },
+                SqlTypes.NullableDayToSecond);
+            var empty = Sql.Param("empty", target);
+            var error = Sql.Param("error", target);
+            foreach (var (kind, path) in new[] { ("fixed", Sql.Literal("$.v")), ("strict", Sql.Literal("strict $.v")),
+                ("bound", Sql.Value(selector)) })
+            {
+                var doc = Sql.Value(document);
+                foreach (var (mode, receiver) in new[] {
+                    ("value", Sql.JsonValue(doc, path)), ("query", Sql.JsonQuery(doc, path)),
+                    ("conditional", Sql.JsonQuery(doc, path).WithConditionalWrapper()),
+                    ("wrapped", Sql.JsonQuery(doc, path).WithUnconditionalWrapper())
+                })
+                {
+                    var field = receiver.Returning(target).DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error));
+                    var template = SqlRenderer.Render(Sql.Select(field.As("n")), profile);
+                    var slots = template.Parameters.Select(parameter => parameter.Slot).ToArray();
+                    SlotId[] expected = kind == "bound" ? [document.Id, selector.Id, empty.Id, error.Id] : [document.Id, empty.Id, error.Id];
+                    if (!slots.SequenceEqual(expected) || template.Parameters[0].Constraint != ParameterValueConstraint.SqliteJsonTemporalMember)
+                        throw new InvalidOperationException("The frozen document or selector lost its interval bind constraint.");
+                    File.WriteAllText(Path.Combine(directory, $"Sqlite-bound-interval-{kind}-{digits}-{mode}.sql"), template.Sql);
+                }
+            }
         }
     }
 }

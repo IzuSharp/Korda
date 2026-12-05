@@ -75,6 +75,22 @@ def verify_sqlite(directory):
         calls = []
         for role in ("empty", "error"):
             db.create_function(role + "_interval", 1, lambda value, role=role: calls.append(role) or value)
+        for name, item, digits, mode, _, want in cases():
+            unit = 10 ** (6 - digits)
+            document = '{"v":' + item + '}' if item else '{}'
+            path = "strict $.v" if name == "strict-missing" else "$.v"
+            for kind in (("strict" if name == "strict-missing" else "fixed"), "bound"):
+                sql = (directory / f"Sqlite-bound-interval-{kind}-{digits}-{mode}.sql").read_text()
+                params = (document, path, 41 * unit, 43 * unit) if kind == "bound" else (document, 41 * unit, 43 * unit)
+                result, = db.execute(sql, {f"p{i}": value for i, value in enumerate(params)}).fetchone()
+                assert result == want and type(result) is type(want), (kind, name, digits, mode, result, want)
+                # Use SQLite's own literal representation to exercise the persisted form of the exact projection.
+                for ordinal, param in enumerate(params):
+                    sql = sql.replace("@p" + str(ordinal), db.execute("SELECT quote(?)", (param,)).fetchone()[0])
+                db.execute("CREATE TEMP VIEW bound_elapsed AS " + sql)
+                stored, = db.execute("SELECT n FROM bound_elapsed").fetchone()
+                assert stored == want and type(stored) is type(want), (kind, name, digits, mode, stored, want)
+                db.execute("DROP VIEW bound_elapsed")
         for name, _, digits, mode, _, want in cases():
             sql = (directory / f"Sqlite-interval-{name}-{digits}-{mode}.sql").read_text()
             before, between, after = sql.split("?")

@@ -17,7 +17,7 @@ internal static class ParameterConstraintValidator
                     allowNullCharacter: sqliteMember,
                     allowArrayWildcard: member.UnwrappedQuery || sqliteMember ||
                         !member.IsQuery && result.Id.Value != "timestamptz") ||
-                !SqliteJsonFrozenTemporal.Supports(result) || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
+                !SqliteJsonFrozenTemporal.Supports(result, sqliteMember) || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
                 occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
                 throw Diagnostics.Conflict();
             return;
