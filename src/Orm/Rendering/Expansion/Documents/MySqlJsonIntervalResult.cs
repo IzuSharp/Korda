@@ -64,9 +64,11 @@ internal static class MySqlJsonIntervalResult
     private static bool Supported(DocumentOutcome outcome, int precision) => outcome.Policy switch
     {
         DocumentOnOutcome.Default or DocumentOnOutcome.Null or DocumentOnOutcome.Error => true,
-        DocumentOnOutcome.Value when outcome.DefaultValue is LiteralNode { Value: TypedLiteral.NullValue } => true,
-        DocumentOnOutcome.Value when precision == 6 => outcome.DefaultValue is ParameterNode or ColumnNode or
-            LiteralNode { Value: TypedLiteral.IntervalValue },
+        // Captures and structural literals have already passed their descriptor's tick quantum.
+        // The selected fallback is an interval value and receives no second typmod conversion.
+        DocumentOnOutcome.Value when outcome.DefaultValue is ParameterNode or
+            LiteralNode { Value: TypedLiteral.IntervalValue or TypedLiteral.NullValue } => true,
+        DocumentOnOutcome.Value when precision == 6 => outcome.DefaultValue is ColumnNode,
         _ => false
     };
 }
