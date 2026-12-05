@@ -24,20 +24,19 @@ internal static class MySqlJsonNumericValueInput
     private static readonly string StorageBounds = "CASE radix WHEN 2 THEN '" + StorageLimit(1) +
         "' WHEN 8 THEN '" + StorageLimit(3) + "' ELSE '" + StorageLimit(4) + "' END";
 
-    internal static void Write(SqlNode document, ParameterNode? path, MySqlJsonMemberChain? chain, ISqlWriter writer)
+    internal static void Write(SqlNode document, ParameterNode? path, MySqlJsonMemberChain? chain, ISqlWriter writer, Action? writeInput)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         const string invalidDigits = "CASE radix WHEN 2 THEN '[^01_]' WHEN 8 THEN '[^0-7_]' ELSE '[^0-9a-f_]' END";
         string validDigits = mysql ? "NOT REGEXP_LIKE(body," + invalidDigits + ",'c')" :
             "NOT (BINARY body REGEXP BINARY " + invalidDigits + ")";
-        Action? writeInput = null;
         writer.Write("(WITH RECURSIVE ");
         if (mysql && document is ParameterNode)
         {
             // MySQL can lose a prepared parameter when it clones a nested CTE
             // used by both the radix and ordinary conversion branches.
             writer.Write("numeric_input AS (SELECT CONVERT(");
-            MySqlJsonScalarText.WriteDocumentText(document, writer);
+            MySqlJsonScalarText.WriteDocumentText(document, writer, writeInput);
             writer.Write(" USING utf8mb4) AS doc LIMIT 1),");
             writeInput = () => writer.Write("(SELECT doc FROM numeric_input)");
         }
