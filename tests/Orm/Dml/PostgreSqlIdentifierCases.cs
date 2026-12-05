@@ -42,6 +42,15 @@ internal static partial class Program
         var unresolved = standard with { Settings = standard.Settings.Add("max_identifier_length", "63").Add("server_encoding", "EUC_JP") };
         Fails("KORM-DIALECT-003", () => DmlValidator.ValidateProfile(mutations[0].Node, unresolved));
 
+        var clipped = new string('z', 63);
+        var first = table.Column(clipped + "a", SqlTypes.Int64);
+        var second = table.Column(clipped + "b", SqlTypes.Int64);
+        foreach (var columns in new IField[][] { [a, b, first, second], [first, second, a, b] })
+        {
+            var duplicates = Sql.InsertInto(table, columns).Values(value, value, value, value);
+            Fails("KORM-QUERY-002", () => DmlValidator.ValidateProfile(duplicates.Node, unresolved));
+        }
+
         var declared = Table.Define(new(["named"]), [new([prefix + "b"], false, true), new([prefix + "a"], false, true)]);
         var exact = declared.Column(prefix + "a", SqlTypes.Int64);
         var proven = Sql.InsertInto(declared, exact).Values(value).OnConflict(exact).DoNothing();

@@ -61,6 +61,22 @@ internal sealed class PostgreSqlDmlNames : IEqualityComparer<string>
         throw Unknown();
     }
 
+    internal bool HasCertainDuplicate(IEnumerable<string> names)
+    {
+        if (encoding is "UTF8" or "LATIN1") return false;
+
+        // Even an unknown byte mapping cannot distinguish identical names or a
+        // shared ASCII prefix that occupies the entire measured identifier width.
+        var certain = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var name in names)
+        {
+            var key = limit is { } width && name.Length > width && Ascii.IsValid(name.AsSpan(0, width))
+                ? name[..width] : name;
+            if (!certain.Add(key)) return true;
+        }
+        return false;
+    }
+
     public int GetHashCode(string name) => encoding is "UTF8" or "LATIN1"
         ? string.GetHashCode(Prefix(name), StringComparison.Ordinal) : 0;
 

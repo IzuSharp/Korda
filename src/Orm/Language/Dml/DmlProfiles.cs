@@ -165,9 +165,13 @@ internal static partial class DmlValidator
         IEqualityComparer<string>? comparer = null)
     {
         var seen = new HashSet<string>(comparer ?? StringComparer.Ordinal);
+        if (comparer is PostgreSqlDmlNames postgres && postgres.HasCertainDuplicate(names))
+            throw Duplicate();
         foreach (var name in names)
-            if (!seen.Add(name)) throw Invalid(operation, "Target column occurs more than once.");
+            if (!seen.Add(name)) throw Duplicate();
         return seen;
+
+        KordaOrmException Duplicate() => Invalid(operation, "Target column occurs more than once.");
     }
 
     private static void CheckOldRowReferences(IEnumerable<AssignmentNode> assignments, SqlProfile profile, string operation)
