@@ -1,12 +1,11 @@
 #include "nw/administration.hpp"
 
 #include <algorithm>
-#include <chrono>
 #include <filesystem>
 #include <future>
 #include <iostream>
+#include <sqlite3.h>
 #include <stdexcept>
-#include <thread>
 
 namespace
 {
@@ -306,14 +305,30 @@ int main(int argc, char** argv)
 
         auto canceled_options = options;
         canceled_options.connection = (root / "canceled.db").string();
+        static const auto token = std::make_shared<Cancel>();
+        const auto install_cancel = +[](sqlite3* db, char**, const sqlite3_api_routines*)
+        {
+            return sqlite3_create_function_v2(
+                db, "cancel_migration", 0, SQLITE_UTF8, nullptr,
+                [](sqlite3_context* context, int, sqlite3_value**)
+                {
+                    token->request();
+                    sqlite3_result_null(context);
+                },
+                nullptr, nullptr, nullptr);
+        };
+        const auto extension = reinterpret_cast<void (*)()>(install_cancel);
+        require(sqlite3_auto_extension(extension) == SQLITE_OK, "install migration cancellation fixture");
+        auto canceled_connection = ProviderConnection::open(canceled_options, {});
+        require(sqlite3_cancel_auto_extension(extension) == 1, "remove migration cancellation fixture");
+        // The first row has been written when the second row requests cancellation.
         const auto long_request = request(Profile::Sqlite, 0,
                                           {"CREATE TABLE canceled AS WITH RECURSIVE numbers(n) AS (VALUES(1) UNION ALL "
-                                           "SELECT n+1 FROM numbers WHERE n<100000000) SELECT n FROM numbers"});
-        const auto token = std::make_shared<Cancel>();
-        auto work = std::async(std::launch::async, [&] { return run(canceled_options, long_request, {}, token); });
-        std::this_thread::sleep_for(std::chrono::milliseconds(30));
-        token->request();
-        const auto canceled = rejects(NW_CANCELED, 8, [&] { (void)work.get(); });
+                                           "SELECT n+1 FROM numbers WHERE n<10000) "
+                                           "SELECT CASE WHEN n=2 THEN cancel_migration() ELSE n END FROM numbers"});
+        const auto canceled =
+            rejects(NW_CANCELED, 8, [&] { (void)administer(long_request, *canceled_connection, {}, {token}); });
+        canceled_connection->close();
         require(canceled.cleanup != nullptr, "SQLite auto-abort retains tracked rollback failure");
         require(scalar(canceled_options, "SELECT count(*) FROM sqlite_schema WHERE name='canceled'") == 0,
                 "canceled DDL never committed");

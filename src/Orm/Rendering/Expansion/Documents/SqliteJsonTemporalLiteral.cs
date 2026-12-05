@@ -114,7 +114,7 @@ internal static class SqliteJsonTemporalLiteral
         }
     }
 
-    private static string? Canonical(JsonElement item, string kind, int precision = 6)
+    internal static string? Canonical(JsonElement item, string kind, int precision = 6)
     {
         if (item.ValueKind != JsonValueKind.String) return null;
         string text = item.GetString()!;
@@ -133,6 +133,7 @@ internal static class SqliteJsonTemporalLiteral
                 "timestamptz" => "1970-01-01T00:00:00.000000Z", _ => null };
         if (!StripOffset(ref input, out TimeSpan? offset)) return null;
         bool negativeOffset = offset.HasValue && text[input.Length] == '-';
+        bool colonOffset = negativeOffset && text.AsSpan(input.Length + 1).Contains(':');
 
         bool hasDate = input.Length >= 10 && input[4] == '-' && input[7] == '-';
         DateOnly date = default;
@@ -152,10 +153,10 @@ internal static class SqliteJsonTemporalLiteral
         }
         else if (kind != "time") return null;
 
-        // PostgreSQL tokenizes compact HHMM followed by a minus sign as a date field.
-        // Even -00:00 follows that lexical rule, despite being arithmetically zero.
-        if (negativeOffset && input.Length == 4 &&
-            !input.Contains(':')) return null;
+        // A minus sign after compact digits changes PostgreSQL's tokenization.
+        // HHMMSS-04:30 fails even though HHMMSS-0430 and HHMMSS.0-04:30 parse.
+        if (negativeOffset && (input.Length == 4 || input.Length == 6 && colonOffset) &&
+            !input.Contains(':') && !input.Contains('.')) return null;
         if (LocalClock(input, offset.HasValue) is not { } clock) return null;
         var culture = CultureInfo.InvariantCulture;
         if (kind == "date") return date.ToString("yyyy-MM-dd", culture);
