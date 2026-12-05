@@ -134,6 +134,7 @@ internal static class ScalarExpressionCases
     {
         var runtime = SqlRenderer.Render(query, profile.Profile);
         var compiled = plan.Variants.Single().Templates[profile.Name];
+        FamilyRenderParity.Check(plan, compiled, runtime.Id, runtime.Sql, runtime.Result, runtime.Parameters, runtime.ListParameters);
         if (compiled.TemplateId != runtime.Id || compiled.Sql != runtime.Sql || compiled.Parameters.Length != runtime.Parameters.Length ||
             !compiled.AppliedRuleIds.SequenceEqual(runtime.AppliedRuleIds) ||
             !compiled.Result!.Columns.SequenceEqual(runtime.Result.Columns) || !compiled.Result.Members.SequenceEqual(runtime.Result.Members))

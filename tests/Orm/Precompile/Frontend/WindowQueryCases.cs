@@ -14,14 +14,15 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static partial class WindowQueryCases
 {
-    private sealed record Expected(TemplateId Id, string Sql, ResultShape Shape, ImmutableArray<string> Rules, ImmutableArray<ParameterOccurrence> Parameters);
+    private sealed record Expected(TemplateId Id, string Sql, ResultShape Shape, ImmutableArray<string> Rules,
+        ImmutableArray<ParameterOccurrence> Parameters, ImmutableArray<ListParameterShape> Lists);
     private sealed record Fixture(string Expression, Func<SqlProfile, Expected> Ordinary);
 
     private static Fixture Case<T>(Func<Query<T>> query, [CallerArgumentExpression(nameof(query))] string source = "") =>
         new(source[(source.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim(), profile =>
         {
             var template = SqlRenderer.Render(query(), profile);
-            return new(template.Id, template.Sql, template.Result, template.AppliedRuleIds, template.Parameters);
+            return new(template.Id, template.Sql, template.Result, template.AppliedRuleIds, template.Parameters, template.ListParameters);
         });
 
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
@@ -63,6 +64,7 @@ internal static partial class WindowQueryCases
                         !actual.AppliedRuleIds.SequenceEqual(expected.Rules) || actual.Result is null ||
                         !actual.Result.Columns.SequenceEqual(expected.Shape.Columns) || !actual.Result.Members.SequenceEqual(expected.Shape.Members))
                         throw new InvalidDataException($"{profile.Name} {fixture.Expression}: {site.Diagnostic}");
+                    FamilyRenderParity.Check(plan, actual, expected.Id, expected.Sql, expected.Shape, expected.Parameters, expected.Lists);
                     available++;
                 }
                 if (available == 0) throw new InvalidDataException("Window has no accepted profile: " + fixture.Expression);

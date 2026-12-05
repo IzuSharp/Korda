@@ -87,6 +87,7 @@ internal static class StaticBlockCases
                     ordinary.SessionRequirement != actual.SessionRequirement || ordinary.RequiresZeroRowsets != actual.RequiresZeroRowsets ||
                     !actual.Parameters.IsEmpty || !ordinary.AppliedRuleIds.SequenceEqual(actual.AppliedRuleIds))
                     throw new Exception("The compiled block changed its SQL, session requirement or layout on " + profile.Name);
+                FamilyRenderParity.Check(plan, actual, ordinary.Id, ordinary.Sql, null, ordinary.Parameters, ordinary.ListParameters);
             }
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var reason)) throw new Exception(reason);
             edits.Add(edit);

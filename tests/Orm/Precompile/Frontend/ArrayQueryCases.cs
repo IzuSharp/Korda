@@ -104,6 +104,7 @@ internal static partial class ArrayQueryCases
                         !actual.Result.Columns.SequenceEqual(expected.Shape.Columns) || !actual.Result.Members.SequenceEqual(expected.Shape.Members) ||
                         !actual.ListParameters.Select(l => (l.ElementType, l.Count)).SequenceEqual(expected.Lists.Select(l => (l.ElementType, l.Count))) ||
                         !Occurrences(actual.Parameters).SequenceEqual(Occurrences(expected.Parameters))) throw new InvalidDataException($"{profile.Name}: {fixture.Source}");
+                    FamilyRenderParity.Check(plan, actual, expected.Id, expected.Sql, expected.Shape, expected.Parameters, expected.Lists);
                 }
                 foreach (var call in site.Site.Root.Syntax.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>())
                     if (model.GetSymbolInfo(call).Symbol is IMethodSymbol method)
