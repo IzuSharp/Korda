@@ -241,15 +241,36 @@ def verify_instant_bounds(directory, run):
 def verify_short_date_order(directory, run):
     dates = [f"{n:02}/{n:02}/{n:02}" for n in range(1, 13)]
     with sqlite3.connect(":memory:") as db:
-        db.execute("CREATE TABLE paths(id INTEGER)")
-        db.execute("INSERT INTO paths VALUES(1)")
+        visits = []
+        db.create_function("fallback", 0, lambda: visits.append(1) or "1997-01-01")
+        db.execute("CREATE VIEW paths AS SELECT 1 id, fallback() error_date")
         for receiver in ("value", "query"):
+            for order, expected in {
+                "MDY": ["2040-01-01", "2000-02-29", "04:05:06", "04:05:06"],
+                "DMY": ["2040-01-01", "null", "04:05:06", "04:05:06"],
+                "YMD": ["null", "null", "null", "null"],
+            }.items():
+                inputs = (("01/01/40", "date"), ("02/29/00", "date"),
+                          ("01/01/40 04:05:06+0330", "time"), ("02/02/29 04:05:06", "time"))
+                statements = [f"SELECT coalesce(JSON_{receiver}(to_json('{word}'::text),'$' RETURNING {target} NULL ON ERROR)::text,'null')"
+                              for word, target in inputs]
+                assert run(f"SET DateStyle='ISO,{order}';" + ";".join(statements)).splitlines() == expected
+            for index, invalid in ((4, "13/13/13"), (5, "00/00/00 04:05:06")):
+                sql = (directory / f"sqlite-literal-short-order-{receiver}-invalid-{index}.sql").read_text()
+                visits.clear()
+                value, = db.execute(sql).fetchone()
+                assert value == "1997-01-01" and visits == [1], (receiver, invalid, value, visits)
+                for order in ("MDY", "DMY", "YMD"):
+                    reference = run(f"""SET DateStyle='ISO,{order}'; SELECT JSON_{receiver}(to_json('{invalid}'::text),'$'
+                        RETURNING date DEFAULT DATE '1997-01-01' ON ERROR)""")
+                    assert reference.strip() == value
             for kind, pg_type, fmt in (("date", "date", "YYYY-MM-DD"), ("time", "time(3)", "HH24:MI:SS.US"),
                                        ("clock", "time(3)", "HH24:MI:SS.US"),
                                        ("timestamp", "timestamp(3)", 'YYYY-MM-DD"T"HH24:MI:SS.US')):
                 samples = dates if kind == "date" else [d + " 04:05:06.1236" for d in dates]
                 if kind == "clock":
-                    samples = ["01/01/02 04:05:06.1236", "12/01/09 04:05:06.1236+03:30", "04/06/08 04:05:06.1236-0230"]
+                    samples = ["01/01/02 04:05:06.1236", "12/01/09 04:05:06.1236+03:30", "04/06/08 04:05:06.1236-0230",
+                               "01/01/31 04:05:06.1236", "02/02/28 04:05:06.1236"]
                 value = json.dumps(samples)
                 paths = [f"$[{i}]" for i in range(len(samples))] + ["$.missing", "strict $.missing"]
                 expression = f"JSON_{receiver}('{value}'::json,p::jsonpath RETURNING {pg_type} NULL ON ERROR)"

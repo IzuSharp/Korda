@@ -69,10 +69,24 @@ internal static class SqliteJsonTemporalLiteral
             (kind == "time" || !DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
             return "invalid-temporal-literal";
 
-        if (kind != "time" && ShortDateFields(text, out int first, out int second, out int last) &&
-            (first != second || last is >= 1 and <= 12 && last != first) &&
-            (text.Length == 8 || text[8] == ' ' && LocalClock(text[9..], false).HasValue))
-            return "temporal-date-order";
+        if (ShortDates(text, out var mdy, out var dmy, out var ymd))
+        {
+            if (kind == "time" && text.Length == 8) return "invalid-temporal-literal";
+            var suffix = text[8..];
+            bool knownClock = suffix.IsEmpty;
+            if (suffix.StartsWith(" "))
+            {
+                suffix = suffix[1..];
+                knownClock = StripOffset(ref suffix, out var zone) && suffix.Contains(':') && LocalClock(suffix, zone.HasValue).HasValue;
+            }
+            if (knownClock)
+            {
+                if (mdy is null && dmy is null && ymd is null) return "invalid-temporal-literal";
+                // TIME discards the calendar date only after PostgreSQL validates it.
+                bool dependsOnOrder = kind == "time" ? mdy is null || dmy is null || ymd is null : mdy != dmy || mdy != ymd;
+                if (dependsOnOrder) return "temporal-date-order";
+            }
+        }
 
         // A valid local ISO date or date/time needs the session zone only when interpreted as an instant.
         if (kind == "timestamptz" && StripOffset(ref text, out var offset) && offset is null &&
@@ -80,13 +94,24 @@ internal static class SqliteJsonTemporalLiteral
         return null;
     }
 
-    private static bool ShortDateFields(ReadOnlySpan<char> input, out int first, out int second, out int last)
+    private static bool ShortDates(ReadOnlySpan<char> input, out DateOnly? mdy, out DateOnly? dmy, out DateOnly? ymd)
     {
-        first = second = last = 0;
-        return input.Length >= 8 && input[2] == '/' && input[5] == '/' &&
-            Digits(input[..2], out first) && first is >= 1 and <= 12 &&
-            Digits(input.Slice(3, 2), out second) && second is >= 1 and <= 12 &&
-            Digits(input.Slice(6, 2), out last);
+        mdy = dmy = ymd = null;
+        if (input.Length < 8 || input[2] != '/' || input[5] != '/' ||
+            input.Length > 8 && input[8] != ' ' || !Digits(input[..2], out int first) ||
+            !Digits(input.Slice(3, 2), out int second) || !Digits(input.Slice(6, 2), out int last)) return false;
+        mdy = Calendar(last, first, second);
+        dmy = Calendar(last, second, first);
+        ymd = Calendar(first, second, last);
+        return true;
+
+        static DateOnly? Calendar(int shortYear, int month, int day)
+        {
+            // PostgreSQL maps the two-digit year through 2069, then resumes at 1970.
+            int year = shortYear + (shortYear < 70 ? 2000 : 1900);
+            return month is >= 1 and <= 12 && day >= 1 && day <= DateTime.DaysInMonth(year, month)
+                ? new DateOnly(year, month, day) : null;
+        }
     }
 
     private static string? Canonical(JsonElement item, string kind, int precision = 6)
@@ -97,10 +122,10 @@ internal static class SqliteJsonTemporalLiteral
         // An absolute calendar result requires agreement across MDY, DMY and
         // YMD. A local TIME discards the date, so it only needs every possible
         // order to be valid. The clock parser below excludes named zones.
-        if (ShortDateFields(input, out int first, out int second, out int last) && last is >= 1 and <= 12 &&
-            (input.Length == 8 || input[8] == ' ') && (kind == "time" || first == second && first == last))
+        if (ShortDates(input, out var mdy, out var dmy, out var ymd) && mdy is { } localDate && dmy.HasValue && ymd.HasValue &&
+            (kind == "time" || mdy == dmy && mdy == ymd))
         {
-            text = $"20{text[6..8]}-{text[..2]}-{text[3..5]}{text[8..]}";
+            text = localDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + text[8..];
             input = text.AsSpan();
         }
         if (input.Equals("epoch", StringComparison.OrdinalIgnoreCase))
