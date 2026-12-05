@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "c1e6f7f557d806ba6d94f97edd3e2b369518cf7dcfb240109d2dbabff0868d83";
+    internal const string Hash = "71c00e9f143909d6d4f0caca99104aea8da83b04f0fdd027049effe65dbc0e07";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -8964,6 +8964,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.single-target.nullable-uuid", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-query", "sqlite.json-query.singleton-temporal-path", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-typed-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.stored-bound-member-index.nullable-float32", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-serialized-number-to-binary32", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.stored-bound-member-index.nullable-float64", SqlCapabilityState.Emulated,
@@ -9600,6 +9602,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.single-target.nullable-uuid", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "sqlite.json-query.singleton-temporal-path", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-typed-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.stored-bound-member-index.nullable-float32", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-serialized-number-to-binary32", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.stored-bound-member-index.nullable-float64", SqlCapabilityState.Emulated,

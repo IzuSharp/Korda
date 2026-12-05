@@ -52,4 +52,20 @@ internal static class NestedTemporalQueries
     internal static DateTimeOffset? CapturedUtc(OrmSession session, DateTimeOffset? value, string path) => Sql.Select(
         Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestampTz)).NullOnNull())),
             Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateOnly? QueriedDate(OrmSession session, DateOnly? value, string path) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableDate)).NullOnNull()).NullOnNull(),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static TimeOnly? QueriedTime(OrmSession session, TimeOnly? value, string path) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTime)).NullOnNull()).NullOnNull(),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTime.Precision(3)).WithConditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? QueriedTimestamp(OrmSession session, DateTime? value, string path) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestamp)).NullOnNull()).NullOnNull(),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTimestamp.Precision(3)).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTimeOffset? QueriedUtc(OrmSession session, DateTimeOffset? value, string path) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestampTz)).NullOnNull()).NullOnNull(),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().NullOnError()).Single(session);
 }

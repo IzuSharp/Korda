@@ -51,7 +51,6 @@ def verify_temporal(directory, run):
 
 
 def verify_dynamic_temporal(directory, run):
-    paths = ["$.v[0]", '$."v"[0]', "$.missing", "strict $.missing", "$.v", "$", "$.v[1]"]
     types = {
         "date": ("date", "date", "2024-02-29", "1999-12-31", "2001-01-01", "YYYY-MM-DD"),
         "time": ("time", "time(3)", "12:00:59.999500", "01:00:00.000000", "22:00:00.000000", "HH24:MI:SS.US"),
@@ -65,33 +64,39 @@ def verify_dynamic_temporal(directory, run):
         calls = []
         db.create_function("observed_path", 1, lambda path: calls.append(path) or path)
         for name, (carrier, target, source, empty, error, fmt) in types.items():
-            bound = (directory / f"sqlite-temporal-dynamic-{name}-bound.sql").read_text()
-            column = (directory / f"sqlite-temporal-dynamic-{name}-column.sql").read_text()
-            for value in [source, None]:
-                literal = "NULL" if value is None else f"'{value}'"
-                # Each native expression has one input to keep PostgreSQL 18.0's
-                # SQL/JSON NULL evaluation independent from the preceding path.
-                oracle = [f"""SELECT coalesce(to_char(JSON_VALUE(json_build_object('v',json_build_array({literal}::{carrier})),
-                    '{path}' RETURNING {target} DEFAULT '{empty}'::{target} ON EMPTY DEFAULT '{error}'::{target} ON ERROR),
-                    '{fmt}'), '<null>')""" for path in paths]
-                expected = [None if item == '<null>' else item for item in run("SET TIME ZONE 'UTC'; " + ";".join(oracle)).splitlines()]
-                actual = [db.execute(bound, (value, path, empty, error)).fetchone()[0] for path in paths]
-                assert actual == expected, (name, value, expected, actual)
-                db.executemany("INSERT INTO paths VALUES (?,?)", enumerate(paths))
-                calls.clear()
-                actual = [row[0] for row in db.execute(column, (value, empty, error))]
-                assert actual == expected and calls == paths, (name, value, actual, calls)
+            for form, wrapper in [("value", ""), ("query", ""), ("conditional", "WITH CONDITIONAL WRAPPER"),
+                                  ("unconditional", "WITH UNCONDITIONAL WRAPPER")]:
+                bound = (directory / f"sqlite-temporal-dynamic-{name}-bound-{form}.sql").read_text()
+                column = (directory / f"sqlite-temporal-dynamic-{name}-column-{form}.sql").read_text()
+                paths = (["$.v[0]", '$."v"[0]', "$.missing", "strict $.missing", "$.v", "$", "$.v[1]"] if form == "value" else
+                         ["$", "$[0]", "$[0][0]", "$[1]", "strict $[1]", "$.missing", "strict $.missing"])
+                for value in [source, None]:
+                    literal = "NULL" if value is None else f"'{value}'"
+                    array = f"json_build_array({literal}::{carrier})"
+                    document = f"json_build_object('v',{array})" if form == "value" else f"json_build_array({array})"
+                    receiver = "JSON_VALUE" if form == "value" else "JSON_QUERY"
+                    # Isolate each PostgreSQL 18.0 operation from the previous path's NULL flag.
+                    oracle = [f"""SELECT coalesce(to_char({receiver}({document},
+                        '{path}' RETURNING {target} {wrapper} DEFAULT '{empty}'::{target} ON EMPTY DEFAULT '{error}'::{target} ON ERROR),
+                        '{fmt}'), '<null>')""" for path in paths]
+                    expected = [None if item == '<null>' else item for item in run("SET TIME ZONE 'UTC'; " + ";".join(oracle)).splitlines()]
+                    actual = [db.execute(bound, (value, path, empty, error)).fetchone()[0] for path in paths]
+                    assert actual == expected, (name, form, value, expected, actual)
+                    db.executemany("INSERT INTO paths VALUES (?,?)", enumerate(paths))
+                    calls.clear()
+                    actual = [row[0] for row in db.execute(column, (value, empty, error))]
+                    assert actual == expected and calls == paths, (name, form, value, actual, calls)
+                    db.execute("DELETE FROM paths")
+                    calls.clear()
+                    assert list(db.execute(column, (value, empty, error))) == [] and not calls
+                db.execute("INSERT INTO paths VALUES (0,'$[*]')")
+                try:
+                    db.execute(column, (None, empty, error)).fetchall()
+                except sqlite3.OperationalError as fault:
+                    assert "KORDA-SQLITE-JSON-COLUMN-PATH" in str(fault), fault
+                else:
+                    raise AssertionError("An invalid row path bypassed the SQLite temporal evaluation.")
                 db.execute("DELETE FROM paths")
-                calls.clear()
-                assert list(db.execute(column, (value, empty, error))) == [] and not calls
-            db.execute("INSERT INTO paths VALUES (0,'$[*]')")
-            try:
-                db.execute(column, (None, empty, error)).fetchall()
-            except sqlite3.OperationalError as fault:
-                assert "KORDA-SQLITE-JSON-COLUMN-PATH" in str(fault), fault
-            else:
-                raise AssertionError("An invalid row path bypassed the SQLite temporal evaluation.")
-            db.execute("DELETE FROM paths")
 
 
 def verify(directory, run):

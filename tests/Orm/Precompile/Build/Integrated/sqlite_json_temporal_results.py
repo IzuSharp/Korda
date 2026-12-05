@@ -38,12 +38,14 @@ foreach (int limit in new[] { 32766, 41 })
     foreach (var read in new Func<OrmSession,TimeOnly?,TimeOnly?>[] { NestedTemporalQueries.FirstTime, OriginalNestedTemporalQueries.FirstTime })
         if (read(session, null) is not null || read(session, new TimeOnly(9,10,11,555,555)) != new TimeOnly(9,10,11,560))
             throw new InvalidDataException("Unexpected nested first time.");
-    void Captured<T>(Func<OrmSession,T?,string,T?> compiled, Func<OrmSession,T?,string,T?> original, T input, T expected) where T : struct
+    void Captured<T>(Func<OrmSession,T?,string,T?> compiled, Func<OrmSession,T?,string,T?> original, T input, T expected, bool arrays = false) where T : struct
     {
         foreach (var read in new[] { compiled, original })
         {
-            if (!Equals(read(session,input,"$.v[0]"),expected) || read(session,null,"$.v[0]") is not null ||
-                read(session,input,"$.missing") is not null || read(session,input,"$") is not null)
+            string leaf = arrays ? "$[0][0]" : "$.v[0]";
+            if (!Equals(read(session,input,leaf),expected) || read(session,null,leaf) is not null ||
+                read(session,input,"$.missing") is not null || !Equals(read(session,input,"$"),arrays ? (T?)expected : null) ||
+                arrays && !Equals(read(session,input,"$[0]"),expected))
                 throw new InvalidDataException("Unexpected temporal result for a captured SQLite path.");
             try
             {
@@ -59,6 +61,12 @@ foreach (int limit in new[] { 32766, 41 })
         new(1999,12,31,23,59,59,999,500), new(1999,12,31,23,59,59,999));
     Captured<DateTimeOffset>(NestedTemporalQueries.CapturedUtc, OriginalNestedTemporalQueries.CapturedUtc,
         new DateTimeOffset(2024,2,29,23,59,59,999,TimeSpan.Zero).AddTicks(5000), new(2024,3,1,0,0,0,TimeSpan.Zero));
+    Captured<DateOnly>(NestedTemporalQueries.QueriedDate, OriginalNestedTemporalQueries.QueriedDate, new(2024,2,29), new(2024,2,29), true);
+    Captured<TimeOnly>(NestedTemporalQueries.QueriedTime, OriginalNestedTemporalQueries.QueriedTime, new(12,0,59,999,500), new(12,1,0), true);
+    Captured<DateTime>(NestedTemporalQueries.QueriedTimestamp, OriginalNestedTemporalQueries.QueriedTimestamp,
+        new(1999,12,31,23,59,59,999,500), new(1999,12,31,23,59,59,999), true);
+    Captured<DateTimeOffset>(NestedTemporalQueries.QueriedUtc, OriginalNestedTemporalQueries.QueriedUtc,
+        new DateTimeOffset(2024,2,29,23,59,59,999,TimeSpan.Zero).AddTicks(5000), new(2024,3,1,0,0,0,TimeSpan.Zero), true);
     var beforeEpoch = new DateTime(1999,12,31,23,59,59,999,500);
     var leapDay = new DateTime(2024,2,29,23,59,59,999,999);
     foreach (var (read, coalescesField) in new (Func<OrmSession,int,Func<DateTime?>,Func<DateTime?>,DateTime?>, bool)[] {
@@ -100,5 +108,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 55 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 110 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 55
+    assert len(primary) == 59 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 118 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 59

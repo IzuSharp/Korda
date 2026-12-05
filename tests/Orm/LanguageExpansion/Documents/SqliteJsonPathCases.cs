@@ -303,15 +303,22 @@ internal static class SqliteJsonPathCases
             var errorValue = Sql.Value(Sql.Param(name + "_error", result));
             foreach (var (label, selector) in new[] { ("bound", parameterPath), ("column", Tick("observed_path", pathColumn)) })
             {
-                var expression = Sql.JsonValue(calendar, selector).Returning(result).DefaultOnEmpty(emptyValue).DefaultOnError(errorValue);
-                var captures = new List<ParameterNode>();
-                string rendered = new TestWriter(profile, captures.Add).Render(expression.Node);
-                if (captures.Count != (label == "bound" ? 4 : 3) || captures[0] != field.Node ||
-                    captures[^2] != emptyValue.Node || captures[^1] != errorValue.Node)
-                    throw new InvalidOperationException("A temporal selector changed parameter order.");
-                File.WriteAllText(Path.Combine(directory, $"sqlite-temporal-dynamic-{name}-{label}.sql"), "SELECT " + rendered +
-                    (label == "column" ? " FROM paths ORDER BY id" : ""));
+                var nestedArrays = Sql.JsonArray(Sql.JsonArray(field).NullOnNull()).NullOnNull();
+                var temporalQuery = Sql.JsonQuery(nestedArrays, selector).Returning(result);
+                foreach (var (form, projection) in new[] { ("value", Sql.JsonValue(calendar, selector).Returning(result)),
+                    ("query", temporalQuery), ("conditional", temporalQuery.WithConditionalWrapper()), ("unconditional", temporalQuery.WithUnconditionalWrapper()) })
+                {
+                    var expression = projection.DefaultOnEmpty(emptyValue).DefaultOnError(errorValue);
+                    var captures = new List<ParameterNode>();
+                    string rendered = new TestWriter(profile, captures.Add).Render(expression.Node);
+                    if (captures.Count != (label == "bound" ? 4 : 3) || captures[0] != field.Node ||
+                        captures[^2] != emptyValue.Node || captures[^1] != errorValue.Node)
+                        throw new InvalidOperationException("A temporal selector changed parameter order.");
+                    File.WriteAllText(Path.Combine(directory, $"sqlite-temporal-dynamic-{name}-{label}-{form}.sql"), "SELECT " + rendered +
+                        (label == "column" ? " FROM paths ORDER BY id" : ""));
+                }
             }
+            Reject(Sql.JsonQuery(Sql.JsonArray(field, field), parameterPath).Returning(result), "temporal-domain");
             Reject(Sql.JsonQuery(calendar, parameterPath).Returning(result), "temporal-domain");
             Reject(Sql.JsonValue(Sql.JsonArray(field, Sql.Literal("unverified")), parameterPath).Returning(result), "temporal-domain");
         }
