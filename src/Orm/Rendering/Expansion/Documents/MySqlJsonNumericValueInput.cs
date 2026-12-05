@@ -19,7 +19,7 @@ internal static class MySqlJsonNumericValueInput
     private static readonly string StorageBounds = "CASE radix WHEN 2 THEN '" + StorageLimit(1) +
         "' WHEN 8 THEN '" + StorageLimit(3) + "' ELSE '" + StorageLimit(4) + "' END";
 
-    internal static void Write(SqlNode document, ParameterNode? path, MySqlJsonMemberChain? chain, ISqlWriter writer, Action? writeInput)
+    internal static void Write(SqlNode document, SqlNode? path, MySqlJsonMemberChain? chain, ISqlWriter writer, Action? writeInput)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         const string invalidDigits = "CASE radix WHEN 2 THEN '[^01_]' WHEN 8 THEN '[^0-7_]' ELSE '[^0-9a-f_]' END";

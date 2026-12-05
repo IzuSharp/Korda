@@ -16,11 +16,13 @@ internal static class MySqlJsonExactNumberResult
             MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true) : null;
         bool size = chain?.Steps is [.., MySqlJsonMemberChain.ItemMethod { Size: true }] &&
             chain.Steps.SkipLast(1).All(IsSelectionStep);
-        var bound = selector is ParameterNode parameter && parameter.Type == SqlTypes.Text.Descriptor ? parameter : null;
+        var storedPath = selector is ColumnNode column && writer.Profile.Family == DatabaseFamily.MySql &&
+            integer && !wrapped && MySqlStoredJsonPath.Table(node.Arguments[0], column, writer) is not null ? column : null;
+        SqlNode? dynamicSelector = selector is ParameterNode parameter && parameter.Type == SqlTypes.Text.Descriptor ? parameter : storedPath;
         // An unconditional wrapper serializes every nonempty result as an array.
         // No serialized JSON array is a SQL numeric, even a singleton number.
-        bool selection = bound is not null || chain is not null && chain.Steps.All(IsSelectionStep);
-        bool literalNumber = !size && !wrapped && selection && node.Arguments[0] is LiteralNode &&
+        bool selection = dynamicSelector is not null || chain is not null && chain.Steps.All(IsSelectionStep);
+        bool literalNumber = storedPath is null && !size && !wrapped && selection && node.Arguments[0] is LiteralNode &&
             MySqlJsonExactLiteral.Proves(node.Arguments[0], selector, integer, node.Operation == FunctionId.JsonQuery);
         bool checkedNumber = selection && !size && !wrapped && !literalNumber &&
             (node.Arguments[0] is ParameterNode || SqliteJsonLiteralInput.PortableDocument(node.Arguments[0]));
@@ -36,6 +38,8 @@ internal static class MySqlJsonExactNumberResult
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
         string availability = (checkedValue ? "json-value.checked-" : checkedNumber ? "json-query.checked-" : literalNumber ? "json-path.literal-" : size ? "json-path.size-" : "json-query.wrapped-") +
             (integer ? "integer" : "decimal");
+        if (storedPath is not null)
+            availability = checkedValue ? "json-value.stored-path-integer" : "json-query.stored-path-integer";
         string lowering = checkedValue ? "document.mysql-family.checked-numeric-value" : checkedNumber ? "document.mysql-family.checked-number" :
             literalNumber ? "document.mysql-family.literal-number" : size ? "document.mysql-family.path-size" : "document.mysql-family.wrapped-number";
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
@@ -63,6 +67,19 @@ internal static class MySqlJsonExactNumberResult
         else if (validateInput)
             writeInput = () => MySqlJsonNumericDocument.Write(writer,
                 () => MySqlJsonScalarText.WriteDocumentText(node.Arguments[0], writer), MySqlJsonNumericDocument.Result.Document);
+        if (storedPath is not null)
+        {
+            // PostgreSQL routes a NULL jsonpath to ON ERROR, after the complete
+            // document has converted. A SQL NULL document still returns SQL NULL.
+            MySqlStoredJsonPath.WritePathGuard(storedPath, writer, () =>
+            {
+                writer.Write("CASE WHEN ");
+                MySqlJsonScalarText.WriteDocumentText(node.Arguments[0], writer, writeInput);
+                writer.Write(" IS NULL THEN NULL ELSE ");
+                Outcome(node.OnError, "COALESCE(CHAR_LENGTH(" + MySqlStoredJsonPath.Column(storedPath, writer) + "),0)");
+                writer.Write(" END");
+            });
+        }
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty);
         if (selectedNumber && node.Operation == FunctionId.JsonValue)
@@ -99,11 +116,12 @@ internal static class MySqlJsonExactNumberResult
         bool preserveNumbers = profile.Family == DatabaseFamily.MySql;
         if (selectedNumber)
         {
-            if (checkedValue) MySqlJsonNumericValueInput.Write(node.Arguments[0], bound, chain, writer, writeInput);
-            else MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], bound, chain, writer, writeInput);
+            if (checkedValue) MySqlJsonNumericValueInput.Write(node.Arguments[0], dynamicSelector, chain, writer, writeInput);
+            else MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], dynamicSelector, chain, writer, writeInput);
             writer.Write(" AS " + alias);
             JsonNumberDigits.Write(prefix, 65, writer, trackTrailingDigits: true);
             writer.Write(")");
+            if (storedPath is not null) writer.Write(" END)");
             if (outerValidation)
             {
                 // MySQL materializes an untyped prepared text parameter as at most
@@ -115,17 +133,17 @@ internal static class MySqlJsonExactNumberResult
             }
             return true;
         }
-        if (bound is not null)
-            MySqlBoundJsonPath.Write(node.Arguments[0], bound, false, writer, keepNumberText: preserveNumbers);
+        if (dynamicSelector is not null)
+            MySqlBoundJsonPath.Write(node.Arguments[0], dynamicSelector, false, writer, keepNumberText: preserveNumbers);
         else
             chain!.Write(node.Arguments[0], false, writer, keepNumberText: preserveNumbers);
         writer.Write(" AS " + alias + ")");
         return true;
 
-        void Outcome(DocumentOutcome outcome)
+        void Outcome(DocumentOutcome outcome, string? condition = null)
         {
             if (outcome.Policy is DocumentOnOutcome.Error or DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
-                writer.Write("(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + present + " IS NOT NULL)");
+                writer.Write("(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + (condition ?? present) + " IS NOT NULL)");
             else if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.BigIntegerValue })
                 writer.Visit(outcome.DefaultValue, 0);
             else

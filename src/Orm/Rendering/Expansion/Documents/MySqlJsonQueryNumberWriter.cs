@@ -86,7 +86,7 @@ internal static class MySqlJsonQueryNumberWriter
         }
     }
 
-    internal static void WriteSelectedNumber(SqlNode document, ParameterNode? pathParameter, MySqlJsonMemberChain? chain,
+    internal static void WriteSelectedNumber(SqlNode document, SqlNode? pathParameter, MySqlJsonMemberChain? chain,
         ISqlWriter writer, Action? writeInput = null)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
