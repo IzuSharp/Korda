@@ -32,6 +32,25 @@ foreach (int limit in new[] { 32766, 41 })
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     TemporalCarrierChecks.Run(session, DatabaseFamily.Sqlite);
+    void CheckTemporalItem<T>(Func<OrmSession, JsonText?, T?, T?, T?> compiled, Func<OrmSession, JsonText?, T?, T?, T?> ordinary,
+        string rejected, T empty, T error) where T : struct
+    {
+        foreach (var read in new[] { compiled, ordinary })
+        {
+            var emptySequence = Sql.Json("""{"v":[]}""");
+            if (read(session, null, empty, error) is not null || !Equals(read(session, emptySequence, empty, error), empty) ||
+                !Equals(read(session, Sql.Json(rejected), empty, error), error))
+                throw new InvalidDataException("Unexpected SQL NULL, empty sequence or temporal coercion outcome.");
+        }
+    }
+    CheckTemporalItem<DateOnly>(NestedTemporalQueries.TypeDate, OriginalNestedTemporalQueries.TypeDate,
+        """{"v":[20241204]}""", new(2000,1,2), new(2001,3,4));
+    CheckTemporalItem<TimeOnly>(NestedTemporalQueries.BooleanTime, OriginalNestedTemporalQueries.BooleanTime,
+        """{"v":[false,true]}""", new(1,2), new(3,4));
+    CheckTemporalItem<DateTime>(NestedTemporalQueries.FilteredTimestamp, OriginalNestedTemporalQueries.FilteredTimestamp,
+        """{"v":[false]}""", new(2000,1,2,3,4,5), new(2001,3,4,5,6,7));
+    CheckTemporalItem<DateTimeOffset>(NestedTemporalQueries.StrictUtc, OriginalNestedTemporalQueries.StrictUtc,
+        "{}", new(2000,1,2,3,4,5,TimeSpan.Zero), new(2001,3,4,5,6,7,TimeSpan.Zero));
     if (NestedTemporalQueries.MixedLiteralDateValue(session) != new DateOnly(2024,2,29) || OriginalNestedTemporalQueries.MixedLiteralDateValue(session) != new DateOnly(2024,2,29))
         throw new InvalidDataException("The fixed member in a mixed document changed its date.");
     if (NestedTemporalQueries.MixedLiteralDateQuery(session) != new DateOnly(2024,2,29) || OriginalNestedTemporalQueries.MixedLiteralDateQuery(session) != new DateOnly(2024,2,29))
@@ -140,5 +159,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 73 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 146 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 73
+    assert len(primary) == 77 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 154 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 77
