@@ -1,0 +1,29 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed record RequiredResult([property: DbNested(ResultMemberKind.RequiredRow)] Row<int,int> Item);
+internal sealed record OptionalResult([property: DbNested(ResultMemberKind.OptionalRow)] NestedRow<Row<int?,int?>> Item);
+internal sealed record CollectionResult([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
+
+internal static class NestedApiConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        foreach (bool ordinary in new[] { false, true })
+        {
+            List<int> trace = [];
+            int Read(int value) { trace.Add(value); return value; }
+            var required = ordinary ? OrdinaryNestedApi.Required(() => Read(21), () => Read(34), session)
+                : NestedApiQueries.Required(() => Read(21), () => Read(34), session);
+            var absent = ordinary ? OrdinaryNestedApi.AllNull(null, session) : NestedApiQueries.AllNull(null, session);
+            var present = ordinary ? OrdinaryNestedApi.AllNull(43, session) : NestedApiQueries.AllNull(43, session);
+            var ordered = ordinary ? OrdinaryNestedApi.Ordered(20, session) : NestedApiQueries.Ordered(20, session);
+            var bag = ordinary ? OrdinaryNestedApi.Bag(11, session) : NestedApiQueries.Bag(11, session);
+            if (required.Item is not { Value1: 21, Value2: 34 } || !trace.SequenceEqual([21, 34]) ||
+                absent.Item.HasValue || !present.Item.HasValue || present.Item.Value is not { Value1: 43, Value2: null } ||
+                !ordered.Items.SequenceEqual([20]) || !bag.Items.SequenceEqual([11, 11]))
+                throw new InvalidDataException("The original nested API changed capture order, row presence or collection multiplicity.");
+        }
+    }
+}

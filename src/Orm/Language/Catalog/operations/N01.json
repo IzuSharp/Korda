@@ -4852,6 +4852,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Nested",
+          "MethodName": "Collect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "options",
+              "Type": "Korda.Orm.NestedOptions",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!!0>>"
         }
       ],
       "Fixtures": [
@@ -5069,6 +5092,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Nested",
+          "MethodName": "Multiset",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "options",
+              "Type": "Korda.Orm.NestedOptions",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!!0>>"
         }
       ],
       "Fixtures": [
@@ -9228,7 +9274,24 @@
       ],
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
       "Upstream": "org.jooq.Functions.nullOnAllNull",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Nested",
+          "MethodName": "NullOnAllNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<Korda.Orm.NestedRow`1<!!0>>"
+        }
+      ],
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py"
       ]
@@ -9283,6 +9346,22 @@
               "RefKind": "none",
               "Params": false,
               "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Nested, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Nested",
+          "MethodName": "Row",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"

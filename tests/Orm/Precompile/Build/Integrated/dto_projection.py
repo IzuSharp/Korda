@@ -67,6 +67,15 @@ def verify_frontend_captures(manifest):
         assert endpoints == expected and all(s["classification"] == classification for s in sites), sites
 
 
+def prepare_nested_api(app):
+    fixtures = Path(__file__).parent
+    shutil.copyfile(fixtures / "NestedApiConsumer.cs.txt", app / "NestedApiConsumer.cs")
+    queries = (fixtures / "NestedApiQueries.cs.txt").read_text()
+    (app / "NestedApiQueries.cs").write_text(queries)
+    (app / "OrdinaryNestedApi.cs").write_text(queries.replace("internal static class NestedApiQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare nested rows and collection policies.")]\ninternal static class OrdinaryNestedApi'))
+
+
 def verify(root, config, version, env, run):
     app = root / "dto-projection"
     app.mkdir()
@@ -74,6 +83,7 @@ def verify(root, config, version, env, run):
     shutil.copy2(Path(__file__).with_name("DtoProjectionConsumer.cs.txt"), app / "Program.cs")
     shutil.copy2(Path(__file__).with_name("MixedIntegerProjection.cs.txt"), app / "MixedIntegerProjection.cs")
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
+    prepare_nested_api(app)
     prepare_frontend_captures(app)
     prepare_ordered_dto(app)
     prepare_rebound_queries(app)
@@ -173,7 +183,12 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
+    for filename, classification in (("NestedApiQueries.cs", "Compiled"), ("OrdinaryNestedApi.cs", "RuntimeExplicit")):
+        nested = [s for s in manifest["sites"] if s["source"]["logicalPath"] == filename]
+        assert len(nested) == 4 and all(s["classification"] == classification and
+            len(s["templates"]) == (1 if classification == "Compiled" else 0) for s in nested)
     verified_sources = {
+        "NestedApiQueries.cs",
         "CompiledOperatorQueries.cs",
         "CompiledTextPatterns.cs",
         "CompiledConditionals.cs",

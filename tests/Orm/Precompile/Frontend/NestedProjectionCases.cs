@@ -42,7 +42,15 @@ internal static class NestedProjectionCases
         source.AppendLine("public sealed record MixedRow([property: DbNested(ResultMemberKind.RequiredRow)] Row<int,string,int?> Item);");
         queries.Add(("Sql.Select(Sql.Project<MixedRow>(Sql.RowField(Sql.Row(f3: Sql.Value((int?)null), " +
             "f2: Sql.Value(\"text\",SqlTypes.Text), f1: Sql.Value(values[0]))).As(\"Item\")))", 3));
+        source.AppendLine("public sealed record MaybeRow([property: DbNested(ResultMemberKind.OptionalRow)] NestedRow<Row<int?,int?>> Item);");
+        queries.Add(("Sql.Select(Sql.Project<MaybeRow>(Nested.NullOnAllNull(Sql.Project<Row<int?,int?>>(" +
+            "Sql.Value((int?)values[1]),Sql.Value((int?)null))).As(\"Item\")))", 3));
         source.AppendLine("public sealed record ScalarBag([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);");
+        queries.Add(("Sql.Select(Sql.Project<Closed2>(Nested.Row(Sql.Project<Row<int,int>>(Sql.Value(values[1]),Sql.Value(values[0]))).As(\"Item\")))", 2));
+        queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Nested.Collect(Sql.Select(Sql.Value(values[0])).OrderBy(Sql.One()), options: null).As(\"Items\")))", 1));
+        queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Nested.Collect(options: new NestedOptions(maxDepth: 3, maxBytes: 96, maxItems: 5)," +
+            " query: Sql.Select(Sql.Value(values[0])).OrderBy(Sql.One())).As(\"Items\")))", 1));
+        queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Nested.Multiset(Sql.Select(Sql.Value(values[0])).Where(Sql.True())).As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Multiset(Sql.Select(Sql.Value(values[0])).Where(Sql.True())).As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Select(Sql.Value(values[0])).Where(Sql.False()).AsMultiset().As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<Batch2>(Sql.AsMultiset(alias: \"nested_bag\", query: Sql.Select(second: Sql.Value(values[1]), first: Sql.Value(values[0]))).As(\"Items\")))", 2));

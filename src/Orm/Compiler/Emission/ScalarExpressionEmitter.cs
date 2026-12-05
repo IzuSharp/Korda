@@ -430,8 +430,10 @@ internal sealed partial class ScalarExpressionEmitter
             }
             else if ((DtoProjectionProof.DeclaredNested(method) || QueryOrderProof.Collection(method) && NestedQueryProof.Collection(method)) && i is 1 or 2)
             {
-                parameters.Add((i == 1 ? "string?" : Orm + "NestedBudget?") + " " + name + " = null");
-                replayOperands.Add("null");
+                parameters.Add(parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "? " + name + " = null");
+                replayOperands.Add(node.ConstantValue is NestedBudget budget
+                    ? FormattableString.Invariant($"new {Orm}NestedOptions({budget.MaxBytes}, {budget.MaxItems}, {budget.MaxDepth})")
+                    : "null");
             }
             else if (node.ConstantValue is MultisetAlias aliasName && i == 1)
             {

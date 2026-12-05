@@ -264,7 +264,7 @@ internal static partial class QueryValidator
                     Visit(lambda.Body, location + ".Body", variables);
                     return;
                 case NestedMultisetNode collection:
-                    var sort = collection.Query switch { SelectNode n => n.OrderBy, SetNode n => n.OrderBy, _ => [] };
+                    var sort = collection.Query switch { SelectNode n => SqlSemanticBuilder.ResolvePositions(n).OrderBy, SetNode n => n.OrderBy, _ => [] };
                     if (sort.Length != collection.Order.Length || !sort.Zip(collection.Order).All(pair =>
                             pair.First.Direction == pair.Second.Direction && pair.First.Nulls == pair.Second.Nulls &&
                             QueryExpressions.Equivalent(pair.First.Expression, pair.Second.Expression)))

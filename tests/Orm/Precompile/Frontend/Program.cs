@@ -81,7 +81,11 @@ var suite = args.SingleOrDefault() ?? "all";
 if (suite is "all" or "retained-values") RetainedValuesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
 if (suite is "all" or "semantics" or "catalog-extensions") ExtensionProtocolCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
-if (suite == "dto-projections") DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite == "dto-projections")
+{
+    DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    NestedProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+}
 if (suite == "schema-contract") SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-declarations") StructuralDdlCases.VerifyDeclarations(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-model") StructuralDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

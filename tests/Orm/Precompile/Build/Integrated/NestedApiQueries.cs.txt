@@ -1,0 +1,22 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class NestedApiQueries
+{
+    internal static RequiredResult Required(Func<int> first, Func<int> second, OrmSession session) =>
+        Sql.Select(Sql.Project<RequiredResult>(Nested.Row(Sql.Project<Row<int,int>>(
+            Sql.Value(first()), Sql.Value(second()))).As("Item"))).Single(session);
+
+    internal static OptionalResult AllNull(int? number, OrmSession session) =>
+        Sql.Select(Sql.Project<OptionalResult>(Nested.NullOnAllNull(Sql.Project<Row<int?,int?>>(
+            Sql.Value(number), Sql.Value((int?)null))).As("Item"))).Single(session);
+
+    internal static CollectionResult Ordered(int number, OrmSession session) =>
+        Sql.Select(Sql.Project<CollectionResult>(Nested.Collect(
+            options: new NestedOptions(maxDepth: 4, maxItems: 3, maxBytes: 128),
+            query: Sql.Select(Sql.Value(number)).OrderBy(Sql.One())).As("Items"))).Single(session);
+
+    internal static CollectionResult Bag(int number, OrmSession session) =>
+        Sql.Select(Sql.Project<CollectionResult>(Nested.Multiset(Sql.Select(Sql.Value(number))
+            .UnionAll(Sql.Select(Sql.Value(number)))).As("Items"))).Single(session);
+}
