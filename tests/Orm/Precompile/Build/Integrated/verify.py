@@ -217,7 +217,10 @@ def verify(root):
             site, = [s for s in compiled if operations <= set(s["bindingIds"])]
             matched.append(site["siteId"])
         assert len(set(matched)) == len(joined_and_filtered)
-        assert len(compiled) == 12 + len(ddl) + len(declared) + len(matched), [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
+        for operation in ("advanced.json.value", "advanced.json.exists"):
+            member, = (site for site in compiled if operation in site["bindingIds"])
+            assert member["templates"] and "advanced.json.path.property" in member["bindingIds"]
+        assert len(compiled) == 14 + len(ddl) + len(declared) + len(matched), [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
         assert any({"scalar.substring", "scalar.lower", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert any({"scalar.abs", "atom.a02.value", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert any({"arithmetic.subtract", "arithmetic.negate", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
