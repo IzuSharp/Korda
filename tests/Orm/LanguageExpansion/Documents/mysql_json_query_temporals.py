@@ -148,6 +148,10 @@ def verify_oracle(run):
                    f"{wrapper} ERROR ON ERROR)::text" for token, wire, _, _ in BOUNDARIES.values()]
         raw = run(";\n".join(queries)).splitlines()
         assert raw == [value for _, _, value, _ in BOUNDARIES.values()], (wrapper, raw)
+        source = json.dumps({"v": "2000-02-29 040506-04:30"})
+        expressions.append(f"SELECT JSON_QUERY('{source}'::jsonb,'$.v' RETURNING timestamp {wrapper} "
+                           "DEFAULT '2001-02-03' ON EMPTY DEFAULT '2004-05-06' ON ERROR)::text")
+        expected.append(("compact-invalid", "datetime(6)", "2004-05-06 00:00:00"))
     for mode in ROW_PATHS:
         for _, document, empty, error, wanted in row_results(mode):
             source = "NULL::jsonb" if document is None else "'" + json.dumps(document) + "'::jsonb"
@@ -196,6 +200,8 @@ def verify(client, family, directory, env=None):
             query = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
             statements.append(query)
             expected.append(("value", wire, value))
+        statements.append((directory / f"{prefix}-query-temporal-compact-invalid-{wrapper}.sql").read_text())
+        expected.append(("value", "datetime(6)", "2004-05-06 00:00:00"))
         for name, (_, wire, empty, error) in TYPENAMES.items():
             query = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
             statements += ["SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q"]

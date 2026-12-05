@@ -57,6 +57,7 @@ internal static class SqliteJsonTemporalLiteral
         while (query && item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
         if (item.ValueKind != JsonValueKind.String) return null;
         var text = item.GetString().AsSpan();
+        if (InvalidCompactClockWithOffset(text)) return "invalid-temporal-literal";
         bool relativeDay = text.Equals("today", StringComparison.OrdinalIgnoreCase) ||
             text.Equals("tomorrow", StringComparison.OrdinalIgnoreCase) || text.Equals("yesterday", StringComparison.OrdinalIgnoreCase);
         if (text.Equals("now", StringComparison.OrdinalIgnoreCase) || relativeDay && kind != "time")
@@ -112,6 +113,19 @@ internal static class SqliteJsonTemporalLiteral
             return month is >= 1 and <= 12 && day >= 1 && day <= DateTime.DaysInMonth(year, month)
                 ? new DateOnly(year, month, day) : null;
         }
+    }
+
+    internal static bool InvalidCompactClockWithOffset(ReadOnlySpan<char> input)
+    {
+        // PostgreSQL reads HHMMSS-HH as one field. After a complete date the
+        // remaining offset minutes cannot start a second time or date field.
+        if (input.Length is < 22 or > 26 || input[10] is not (' ' or 'T') || input[17] != '-' ||
+            !input[18..].Contains(':') || input.Slice(11, 6).ContainsAnyExceptInRange('0', '9'))
+            return false;
+        return DateOnly.TryParseExact(input[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                   DateTimeStyles.None, out _) &&
+               LocalClock(input.Slice(11, 6), true).HasValue &&
+               StripOffset(ref input, out var offset) && offset.HasValue && input.Length == 17;
     }
 
     internal static string? Canonical(JsonElement item, string kind, int precision = 6)
