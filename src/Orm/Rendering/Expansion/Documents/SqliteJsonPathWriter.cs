@@ -213,7 +213,7 @@ internal static class SqliteJsonPathWriter
                 $"json_extract('[]','KORDA-SQLITE-JSON-COLUMN-PATH') WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ");
         // Validate a stored input before extraction, preserving the SQLite character and binary domains.
         if (node.Returning is not null && !SqliteJsonLiteralInput.PortableDocument(document))
-            SqliteJsonInputDomain.WriteFailureCases(writer, preserveEmbeddedNul: !typedScalar);
+            SqliteJsonInputDomain.WriteFailureCases(writer, preserveEmbeddedNul: !floating && !bigInteger && decimalResult is null && temporal is null);
         if (!rowPath) writer.Write("ELSE (SELECT CASE ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);
