@@ -328,7 +328,8 @@ def init_and_start(family, tools, temp, port, log, *, low_packet=False):
             *base,
             "--bind-address=127.0.0.1",
             f"--port={port}",
-            f"--socket={temp}/socket",
+            # bind(2) limits the Unix socket name to 107 bytes on Linux. TCP clients use the private port.
+            "--socket=socket",
             f"--pid-file={temp}/server.pid",
             f"--log-error={temp}/server.log",
             f"--init-file={bootstrap}",
@@ -351,7 +352,8 @@ def init_and_start(family, tools, temp, port, log, *, low_packet=False):
     if code:
         raise RuntimeError(f"{family} initialization failed (exit {code})")
     return subprocess.Popen(
-        start, stdin=subprocess.DEVNULL, stdout=log, stderr=log, env=tools.env, start_new_session=True
+        start, cwd=data if family != "postgres" else None,
+        stdin=subprocess.DEVNULL, stdout=log, stderr=log, env=tools.env, start_new_session=True
     )
 
 
