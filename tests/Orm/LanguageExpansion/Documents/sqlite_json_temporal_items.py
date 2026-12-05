@@ -9,7 +9,7 @@ PATHS = {
     "bool-filter": '$.v[*]?(@.type() == "boolean")', "null-filter": '$.v[*]?(@.type() == "null")',
     "strict": "strict $.v[*].boolean()",
 }
-WRAPPERS = {"plain": "WITHOUT ARRAY WRAPPER", "conditional": "WITH CONDITIONAL ARRAY WRAPPER",
+WRAPPERS = {"value": None, "plain": "WITHOUT ARRAY WRAPPER", "conditional": "WITH CONDITIONAL ARRAY WRAPPER",
             "array": "WITH UNCONDITIONAL ARRAY WRAPPER"}
 TYPES = {
     "date": ("date", "1900-01-01", "1901-01-01"),
@@ -29,7 +29,8 @@ def oracle(run, documents):
             for wrapper in WRAPPERS.values():
                 for document in documents:
                     source = "NULL::jsonb" if document is None else f"'{json.dumps(document)}'::jsonb"
-                    result = (f"JSON_QUERY({source},'{path}' RETURNING {target} {wrapper} "
+                    receiver = "JSON_VALUE" if wrapper is None else "JSON_QUERY"
+                    result = (f"{receiver}({source},'{path}' RETURNING {target} {wrapper or ''} "
                               f"DEFAULT '{empty}'::{target} ON EMPTY DEFAULT '{error}'::{target} ON ERROR)")
                     expressions.append(f"SELECT CASE v WHEN '{empty}'::{target} THEN 'empty' WHEN '{error}'::{target} "
                                        f"THEN 'error' ELSE CASE WHEN v IS NULL THEN 'null' ELSE 'value' END END "
@@ -105,7 +106,7 @@ def verify_input_errors(directory, run):
         for name in ("doc", "empty", "error"):
             db.create_function("temporal_" + name, 1, lambda value, name=name: calls.append(name) or value)
         for label, (_, empty, error) in TYPES.items():
-            for name, wrapper in (("type", "plain"), ("boolean", "array"), ("null-filter", "conditional")):
+            for name, wrapper in (("type", "plain"), ("boolean", "array"), ("null-filter", "conditional"), ("type", "value"), ("null-filter", "value")):
                 sql = (directory / f"sqlite-temporal-item-{label}-{name}-{wrapper}.sql").read_text()
                 db.execute("CREATE TEMP VIEW selected AS " + sql)
                 for doc, code in cases:
