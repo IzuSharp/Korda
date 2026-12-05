@@ -13,9 +13,12 @@ internal static class MySqlJsonIntervalResult
         int precision = target.Facets.Precision ?? 6;
         if (precision is < 0 or > 6 || canonical != SqlTypes.DayToSecond.Descriptor && canonical != SqlTypes.NullableDayToSecond.Descriptor ||
             !Supported(node.OnEmpty, precision) || !Supported(node.OnError, precision)) return false;
-        bool itemError = MySqlJsonNumericDocument.CanValidateRoot(document, writer.Profile.Family) &&
-            AlwaysFailsInterval(path.Value, strict);
-        var selected = itemError ? (SqlJsonFixedMatch.Error, 0L) :
+        bool validatedSource = MySqlJsonNumericDocument.CanValidateRoot(document, writer.Profile.Family);
+        bool itemError = validatedSource && AlwaysFailsInterval(path.Value, strict);
+        var selector = path.Value.AsSpan().Trim(" \t\r\n");
+        bool size = validatedSource && (selector is "$.size()" or "lax $.size()" or "strict $.size()") &&
+            document is ColumnNode or JsonConstructionNode { NullPolicy: DocumentNullPolicy.Default or DocumentNullPolicy.Null };
+        var selected = itemError || size ? (SqlJsonFixedMatch.Error, 0L) :
             SqlJsonIntervalLiteral.Select(document, steps, strict, node.Operation == FunctionId.JsonQuery, precision);
         if (selected is null) return false;
         var (match, micros) = selected.Value;
@@ -24,7 +27,7 @@ internal static class MySqlJsonIntervalResult
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        string rule = itemError ? "noninterval-item" : "literal-day-to-second";
+        string rule = itemError ? "noninterval-item" : size ? "day-to-second-size" : "literal-day-to-second";
         string availability = "json-path." + rule;
         string codec = profile.Family == DatabaseFamily.MySql ? "mysql.interval-day-second.micros.v1" : "mariadb.interval-day-second.micros.v1";
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability,
@@ -32,16 +35,35 @@ internal static class MySqlJsonIntervalResult
             !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains(codec))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
+        Action<string>? sizeBranch = size ? present => WriteSizeBranch(document, strict, present, writer) : null;
         if (profile.Family == DatabaseFamily.MariaDb)
         {
             // The text protocol narrows CAST(small_value AS SIGNED) to Int32. An exact
             // intermediate fixes its width for the signed 64-bit microsecond reader.
             writer.Write("CAST(");
-            MySqlJsonQueryTemporalWriter.WriteResult(node, writer, "DECIMAL(20,0)", wire, match, validateRoot: itemError);
+            MySqlJsonQueryTemporalWriter.WriteResult(node, writer, "DECIMAL(20,0)", wire, match, validateRoot: itemError || size, writeValueBranch: sizeBranch);
             writer.Write(" AS SIGNED)");
         }
-        else MySqlJsonQueryTemporalWriter.WriteResult(node, writer, "SIGNED", wire, match, validateRoot: itemError);
+        else MySqlJsonQueryTemporalWriter.WriteResult(node, writer, "SIGNED", wire, match, validateRoot: itemError || size, writeValueBranch: sizeBranch);
         return true;
+    }
+
+    private static void WriteSizeBranch(SqlNode document, bool strict, string present, ISqlWriter writer)
+    {
+        if (document is JsonConstructionNode)
+        {
+            // JSON_ARRAY of one bounded integer includes its SQL NULL as a JSON null.
+            writer.Write(" WHEN " + present + "=1 THEN 1000000");
+            return;
+        }
+        // A MariaDB JSON column retains its text and the complete JSONB input check
+        // has already run. Strict size() fails on non-arrays, lax wraps them once.
+        writer.Write(" WHEN " + present + "=-1 AND JSON_TYPE(");
+        writer.Visit(document, 0);
+        writer.Write(")='ARRAY' THEN CAST(JSON_LENGTH(");
+        writer.Visit(document, 0);
+        writer.Write(") AS SIGNED)*1000000");
+        if (!strict) writer.Write(" WHEN " + present + "=-1 THEN 1000000");
     }
 
     private static bool AlwaysFailsInterval(string path, bool strict)

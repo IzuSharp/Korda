@@ -67,6 +67,13 @@ def verify_oracle(run):
                 expr = f"{receiver}({doc},'{path}' RETURNING interval day to second(6) {wrapper} {policy})"
                 queries.append(f"SELECT COALESCE(trunc(extract(epoch FROM ({expr})))::text,'NULL')")
                 expected.append("NULL" if index == 0 else "41" if index in empty else "43")
+    for prefix in ("strict ", "lax "):
+        for mode, wrapper in WRAPPERS.items():
+            receiver = "JSON_VALUE" if mode == "value" else "JSON_QUERY"
+            for doc, count in (("'[]'", 0), ("'[1e800,2,3]'", 3), ("'null'", 43 if prefix == "strict " else 1)):
+                expr = f"{receiver}({doc}::jsonb,'{prefix}$.size()' RETURNING interval day to second(3) {wrapper} DEFAULT interval '43 seconds' ON ERROR)"
+                queries.append(f"SELECT trunc(extract(epoch FROM ({expr})))::text")
+                expected.append(str(count))
     for style in ("postgres", "sql_standard", "iso_8601", "postgres_verbose"):
         rows = run(f"SET IntervalStyle='{style}';" + ";".join(queries)).splitlines()
         assert rows == expected, (style, next(((a, b) for a, b in zip(rows, expected) if a != b), None))

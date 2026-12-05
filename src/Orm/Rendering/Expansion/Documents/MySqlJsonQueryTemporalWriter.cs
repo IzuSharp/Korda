@@ -43,7 +43,7 @@ internal static class MySqlJsonQueryTemporalWriter
     }
 
     internal static void WriteResult(JsonConstructionNode node, ISqlWriter writer, string store, string? wire,
-        SqlJsonFixedMatch match, MySqlJsonMemberChain? chain = null, bool validateRoot = false)
+        SqlJsonFixedMatch match, MySqlJsonMemberChain? chain = null, bool validateRoot = false, Action<string>? writeValueBranch = null)
     {
         var profile = writer.Profile;
         var document = node.Arguments[0];
@@ -55,6 +55,7 @@ internal static class MySqlJsonQueryTemporalWriter
             writer.Write("WHEN " + present + "<-1 THEN ABS(" + present + ") ");
         writer.Write("WHEN " + present + "=0 THEN ");
         WriteOutcome(node.OnEmpty, true, present, store, writer);
+        writeValueBranch?.Invoke(present);
         if (wire is not null)
             writer.Write(" WHEN " + present + "=1 THEN '" + wire + "'");
         if (match == SqlJsonFixedMatch.SqlNull || validateRoot) writer.Write(" WHEN " + present + "=2 THEN NULL");

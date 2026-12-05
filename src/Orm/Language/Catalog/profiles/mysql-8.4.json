@@ -21660,6 +21660,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.day-to-second-size",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.day-to-second-size",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mysql.interval-day-second.micros.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.frozen-utc",
       "State": "Emulated",
       "ValidatorIds": [

@@ -63,16 +63,43 @@ internal static class JsonIntervalItemTests
         TimeSpan?[] wanted = [TimeSpan.FromTicks(-10), TimeSpan.Zero, TimeSpan.FromTicks(10000010)];
         if (!typed.ToList(session).SequenceEqual(wanted))
             throw new InvalidDataException("The integer constructor did not preserve each outer row's signed elapsed fallback.");
+        var rootSize = Sql.Literal("strict $.size()");
+        var size = Sql.JsonQuery(constructor, rootSize).WithUnconditionalWrapper()
+            .Returning(duration).ErrorOnEmpty().ErrorOnError();
+        var sizes = Sql.Select(size).From(table).ToList(session);
+        if (sizes.Count != 3 || sizes.Any(value => value != TimeSpan.FromSeconds(1)))
+            throw new InvalidDataException("A singleton integer array lost its size in elapsed seconds.");
         var selected = Sql.Select(fromStore.ErrorOnEmpty().DefaultOnError(rowDefault)).From(table);
         if (profile.Family == DatabaseFamily.MySql)
         {
-            try { SqlRenderer.Render(selected, profile); }
-            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { return; }
-            throw new InvalidDataException("An unbounded physical MySQL JSON column reached the elapsed item path.");
+            var rawSize = Sql.Select(Sql.JsonQuery(stored, rootSize).Returning(duration).NullOnError()).From(table);
+            foreach (var unbounded in new[] { selected, rawSize })
+            {
+                try { SqlRenderer.Render(unbounded, profile); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { continue; }
+                throw new InvalidDataException("An unbounded physical MySQL JSON column reached the elapsed item path.");
+            }
+            return;
         }
         wanted[0] = null;
         if (!selected.OrderBy(index.Asc()).ToList(session).SequenceEqual(wanted))
             throw new InvalidDataException("The stored document lost SQL NULL or the row's signed elapsed fallback.");
+        setup.CommandText = "INSERT INTO interval_items VALUES (6,NULL,'[]',11000000),(7,NULL,'[1e800,2,3]',12000000)";
+        setup.ExecuteNonQuery();
+        foreach (bool strictSize in new[] { false, true })
+        {
+            var path = Sql.Literal(strictSize ? "strict $.size()" : "$.size()");
+            foreach (var receiver in new[] { Sql.JsonValue(stored, path), Sql.JsonQuery(stored, path),
+                Sql.JsonQuery(stored, path).WithConditionalWrapper(), Sql.JsonQuery(stored, path).WithUnconditionalWrapper() })
+            {
+                var query = Sql.Select(receiver.Returning(duration).ErrorOnEmpty().DefaultOnError(rowDefault))
+                    .From(table).OrderBy(index.Asc());
+                TimeSpan?[] expected = [null, TimeSpan.FromSeconds(strictSize ? 0 : 1),
+                    strictSize ? TimeSpan.FromTicks(10000010) : TimeSpan.FromSeconds(1), TimeSpan.Zero, TimeSpan.FromSeconds(3)];
+                if (!query.ToList(session).SequenceEqual(expected))
+                    throw new InvalidDataException("The stored JSON size, strict error or lax scalar wrapping changed its interval.");
+            }
+        }
         setup.CommandText = "INSERT INTO interval_items VALUES (4,NULL,'{\"unselected\":1e131072}',3000)";
         setup.ExecuteNonQuery();
         try { selected.Where(index.Eq(4)).Single(session); throw new InvalidDataException("The invalid stored sibling reached its interval fallback."); }
