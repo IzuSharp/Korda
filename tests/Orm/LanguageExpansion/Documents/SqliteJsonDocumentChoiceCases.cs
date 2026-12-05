@@ -45,8 +45,8 @@ internal static class SqliteJsonDocumentChoiceCases
         var choice = Sql.Coalesce(parameter, parameter);
         var custom = new Field<JsonText?>(Sql.NullableJsonType, ((ParameterNode)parameter.Node) with
             { ConversionId = "fixture.custom-json-storage" }, ParameterValues.Empty);
-        Reject(Sql.JsonValue(Sql.Coalesce(parameter, custom), unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
-        Reject(Sql.JsonQuery(Sql.Coalesce(parameter, custom), unfiltered).Returning(SqlTypes.NullableDecimalInteger), "integer-domain");
+        Reject(Sql.JsonValue(Sql.Coalesce(custom, custom), unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Reject(Sql.JsonQuery(Sql.Coalesce(custom, custom), unfiltered).Returning(SqlTypes.NullableDecimalInteger), "integer-domain");
         Reject(Sql.JsonValue(unstable, unfiltered).Returning(SqlTypes.NullableFloat64), "evaluation");
         Reject(Sql.JsonQuery(unstable, unfiltered).Returning(SqlTypes.NullableDecimalInteger), "evaluation");
         Reject(Sql.JsonValue(reformatted, unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
