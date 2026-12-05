@@ -12,6 +12,7 @@ internal static class BatchFailureCases
         CreationFailure();
         AtomicFailure(commitFails: false);
         AtomicFailure(commitFails: true);
+        AtomicOutput();
     }
 
     private enum Rejection { None, Codec, Value, Bind }
@@ -150,7 +151,9 @@ internal static class BatchFailureCases
         connection.OnExecute = (_, _) => Record("execute");
         connection.OnBatchDispose = () => Record("dispose batch");
         connection.OnClose = () => Record("close");
-        var entry = SqlTemplates.DeclareMutation("select 1", services.Profile, []).Bind(ParameterValues.Empty).AsCommand();
+        var output = new OutputValue<long>();
+        var entry = new ExecutionCommand("select output", services.Profile, CommandType.Text, new(),
+            new OutputArguments(output), ExecutionResultContract.UnknownRaw);
         try
         {
             BatchPlan.Create(entry).Execute(session, new(TransactionMode: BatchTransactionMode.Atomic));
@@ -161,7 +164,7 @@ internal static class BatchFailureCases
             string[] expected = commitFails
                 ? ["begin", "execute", "dispose batch", "commit", "rollback", "dispose transaction", "close"]
                 : ["begin", "execute", "dispose batch", "rollback", "dispose transaction", "close"];
-            if (!events.SequenceEqual(expected) || connection.State != ConnectionState.Closed || entry.TryClaim())
+            if (!events.SequenceEqual(expected) || connection.State != ConnectionState.Closed || entry.TryClaim() || output.IsAvailable)
                 throw new InvalidDataException("The atomic batch retried, released out of order, or lost ownership.");
             if (error.Data["KordaBatchFailure"] is not BatchFailureContext { Outcome: BatchOutcome.Unknown,
                 DispatchStarted: true, FailedIndex: null, ClaimedCount: 1 } context ||
@@ -172,5 +175,28 @@ internal static class BatchFailureCases
                 throw new InvalidDataException("Cleanup failures were lost or reordered.");
         }
         finally { connection.OnClose = null; }
+    }
+
+    private static void AtomicOutput()
+    {
+        var output = new OutputValue<long>();
+        var services = new ProtocolServices();
+        var events = new List<string>();
+        void Record(string name)
+        {
+            if (output.IsAvailable) throw new InvalidDataException($"The output was already published at {name}.");
+            events.Add(name);
+        }
+        using var connection = new TransactionConnection(Record);
+        var session = OrmSession.Borrow(connection, services.Profile, services);
+        connection.OnExecute = (_, _) => Record("execute");
+        connection.OnBatchDispose = () => Record("dispose batch");
+        connection.OnClose = () => Record("close");
+        var entry = new ExecutionCommand("select output", services.Profile, CommandType.Text, new(),
+            new OutputArguments(output), ExecutionResultContract.UnknownRaw);
+        try { BatchPlan.Create(entry).Execute(session, new(TransactionMode: BatchTransactionMode.Atomic)); }
+        finally { connection.OnClose = null; }
+        if (output.Value != 31 || !events.SequenceEqual(["begin", "execute", "dispose batch", "commit", "dispose transaction", "close"]))
+            throw new InvalidDataException("Output publication lost the value or changed the atomic lifetime.");
     }
 }
