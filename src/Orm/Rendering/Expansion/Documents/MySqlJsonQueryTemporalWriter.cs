@@ -66,7 +66,15 @@ internal static class MySqlJsonQueryTemporalWriter
         // A fixed literal and selector established the path outcome. Keep both
         // SQL defaults in their original lazy branches without sending a possibly
         // large or non-binary64 JSON sibling through MySQL's binary JSON parser.
-        if (rootTypeName && mariaColumn is not null)
+        if (rootTypeName && document is JsonConstructionNode)
+        {
+            // A single fixed-width integer column produces a valid JSON array even for
+            // SQL NULL. Visit the caller's expression; its root has exactly one type name.
+            writer.Write("JSON_TABLE(");
+            writer.Visit(document, 0);
+            writer.Write(",'$' COLUMNS(present FOR ORDINALITY))");
+        }
+        else if (rootTypeName && mariaColumn is not null)
             MySqlJsonNumericDocument.WriteMariaRootTypeSource(mariaColumn, alias, writer);
         else if (rootTypeName)
         {

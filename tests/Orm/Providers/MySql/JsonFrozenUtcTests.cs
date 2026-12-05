@@ -75,6 +75,45 @@ internal static class JsonFrozenUtcTests
 
     internal static void StoredTypeNames(MySqlConnection connection, OrmSession session, SqlProfile profile)
     {
+        var table = Table.Define(Sql.Name("stored_utc_types")).As("status");
+        var id = table.Column("id", SqlTypes.Int32);
+        var doc = table.Column("payload", Sql.NullableJsonType);
+        var target = SqlTypes.NullableTimestampTz.Precision(3);
+        var fallback = table.Column("fallback", target);
+        var path = Sql.Literal("$.type()");
+        var fields = new[] { Sql.JsonValue(doc, path), Sql.JsonQuery(doc, path),
+            Sql.JsonQuery(doc, path).WithConditionalWrapper(), Sql.JsonQuery(doc, path).WithUnconditionalWrapper() };
+        // The integer array is constructed from a typed database column, including SQL NULL.
+        // Its one element always fits the physical packet and the JSONB numeric domain.
+        using (var create = connection.CreateCommand())
+        {
+            create.CommandText = "CREATE TEMPORARY TABLE typed_utc_items(id INT PRIMARY KEY,item BIGINT NULL); " +
+                "INSERT INTO typed_utc_items VALUES (1,NULL),(2,-9223372036854775808),(3,9223372036854775807)";
+            create.ExecuteNonQuery();
+        }
+        var items = Table.Define(Sql.Name("typed_utc_items")).As("t");
+        var numbers = Sql.JsonArray(items.Column("item", SqlTypes.NullableInt64));
+        var utc = new DateTimeOffset(2004, 5, 6, 0, 0, 0, TimeSpan.Zero);
+        foreach (var receiver in new[] { Sql.JsonValue(numbers, path), Sql.JsonQuery(numbers, path).WithUnconditionalWrapper() })
+        {
+            var result = receiver.Returning(target).ErrorOnEmpty().DefaultOnError(Sql.Literal((DateTimeOffset?)utc, target));
+            var values = Sql.Select(result).From(items).ToList(session);
+            if (!values.SequenceEqual(new DateTimeOffset?[] { utc, utc, utc }))
+                throw new InvalidDataException("The type of a row's integer array did not select the UTC conversion fallback.");
+        }
+        if (profile.Family == DatabaseFamily.MySql)
+        {
+            foreach (var (i, field) in fields.Index())
+            {
+                string operation = i == 0 ? "document.mysql.json-value.temporal-domain" : "document.json-table-path.returning";
+                var query = Sql.Select(field.Returning(target).NullOnError()).From(table);
+                try { SqlRenderer.Render(query, profile); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == operation) { continue; }
+                throw new InvalidDataException("An unchecked MySQL binary JSON column produced a UTC plan.");
+            }
+            return;
+        }
+
         using var setup = connection.CreateCommand();
         setup.CommandText = "CREATE TEMPORARY TABLE stored_utc_types(id INT PRIMARY KEY, payload JSON, fallback DATETIME(6))";
         setup.ExecuteNonQuery();
@@ -87,13 +126,10 @@ internal static class JsonFrozenUtcTests
             ("""{"n":"1e999999"}""", false), ("""{"n":"\u0000"}""", true), ("""{"n":"\\u0000"}""", false),
             ("{\"padding\":\"" + new string('x', 70_000) + "\",\"n\":\"\\u0000\"}", true)
         };
-        if (profile.Family == DatabaseFamily.MariaDb)
-        {
-            documents.Add(("""{"n":1e131072,"n":1}""", true));
-            string numbers = string.Join(',', Enumerable.Repeat("1", 1200));
-            documents.Add(("[" + numbers + ",0e-16383]", false));
-            documents.Add(("[" + numbers + ",[0e-16384]]", true));
-        }
+        documents.Add(("""{"n":1e131072,"n":1}""", true));
+        string tokens = string.Join(',', Enumerable.Repeat("1", 1200));
+        documents.Add(("[" + tokens + ",0e-16383]", false));
+        documents.Add(("[" + tokens + ",[0e-16384]]", true));
         for (int i = 0; i < documents.Count; i++)
         {
             index.Value = i;
@@ -101,14 +137,7 @@ internal static class JsonFrozenUtcTests
             setup.ExecuteNonQuery();
         }
 
-        var table = Table.Define(Sql.Name("stored_utc_types")).As("status");
-        var id = table.Column("id", SqlTypes.Int32);
-        var doc = table.Column("payload", Sql.NullableJsonType);
-        var target = SqlTypes.NullableTimestampTz.Precision(3);
-        var fallback = table.Column("fallback", target);
-        var path = Sql.Literal("$.type()");
-        foreach (var field in new[] { Sql.JsonValue(doc, path), Sql.JsonQuery(doc, path),
-                     Sql.JsonQuery(doc, path).WithConditionalWrapper(), Sql.JsonQuery(doc, path).WithUnconditionalWrapper() })
+        foreach (var field in fields)
         {
             var converted = field.Returning(target).ErrorOnEmpty().DefaultOnError(fallback);
             var query = Sql.Select(converted).From(table);
