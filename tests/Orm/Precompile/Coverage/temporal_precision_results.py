@@ -246,13 +246,16 @@ def write(directory):
     empty = "new DateTimeOffset(2007,1,2,3,4,5,TimeSpan.Zero)"
     error = "new DateTimeOffset(2008,2,3,4,5,6,TimeSpan.Zero)"
     absolute = "new DateTimeOffset(1999,12,31,18,15,0,TimeSpan.Zero).AddTicks(1234560)"
-    for name, receiver, document, expected in (
-        ("SignedInterval", "Value", '{"v":"-1 day +02:03:04.123456"}', "TimeSpan.FromTicks(-790158765440)"),
-        ("WrappedInterval", "Query", '{"v":[[-0.123456]]}', "TimeSpan.FromTicks(-1234560)"),
-        ("EmptyInterval", "Value", "{}", "TimeSpan.FromTicks(410)"),
-        ("ErrorInterval", "Value", '{"v":[1,2]}', "TimeSpan.FromTicks(430)")
+    for name, receiver, wrapper, document, expected in (
+        ("SignedInterval", "Value", "", '{"v":"-1 day +02:03:04.123456"}', "TimeSpan.FromTicks(-790158765440)"),
+        ("WrappedInterval", "Query", ".WithUnconditionalWrapper()", '{"v":[[-0.123456]]}', "TimeSpan.FromTicks(-1234560)"),
+        ("EmptyInterval", "Value", "", "{}", "TimeSpan.FromTicks(410)"),
+        ("ErrorInterval", "Value", "", '{"v":[1,2]}', "TimeSpan.FromTicks(430)"),
+        ("IsoElapsedPositive", "Value", "", '{"v":"P1DT2H3M4.123456S"}', "TimeSpan.FromTicks(937841234560)"),
+        ("IsoElapsedSigned", "Value", "", '{"v":"P-1DT2H-3M-4.555555S"}', "TimeSpan.FromTicks(-793845555550)"),
+        ("IsoElapsedPlus", "Value", "", '{"v":"PT+1S"}', "TimeSpan.FromTicks(430)"),
+        ("IsoElapsedSerialized", "Query", "", '{"v":"P2W"}', "TimeSpan.FromTicks(430)"),
     ):
-        wrapper = ".WithUnconditionalWrapper()" if receiver == "Query" else ""
         methods.append(f'    internal static TimeSpan? {name}(OrmSession s, TimeSpan? absent, TimeSpan? bad) => '
                        f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{document}""")), Sql.Literal("$.v")){wrapper}'
                        '.Returning(SqlTypes.NullableDayToSecond).DefaultOnEmpty(Sql.Value(absent, SqlTypes.NullableDayToSecond))'
