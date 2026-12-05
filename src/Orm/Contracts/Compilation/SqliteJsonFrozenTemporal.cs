@@ -165,11 +165,13 @@ internal static class SqliteJsonFrozenTemporal
         throw Unproven(mysql);
     }
 
-    private static bool ProvesNumericRowDate(string raw, bool mysql)
+    private static bool ProvesNumericRowDate(string raw, bool mysql, bool query = false)
     {
         var date = SqlJsonNumericDate.Classify(raw);
-        return date.Kind == SqlJsonNumericDateKind.ConversionError || date.Kind == SqlJsonNumericDateKind.CalendarDate &&
-            (!mysql || date.Year is >= 1000 and <= 9999);
+        if (date.Kind != SqlJsonNumericDateKind.CalendarDate)
+            return date.Kind == SqlJsonNumericDateKind.ConversionError;
+        if (mysql) return date.Year is >= 1000 and <= 9999;
+        return !query || date.Year <= DateOnly.MaxValue.Year;
     }
 
     private static bool ProvesRowDate(JsonElement item, bool query, bool mysql)
@@ -183,8 +185,8 @@ internal static class SqliteJsonFrozenTemporal
             case JsonValueKind.String:
                 var dateText = item.GetString()!;
                 return CanonicalShape(dateText, "date") && (!mysql || dateText[0] != '0');
-            case JsonValueKind.Number when !query || mysql:
-                return ProvesNumericRowDate(item.GetRawText(), mysql);
+            case JsonValueKind.Number:
+                return ProvesNumericRowDate(item.GetRawText(), mysql, query);
             case JsonValueKind.Object when !query:
                 // Only the last value of a duplicate key is visible to jsonb.
                 var seen = new HashSet<string>(StringComparer.Ordinal);

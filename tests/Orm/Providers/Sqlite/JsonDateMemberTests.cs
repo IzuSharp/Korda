@@ -459,6 +459,12 @@ internal static partial class Program
                 string nested = new string('[', 64) + "\"2024-02-29\"" + new string(']', 64);
                 var deep = template.Bind(ParameterValues.Empty.With(slot, (JsonText?)JsonText.Parse(nested))).ToList(session);
                 Check(deep.Contains(leap));
+                foreach (var (numeric, strictIndex) in new[] { ("20240229", new DateOnly(2001, 1, 1)), ("[[2024060e-3]]", leap) })
+                {
+                    var value = ParameterValues.Empty.With(slot, (JsonText?)JsonText.Parse(numeric));
+                    DateOnly?[] expectedNumbers = [null, leap, new(1990, 1, 1), null, strictIndex, leap];
+                    Check(template.Bind(value).ToList(session).Order().SequenceEqual(expectedNumbers.Order()));
+                }
             }
             DateOnly?[] expected = query
                 ? [null, leap, new DateOnly(1990, 1, 1), null, leap, leap]
