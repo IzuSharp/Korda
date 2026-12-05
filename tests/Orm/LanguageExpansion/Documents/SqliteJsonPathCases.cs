@@ -295,6 +295,30 @@ internal static class SqliteJsonPathCases
                 throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
         }
         var secondStamp = Sql.Value(Sql.Param("other_stamp", SqlTypes.NullableTimestamp));
+        void DynamicTemporal<T>(string name, SqlType<T> source, SqlType<T> result)
+        {
+            var field = Sql.Value(Sql.Param(name + "_input", source));
+            var calendar = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(field).NullOnNull()));
+            var emptyValue = Sql.Value(Sql.Param(name + "_empty", result));
+            var errorValue = Sql.Value(Sql.Param(name + "_error", result));
+            foreach (var (label, selector) in new[] { ("bound", parameterPath), ("column", Tick("observed_path", pathColumn)) })
+            {
+                var expression = Sql.JsonValue(calendar, selector).Returning(result).DefaultOnEmpty(emptyValue).DefaultOnError(errorValue);
+                var captures = new List<ParameterNode>();
+                string rendered = new TestWriter(profile, captures.Add).Render(expression.Node);
+                if (captures.Count != (label == "bound" ? 4 : 3) || captures[0] != field.Node ||
+                    captures[^2] != emptyValue.Node || captures[^1] != errorValue.Node)
+                    throw new InvalidOperationException("A temporal selector changed parameter order.");
+                File.WriteAllText(Path.Combine(directory, $"sqlite-temporal-dynamic-{name}-{label}.sql"), "SELECT " + rendered +
+                    (label == "column" ? " FROM paths ORDER BY id" : ""));
+            }
+            Reject(Sql.JsonQuery(calendar, parameterPath).Returning(result), "temporal-domain");
+            Reject(Sql.JsonValue(Sql.JsonArray(field, Sql.Literal("unverified")), parameterPath).Returning(result), "temporal-domain");
+        }
+        DynamicTemporal("date", SqlTypes.NullableDate, SqlTypes.NullableDate);
+        DynamicTemporal("time", SqlTypes.NullableTime, SqlTypes.NullableTime.Precision(3));
+        DynamicTemporal("timestamp", SqlTypes.NullableTimestamp, SqlTypes.NullableTimestamp.Precision(3));
+        DynamicTemporal("utc", SqlTypes.NullableTimestampTz, SqlTypes.NullableTimestampTz.Precision(3));
         var stampPick = Table.Define(Sql.Name("stamp_choices")).Column("pick", SqlTypes.Int32);
         var choose = Tick("tick_pick", stampPick);
         var left = Sql.JsonArray(stamp);

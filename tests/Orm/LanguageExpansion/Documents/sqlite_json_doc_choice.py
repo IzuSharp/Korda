@@ -50,8 +50,53 @@ def verify_temporal(directory, run):
                     assert list(sqlite.execute(sql, (left, right))) == [] and not calls
 
 
+def verify_dynamic_temporal(directory, run):
+    paths = ["$.v[0]", '$."v"[0]', "$.missing", "strict $.missing", "$.v", "$", "$.v[1]"]
+    types = {
+        "date": ("date", "date", "2024-02-29", "1999-12-31", "2001-01-01", "YYYY-MM-DD"),
+        "time": ("time", "time(3)", "12:00:59.999500", "01:00:00.000000", "22:00:00.000000", "HH24:MI:SS.US"),
+        "timestamp": ("timestamp", "timestamp(3)", "1999-12-31T23:59:59.999500",
+                      "1999-12-30T00:00:00.000000", "2024-03-01T00:00:00.000000", 'YYYY-MM-DD"T"HH24:MI:SS.US'),
+        "utc": ("timestamptz", "timestamp(3) with time zone", "2024-02-29T23:59:59.999500Z",
+                "1999-12-30T00:00:00.000000Z", "2024-03-02T00:00:00.000000Z", 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
+    }
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER, path TEXT)")
+        calls = []
+        db.create_function("observed_path", 1, lambda path: calls.append(path) or path)
+        for name, (carrier, target, source, empty, error, fmt) in types.items():
+            bound = (directory / f"sqlite-temporal-dynamic-{name}-bound.sql").read_text()
+            column = (directory / f"sqlite-temporal-dynamic-{name}-column.sql").read_text()
+            for value in [source, None]:
+                literal = "NULL" if value is None else f"'{value}'"
+                # Each native expression has one input to keep PostgreSQL 18.0's
+                # SQL/JSON NULL evaluation independent from the preceding path.
+                oracle = [f"""SELECT coalesce(to_char(JSON_VALUE(json_build_object('v',json_build_array({literal}::{carrier})),
+                    '{path}' RETURNING {target} DEFAULT '{empty}'::{target} ON EMPTY DEFAULT '{error}'::{target} ON ERROR),
+                    '{fmt}'), '<null>')""" for path in paths]
+                expected = [None if item == '<null>' else item for item in run("SET TIME ZONE 'UTC'; " + ";".join(oracle)).splitlines()]
+                actual = [db.execute(bound, (value, path, empty, error)).fetchone()[0] for path in paths]
+                assert actual == expected, (name, value, expected, actual)
+                db.executemany("INSERT INTO paths VALUES (?,?)", enumerate(paths))
+                calls.clear()
+                actual = [row[0] for row in db.execute(column, (value, empty, error))]
+                assert actual == expected and calls == paths, (name, value, actual, calls)
+                db.execute("DELETE FROM paths")
+                calls.clear()
+                assert list(db.execute(column, (value, empty, error))) == [] and not calls
+            db.execute("INSERT INTO paths VALUES (0,'$[*]')")
+            try:
+                db.execute(column, (None, empty, error)).fetchall()
+            except sqlite3.OperationalError as fault:
+                assert "KORDA-SQLITE-JSON-COLUMN-PATH" in str(fault), fault
+            else:
+                raise AssertionError("An invalid row path bypassed the SQLite temporal evaluation.")
+            db.execute("DELETE FROM paths")
+
+
 def verify(directory, run):
     verify_temporal(directory, run)
+    verify_dynamic_temporal(directory, run)
     cases = [
         (1, '{"n":9.75527957177886534878744040434e23}', '{"n":"NaN"}'),
         (0, '{"n":"NaN"}', '{"n":1.0000000596046447753906250000000000001}'),

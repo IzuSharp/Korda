@@ -34,6 +34,18 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         return proven;
     }
 
+    // A captured or row path can select any scalar leaf. JSON_VALUE sends a
+    // selected container to ON ERROR, independently of its contents.
+    internal bool ProvesEveryScalar(SqlNode node) => SqliteJsonFixedInput.EveryBranch(node, leaf => leaf switch
+    {
+        JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
+            array.Arguments.All(ProvesEveryScalar),
+        JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj =>
+            obj.Members.All(member => member.Key is LiteralNode { Value: TypedLiteral.TextValue } && ProvesEveryScalar(member.Value)),
+        LiteralNode or ParameterNode => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind,
+        _ => false
+    });
+
     internal void WriteValue(bool query, ISqlWriter writer)
     {
         // PostgreSQL's temporal type input accepts a single quoted ISO item with or
