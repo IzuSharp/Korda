@@ -90,6 +90,28 @@ foreach (int limit in new[] { 32766, 41 })
             throw new InvalidDataException("The SQL/JSON operation must preserve " + reason);
         }
         // Inspect both published call paths in the same pre-existing transaction.
+        foreach (var (read, query) in new (Func<OrmSession,Func<JsonText?>,DateOnly?>,bool)[] {
+            (NestedTemporalQueries.FrozenDateValue, false), (OriginalNestedTemporalQueries.FrozenDateValue, false),
+            (NestedTemporalQueries.FrozenDateQuery, true), (OriginalNestedTemporalQueries.FrozenDateQuery, true) })
+        {
+            var errorDay = new DateOnly(1992,1,1);
+            foreach (var (doc, expected) in new (string?,DateOnly?)[] {
+                (null, null), ("{}", null), ("""{"selected":null}""", query ? errorDay : null),
+                ("""{"other":"now","selected":"2024-02-29"}""", new DateOnly(2024,2,29)),
+                ("""{"selected":"2023-02-29"}""", errorDay) })
+            {
+                int captures = 0;
+                if (read(owner, () => { captures++; return doc is null ? null : Sql.Json(doc); }) != expected || captures != 1)
+                    throw new InvalidDataException("The frozen JSON date changed its value or read its document more than once.");
+            }
+            foreach (var (doc, reason) in new[] {
+                ("""{"selected":"01/02/03"}""", "temporal-date-order"), ("""{"selected":"now"}""", "temporal-transaction-start") })
+            {
+                int captures = 0;
+                Check(s => _ = read(s, () => { captures++; return Sql.Json(doc); }), "document.sqlite.json-path." + reason);
+                if (captures != 1) throw new InvalidDataException("A rejected temporal input repeated its capture.");
+            }
+        }
 CONTEXT_CALLS
         beforeOrm.CommandText = "INSERT INTO context_input VALUES (7) RETURNING v";
         if (!Equals(beforeOrm.ExecuteScalar(), 7L)) throw new InvalidDataException("Context detection lost the caller transaction.");
@@ -321,5 +343,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 94 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 188 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 94
+    assert len(primary) == 96 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 192 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 96
