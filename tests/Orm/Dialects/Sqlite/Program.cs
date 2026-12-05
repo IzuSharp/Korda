@@ -23,14 +23,33 @@ Check(offset.Sql.EndsWith("LIMIT -1 OFFSET @p0", StringComparison.Ordinal) &&
 Check(profile.MinimumVersion == new Version(3,45) && profile.MaximumExclusive == new Version(4,0) &&
     profile.Settings["max_parameters"] == "32766" && SqliteProfile.Create(50000) == profile &&
     profile.Placeholders == PlaceholderStyle.Named, "profile interval and maximum");
-Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { MinimumVersion = new(3,44,9) }));
-Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { MaximumExclusive = new(4,0,1) }));
-Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { Settings = profile.Settings.SetItem("double_quoted_string_literals", "on") }));
+void RejectSetting(SqlProfile invalid, string name, string required)
+{
+    var error = Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, invalid));
+    Check(error.Profile == invalid && error.Operation == name &&
+        error.Message == $"Profile setting '{name}' must be '{required}'.", error.Message);
+}
+RejectSetting(profile with { MinimumVersion = new(3,44,9) }, "version", "[3.45,4.0)");
+RejectSetting(profile with { MaximumExclusive = new(4,0,1) }, "version", "[3.45,4.0)");
+RejectSetting(profile with { MinimumVersion = new(3,45,0), MaximumExclusive = new(3,45) }, "version", "[3.45,4.0)");
+RejectSetting(profile with { Placeholders = PlaceholderStyle.Numbered }, "placeholders", "Named");
+RejectSetting(profile with { Family = DatabaseFamily.MySql }, "family", "Sqlite");
+foreach (var key in new[] { "double_quoted_string_literals", "json", "returning", "rules_version" })
+    RejectSetting(profile with { Settings = profile.Settings.Remove(key) }, key, profile.Settings[key]);
+RejectSetting(profile with { Settings = profile.Settings.SetItem("max_parameters", "32767") }, "max_parameters", "1..32766");
+var invalidLimit = Reject("KORM-DIALECT-003", () => SqliteProfile.Create(0));
+Check(invalidLimit.Operation == "max_parameters" && invalidLimit.Message == "Profile setting 'max_parameters' must be 'positive'.", invalidLimit.Message);
+void RejectFeature(string feature, string path, Action render)
+{
+    var error = Reject("KORM-DIALECT-001", render);
+    Check(error.Profile == profile && error.ExpressionPath == path &&
+        error.Message == $"Feature '{feature}' is not supported by profile 'Sqlite'.", error.Message);
+}
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(rows, repeated.Profile));
 try { SqlRenderer.Render(Sql.Select(Sql.CastNull<DateOnly>()), profile); throw new Exception("Missing SQLite CAST target."); }
 catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "sqlite.cast") { }
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(users.Column("clock", SqlTypes.OffsetTime)).From(users), profile));
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+RejectFeature("timetz", "Column.Type", () => SqlRenderer.Render(Sql.Select(users.Column("clock", SqlTypes.OffsetTime)).From(users), profile));
+RejectFeature("timetz", "Parameter.Type", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
 
 var small = SqliteProfile.Create(2);
 Check(SqlRenderer.Render(repeat, small).Parameters.Length == 2, "reduced limit");
@@ -96,8 +115,10 @@ Reject("KORM-TYPE-004", () => SqlRenderer.Render(Sql.Select(Sql.Avg(id)).From(us
 var literal = SqlRenderer.Render(Sql.Select(Sql.Literal(new byte[]{0, 255}, SqlTypes.Binary).As("b"),
     Sql.Literal(true).As("yes"), Sql.Literal(0.12500m).As("decimal")), profile);
 Check(literal.Sql == """SELECT X'00FF' AS "b", 1 AS "yes", '0.125' AS "decimal" """.TrimEnd(), literal.Sql);
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")), profile));
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Jsonb("{}"))), profile));
+var lateral = Sql.Lateral(Sql.Select(Sql.Literal(1).As("v")).AsTable("values"));
+RejectFeature("LATERAL", "Relation.Lateral", () => SqlRenderer.Render(Sql.SelectOne().From(lateral), profile));
+RejectFeature("text literal containing U+0000", "Literal.Value", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")), profile));
+RejectFeature("pg.jsonb", "Parameter.Type", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Jsonb("{}"))), profile));
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value((JsonbText?)null)), profile));
 var json = SqlRenderer.Render(Sql.Select(Sql.JsonArrayAgg(Sql.JsonArray(id,name)).OrderBy(id.Asc(), seq.Asc()).As("rows")).From(users), profile);
 Check(json.Sql.Contains("json_group_array(", StringComparison.OrdinalIgnoreCase) && json.Sql.Contains("ORDER BY", StringComparison.Ordinal), json.Sql);
