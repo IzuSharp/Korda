@@ -3,8 +3,37 @@ using Korda.Orm.Execution;
 
 internal static partial class Program
 {
+    private static void ConstructedCalendarDefaults(Npgsql.NpgsqlConnection connection, OrmSession session)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            CREATE TEMP TABLE json_calendar_rows (id integer, day date, error_day date);
+            INSERT INTO json_calendar_rows VALUES (1,'2024-02-29',NULL),(2,NULL,'1991-01-01'),(3,NULL,NULL)
+            """;
+        command.ExecuteNonQuery();
+        var rows = Table.Define(Sql.Name("json_calendar_rows"));
+        var day = rows.Column("day", SqlTypes.NullableDate);
+        var fallback = rows.Column("error_day", SqlTypes.NullableDate);
+        var key = Sql.Literal("v");
+        var document = Sql.JsonObject(key, day);
+        var order = rows.Column("id", SqlTypes.Int32).Asc();
+        foreach (bool query in new[] { false, true })
+        {
+            var value = (query ? Sql.JsonQuery(document, Sql.Literal("$.v")) : Sql.JsonValue(document, Sql.Literal("$.v")))
+                .Returning(SqlTypes.NullableDate).DefaultOnError(fallback);
+            DateOnly?[] expected = [new(2024, 2, 29), query ? new DateOnly(1991, 1, 1) : null, null];
+            if (!Sql.Select(value).From(rows).OrderBy(order).ToList(session).SequenceEqual(expected))
+                throw new InvalidDataException("The JSON constructor lost its current row or its selected error default.");
+            var missing = (query ? Sql.JsonQuery(document, Sql.Literal("$.absent")) : Sql.JsonValue(document, Sql.Literal("$.absent")))
+                .Returning(SqlTypes.NullableDate).DefaultOnEmpty(fallback);
+            if (!Sql.Select(missing).From(rows).OrderBy(order).ToList(session).SequenceEqual(new DateOnly?[] {null, new(1991, 1, 1), null}))
+                throw new InvalidDataException("The missing member lost its current row's default.");
+        }
+    }
+
     private static void JsonNullRows(Npgsql.NpgsqlConnection connection, OrmSession session)
     {
+        ConstructedCalendarDefaults(connection, session);
         using var setup = connection.CreateCommand();
         setup.CommandText = """
             CREATE TEMP TABLE kordajson_rows(i integer, d json, e integer, r integer,
