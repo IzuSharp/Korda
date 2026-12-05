@@ -105,18 +105,29 @@ public static class SqlTemplates
         ArgumentException.ThrowIfNullOrWhiteSpace(sql);
         ArgumentNullException.ThrowIfNull(profile);
         if (parameters.IsDefault) throw Diagnostics.Conflict();
-        if (!Enum.IsDefined(profile.Family) || profile.MinimumVersion is null || profile.MaximumExclusive is null ||
-            profile.MinimumVersion >= profile.MaximumExclusive ||
-            profile.Placeholders != (profile.Family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named) ||
-            profile.Settings.Any(setting => string.IsNullOrEmpty(setting.Key) || setting.Value is null) ||
-            (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
-             profile.Settings.GetValueOrDefault("command_transport") != "mysqlconnector.text"))
-            throw new KordaOrmException("KORM-DIALECT-001", "Template", "Invalid profile metadata or command transport.") { Profile = profile };
+        if (!Enum.IsDefined(profile.Family)) throw InvalidProfile(profile, "Profile.Family");
+        if (profile.MinimumVersion is null) throw InvalidProfile(profile, "Profile.MinimumVersion");
+        if (profile.MaximumExclusive is null || Components(profile.MinimumVersion).CompareTo(Components(profile.MaximumExclusive)) >= 0)
+            throw InvalidProfile(profile, "Profile.MaximumExclusive");
+        if (profile.Placeholders != (profile.Family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named))
+            throw InvalidProfile(profile, "Profile.Placeholders");
+        if (profile.Settings.Any(setting => string.IsNullOrEmpty(setting.Key) || setting.Value is null))
+            throw InvalidProfile(profile, "Profile.Settings");
+        if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+            profile.Settings.GetValueOrDefault("command_transport") != "mysqlconnector.text")
+            throw InvalidProfile(profile, "Profile.Settings.command_transport");
         if (profile.Settings.TryGetValue("max_parameters", out var limit))
         {
             if (!int.TryParse(limit, NumberStyles.None, CultureInfo.InvariantCulture, out int maximum))
-                throw new KordaOrmException("KORM-DIALECT-001", "Template", "Invalid profile parameter limit.") { Profile = profile };
+                throw InvalidProfile(profile, "Profile.Settings.max_parameters");
             if (parameters.Length > maximum) throw ParameterLimit(profile, parameters.Length, maximum);
         }
+
+        static (int, int, int, int) Components(Version value) =>
+            (value.Major, value.Minor, Math.Max(0, value.Build), Math.Max(0, value.Revision));
     }
+
+    private static KordaOrmException InvalidProfile(SqlProfile profile, string path) =>
+        new("KORM-DIALECT-001", "Template", $"Feature '{path}' is not supported by profile '{profile.Family}'.")
+            { Profile = profile, ExpressionPath = path };
 }

@@ -23,9 +23,13 @@ internal static class SqliteMathWriter
             _ => null
         };
         if (sql is null) return false;
-        if (!writer.Profile.Settings.TryGetValue(Setting, out var setting) || setting != "1" ||
-            writer.Profile.MinimumVersion < new Version(3,45) || writer.Profile.MaximumExclusive > new Version(4,0,0))
-            throw ExpansionSelect.Unsupported(writer.Profile, "sqlite.compile-option.enable-math-functions");
+        const string feature = "sqlite.compile-option.enable-math-functions";
+        if (writer.Profile.Settings.GetValueOrDefault(Setting) != "1")
+            throw ExpansionSelect.Unsupported(writer.Profile, feature, "Profile.Settings." + Setting);
+        if (writer.Profile.MinimumVersion < new Version(3, 45))
+            throw ExpansionSelect.Unsupported(writer.Profile, feature, "Profile.MinimumVersion");
+        if (writer.Profile.MaximumExclusive > new Version(4, 0, 0, 0))
+            throw ExpansionSelect.Unsupported(writer.Profile, feature, "Profile.MaximumExclusive");
         PortableScalarWriter.WithArgs(node, writer, sql, "AS MATERIALIZED");
         return true;
     }

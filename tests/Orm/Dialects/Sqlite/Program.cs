@@ -3,6 +3,21 @@ using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
 var profile = SqliteProfile.Create();
+var squareRoot = Sql.Select(Sql.Sqrt(Sql.Literal(9d)));
+var withMath = profile with { Settings = profile.Settings.SetItem("sqlite.enable_math_functions", "1") };
+var rootSql = SqlRenderer.Render(squareRoot, withMath).Sql;
+foreach (var upper in new[] { new Version(4, 0, 0), new Version(4, 0, 0, 0) })
+    Check(SqlRenderer.Render(squareRoot, withMath with { MaximumExclusive = upper }).Sql == rootSql, "equal SQLite upper bounds");
+foreach (var noMath in new[] { profile, profile with { Settings = profile.Settings.SetItem("sqlite.enable_math_functions", "0") } })
+{
+    var error = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(squareRoot, noMath));
+    Check(error.Profile == noMath && error.Operation == "sqlite.compile-option.enable-math-functions" &&
+        error.ExpressionPath == "Profile.Settings.sqlite.enable_math_functions", error.Message);
+}
+var outsideMath = Reject("KORM-DIALECT-003", () =>
+    SqlRenderer.Render(squareRoot, withMath with { MaximumExclusive = new Version(4, 0, 0, 1) }));
+Check(outsideMath.ExpressionPath == "Profile.MaximumExclusive", outsideMath.Message);
+
 var users = Table.Define(new(["users"])).As("u");
 var id = users.Column("id", SqlTypes.Int64);
 var name = users.Column("name", SqlTypes.Text);

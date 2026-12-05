@@ -94,8 +94,28 @@ foreach (var error in new[] {
     Fails("KORM-DIALECT-002", () => SqlTemplates.FromCompiled<long>(compiledId, sql, limited, occurrences, lists, result, "0.4.0")) })
     Require(error.Profile == limited && error.ExpressionPath == "Parameters[1]" &&
         error.Message == "Parameter count 2 exceeds profile limit 1.");
-Fails("KORM-DIALECT-001", () => SqlTemplates.DeclareMutation("SELECT 1", profile with
-    { Family = DatabaseFamily.MariaDb, Placeholders = PlaceholderStyle.Named }, []));
+foreach (var (invalid, path) in new (SqlProfile, string)[]
+{
+    (profile with { Family = (DatabaseFamily)255 }, "Profile.Family"),
+    (profile with { MinimumVersion = null! }, "Profile.MinimumVersion"),
+    (profile with { MaximumExclusive = null! }, "Profile.MaximumExclusive"),
+    (profile with { MaximumExclusive = new(18, 0, 0) }, "Profile.MaximumExclusive"),
+    (profile with { MinimumVersion = new(18, 0, 0), MaximumExclusive = new(18, 0, 0, 0) }, "Profile.MaximumExclusive"),
+    (profile with { Placeholders = PlaceholderStyle.Named }, "Profile.Placeholders"),
+    (profile with { Settings = profile.Settings.Add("", "missing name") }, "Profile.Settings"),
+    (profile with { Settings = profile.Settings.SetItem("max_parameters", "2x") }, "Profile.Settings.max_parameters"),
+    (profile with { Family = DatabaseFamily.MariaDb, Placeholders = PlaceholderStyle.Named }, "Profile.Settings.command_transport")
+})
+{
+    foreach (var error in new[] {
+        Fails("KORM-DIALECT-001", () => SqlTemplates.Declare<long>(sql, invalid, occurrences, result)),
+        Fails("KORM-DIALECT-001", () => SqlTemplates.FromCompiled<long>(compiledId, sql, invalid, occurrences, lists, result, "0.4.0")) })
+        Require(error.Profile == invalid && error.Operation == "Template" && error.ExpressionPath == path &&
+            error.Message == $"Feature '{path}' is not supported by profile '{invalid.Family}'.");
+}
+var adjacent = profile with { MaximumExclusive = new(18, 0, 0, 1) };
+Require(SqlTemplates.Declare<long>(sql, adjacent, occurrences, result).Profile == adjacent &&
+    SqlTemplates.FromCompiled<long>(compiledId, sql, adjacent, occurrences, lists, result, "0.4.0").Profile == adjacent);
 
 Fails("KORM-BIND-002", () => SqlTemplates.FromCompiled<long>(compiledId, sql, profile, occurrences, lists,
     NestedShape(child with { RowColumns = [.. child.RowColumns, new(1, "extra", type.Descriptor)] }), "0.4.0"));
