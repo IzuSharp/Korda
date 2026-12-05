@@ -125,6 +125,16 @@ def check(directory, profiles):
         if family == "Sqlite" and any(observations["replay", name, case] != observations["native", name, case]
                                     for _, name, case in keys):
             raise ValueError("Changing the SQLite profile changed a typed result.")
+        if family in ("MySql", "MariaDb"):
+            for receiver in ("Value", "Query"):
+                for nullable in ("Required", "Optional"):
+                    for spelling in ("Literal", "Captured"):
+                        name = receiver + "Varchar3" + nullable + spelling
+                        # VALUE removes the string delimiters, QUERY counts both
+                        # when assigning the serialized value to VARCHAR(3).
+                        wanted = "value/abc" if receiver == "Value" else "KORM-MAP-003/Read" if nullable == "Required" else "null"
+                        if name not in active or observations["native", name, "typed"] != wanted:
+                            raise ValueError(f"{family} {name} needs a template and the correct width outcome.")
         if family == "PostgreSql":
             # A matching ordinary diagnostic can mask a missing converter in both routes.
             # Check the installed provider read the selected wire values for every spelling.
