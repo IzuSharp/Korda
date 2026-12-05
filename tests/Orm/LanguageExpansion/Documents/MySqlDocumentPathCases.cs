@@ -474,7 +474,7 @@ internal static class MySqlDocumentPathCases
             Emit("sequence-error", arrayQuery.WithoutWrapper().ErrorOnError());
             Reject(Sql.JsonQuery(input, Sql.Literal("$[*].unknown()", SqlTypes.Text)).WithConditionalWrapper(), "document.json-table-path.path-cardinality");
             Emit("numeric-query-int32", query.Returning(SqlTypes.NullableInt32));
-            Reject(Sql.JsonQuery(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+            Reject(Sql.JsonQuery(input, source.Column("unproved_selector", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                 "document.json-table-path.path-parameter");
             Reject(Sql.JsonQuery(input, Sql.Literal("$.n.unknown()")).Returning(SqlTypes.NullableInt32),
                 "document.json-table-path.path-cardinality");

@@ -39,7 +39,7 @@ internal static class JsonNumberDigits
     }
 
     // Retain the digits needed by the target, the decimal point's position and its signed exponent.
-    internal static void Write(string prefix, int count, ISqlWriter writer, string? condition = null)
+    internal static void Write(string prefix, int count, ISqlWriter writer, string? condition = null, bool trackTrailingDigits = false)
     {
         string retained = count.ToString(CultureInfo.InvariantCulture);
         string mantissa = $"REGEXP_SUBSTR({prefix}j.t,'[0-9.]+')";
@@ -52,12 +52,17 @@ internal static class JsonNumberDigits
         string matches = writer.Profile.Family == DatabaseFamily.MySql
             ? $"REGEXP_LIKE({prefix}j.t,'{NumberPattern}','c')"
             : $"BINARY {prefix}j.t REGEXP BINARY '{NumberPattern}'";
-        writer.Write($"JSON_TYPE({prefix}j.v) IN ('INTEGER','DOUBLE','STRING') AND {matches} THEN JSON_ARRAY(" +
+        string kinds = trackTrailingDigits ? "'INTEGER','UNSIGNED INTEGER','DECIMAL','DOUBLE','STRING'" : "'INTEGER','DOUBLE','STRING'";
+        writer.Write($"JSON_TYPE({prefix}j.v) IN ({kinds}) AND {matches} THEN JSON_ARRAY(" +
             "LEFT(TRIM(LEADING '0' FROM " + digits + ")," + retained + "),CHAR_LENGTH(COALESCE(REGEXP_SUBSTR(" + mantissa + ",'^[0-9]+'),''))" +
             "-CHAR_LENGTH(COALESCE(REGEXP_SUBSTR(" + digits + ",'^0+'),''))-1," +
             "IF(" + exponent + " LIKE 'e-%' OR " + exponent + " LIKE 'E-%',-1,1)" +
             "*CAST(COALESCE(NULLIF(LEFT(" + exponentDigits + ",11),''),'0') AS SIGNED)," +
-            $"{prefix}j.t REGEXP '^[[:space:]]*-') ELSE '[]' END, '$' COLUMNS(sig VARCHAR(" + retained + ") PATH '$[0]'," +
-            $" dot_pos BIGINT PATH '$[1]', exp10 BIGINT PATH '$[2]', neg INT PATH '$[3]')) AS {prefix}s");
+            $"{prefix}j.t REGEXP '^[[:space:]]*-'");
+        if (trackTrailingDigits)
+            writer.Write(",CHAR_LENGTH(TRIM(TRAILING '0' FROM TRIM(LEADING '0' FROM " + digits + ")))>" + retained);
+        writer.Write(") ELSE '[]' END, '$' COLUMNS(sig VARCHAR(" + retained + ") PATH '$[0]'," +
+            $" dot_pos BIGINT PATH '$[1]', exp10 BIGINT PATH '$[2]', neg INT PATH '$[3]'" +
+            (trackTrailingDigits ? ",more INT PATH '$[4]'" : "") + $")) AS {prefix}s");
     }
 }

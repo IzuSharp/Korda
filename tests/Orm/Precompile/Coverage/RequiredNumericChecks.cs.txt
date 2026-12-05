@@ -25,7 +25,7 @@ internal static class RequiredChecks
             {
                 samples.Add(("quoted-integer", Number("\"7\""), bad));
                 samples.Add(("serialized-scale", Number(good + (good.Contains('.') ? "0" : ".0")),
-                    name == "QueryDecimal" ? expected : bad));
+                    name is "QueryDecimal" or "QueryFloat32" or "QueryFloat64" ? expected : bad));
             }
             foreach (var method in methods)
             {
@@ -74,6 +74,68 @@ internal static class RequiredChecks
                         return value;
                     }
                 }
+            }
+        }
+    }
+
+    private static void Changing<T>(OrmSession session, DatabaseFamily family, string name, string token,
+        T found, T one, T empty, T error,
+        params Func<OrmSession, Func<JsonText?>, Func<string>, Func<T>, Func<T>, T>[] methods)
+        where T : struct, IEquatable<T>
+    {
+        var document = JsonText.Parse("{\"n\":" + token + ",\"a.b\":[" + token + "],\"pair\":[1,2]}");
+        foreach (var method in methods)
+        {
+            string selector = "", effects = "";
+            JsonText? current = document;
+            string? throwing = null;
+            Func<string> sameSelector = () => Capture("P", selector);
+            T Call() => method(session, () => Capture("D", current), sameSelector,
+                () => Capture("E", empty), () => Capture("R", error));
+
+            foreach (var (label, path, expected) in new (string, string, T?)[]
+            {
+                ("member", "$.n", found), ("quoted-index", "$.\"a.b\"[last]", found),
+                ("missing", "$.absent", empty), ("multiple", "$.pair[*]", error),
+                ("size", "$.n.size()", one), ("type", "$.n.type()", error),
+                ("sql-null", "$.n", null), ("invalid-path", "$.n.unknown()", null)
+            })
+            {
+                selector = path;
+                current = label is "sql-null" or "invalid-path" ? null : document;
+                effects = "";
+                try
+                {
+                    T result = Call();
+                    if (expected is not { } value || !result.Equals(value))
+                        throw new InvalidDataException($"{name}/{label} returned {result}.");
+                }
+                catch (KordaOrmException ex) when (label == "sql-null" && ex.Code == "KORM-MAP-003" && ex.Operation == "Read") { }
+                catch (KordaOrmException ex) when (label == "invalid-path" && ex.Code == "KORM-DIALECT-001" &&
+                    ex.Operation == "document.json-table-path.path-parameter") { }
+                if (effects != "DPER") throw new InvalidDataException($"{name}/{label} evaluated {effects}.");
+                Console.WriteLine($"checked-changing-number\t{family}\t{name}\t{label}\t{effects}");
+            }
+            foreach (var (marker, trace) in new[] { ("D", "D"), ("P", "DP"), ("E", "DPE"), ("R", "DPER") })
+            {
+                selector = "$.n";
+                current = document;
+                effects = "";
+                throwing = marker;
+                try { _ = Call(); }
+                catch (ApplicationException ex) when (ex.Message == marker && effects == trace)
+                {
+                    Console.WriteLine($"checked-changing-throw\t{family}\t{name}\t{marker}\t{trace}");
+                    continue;
+                }
+                throw new InvalidDataException($"{name}/{marker} returned after {effects}.");
+            }
+
+            TValue Capture<TValue>(string marker, TValue value)
+            {
+                effects += marker;
+                if (throwing == marker) throw new ApplicationException(marker);
+                return value;
             }
         }
     }

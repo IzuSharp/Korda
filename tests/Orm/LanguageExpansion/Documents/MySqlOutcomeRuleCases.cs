@@ -31,16 +31,24 @@ internal static class MySqlOutcomeRuleCases
                 error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
             throw new Exception($"An invalid required-result rule executed on {profile.Family}.");
         }
-        var queryNumberRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-query.fixed-path.exact-number");
-        foreach (var invalid in new[] { queryNumberRule with { Phase = ExpansionPhase.AfterDialect },
-                 queryNumberRule with { LoweringRuleId = "document.mysql-family.required-number" } })
+        CheckQueryNumberRule(SqlTypes.Int32, "json-query.fixed-path.exact-number");
+        CheckQueryNumberRule(SqlTypes.Float64, "json-query.fixed-path.binary-float");
+        CheckQueryNumberRule(SqlTypes.Int32, "json-query.checked-path.exact-number", true);
+        CheckQueryNumberRule(SqlTypes.Float64, "json-query.checked-path.binary-float", true);
+        void CheckQueryNumberRule<T>(SqlType<T> type, string availability, bool bound = false)
         {
-            var changed = profile with { Rules = new WrongRule(invalid) };
-            try { _ = new TestWriter(changed, _ => throw new Exception("Invalid numeric query rule read the document."))
-                    .Render(Sql.JsonQuery(document, path).Returning(SqlTypes.Int32).Node); }
-            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule")
-            { continue; }
-            throw new Exception("Invalid numeric query rule produced SQL.");
+            var rule = ExpansionCatalog.Describe(profile).Require("document.returning", availability);
+            foreach (var wrong in new[] { rule with { Phase = ExpansionPhase.AfterDialect },
+                rule with { LoweringRuleId = "document.mysql-family.unproved" } })
+            {
+                var changed = profile with { Rules = new WrongRule(wrong) };
+                var selector = bound ? Sql.Value(Sql.Param("input_selector", SqlTypes.Text)) : path;
+                try { _ = new TestWriter(changed, _ => throw new Exception("Rejected numeric query visited an argument."))
+                        .Render(Sql.JsonQuery(document, selector).Returning(type).Node); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule")
+                { continue; }
+                throw new Exception("Invalid numeric query rule produced SQL.");
+            }
         }
         var numberRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.required-number");
         CheckRequiredValue(numberRule, SqlTypes.Int8, SqlTypes.NullableInt8, (sbyte)-1);
