@@ -160,6 +160,8 @@ internal static class SqliteJsonPathCases
             .OrderBy(words.Column("word", SqlTypes.Text).Asc()).LimitLiteral(1))), "default");
         Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(words.Column("result", SqlTypes.NullableText)).From(words)
             .Where(words.Column("word", SqlTypes.Text).Eq(Sql.Literal("a"))))), "default");
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(words.Column("result", SqlTypes.NullableText)).From(words)
+            .Where(words.Column("word", SqlTypes.Text).Eq(parent.Column("lookup", SqlTypes.Text))))), "default");
         Reject(parentValue.DefaultOnError(Sql.ScalarReference(Sql.Select(Tick("tick_child", keyedWord)).From(keyed)
             .Where(keyedId.Eq(Sql.Literal(1))))), "default");
         Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
