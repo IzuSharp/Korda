@@ -73,9 +73,9 @@ foreach (int limit in new[] { 32766, 41 }) {
     stable = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "StableSqliteDefaultQueries.cs"]
     assert len(stable) == 9 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
     required = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteRequiredJsonQueries.cs"]
-    assert len(required) == 36 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
+    assert len(required) == 38 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
     floating = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteFloatingReturnQueries.cs"]
-    assert len(floating) == 30 and all(site["classification"] == "Compiled" and site["templates"] for site in floating), floating
+    assert len(floating) == 32 and all(site["classification"] == "Compiled" and site["templates"] for site in floating), floating
     prepare_json(app)
     shutil.copyfile(Path(__file__).with_name("SqliteChangingJsonPath.cs.txt"), app / "SqliteChangingJsonPath.cs")
     custom = Path(__file__).with_name("CorrelatedColumnCopy.cs.txt").read_text()

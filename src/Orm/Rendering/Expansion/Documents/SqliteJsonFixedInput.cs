@@ -22,6 +22,11 @@ internal static class SqliteJsonFixedInput
         _ => accepts(document)
     };
 
+    internal static bool StoredNumericChoice(SqlNode source) => IsChoice(source) && EveryBranch(source, branch =>
+        (branch is ParameterNode { ConversionId: null } or ColumnNode or NamedFunctionNode { Category: FunctionCategory.Scalar }
+            or LiteralNode { Value: TypedLiteral.NullValue }) && SqlSemanticBuilder.RelationalFieldType(branch) is { } type &&
+        (type == Sql.JsonType.Descriptor || type == Sql.NullableJsonType.Descriptor));
+
     // A root, member or index can select any scalar leaf of a nested document.
     // QUERY casts that admit one serialized item can require singleton arrays.
     internal static bool EveryScalarLeaf(SqlNode document, Func<SqlNode, bool> accepts, bool singletonArraysOnly = false)
