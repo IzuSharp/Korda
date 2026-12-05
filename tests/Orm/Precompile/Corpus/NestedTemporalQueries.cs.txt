@@ -25,11 +25,11 @@ internal static class NestedTemporalQueries
             .Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(s);
 
     internal static TimeOnly? CalendarClockQuery(OrmSession s, Func<string> path) => Sql.Select(
-        Sql.JsonQuery(Sql.Literal(Sql.Json("""[["2024-02-29 4:05 PM"]]""")), Sql.Value(path()))
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""[["  2024-02-29 4:05 PM "]]""")), Sql.Value(path()))
             .Returning(SqlTypes.NullableTime.Precision(3)).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(s);
 
     internal static DateTimeOffset? CalendarUtcQuery(OrmSession s, Func<string> path) => Sql.Select(
-        Sql.JsonQuery(Sql.Literal(Sql.Json("""[["2024-02-29T040506.123+05:45"]]""")), Sql.Value(path()))
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""[[" 2024-02-29T040506.123+05:45  "]]""")), Sql.Value(path()))
             .Returning(SqlTypes.NullableTimestampTz.Precision(6)).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(s);
 
     internal static TimeOnly? LocalClockValue(OrmSession session, Func<string> path) =>

@@ -26,7 +26,7 @@ internal static class SqliteJsonTemporalLiteral
             foreach (var element in root.EnumerateArray())
             {
                 if (element.ValueKind != JsonValueKind.String) return false;
-                var text = element.GetString().AsSpan();
+                var text = element.GetString().AsSpan().Trim(' ');
                 if (!ShortDates(text, out _, out _, out _) && !(text.Length >= 10 &&
                     DateOnly.TryParseExact(text[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
                     return false;
@@ -75,7 +75,7 @@ internal static class SqliteJsonTemporalLiteral
         // QUERY coerces the serialized singleton through the temporal type. VALUE rejects a container.
         while (query && item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
         if (item.ValueKind != JsonValueKind.String) return null;
-        var text = item.GetString().AsSpan();
+        var text = item.GetString().AsSpan().Trim(' ');
         if (InvalidCompactClockWithOffset(text)) return "invalid-temporal-literal";
         bool relativeDay = text.Equals("today", StringComparison.OrdinalIgnoreCase) ||
             text.Equals("tomorrow", StringComparison.OrdinalIgnoreCase) || text.Equals("yesterday", StringComparison.OrdinalIgnoreCase);
@@ -136,6 +136,7 @@ internal static class SqliteJsonTemporalLiteral
 
     internal static bool InvalidCompactClockWithOffset(ReadOnlySpan<char> input)
     {
+        input = input.Trim(' ');
         // PostgreSQL reads HHMMSS-HH as one field. After a complete date the
         // remaining offset minutes cannot start a second time or date field.
         if (input.Length is < 22 or > 26 || input[10] is not (' ' or 'T') || input[17] != '-' ||
@@ -150,7 +151,9 @@ internal static class SqliteJsonTemporalLiteral
     internal static string? Canonical(JsonElement item, string kind, int precision = 6)
     {
         if (item.ValueKind != JsonValueKind.String) return null;
-        string text = item.GetString()!;
+        // Ordinary ASCII space survives JSON serialization and PostgreSQL's
+        // temporal scanner skips it. Escaped control whitespace remains significant for QUERY.
+        string text = item.GetString()!.Trim(' ');
         var input = text.AsSpan();
         // An absolute calendar result requires agreement across MDY, DMY and
         // YMD. A local TIME discards the date, so it only needs every possible

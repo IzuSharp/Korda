@@ -86,8 +86,8 @@ internal static class SqliteJsonLiteralResultCases
         var ambiguous = Sql.Literal(Sql.Json("\"2024-02-29T0405-07:45\""));
         Refuse(Sql.JsonQuery(ambiguous, bound).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Refuse(Sql.JsonValue(ambiguous, bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
-        var times = Sql.Literal(Sql.Json("""["12:34","12:34:56.123","00:00:00-14:00","23:59:59.999500+14:00","12:34:56.000001-07:00","12:34:56Z",null,"0405","040506.000001","04:05 PM","4:05 am","12:00 AM","12:00 PM","1:23:45.1234 PM","235959.999500","2024-02-29 23:30:45.125-08:00","0001-01-01 00:00:00+14:00","2024-02-29 4:05 PM","2024-02-29 23:59:59.999500"]"""));
-        var stamps = Sql.Literal(Sql.Json("""["1999-12-31 23:59:59.999500","2000-01-01T00:00:00.000500+14:00","0001-01-01T00:00:00+14:00","2024-02-29","2024-02-29T12:34","2024-02-29T23:59:59.999500Z",null,"2024-01-02T040506.123","2024-01-02 04:05 PM","2024-01-02T12:00 AM","2024-01-02 1:23:45.1234 PM"]"""));
+        var times = Sql.Literal(Sql.Json("""["12:34","12:34:56.123","00:00:00-14:00","23:59:59.999500+14:00","12:34:56.000001-07:00","12:34:56Z",null,"0405","040506.000001","04:05 PM","4:05 am","12:00 AM","12:00 PM","1:23:45.1234 PM","235959.999500","2024-02-29 23:30:45.125-08:00","0001-01-01 00:00:00+14:00","2024-02-29 4:05 PM","2024-02-29 23:59:59.999500","   04:05 PM  "]"""));
+        var stamps = Sql.Literal(Sql.Json("""["1999-12-31 23:59:59.999500","2000-01-01T00:00:00.000500+14:00","0001-01-01T00:00:00+14:00","2024-02-29","2024-02-29T12:34","2024-02-29T23:59:59.999500Z",null,"2024-01-02T040506.123","2024-01-02 04:05 PM","2024-01-02T12:00 AM","2024-01-02 1:23:45.1234 PM"," 2000-02-29 040506.123500-04:30  "]"""));
         var oneTime = Sql.Literal(Sql.Json("""[["23:59:59.999500+14:00"]]"""));
         var oneStamp = Sql.Literal(Sql.Json("""[["1999-12-31T23:59:59.999500-07:00"]]"""));
         foreach (var (kind, path) in new[] { ("bound", bound), ("row", col), ("fixed", Sql.Literal("$[0]")) })
@@ -185,6 +185,10 @@ internal static class SqliteJsonLiteralResultCases
         var selectedDate = Sql.Literal("$.date");
         var selectedZone = Sql.Literal("$.z");
         var selectedStart = Sql.Literal("$.start");
+        var paddedNow = Sql.Literal(Sql.Json("""{"start":"  NoW  "}"""));
+        Refuse(Sql.JsonQuery(paddedNow, selectedStart).Returning(SqlTypes.NullableTime), "temporal-transaction-start");
+        var paddedOrder = Sql.Literal(Sql.Json("""{"date":"  01/02/03 "}"""));
+        Refuse(Sql.JsonValue(paddedOrder, selectedDate).Returning(SqlTypes.NullableDate), "temporal-date-order");
         var shortDates = Enumerable.Range(1, 12).Select(i => i.ToString("00", System.Globalization.CultureInfo.InvariantCulture))
             .Select(field => field + "/" + field + "/" + field).ToArray();
         var shortDateInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + "\"")) + "]"));

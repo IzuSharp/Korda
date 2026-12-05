@@ -43,6 +43,9 @@ internal static class MySqlJsonQueryTemporalCases
             new DateTime(2004,5,6));
         Boundary("meridiem-clock", "11:45 PM", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
         Boundary("meridiem-stamp", "2020-02-03 11:45 PM", SqlTypes.NullableTimestamp, new DateTime(2004,5,6));
+        Boundary("padded-clock", "  4:05 PM ", SqlTypes.NullableTime.Precision(3), new TimeOnly(4,5,6));
+        Boundary("padded-compact-offset", "  2000-02-29 040506.123500-04:30 ", SqlTypes.NullableTimestamp.Precision(3),
+            new DateTime(2004,5,6));
         Boundary("clock-end-of-day", "24:00:00", SqlTypes.NullableTime, new TimeOnly(4,5,6));
         Boundary("compact-offset-fraction", "2000-02-29 040506.123500-04:30", SqlTypes.NullableTimestamp.Precision(3),
             new DateTime(2004,5,6));
