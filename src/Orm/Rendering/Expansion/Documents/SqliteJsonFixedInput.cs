@@ -22,6 +22,25 @@ internal static class SqliteJsonFixedInput
         _ => accepts(document)
     };
 
+    // A root, member or index can select any scalar leaf of a nested document.
+    // QUERY casts that admit one serialized item can require singleton arrays.
+    internal static bool EveryScalarLeaf(SqlNode document, Func<SqlNode, bool> accepts, bool singletonArraysOnly = false)
+    {
+        return EveryBranch(document, Inspect);
+
+        bool Inspect(SqlNode leaf) => leaf switch
+        {
+            JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
+                (!singletonArraysOnly || array.Arguments.Length <= 1) &&
+                array.Arguments.All(value => EveryScalarLeaf(value, accepts, singletonArraysOnly)),
+            JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj when !singletonArraysOnly =>
+                obj.Members.All(member => member.Key is LiteralNode { Value: TypedLiteral.TextValue } &&
+                    EveryScalarLeaf(member.Value, accepts)),
+            LiteralNode or ParameterNode => accepts(leaf),
+            _ => false
+        };
+    }
+
     internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool allowScalarFilters = false, bool allowRowColumns = false, bool allowScalarChoices = false)
     {
         if (!KnownDocument(document, allowRowColumns, allowScalarChoices) || steps.Count == 0) return null;

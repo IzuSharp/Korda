@@ -37,21 +37,8 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     // A member/index path may select a container and invoke ON ERROR for JSON_VALUE.
     // For JSON_QUERY, PostgreSQL's temporal input accepts the punctuation
     // around a single scalar. Only a chain of singleton arrays proves that form.
-    internal bool ProvesDocument(SqlNode node, bool query)
-    {
-        return SqliteJsonFixedInput.EveryBranch(node, Accepts);
-
-        bool Accepts(SqlNode leaf) => leaf switch
-        {
-            JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
-                (!query || array.Arguments.Length <= 1) && array.Arguments.All(value => ProvesDocument(value, query)),
-            JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj when !query =>
-                obj.Members.All(member => member.Key is LiteralNode { Value: TypedLiteral.TextValue } &&
-                    ProvesDocument(member.Value, query)),
-            LiteralNode or ParameterNode => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind,
-            _ => false
-        };
-    }
+    internal bool ProvesDocument(SqlNode node, bool query) => SqliteJsonFixedInput.EveryScalarLeaf(node,
+        leaf => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind, singletonArraysOnly: query);
 
     internal void WriteValue(bool query, bool maySelectArray, ISqlWriter writer)
     {
