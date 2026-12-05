@@ -21,11 +21,49 @@ internal static class SqliteJsonTemporalLiteral
         return literal with { Value = new TypedLiteral.TextValue(Encoding.UTF8.GetString(output.WrittenSpan)) };
     }
 
+    internal static string? ConversionRestriction(SqlNode source, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps,
+        bool query, string kind)
+    {
+        if (source is not LiteralNode { Value: TypedLiteral.TextValue literal } json ||
+            json.Type != Sql.JsonType.Descriptor && json.Type != Sql.NullableJsonType.Descriptor) return null;
+        using var document = JsonDocument.Parse(literal.Value);
+        if (!SqliteJsonLiteralInput.TrySelectPortable(document.RootElement, steps, out var item)) return null;
+        // QUERY coerces the serialized singleton through the temporal type. VALUE rejects a container.
+        while (query && item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
+        if (item.ValueKind != JsonValueKind.String) return null;
+        var text = item.GetString().AsSpan();
+        bool relativeDay = text.Equals("today", StringComparison.OrdinalIgnoreCase) ||
+            text.Equals("tomorrow", StringComparison.OrdinalIgnoreCase) || text.Equals("yesterday", StringComparison.OrdinalIgnoreCase);
+        if (text.Equals("now", StringComparison.OrdinalIgnoreCase) || relativeDay && kind != "time")
+            return "temporal-transaction-start";
+        // These date input keywords have no TIME value. Their conversion is an ordinary SQL/JSON error.
+        if (kind == "time" && (relativeDay || text.Equals("epoch", StringComparison.OrdinalIgnoreCase)))
+            return "invalid-temporal-literal";
+        if (text.Length == 10 && text[4] == '-' && text[7] == '-' && Digits(text[..4], out int year) && year > 0 &&
+            Digits(text.Slice(5, 2), out _) && Digits(text[8..], out _) &&
+            (kind == "time" || !DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
+            return "invalid-temporal-literal";
+
+        if (kind != "time" && text.Length >= 8 && text[2] == '/' && text[5] == '/' &&
+            Digits(text[..2], out int first) && Digits(text.Slice(3, 2), out int second) &&
+            first is >= 1 and <= 12 && second is >= 1 and <= 12 && first != second &&
+            Digits(text.Slice(6, 2), out _) && (text.Length == 8 || text[8] == ' ' && LocalClock(text[9..], false).HasValue))
+            return "temporal-date-order";
+
+        // A valid local ISO date or date/time needs the session zone only when interpreted as an instant.
+        if (kind == "timestamptz" && StripOffset(ref text, out var offset) && offset is null &&
+            Canonical(item, "timestamp") is not null) return "temporal-session-zone";
+        return null;
+    }
+
     private static string? Canonical(JsonElement item, string kind)
     {
         if (item.ValueKind != JsonValueKind.String) return null;
         string text = item.GetString()!;
         var input = text.AsSpan();
+        if (input.Equals("epoch", StringComparison.OrdinalIgnoreCase))
+            return kind switch { "date" => "1970-01-01", "timestamp" => "1970-01-01T00:00:00.000000",
+                "timestamptz" => "1970-01-01T00:00:00.000000Z", _ => null };
         if (!StripOffset(ref input, out TimeSpan? offset)) return null;
 
         bool hasDate = input.Length >= 10 && input[4] == '-' && input[7] == '-';
