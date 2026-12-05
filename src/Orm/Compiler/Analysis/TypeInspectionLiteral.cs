@@ -111,10 +111,10 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
         if (declarationType is IPropertyReferenceOperation { Instance: { } owner, Property.GetMethod: { } typeGetter } &&
             typeGetter.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.PostgresTypeDeclaration`1.get_Type" &&
             typeGetter.ContainingAssembly.Identity.GetDisplayName() == typeof(PostgresTypeDeclaration<>).Assembly.FullName &&
-            input.SemanticModel is { } model && PostgresDeclarationRecipe.FromReceiver(owner, model.Compilation) is { } declaration &&
-            PostgresDeclarationRecipe.NullableResult(declaration.Member) is { } optional)
+            input.SemanticModel is { } model && PostgresDeclarationRecipe.FromReceiver(owner, model.Compilation) is { } resultDeclaration &&
+            PostgresDeclarationRecipe.NullableResult(resultDeclaration.Member) is { } optional)
         {
-            if (!nullableDeclaration) return declaration.ValueType.Descriptor;
+            if (!nullableDeclaration) return resultDeclaration.ValueType.Descriptor;
             if (matcher.Match(lift!.TargetMethod).Binding is not { } lifting) return null;
             bindings.Add(lifting);
             return optional;
