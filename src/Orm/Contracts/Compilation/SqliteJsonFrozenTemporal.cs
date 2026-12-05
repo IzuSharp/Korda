@@ -37,9 +37,11 @@ internal static class SqliteJsonFrozenTemporal
         using var document = JsonDocument.Parse(bytes);
         var root = document.RootElement;
         JsonElement item;
-        if (constraint.ResolvedPath is { } path)
+        var path = constraint.ResolvedPath ?? constraint.LiteralPath;
+        if (path is not null || root.ValueKind == JsonValueKind.Array)
         {
-            var selected = SqliteMemberIndexPath.Select(path, root);
+            var selected = path is not null ? SqliteMemberIndexPath.Select(path, root) :
+                SqliteMemberIndexPath.SelectLaxMember(root, constraint.Name!);
             if (selected.Count == 0) return;
             if (selected.Count > 1)
             {
@@ -50,7 +52,6 @@ internal static class SqliteJsonFrozenTemporal
         }
         else
         {
-            if (root.ValueKind == JsonValueKind.Array) throw Unproven();
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty(constraint.Name!, out item)) return;
         }
         if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False) return;

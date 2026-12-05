@@ -21,16 +21,20 @@ public enum ParameterValueConstraint
     SqliteJsonMemberIndexPath = 4,
     /// <summary>A MySQL-family bound JSON path with ASCII members and nonnegative array indices.</summary>
     MySqlJsonMemberIndexPath = 5,
-    /// <summary>A SQLite SQL/JSON temporal conversion selects a fixed member of this frozen document.</summary>
+    /// <summary>A SQLite SQL/JSON temporal conversion selects an item from this frozen document.</summary>
     SqliteJsonTemporalMember = 6
 }
 
-/// <summary>The operation and result descriptor for a fixed member selected from a frozen JSON parameter.</summary>
+/// <summary>The selector, receiver and result descriptor for an item selected from a frozen JSON parameter.</summary>
 public sealed record JsonTemporalMemberConstraint(string? Name, SqlTypeDescriptor ResultType, bool IsQuery)
 {
     /// <summary>The immutable path capture when this occurrence uses a parameterized selector.</summary>
     public SlotId? PathSlot { get; init; }
+    /// <summary>A fixed root, member or index path when no single lax member name identifies the selector.</summary>
+    public string? LiteralPath { get; init; }
     internal string? ResolvedPath { get; init; }
+
+    internal bool HasSingleSelector => (Name is null ? 0 : 1) + (PathSlot.HasValue ? 1 : 0) + (LiteralPath is null ? 0 : 1) == 1;
 }
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>

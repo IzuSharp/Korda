@@ -114,6 +114,15 @@ foreach (int limit in new[] { 32766, 41 })
             Check(s => _ = read(s, () => dates, () => "$.b"), "document.sqlite.json-path.temporal-session-zone");
             Check(s => _ = read(s, () => null, () => "$[01]"), "document.sqlite.json-path.path");
         }
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,DateOnly?>[] {
+            NestedTemporalQueries.FrozenStrictIndex, OriginalNestedTemporalQueries.FrozenStrictIndex })
+        {
+            int visits = 0;
+            JsonText? Document(string text) { visits++; return Sql.Json(text); }
+            if (read(owner, () => Document("""{"dates":[{"v":"now"},{"v":"2024-02-29"}]}""")) != new DateOnly(2024,2,29) ||
+                read(owner, () => Document("""[{"dates":[{"v":"now"},{"v":"now"}]}]""")) != new DateOnly(1992,1,1) ||
+                visits != 2) throw new InvalidDataException("Strict JSON selection inspected a skipped member or repeated a capture.");
+        }
         void Frozen<T>(Func<OrmSession,Func<JsonText?>,T?>[] calls, string text, T expected) where T : struct
         {
             foreach (var read in calls)
@@ -395,5 +404,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 104 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 208 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 104
+    assert len(primary) == 105 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 210 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 105

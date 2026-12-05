@@ -64,6 +64,24 @@ internal static partial class Program
                 throw new InvalidOperationException("Expected SQLite temporal admission at Bind: " + reason);
             }
         }
+        foreach (var (pathText, text, expected) in new (string, string, DateOnly?)[]
+        {
+            ("$.\"a.b\"", """[{},{"a.b":"2024-02-29"}]""", leap),
+            ("strict $.\"a.b\"", """[{"a.b":"now"}]""", error),
+            ("$.\"a.b\"[1].v", """{"a.b":[{"v":"now"},{"v":"2024-02-29"}]}""", leap),
+            ("strict $.absent", """{"x":"now"}""", error),
+            ("$", "\"2024-02-29\"", leap)
+        })
+        {
+            var fixedPath = Sql.Literal(pathText);
+            var value = Sql.JsonValue(document, fixedPath).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var query = Sql.JsonQuery(document, fixedPath).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var fixedInputs = ParameterValues.Empty.With(input, (JsonText?)JsonText.Parse(text));
+            foreach (var result in new[] { value, query })
+                Check(SqlRenderer.Render(Sql.Select(result), profile).Bind(fixedInputs).Single(session) == expected);
+        }
         var selector = Sql.Param("path", SqlTypes.Text);
         var selectedDate = Sql.JsonValue(document, Sql.Value(selector)).Returning(SqlTypes.NullableDate)
             .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));

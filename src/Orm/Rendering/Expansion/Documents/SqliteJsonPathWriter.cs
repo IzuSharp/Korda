@@ -56,8 +56,10 @@ internal static class SqliteJsonPathWriter
         if (temporal is not null && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
             writer is RenderContext ctx && ctx.IsSingleProjection(node))
         {
-            if (!dynamicPath && steps is [{ Kind: '.', Path: var memberPath }])
+            if (!dynamicPath && !strict && steps is [{ Kind: '.', Path: var memberPath }])
                 boundTemporalMember = new(SqliteJsonFixedInput.MemberName(memberPath), node.ResultType, query);
+            else if (pathNode?.Value is TypedLiteral.TextValue fixedPath && SqliteMemberIndexPath.Accepts(fixedPath.Value))
+                boundTemporalMember = new(null, node.ResultType, query) { LiteralPath = fixedPath.Value };
             else if (boundPath is { ConversionId: null, Constraint: ParameterValueConstraint.None })
                 boundTemporalMember = new(null, node.ResultType, query) { PathSlot = boundPath.Slot };
         }
@@ -153,7 +155,7 @@ internal static class SqliteJsonPathWriter
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
             if (literalFloat) RequireResult((literalNumberText ? "literal-scalar-number." : "literal-number.") + (single ? "float32" : "float64"),
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
-            if (boundTemporalMember is not null) RequireResult((boundTemporalMember.PathSlot.HasValue ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
+            if (boundTemporalMember is not null) RequireResult((boundTemporalMember.Name is null ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
             if (invalidTemporal) RequireResult("invalid-temporal-literal", "document.sqlite.json1-typed-temporal");
             if (nontemporalItem) RequireResult("nontemporal-item", "document.sqlite.json1-typed-temporal");
             if (normalizedTemporal is not null)

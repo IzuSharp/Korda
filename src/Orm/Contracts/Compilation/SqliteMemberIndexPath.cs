@@ -61,7 +61,7 @@ internal static class SqliteMemberIndexPath
         return true;
     }
 
-    // The path was validated by ResolveTemporalPath. Keep precisely the same
+    // The path was validated by the occurrence layout or by ResolveTemporalPath. Keep the same
     // member/index grammar and last-key semantics as the physical JSON1 walk.
     internal static List<JsonElement> Select(string path, JsonElement root)
     {
@@ -90,13 +90,7 @@ internal static class SqliteMemberIndexPath
                 }
                 foreach (var item in items)
                 {
-                    if (!strict && item.ValueKind == JsonValueKind.Array)
-                        foreach (var element in item.EnumerateArray()) AddMember(element);
-                    else AddMember(item);
-                }
-                void AddMember(JsonElement item)
-                {
-                    if (item.ValueKind == JsonValueKind.Object && item.TryGetProperty(member, out var value)) next.Add(value);
+                    AddMember(item, member, strict, next);
                 }
             }
             else
@@ -116,6 +110,28 @@ internal static class SqliteMemberIndexPath
             items = next;
         }
         return items;
+    }
+
+    internal static List<JsonElement> SelectLaxMember(JsonElement item, string member)
+    {
+        List<JsonElement> selected = [];
+        AddMember(item, member, false, selected);
+        return selected;
+    }
+
+    private static void AddMember(JsonElement item, string member, bool strict, List<JsonElement> selected)
+    {
+        if (!strict && item.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var element in item.EnumerateArray())
+                AddObjectMember(element);
+        }
+        else AddObjectMember(item);
+
+        void AddObjectMember(JsonElement element)
+        {
+            if (element.ValueKind == JsonValueKind.Object && element.TryGetProperty(member, out var value)) selected.Add(value);
+        }
     }
 
     private static int ItemMethodLength(ReadOnlySpan<char> text)

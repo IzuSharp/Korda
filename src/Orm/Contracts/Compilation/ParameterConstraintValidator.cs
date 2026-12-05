@@ -9,7 +9,8 @@ internal static class ParameterConstraintValidator
     {
         if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember)
         {
-            if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || (member.Name is null) != member.PathSlot.HasValue ||
+            if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || !member.HasSingleSelector ||
+                member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath) ||
                 !SqliteJsonFrozenTemporal.Supports(result) || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
                 occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
                 throw Diagnostics.Conflict();
