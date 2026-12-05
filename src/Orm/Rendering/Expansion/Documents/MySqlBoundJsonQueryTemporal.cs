@@ -38,9 +38,12 @@ internal static class MySqlBoundJsonQueryTemporal
         var chain = literalPath is not null ? MySqlJsonMemberChain.Parse(literalPath.Value, includeSimplePaths: true) : null;
         var pathParameter = path as ParameterNode;
         bool unwrapped = query && node.Wrapper is JsonWrapper.Default or JsonWrapper.Without;
-        // VALUE checks the match count before consuming the selected date. MariaDB
-        // uses the same member walk as unwrapped QUERY for a fixed array wildcard.
-        bool wildcard = unwrapped || !query && type.Id.Value == "date" && writer.Profile.Family == DatabaseFamily.MariaDb;
+        // MySQL's native VALUE already handles literal outcomes. A dynamic
+        // fallback needs the full match count before choosing a date or a default.
+        bool dynamicFallback = node.OnEmpty.DefaultValue is ParameterNode or ColumnNode ||
+            node.OnError.DefaultValue is ParameterNode or ColumnNode;
+        bool wildcard = unwrapped || !query && type.Id.Value == "date" &&
+            (writer.Profile.Family == DatabaseFamily.MariaDb || dynamicFallback);
         JsonTemporalMemberConstraint member;
         if (chain is { Strict: false, Steps: [MySqlJsonMemberChain.Member single] })
             member = new(single.Selection.Name, type, query);

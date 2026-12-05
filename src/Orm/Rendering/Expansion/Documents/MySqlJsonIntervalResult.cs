@@ -28,7 +28,15 @@ internal static class MySqlJsonIntervalResult
             !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains(codec))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
-        MySqlJsonQueryTemporalWriter.WriteResult(node, writer, "SIGNED", wire, match);
+        if (profile.Family == DatabaseFamily.MariaDb)
+        {
+            // The text protocol narrows CAST(small_value AS SIGNED) to Int32. An exact
+            // intermediate fixes its width for the signed 64-bit microsecond reader.
+            writer.Write("CAST(");
+            MySqlJsonQueryTemporalWriter.WriteResult(node, writer, "DECIMAL(20,0)", wire, match);
+            writer.Write(" AS SIGNED)");
+        }
+        else MySqlJsonQueryTemporalWriter.WriteResult(node, writer, "SIGNED", wire, match);
         return true;
     }
 
