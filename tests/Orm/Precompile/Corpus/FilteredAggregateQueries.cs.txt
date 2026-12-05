@@ -1,0 +1,21 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class FilteredAggregateQueries
+{
+    internal static long Count(OrmSession session, int bucket)
+    {
+        var rows = Table.Define(Sql.Name("aggregate_filter_inputs"));
+        return Sql.Select(Sql.Count(rows.Column("v", SqlTypes.NullableText))
+                .FilterWhere(rows.Column("included", SqlTypes.NullableBoolean)))
+            .From(rows).Where(rows.Column("bucket", SqlTypes.Int32).Eq(Sql.Value(bucket))).Single(session);
+    }
+
+    internal static JsonText? Documents(OrmSession session, int bucket)
+    {
+        var rows = Table.Define(Sql.Name("aggregate_filter_inputs"));
+        return Sql.Select(Sql.JsonArrayAgg(rows.Column("v", SqlTypes.NullableText))
+                .FilterWhere(rows.Column("included", SqlTypes.NullableBoolean)))
+            .From(rows).Where(rows.Column("bucket", SqlTypes.Int32).Eq(Sql.Value(bucket))).Single(session);
+    }
+}
