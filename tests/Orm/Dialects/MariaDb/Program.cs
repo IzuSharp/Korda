@@ -99,7 +99,8 @@ foreach (var (minimum, maximum) in new[] { (new Version(11, 8), new Version(11, 
     var empty = profile with { MinimumVersion = minimum, MaximumExclusive = maximum };
     try { SqlRenderer.Render(projection, empty); throw new InvalidOperationException("An empty version interval produced SQL."); }
     catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-003" && error.Operation == "profile.version" &&
-        error.Profile == empty && error.Message == "Profile setting 'version' must be '[11.8.0,11.9.0)'.") { }
+        error.Profile == empty && error.ExpressionPath == "Profile.MaximumExclusive" &&
+        error.Message == "Profile setting 'version' must be '[11.8.0,11.9.0)'.") { }
 }
 var patchInterval = profile with { MinimumVersion = new Version(11, 8), MaximumExclusive = new Version(11, 8, 1) };
 Check(SqlRenderer.Render(projection, patchInterval).Sql == SqlRenderer.Render(projection, profile).Sql, "nonempty patch interval");
