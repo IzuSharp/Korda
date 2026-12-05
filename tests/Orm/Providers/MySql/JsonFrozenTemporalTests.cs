@@ -176,10 +176,49 @@ internal static class JsonFrozenTemporalTests
         foreach (bool captured in new[] { false, true })
         {
             var path = captured ? Sql.Value(selector) : Sql.Literal("$.v");
-            foreach (var field in new[] { Sql.JsonValue(document, path), Sql.JsonQuery(document, path) })
+            foreach (bool queryReceiver in new[] { false, true })
             {
+                var field = queryReceiver ? Sql.JsonQuery(document, path) : Sql.JsonValue(document, path);
                 var calendar = field.Returning(SqlTypes.NullableDate).DefaultOnError(Sql.Literal(error));
                 var plan = SqlRenderer.Render(Sql.Select(calendar), profile);
+                foreach (var (raw, decoded, serialized) in new (string, DateOnly?, DateOnly?)[]
+                {
+                    ("""{"v":"\tepoch"}""", new(1970, 1, 1), error),
+                    ("""{"v":"2024-02-29\n"}""", leap, error),
+                    ("""{"v":"20240229\u000b "}""", leap, leap),
+                    ("""{"v":"epoch\u000b"}""", new(1970, 1, 1), error)
+                })
+                {
+                    var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json(raw));
+                    if (captured) values = values.With(selector, "$.v");
+                    if (plan.Bind(values).Single(session) != (queryReceiver ? serialized : decoded))
+                        throw new InvalidDataException("The JSON date receiver changed the interpretation of escaped whitespace.");
+                }
+                foreach (var (json, reason, serializedNeedsContext) in new[]
+                {
+                    ("""{"v":"\fnow"}""", "temporal-transaction-start", false),
+                    ("""{"v":"today\u000b"}""", "temporal-transaction-start", true),
+                    ("""{"v":"now\u000b"}""", "temporal-transaction-start", false),
+                    ("""{"v":"01/02/03\u000b"}""", "temporal-date-order", true),
+                    ("""{"v":"01/02/03\t"}""", "temporal-date-order", false)
+                })
+                {
+                    var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json(json));
+                    if (captured) values = values.With(selector, "$.v");
+                    if (queryReceiver && !serializedNeedsContext)
+                    {
+                        if (plan.Bind(values).Single(session) != error)
+                            throw new InvalidDataException("The escaped JSON date must take ON ERROR.");
+                        continue;
+                    }
+                    try
+                    {
+                        plan.Bind(values);
+                        throw new InvalidDataException("PostgreSQL context was required for the selected calendar.");
+                    }
+                    catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
+                        ex.Operation == "document.mysql-family.json-path." + reason) { }
+                }
                 foreach (var (text, expected) in new (string, DateOnly?)[]
                 {
                     ("Feb 29 2024", leap), ("29 FEBRUARY 2024", leap), ("3 mar 2000", new(2000, 3, 3)),
