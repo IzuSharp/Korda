@@ -51,5 +51,18 @@ internal static partial class Program
         var single = composite.Column(prefix + "a", SqlTypes.Int64);
         Fails("KORM-DIALECT-004", () => DmlValidator.ValidateProfile(
             Sql.InsertInto(composite, single).Values(value).OnConflict(single).DoNothing().Node, unresolved));
+
+        string knownPrefix = new string('x', 63);
+        var ambiguous = new string('x', 62) + "é";
+        var guarded = Table.Define(new(["guarded"]), [new([ambiguous], true, true),
+            new([knownPrefix + "b"], false, true), new(["id"], false, true)]);
+        var inserted = guarded.Column(knownPrefix + "a", SqlTypes.Int64);
+        var score = guarded.Column("score", SqlTypes.Int64);
+        var conflict = Sql.InsertInto(guarded, inserted, score).Values(value, value)
+            .OnConflict(guarded.Column("id", SqlTypes.Int64)).BeginUpdate();
+        var omitted = (InsertNode)DmlValidator.ValidateProfile(conflict.SetNonKeyToExcluded().AsInsert().Node, unresolved);
+        Check(omitted.Conflict!.Assignments.Select(a => a.Target.Name.Segments[0]).SequenceEqual(["score"]));
+        Fails("KORM-DIALECT-003", () => DmlValidator.ValidateProfile(
+            conflict.SetNonPrimaryKeyToExcluded().AsInsert().Node, unresolved));
     }
 }
