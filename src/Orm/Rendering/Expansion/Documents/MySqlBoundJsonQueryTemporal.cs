@@ -38,8 +38,8 @@ internal static class MySqlBoundJsonQueryTemporal
         var chain = literalPath is not null ? MySqlJsonMemberChain.Parse(literalPath.Value, includeSimplePaths: true) : null;
         var pathParameter = path as ParameterNode;
         bool unwrapped = query && node.Wrapper is JsonWrapper.Default or JsonWrapper.Without;
-        bool? executes = context.FrozenProjectionRuns(node, out bool fromTable, allowTablePagination: path is ColumnNode);
-        var storedPath = (fromTable || executes == false) && !query && type.Id.Value == "date" && context.Profile.Family == DatabaseFamily.MySql &&
+        bool? executes = context.FrozenProjectionRuns(node, out bool fromTable, allowStoredPathRows: path is ColumnNode && context.Profile.Family == DatabaseFamily.MySql);
+        var storedPath = (fromTable || executes == false) && (!query || unwrapped) && type.Id.Value == "date" && context.Profile.Family == DatabaseFamily.MySql &&
             path is ColumnNode column && MySqlStoredJsonPath.Table(document, column, writer) is not null ? column : null;
         bool conditionalDate = fromTable && unwrapped && type.Id.Value == "date" &&
             chain is { Strict: false, Steps: [MySqlJsonMemberChain.Member] };
@@ -58,12 +58,12 @@ internal static class MySqlBoundJsonQueryTemporal
         else if (pathParameter is { ConversionId: null, Constraint: ParameterValueConstraint.None })
             member = new(null, type, query) { PathSlot = pathParameter.Slot };
         else if (storedPath is not null)
-            member = new(null, type, false);
+            member = new(null, type, query);
         else return false;
         if (unwrapped) member = member with { UnwrappedQuery = true };
 
         bool calendar = type.Id.Value == "date";
-        string availability = storedPath is not null ? "json-value.frozen-document-row-path-date" :
+        string availability = storedPath is not null ? (query ? "json-query.frozen-document-row-path-date" : "json-value.frozen-document-row-path-date") :
             conditionalDate ? "json-query.conditional-table-date" : utc.HasValue ? "json-path.frozen-utc" :
             query ? "json-query.frozen-temporal" : "json-value.frozen-date";
         string lowering = utc.HasValue ? "document.mysql-family.frozen-utc" : "document.mysql-family.temporal-json-item";

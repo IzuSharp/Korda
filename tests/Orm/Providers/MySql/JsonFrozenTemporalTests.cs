@@ -102,12 +102,36 @@ internal static class JsonFrozenTemporalTests
         var dates = ParameterValues.Empty.With(source, (JsonText?)document);
         if (SqlRenderer.RenderAndBind(query.Limit(0), profile, dates).ToList(session).Count != 0)
             throw new InvalidDataException("The captured zero row limit returned a DATE.");
+        var filtered = query.Where(table.Column("selector", SqlTypes.Text).Eq(Sql.Literal("$.not-in-table")))
+            .OrderBy(table.Column("selector", SqlTypes.Text).Asc());
+        if (SqlRenderer.Render(filtered, profile).Bind(ParameterValues.Empty.With(source, (JsonText?)invalid)).ToList(session).Count != 0)
+            throw new InvalidDataException("An unvisited filtered row evaluated its frozen document.");
         foreach (string json in new[] { """{"v":"now"}""", """{"v":0.001}""", """{"v":"0999-12-31"}""" })
         {
             try
             {
                 StoredPathDateQuery.Read(session, Sql.Json(json));
                 throw new InvalidDataException("The row-selected DATE consumed an unproved document.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.mysql-family.json-path.temporal-domain") { }
+        }
+        Execute("DELETE FROM stored_date_paths");
+        Execute("INSERT INTO stored_date_paths VALUES ('$',NULL,'1992-01-01'),('$[0]',NULL,'1993-01-01')," +
+            "('$.missing','1994-01-01',NULL),('$.size()',NULL,'1995-01-01'),(NULL,NULL,'1996-01-01')");
+        DateOnly? leap = new(2024, 2, 29);
+        foreach (string json in new[] { "\"2024-02-29\"", """[[["2024-02-29"]]]""", "2024060e-3", "[[20240229]]" })
+        {
+            DateOnly?[] values = [new(1994, 1, 1), new(1995, 1, 1), new(1996, 1, 1), leap, leap];
+            if (!StoredPathDateQuery.ReadQuery(session, Sql.Json(json)).Order().SequenceEqual(values))
+                throw new InvalidDataException("JSON_QUERY changed a nested singleton date, row fallback or NULL path.");
+        }
+        foreach (string json in new[] { """{"v":"2024-02-29"}""", """["2024-02-29","2024-03-01"]""" })
+        {
+            try
+            {
+                StoredPathDateQuery.ReadQuery(session, Sql.Json(json));
+                throw new InvalidDataException("A stored QUERY path admitted an unproved serialized object or array.");
             }
             catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
                 error.Operation == "document.mysql-family.json-path.temporal-domain") { }

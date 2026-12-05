@@ -95,7 +95,7 @@ internal static partial class ArrayQueryCases
         VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 16);
         VerifyMySqlJsonResult(basis, profiles, "StoredExactNumberQueries.cs.txt", 2, DatabaseFamily.MySql);
         VerifyMySqlJsonResult(basis, profiles, "FrozenTableDateQuery.cs.txt", 1);
-        VerifyMySqlJsonResult(basis, profiles, "StoredPathDateQuery.cs.txt", 1, DatabaseFamily.MySql);
+        VerifyMySqlJsonResult(basis, profiles, "StoredPathDateQuery.cs.txt", 2, DatabaseFamily.MySql);
         VerifyMySqlJsonResult(basis, profiles, "StoredJsonIntegerQuery.cs.txt", 2, DatabaseFamily.MariaDb);
         foreach (var candidate in profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb))
         {
