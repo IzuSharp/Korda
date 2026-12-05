@@ -58,11 +58,17 @@ internal static class MySqlOutcomeRuleCases
         catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule")
         { refused = true; }
         if (!refused) throw new Exception("A numeric JSON_VALUE accepted a changed selection rule.");
-        var temporalSelection = profile with { Rules = new WrongRule(valueRule) };
+        var temporalRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.checked-path.temporal");
         var dynamicDate = Sql.JsonValue(document, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableDate);
-        try { _ = new TestWriter(temporalSelection, _ => throw new Exception("Rejected temporal selector read an operand.")).Render(dynamicDate.Node);
-            throw new Exception("A numeric selection rule authorized a temporal JSON_VALUE."); }
-        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule") { }
+        foreach (var (capability, operation) in new[] {
+            (valueRule, "document.returning"),
+            (temporalRule with { LoweringRuleId = valueRule.LoweringRuleId }, "document.returning.unimplemented-or-invalid-rule") })
+        {
+            var changed = profile with { Rules = new WrongRule(capability) };
+            try { _ = new TestWriter(changed, _ => throw new Exception("Rejected temporal selector read an operand.")).Render(dynamicDate.Node); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == operation) { continue; }
+            throw new Exception("A numeric selection rule authorized a temporal JSON_VALUE.");
+        }
         var dates = Sql.JsonArray(Sql.Value(new DateOnly(2024, 2, 29)));
         var dateQuery = Sql.JsonQuery(dates, Sql.Literal("$[0]")).Returning(SqlTypes.Date);
         var dateRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-query.constructed-temporal");
