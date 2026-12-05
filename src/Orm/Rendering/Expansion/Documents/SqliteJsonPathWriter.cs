@@ -220,7 +220,7 @@ internal static class SqliteJsonPathWriter
         // Every operand must be repeatable and the selected row must be determined.
         if (!operands.All(child => SqlSemanticBuilder.Effects(child).CanDuplicate)) return false;
         if (query.Limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } } ||
-            RelationalValidator.ProvesAtMostOne(query with { Limit = null }, requireNonNullKeyValues: true, acceptsKeyColumn: IsIntegerKey))
+            RelationalValidator.ProvesAtMostOne(query with { Limit = null }, requireNonNullKeyValues: true, acceptsKeyEquality: (column, _) => IsIntegerKey(column)))
             return true;
         if (query.From is not TableNode table) return false;
         // A text UNIQUE index may override the column collation. Ordering by that
