@@ -22,7 +22,10 @@ internal static class MySqlJsonExactNumberResult
         bool selection = bound is not null || chain is not null && chain.Steps.All(IsSelectionStep);
         bool literalNumber = !size && !wrapped && selection && node.Arguments[0] is LiteralNode &&
             MySqlJsonExactLiteral.Proves(node.Arguments[0], selector, integer, node.Operation == FunctionId.JsonQuery);
-        if (!size && !(selection && wrapped) && !literalNumber)
+        bool checkedNumber = node.Operation == FunctionId.JsonQuery && selection && !wrapped &&
+            node.Arguments[0] is ParameterNode;
+        bool selectedNumber = literalNumber || checkedNumber;
+        if (!size && !(selection && wrapped) && !selectedNumber)
             return false;
 
         var profile = writer.Profile;
@@ -30,9 +33,10 @@ internal static class MySqlJsonExactNumberResult
             return false;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        string availability = (literalNumber ? "json-path.literal-" : size ? "json-path.size-" : "json-query.wrapped-") +
+        string availability = (checkedNumber ? "json-query.checked-" : literalNumber ? "json-path.literal-" : size ? "json-path.size-" : "json-query.wrapped-") +
             (integer ? "integer" : "decimal");
-        string lowering = literalNumber ? "document.mysql-family.literal-number" : size ? "document.mysql-family.path-size" : "document.mysql-family.wrapped-number";
+        string lowering = checkedNumber ? "document.mysql-family.checked-number" :
+            literalNumber ? "document.mysql-family.literal-number" : size ? "document.mysql-family.path-size" : "document.mysql-family.wrapped-number";
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
             integer && !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains(
                 profile.Family == DatabaseFamily.MySql ? "mysql.decimal-integer.exact.v1" : "mariadb.decimal-integer.exact.v1"))
@@ -47,13 +51,29 @@ internal static class MySqlJsonExactNumberResult
         if (literalNumber && node.Operation == FunctionId.JsonValue)
             writer.Write(" WHEN " + present + "=1 AND (" + alias + ".v IS NULL OR JSON_TYPE(" + alias + ".v)='NULL') THEN NULL");
         writer.Write(wrapped ? " ELSE " : " WHEN " + present + "<>1" +
-            (literalNumber ? " OR COALESCE(" + alias + ".number_item,0)=0" : "") + " THEN ");
+            (selectedNumber ? " OR COALESCE(" + alias + ".number_item,0)=0" : "") + " THEN ");
         Outcome(node.OnError);
-        if (literalNumber) writer.Write(" ELSE " + MySqlJsonExactLiteral.DecimalText(prefix));
+        if (checkedNumber)
+        {
+            // The selected JSON number has converted to SQL NUMERIC. A value outside the
+            // physical DECIMAL must fail before a surrounding SQL expression can use it.
+            string digits = prefix + "s";
+            string whole = "(" + digits + ".dot_pos+" + digits + ".exp10+1)";
+            string significant = "CHAR_LENGTH(TRIM(TRAILING '0' FROM " + digits + ".sig))";
+            string tooWide = integer ? whole + ">65 OR " + whole + "<" + significant :
+                whole + ">37 OR " + whole + "<" + significant + "-28";
+            // PostgreSQL checks the original NUMERIC input scale even for a zero coefficient.
+            string mantissa = "SUBSTRING_INDEX(LOWER(" + alias + ".t),'e',1)";
+            string fraction = "IF(LOCATE('.'," + mantissa + ")=0,0,CHAR_LENGTH(SUBSTRING_INDEX(" + mantissa + ",'.',-1)))";
+            writer.Write(" WHEN " + digits + ".exp10>1073741823 OR " + fraction + ">" + digits + ".exp10+16383 OR " +
+                digits + ".sig<>'' AND (" + digits + ".more<>0 OR " + tooWide +
+                ") THEN ABS(CAST('-9223372036854775808' AS SIGNED)+IF(" + present + "=1,0,1))");
+        }
+        if (selectedNumber) writer.Write(" ELSE " + MySqlJsonExactLiteral.DecimalText(prefix));
         else if (!wrapped) writer.Write(" ELSE " + alias + ".v");
         writer.Write(" END AS " + store + ") FROM ");
         bool preserveNumbers = profile.Family == DatabaseFamily.MySql;
-        if (literalNumber)
+        if (selectedNumber)
         {
             MySqlJsonQueryNumberWriter.WriteSelectedNumber(node.Arguments[0], bound, chain, writer);
             writer.Write(" AS " + alias);

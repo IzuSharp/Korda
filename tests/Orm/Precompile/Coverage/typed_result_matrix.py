@@ -89,9 +89,11 @@ def verify_admitted_results(family, active, observations, modes):
         elif family == "Sqlite":
             restricted = time_types | {"UInt64", "OffsetTime", "TimestampTz"}
         else:
-            restricted = {"Decimal", "DecimalInteger", "OffsetTime", "TimestampTz"}
+            restricted = {"OffsetTime", "TimestampTz"}
             if receiver == "Query":
                 restricted |= time_types
+            else:
+                restricted |= {"Decimal", "DecimalInteger"}
         for target, value in values.items():
             for nullable in ("Optional", "Required"):
                 sql_null = "null" if nullable == "Optional" else "KORM-MAP-003/Read"
