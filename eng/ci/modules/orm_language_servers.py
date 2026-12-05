@@ -118,6 +118,7 @@ _SOURCES = {
     _RENDER + "ValuesSqlWriter.cs": TABLE_SERVERS,
     _RENDER + "ExpansionSqlWriter.cs": tuple(suite for suite in SERVER_SUITES if suite not in INSERT_SERVERS),
     _RENDER + "InsertStatementRenderer.cs": INSERT_SERVERS,
+    "src/Orm/Language/Dml/PostgreSqlDmlNames.cs": ("insert.postgres",),
     _RENDER + "MutationStatementRenderer.cs": ("insert.mariadb",),
     **{_LANG + name: INSERT_SERVERS for name in ("InsertConflict.cs", "InsertSet.cs", "InsertSetOperations.cs")},
     **{"src/Orm/Language/Dml/" + name: INSERT_SERVERS for name in (

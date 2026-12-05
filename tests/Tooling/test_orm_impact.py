@@ -599,6 +599,7 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Insert/Rejected.cs"], {"insert"}),
             (["src/Orm/Rendering/Expansion/InsertStatementRenderer.cs"], {"insert", *insert_servers}),
             (["src/Orm/Language/Dml/ConflictExcludedKeys.cs"], {"insert", *insert_servers}),
+            (["src/Orm/Language/Dml/PostgreSqlDmlNames.cs"], {"insert", "insert.postgres", "returning", "update"}),
             ([user+"Declared/server_cases.py", user+"Declared/DeclaredDdlCases.cs"],
              {"declared.mysql", "declared.mariadb", "declared.postgres"}),
             (["tests/Orm/Rendering/Program.cs"], {"declared.mysql", "declared.mariadb", "declared.postgres"}),
