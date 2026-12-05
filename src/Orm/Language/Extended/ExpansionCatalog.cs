@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "b4c36d17edb5ac08398366e5e7878ba7f03f4016de79f7231bcc16c9b7a1731b";
+    internal const string Hash = "7c5e632712482d33a76622eadd16608eec1d4d69ffd0b793dc931c36affe157b";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17384,6 +17384,10 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.scalar.uuid", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.uuid", ExpansionPhase.Dialect, null, ["values.uuid.canonical"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.size-decimal", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.path-size", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.size-integer", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.path-size", ExpansionPhase.Dialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.strict-root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.strict-root-ascii-member", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.strict-root-subscripts.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
@@ -25209,6 +25213,10 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.scalar.uuid", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.uuid", ExpansionPhase.Dialect, null, ["values.uuid.canonical"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.size-decimal", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.path-size", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.size-integer", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.path-size", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.strict-root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.strict-root-ascii-member", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.strict-root-subscripts.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,

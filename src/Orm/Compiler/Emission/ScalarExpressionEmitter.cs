@@ -212,6 +212,8 @@ internal sealed partial class ScalarExpressionEmitter
         bool instanceOperand = ScalarFieldCompiler.OperandRead(method);
         bool sourceRecovery = NestedQueryProof.Recovery(method);
         bool witness = node.Binding.OperationId == "model.a00.field-operand.typed";
+        bool documentCapture = node.Binding.OperationId == "atom.a02.value" &&
+            node.ConstantBindings is [{ OperationId: "metadata.a01.type.closed" }];
         bool defaultStep = DocumentOption.DefaultStep(method);
         bool instanceMethod = defaultStep || witness || node.Binding.OperationId == "declared.condition" || node.ConstantValue is ScalarCaseStage && call.Instance != null;
         var receiver = instanceMethod || instanceRangeEnd || instanceOperand || sourceRecovery || declaration is not null ? call.Instance : method.IsExtensionMethod
@@ -663,7 +665,7 @@ internal sealed partial class ScalarExpressionEmitter
                 AddChild(name);
             }
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
-                TypeArguments: [var carrier] } && (ScalarValueType.Find(carrier) ?? (witness ? DocumentScalar.Find(carrier) : null)) is { } declared)
+                TypeArguments: [var carrier] } && (ScalarValueType.Find(carrier) ?? (witness || documentCapture ? DocumentScalar.Find(carrier) : null)) is { } declared)
             {
                 parameters.Add(Orm + "SqlType<" + declared.SourceKeyword(carrier) + "> " + name);
                 if (node.ExplicitNullableReference)
@@ -722,9 +724,9 @@ internal sealed partial class ScalarExpressionEmitter
             keywordLiteral = Orm + "Sql.Literal(" + literal + ", " + sqlType + ")";
             recipes.AddRange(inspection.Bindings.Select(b => b.ReplayRecipeId!));
         }
-        else if (witness && node.ConstantBindings is [var documentType])
+        else if ((witness || documentCapture) && node.ConstantBindings is [var documentType])
         {
-            var descriptor = call.Arguments.Single().Value as IInvocationOperation;
+            var descriptor = call.Arguments.Single(a => a.Parameter?.Ordinal == (witness ? 0 : 1)).Value as IInvocationOperation;
             if (descriptor?.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != documentType.DocumentationId ||
                 documentType.OperationId != "metadata.a01.type.closed" || documentType.ReplayRecipeId is null)
                 throw RewriteVerifier.Invalid("The document operand lost its closed descriptor.");
