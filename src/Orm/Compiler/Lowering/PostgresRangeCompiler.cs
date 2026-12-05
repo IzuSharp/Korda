@@ -4,6 +4,16 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class ScalarFieldCompiler
 {
+    private Condition AdvancedRangeContains(ScalarExpressionPlan expression)
+    {
+        var range = expression.Operands[0];
+        var value = expression.Operands[1];
+        var elementType = FieldCarrier(value)!;
+        IField source = range.Declaration!.Member == nameof(AdvancedTypeCatalog.Int4Range)
+            ? Declared(range, AdvancedTypeCatalog.Int4Range) : Declared(range, AdvancedTypeCatalog.Int8Range);
+        return SqlSemanticBuilder.RangeMembership(source, For(elementType).Field(value));
+    }
+
     private Condition PostgresRangeContains(ScalarExpressionPlan expression)
     {
         var element = For(ScalarValueType.Find(expression.Invocation.TargetMethod.TypeArguments[1])!).Field(expression.Operands[1]);

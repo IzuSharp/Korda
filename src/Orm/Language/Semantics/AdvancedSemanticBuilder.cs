@@ -106,6 +106,16 @@ internal static partial class SqlSemanticBuilder
             throw AdvancedSubset("Arrays");
     }
 
+    internal static Condition RangeMembership(IField range, IField value)
+    {
+        var rangeType = range.TypeDescriptor;
+        var itemType = value.TypeDescriptor;
+        var source = QueryProjection.Payload(range);
+        var item = QueryProjection.Payload(value);
+        return new(RangeContains(source.Node, rangeType, item.Node, itemType),
+            ParameterValues.MergeCaptured(source.Captured, item.Captured));
+    }
+
     internal static RangeContainsNode RangeContains(SqlNode range, SqlTypeDescriptor rangeType,
         SqlNode value, SqlTypeDescriptor valueType)
     {
