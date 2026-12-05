@@ -16,6 +16,9 @@ internal sealed record SchemaStageResult(CSharpCompilation Compilation,
 
 internal static class SchemaStage
 {
+    private static readonly DiagnosticDescriptor ConflictingOwner = new("ORMPC024", "Conflicting schema ownership",
+        "Schema declarations already have an owner for {0}.", "Korda.Orm", DiagnosticSeverity.Error, isEnabledByDefault: true);
+
     // Build and IDE analysis consume the same neutral model and declarations. The caller
     // publishes sources only after the whole compilation and the generation have been verified.
     internal static SchemaStageResult Prepare(CSharpCompilation original, ImmutableArray<SchemaInput> inputs,
@@ -26,7 +29,8 @@ internal static class SchemaStage
         var diagnostics = ImmutableArray.CreateBuilder<Diagnostic>();
         var parse = original.SyntaxTrees.FirstOrDefault()?.Options as CSharpParseOptions;
         var owned = new HashSet<string>(StringComparer.Ordinal);
-        var schemaAttribute = original.GetTypeByMetadataName("Korda.Orm.CompiledSchemaAttribute");
+        var contracts = original.SourceModule.ReferencedAssemblySymbols.SingleOrDefault(a => a.Name == "Korda.Orm.Contracts");
+        var schemaAttribute = contracts?.GetTypeByMetadataName("Korda.Orm.CompiledSchemaAttribute");
         if (schemaAttribute is not null)
             foreach (var attribute in original.Assembly.GetAttributes())
                 if (SymbolEqualityComparer.Default.Equals(attribute.AttributeClass, schemaAttribute) &&
@@ -56,7 +60,7 @@ internal static class SchemaStage
             if (!owned.Add(input.SchemaId) ||
                 original.Assembly.GetTypeByMetadataName(ns.Replace("@", "") + ".Tables") is not null)
             {
-                Reject(OrmGeneratorDiagnostics.DuplicateSchema, "Schema declarations already have an owner.");
+                diagnostics.Add(Diagnostic.Create(ConflictingOwner, location, ns));
                 continue;
             }
             if (snapshot.Generation.GenerateMappings &&

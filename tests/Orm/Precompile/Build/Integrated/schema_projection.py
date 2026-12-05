@@ -92,6 +92,46 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
     assert custom["classification"] == "RuntimeOptimizationMiss" and custom["missReasons"] == ["ORMPC012"]
     generated, = initial["analyzedSchemas"]
     assert generated["referenceHash"] == "source" and generated["additionalFileIdentity"] == "Archive.korda-schema.json"
+    # CLI-generated physical declarations are a complete source owner without a second host generation.
+    cli = folder / "cli-owner"
+    cli.mkdir()
+    cli_snapshot = copy.deepcopy(snapshot)
+    cli_snapshot["generation"]["namespace"] = "Renamed.Physical"
+    schema = cli / "Archive.korda-schema.json"
+    schema.write_text(json.dumps(cli_snapshot))
+    (cli / "Model.cs").write_text((model / "Model.cs").read_text().replace("Example.Archive", "Renamed.Physical"))
+    tool = here.parents[4] / "src/Orm/SchemaTool"
+    runner("dotnet", "build", tool, "-c", "Release", "-m:1", "-p:RestoreLockedMode=true")
+    run("dotnet", tool / "bin/Release/net11.0/Korda.Orm.SchemaTool.dll", "generate", "--input", schema, "--output", cli / "Generated")
+    cli_project = cli / "CliOwner.csproj"
+    cli_project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
+<ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>
+<PackageReference Include="Korda.Orm" Version="[{version}]"/>
+<AdditionalFiles Include="{schema.name}" KordaOrmGeneration="$(SchemaMode)"/></ItemGroup></Project>''')
+    build_cli = ["dotnet", "build", cli_project, "-c", "Release", "-m:1"]
+    run(*build_cli, "-p:SchemaMode=None")
+    cli_store = cli / "obj/Release/net11.0/KordaOrm"
+    cli_manifest = evidence(cli_store)
+    cli_evidence, = cli_manifest["analyzedSchemas"]
+    assert cli_evidence["schemaId"] == "korda-schema-v1:Renamed.Physical" and cli_evidence["referenceHash"] == "source"
+    assert cli_evidence["additionalFileIdentity"] is None and all(f["kind"] != "Schema" for f in cli_manifest["generatedFiles"])
+    assert compiled(cli_manifest) == row_id
+    cli_custom, = (site for site in cli_manifest["sites"] if site["classification"] != "Compiled")
+    assert cli_custom["missReasons"] == ["ORMPC012"]
+    pointer = (cli_store / "current.json").read_bytes()
+    metadata, = (f for f in (cli / "Generated").glob("*.g.cs") if cli_evidence["canonicalHash"] in f.read_text())
+    original_metadata = metadata.read_bytes()
+    metadata.write_bytes(original_metadata.replace(cli_evidence["canonicalHash"].encode(), b"0" * 64))
+    runner(*build_cli, "-p:SchemaMode=None", env=env, failure="error ORMPC007")
+    assert (cli_store / "current.json").read_bytes() == pointer
+    metadata.write_bytes(original_metadata)
+    for policy in ("Auto", "Require"):
+        runner(*build_cli, "-p:SchemaMode=Generate", "-p:KordaOrmPrecompileMode=" + policy, env=env, failure="error ORMPC024")
+        assert (cli_store / "current.json").read_bytes() == pointer
+    runner(*build_cli, "-p:SchemaMode=Generate", "-p:KordaOrmPrecompileMode=Off", env=env, failure="error ORMGEN009")
+    run(*build_cli, "-p:SchemaMode=None")
+    assert (cli_store / "current.json").read_bytes() == pointer
+
     model_package, = feed.glob("*.nupkg")
     with ZipFile(model_package) as archive:
         ref = archive.read("ref/net11.0/Model.dll")
