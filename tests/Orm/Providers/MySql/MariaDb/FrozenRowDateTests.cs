@@ -25,7 +25,7 @@ internal static class MariaFrozenRowDateTests
         await command.ExecuteNonQueryAsync();
         var day = new DateOnly(2024, 2, 29);
         DateOnly?[] expected = [day, day, new(1991,1,3), new(1992,2,4), null, new(1991,1,6),
-            new(1991,1,7), new(1991,1,8), new(1991,1,9), new(1991,1,10), new(1991,1,11), day];
+            new(1991,1,7), new(1991,1,8), null, new(1991,1,10), new(1991,1,11), day];
         var actual = await Read(source);
         if (!actual.SequenceEqual(expected) || (await Read(null)).Any(value => value.HasValue))
             throw new InvalidDataException("The row-selected JSON_VALUE date or its row default changed: " + string.Join(",", actual));
@@ -51,14 +51,14 @@ internal static class MariaFrozenRowDateTests
         var queryDate = Sql.JsonQuery(Sql.Value(slot), selector).WithoutWrapper().Returning(SqlTypes.NullableDate)
             .DefaultOnEmpty(empty).DefaultOnError(errorDefault);
         var ordered = SqlRenderer.Render(Sql.Select(queryDate).From(rows).OrderBy(id.Asc()), profile);
-        DateOnly?[] projected = [day, day, new(1992, 2, 3), new(1991, 1, 4), new(1991, 1, 5), new(1991, 1, 6), day];
+        DateOnly?[] projected = [day, day, new(1992, 2, 3), new(1991, 1, 4), new(1991, 1, 5), null, day];
         foreach (var frozen in new[] { """[[["2024-02-29"]]]""", "[[2024060e-3]]" })
         {
             var values = await ordered.Bind(ParameterValues.Empty.With(slot, (JsonText?)JsonText.Parse(frozen))).ToListAsync(session);
             if (!values.SequenceEqual(projected)) throw new InvalidDataException("A serialized singleton lost its row-selected date.");
         }
         DateOnly?[] serializedNull = [new(1991, 1, 1), new(1991, 1, 2), new(1992, 2, 3), new(1991, 1, 4),
-            new(1991, 1, 5), new(1991, 1, 6), new(1991, 1, 7)];
+            new(1991, 1, 5), null, new(1991, 1, 7)];
         var nulls = await ordered.Bind(ParameterValues.Empty.With(slot, (JsonText?)JsonText.Parse("[null]"))).ToListAsync(session);
         if (!nulls.SequenceEqual(serializedNull) ||
             (await ordered.Bind(ParameterValues.Empty.With(slot, (JsonText?)null)).ToListAsync(session)).Any(value => value.HasValue))

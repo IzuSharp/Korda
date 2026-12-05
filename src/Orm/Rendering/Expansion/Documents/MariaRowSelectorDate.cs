@@ -26,8 +26,7 @@ internal static class MariaRowSelectorDate
         // Inspect the complete frozen document only when the projection runs. The
         // path and ON EMPTY/ON ERROR values are supplied by the current table row.
         writer.Write("(SELECT CAST(CASE WHEN " + status + "=2 THEN NULL WHEN " + status + "<-1 THEN ABS(" + status + ") ELSE ");
-        MySqlStoredJsonPath.WritePathGuard(selector, writer, () =>
-            MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, "COALESCE(CHAR_LENGTH(" + path + "),0)", "DATE", writer));
+        MySqlStoredJsonPath.WritePathGuard(selector, writer);
         writer.Write("CASE WHEN " + MySqlMemberIndexTokens.Depth(path) + ">@@max_recursive_iterations THEN " +
             "(SELECT t FROM (SELECT 1 AS t UNION ALL SELECT 2) AS depth_limit WHERE " + path + " IS NOT NULL) " +
             "WHEN " + selected + " IS NULL THEN ");

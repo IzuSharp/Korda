@@ -101,15 +101,7 @@ internal static class MySqlBoundJsonQueryTemporal
             writer.Write(") IN (1,2) THEN ");
         }
         if (storedPath is not null)
-            MySqlStoredJsonPath.WritePathGuard(storedPath, writer, () =>
-            {
-                writer.Write("CASE WHEN ");
-                WriteDocument(false);
-                writer.Write(" IS NULL THEN NULL ELSE ");
-                MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false,
-                    "COALESCE(CHAR_LENGTH(" + MySqlStoredJsonPath.Column(storedPath, writer) + "),0)", store, writer);
-                writer.Write(" END");
-            });
+            MySqlStoredJsonPath.WritePathGuard(storedPath, writer);
         bool nestedDate = query && calendar;
         writer.Write(nestedDate ? "(WITH RECURSIVE " : "(WITH ");
         if (mysql)

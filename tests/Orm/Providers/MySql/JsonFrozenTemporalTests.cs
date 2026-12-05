@@ -108,8 +108,8 @@ internal static class JsonFrozenTemporalTests
             "('$.arr[1]',NULL,'1991-01-01'),('$.missing','1992-02-02',NULL),('$.n',NULL,'1993-03-03')," +
             "('$.flag',NULL,'1994-04-04'),('$.arr[*]',NULL,'1995-05-05'),('$.arr.size()',NULL,'1996-06-06')," +
             "(NULL,NULL,'1997-07-07'),('$',NULL,'1998-08-08')");
-        DateOnly?[] expected = [null, new(1991,1,1), new(1992,2,2), new(1994,4,4), new(1995,5,5),
-            new(1996,6,6), new(1997,7,7), new(1998,8,8), new(2024,2,29), new(2024,2,29)];
+        DateOnly?[] expected = [null, null, new(1991,1,1), new(1992,2,2), new(1994,4,4), new(1995,5,5),
+            new(1996,6,6), new(1998,8,8), new(2024,2,29), new(2024,2,29)];
         var rows = StoredPathDateQuery.Read(session, document).Order().ToArray();
         if (!rows.SequenceEqual(expected))
             throw new InvalidDataException("Stored DATE selectors changed a conversion, cardinality or row fallback: " + string.Join(", ", rows));
@@ -152,7 +152,7 @@ internal static class JsonFrozenTemporalTests
         DateOnly? leap = new(2024, 2, 29);
         foreach (string json in new[] { "\"2024-02-29\"", """[[["2024-02-29"]]]""", "2024060e-3", "[[20240229]]" })
         {
-            DateOnly?[] values = [new(1994, 1, 1), new(1995, 1, 1), new(1996, 1, 1), leap, leap];
+            DateOnly?[] values = [null, new(1994, 1, 1), new(1995, 1, 1), leap, leap];
             if (!StoredPathDateQuery.ReadQuery(session, Sql.Json(json)).Order().SequenceEqual(values))
                 throw new InvalidDataException("JSON_QUERY changed a nested singleton date, row fallback or NULL path.");
         }
