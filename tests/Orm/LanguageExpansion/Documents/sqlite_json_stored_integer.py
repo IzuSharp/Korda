@@ -18,6 +18,12 @@ def verify(directory, run):
               "true", "false", "[]", "[4]", "{}", "null"]
     cases = [('{"n":' + token + '}', "$.n") for token in tokens] + [("{}", "$.n"), (None, "$.n")]
     dynamic = [("{}", "strict $.n"), ('{"n":[2,3]}', "$.n[1]"), ('{"v.k":4}', '$."v.k"'), ("[null]", "$[0]")]
+    row_wildcards = [
+        ('{"n":[4]}', "$.n[*]"), ('{"n":[1,2]}', "$.n[*]"), ('{"n":[]}', "strict $.n[*]"),
+        ('{"n":5}', "$.n[*]"), ('{"n":5}', "strict $.n[*]"), ("{}", "strict $.n[*]"),
+        ('{"v":[{"n":[4]}]}', "$.v[*].n[*]"), ('{"n":[9223372036854775808]}', "$.n[*]"),
+        ('{"n":[1,9223372036854775808]}', "$.n[*]"), ('{"n":[null]}', "$.n[*]"),
+    ]
     selections = {"items": "strict $.n[*]", "members": "strict $.n.*", "range": "$.n[0 to last]",
                   "positive": "$.n[*] ? (@ > 0)", "numeric": '$.n[*] ? (@.type() == "number")'}
     containers = [None, "{}", '{"n":null}', '{"n":[]}', '{"n":{}}', '{"n":23}', '{"n":[null]}',
@@ -37,7 +43,7 @@ def verify(directory, run):
                                          ("array", "QUERY", " WITH UNCONDITIONAL WRAPPER")]:
             for kind in ("fixed", "bound", "row", *selections):
                 inputs = ([(doc, selections[kind]) for doc in containers] if kind in selections
-                          else cases if kind == "fixed" else cases + dynamic)
+                          else cases if kind == "fixed" else cases + dynamic + (row_wildcards if kind == "row" else []))
                 values = ",".join(f"({index}," + ("NULL" if doc is None else "'" + doc + "'") + ",'" + path + "')"
                                   for index, (doc, path) in enumerate(inputs))
                 expression = f"JSON_{receiver}(d::json,p::jsonpath RETURNING numeric{wrapper} DEFAULT 31 ON EMPTY DEFAULT -17 ON ERROR)"
@@ -74,6 +80,24 @@ def verify(directory, run):
                         else:
                             assert type(actual) is int and actual == number, (wire, actual)
                         assert calls == (["empty"] if wire == "31" else ["error"] if wire == "-17" else []), (label, doc, path, wire, calls)
+
+                if kind == "row":
+                    for malformed, path, message in [
+                        (None, "$.n[**]", "KORDA-SQLITE-JSON-COLUMN-PATH"),
+                        ('{"n":[3]}', "$.n[*]bad", "KORDA-SQLITE-JSON-COLUMN-PATH"),
+                        ('{"n":[3,4],"unused":1e131072}', "$.n[*]", "integer overflow"),
+                        (r'{"n":[3,4],"unused":"\u0000"}', "$.n[*]", "malformed JSON"),
+                    ]:
+                        db.execute("DELETE FROM stored_integer")
+                        db.execute("INSERT INTO stored_integer VALUES(?,?,31,-17)", (malformed, path))
+                        calls.clear()
+                        assert db.execute("SELECT n FROM stored_result WHERE 0").fetchall() == []
+                        try:
+                            db.execute("SELECT n FROM stored_result").fetchall()
+                        except sqlite3.OperationalError as exc:
+                            assert message in str(exc) and not calls, (label, malformed, path, exc, calls)
+                        else:
+                            raise AssertionError((label, malformed, path, "invalid input reached an outcome"))
 
 
 def verify_document_conversion(directory, run):
