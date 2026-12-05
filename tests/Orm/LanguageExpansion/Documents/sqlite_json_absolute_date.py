@@ -54,6 +54,7 @@ def verify(directory, run):
 
 
 def verify_explicit_offsets(directory, run):
+    verify_literal_choices(directory, run)
     verify_instant_bounds(directory, run)
     values = ["2000-01-01T00:59:59.999500+01:00", "2024-03-01T01:00:00.000499+01:00",
               "0001-01-01T14:00:00+14:00", "9999-12-31T09:59:59.999999-14:00",
@@ -224,3 +225,26 @@ def verify_instant_bounds(directory, run):
                     assert value == "outside" and "integer overflow" in str(exc), (case, exc, value)
                 else:
                     assert value != "outside" and row == ((value,) if statement.startswith("SELECT v") else (1,)), (case, row, value)
+
+def verify_literal_choices(directory, run):
+    west = """'["2000-01-01 00:00:00-0230"]'::json"""
+    east = """'["2000-01-01 00:00:00+8:59:59"]'::json"""
+    searched = f"CASE WHEN pick=1 THEN {west} END"
+    sources = {"searched": searched, "simple": f"CASE pick WHEN 1 THEN {west} ELSE {east} END",
+               "coalesce": f"coalesce({searched},{east})", "constant": f"coalesce({west},{east})"}
+    with sqlite3.connect(":memory:") as db:
+        calls = []
+        db.create_function("observed", 2, lambda role, value: calls.append(role) or value)
+        db.execute("CREATE TABLE flags(id INTEGER)")
+        db.executemany("INSERT INTO flags VALUES(?)", [(1,), (2,)])
+        db.execute("CREATE VIEW paths AS SELECT id, observed('pick',id) pick, observed('error','1997-01-01T00:00:00.000000Z') error_instant FROM flags")
+        for shape, source in sources.items():
+            for receiver, wrapper in (("value", ""), ("query", " WITH UNCONDITIONAL ARRAY WRAPPER")):
+                sql = (directory / f"sqlite-literal-choice-instant-{shape}-{receiver}.sql").read_text()
+                for path in ("$[0]", "$.absent"):
+                    expression = f"""JSON_{receiver}({source},'{path}' RETURNING timestamptz{wrapper} NULL ON EMPTY NULL ON ERROR)"""
+                    expected = run(f"""SET TIME ZONE 'UTC'; SELECT coalesce(to_char({expression},'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),'null')
+                        FROM (VALUES(1),(2)) flags(pick) ORDER BY pick""").splitlines()
+                    calls.clear()
+                    actual = [row[0] or "null" for row in db.execute(sql, (path,))]
+                    assert actual == expected and calls == ([] if shape == "constant" else ["pick", "pick"]), (shape, receiver, path, actual, expected, calls)

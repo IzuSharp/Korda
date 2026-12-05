@@ -122,6 +122,21 @@ internal static class SqliteJsonLiteralResultCases
             Save($"instant-range-{i}-{precision}-query", Sql.JsonQuery(input, bound)
                 .Returning(target).WithUnconditionalWrapper().DefaultOnError(fallback), "bound");
         }
+        var flag = Table.Define(Sql.Name("paths")).Column("pick", SqlTypes.Int32);
+        var west = Sql.Literal(Sql.Json("""["2000-01-01 00:00:00-0230"]""")).Nullable();
+        var east = Sql.Literal(Sql.Json("""["2000-01-01 00:00:00+8:59:59"]""")).Nullable();
+        var searched = Sql.Case().When(flag.Eq(Sql.One()), west).End();
+        var simple = Sql.Case(flag, Sql.NullableJsonType).When(Sql.One(), west).Else(east);
+        foreach (var (shape, source) in new[] { ("searched", searched), ("simple", simple),
+                     ("coalesce", Sql.Coalesce(searched, east)), ("constant", Sql.Coalesce(west, east)) })
+        {
+            Save("choice-instant-" + shape + "-value", Sql.JsonValue(source, bound).Returning(SqlTypes.NullableTimestampTz)
+                .DefaultOnError(Table.Define(Sql.Name("paths")).Column("error_instant", SqlTypes.NullableTimestampTz)), "bound");
+            Save("choice-instant-" + shape + "-query", Sql.JsonQuery(source, bound).Returning(SqlTypes.NullableTimestampTz)
+                .WithUnconditionalWrapper().NullOnEmpty().NullOnError(), "bound");
+        }
+        var unknownClock = Sql.Literal(Sql.Json("""["now"]""")).Nullable();
+        Refuse(Sql.JsonValue(Sql.Coalesce(searched, unknownClock), bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
         Save("offset-mixed", Sql.JsonValue(mixedInstant, Sql.Literal("$.v[0]")).Returning(SqlTypes.NullableTimestampTz).ErrorOnError(), "fixed");
         Refuse(Sql.JsonValue(mixedInstant, bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
         foreach (var invalid in new[] { "2024-01-01T00:00:00", "now", "2024-01-01T00:00:00.0000001+00:00",
