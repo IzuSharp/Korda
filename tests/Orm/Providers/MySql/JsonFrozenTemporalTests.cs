@@ -174,6 +174,27 @@ internal static class JsonFrozenTemporalTests
                     ex.Operation == "document.mysql-family.json-path.temporal-date-order") { }
             }
         }
+        foreach (bool captured in new[] { false, true })
+        {
+            var path = captured ? Sql.Value(selector) : Sql.Literal("$.v");
+            var extraction = Sql.JsonQuery(document, path);
+            foreach (var query in new[] { extraction, extraction.WithConditionalWrapper(), extraction.WithUnconditionalWrapper() })
+            {
+                var calendar = query.Returning(SqlTypes.NullableDate).DefaultOnError(Sql.Literal(error));
+                var template = SqlRenderer.Render(Sql.Select(calendar), profile);
+                foreach (var (text, expected) in new (string, DateOnly?)[]
+                {
+                    ("""{"v":[["Feb 29 2024"]]}""", leap), ("""{"v":[[[2.0240229e7]]]}""", leap),
+                    ("""{"v":[null]}""", error), ("""{"v":[["2024-02-31"]]}""", error)
+                })
+                {
+                    var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json(text));
+                    if (captured) values = values.With(selector, "$.v");
+                    if (template.Bind(values).Single(session) != expected)
+                        throw new InvalidDataException("A nested singleton changed the selected date or its error outcome.");
+                }
+            }
+        }
         var fractional = Sql.JsonQuery(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp.Precision(3));
         var rounded = SqlRenderer.Render(Sql.Select(fractional), profile);
         var midnight = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29 23:59:59.999500"}"""));

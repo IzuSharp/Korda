@@ -58,7 +58,8 @@ internal static class MySqlBoundJsonQueryTemporal
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         void Document() => writer.Write(context.CollectParameter(document.Slot, -1, document.Type,
             ParameterValueConstraint.MySqlJsonTemporalMember, member));
-        writer.Write("(WITH ");
+        bool nestedDate = query && calendar;
+        writer.Write(nestedDate ? "(WITH RECURSIVE " : "(WITH ");
         if (mysql)
         {
             // Materialize the original parameter before MySQL's JSON_TABLE rewrite.
@@ -70,7 +71,8 @@ internal static class MySqlBoundJsonQueryTemporal
             MySqlJsonNumericDocument.Write(writer, () => writer.Write("frozen_source.raw_doc"), MySqlJsonNumericDocument.Result.Document);
             writer.Write(" AS doc FROM frozen_source LIMIT 1),");
         }
-        writer.Write("frozen_words AS (SELECT j.present,JSON_TYPE(j.v) kind,JSON_UNQUOTE(j.v) word FROM ");
+        writer.Write(nestedDate ? "selected_date AS (SELECT j.present,j.v FROM " :
+            "frozen_words AS (SELECT j.present,JSON_TYPE(j.v) kind,JSON_UNQUOTE(j.v) word FROM ");
         void Input()
         {
             if (mysql) writer.Write("(SELECT doc FROM frozen_input)");
@@ -79,7 +81,17 @@ internal static class MySqlBoundJsonQueryTemporal
         }
         if (pathParameter is not null) MySqlBoundJsonPath.Write(document, pathParameter, false, writer, mysql, Input);
         else chain!.Write(document, false, writer, mysql, Input);
-        writer.Write(" AS j LIMIT 1),frozen_item AS (SELECT present,kind,");
+        writer.Write(" AS j LIMIT 1),");
+        if (nestedDate)
+        {
+            // PostgreSQL DATE input accepts a scalar inside nested singleton arrays. Keep
+            // VALUE's container error and the selector's original cardinality separate.
+            writer.Write("date_items(present,v) AS (SELECT present,v FROM selected_date UNION ALL " +
+                "SELECT present,JSON_EXTRACT(v,'$[0]') FROM date_items WHERE JSON_TYPE(v)='ARRAY' AND JSON_LENGTH(v)=1)," +
+                "frozen_words AS (SELECT present,JSON_TYPE(v) AS kind,JSON_UNQUOTE(v) AS word FROM date_items " +
+                "WHERE COALESCE(JSON_TYPE(v),'NULL')<>'ARRAY' OR JSON_LENGTH(v)<>1 LIMIT 1),");
+        }
+        writer.Write("frozen_item AS (SELECT present,kind,");
         // The lexical-preserving MySQL walk adds a terminal tilde to JSON strings containing escapes.
         writer.Write(mysql ? "IF(RIGHT(word,1)='~',LEFT(word,CHAR_LENGTH(word)-1),word)" : "word");
         writer.Write(" AS item FROM frozen_words LIMIT 1)");
