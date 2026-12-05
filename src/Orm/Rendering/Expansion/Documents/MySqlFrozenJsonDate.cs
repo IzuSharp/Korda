@@ -23,7 +23,8 @@ internal static class MySqlFrozenJsonDate
             // Only pad a six- or eight-digit integer. An oversized exponent cannot allocate a long string.
             "date_tokens AS (SELECT present,IF(num IS NULL,kind,'STRING') AS kind,CASE WHEN num IS NULL THEN text_value " +
             "WHEN LEFT(num,1)<>'-' AND exponent>=frac AND CHAR_LENGTH(digits)+exponent-frac IN (6,8) " +
-            "THEN RPAD(digits,CHAR_LENGTH(digits)+exponent-frac,'0') END AS token FROM date_digits)," +
+            "THEN RPAD(digits,CHAR_LENGTH(digits)+exponent-frac,'0') " +
+            "WHEN LEFT(num,1)<>'-' AND frac-exponent=3 AND CHAR_LENGTH(digits) IN (6,7) THEN INSERT(LPAD(digits,7,'0'),5,0,'.') END AS token FROM date_digits)," +
             "date_text AS (SELECT present,kind,CASE WHEN token REGEXP '^[~!/]([0-9]{6}|[0-9]{8})$' " +
             "THEN SUBSTRING(token,2) ELSE token END AS item FROM date_tokens)");
         // Each spelled month identifies the field order without consulting the server's locale.
@@ -37,7 +38,10 @@ internal static class MySqlFrozenJsonDate
             "WHEN mon>0 THEN CONCAT(yr,'-',LPAD(1+MOD(mon-1,12),2,'0'),'-',LPAD(dy,2,'0')) " +
             "WHEN item REGEXP '^[0-9]{6}$' THEN CONCAT(IF(LEFT(item,2)<'70','20','19'),LEFT(item,2),'-',SUBSTR(item,3,2),'-',RIGHT(item,2)) " +
             "WHEN item REGEXP '^[0-9]{8}$' THEN CONCAT(LEFT(item,4),'-',SUBSTR(item,5,2),'-',RIGHT(item,2)) " +
-            "WHEN item REGEXP '^[1-9][0-9]{7}[.][0-9]*$' THEN NULL ");
+            "WHEN item REGEXP '^[1-9][0-9]{7}[.][0-9]*$' THEN NULL " +
+            // PostgreSQL allows ordinal 366 to advance into the following year in a common year.
+            "WHEN item REGEXP '^[0-9]{4}[.][0-9]{3}$' THEN CASE WHEN CAST(LEFT(item,4) AS UNSIGNED)>=100 AND CAST(RIGHT(item,3) AS UNSIGNED) BETWEEN 1 AND 366 " +
+            "THEN CAST(MAKEDATE(CAST(LEFT(item,4) AS UNSIGNED),CAST(RIGHT(item,3) AS UNSIGNED)) AS CHAR) END ");
         // A leading four-digit year fixes the order. PostgreSQL requires matching separators.
         foreach (string separator in new[] { "-", "/", ".", " " })
         {
