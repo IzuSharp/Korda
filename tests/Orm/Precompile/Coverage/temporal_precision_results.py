@@ -161,6 +161,37 @@ def write(directory):
     }}''')
         compare(mysql, "Row" + name, f"1, {empty}, {error}", f"new {result}(2000,2,29)")
         compare(mysql, "Row" + name, f"2, {empty}, {error}", empty)
+    day = "new DateOnly(2000, 2, 29)"
+    stamp = "new DateTime(2000, 3, 1)"
+    for name, receiver, source, column, target, clr, outcomes in (
+        ("ObjectLocalStamp", "Query", "Timestamp", "ts", "Timestamp.Precision(0)", "DateTime",
+         ((1, "$", stamp), (1, '$."!:"', stamp), (2, "$.missing", "empty"))),
+        ("ObjectLocalDate", "Query", "Timestamp", "ts", "Date", "DateOnly",
+         ((1, "$", day), (2, "$", "error"))),
+        ("ClockAsDate", "Value", "Time", "t", "Date", "DateOnly",
+         ((1, "$[0]", "error"), (2, "$[0]", "(DateOnly?)null"))),
+        ("DateAsClock", "Query", "Date", "d", "Time.Precision(3)", "TimeOnly",
+         ((1, "$[*]", "error"), (2, "$[*]", "empty"))),
+    ):
+        value = f'rows.Column("{column}", SqlTypes.Nullable{source})'
+        constructor = (f'Sql.JsonObject(Sql.JsonEntry(Sql.Literal("!:"), {value}))'
+                       if name.startswith("Object") else f'Sql.JsonArray({value})')
+        policy = "NullOnNull" if name in ("ObjectLocalDate", "ClockAsDate") else "AbsentOnNull"
+        facet = "SqlTypes.Nullable" + target
+        methods.append(f'''    internal static {clr}? {name}(OrmSession s, int id, Func<string> selector, {clr}? empty, {clr}? error)
+    {{
+        var rows = Table.Define(Sql.Name("calendar_rows")).As("r");
+        return Sql.Select(Sql.Json{receiver}({constructor}.{policy}(), Sql.Value(selector(), SqlTypes.Text)).Returning({facet})
+            .DefaultOnEmpty(Sql.Value(empty, {facet})).DefaultOnError(Sql.Value(error, {facet})))
+            .From(rows).Where(rows.Column("id", SqlTypes.Int32).Eq(Sql.Value(id))).Single(s);
+    }}''')
+        empty, error = (("new TimeOnly(1,1,1)", "new TimeOnly(2,2,2)") if clr == "TimeOnly"
+                        else (f"new {clr}(1980,1,1)", f"new {clr}(1990,1,1)"))
+        for key, path, expect in outcomes:
+            expected = {"empty": empty, "error": error}.get(expect, expect)
+            calls = [f'() => WithSelector({json.dumps(path)}, get => {mode}.{name}(s, {key}, get, {empty}, {error}))'
+                     for mode in ("PrecisionOff", "PrecisionAuto")]
+            mysql.append(f'        Compare("{name}", {expected}, {", ".join(calls)});')
     for name, literal, target, result, expected in (
         ("OrdinalDate", '{"v":[["2020-034"]]}', "Date", "DateOnly", "new DateOnly(2020,2,3)"),
         ("EpochDate", '{"v":"epoch"}', "Date", "DateOnly", "new DateOnly(1970,1,1)"),
@@ -302,6 +333,13 @@ internal static class PrecisionChecks
                 throw new InvalidDataException($"{label}: expected {expected}, ordinary {a}, compiled {b}");
             observations += 2;
         }
+        T WithSelector<T>(string path, Func<Func<string>, T> query)
+        {
+            int calls = 0;
+            T result = query(() => { calls++; return path; });
+            if (calls != 1) throw new InvalidDataException($"Selector {path} was evaluated {calls} times.");
+            return result;
+        }
         void OutOfRange(string name, Func<DateTimeOffset?> operation)
         {
             try { _ = operation(); }
@@ -336,9 +374,9 @@ internal static class PrecisionChecks
             setup.ExecuteNonQuery();
             setup.CommandText = "INSERT INTO utc_array_items VALUES (1,NULL),(2,-9223372036854775808),(3,9223372036854775807)";
             setup.ExecuteNonQuery();
-            setup.CommandText = "CREATE TEMPORARY TABLE calendar_rows(id INT PRIMARY KEY,d DATE,ts DATETIME(6))";
+            setup.CommandText = "CREATE TEMPORARY TABLE calendar_rows(id INT PRIMARY KEY,d DATE,ts DATETIME(6),t TIME(6))";
             setup.ExecuteNonQuery();
-            setup.CommandText = "INSERT INTO calendar_rows VALUES (1,'2000-02-29','2000-02-29 23:59:59.999999'),(2,NULL,NULL)";
+            setup.CommandText = "INSERT INTO calendar_rows VALUES (1,'2000-02-29','2000-02-29 23:59:59.999999','23:59:59.999999'),(2,NULL,NULL,NULL)";
             setup.ExecuteNonQuery();
             setup.CommandText = "CREATE TEMPORARY TABLE temporal_rows(id INT PRIMARY KEY,payload LONGTEXT,missing DATE,invalid DATE)";
             setup.ExecuteNonQuery();
