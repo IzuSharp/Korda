@@ -10,14 +10,14 @@ internal static class SqliteJsonTemporalLiteral
     // Normalize fixed data only when the selected clock value is independent of the
     // database or host timezone. Keep its JSON shape and SQL path evaluation intact.
     internal static LiteralNode? Normalize(SqlNode source, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps,
-        bool dynamicPath, bool query, string kind)
+        bool dynamicPath, bool query, SqliteJsonTemporalReturning target)
     {
         if (source is not LiteralNode { Value: TypedLiteral.TextValue original } literal ||
-            !SqliteJsonLiteralInput.Proves(source, steps, dynamicPath, value => Canonical(value, kind) is not null, singletonArraysOnly: query))
+            !SqliteJsonLiteralInput.Proves(source, steps, dynamicPath, value => Canonical(value, target.Kind, target.Precision) is not null, singletonArraysOnly: query))
             return null;
         using var document = JsonDocument.Parse(original.Value);
         var output = new ArrayBufferWriter<byte>();
-        using (var writer = new Utf8JsonWriter(output)) Write(document.RootElement, kind, writer);
+        using (var writer = new Utf8JsonWriter(output)) Write(document.RootElement, target, writer);
         return literal with { Value = new TypedLiteral.TextValue(Encoding.UTF8.GetString(output.WrittenSpan)) };
     }
 
@@ -56,7 +56,7 @@ internal static class SqliteJsonTemporalLiteral
         return null;
     }
 
-    private static string? Canonical(JsonElement item, string kind)
+    private static string? Canonical(JsonElement item, string kind, int precision = 6)
     {
         if (item.ValueKind != JsonValueKind.String) return null;
         string text = item.GetString()!;
@@ -65,6 +65,7 @@ internal static class SqliteJsonTemporalLiteral
             return kind switch { "date" => "1970-01-01", "timestamp" => "1970-01-01T00:00:00.000000",
                 "timestamptz" => "1970-01-01T00:00:00.000000Z", _ => null };
         if (!StripOffset(ref input, out TimeSpan? offset)) return null;
+        bool negativeOffset = offset.HasValue && text[input.Length] == '-';
 
         bool hasDate = input.Length >= 10 && input[4] == '-' && input[7] == '-';
         DateOnly date = default;
@@ -86,7 +87,7 @@ internal static class SqliteJsonTemporalLiteral
 
         // PostgreSQL tokenizes compact HHMM followed by a minus sign as a date field.
         // Even -00:00 follows that lexical rule, despite being arithmetically zero.
-        if (offset.HasValue && input.Length == 4 && text.Length >= 6 && text[^6] == '-' &&
+        if (negativeOffset && input.Length == 4 &&
             !input.Contains(':')) return null;
         if (LocalClock(input, offset.HasValue) is not { } clock) return null;
         var culture = CultureInfo.InvariantCulture;
@@ -96,25 +97,52 @@ internal static class SqliteJsonTemporalLiteral
         if (kind == "timestamp") return stamp.ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff", culture);
         if (offset is null) return null;
         long utcTicks = stamp.Ticks - offset.Value.Ticks;
-        return utcTicks < DateTime.MinValue.Ticks || utcTicks > DateTime.MaxValue.Ticks ? null
-            : new DateTime(utcTicks, DateTimeKind.Utc).ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", culture);
+        if (utcTicks >= 0 && utcTicks <= DateTime.MaxValue.Ticks)
+            return new DateTime(utcTicks, DateTimeKind.Utc).ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", culture);
+
+        // A positive source offset can place the instant in 1 BC. PostgreSQL
+        // rounds before checking the physical carrier. An exact tie before
+        // its 2000 epoch rounds away from midnight at the start of year 1.
+        long quantum = TimeSpan.TicksPerMicrosecond;
+        for (int p = precision; p < 6; p++) quantum *= 10;
+        if (utcTicks < 0 && utcTicks > -quantum / 2) return "0001-01-01T00:00:00.000000Z";
+
+        // The validated source is within years 1..9999 and its explicit zone
+        // is less than one day. Only the adjacent UTC calendar day is possible.
+        string day = utcTicks < 0 ? "0000-12-31" : "10000-01-01";
+        long timeOfDay = (utcTicks % TimeSpan.TicksPerDay + TimeSpan.TicksPerDay) % TimeSpan.TicksPerDay;
+        return day + new TimeOnly(timeOfDay).ToString("'T'HH:mm:ss.ffffff'Z'", culture);
     }
 
     private static bool StripOffset(ref ReadOnlySpan<char> input, out TimeSpan? offset)
     {
         offset = null;
-        if (input.EndsWith("Z", StringComparison.Ordinal))
+        if (input.EndsWith("Z", StringComparison.OrdinalIgnoreCase))
         {
             input = input[..^1];
             offset = TimeSpan.Zero;
+            return true;
         }
-        else if (input.Length >= 6 && input[^3] == ':' && input[^6] is '+' or '-')
+        int sign = input.LastIndexOfAny('+', '-');
+        // The hyphens in an ISO calendar date are not zone delimiters.
+        if (sign < 0 || sign <= 7 && input.Length >= 10 && input[4] == '-' && input[7] == '-') return true;
+        var zone = input[(sign + 1)..];
+        int colon = zone.IndexOf(':');
+        int hourLength = colon >= 0 ? colon : zone.Length;
+        if (colon < 0 && hourLength > 2) hourLength -= 2;
+        if (hourLength is not (1 or 2) || !Digits(zone[..hourLength], out int hours) || hours > 15) return false;
+        int minutes = 0, seconds = 0;
+        if (colon >= 0)
         {
-            if (!Digits(input.Slice(input.Length - 5, 2), out int hours) || !Digits(input[^2..], out int minutes) ||
-                minutes > 59 || hours > 14 || hours == 14 && minutes != 0) return false;
-            offset = TimeSpan.FromMinutes((hours * 60 + minutes) * (input[^6] == '+' ? 1 : -1));
-            input = input[..^6];
+            var rest = zone[(colon + 1)..];
+            if (rest.Length is not (2 or 5) || !Digits(rest[..2], out minutes) ||
+                rest.Length == 5 && (rest[2] != ':' || !Digits(rest[3..], out seconds))) return false;
         }
+        else if (zone.Length > 2 && !Digits(zone[hourLength..], out minutes)) return false;
+        if (minutes > 59 || seconds > 59) return false;
+        var value = new TimeSpan(hours, minutes, seconds);
+        offset = input[sign] == '-' ? -value : value;
+        input = input[..sign];
         return true;
     }
 
@@ -160,13 +188,13 @@ internal static class SqliteJsonTemporalLiteral
         int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out value) &&
         !text.ContainsAnyExceptInRange('0', '9');
 
-    private static void Write(JsonElement item, string kind, Utf8JsonWriter writer)
+    private static void Write(JsonElement item, SqliteJsonTemporalReturning target, Utf8JsonWriter writer)
     {
         switch (item.ValueKind)
         {
             case JsonValueKind.Array:
                 writer.WriteStartArray();
-                foreach (var element in item.EnumerateArray()) Write(element, kind, writer);
+                foreach (var element in item.EnumerateArray()) Write(element, target, writer);
                 writer.WriteEndArray();
                 break;
             case JsonValueKind.Object:
@@ -174,11 +202,11 @@ internal static class SqliteJsonTemporalLiteral
                 foreach (var property in item.EnumerateObject())
                 {
                     writer.WritePropertyName(property.Name);
-                    Write(property.Value, kind, writer);
+                    Write(property.Value, target, writer);
                 }
                 writer.WriteEndObject();
                 break;
-            case JsonValueKind.String when Canonical(item, kind) is { } temporal:
+            case JsonValueKind.String when Canonical(item, target.Kind, target.Precision) is { } temporal:
                 writer.WriteStringValue(temporal);
                 break;
             default:

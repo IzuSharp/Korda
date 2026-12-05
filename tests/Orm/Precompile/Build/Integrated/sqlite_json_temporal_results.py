@@ -145,17 +145,31 @@ CONTEXT_CALLS
     {
         foreach (var (path, expected) in new (string, DateTimeOffset?)[] {
             ("$[0]", new(1999,12,31,23,59,59,999,TimeSpan.Zero)), ("$[1]", new(2024,2,29,1,45,45,123,TimeSpan.Zero)),
-            ("$[2]", null), ("$.missing", null) })
+            ("$[2]", null), ("$[3]", new(1999,12,31,8,0,1,TimeSpan.Zero)),
+            ("$[4]", new(2000,1,1,2,30,0,TimeSpan.Zero)), ("$[5]", DateTimeOffset.MinValue), ("$.missing", null) })
         {
             int calls = 0;
             if (read(session,() => { calls++; return path; }) != expected || calls != 1)
                 throw new InvalidDataException("SQLite changed a captured explicit-offset instant or path evaluation.");
         }
+        foreach (var path in new[] { "$[6]", "$[7]" })
+            ExpectOverflow(() => read(session,() => path));
     }
     foreach (var read in new Func<OrmSession,Func<string>,DateTimeOffset?>[] { NestedTemporalQueries.ExplicitOffsetQuery, OriginalNestedTemporalQueries.ExplicitOffsetQuery })
         foreach (var path in new[] { "$", "$[0]", "$[0][0]" })
             if (read(session,() => path) != new DateTimeOffset(1999,12,31,23,59,59,TimeSpan.Zero).AddTicks(9995000))
                 throw new InvalidDataException("SQLite changed the instant in an explicitly offset nested singleton.");
+    foreach (var read in new Func<OrmSession,string,DateTimeOffset?>[] { NestedTemporalQueries.CheckedInstantQuery, OriginalNestedTemporalQueries.CheckedInstantQuery })
+    {
+        ExpectOverflow(() => read(session, "$[0]"));
+        if (read(session, "$.missing") is not null) throw new InvalidDataException("An unselected instant affected an empty sequence.");
+    }
+    static void ExpectOverflow(Func<DateTimeOffset?> read)
+    {
+        try { _ = read(); }
+        catch (SqliteException error) when (error.SqliteErrorCode == 1 && error.Message.Contains("integer overflow", StringComparison.Ordinal)) { return; }
+        throw new InvalidDataException("An unrepresentable UTC instant did not fail its checked conversion.");
+    }
     foreach (var read in new Func<OrmSession,Func<string>,DateOnly?,DateOnly?,DateOnly?>[] { NestedTemporalQueries.AbsoluteDateValue, OriginalNestedTemporalQueries.AbsoluteDateValue })
     {
         foreach (var (path, expected) in new (string, DateOnly?)[] { ("$[0]", DateOnly.MinValue),
@@ -283,5 +297,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 86 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 172 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 86
+    assert len(primary) == 87 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 174 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 87

@@ -69,7 +69,7 @@ internal static class SqliteJsonPathWriter
                 absoluteDate = !temporalDocument && !literalTemporal && temporal.Kind == "date" &&
                     SqliteJsonLiteralInput.Proves(document, steps, dynamicPath, SqliteJsonAbsoluteDate.Accepts, singletonArraysOnly: query);
                 if (!temporalDocument && !literalTemporal && !absoluteDate)
-                    normalizedTemporal = SqliteJsonTemporalLiteral.Normalize(document, steps, dynamicPath, query, temporal.Kind);
+                    normalizedTemporal = SqliteJsonTemporalLiteral.Normalize(document, steps, dynamicPath, query, temporal);
             }
             if (!temporalDocument && !literalTemporal && !absoluteDate && normalizedTemporal is null)
             {
@@ -239,7 +239,7 @@ internal static class SqliteJsonPathWriter
             writer.Write(" END");
         }
         else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, writer);
-        else if (temporal is not null && !nontemporalItem && !invalidTemporal) temporal.WriteValue(query, temporalDocument || literalTemporal || normalizedTemporal is not null, writer);
+        else if (temporal is not null && !nontemporalItem && !invalidTemporal) temporal.WriteValue(query, temporalDocument || literalTemporal || normalizedTemporal is not null, normalizedTemporal is not null, writer);
         else if (nontemporalItem || invalidTemporal || query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (storedInteger) SqliteJsonStoredInteger.Write(query, writer);
