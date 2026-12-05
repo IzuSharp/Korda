@@ -77,7 +77,7 @@ internal static class JsonFrozenUtcTests
     {
         var table = Table.Define(Sql.Name("stored_utc_types")).As("status");
         var id = table.Column("id", SqlTypes.Int32);
-        var doc = table.Column("payload", Sql.NullableJsonType);
+        var doc = table.Column("payload", Sql.GetDataType<JsonText?>());
         var target = SqlTypes.NullableTimestampTz.Precision(3);
         var fallback = table.Column("fallback", target);
         var path = Sql.Literal("$.type()");
