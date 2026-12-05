@@ -14,7 +14,7 @@ REPOSITORY = Path(__file__).resolve().parents[3]
 LANGUAGE = REPOSITORY / "tests/Orm/LanguageExpansion"
 sys.path.insert(0, str(REPOSITORY))
 sys.path.insert(0, str(LANGUAGE))
-from eng.orm.catalog import advanced_json, advanced_ranges
+from eng.orm.catalog import advanced_arrays, advanced_json, advanced_ranges
 import source_catalog
 from upstream_audit import check as audit_upstream
 
@@ -360,11 +360,11 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
             ("model.operator-converse", "condition.three-valued",
              ["model.a05.extendedrowoperations.converse", *[f"model.n01.row{op}.read-converse" for op in ("ge", "gt", "le", "lt")]]),
     }
-    convenience = {row["DocumentationId"]: row for row in (*advanced_json.bindings(), *advanced_ranges.bindings())}
+    convenience = {row["DocumentationId"]: row for row in (*advanced_arrays.bindings(), *advanced_json.bindings(), *advanced_ranges.bindings())}
     for key, row in registered.items():
         if row["Assembly"].startswith("Korda.Orm.AdvancedTypes,"):
             if row != convenience.pop(row["DocumentationId"], None):
-                raise ValueError(f"ORMPC026 invalid advanced JSON binding {row['DocumentationId']}")
+                raise ValueError(f"ORMPC026 invalid advanced convenience binding {row['DocumentationId']}")
             continue
         if row["DocumentationId"] == "M:Korda.Orm.MutationModel.GetWith(Korda.Orm.Mutation)":
             kinds = ("delete", "insert", "merge", "update")

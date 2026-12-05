@@ -17,6 +17,26 @@ internal static partial class ArrayQueryCases
             [Case(() => Sql.Select(Sql.Cardinality(Integers, Integers.Value(RuntimeArray))))],
             ["array.captured-value"], "WholeArrayCapture", ", SqlArray<int> RuntimeArray");
 
+        VerifyCases(basis, profiles,
+            [Case(() => Sql.Select(Sql.Field(Arrays.Contains(Sql.Array(Sql.ArrayType(SqlTypes.NullableInt32),
+                Sql.Literal((int?)1), Sql.Literal((int?)null, SqlTypes.NullableInt32)), Sql.Literal((int?)3))))),
+             Case(() => Sql.Select(Sql.Field(Sql.ArrayContains(Sql.ArrayType(SqlTypes.NullableInt32),
+                Sql.Array(Sql.ArrayType(SqlTypes.NullableInt32), Sql.Literal((int?)1), Sql.Literal((int?)null, SqlTypes.NullableInt32)),
+                Sql.Literal((int?)3)))))],
+            [], "ScalarMembershipAndContainment");
+
+        int position = 1;
+        var table = Table.Define(Sql.Name("adv_array"));
+        VerifyCases(basis, profiles,
+            [Case(() => Sql.Select(Arrays.Element(table.Column("v", Sql.ArrayType(SqlTypes.NullableInt32).Type), position)).From(table)),
+             Case(() => Sql.Select(Arrays.Element(table.Column("v", Sql.ArrayType(SqlTypes.Int32).Type), position, SqlTypes.NullableInt32)).From(table)),
+             Case(() => Sql.Select(Arrays.Element(table.Column("s", Sql.ArrayType(SqlTypes.Text).Type), position)).From(table)),
+             Case(() => Sql.Select(Arrays.Element<string>(table.Column("s", Sql.ArrayType(SqlTypes.Text).Type), position, SqlTypes.Text)).From(table)),
+             Case(() => Sql.Select(Arrays.Element(table.Column("v", SqlTypes.Nullable(Sql.ArrayType(SqlTypes.Int32).Type)), position)).From(table)),
+             Case(() => Sql.Select(Sql.Field(Arrays.Contains<int>(table.Column("v", SqlTypes.Nullable(Sql.ArrayType(SqlTypes.NullableInt32).Type)),
+                 Sql.Literal(3)))).From(table))],
+            [], "OneBasedSequencePosition", ", int position", declarations: "var table = Table.Define(Sql.Name(\"adv_array\"));");
+
         int first = 7, second = -3;
         VerifyCases(basis, profiles,
             [Case(() => Sql.Select(Sql.ArrayGet(Integers, Sql.Array(Integers, Sql.Value(first)), Sql.One(), SqlTypes.NullableInt32))),

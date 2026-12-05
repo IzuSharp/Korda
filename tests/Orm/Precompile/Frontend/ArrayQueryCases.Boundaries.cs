@@ -22,6 +22,8 @@ internal static partial class ArrayQueryCases
                 int WrongType(OrmSession s) =>
                     Sql.Select(Sql.ArrayRemove(Integers, Numbers, Sql.One()).WithArrayRemoveRemove(Sql.Literal("wrong"))
                         .GetArrayRemoveRemove().AsField(SqlTypes.Int32)).First(s);
+                int? NonRepeatablePosition(OrmSession s, int position) =>
+                    Sql.Select(Arrays.Element(Numbers, position)).First(s);
                 int WrongModel(OrmSession s) => Sql.Select(Numbers.GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(s);
             }
             """;
@@ -35,7 +37,8 @@ internal static partial class ArrayQueryCases
             var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
                 Convert.ToHexStringLower(source.GetChecksum().AsSpan()), policy, profiles, catalog.Bindings, catalog.Matches, default);
             if (sites is not [{ Plan: null, Diagnostic.Code: "ORMPC004" }, { Plan: null, Diagnostic.Code: "ORMPC008" },
-                { Plan: null, Diagnostic.Code: "ORMPC008" }] || sites[1].Diagnostic!.Message != typeError || sites[2].Diagnostic!.Message != modelError)
+                { Plan: null, Diagnostic.Code: "ORMPC004" }, { Plan: null, Diagnostic.Code: "ORMPC008" }] ||
+                sites[1].Diagnostic!.Message != typeError || sites[3].Diagnostic!.Message != modelError)
                 throw new InvalidDataException("Array model and unproved source diagnostics: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
         }
 

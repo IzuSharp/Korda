@@ -124,6 +124,12 @@ internal static class StructuralInputEmitter
                     var item = input.Call.TargetMethod.TypeArguments.Single().ToDisplayString(TypeName);
                     names[ordinal] = $"{Orm}Sql.Array({Orm}Sql.ArrayType({state}.Declaration), new {Orm}Field<{item}>[] {{ {string.Join(", ", slots.Select(Field))} }})";
                 }
+                else if (input.Method.ResultRuleId == "advanced.array-position")
+                {
+                    fields.Add("internal readonly int Position;");
+                    assignments.Add("Position = " + name + ";");
+                    names[ordinal] = state + ".Position";
+                }
                 else if (textArray)
                     names[ordinal] = $"new {Orm}Field<string?>[] {{ {string.Join(", ", slots.Select(Field))} }}";
                 else if (sequence)
@@ -135,7 +141,7 @@ internal static class StructuralInputEmitter
                     names[ordinal] = slot.ElementIndex is null ? Field(slot) : $"{Orm}Sql.Array({Orm}Sql.ArrayType({Orm}SqlTypes.Int32), {Field(slot)})";
                 else throw RewriteVerifier.Invalid("The scalar array input has an unexpected number of snapshots.");
             }
-            else if (input.Method.ResultRuleId is "window.captured" or "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
+            else if (input.Method.ResultRuleId is "advanced.array-position" or "window.captured" or "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
             {
                 string type = argument.Parameter!.Type.ToDisplayString(TypeName);
                 string local = "argument" + ordinal;
@@ -208,6 +214,8 @@ internal static class StructuralInputEmitter
             string frozen = slot.TypeSource == StructuralInputType.Temporal
                 ? TemporalSnapshot(input.Call.TargetMethod.Name, raw)
                 : $"{Orm}ParameterCapture.Capture({sqlType}, {raw})";
+            if (input.Method.ResultRuleId == "advanced.array-position")
+                frozen = $"{Orm}Compilation.CompiledSqlValues.CaptureArrayPosition({raw})";
             assignments.Add($"C{slot.Ordinal} = {frozen};");
         }
 
