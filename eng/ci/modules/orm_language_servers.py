@@ -71,9 +71,10 @@ _FIXTURES = {
     **{"Documents/" + file: ("documents", _PG_DOC) for file in (
         "verify.py", "PostgresJsonValueCases.cs", "DocumentCases.cs", "JsonModelCases.cs",
         "XmlModelCases.cs", "ArrayModelCases.cs", "DocumentInspectionCases.cs", "DocumentProfileCases.cs",
-        "SqliteJsonPathCases.cs", "SqliteJsonDocumentChoiceCases.cs", "SqliteJsonDecimalCases.cs",
+        "SqliteJsonPathCases.cs", "SqliteJsonDocumentChoiceCases.cs", "SqliteJsonDecimalCases.cs", "SqliteJsonTemporalItemCases.cs",
         "SqliteJsonRegexCases.cs", "SqliteJsonColumnPathCases.cs", "SqliteJsonScalarWireCases.cs",
         "sqlite_json_paths.py", "sqlite_json_doc_choice.py", "sqlite_json_decimal.py", "sqlite_json_regex.py",
+        "sqlite_json_temporal_items.py",
         "sqlite_json_column_paths.py", "sqlite_json_scalar_wire.py", "sqlite_json_query_wire.py",
     )},
     "Documents/MySqlTemporalPrecisionCases.cs": _DOCUMENTS,
