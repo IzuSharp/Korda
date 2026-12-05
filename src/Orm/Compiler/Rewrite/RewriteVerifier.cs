@@ -10,8 +10,8 @@ internal sealed record SiteReplacement(InvocationExpressionSyntax Original, Invo
     string GeneratedPath, string GeneratedSource)
 {
     internal LocalQueryReplacement? Local { get; init; }
-    internal ImmutableArray<LocalDeclarationStatementSyntax> PureDeclarations { get; init; } = [];
-    internal TextSpan Region => !PureDeclarations.IsEmpty ? TextSpan.FromBounds(PureDeclarations[0].SpanStart,Original.Span.End) : Local?.Region ?? Original.Span;
+    internal ImmutableArray<(LocalDeclarationStatementSyntax Original, StatementSyntax Replacement)> Declarations { get; init; } = [];
+    internal TextSpan Region => !Declarations.IsEmpty ? TextSpan.FromBounds(Declarations[0].Original.SpanStart, Original.Span.End) : Local?.Region ?? Original.Span;
 }
 
 internal sealed record LocalQueryReplacement(InvocationExpressionSyntax OriginalInitializer, ExpressionSyntax Initializer,
@@ -66,14 +66,14 @@ internal static class RewriteVerifier
                         if (originalDefinition.SyntaxTree != tree || !site.Region.Contains(originalDefinition.Span) ||
                             !replacements.TryAdd(originalDefinition, discarded))
                             throw Invalid("Duplicate or stale query definition.");
-                foreach (var statement in site.PureDeclarations)
+                foreach (var (statement, replacement) in site.Declarations)
                 {
                     if (statement.SyntaxTree != tree || !site.Region.Contains(statement.Span) || statement.ContainsDirectives)
                         throw Invalid("Stale CTE declaration.");
-                    string breaks = new(statement.ToString().Where(c => c is '\r' or '\n').ToArray());
-                    var empty = SyntaxFactory.EmptyStatement().WithLeadingTrivia(statement.GetLeadingTrivia())
-                        .WithTrailingTrivia(SyntaxFactory.ParseTrailingTrivia(breaks).AddRange(statement.GetTrailingTrivia()));
-                    if (!replacements.TryAdd(statement,empty)) throw Invalid("Overlapping CTE declaration.");
+                    string breaks = new(statement.ToString().Where(SyntaxFacts.IsNewLine).ToArray());
+                    var updated = replacement.WithLeadingTrivia(statement.GetLeadingTrivia())
+                        .WithTrailingTrivia(SyntaxFactory.ParseLeadingTrivia(breaks).AddRange(statement.GetTrailingTrivia()));
+                    if (!replacements.TryAdd(statement, updated)) throw Invalid("Overlapping CTE declaration.");
                 }
                 foreach (var ancestor in site.Original.AncestorsAndSelf().OfType<ExpressionSyntax>())
                 {

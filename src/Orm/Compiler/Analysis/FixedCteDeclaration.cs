@@ -28,7 +28,20 @@ internal static partial class NameInspectionLiteral
     {
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
         object result;
-        if (binding.ResultRuleId == "metadata.cte-prefix")
+        if (binding.ResultRuleId == "cte.query-model")
+        {
+            result = binding.OperationId switch
+            {
+                "cte.as" when args is [var name, var select] =>
+                    Sql.Cte(Text(name.Value), ClosedProjection(select.Value, matcher, bindings, allowSourceAlias: true)),
+                "cte.replace-materialization" when args is [var definition, var mode] &&
+                    Declaration(definition.Value, matcher, bindings) is Cte<DynamicRecord> cte &&
+                    mode.Value.ConstantValue is { HasValue: true, Value: int materialization } =>
+                    cte.Materialize((CteMaterialization)materialization),
+                _ => throw new UnprovenOperand()
+            };
+        }
+        else if (binding.ResultRuleId == "metadata.cte-prefix")
         {
             if (call.TargetMethod.Name is nameof(Sql.With) or nameof(Sql.WithRecursive))
             {
