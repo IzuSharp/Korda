@@ -180,6 +180,10 @@ internal static partial class StructuralDocumentConstructor
     internal static object WithType(SqlTypeDescriptor descriptor, ITypeOperation operation, IOperation at)
     {
         object Apply<T>(SqlType<T> basis) => operation.Run(SqlTypes.Define(descriptor, basis));
+        if (descriptor == PostgresNetworkTypes.Inet.Type.Descriptor) return Apply(PostgresNetworkTypes.Inet.Type);
+        if (descriptor == PostgresNetworkTypes.NullableInet.Descriptor) return Apply(PostgresNetworkTypes.NullableInet);
+        if (descriptor == PostgresNetworkTypes.Cidr.Type.Descriptor) return Apply(PostgresNetworkTypes.Cidr.Type);
+        if (descriptor == PostgresNetworkTypes.NullableCidr.Descriptor) return Apply(PostgresNetworkTypes.NullableCidr);
         return (descriptor.Id.Value, descriptor.Nullability) switch
         {
             ("int8", SqlNullability.NonNull) => Apply(SqlTypes.Int8),

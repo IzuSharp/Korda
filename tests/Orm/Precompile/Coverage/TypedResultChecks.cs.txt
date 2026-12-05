@@ -33,7 +33,7 @@ internal static class Checks
             // PostgreSQL interval and locator cases
         }
 
-        void Wire(string method, JsonText document, object expected, bool nullable, Func<JsonText, object?> original, Func<JsonText, object?> compiled)
+        void Wire(string method, JsonText document, object? expected, bool nullable, Func<JsonText, object?> original, Func<JsonText, object?> compiled)
         {
             bool duration = method.EndsWith("DayToSecond", StringComparison.Ordinal);
             CheckReader(original, 0);
@@ -43,12 +43,9 @@ internal static class Checks
             void CheckReader(Func<JsonText, object?> read, int expectedHits)
             {
                 long priorHits = hits, priorMisses = misses;
-                if (!Equals(read(document), expected)) throw new InvalidDataException($"Wrong PostgreSQL wire value for {method}.");
-                try
-                {
-                    if (read(empty) is not null || !nullable) throw new InvalidDataException($"Wrong empty outcome for {method}.");
-                }
-                catch (KordaOrmException error) when (!nullable && error.Code == "KORM-MAP-003") { }
+                if (expected is null) CheckNull(document);
+                else if (!Equals(read(document), expected)) throw new InvalidDataException($"Wrong PostgreSQL wire value for {method}.");
+                CheckNull(empty);
                 if (duration)
                 {
                     try
@@ -60,6 +57,15 @@ internal static class Checks
                 }
                 if (hits != priorHits + expectedHits || misses != priorMisses)
                     throw new InvalidDataException($"Incorrect PostgreSQL wire dispatch at {method}.");
+
+                void CheckNull(JsonText input)
+                {
+                    try
+                    {
+                        if (read(input) is not null || !nullable) throw new InvalidDataException($"Wrong SQL NULL outcome for {method}.");
+                    }
+                    catch (KordaOrmException error) when (!nullable && error.Code == "KORM-MAP-003") { }
+                }
             }
         }
 
