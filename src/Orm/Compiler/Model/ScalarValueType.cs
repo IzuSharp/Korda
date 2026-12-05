@@ -161,7 +161,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
         (descriptor == SqlTypes.UInt64.Descriptor ? UInt64 : null) ??
-        Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??
+        PostgresDeclarationRecipe.Result(descriptor) ??
         (descriptor.Id.Value == "xml" && descriptor.ClrIdentity == SqlXml.Type.Descriptor.ClrIdentity ? Xml : null) ??
         Array.Find(DocumentScalar.Carriers, entry => entry.Descriptor == descriptor) ??
         Array.Find(Types, entry => entry.Descriptor.ClrIdentity == descriptor.ClrIdentity) ??
