@@ -8,13 +8,13 @@ internal static class MySqlJsonQueryTemporal
             return false;
         var optional = MySqlJsonTemporal.Optional(target) ?? target;
         string? store = MySqlJsonTemporal.Store(optional);
-        if (store is not ("DATE" or "TIME(6)" or "DATETIME(6)") ||
+        if (store is null ||
             node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
             SqliteJsonFixedInput.Select(document, steps) is not { } item ||
             SqlSemanticBuilder.RelationalFieldType(item) is not { } source ||
-            (MySqlJsonTemporal.Optional(source) ?? source) != optional)
+            !ExactlyRepresentable(source, optional))
             return false;
         bool omitNull = document is { Operation: FunctionId.JsonArray, NullPolicy: DocumentNullPolicy.Absent,
             Arguments.Length: 1 } && steps.Count == 1;
@@ -51,6 +51,16 @@ internal static class MySqlJsonQueryTemporal
             else
                 MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);
         }
+    }
+
+    private static bool ExactlyRepresentable(SqlTypeDescriptor source, SqlTypeDescriptor target)
+    {
+        var optional = MySqlJsonTemporal.Optional(source) ?? source;
+        if (optional == target) return true;
+        // A captured temporal has already passed the source precision check. Widening
+        // its fractional precision cannot round at a tie or carry into the next day.
+        return optional.Facets.Precision is int input && target.Facets.Precision is int output &&
+            input >= 0 && input < output && (optional with { Facets = optional.Facets with { Precision = output } }) == target;
     }
 
     private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.json-table-path.default-scope",

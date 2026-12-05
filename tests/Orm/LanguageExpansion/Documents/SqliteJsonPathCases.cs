@@ -301,6 +301,18 @@ internal static class SqliteJsonPathCases
         {
             var target = SqlTypes.NullableTimestampTz.Precision(precision);
             var utcFallback = Sql.Value(Sql.Param("utcFallback", target));
+            var utcSource = Sql.Value(Sql.Param("utcSource", target));
+            var facetDocument = Sql.JsonArray(utcSource);
+            var widened = Sql.JsonQuery(facetDocument, utcPath).Returning(SqlTypes.NullableTimestampTz);
+            var rounded = Sql.JsonValue(facetDocument, utcPath).Returning(SqlTypes.NullableTimestampTz.Precision(0));
+            foreach (var (label, field) in new[] { ("widen", widened), ("round", rounded) })
+            {
+                var slots = new List<ParameterNode>();
+                var sql = new TestWriter(profile, slots.Add).Render(field.Node);
+                if (!slots.SequenceEqual(new[] { utcSource.Node }))
+                    throw new InvalidOperationException("The temporal constructor must bind its source once.");
+                File.WriteAllText(Path.Combine(directory, $"sqlite-path-utc-{label}-{precision}.sql"), "SELECT " + sql);
+            }
             var valueResult = Sql.JsonValue(utcArray, Sql.Literal("$[0] ? (@ != null)")).Returning(target)
                 .DefaultOnEmpty(utcFallback);
             var queryResult = Sql.JsonQuery(utcArray, utcPath).Returning(target)

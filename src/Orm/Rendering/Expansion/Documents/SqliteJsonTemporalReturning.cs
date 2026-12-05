@@ -22,14 +22,9 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     {
         if (SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true) is not { } value ||
             SqlSemanticBuilder.RelationalFieldType(value) is not { } type) return false;
-        return Kind switch
-        {
-            "date" => type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor,
-            "time" => type == SqlTypes.Time.Descriptor || type == SqlTypes.NullableTime.Descriptor,
-            "timestamp" => type == SqlTypes.Timestamp.Descriptor || type == SqlTypes.NullableTimestamp.Descriptor,
-            "timestamptz" => type == SqlTypes.TimestampTz.Descriptor || type == SqlTypes.NullableTimestampTz.Descriptor,
-            _ => false
-        };
+        // The SQLite codec stores six fractional digits for every declared source
+        // precision. The result precision controls rounding of the selected value.
+        return Target(type)?.Kind == Kind;
     }
 
     internal void WriteValue(bool query, ISqlWriter writer)
