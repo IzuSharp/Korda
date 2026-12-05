@@ -120,7 +120,8 @@ internal static partial class Program
             }
             var source = Sql.Select(SourceId, SourceSku, SourcePrice).From(Incoming);
             var feed = input.Select(source);
-            var ignore = feed.OnConflict(Id).DoNothing();
+            var conflictId = family == DatabaseFamily.Sqlite ? Books.Column("ID", SqlTypes.Int64) : Id;
+            var ignore = feed.OnConflict(conflictId).DoNothing();
             if (isMysql) Fail("KORM-DIALECT-004", () => Emit("targeted-ignore", ignore));
             else Emit("targeted-ignore", ignore);
             var changed = input.Values(Lit(9), Lit(90), Lit(900)).Returning(Sql.Project<long>(Id));

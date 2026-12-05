@@ -120,6 +120,19 @@ internal static partial class Program
             id == Users.Id, "excluded keeps target identity");
         Fails("KORM-QUERY-002", () => insert.OnConflict());
         Fails("KORM-QUERY-002", () => insert.OnConflict(Id, Id));
+        var upperId = Users.Column("ID", SqlTypes.Int64);
+        Profile(insert.OnConflict(upperId).DoNothing().Node, DatabaseFamily.Sqlite);
+        Fails("KORM-DIALECT-004", () => Profile(insert.OnConflict(upperId).DoNothing().Node, DatabaseFamily.PostgreSql));
+        Fails("KORM-QUERY-002", () => Profile(insert.OnConflict(Id, upperId).DoNothing().Node, DatabaseFamily.Sqlite));
+
+        var composite = Table.Define(new(["names"]), [new(["id", "é"], true, true)]);
+        var number = composite.Column("ID", SqlTypes.Int64);
+        var accented = composite.Column("é", SqlTypes.Int64);
+        var accentedUpper = composite.Column("É", SqlTypes.Int64);
+        var pair = Sql.InsertInto(composite, number, accented).Values(Sql.Value(1L, SqlTypes.Int64), Sql.Value(2L, SqlTypes.Int64));
+        Profile(pair.OnConflict(accented, number).DoNothing().Node, DatabaseFamily.Sqlite);
+        Fails("KORM-DIALECT-004", () => Profile(pair.OnConflict(accentedUpper, number).DoNothing().Node, DatabaseFamily.Sqlite));
+
         Fails("KORM-QUERY-002", () => insert.OnConflict(Id).DoUpdate());
         Fails("KORM-QUERY-002", () => insert.OnConflict(Id).DoUpdate(excluded, excluded));
         Fails("KORM-QUERY-002", () => update.OnAnyUniqueKey());

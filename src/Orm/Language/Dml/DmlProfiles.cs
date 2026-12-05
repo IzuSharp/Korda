@@ -95,10 +95,12 @@ internal static partial class DmlValidator
         if (target.Kind == ConflictTargetKind.Constraint && profile.Family == DatabaseFamily.Sqlite ||
             target.Kind == ConflictTargetKind.AnyUniqueKey && conflict.Action == ConflictAction.DoUpdate)
             throw Unsupported(profile, "KORM-DIALECT-004", "ConflictTarget");
-        if (target.Kind == ConflictTargetKind.Columns && !insert.Target.Keys.IsEmpty)
+        if (target.Kind == ConflictTargetKind.Columns)
         {
-            var names = target.Columns.Select(column => column.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
-            if (!insert.Target.Keys.Any(key => names.SetEquals(key.Columns) && (!key.IsPartial || target.Predicate is not null)))
+            string Key(string name) => DmlColumnNames.Key(name, profile.Family);
+            var names = DistinctTargets(target.Columns.Select(column => Key(column.Name.Segments[0])), "OnConflict");
+            if (!insert.Target.Keys.IsEmpty && !insert.Target.Keys.Any(key =>
+                    names.SetEquals(key.Columns.Select(Key)) && (!key.IsPartial || target.Predicate is not null)))
                 throw Unsupported(profile, "KORM-DIALECT-004", "ConflictKey");
         }
     }
