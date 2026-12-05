@@ -7,14 +7,13 @@ namespace Korda.Orm.Sqlite;
 internal sealed class CatalogQueries(SqliteConnection connection, CancellationToken token)
 {
     internal const string Tables = """
-        SELECT schema,name,type,wr,strict FROM pragma_table_list
-        WHERE substr(name,1,7) <> 'sqlite_' ORDER BY schema,name
+        SELECT schema,name,type,wr,strict,ncol FROM pragma_table_list ORDER BY schema,name
         """;
     internal const string Columns = """
         SELECT cid,name,type,"notnull",dflt_value,pk,hidden FROM pragma_table_xinfo(@name,@schema) ORDER BY cid
         """;
     internal const string Indexes = """
-        SELECT name FROM pragma_index_list(@name,@schema) WHERE "unique"=1 AND origin<>'pk' AND partial=0 ORDER BY seq
+        SELECT name,"unique",origin,partial FROM pragma_index_list(@name,@schema) ORDER BY seq
         """;
     internal const string IndexColumns = """
         SELECT cid,name FROM pragma_index_xinfo(@name,@schema) WHERE "key"=1 ORDER BY seqno
