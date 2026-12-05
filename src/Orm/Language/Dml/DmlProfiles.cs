@@ -64,8 +64,13 @@ internal static partial class DmlValidator
 
         if (node is DeleteNode { Using.IsEmpty: false } && family == DatabaseFamily.Sqlite)
             throw Unsupported(profile, "KORM-DIALECT-001", "DeleteUsing");
+        if (node is InsertNode { Columns.Length: > 1 } values && family != DatabaseFamily.PostgreSql)
+            DistinctTargets(values.Columns.Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "InsertInto");
         if (node is UpdateNode update && duplicateKey)
-            CheckOldRowReferences(ScalarAssignments(update.Assignments, profile), profile);
+            CheckOldRowReferences(ScalarAssignments(update.Assignments, profile), profile, "Set");
+        if (node is UpdateNode { Assignments: not [AssignmentNode] } sqliteUpdate && family == DatabaseFamily.Sqlite)
+            DistinctTargets(sqliteUpdate.Assignments.SelectMany(AssignedColumns)
+                .Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "Set");
         if (node is InsertNode { Conflict: { } conflict } insert)
             CheckConflictProfile(insert, conflict, profile);
     }
@@ -73,6 +78,8 @@ internal static partial class DmlValidator
     private static void CheckConflictProfile(InsertNode insert, ConflictNode conflict, SqlProfile profile)
     {
         var target = conflict.Target;
+        if (profile.Family == DatabaseFamily.Sqlite && conflict.Assignments.Length > 1)
+            DistinctTargets(conflict.Assignments.Select(a => DmlColumnNames.Key(a.Target.Name.Segments[0], profile.Family)), "OnConflict");
         if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
             if (target.Kind != ConflictTargetKind.AnyUniqueKey || conflict.Action != ConflictAction.DoUpdate ||
@@ -81,7 +88,7 @@ internal static partial class DmlValidator
             if (profile.Family == DatabaseFamily.MySql && insert.Source is not ValuesSource &&
                 conflict.Assignments.Any(a => Descendants(a.Value).Any(n => n is ExcludedNode)))
                 throw Unsupported(profile, "KORM-DIALECT-004", "ExcludedRequiresValues");
-            CheckOldRowReferences(conflict.Assignments, profile);
+            CheckOldRowReferences(conflict.Assignments, profile, "OnConflict");
             return;
         }
 
@@ -127,21 +134,34 @@ internal static partial class DmlValidator
         }
     }
 
-    private static void CheckOldRowReferences(IEnumerable<AssignmentNode> assignments, SqlProfile profile)
+    private static HashSet<string> DistinctTargets(IEnumerable<string> names, string operation)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var name in names)
+            if (!seen.Add(name)) throw Invalid(operation, "Target column occurs more than once.");
+        return seen;
+    }
+
+    private static void CheckOldRowReferences(IEnumerable<AssignmentNode> assignments, SqlProfile profile, string operation)
     {
         var writes = assignments.ToArray();
-        var written = writes.Select(a => a.Target.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
+        if (writes.Length < 2) return;
+        var targets = writes.Select(a => DmlColumnNames.Key(a.Target.Name.Segments[0], profile.Family)).ToArray();
+        var written = DistinctTargets(targets, operation);
         for (int i = 0; i < writes.Length; i++)
         {
             var own = writes[i].Target;
             Check(writes[i].Value, $"Assignments[{i}].Value");
             void Check(SqlNode node, string path)
             {
-                if (node is ColumnNode read && read.Relation == own.Relation &&
-                    read.Name.Segments[0] != own.Name.Segments[0] && written.Contains(read.Name.Segments[0]))
-                    throw new KordaOrmException("KORM-DIALECT-007", "OldRowAssignments",
-                        $"Assignment to '{own.Name.Segments[0]}' reads another assigned column '{read.Name.Segments[0]}' under non-simultaneous update semantics.")
-                        { Profile = profile, ExpressionPath = path };
+                if (node is ColumnNode read && read.Relation == own.Relation)
+                {
+                    var name = DmlColumnNames.Key(read.Name.Segments[0], profile.Family);
+                    if (name != targets[i] && written.Contains(name))
+                        throw new KordaOrmException("KORM-DIALECT-007", "OldRowAssignments",
+                            $"Assignment to '{own.Name.Segments[0]}' reads another assigned column '{read.Name.Segments[0]}' under non-simultaneous update semantics.")
+                            { Profile = profile, ExpressionPath = path };
+                }
                 int childIndex = 0;
                 foreach (var child in Children(node)) Check(child, $"{path}[{childIndex++}]");
             }

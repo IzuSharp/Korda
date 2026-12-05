@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using Korda.Orm;
 
-internal static class Program
+internal static partial class Program
 {
     private static readonly Table Users = Table.Define(new(["users"]), [new(["id"], true, true)]);
     private static readonly Field<long> Id = Users.Column("id", SqlTypes.Int64);
@@ -16,6 +16,7 @@ internal static class Program
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Native AOT execution");
         InsertRows();
         OldRowAndFilters();
+        AssignmentNames();
         Conflicts();
         ReturningAndCtes();
         Console.WriteLine("Typed DML, capture order, query scopes and profile validation passed.");
