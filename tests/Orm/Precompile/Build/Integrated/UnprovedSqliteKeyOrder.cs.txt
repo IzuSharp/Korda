@@ -1,0 +1,14 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class UnprovedSqliteKeyOrder
+{
+    internal static string? Read(OrmSession session, JsonText? document)
+    {
+        var table = Table.Define(Sql.Name("stable_default_words"), [new TableKeyDefinition(["id"], true, true)]);
+        return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableText)
+            .DefaultOnError(Sql.ScalarReference(Sql.Select(table.Column("word", SqlTypes.NullableText)).From(table)
+                .OrderBy(table.Column("id", SqlTypes.Int32).Asc()).LimitLiteral(1)))).Single(session);
+    }
+}

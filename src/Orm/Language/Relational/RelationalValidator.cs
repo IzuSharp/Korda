@@ -49,14 +49,16 @@ internal static class RelationalValidator
     // records only key column names. With TEXT values its equality can match multiple
     // index keys, whereas SQLite compares INTEGER, REAL and BLOB without a collation.
     internal static bool ProvesSqliteAtMostOne(QueryNode query) =>
-        ProvesAtMostOne(query, requireNonNullKeyValues: true, acceptsKeyColumn: column => column.Type.Id.Value is
+        ProvesAtMostOne(query, requireNonNullKeyValues: true, acceptsKeyEquality: (column, value) =>
+            // Non-STRICT columns can hold collated TEXT even when exposed as integers.
+            value is LiteralNode or ParameterNode && column.Type.Id.Value is
             "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64" or "decimal-integer" or
             "float32" or "float64" or "boolean" or "interval-day-second" or "binary");
 
     // SQLite takes the first row of a scalar subquery. Admit it only when this
     // actual query has a structural bound independent of invocation values.
     internal static bool ProvesAtMostOne(QueryNode query, bool requireNonNullKeyValues = false,
-        Func<ColumnNode, bool>? acceptsKeyColumn = null)
+        Func<ColumnNode, SqlNode, bool>? acceptsKeyEquality = null)
     {
         SqlNode? limit = query switch { SelectNode s => s.Limit, SetNode s => s.Limit, _ => null };
         if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } }) return true;
@@ -73,17 +75,17 @@ internal static class RelationalValidator
         if (select.From is not TableNode table || select.Where is null || !select.Joins.IsEmpty) return false;
 
         var constrained = new Dictionary<string, bool>(StringComparer.Ordinal);
-        FindEqualities(select.Where, table.Relation, constrained, acceptsKeyColumn);
+        FindEqualities(select.Where, table.Relation, constrained, acceptsKeyEquality);
         return table.Keys.Any(key => !key.IsPartial && key.Columns.All(name =>
             constrained.TryGetValue(name, out var nonNullValue) && (key.AllNotNull || !requireNonNullKeyValues || nonNullValue)));
     }
 
-    private static void FindEqualities(SqlNode condition, RelationId relation, Dictionary<string, bool> columns, Func<ColumnNode, bool>? acceptsKeyColumn)
+    private static void FindEqualities(SqlNode condition, RelationId relation, Dictionary<string, bool> columns, Func<ColumnNode, SqlNode, bool>? acceptsKeyEquality)
     {
         if (condition is JunctionNode { Operation: BooleanKind.And } conjunction)
         {
-            FindEqualities(conjunction.Left, relation, columns, acceptsKeyColumn);
-            FindEqualities(conjunction.Right, relation, columns, acceptsKeyColumn);
+            FindEqualities(conjunction.Left, relation, columns, acceptsKeyEquality);
+            FindEqualities(conjunction.Right, relation, columns, acceptsKeyEquality);
         }
         else if (condition is CompareNode { Comparison: ComparisonKind.Eq } eq)
         {
@@ -93,7 +95,7 @@ internal static class RelationalValidator
 
         void Include(SqlNode key, SqlNode value)
         {
-            if (key is ColumnNode column && column.Relation == relation && column.Name.Segments.Length == 1 && (acceptsKeyColumn?.Invoke(column) ?? true) &&
+            if (key is ColumnNode column && column.Relation == relation && column.Name.Segments.Length == 1 && (acceptsKeyEquality?.Invoke(column, value) ?? true) &&
                 (value is LiteralNode or ParameterNode || value is ColumnNode outer && outer.Relation != relation))
             {
                 string name = column.Name.Segments[0];
