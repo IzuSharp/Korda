@@ -84,6 +84,10 @@ internal static class StructuralQueryCompiler
             if (binding.ResultRuleId != "projection.dto" && rule == "field.alias" &&
                 call.Arguments.Any(a => a.Parameter is { Ordinal: 1, Type.SpecialType: SpecialType.System_String } &&
                 !a.Value.ConstantValue.HasValue)) structuralField = true;
+            if (rule == "advanced.range-membership" && call.Arguments.Any(argument =>
+                Unwrap(argument.Value) is IInvocationOperation { Instance: ILocalReferenceOperation { Type: { } owner },
+                    TargetMethod.Name: nameof(Table.Column) } && owner.ToDisplayString() == typeof(Table).FullName))
+                structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
             // The Int32 scalar recipe validates its column operand at the original call site.
             // A query over a retained table still takes the structural FROM path.

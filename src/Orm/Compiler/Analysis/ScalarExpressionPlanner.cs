@@ -142,6 +142,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where")
             return Composite(call, binding, null, id == "select.where" ? 2 : 1, false, parentGroup);
+        if (id == "advanced.range.contains")
+        {
+            var plan = Composite(call, binding, null, 2, false, parentGroup);
+            if (plan is null) return null;
+            return plan.Operands[0].Declaration?.Member is nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)
+                ? plan : Reject(call, "ORMPC012", "Range membership requires a proved integer range declaration.");
+        }
         if (id == "pg-type.range-contains")
         {
             var descriptor = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
