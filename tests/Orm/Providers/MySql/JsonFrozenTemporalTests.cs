@@ -4,8 +4,71 @@ using MySqlConnector;
 
 internal static class JsonFrozenTemporalTests
 {
+    private static void CheckTableDate(OrmSession session, SqlProfile profile)
+    {
+        void Execute(string sql) => SqlTemplates.DeclareMutation(sql, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        Execute("CREATE TEMPORARY TABLE frozen_date_rows (empty_day DATE, error_day DATE)");
+        var table = Table.Define(Sql.Name("frozen_date_rows")).As("j");
+        var input = Sql.Param("document", Sql.GetDataType<JsonText?>());
+        var member = Sql.JsonQuery(Sql.Value(input), Sql.Literal("$.day")).WithoutWrapper()
+            .Returning(SqlTypes.NullableDate).DefaultOnEmpty(table.Column("empty_day", SqlTypes.NullableDate))
+            .DefaultOnError(table.Column("error_day", SqlTypes.NullableDate));
+        var required = SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Value(input), Sql.Literal("$.day")).WithoutWrapper()
+            .Returning(SqlTypes.NullableDate).ErrorOnEmpty().ErrorOnError()).From(table), profile);
+        var query = Sql.Select(member).From(table);
+        var plan = SqlRenderer.Render(query, profile);
+        ParameterValues Values(string? json) => ParameterValues.Empty.With(input, json is null ? (JsonText?)null : Sql.Json(json));
+        var leap = Values("""{"day":"2024-02-29","unused":"now"}""");
+        var relative = Values("""{"day":"now"}""");
+        var invalid = Values("""{"day":"now","unused":1e131072}""");
+        if (plan.Bind(leap).ToList(session).Count != 0 || plan.Bind(invalid).ToList(session).Count != 0)
+            throw new InvalidDataException("An empty table evaluated the DATE projection.");
+        if (required.Bind(Values("{}")).ToList(session).Count != 0)
+            throw new InvalidDataException("An empty table invoked the unselected ERROR ON EMPTY branch.");
+        try
+        {
+            plan.Bind(relative);
+            throw new InvalidDataException("An unknown table cardinality admitted a relative date.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+            error.Operation == "document.mysql-family.json-path.temporal-domain") { }
+
+        Execute("INSERT INTO frozen_date_rows VALUES ('1990-01-02','1992-01-02')");
+        if (plan.Bind(leap).Single(session) != new DateOnly(2024, 2, 29))
+            throw new InvalidDataException("The absolute JSON date changed.");
+        Execute("INSERT INTO frozen_date_rows VALUES ('1991-03-04','1993-03-04')");
+        foreach (var (json, expected) in new (string?, DateOnly?[])[]
+        {
+            ("""{"other":"now"}""", [new(1990, 1, 2), new(1991, 3, 4)]),
+            ("""{"day":null}""", [new(1992, 1, 2), new(1993, 3, 4)]),
+            ("""{"day":[["2024-02-29"]]}""", [new(2024, 2, 29), new(2024, 2, 29)]),
+            (null, [null, null])
+        })
+        {
+            if (!plan.Bind(Values(json)).ToList(session).Order().SequenceEqual(expected) ||
+                !FrozenTableDateQuery.Read(session, json is null ? null : Sql.Json(json)).Order().SequenceEqual(expected))
+                throw new InvalidDataException("The DATE result lost its row-specific fallback or SQL null.");
+        }
+        try
+        {
+            required.Bind(Values("{}")).ToList(session);
+            throw new InvalidDataException("ERROR ON EMPTY did not run for a visited table row.");
+        }
+        catch (MySqlException error) when (profile.Family == DatabaseFamily.MySql
+            ? error.Number == 3966 && error.SqlState == "22035" : error.Number == 1242 && error.SqlState == "21000") { }
+        if (SqlRenderer.Render(query.Where(Sql.False()), profile).Bind(relative).ToList(session).Count != 0)
+            throw new InvalidDataException("A skipped DATE projection evaluated its document.");
+        try
+        {
+            plan.Bind(invalid).ToList(session);
+            throw new InvalidDataException("The original JSON document contained an out-of-range number.");
+        }
+        catch (MySqlException error) when (error.SqlState == "22003") { }
+    }
+
     internal static void Run(OrmSession session, SqlProfile profile)
     {
+        CheckTableDate(session, profile);
         JsonFrozenUtcTests.Run(session, profile);
         var source = Sql.Param("document", Sql.GetDataType<JsonText?>());
         var selector = Sql.Param("selector", SqlTypes.Text);
