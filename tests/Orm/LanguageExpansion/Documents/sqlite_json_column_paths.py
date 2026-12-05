@@ -107,23 +107,23 @@ def verify_oracle(directory, run):
 
 
 def verify_typed_inputs(directory, run):
-    # The source must become a JSONB-compatible document before any receiver may
-    # apply its missing-item or conversion defaults, independently of the result type.
+    # Compare the source error order with PostgreSQL and keep the SQLite
+    # text, JSON and binary codecs' established embedded-NUL results.
     inputs = [
-        ('{"n":"7","extra":1e131072}', "22003"),
-        (r'{"n":"7","extra":"\u0000"}', "22P05"),
-        (r'{"n":"7","extra":"\ud800"}', "22P02"),
-        (r'{"n":"7","extra":1e131072,"extra":"\u0000"}', "22003"),
-        (r'{"n":"7","extra":"\u0000","extra":1e131072}', "22P05"),
-        (r'{"n":"7","extra":"\ud800\udc00"}', "ok"),
-        (r'{"n":"7","extra":"\\u0000"}', "ok"),
-        ('{"n":"7","extra":1e309}', "ok"),
+        ('{"n":"7","extra":1e131072}', "22003", "22003"),
+        (r'{"n":"7","extra":"\u0000"}', "22P05", "ok"),
+        (r'{"n":"7","extra":"\ud800"}', "22P02", "22P02"),
+        (r'{"n":"7","extra":1e131072,"extra":"\u0000"}', "22003", "22003"),
+        (r'{"n":"7","extra":"\u0000","extra":1e131072}', "22P05", "22003"),
+        (r'{"n":"7","extra":"\ud800\udc00"}', "ok", "ok"),
+        (r'{"n":"7","extra":"\\u0000"}', "ok", "ok"),
+        ('{"n":"7","extra":1e309}', "ok", "ok"),
     ]
     domains = {"smallint": "smallint", "integer": "integer", "bigint": "bigint",
                "int8": "smallint", "uint8": "smallint", "uint16": "integer", "uint32": "bigint",
                "boolean": "boolean", "uuid": "uuid", "text": "text", "varchar": "varchar(2)",
                "binary": "bytea", "json": "jsonb"}
-    rows = ",".join(f"({i},'{doc}')" for i, (doc, _) in enumerate(inputs))
+    rows = ",".join(f"({i},'{doc}')" for i, (doc, _, _) in enumerate(inputs))
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE path_rows(doc TEXT,p TEXT)")
         for receiver in ("value", "query"):
@@ -133,7 +133,7 @@ def verify_typed_inputs(directory, run):
                     THEN RETURN 'ok'; END IF; RETURN 'unexpected'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$;
                     SELECT pg_temp.check_input(d) FROM (VALUES {rows}) rows(i,d) ORDER BY i;"""
                 observed = run(sql).splitlines()
-                assert observed == [code for _, code in inputs], (receiver, kind, observed)
+                assert observed == [code for _, code, _ in inputs], (receiver, kind, observed)
                 rendered = (directory / f"sqlite-path-input-{receiver}-{kind}.sql").read_text()
                 db.execute("CREATE TEMP VIEW selected AS " + rendered)
                 for (doc, _), code in zip(inputs, observed, strict=True):

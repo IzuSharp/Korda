@@ -5,15 +5,19 @@ internal static class SqliteJsonInputDomain
     // SQL/JSON converts the input document before selecting items or applying
     // ON ERROR. Check the original numeric lexemes, including duplicate and
     // unselected members. JSON1's numeric atoms have already lost precision.
-    internal static void WriteFailureCases(ISqlWriter writer)
+    internal static void WriteFailureCases(ISqlWriter writer, bool preserveEmbeddedNul)
     {
         // A short document with only small exponents cannot exceed PostgreSQL
         // NUMERIC's 131072 whole digits or 16383 fractional digits.
         // A run of digits has one lexical role, as does an unescaped string
         // span containing neither a quote nor a backslash. Advance whole blocks
         // through long payloads, retaining byte offsets into the original encoding.
+        // SQLite JSON text, character and byte results retain escaped U+0000.
+        // Their existing wire codecs preserve the data in all database encodings.
+        string nulProbe = preserveEmbeddedNul ? "" : "instr(d,char(92)||'u0000')>0 OR ";
+        string nulFailure = preserveEmbeddedNul ? "" : "code='u0000' OR ";
         writer.Write($$"""
-             WHEN (instr(d,char(92)||'u0000')>0 OR d GLOB ('*'||char(92)||'u[dD][89a-fA-F]???*')
+             WHEN ({{nulProbe}}d GLOB ('*'||char(92)||'u[dD][89a-fA-F]???*')
                OR (length(CAST(d AS BLOB))>=16000 OR d GLOB '*[0-9][eE][+0-9-][0-9][0-9]*')
                  AND EXISTS(SELECT 1 FROM json_tree(d) WHERE typeof(atom)='real')) AND CASE (
               WITH RECURSIVE input_bytes(doc,unit) AS MATERIALIZED (SELECT CAST(d AS BLOB),length(CAST('a' AS BLOB))),
@@ -43,8 +47,7 @@ internal static class SqliteJsonInputDomain
                     OR coefficient<>'' AND length(coefficient)+exponent-fraction>131072)
                 UNION ALL
                 SELECT e.at,1 FROM escapes e CROSS JOIN input_bytes
-                WHERE code='u0000'
-                  OR code GLOB 'ud[89ab]??' AND NOT EXISTS(
+                WHERE {{nulFailure}}code GLOB 'ud[89ab]??' AND NOT EXISTS(
                     SELECT 1 FROM escapes n WHERE n.at=e.at+6*unit AND n.code GLOB 'ud[cdef]??')
                   OR code GLOB 'ud[cdef]??' AND NOT EXISTS(
                     SELECT 1 FROM escapes n WHERE n.at=e.at-6*unit AND n.code GLOB 'ud[89ab]??')

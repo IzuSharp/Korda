@@ -211,9 +211,9 @@ internal static class SqliteJsonPathWriter
             // document or its outcome policies can hide an unsupported row value.
             writer.Write($"CASE WHEN bound_path IS NULL THEN {jsonNull} ELSE (SELECT CASE WHEN failed=2 THEN " +
                 $"json_extract('[]','KORDA-SQLITE-JSON-COLUMN-PATH') WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ");
-        // PostgreSQL validates the complete input before extracting an item for any explicit RETURNING type.
+        // Validate a stored input before extraction, preserving the SQLite character and binary domains.
         if (node.Returning is not null && !SqliteJsonLiteralInput.PortableDocument(document))
-            SqliteJsonInputDomain.WriteFailureCases(writer);
+            SqliteJsonInputDomain.WriteFailureCases(writer, preserveEmbeddedNul: !typedScalar);
         if (!rowPath) writer.Write("ELSE (SELECT CASE ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);
