@@ -194,6 +194,10 @@ def select(paths, entries, old_entries):
         elif path == EXTENDED + "ExpansionCatalog.cs":
             # The catalogue-only module byte-compares this generated file against the canonical inputs.
             suites = set()
+        elif path == "src/Orm/Language/Dml/ConflictExcludedKeys.cs":
+            suites = {"insert"}
+        elif path == "src/Orm/Language/Dml/PostgreSqlDmlNames.cs":
+            suites = {"insert", "returning", "update"}
         elif path.startswith((EXTENDED, RENDER)):
             relative = path.split("Extended/", 1)[1] if path.startswith(EXTENDED) else path[len(RENDER):]
             matches = next((value for prefix, value in SOURCE_PREFIXES.items() if relative.startswith(prefix)), None)

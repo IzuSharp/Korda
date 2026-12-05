@@ -591,7 +591,15 @@ class OrmImpactTests(unittest.TestCase):
 
     def test_dedicated_language_fixtures_start_only_their_servers(self):
         user = "tests/Orm/LanguageExpansion/"
+        insert_servers = {"insert.postgres", "insert.mysql", "insert.mariadb"}
         for paths, jobs in [
+            ([user+"Insert/verify.py"], {"insert", *insert_servers}),
+            ([user+"Insert/server_cases.py"], insert_servers),
+            ([user+"Insert/StoreReturning.cs"], {"insert", "insert.mariadb"}),
+            ([user+"Insert/Rejected.cs"], {"insert"}),
+            (["src/Orm/Rendering/Expansion/InsertStatementRenderer.cs"], {"insert", *insert_servers}),
+            (["src/Orm/Language/Dml/ConflictExcludedKeys.cs"], {"insert", *insert_servers}),
+            (["src/Orm/Language/Dml/PostgreSqlDmlNames.cs"], {"insert", "insert.postgres", "returning", "update"}),
             ([user+"Declared/server_cases.py", user+"Declared/DeclaredDdlCases.cs"],
              {"declared.mysql", "declared.mariadb", "declared.postgres"}),
             (["tests/Orm/Rendering/Program.cs"], {"declared.mysql", "declared.mariadb", "declared.postgres"}),

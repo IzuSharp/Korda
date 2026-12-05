@@ -26,7 +26,7 @@ def main():
     calls = re.findall(r"global::([A-Za-z0-9_.]+)\.EnsureRegistered\(\);", generated.read_text())
     if sorted(calls) != ["TestProducer.RawRegistrar", "TestProducer.RowRegistrar"]:
         raise AssertionError(f"Unexpected final-consumer registrations: {calls}")
-    for case in ("CONFLICT", "INVALID_SIGNATURE", "OPEN_ROW", "INVALID_HASH"):
+    for case in ("CONFLICT", "INVALID_SIGNATURE", "OPEN_ROW", "VOID_ROW", "REF_LIKE_ROW", "INVALID_HASH"):
         result = run(*build, "--no-restore", f"-p:RegistrarCase={case}", text=True,
                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         diagnostics = re.findall(r": error (\w+):", result.stdout)

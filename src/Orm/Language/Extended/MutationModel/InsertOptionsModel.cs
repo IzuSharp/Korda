@@ -13,7 +13,7 @@ public sealed partial class InsertConflictOptions
         if (active.Target.Predicate is { } index)
             v = ParameterValues.MergeCaptured(v, MutationModel.Captures(index, command.Captured));
         var arbiter = new ConflictBuilder(body, active.Target, v);
-        var map = new InsertRecord([.. active.Assignments.Select(a => new Assignment(a, MutationModel.Captures(a.Value, command.Captured)))]);
+        var map = new InsertRecord([.. active.Assignments.Select(a => new Assignment(a, MutationModel.Captures(a, command.Captured)))]);
         var predicate = active.UpdateWhere is { } where ? new Condition(where, MutationModel.Captures(where, command.Captured)) : null;
         return new(arbiter, active.Action, arbiter.BeginUpdate().Set(map), predicate);
     }

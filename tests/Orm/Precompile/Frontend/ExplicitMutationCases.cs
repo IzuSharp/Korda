@@ -14,6 +14,18 @@ internal static class ExplicitMutationCases
 {
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        const string physicalKeys = """
+            var t=Table.Define(Sql.Name("scores"),[new TableKeyDefinition(["NAME"],true,true)]);
+            var name=t.Column("name",SqlTypes.Text); var key=t.Column("NAME",SqlTypes.Text); var score=t.Column("score",SqlTypes.Int64);
+            var insert=Sql.InsertInto(t,name,score).Values(Sql.Literal("ALICE",SqlTypes.Text),Sql.Literal(7L,SqlTypes.Int64));
+            var pending=insert.OnConflict(key).BeginUpdate();
+            """;
+        KeyedTargetCases.VerifyAvailableTemplates(basis,profiles,"PhysicalConflictKeys",
+            [(physicalKeys,"pending.SetNonKeyToExcluded().AsInsert()"),
+             (physicalKeys,"pending.SetNonPrimaryKeyToExcluded().AsInsert()"),
+             (physicalKeys,"pending.SetNonConflictingKeyToExcluded().AsInsert()"),
+             (physicalKeys,"pending.Set(name,Sql.Literal(\"Reserved\",SqlTypes.Text)).SetNonConflictingKeyToExcluded().AsInsert()")]);
+
         var t = Table.Define(Sql.Name("write_rows"), [new TableKeyDefinition(["id"], true, true)]);
         var v = t.Column("v", SqlTypes.Int32);
         var w = t.Column("w", SqlTypes.NullableInt32);
