@@ -34,8 +34,39 @@ internal static class MariaStoredJsonIntegerTests
             if (actual != expected[i])
                 throw new InvalidDataException($"Stored JSON integer row {i + 1} returned {actual}, expected {expected[i]}.");
         }
+        await VerifyValues(session, connection, maximum);
         try { _ = await MariaStoredJsonIntegerQuery.Read(session, 8); }
         catch (MySqlException ex) when (ex.Number == 1690 && ex.SqlState == "22003") { return; }
         throw new InvalidDataException("An unselected sibling exceeded the input numeric range.");
+    }
+
+    private static async Task VerifyValues(OrmSession session, MySqlConnection connection, BigInteger maximum)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE selected AS SELECT * FROM stored_json_integer_results";
+        await command.ExecuteNonQueryAsync();
+        command.CommandText = """
+            INSERT INTO selected VALUES
+                (9,'{"n":" -0x_FF "}','$.n',19,-19),
+                (10,'{"n":"-0x_F__F"}','$.n',20,-20),
+                (11,'{"n":null}','$.n',21,-21),
+                (12,'{"n":"1e-20000"}','$.n',22,-22),
+                (13,'{"n":"1e65"}','$.n',23,-23)
+            """;
+        await command.ExecuteNonQueryAsync();
+        (int Id, BigInteger? Expected)[] cases = [(1, maximum), (2, 12), (3, 13), (4, -14),
+            (5, null), (6, -16), (7, 1), (9, -255), (10, -20), (11, null), (12, -22)];
+        foreach (var (id, expected) in cases)
+        {
+            var actual = await MariaStoredJsonIntegerQuery.ReadValue(session, id);
+            if (actual != expected)
+                throw new InvalidDataException($"Stored JSON_VALUE integer row {id} returned {actual}, expected {expected}.");
+        }
+        foreach (int id in new[] { 8, 13 })
+        {
+            try { _ = await MariaStoredJsonIntegerQuery.ReadValue(session, id); }
+            catch (MySqlException ex) when (ex.Number == 1690 && ex.SqlState == "22003") { continue; }
+            throw new InvalidDataException($"Expected stored JSON_VALUE integer row {id} to report numeric overflow.");
+        }
     }
 }
