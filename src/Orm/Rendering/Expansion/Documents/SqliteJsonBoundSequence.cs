@@ -14,6 +14,7 @@ internal static class SqliteJsonBoundSequence
             """CASE WHEN substr(s.arg,1,1)='"' THEN json_extract(s.arg,'$') ELSE s.arg END""");
         const string whitespace = "char(9,10,13,32)";
         string wildcard = "s.kind='[' AND trim(s.arg," + whitespace + ")='*'";
+        string wildcardStep = arrayWildcard ? " OR kind='[' AND trim(arg," + whitespace + ")='*'" : string.Empty;
         string iterate = arrayWildcard ? "(" + unwrap + " OR (" + wildcard + " AND json_type(w.item)='array'))" : unwrap;
         string wildcardValue = arrayWildcard
             ? "\n                  WHEN " + wildcard + " THEN CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) WHEN NOT c.strict_mode THEN w.item END"
@@ -36,7 +37,7 @@ internal static class SqliteJsonBoundSequence
                  NOT EXISTS(SELECT 1 FROM steps WHERE NOT (
                    kind='.' AND ({{identifier}} OR substr(arg,1,1)='"' AND json_valid(arg)) OR
                    kind='[' AND arg<>'' AND arg NOT GLOB '*[^0-9]*' AND (arg='0' OR substr(arg,1,1)<>'0')
-                     AND length(arg)<=10 AND CAST(arg AS INTEGER)<=2147483647
+                     AND length(arg)<=10 AND CAST(arg AS INTEGER)<=2147483647{{wildcardStep}}
                  )) AND EXISTS(SELECT 1 FROM tokens,config WHERE pos=length(tail)+1) FROM input
              )
             """ : "";
