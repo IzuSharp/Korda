@@ -11,8 +11,21 @@ internal sealed partial class StructuralSqlOperand
     private bool TryReadCheckedAtom(IOperation input, out object? value)
     {
         value = null;
-        if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not
-            { ResultRuleId: "atom.erased-literal" or "atom.erased-value" or "atom.frozen-value" } binding) return false;
+        if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding) return false;
+        if (binding.OperationId is "model.a03.field.nullable" or "model.a03.field.nullablereference" &&
+            call.Arguments is [var child] && call.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] } &&
+            (ScalarValueType.DocumentAtom(resultCarrier) ?? ScalarValueType.Find(resultCarrier))?.Descriptor.RuntimeClrType is { } carrierType)
+        {
+            if (Read(child.Value, child.Parameter!.Type) is not IField field)
+                throw new Unproved(call, "ORMPC004", "A nullable field requires a known SQL and CLR operand type.");
+            var original = field.TypeDescriptor;
+            var target = new SqlTypeDescriptor(original.Id, carrierType, SqlNullability.Nullable, original.Facets);
+            value = StructuralDocumentConstructor.WithType(target, new NullableField(QueryProjection.Payload(field)), call);
+            recipes.Add(binding.ReplayRecipeId!);
+            IncludesStructuralQuery = true;
+            return true;
+        }
+        if (binding.ResultRuleId is not ("atom.erased-literal" or "atom.erased-value" or "atom.frozen-value")) return false;
         var raw = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
         var carrier = call.TargetMethod.TypeArguments[0];
         var declaration = binding.ResultRuleId == "atom.frozen-value" ? FrozenDeclaration(raw.Value, call.TargetMethod) :
@@ -50,6 +63,11 @@ internal sealed partial class StructuralSqlOperand
             factory.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Contracts")
             return factory.Arguments.Single(a => a.Parameter!.Ordinal == 0);
         return null;
+    }
+
+    private sealed record NullableField(IFieldPayload Field) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => ExpressionOperand.WithType(type, Field);
     }
 
     private sealed record ErasedLiteral(object? Value) : StructuralDocumentConstructor.ITypeOperation

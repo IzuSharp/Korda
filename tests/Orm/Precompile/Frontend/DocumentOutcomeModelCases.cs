@@ -63,6 +63,11 @@ internal static partial class ArrayQueryCases
                     Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableFloat64)).Single(s);
                 static System.DateOnly? Date(OrmSession s, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("[\"2024-02-29\"]"),Sql.GetDataType<JsonText>()),
                     Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableDate)).Single(s);
+                static System.DateTimeOffset? LiftedChoice(OrmSession s, int pick, string p) => Sql.Select(
+                    Sql.JsonQuery(Sql.Coalesce(Sql.Case().When(Sql.Value(pick).Eq(Sql.One()),
+                        Sql.Literal(Sql.Json("[\"2000-01-01 00:00:00-0230\"]")).Nullable()).End(),
+                        Sql.Literal(Sql.Json("[\"2000-01-01 00:00:00+8:59:59\"]")).Nullable()), Sql.Value(p,SqlTypes.Text))
+                        .Returning(SqlTypes.NullableTimestampTz).WithUnconditionalWrapper()).Single(s);
                 static double? Dynamic(OrmSession s, string raw, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json(raw)),
                     Sql.Value(p,SqlTypes.Text)).Returning(SqlTypes.NullableFloat64)).Single(s);
                 static double? Malformed(OrmSession s, string p) => Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("[")),
@@ -75,10 +80,10 @@ internal static partial class ArrayQueryCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, sqlite, catalog.Bindings, catalog.Matches, default);
-        if (sqlite.IsEmpty || sites.Length != 4 || sites.Take(2).Any(s => s.Plan is not { } plan ||
+        if (sqlite.IsEmpty || sites.Length != 5 || sites.Take(3).Any(s => s.Plan is not { } plan ||
             sqlite.Any(profile => !plan.Variants.Single().Templates.ContainsKey(profile.Name)) ||
             !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(compilation, plan, out _, out _)) ||
-            sites[2].Diagnostic?.Code != "ORMPC004" || sites[3].Diagnostic?.Code != "ORMPC008")
+            sites[3].Diagnostic?.Code != "ORMPC004" || sites[4].Diagnostic?.Code != "ORMPC008")
             throw new InvalidDataException("Unexpected literal document sources: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
     }
 
