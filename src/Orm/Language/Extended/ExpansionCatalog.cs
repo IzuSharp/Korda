@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "ec008c24c61027c343b8c17aa0a95c5d1053dbb5d3e9a5d2d43f15dc9f833782";
+    internal const string Hash = "da4e3c4c75155794445bb7c5c5a0262ce2120bc01669a01fd547e1d8359b702f";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17766,6 +17766,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.binary-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.checked-path.exact-number", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.serialized-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-query.conditional-table-date", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.constructed-temporal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.constructed-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.fixed-path.binary-float", SqlCapabilityState.Emulated,
@@ -25667,6 +25669,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.binary-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.checked-path.exact-number", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.serialized-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-query.conditional-table-date", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.constructed-temporal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.constructed-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.fixed-path.binary-float", SqlCapabilityState.Emulated,

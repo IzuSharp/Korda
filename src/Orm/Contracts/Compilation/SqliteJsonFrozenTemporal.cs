@@ -25,8 +25,9 @@ internal static class SqliteJsonFrozenTemporal
 
     internal static void Validate(JsonText value, JsonTemporalMemberConstraint constraint, ParameterValueConstraint use)
     {
-        bool mysql = use == ParameterValueConstraint.MySqlJsonTemporalMember;
-        KordaOrmException Missing(string reason) => use == ParameterValueConstraint.SqliteJsonConditionalDateMember
+        bool mysql = use is ParameterValueConstraint.MySqlJsonTemporalMember or ParameterValueConstraint.MySqlJsonConditionalDateMember;
+        KordaOrmException Missing(string reason) => use is ParameterValueConstraint.SqliteJsonConditionalDateMember
+            or ParameterValueConstraint.MySqlJsonConditionalDateMember
             ? Unproven(mysql) : MissingContext(mysql, reason);
         ReadOnlyMemory<byte> bytes;
         try

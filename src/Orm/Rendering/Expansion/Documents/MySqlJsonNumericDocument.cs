@@ -2,7 +2,7 @@ namespace Korda.Orm;
 
 internal static class MySqlJsonNumericDocument
 {
-    internal enum Result { Document, NumericStatus, RootTypeStatus }
+    internal enum Result { Document, DocumentOrNull, NumericStatus, RootTypeStatus }
 
     // PostgreSQL accepts JSON text and converts the complete input to JSONB before
     // evaluating a SQL/JSON path. Defer this check until the SQL expression runs.
@@ -37,9 +37,12 @@ internal static class MySqlJsonNumericDocument
             "SELECT CASE " + (rootType ? "WHEN raw IS NULL THEN 2 " : "") +
             "WHEN LOCATE(0x5c7530303030,BINARY slashes)>0 OR EXISTS(SELECT 1 FROM digits " +
             "WHERE " + OutsideNumeric + ") " +
-            (result == Result.Document
-                ? "THEN CAST(ABS(CAST('-9223372036854775808' AS SIGNED)+IF(raw IS NOT NULL,0,1)) AS CHAR) ELSE raw"
-                : "THEN CAST('-9223372036854775808' AS SIGNED) ELSE " + (rootType ? "-1" : "0")) + " END FROM input_text)");
+            (result switch
+            {
+                Result.Document => "THEN CAST(ABS(CAST('-9223372036854775808' AS SIGNED)+IF(raw IS NOT NULL,0,1)) AS CHAR) ELSE raw",
+                Result.DocumentOrNull => "THEN NULL ELSE raw",
+                _ => "THEN CAST('-9223372036854775808' AS SIGNED) ELSE " + (rootType ? "-1" : "0")
+            }) + " END FROM input_text)");
     }
 
     private const string OutsideNumeric =

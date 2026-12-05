@@ -30,7 +30,7 @@ internal static class MySqlBoundJsonQueryTemporal
             MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(type) ?? type);
         if (store is null || utc.HasValue && writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00" ||
             node.Arguments is not [ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } document, var path] ||
-            writer is not RenderContext context || context.FrozenProjectionRuns(node) is not { } executes ||
+            writer is not RenderContext context ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
             return false;
@@ -38,6 +38,10 @@ internal static class MySqlBoundJsonQueryTemporal
         var chain = literalPath is not null ? MySqlJsonMemberChain.Parse(literalPath.Value, includeSimplePaths: true) : null;
         var pathParameter = path as ParameterNode;
         bool unwrapped = query && node.Wrapper is JsonWrapper.Default or JsonWrapper.Without;
+        bool? executes = context.FrozenProjectionRuns(node, out bool fromTable);
+        bool conditionalDate = fromTable && unwrapped && type.Id.Value == "date" &&
+            chain is { Strict: false, Steps: [MySqlJsonMemberChain.Member] };
+        if (!executes.HasValue && !conditionalDate) return false;
         // MySQL's native VALUE already handles literal outcomes. A dynamic
         // fallback needs the full match count before choosing a date or a default.
         bool dynamicFallback = node.OnEmpty.DefaultValue is ParameterNode or ColumnNode ||
@@ -55,7 +59,7 @@ internal static class MySqlBoundJsonQueryTemporal
         if (unwrapped) member = member with { UnwrappedQuery = true };
 
         bool calendar = type.Id.Value == "date";
-        string availability = utc.HasValue ? "json-path.frozen-utc" : query ? "json-query.frozen-temporal" : "json-value.frozen-date";
+        string availability = conditionalDate ? "json-query.conditional-table-date" : utc.HasValue ? "json-path.frozen-utc" : query ? "json-query.frozen-temporal" : "json-value.frozen-date";
         string lowering = utc.HasValue ? "document.mysql-family.frozen-utc" : "document.mysql-family.temporal-json-item";
         if (!ExpansionLowering.Emulated(context.Capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
             utc.HasValue && !context.Capabilities.Require("document.returning", availability).RequiredCodecIds.Contains("clock.utc-datetime"))
@@ -67,12 +71,24 @@ internal static class MySqlBoundJsonQueryTemporal
         void Document() => WriteDocument(true);
         void WriteDocument(bool inspectMember)
         {
-            bool validate = executes && inspectMember;
+            bool validate = executes != false && inspectMember;
+            var constraint = conditionalDate ? ParameterValueConstraint.MySqlJsonConditionalDateMember :
+                ParameterValueConstraint.MySqlJsonTemporalMember;
             var parameter = context.CollectParameter(document.Slot, -1, document.Type,
-                validate ? ParameterValueConstraint.MySqlJsonTemporalMember : ParameterValueConstraint.None, validate ? member : null);
+                validate ? constraint : ParameterValueConstraint.None, validate ? member : null);
             // MariaDB can materialize JSON_TABLE even under LIMIT 0 on the outer query.
             // Retain its typed parameter while keeping the unvisited document out of the input function.
-            writer.Write(executes ? parameter : "CASE WHEN FALSE THEN " + parameter + " ELSE NULL END");
+            writer.Write(executes != false ? parameter : "CASE WHEN FALSE THEN " + parameter + " ELSE NULL END");
+        }
+        // Both servers can materialize a constant JSON_TABLE before reading the
+        // outer table. Feed it a harmless SQL NULL on invalid input, and raise
+        // the input error in the outer projection only when a row is visited.
+        var documentResult = conditionalDate ? MySqlJsonNumericDocument.Result.DocumentOrNull : MySqlJsonNumericDocument.Result.Document;
+        if (conditionalDate)
+        {
+            writer.Write("CASE WHEN ABS(");
+            MySqlJsonNumericDocument.Write(writer, Document, MySqlJsonNumericDocument.Result.RootTypeStatus);
+            writer.Write(") IN (1,2) THEN ");
         }
         bool nestedDate = query && calendar;
         writer.Write(nestedDate ? "(WITH RECURSIVE " : "(WITH ");
@@ -84,7 +100,7 @@ internal static class MySqlBoundJsonQueryTemporal
             writer.Write("frozen_source AS (SELECT CONCAT(CONVERT(");
             Document();
             writer.Write(" USING utf8mb4),REPEAT('',@@max_allowed_packet)) AS raw_doc LIMIT 1),frozen_input AS (SELECT ");
-            MySqlJsonNumericDocument.Write(writer, () => writer.Write("frozen_source.raw_doc"), MySqlJsonNumericDocument.Result.Document);
+            MySqlJsonNumericDocument.Write(writer, () => writer.Write("frozen_source.raw_doc"), documentResult);
             writer.Write(" AS doc FROM frozen_source LIMIT 1),");
         }
         writer.Write(nestedDate ? "selected_date AS (SELECT j.present,j.v FROM " :
@@ -93,7 +109,7 @@ internal static class MySqlBoundJsonQueryTemporal
         {
             if (mysql) writer.Write("(SELECT doc FROM frozen_input)");
             // MariaDB resolves JSON_TABLE input CTEs inside its own query block.
-            else MySqlJsonNumericDocument.Write(writer, Document, MySqlJsonNumericDocument.Result.Document);
+            else MySqlJsonNumericDocument.Write(writer, Document, documentResult);
         }
         if (pathParameter is not null) MySqlBoundJsonPath.Write(document, pathParameter, false, writer, mysql, Input);
         else chain!.Write(document, false, writer, mysql, Input);
@@ -117,7 +133,10 @@ internal static class MySqlBoundJsonQueryTemporal
         if (mysql) writer.Write("(SELECT raw_doc FROM frozen_source)");
         else WriteDocument(false);
         writer.Write(" IS NULL THEN NULL WHEN present=0 THEN ");
-        MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, "frozen_item.present", store, writer);
+        // Keep the caller's qualified fallback columns visible inside the scalar SELECT.
+        string alias = conditionalDate ? MySqlJsonScalarScope.Prefix(node, writer,
+            () => ExpansionSelect.Unsupported(writer.Profile, "document.json-table-path.default-scope")) + "j" : "frozen_item";
+        MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, alias + ".present", store, writer);
         if (!query) writer.Write(" WHEN present=1 AND (kind='NULL' OR kind IS NULL) THEN NULL");
         writer.Write(" WHEN present=1 AND kind='STRING' AND ");
         string valid = "TRUE";
@@ -146,9 +165,10 @@ internal static class MySqlBoundJsonQueryTemporal
         else if (type.Id.Value == "timestamp")
             valid += " AND REPLACE(item,'T',' ')<='" + MySqlJsonTemporal.LastTimestampText + "'";
         writer.Write(valid + " THEN " + value + " ELSE ");
-        MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, "frozen_item.present", store, writer);
-        string resultSource = utc.HasValue ? "utc_result AS frozen_item" : calendar ? "date_input AS frozen_item" : "frozen_item";
+        MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, alias + ".present", store, writer);
+        string resultSource = utc.HasValue ? "utc_result AS frozen_item" : calendar ? "date_input AS " + alias : "frozen_item";
         writer.Write(" END AS " + store + ") FROM " + resultSource + ")");
+        if (conditionalDate) writer.Write(" END");
         return true;
     }
 }
