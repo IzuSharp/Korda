@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "c3cdeb2136ffc84cebe8b56a473edf1036c576b642fa2e29ae3675f4c50db900";
+    internal const string Hash = "04b09e92f7087bd568a3cff4af0b10be19c5564b65daf646f5f8423709540d10";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17698,6 +17698,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.selected-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.checked-path.temporal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.selected-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.frozen-date", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.member-chain.bound-or-literal.nullable-int16", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.member-chain", ExpansionPhase.Dialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.member-chain.bound-or-literal.nullable-int32", SqlCapabilityState.Emulated,
@@ -25591,6 +25593,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.selected-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.checked-path.temporal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.selected-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.frozen-date", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.member-chain.bound-or-literal.nullable-int16", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.member-chain", ExpansionPhase.Dialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.member-chain.bound-or-literal.nullable-int32", SqlCapabilityState.Emulated,

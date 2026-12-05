@@ -12,6 +12,8 @@ internal static class MariaJsonTemporalWriter
     private const string Separator = "(?: +|T)";
     private const string DateTime = "(?:" + Date + "(?:" + Separator + Clock + ")?|[0-9]{12}(?:[0-9]{2})?(?:[.][0-9]+)?)";
 
+    internal const string DateInputPattern = "^[[:space:]]*" + DateTime + "[[:space:]]*$";
+
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, string store, ISqlWriter writer,
         MySqlJsonSelection? chain = null)
     {

@@ -129,6 +129,27 @@ internal static class JsonFrozenTemporalTests
             if (plan.Bind(ordinary).Single(session) != leap)
                 throw new InvalidDataException("An unselected relative date changed the checked VALUE.");
         }
+        foreach (bool captured in new[] { false, true })
+        {
+            var path = captured ? Sql.Value(selector) : Sql.Literal("$.v");
+            foreach (var field in new[] { Sql.JsonValue(document, path), Sql.JsonQuery(document, path) })
+            {
+                var calendar = field.Returning(SqlTypes.NullableDate).DefaultOnError(Sql.Literal(error));
+                var plan = SqlRenderer.Render(Sql.Select(calendar), profile);
+                foreach (var (text, expected) in new (string, DateOnly?)[]
+                {
+                    ("Feb 29 2024", leap), ("29 FEBRUARY 2024", leap), ("3 mar 2000", new(2000, 3, 3)),
+                    ("February 29 1900", error), ("Apr 31 2024", error), ("epoch", new(1970, 1, 1)),
+                    ("20240229", leap)
+                })
+                {
+                    var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("{\"v\":\"" + text + "\"}"));
+                    if (captured) values = values.With(selector, "$.v");
+                    if (plan.Bind(values).Single(session) != expected)
+                        throw new InvalidDataException($"A checked calendar changed {text} for {(captured ? "captured" : "fixed")} selection.");
+                }
+            }
+        }
         var fractional = Sql.JsonQuery(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp.Precision(3));
         var rounded = SqlRenderer.Render(Sql.Select(fractional), profile);
         var midnight = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29 23:59:59.999500"}"""));

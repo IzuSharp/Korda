@@ -46,7 +46,8 @@ internal static class MySqlBoundJsonQueryTemporal
             member = new(null, type, query) { PathSlot = pathParameter.Slot };
         else return false;
 
-        string availability = utc.HasValue ? "json-path.frozen-utc" : "json-query.frozen-temporal";
+        bool calendar = type.Id.Value == "date";
+        string availability = utc.HasValue ? "json-path.frozen-utc" : query ? "json-query.frozen-temporal" : "json-value.frozen-date";
         string lowering = utc.HasValue ? "document.mysql-family.frozen-utc" : "document.mysql-family.temporal-json-item";
         if (!ExpansionLowering.Emulated(context.Capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
             utc.HasValue && !context.Capabilities.Require("document.returning", availability).RequiredCodecIds.Contains("clock.utc-datetime"))
@@ -83,12 +84,13 @@ internal static class MySqlBoundJsonQueryTemporal
         writer.Write(mysql ? "IF(RIGHT(word,1)='~',LEFT(word,CHAR_LENGTH(word)-1),word)" : "word");
         writer.Write(" AS item FROM frozen_words LIMIT 1)");
         if (utc.HasValue) MySqlBoundJsonUtcWire.WriteSource(writer);
+        if (calendar) MySqlFrozenJsonDate.WriteSource(writer, query);
         writer.Write(" SELECT CAST(CASE WHEN ");
         if (mysql) writer.Write("(SELECT raw_doc FROM frozen_source)");
         else writer.Write(context.CollectParameter(document.Slot, -1, document.Type, ParameterValueConstraint.None));
         writer.Write(" IS NULL THEN NULL WHEN present=0 THEN ");
         MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, "frozen_item.present", store, writer);
-        if (utc.HasValue && !query) writer.Write(" WHEN present=1 AND (kind='NULL' OR kind IS NULL) THEN NULL");
+        if (!query) writer.Write(" WHEN present=1 AND (kind='NULL' OR kind IS NULL) THEN NULL");
         writer.Write(" WHEN present=1 AND kind='STRING' AND ");
         string valid = "TRUE";
         if (!MySqlJsonTemporal.IsTime(store))
@@ -117,7 +119,8 @@ internal static class MySqlBoundJsonQueryTemporal
             valid += " AND REPLACE(item,'T',' ')<='" + MySqlJsonTemporal.LastTimestampText + "'";
         writer.Write(valid + " THEN " + value + " ELSE ");
         MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, "frozen_item.present", store, writer);
-        writer.Write(" END AS " + store + ") FROM " + (utc.HasValue ? "utc_result AS frozen_item)" : "frozen_item)"));
+        string resultSource = utc.HasValue ? "utc_result AS frozen_item" : calendar ? "date_input AS frozen_item" : "frozen_item";
+        writer.Write(" END AS " + store + ") FROM " + resultSource + ")");
         return true;
     }
 }

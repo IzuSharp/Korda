@@ -97,6 +97,7 @@ internal static class JsonFunctionWriter
             node = MySqlDocumentPathWriter.RequiredTextWire(node, writer);
             if (op == FunctionId.JsonValue)
             {
+                if (node.Returning?.Id.Value == "date" && MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return;
                 if (writer is RenderContext context) MySqlBoundJsonQueryTemporal.CheckValueContext(node, context);
                 node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
             }

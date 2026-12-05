@@ -82,7 +82,8 @@ internal static class SqliteJsonFrozenTemporal
                 SqlJsonTemporalContext.Missing(text, kind, false) == "temporal-transaction-start") return;
         }
         else if (CanonicalShape(text, kind) ||
-            mysql && kind == "timestamp" && CanonicalShape(text, "date")) return;
+            mysql && kind == "timestamp" && CanonicalShape(text, "date") ||
+            mysql && kind == "date" && EnglishOrCompactDate(text)) return;
         if (SqlJsonTemporalContext.Missing(text, kind, constraint.IsQuery) is { } reason)
             throw MissingContext(mysql, reason);
         if (mysql) throw Unproven(mysql);
@@ -97,6 +98,22 @@ internal static class SqliteJsonFrozenTemporal
         if (word.Length == 8 && ShortDates(word, out var mdy, out var dmy, out var ymd) &&
             (kind == "time" || mdy is null && dmy is null && ymd is null)) return;
         throw Unproven(mysql);
+    }
+
+    private static bool EnglishOrCompactDate(string text)
+    {
+        if (text.Equals("epoch", StringComparison.OrdinalIgnoreCase) || text.Length == 8 && DigitsOnly(text)) return true;
+        if (text.Length is < 10 or > 17) return false;
+        string[] fields = text.Split(' ');
+        if (fields.Length != 3 || fields[2].Length != 4 || !DigitsOnly(fields[2])) return false;
+        bool dayFirst = char.IsAsciiDigit(text[0]);
+        string month = fields[dayFirst ? 1 : 0], day = fields[dayFirst ? 0 : 1];
+        if (day.Length is < 1 or > 2 || !DigitsOnly(day)) return false;
+        var names = DateTimeFormatInfo.InvariantInfo;
+        for (int i = 1; i <= 12; i++)
+            if (month.Equals(names.GetMonthName(i), StringComparison.OrdinalIgnoreCase) ||
+                month.Equals(names.GetAbbreviatedMonthName(i), StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
     }
 
     private static bool ContainsContextDependentString(JsonElement item, string kind) => item.ValueKind switch
