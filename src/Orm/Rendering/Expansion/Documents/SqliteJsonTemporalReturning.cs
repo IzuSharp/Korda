@@ -74,6 +74,20 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     private const string DaysInMonth = "CASE WHEN m=2 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0)) " +
         "WHEN m IN (4,6,9,11) THEN 30 ELSE 31 END";
 
+    internal static void WriteIntegerDate(ISqlWriter writer)
+    {
+        // size() and integer() produce an unscaled Int32. Six digits use PostgreSQL's
+        // two-digit year window. Wider compact dates can exceed the checked CLR carrier.
+        writer.Write($$"""
+            CASE WHEN j IS NULL THEN NULL ELSE coalesce((WITH item(n) AS (SELECT CAST(j AS INTEGER)),
+              calendar(y,m,d) AS (SELECT n/10000 + CASE WHEN n<700000 THEN 2000 WHEN n<1000000 THEN 1900 ELSE 0 END,
+                n/100%100,n%100 FROM item WHERE n>=100000)
+              SELECT CASE WHEN m BETWEEN 1 AND 12 AND d BETWEEN 1 AND {{DaysInMonth}} THEN
+                CASE WHEN y>9999 THEN abs(-9223372036854775808) ELSE printf('%04d-%02d-%02d',y,m,d) END END
+              FROM calendar),1) END
+            """);
+    }
+
     internal void WriteBoundMember(bool query, ISqlWriter writer)
     {
         // Bind checked the selected lexical form. SQL distinguishes an invalid

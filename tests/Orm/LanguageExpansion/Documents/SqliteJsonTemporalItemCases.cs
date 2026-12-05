@@ -39,6 +39,31 @@ internal static class SqliteJsonTemporalItemCases
             }
         }
 
+        var date = SqlTypes.NullableDate;
+        var stored = Watch("temporal_doc", document);
+        var emptyDay = Watch("temporal_empty", table.Column("e", date));
+        var errorDay = Watch("temporal_error", table.Column("r", date));
+        foreach (var (name, path) in new[] { ("size", "$.size()"), ("integer", "$.v.integer()"),
+            ("filtered", "$.v[*].integer()?(@ > 0)"), ("strict", "strict $.v.integer()") })
+        {
+            var value = Sql.JsonValue(stored, Sql.Literal(path)).Returning(date);
+            var query = Sql.JsonQuery(stored, Sql.Literal(path)).Returning(date);
+            foreach (var (kind, projection) in new[] { ("value", value), ("plain", query), ("without", query.WithoutWrapper()),
+                ("conditional", query.WithConditionalWrapper()), ("array", query.WithUnconditionalWrapper()) })
+            {
+                var writer = new TestWriter(profile, _ => throw new InvalidOperationException("Unexpected integer date capture."));
+                var result = projection.DefaultOnEmpty(emptyDay).DefaultOnError(errorDay);
+                if (name != "size" && kind is ("conditional" or "array"))
+                {
+                    try { writer.Render(result.Node); }
+                    catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
+                    throw new InvalidOperationException("Multiple wrapped integers can form a different calendar.");
+                }
+                File.WriteAllText(Path.Combine(directory, $"sqlite-integer-date-{name}-{kind}.sql"),
+                    "SELECT " + writer.Render(result.Node) + " AS v FROM temporal_items");
+            }
+        }
+
         // A numeric item can be a compact date. An object selected by type
         // can also contain a valid date in one of its fields.
         foreach (var path in new[] { "$.v[*]?(@.type() == \"number\")", "$.v[*]?(@.type() == \"object\").d" })
