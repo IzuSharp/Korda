@@ -636,6 +636,8 @@ class OrmImpactTests(unittest.TestCase):
             (["src/Orm/Rendering/Expansion/Documents/PostgresJsonPathDefaults.cs"], {"documents", "documents.postgres"}),
             ([user+"Documents/postgres_json_value_defaults.py"], {"documents.postgres"}),
             ([user+"Documents/SqliteJsonDecimalCases.cs"], {"documents", "documents.postgres"}),
+            ([user+"Documents/SqliteJsonTemporalItemCases.cs"], {"documents", "documents.postgres"}),
+            ([user+"Documents/sqlite_json_temporal_items.py"], {"documents", "documents.postgres"}),
             ([user+"Documents/mysql_stored_paths.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlDocumentPathCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/mysql_document_paths.py"], {"documents.mysql", "documents.mariadb", "documents.postgres"}),
