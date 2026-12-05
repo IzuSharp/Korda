@@ -73,8 +73,9 @@ internal static class MySqlBoundJsonPath
             "JOIN JSON_TABLE(COALESCE(CASE WHEN " + expand + " THEN e.element ELSE w.v END,'null'),'$' COLUMNS(obj JSON PATH '$')) AS h " +
             "WHERE w.v IS NOT NULL AND " + MySqlBoundIndexRange.Keep("s.strict_mode") + "),finished_rows AS (SELECT w.ord,w.v FROM walk AS w " +
             "JOIN tokens AS t ON w.i=t.i WHERE (t.tail='' AND w.v IS NOT NULL) OR (t.strict_mode AND w.v IS NULL))," +
-            "finished AS (SELECT ROW_NUMBER() OVER(ORDER BY " + (mysql ? "f.ord" : MySqlBoundIndexRange.OrderBy("finished_rows", false)) +
-            ") AS pos,f.v,f.v IS NULL AS bad FROM finished_rows AS f)");
+            "finished AS (SELECT " + (wrapped ? "ROW_NUMBER() OVER(ORDER BY " +
+                (mysql ? "f.ord" : MySqlBoundIndexRange.OrderBy("finished_rows", false)) + ")" : "1") +
+            " AS pos,f.v,f.v IS NULL AS bad FROM finished_rows AS f)");
         if (!mysql && wrapped) WriteMariaWrapped(writer);
         else MySqlJsonMemberChain.WriteResult("finished", wrapped, writer);
     }

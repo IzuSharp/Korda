@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "5097e4d22c500e736da5fe745170a64ed3796b4ec3bc7d9c168462738f44b407";
+    internal const string Hash = "8fd722623374629ade729dabdcc043954a64ed6528a9531f7dcf927b012c2e49";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17494,6 +17494,10 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.wrapped-number", ExpansionPhase.Dialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.bound-or-literal.varchar", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.varchar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.checked-decimal", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.checked-numeric-value", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.checked-integer", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.checked-numeric-value", ExpansionPhase.Dialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.checked-path.number", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.selected-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.checked-path.temporal", SqlCapabilityState.Emulated,
@@ -25335,6 +25339,10 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.wrapped-number", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.bound-or-literal.varchar", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.varchar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.checked-decimal", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.checked-numeric-value", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.checked-integer", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.checked-numeric-value", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-value.checked-path.number", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.selected-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.checked-path.temporal", SqlCapabilityState.Emulated,

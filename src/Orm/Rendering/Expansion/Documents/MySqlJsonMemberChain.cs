@@ -127,6 +127,9 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         for (int index = 0; index < Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            // An unwrapped final step only counts hits and reads a unique item.
+            // Sorting that item's JSON can exceed the server's sort buffer.
+            bool needsOrdinal = wrapped || index + 1 < Steps.Count;
             if (Steps[index] is Filter filter)
             {
                 filter.Predicate.Write(previous, i, Strict, mysql, writer);
@@ -136,7 +139,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             if (Steps[index] is ArrayElements)
             {
                 string expand = "s.bad=0 AND COALESCE(JSON_TYPE(s.v),'NULL')='ARRAY'";
-                writer.Write(", s" + i + " AS (SELECT ROW_NUMBER() OVER(ORDER BY s.pos,e.n) AS pos," +
+                writer.Write(", s" + i + " AS (SELECT " + (needsOrdinal ? "ROW_NUMBER() OVER(ORDER BY s.pos,e.n)" : "1") + " AS pos," +
                     "CASE WHEN " + expand + " THEN e.v ELSE s.v END AS v," +
                     (Strict ? "s.bad<>0 OR COALESCE(JSON_TYPE(s.v),'NULL')<>'ARRAY'" : "0") +
                     " AS bad FROM " + previous + " AS s JOIN JSON_TABLE(CASE WHEN " + expand +
@@ -177,7 +180,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
                 " AS p JOIN JSON_TABLE(CASE WHEN JSON_TYPE(p.v)='OBJECT' THEN p.v ELSE JSON_OBJECT() END," +
                 " '$' COLUMNS(found INT EXISTS PATH " + path + ", item JSON PATH " + path + ")) AS j)");
             previous = "s" + i;
-            writer.Write(", " + previous + " AS (SELECT ROW_NUMBER() OVER(ORDER BY parent,part) AS pos,item AS v, " +
+            writer.Write(", " + previous + " AS (SELECT " + (needsOrdinal ? "ROW_NUMBER() OVER(ORDER BY parent,part)" : "1") + " AS pos,item AS v, " +
                 (Strict ? "bad<>0 OR found=0" : "0") + " AS bad FROM visible" + i +
                 (Strict ? ")" : " WHERE found=1)"));
         }

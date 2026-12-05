@@ -129,6 +129,33 @@ internal static class JsonPathExactNumberTests
         }
         catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.ColumnOrdinal == 0) { }
 
+        foreach (var (word, expected) in new (string, BigInteger?)[]
+        {
+            ("0x_1f", 31), ("-0B101_10", -22), ("+0o7_1", 57), ("-000.00", 0), ("1_2.3_4e0_2", 1234),
+            ("-0x" + max.ToString("x", System.Globalization.CultureInfo.InvariantCulture).TrimStart('0'), -max),
+            ("0x__f", -23), ("+NaN", -23), ("0d10", -23), ("1_.2", -23), ("0e-16384", -23),
+            ("1e131072", -23), ("~7", -23), ("7~", -23), ("İNf", -23), ("１２", -23)
+        })
+            if (StoredValueInteger(session, StringDocument(word), "$.n") != expected)
+                throw new InvalidDataException($"SQL/JSON numeric input changed for {word}.");
+        if (StoredValueInteger(session, Number("null"), "$.n") is not null ||
+            StoredValueInteger(session, Number("true"), "$.n") != -23 ||
+            StoredValueInteger(session, Number("1"), "$.absent") != 17 ||
+            StoredValueDecimal(session, StringDocument("  +.1_2e-2 ")) != .0012m ||
+            StoredValueDecimal(session, StringDocument("010.")) != 10m)
+            throw new InvalidDataException("SQL/JSON numeric input lost its decimal, null, missing or nonnumeric outcome.");
+        foreach (string word in new[] { "NaN", "-infinity", "1.25", "1e65", "0x1" + new string('0', 54) })
+            MustOverflow(() => StoredValueInteger(session, StringDocument(word), "$.n"), word);
+        MustOverflow(() => StoredValueDecimal(session, StringDocument("1e-29")), "decimal string scale");
+
+        var numericLimit = BigInteger.Pow(10, 131072);
+        string boundary = "0x" + numericLimit.ToString("x", System.Globalization.CultureInfo.InvariantCulture);
+        if (StoredValueDecimal(session, StringDocument(boundary)) != -23m)
+            throw new InvalidDataException("A radix outside SQL NUMERIC did not choose ON ERROR.");
+        MustOverflow(() => StoredValueDecimal(session, StringDocument("0b1" + new string('0', 435411))),
+            "a representable NUMERIC beyond physical DECIMAL");
+
+        static JsonText StringDocument(string text) => Number("\"" + text + "\"");
         static JsonText Number(string text) => JsonText.Parse("{\"n\":" + text + "}");
         static void MustOverflow<T>(Func<T> query, string value)
         {
@@ -198,4 +225,13 @@ internal static class JsonPathExactNumberTests
         Sql.Select(Sql.One()).Where(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n"))
             .Returning(SqlTypes.NullableDecimal).DefaultOnError(Sql.Literal((decimal?)1.25m, SqlTypes.NullableDecimal))
             .Eq(Sql.Literal((decimal?)1.25m, SqlTypes.NullableDecimal))).Single(session);
+
+    private static BigInteger? StoredValueInteger(OrmSession session, JsonText? document, string selector) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Value(selector, SqlTypes.Text)).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnEmpty(Sql.Value((BigInteger?)17, SqlTypes.NullableDecimalInteger))
+            .DefaultOnError(Sql.Value((BigInteger?)-23, SqlTypes.NullableDecimalInteger))).Single(session);
+
+    private static decimal? StoredValueDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnError(Sql.Literal((decimal?)-23, SqlTypes.NullableDecimal))).Single(session);
 }
