@@ -67,7 +67,7 @@ internal static class SqliteJsonPathWriter
                     item => SqliteJsonLiteralInput.Temporal(item, temporal.Kind), singletonArraysOnly: query);
                 absoluteDate = !temporalDocument && !literalTemporal && temporal.Kind == "date" &&
                     SqliteJsonLiteralInput.Proves(document, steps, dynamicPath, SqliteJsonAbsoluteDate.Accepts, singletonArraysOnly: query);
-                if (!temporalDocument && !literalTemporal && temporal.Kind is "timestamptz" or "time" or "timestamp")
+                if (!temporalDocument && !literalTemporal && !absoluteDate)
                     normalizedTemporal = SqliteJsonTemporalLiteral.Normalize(document, steps, dynamicPath, query, temporal.Kind);
             }
             if (!temporalDocument && !literalTemporal && !absoluteDate && normalizedTemporal is null)
@@ -129,7 +129,8 @@ internal static class SqliteJsonPathWriter
             if (nontemporalItem) RequireResult("nontemporal-item", "document.sqlite.json1-typed-temporal");
             if (normalizedTemporal is not null)
             {
-                if (utcResult) RequireResult("literal-offset-instant", "document.sqlite.json1-explicit-offset-instant");
+                if (temporal!.Kind == "date") RequireResult("literal-absolute-date", "document.sqlite.json1-absolute-date");
+                else if (utcResult) RequireResult("literal-offset-instant", "document.sqlite.json1-explicit-offset-instant");
                 else RequireResult("literal-local-" + temporal!.Kind, "document.sqlite.json1-local-clock");
             }
             if (absoluteDate) RequireResult("literal-absolute-date", "document.sqlite.json1-absolute-date");

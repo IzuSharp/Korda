@@ -17,6 +17,14 @@ def verify(directory, run):
     for i in range(len(values)):
         for label, wrapper in [("omit", ""), ("array", " WITH UNCONDITIONAL WRAPPER")]:
             cases.append((f"absolute-fixed-{i}-{label}", dates, f"$[{i}]", "QUERY", wrapper, "fixed"))
+    calendar = ["2024-02-29T23:30:45.125-08:00", "0001-01-01T00:00:00+14:00",
+                "2024-02-29T040506.123+05:45", "9999-12-31 11:59 PM", "2024-03-01", None]
+    for kind in ("bound", "row", "fixed"):
+        for receiver, source, paths, wrapper in [
+            ("value", calendar, [f"$[{i}]" for i in range(len(calendar))] + ["$.absent", "strict $.absent"], ""),
+            ("query", [[calendar[0]]], ["$", "$[0]", "$[0][0]", "$.absent", "strict $.absent"], " WITH UNCONDITIONAL WRAPPER")]:
+            for path in (["$[0]"] if kind == "fixed" else paths):
+                cases.append((f"calendar-{receiver}-{kind}", json.dumps(source), path, receiver.upper(), wrapper, kind))
     queries = []
     for _, doc, path, receiver, wrapper, kind in cases:
         empty = "" if kind == "fixed" else " DEFAULT make_date(1991,1,1) ON EMPTY"
@@ -47,7 +55,9 @@ def verify(directory, run):
 def verify_explicit_offsets(directory, run):
     values = ["2000-01-01T00:59:59.999500+01:00", "2024-03-01T01:00:00.000499+01:00",
               "0001-01-01T14:00:00+14:00", "9999-12-31T09:59:59.999999-14:00",
-              "2024-02-28T23:30:45.123-02:15", "2024-02-29T12:34:56Z", None]
+              "2024-02-28T23:30:45.123-02:15", "2024-02-29T12:34:56Z", None,
+              "2024-02-29T040506.123+05:45", "2024-02-29 040506.123+05:45", "2024-02-29T12:34+05:45",
+              "2024-02-29 23:30:45-08:00", "2000-01-01 005959.999500+01:00"]
     empty = "1991-01-01T00:00:00.000000Z"
     error = "1992-01-01T00:00:00.000000Z"
     cases = []
@@ -93,7 +103,8 @@ def verify_explicit_offsets(directory, run):
 def verify_local_clocks(directory, run):
     times = ["12:34", "12:34:56.123", "00:00:00-14:00", "23:59:59.999500+14:00",
              "12:34:56.000001-07:00", "12:34:56Z", None, "0405", "040506.000001", "04:05 PM",
-             "4:05 am", "12:00 AM", "12:00 PM", "1:23:45.1234 PM", "235959.999500"]
+             "4:05 am", "12:00 AM", "12:00 PM", "1:23:45.1234 PM", "235959.999500", "2024-02-29 23:30:45.125-08:00",
+             "0001-01-01 00:00:00+14:00", "2024-02-29 4:05 PM", "2024-02-29 23:59:59.999500"]
     stamps = ["1999-12-31 23:59:59.999500", "2000-01-01T00:00:00.000500+14:00",
               "0001-01-01T00:00:00+14:00", "2024-02-29", "2024-02-29T12:34",
               "2024-02-29T23:59:59.999500Z", None, "2024-01-02T040506.123",

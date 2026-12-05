@@ -114,6 +114,10 @@ foreach (int limit in new[] { 32766, 41 })
                 throw new InvalidDataException($"Static temporal document returned {value} with {calls} path captures.");
         }
     }
+    Static(NestedTemporalQueries.CalendarDateValue, OriginalNestedTemporalQueries.CalendarDateValue, "$[0]", DateOnly.MinValue);
+    Static(NestedTemporalQueries.CalendarDateValue, OriginalNestedTemporalQueries.CalendarDateValue, "$[1]", new DateOnly(2024,2,29));
+    Static(NestedTemporalQueries.CalendarClockQuery, OriginalNestedTemporalQueries.CalendarClockQuery, "$", new TimeOnly(16,5));
+    Static(NestedTemporalQueries.CalendarUtcQuery, OriginalNestedTemporalQueries.CalendarUtcQuery, "$[0]", new DateTimeOffset(2024,2,28,22,20,6,123,TimeSpan.Zero));
     Static(NestedTemporalQueries.StaticDateValue, OriginalNestedTemporalQueries.StaticDateValue, "$.v[0]", new DateOnly(2024,2,29));
     Static(NestedTemporalQueries.StaticDateQuery, OriginalNestedTemporalQueries.StaticDateQuery, "$[0]", new DateOnly(2024,2,29));
     Static(NestedTemporalQueries.StaticTimeValue, OriginalNestedTemporalQueries.StaticTimeValue, "$.v[0]", new TimeOnly(12,13,14,124));
@@ -208,5 +212,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 83 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 166 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 83
+    assert len(primary) == 86 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 172 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 86
