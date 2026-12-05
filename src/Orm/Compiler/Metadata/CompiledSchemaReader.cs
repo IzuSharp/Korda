@@ -76,11 +76,8 @@ internal static class CompiledSchemaReader
                 if (read.Snapshot is not { } schema || !read.Diagnostics.IsEmpty)
                     throw SchemaDiagnosticSource.Invalid("Stale or invalid compiled schema chunks.", Tables(owner, group.Key));
                 string? origin = null;
-                if (isSource)
-                {
-                    if (!originals.Remove(group.Key, out var source)) throw Invalid("Unowned physical schema declaration.");
-                    origin = source.Original.File.LogicalPath;
-                }
+                // CLI-generated source owns its verified metadata without requesting a second SDK generation.
+                if (isSource && originals.Remove(group.Key, out var source)) origin = source.Original.File.LogicalPath;
                 var (symbols, fingerprint, tables) = SchemaSymbolResolver.Resolve(compilation, owner, contracts!, schema);
                 models.Add(new(new(owner.Identity.GetDisplayName(), referenceHash, group.Key,
                     group.First().CanonicalHash, fingerprint, origin), schema, symbols, tables));
