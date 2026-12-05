@@ -4,6 +4,8 @@ using System.Diagnostics.Metrics;
 using System.Security.Cryptography;
 using System.Text.Json;
 
+internal enum WireStatus { Ready, QuotedReady }
+
 internal static class Checks
 {
     private static bool? HstoreEntries(System.Collections.Immutable.ImmutableDictionary<string,string?>? value) =>
