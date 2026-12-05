@@ -54,6 +54,7 @@ internal static class SqliteJsonPathWriter
         bool temporalDocument = false;
         bool literalTemporal = false;
         bool absoluteDate = false;
+        bool invalidTemporal = false;
         LiteralNode? normalizedTemporal = null;
         bool nontemporalItem = temporal is not null && query && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
         if (temporal is not null && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice)))
@@ -71,7 +72,23 @@ internal static class SqliteJsonPathWriter
                     normalizedTemporal = SqliteJsonTemporalLiteral.Normalize(document, steps, dynamicPath, query, temporal.Kind);
             }
             if (!temporalDocument && !literalTemporal && !absoluteDate && normalizedTemporal is null)
-                throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
+            {
+                var context = dynamicPath ? null : SqliteJsonTemporalLiteral.ConversionRestriction(document, steps, query, temporal.Kind);
+                invalidTemporal = context == "invalid-temporal-literal";
+                if (context is not null && !invalidTemporal)
+                {
+                    var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
+                    string receiver = query ? "json-query" : "json-value";
+                    string variant = "sqlite." + receiver + "." + context;
+                    string reason = "document.sqlite.json-path." + context;
+                    if (capabilities.Find("document." + receiver, variant) is { State: SqlCapabilityState.Unsupported } selected &&
+                        selected.ReasonId == reason && capabilities.Find("document.returning", variant) is { State: SqlCapabilityState.Unsupported } result &&
+                        result.ReasonId == reason)
+                        throw Reject(context, "The selected temporal input needs a context setting unavailable in this SQLite profile.");
+                }
+                if (!invalidTemporal)
+                    throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
+            }
         }
         // JSON_QUERY converts the serialized item. A selected JSON string still
         // has its quotes, including "NaN". Only a JSON number reaches the binary converter.
@@ -118,7 +135,7 @@ internal static class SqliteJsonPathWriter
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
         if (requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || storedValueFloat || filteredQueryFloat || chosenFloat || query && scalarWire ||
-            literalFloat || literalTemporal || normalizedTemporal is not null || absoluteDate || nontemporalItem || integralFloat || emptyRule is not null || errorRule is not null)
+            literalFloat || literalTemporal || normalizedTemporal is not null || absoluteDate || invalidTemporal || nontemporalItem || integralFloat || emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
@@ -126,6 +143,7 @@ internal static class SqliteJsonPathWriter
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
             if (literalFloat) RequireResult((literalNumberText ? "literal-scalar-number." : "literal-number.") + (single ? "float32" : "float64"),
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
+            if (invalidTemporal) RequireResult("invalid-temporal-literal", "document.sqlite.json1-typed-temporal");
             if (nontemporalItem) RequireResult("nontemporal-item", "document.sqlite.json1-typed-temporal");
             if (normalizedTemporal is not null)
             {
@@ -221,8 +239,8 @@ internal static class SqliteJsonPathWriter
             writer.Write(" END");
         }
         else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, writer);
-        else if (temporal is not null && !nontemporalItem) temporal.WriteValue(query, temporalDocument || literalTemporal || normalizedTemporal is not null, writer);
-        else if (nontemporalItem || query && node.Wrapper == JsonWrapper.Unconditional)
+        else if (temporal is not null && !nontemporalItem && !invalidTemporal) temporal.WriteValue(query, temporalDocument || literalTemporal || normalizedTemporal is not null, writer);
+        else if (nontemporalItem || invalidTemporal || query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (storedInteger) SqliteJsonStoredInteger.Write(query, writer);
         else if (decimalResult is not null) decimalResult.Write(query, decimalStrings, writer);

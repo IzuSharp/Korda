@@ -4,6 +4,7 @@ import sqlite3
 
 
 def verify(directory, run):
+    verify_session_inputs(directory, run)
     values = ["00010101", 20240229, "2023.366", "2024/060", "j2460370", "J5373484", "epoch",
               "2024/2/9", "2024.2.29", "0004-02-29", "99991231", None]
     dates = json.dumps(values)
@@ -149,3 +150,40 @@ def verify_local_clocks(directory, run):
                 sql = sql.replace("?", "'" + path + "'")
             db.execute("CREATE TEMP VIEW local_result(v) AS " + sql)
             assert db.execute("SELECT v FROM local_result WHERE v IS NOT NULL").fetchone() == (None if row[0] is None else row)
+
+
+def verify_session_inputs(directory, run):
+    for receiver, wrapper in (("VALUE", ""), ("QUERY", " WITH UNCONDITIONAL ARRAY WRAPPER")):
+        def convert(word, kind):
+            return f"""JSON_{receiver}('"{word}"'::json,'$' RETURNING {kind}{wrapper} ERROR ON ERROR)"""
+        date = convert("01/02/03", "date")
+        stamp = convert("01/02/03 04:05:06", "timestamp")
+        for order, expected in (("MDY", "2003-01-02"), ("DMY", "2003-02-01"), ("YMD", "2001-02-03")):
+            assert run(f"SET DateStyle='ISO, {order}'; SELECT {date},{stamp};") == expected + "|" + expected + " 04:05:06"
+        zone = convert("2024-01-01T00:00:00", "timestamptz")
+        local = convert("2024-01-01T00:00:00", "timestamp")
+        explicit = convert("2024-01-01T00:00:00+03:30", "timestamptz")
+        epoch = convert("epoch", "timestamptz")
+        for setting, instant in (("UTC", "2024-01-01 00:00:00"), ("Pacific/Honolulu", "2024-01-01 10:00:00")):
+            result = run(f"SET TIME ZONE '{setting}'; SELECT {zone} AT TIME ZONE 'UTC',{local},{explicit} AT TIME ZONE 'UTC',{epoch} AT TIME ZONE 'UTC';")
+            assert result == instant + "|2024-01-01 00:00:00|2023-12-31 20:30:00|1970-01-01 00:00:00"
+        now = ",".join(convert("now", kind) for kind in ("date", "time", "timestamp", "timestamptz"))
+        observed = run("BEGIN; CREATE TEMP TABLE before_query(v int); SELECT " + now +
+                       "; SELECT pg_sleep(0.15); SELECT " + now + "; SELECT clock_timestamp()>transaction_timestamp()+interval '0.1 seconds'; ROLLBACK;").splitlines()
+        assert observed[0] == observed[-2] and observed[-1] == "t", observed
+    errors = run("""SELECT JSON_VALUE('"today"'::json,'$' RETURNING time DEFAULT TIME '07:08:09' ON ERROR),
+                         JSON_QUERY('"2024-02-30"'::json,'$' RETURNING date DEFAULT DATE '1999-02-28' ON ERROR);""")
+    assert errors == "07:08:09|1999-02-28", errors
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE defaults(id INTEGER, e_time TEXT, e_date TEXT)")
+        db.execute("INSERT INTO defaults VALUES(1,'07:08:09.000000','1999-02-28')")
+        calls = []
+        db.create_function("observed", 1, lambda value: calls.append(value) or value)
+        db.execute("CREATE VIEW paths AS SELECT id, observed(e_time) AS error_time, observed(e_date) AS error_date FROM defaults")
+        assert db.in_transaction
+        for name, value in (("invalid-relative-time", "07:08:09.000000"), ("invalid-calendar", "1999-02-28"),
+                            ("epoch-instant", "1970-01-01T00:00:00.000000Z")):
+            sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
+            calls.clear()
+            assert db.execute(sql).fetchone() == (value,), name
+            assert calls == ([] if name == "epoch-instant" else [value]), (name, calls)

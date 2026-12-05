@@ -137,6 +137,29 @@ internal static class SqliteJsonLiteralResultCases
         Refuse(Sql.JsonValue(Sql.Value(Sql.Json("""["2024-02-29"]""")), bound).Returning(SqlTypes.NullableDate), "temporal-domain");
         Refuse(Sql.JsonValue(numbers, Sql.Literal("$.n[0].string()")).Returning(SqlTypes.NullableFloat64), "floating-domain");
 
+        // Inspect only the selected value. Unrelated "now", opaque documents, a dynamic path and
+        // unimplemented calendar spellings cannot establish dependence on missing session data.
+        var context = Sql.Literal(Sql.Json("""{"date":"01/02/03","z":"2024-01-01T00:00:00","start":"now","w":[["now"]],"time":"today","invalid":"2024-W09-4"}"""));
+        var selectedDate = Sql.Literal("$.date");
+        var selectedZone = Sql.Literal("$.z");
+        var selectedStart = Sql.Literal("$.start");
+        Refuse(Sql.JsonValue(context, selectedDate).Returning(SqlTypes.NullableDate).NullOnError(), "temporal-date-order");
+        Refuse(Sql.JsonQuery(context, selectedDate).Returning(SqlTypes.NullableTimestamp).WithUnconditionalWrapper(), "temporal-date-order");
+        Refuse(Sql.JsonValue(context, selectedZone).Returning(SqlTypes.NullableTimestampTz), "temporal-session-zone");
+        Refuse(Sql.JsonQuery(context, selectedZone).Returning(SqlTypes.NullableTimestampTz).WithConditionalWrapper(), "temporal-session-zone");
+        Refuse(Sql.JsonValue(context, selectedStart).Returning(SqlTypes.NullableTime), "temporal-transaction-start");
+        Refuse(Sql.JsonQuery(context, Sql.Literal("$.w")).Returning(SqlTypes.NullableDate), "temporal-transaction-start");
+        Refuse(Sql.JsonValue(context, Sql.Literal("$.w")).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Save("invalid-relative-time", Sql.JsonValue(context, Sql.Literal("$.time")).Returning(SqlTypes.NullableTime)
+            .DefaultOnError(Table.Define(Sql.Name("paths")).Column("error_time", SqlTypes.NullableTime)), "fixed");
+        Save("invalid-calendar", Sql.JsonQuery(Sql.Literal(Sql.Json("\"2024-02-30\"")), Sql.Literal("$")).Returning(SqlTypes.NullableDate)
+            .DefaultOnError(errorDate), "fixed");
+        Save("epoch-instant", Sql.JsonValue(Sql.Literal(Sql.Json("\"epoch\"")), Sql.Literal("$")).Returning(SqlTypes.NullableTimestampTz)
+            .ErrorOnError(), "fixed");
+        Refuse(Sql.JsonQuery(context, Sql.Literal("$.invalid")).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Refuse(Sql.JsonValue(context, bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        Refuse(Sql.JsonValue(Sql.Value(Sql.Json("""{"start":"now"}""")), selectedStart).Returning(SqlTypes.NullableDate), "temporal-domain");
+
         void Save<T>(string name, Field<T> field, string kind)
         {
             var slots = new List<ParameterNode>();

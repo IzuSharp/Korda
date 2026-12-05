@@ -5,6 +5,44 @@ import shutil
 import sys
 
 
+# Each literal selects one fixed temporal value from a mixed document. An opaque
+# column or parameter does not prove which session setting the conversion needs.
+CONTEXT = [
+    ("DateOrderValue", "JsonValue", "NullableDate", "01/02/03", "temporal-date-order"),
+    ("DateOrderQuery", "JsonQuery", "NullableTimestamp", "01/02/03 04:05:06", "temporal-date-order"),
+    ("SessionZoneValue", "JsonValue", "NullableTimestampTz", "2024-01-01T00:00:00", "temporal-session-zone"),
+    ("SessionZoneQuery", "JsonQuery", "NullableTimestampTz", "2024-01-01", "temporal-session-zone"),
+    ("TransactionStartValue", "JsonValue", "NullableTime", "now", "temporal-transaction-start"),
+    ("TransactionStartQuery", "JsonQuery", "NullableTimestamp", "tomorrow", "temporal-transaction-start"),
+]
+
+
+def write_context(app):
+    for cls, mode in (("ContextQueries", "Auto"), ("OrdinaryContextQueries", "Off")):
+        methods = []
+        for name, receiver, target, value, _ in CONTEXT:
+            doc = json.dumps({"selected": value, "other": "2000-01-01"})
+            wrapper = ".WithUnconditionalWrapper()" if receiver == "JsonQuery" else ""
+            methods.append(f'    public static void {name}(OrmSession s) => _ = Sql.Select('
+                           f'Sql.{receiver}(Sql.Literal(Sql.Json("""{doc}""")), Sql.Literal("$.selected"))'
+                           f'.Returning(SqlTypes.{target}){wrapper}.NullOnEmpty().NullOnError()).Single(s);')
+        source = f'using Korda.Orm; using Korda.Orm.Execution;\n[SqlPrecompile(SqlPrecompilePolicy.{mode}, Reason="Compare temporal context diagnostics.")]\n'
+        (app / (cls + ".cs")).write_text(source + "internal static class " + cls + "\n{\n" + "\n".join(methods) + "\n}\n")
+
+
+def check_context_manifest(sites):
+    for path, off in (("ContextQueries.cs", False), ("OrdinaryContextQueries.cs", True)):
+        selected = [s for s in sites if s["source"]["logicalPath"] == path]
+        assert len(selected) == len(CONTEXT), (path, selected)
+        for site, (_, _, _, _, reason) in zip(sorted(selected, key=lambda s: s["source"]["start"]), CONTEXT, strict=True):
+            if off:
+                assert site["classification"] == "RuntimeExplicit" and not site["templates"], site
+            else:
+                reasons = {c["rejectionReason"] for c in site["candidates"]}
+                assert "document.sqlite.json-path." + reason in reasons, (path, reason, reasons, site)
+    return [s for s in sites if s["source"]["logicalPath"] not in ("ContextQueries.cs", "OrdinaryContextQueries.cs")]
+
+
 def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     sys.path.insert(0, str(corpus))
@@ -14,6 +52,7 @@ def verify(root, config, version, env, run):
         sys.path.remove(str(corpus))
     app = root / "json-temporal-carriers"
     write(app)
+    write_context(app)
     nested = (corpus / "NestedTemporalQueries.cs.txt").read_text()
     (app / "NestedTemporalQueries.cs").write_text(nested)
     ordinary = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Check nested temporal path results.")]\ninternal static class OriginalNestedTemporalQueries'
@@ -23,6 +62,8 @@ def verify(root, config, version, env, run):
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
 <OutputType>Exe</OutputType><RuntimeIdentifier>linux-x64</RuntimeIdentifier><PublishAot>true</PublishAot><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]"/></ItemGroup></Project>''')
+    calls = '\n'.join(f'        Check({cls}.{name}, "document.sqlite.json-path.{reason}");' for name, _, _, _, reason in CONTEXT
+                       for cls in ("ContextQueries", "OrdinaryContextQueries"))
     (app / "Program.cs").write_text('''using Korda.Orm; using Korda.Orm.Execution; using Korda.Orm.Sqlite; using Microsoft.Data.Sqlite;
 [assembly: SqlPrecompile(SqlPrecompilePolicy.Require)]
 if (System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("This test requires Native AOT.");
@@ -31,6 +72,25 @@ foreach (int limit in new[] { 32766, 41 })
 {
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+    using (var transaction = db.BeginTransaction())
+    {
+        using var beforeOrm = db.CreateCommand();
+        beforeOrm.Transaction = transaction;
+        beforeOrm.CommandText = "CREATE TEMP TABLE context_input(v INTEGER)";
+        beforeOrm.ExecuteNonQuery();
+        await using var owner = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs), transaction);
+        void Check(Action<OrmSession> read, string reason)
+        {
+            try { read(owner); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == reason) { return; }
+            throw new InvalidDataException("The SQL/JSON operation must preserve " + reason);
+        }
+        // Inspect both published call paths in the same pre-existing transaction.
+CONTEXT_CALLS
+        beforeOrm.CommandText = "INSERT INTO context_input VALUES (7) RETURNING v";
+        if (!Equals(beforeOrm.ExecuteScalar(), 7L)) throw new InvalidDataException("Context detection lost the caller transaction.");
+        transaction.Rollback();
+    }
     TemporalCarrierChecks.Run(session, DatabaseFamily.Sqlite);
     void CheckTemporalItem<T>(Func<OrmSession, JsonText?, T?, T?, T?> compiled, Func<OrmSession, JsonText?, T?, T?, T?> ordinary,
         string rejected, T empty, T error) where T : struct
@@ -214,13 +274,14 @@ foreach (int limit in new[] { 32766, 41 })
         }
     }
 }
-''')
+'''.replace('CONTEXT_CALLS', calls))
     output = app / "publish"
     run("dotnet", "publish", project, "-c", "Release", "-o", output, env=env)
     run(output / "Consumer", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+    sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
     assert len(primary) == 86 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
     assert len(sites) == 172 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 86
