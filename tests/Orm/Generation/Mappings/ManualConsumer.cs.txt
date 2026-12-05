@@ -1,0 +1,60 @@
+using System.Data.Common;
+using System.Runtime.CompilerServices;
+using Dapper;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Microsoft.Data.Sqlite;
+
+if (RuntimeFeature.IsDynamicCodeSupported)
+    throw new Exception("The handwritten mapping must run as a native executable.");
+using var connection = new SqliteConnection("Data Source=:memory:");
+connection.Open();
+var services = new LifecycleServices();
+await using var session = OrmSession.Borrow(connection, services.Profile, services);
+var query = Sql.Select(Sql.Project<ManualRow>(Sql.Literal(17L).As("Id")));
+var command = SqlRenderer.RenderAndBind(query, services.Profile);
+try
+{
+    _ = Mapping<ManualRow>.Get();
+    throw new Exception("The analyzer-free application unexpectedly has a mapper.");
+}
+catch (KordaOrmException error) when (error.Code == "KORM-MAP-001") { }
+
+var mapping = new ManualMapping();
+if (await command.SingleAsync(session, mapping) != new ManualRow(17) || mapping.BindCount != 1)
+    throw new Exception("The explicit terminal failed to use the supplied mapper.");
+Mapping<ManualRow>.Register(mapping);
+if (await query.SingleAsync(session) != new ManualRow(17) || mapping.BindCount != 2)
+    throw new Exception("The ordinary terminal did not use the manually registered mapper.");
+Console.WriteLine("Analyzer-free explicit and registered native DTO mappings passed.");
+
+internal sealed record ManualRow(long Id);
+
+internal sealed class ManualMapping() : CompiledMapping<ManualRow>([new(0, "Id", typeof(long), false)])
+{
+    internal int BindCount { get; private set; }
+
+    public override RowFactory<ManualRow> Bind(ResultShape shape, ProviderServices services)
+    {
+        BindCount++;
+        var column = shape.Columns.Single();
+        services.ValidateResult(column, Members[0]);
+        return new Reader(services.BindReader<long>(column.Type));
+    }
+
+    public override RowFactory<ManualRow> BindRaw(ProviderServices services) =>
+        throw new InvalidOperationException("A declared Fluent result reached the Raw mapping.");
+
+    private sealed class Reader(Func<DbDataReader, int, long> read) : RowFactory<ManualRow>
+    {
+        public override object? Tokenize(DbDataReader reader, Span<int> tokens, int columnOffset)
+        {
+            if (tokens.Length != 1 || reader.GetName(columnOffset) != "Id")
+                throw new InvalidDataException("The declared manual row has one Id column.");
+            return null;
+        }
+
+        public override ManualRow Read(DbDataReader reader, ReadOnlySpan<int> tokens, int columnOffset, object? state) =>
+            new(read(reader, columnOffset));
+    }
+}

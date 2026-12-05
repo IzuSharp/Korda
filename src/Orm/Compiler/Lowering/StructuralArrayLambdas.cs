@@ -14,9 +14,6 @@ internal static class StructuralArrayLambdas
 
         internal bool IsPredicate => Result is INamedTypeSymbol { Name: nameof(Condition), Arity: 0 } type &&
             type.ContainingAssembly.Name == "Korda.Orm.Contracts";
-
-        internal bool Returns(SpecialType type) => Result is INamedTypeSymbol { Name: "Field", TypeArguments: [var result] } field &&
-            field.ContainingAssembly.Name == "Korda.Orm.Contracts" && result.SpecialType == type;
     }
 
     internal static StructuralSqlOperand.Unproved Unknown(IOperation at) =>
@@ -29,55 +26,43 @@ internal static class StructuralArrayLambdas
         if (name is nameof(Sql.Lambda) or nameof(Sql.Variable))
         {
             if (args is [string variable, SqlTypeDescriptor declared, ..])
-            {
-                if (declared.RuntimeClrType == typeof(int)) return Declare(name, variable, SqlTypes.Define(declared, SqlTypes.Int32), args, at);
-                if (declared.RuntimeClrType == typeof(string))
-                    return declared.Nullability == SqlNullability.Nullable ? Declare(name, variable, SqlTypes.Define(declared, SqlTypes.NullableText), args, at) :
-                        Declare(name, variable, SqlTypes.Define(declared, SqlTypes.Text), args, at);
-                throw Unknown(at);
-            }
-            if (args is [Field<int> intVariable, var result]) return Make(intVariable, result, at);
-            if (args is [Field<string> textVariable, var textResult]) return Make(textVariable, textResult, at);
+                return StructuralArrayType.Create(declared, at).DeclareLambda(name, variable, args, at);
+            if (args is [IField field, var body])
+                return StructuralFieldDispatch.Visit(field, new MakeLambda(body, at), at) ?? throw Unknown(at);
             throw Unknown(at);
         }
-        if (args is [StructuralArrayType source, _, ..])
-        {
-            if (source.Declaration is SqlArrayType<SqlArray<int>, int> integers && args[1] is Field<SqlArray<int>> numbers)
-                return OnArray(name, integers, numbers, args, at);
-            if (source.Declaration is SqlArrayType<SqlArray<string>, string> text && args[1] is Field<SqlArray<string>> words)
-                return OnArray(name, text, words, args, at);
-        }
+        if (args is [StructuralArrayType source, var array, ..])
+            return source.ApplyLambda(name, array, args, at);
         throw Unknown(at);
     }
 
-    private static object Declare<T>(string name, string variable, SqlType<T> type, object?[] args, IOperation at)
+    internal static object Declare<T>(string name, string variable, SqlType<T> type, object?[] args, IOperation at)
     {
-        if (name == nameof(Sql.Variable) && args.Length == 2) return Sql.Variable(variable, type);
-        if (name != nameof(Sql.Lambda) || args is not [_, _, Callback body]) throw Unknown(at);
-        if (body.IsPredicate) return Sql.Lambda(variable, type, x => body.Predicate(x, at));
-        if (body.Returns(SpecialType.System_Int32)) return Sql.Lambda(variable, type, x => body.Field<int>(x, at));
-        if (body.Returns(SpecialType.System_String)) return Sql.Lambda(variable, type, x => body.Field<string>(x, at));
-        throw Unknown(at);
+        var field = Sql.Variable(variable, type);
+        if (name == nameof(Sql.Variable) && args.Length == 2) return field;
+        if (name != nameof(Sql.Lambda) || args is not [_, _, Callback callback]) throw Unknown(at);
+        return Make(field, callback.Evaluate(field), at);
     }
 
-    private static object Make<T>(Field<T> variable, object? result, IOperation at) => result switch
+    private sealed record MakeLambda(object? Body, IOperation At) : IStructuralFieldOperation
     {
-        Condition condition => Sql.Lambda(variable, condition),
-        Field<int> number => Sql.Lambda(variable, number),
-        Field<string> text => Sql.Lambda(variable, text),
-        _ => throw Unknown(at)
-    };
+        public object Run<T>(Field<T> variable) => Make(variable, Body, At);
+    }
 
-    private static object OnArray<T>(string name, SqlArrayType<SqlArray<T>, T> source, Field<SqlArray<T>> array,
+    private static object Make<T>(Field<T> variable, object? body, IOperation at) => body is Condition condition
+        ? Sql.Lambda(variable, condition)
+        : StructuralFieldDispatch.Visit(body, new MapResult<T>(variable), at) ?? throw Unknown(at);
+
+    private sealed record MapResult<T>(Field<T> Variable) : IStructuralFieldOperation
+    {
+        public object Run<TResult>(Field<TResult> result) => Sql.Lambda(Variable, result);
+    }
+
+    internal static object OnArray<T>(string name, SqlArrayType<SqlArray<T>, T> source, Field<SqlArray<T>> array,
         object?[] args, IOperation at)
     {
         if (name == nameof(Sql.ArrayMap) && args is [_, _, StructuralArrayType result, var mapper])
-            return result.Declaration switch
-            {
-                SqlArrayType<SqlArray<int>, int> ints => Map(source, array, ints, mapper, at),
-                SqlArrayType<SqlArray<string>, string> text => Map(source, array, text, mapper, at),
-                _ => throw Unknown(at)
-            };
+            return result.MapFrom(source, array, mapper, at);
         if (args is [_, _, Callback callback] && callback.IsPredicate)
         {
             Func<Field<T>, Condition> evaluate = argument => callback.Predicate(argument, at);
@@ -102,7 +87,7 @@ internal static class StructuralArrayLambdas
         throw Unknown(at);
     }
 
-    private static Field<SqlArray<TResult>> Map<T, TResult>(SqlArrayType<SqlArray<T>, T> source, Field<SqlArray<T>> array,
+    internal static Field<SqlArray<TResult>> Map<T, TResult>(SqlArrayType<SqlArray<T>, T> source, Field<SqlArray<T>> array,
         SqlArrayType<SqlArray<TResult>, TResult> result, object? mapper, IOperation at) => mapper switch
     {
         SqlLambda<T, TResult> declared => Sql.ArrayMap(source, array, result, declared),
