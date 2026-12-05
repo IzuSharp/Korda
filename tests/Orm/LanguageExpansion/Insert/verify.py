@@ -4,6 +4,7 @@ from pathlib import Path
 import platform
 import sqlite3
 import subprocess
+import sys
 import tempfile
 
 
@@ -71,7 +72,29 @@ def verify_mysql_keys(sql, family, run):
         assert rows == [expected + ":7"], (family, label, rows)
 
 
-def run_servers(sql, args):
+def database_clients(args):
+    clients = {}
+    if args.psql:
+        clients["postgres"] = (args.psql, None)
+    for family, container, client in (("mysql", args.mysql_container, "mysql"), ("mariadb", args.maria_container, "mariadb")):
+        if container:
+            clients[family] = (["docker", "exec", "-i", container, client, "-uroot", "--database=mysql"], None)
+    if args.server:
+        sys.path.insert(0, str(HERE.parent))
+        from server_fixture import connection
+        for family in args.server:
+            if family in clients:
+                raise ValueError(f"Multiple physical endpoints for {family}")
+            clients[family] = connection(family)
+    return clients
+
+
+def result_rows(endpoint, options, statement):
+    client, env = endpoint
+    return subprocess.check_output([*client, *options], env=env, input=statement, text=True).splitlines()
+
+
+def run_servers(sql, clients):
     def read(family, name):
         return (sql / family / (name + ".sql")).read_text()
     values = [1, 10, 100, 2, 20, 200]
@@ -103,7 +126,9 @@ def run_servers(sql, args):
             assert db.execute("SELECT name FROM key_updates").fetchall() == ([("Reserved",)] if label == "previous" else []),label
     print("SQLite verified physical insert, targeted upsert, SELECT ambiguity, RETURNING and defaults.")
 
-    if args.psql:
+    if "postgres" in clients:
+        pg = clients["postgres"]
+        options = ["-XqAt", "-v", "ON_ERROR_STOP=1"]
         script = SCHEMA + f"""
         PREPARE ins(bigint,bigint,bigint,bigint,bigint,bigint) AS {read("PostgreSql","multi")};
         EXECUTE ins(1,10,100,2,20,200);
@@ -117,7 +142,7 @@ def run_servers(sql, args):
         SELECT id FROM defaults_table;
         SELECT id,price FROM books ORDER BY id;
         """
-        rows = subprocess.check_output([*args.psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=script, text=True).splitlines()
+        rows = result_rows(pg, options, script)
         assert rows == ["1|-1", "2|5", "9", "7", "1|7", "2|200", "3|300", "9|900"], rows
         for label in ("conflict-key", "unique-key", "primary-key", "previous"):
             statement = read("PostgreSql", label)
@@ -126,12 +151,12 @@ def run_servers(sql, args):
                          PREPARE protected(text) AS {statement};
                          EXECUTE protected('ALICE');
                          SELECT "NAME",name,score FROM scores;"""
-            rows = subprocess.check_output([*args.psql, "-XqAt", "-v", "ON_ERROR_STOP=1"],
-                                           input=script, text=True).splitlines()
+            rows = result_rows(pg, options, script)
             assert rows == ["seed|ALICE|7"], (label, rows)
         print("PostgreSQL verified captured rows, targeted upsert, SELECT, RETURNING and defaults.")
-    for family, container, client in [("MySql", args.mysql_container, "mysql"), ("MariaDb", args.maria_container, "mariadb")]:
-        if not container:
+    for family in ("MySql", "MariaDb"):
+        endpoint = clients.get(family.lower())
+        if endpoint is None:
             continue
         script = SCHEMA + "SET " + ",".join(f"@p{i}={n}" for i,n in enumerate(values)) + ";\n"
         script += read(family, "sparse") + "; SELECT id,coalesce(optional_value,-1) FROM sparse_table ORDER BY id;\n"
@@ -140,8 +165,7 @@ def run_servers(sql, args):
             script += read(family,"returning") + ";\n"
         script += "SELECT id FROM defaults_table; SELECT id,price FROM books ORDER BY id;"
         def run_sql(statement):
-            return subprocess.check_output(["docker","exec","-i",container,client,"-uroot","-BN","mysql"],
-                                           input=statement, text=True).splitlines()
+            return result_rows(endpoint, ["-BN"], statement)
         rows = run_sql(script)
         expected = ["7","1\t7","2\t200"]
         if family == "MariaDb":
@@ -160,10 +184,13 @@ def run_servers(sql, args):
 
 def run():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--server", choices=("postgres", "mysql", "mariadb"), action="append",
+                        help="Run against the selected KORDA_TEST_<FAMILY> database endpoint")
     parser.add_argument("--mysql-container")
     parser.add_argument("--maria-container")
     parser.add_argument("--psql", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    clients = database_clients(args)
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         raise SystemExit("INSERT requires a Linux x64 Native AOT consumer.")
     with tempfile.TemporaryDirectory(prefix="korda-insert-") as temp:
@@ -173,7 +200,7 @@ def run():
         subprocess.run(["dotnet","publish",PROJECT,"-c","Release","-r","linux-x64","-p:PublishAot=true",
                         "-p:InsertDegreeCases="+str(cases),"-o",out], cwd=ROOT, check=True)
         subprocess.run([out/"Korda.Orm.LanguageExpansion.Tests",sql], cwd=ROOT, check=True)
-        run_servers(sql,args)
+        run_servers(sql, clients)
     bad = subprocess.run(["dotnet","build",PROJECT,"-c","Release","-p:CheckRejectedInsert=true"],
                          cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     errors = [line for line in bad.stdout.splitlines() if ": error " in line]
