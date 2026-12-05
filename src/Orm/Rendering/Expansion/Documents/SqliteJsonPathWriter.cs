@@ -441,7 +441,7 @@ internal static class SqliteJsonPathWriter
 
     private static bool ScalarDefault(SelectNode query)
     {
-        if (!RelationalValidator.ProvesAtMostOne(query, requireNonNullKeyValues: true)) return false;
+        if (!RelationalValidator.ProvesSqliteAtMostOne(query)) return false;
         var operands = QueryExpressions.Children(query).Where(child => !ReferenceEquals(child, query.From)).ToArray();
         if (!operands.All(Scalar)) return false;
         var outer = QuantifiedComparisons.OuterReferences(query);

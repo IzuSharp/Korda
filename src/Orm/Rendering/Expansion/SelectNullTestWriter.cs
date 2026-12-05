@@ -8,7 +8,7 @@ internal static class SelectNullTestWriter
         string predicate = test.Negated ? " IS NOT NULL" : " IS NULL";
         if (test.Columns.Length == 1)
         {
-            if (writer.Profile.Family == DatabaseFamily.Sqlite && !RelationalValidator.ProvesAtMostOne(test.Query, requireNonNullKeyValues: true))
+            if (writer.Profile.Family == DatabaseFamily.Sqlite && !RelationalValidator.ProvesSqliteAtMostOne(test.Query))
                 throw new KordaOrmException("KORM-DIALECT-006", "Select.IsNull", "SQLite requires a scalar cardinality proof.")
                     { Profile = writer.Profile };
             writer.Write("((");

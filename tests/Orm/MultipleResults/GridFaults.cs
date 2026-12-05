@@ -10,21 +10,83 @@ internal static class GridFaults
 {
     internal static async Task Run()
     {
+        await EmptyAdmission();
+        await RowlessStatuses();
         await ReaderCreationFailure();
-        foreach (bool failDuringRead in new[] { false, true })
+        await ReaderFailure(FaultPoint.Mapping, cancel: false);
+        foreach (var point in new[] { FaultPoint.Read, FaultPoint.Navigation })
         {
-            await ReaderFailure(failDuringRead, cancel: false);
-            await ReaderFailure(failDuringRead, cancel: true);
+            await ReaderFailure(point, cancel: false);
+            await ReaderFailure(point, cancel: true);
         }
     }
 
-    private static async Task ReaderFailure(bool failDuringRead, bool cancel)
+    private static async Task EmptyAdmission()
     {
         using var connection = new RecordingBatchConnection();
+        int transitions = 0;
+        connection.StateChange += (_, _) => transitions++;
         var services = new ProtocolServices();
         await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        var empty = BatchPlan.Create();
+        var cancelled = new CancellationToken(true);
+        try { await empty.QueryMultipleAsync(session, cancellationToken: cancelled); throw new InvalidDataException("Cancelled empty grid opened."); }
+        catch (OperationCanceledException error) when (error.CancellationToken == cancelled) { }
+        try { empty.QueryMultiple<long, long>(session); throw new InvalidDataException("Empty grid returned two rowsets."); }
+        catch (InvalidOperationException error) when (MissingFirst(error)) { }
+        try { await empty.QueryMultipleAsync<long, long, long>(session); throw new InvalidDataException("Empty grid returned three rowsets."); }
+        catch (InvalidOperationException error) when (MissingFirst(error)) { }
+        await using (var grid = await empty.QueryMultipleAsync(session))
+        {
+            if (!grid.IsCompleted || grid.ResultIndex != 0) throw new InvalidDataException("Empty grid has a current rowset.");
+        }
+        await session.DisposeAsync();
+        try { empty.QueryMultiple(session); throw new InvalidDataException("Empty grid accepted a disposed session."); }
+        catch (ObjectDisposedException) { }
+        if (transitions != 0 || connection.Batches != 0 || services.Bindings != 0)
+            throw new InvalidDataException("Empty grid admission touched the connection or a row mapper.");
+
+        static bool MissingFirst(InvalidOperationException error) =>
+            Equals(error.Data["KordaCode"], "KORM-GRID-MISSING") && Equals(error.Data["ResultIndex"], 0);
+    }
+
+    private static async Task RowlessStatuses()
+    {
+        using var status = new DataTable();
+        using var empty = new DataTable();
+        empty.Columns.Add("amount", typeof(long));
+        using var rows = empty.Clone();
+        rows.Rows.Add(19L);
+        using var connection = new RecordingBatchConnection { OpenReader = () => new DataTableReader([status, empty, status, rows, status]) };
+        var services = new ProtocolServices();
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        var command = new ExecutionCommand("select grid", services.Profile, CommandType.Text, new(),
+            new RuntimeExecutionArguments(new(new("rowless-status"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
+        await using var grid = await BatchPlan.Create(command).QueryMultipleAsync(session);
+        if (grid.ResultIndex != 0 || (await grid.ReadAsync<long>()).Count != 0 || services.Bindings != 0 || grid.ResultIndex != 1)
+            throw new InvalidDataException("A zero-column status or empty rowset consumed the wrong ordinal or bound a reader.");
+        if (grid.ReadSingle<long>() != 19 || grid.ResultIndex != 2)
+            throw new InvalidDataException("The final rowset or trailing zero-column status changed its ordinal.");
+        await grid.CompleteAsync();
+        if (!grid.IsCompleted || connection.Disposals != 1 || connection.State != ConnectionState.Closed)
+            throw new InvalidDataException("Trailing rowless status prevented normal completion.");
+    }
+
+    private enum FaultPoint { Read, Mapping, Navigation }
+
+    private sealed class FailingMapper(Exception error) : ProtocolServices
+    {
+        public override Func<DbDataReader, int, T> BindRawReader<T>(DbDataReader reader, int ordinal, RowMember member) =>
+            (_, _) => throw error;
+    }
+
+    private static async Task ReaderFailure(FaultPoint point, bool cancel)
+    {
+        using var connection = new RecordingBatchConnection();
         using var stop = new CancellationTokenSource();
-        Exception fault = cancel ? new OperationCanceledException(stop.Token) : new IOException(failDuringRead ? "read" : "navigation");
+        Exception fault = cancel ? new OperationCanceledException(stop.Token) : new IOException(point.ToString());
+        var services = point == FaultPoint.Mapping ? new FailingMapper(fault) : new ProtocolServices();
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
         var readerDispose = new IOException("reader release");
         var batchDispose = new IOException("batch release");
         Exception Fail(CancellationToken token)
@@ -33,7 +95,7 @@ internal static class GridFaults
             if (cancel) stop.Cancel();
             return fault;
         }
-        var reader = new FaultReader(failDuringRead, Fail, readerDispose);
+        var reader = new FaultReader(point, Fail, readerDispose);
         connection.OpenReader = () => reader;
         connection.OnBatchDispose = () => throw batchDispose;
         var command = new ExecutionCommand("select grid", services.Profile, CommandType.Text, new(),
@@ -50,7 +112,7 @@ internal static class GridFaults
             if (failure.Data["KordaCleanupException"] is not IReadOnlyList<Exception> cleanup ||
                 !cleanup.SequenceEqual([readerDispose, batchDispose])) throw new InvalidDataException("Cleanup order changed.");
         }
-        if (grid.IsCompleted || reader.Navigations != (failDuringRead ? 0 : 1) || reader.Disposals != 1 ||
+        if (grid.IsCompleted || reader.Navigations != (point == FaultPoint.Navigation ? 1 : 0) || reader.Disposals != 1 ||
             connection.Disposals != 1 || connection.State != ConnectionState.Closed)
             throw new InvalidDataException("Failure performed extra navigation or left an owner open.");
         try { await BatchPlan.Create(command).QueryMultipleAsync(session); throw new InvalidDataException("A failed entry was admitted twice."); }
@@ -87,12 +149,12 @@ internal static class GridFaults
             throw new InvalidDataException("The failed reader acquisition retained its session lease.");
     }
 
-    private sealed class FaultReader(bool failRead, Func<CancellationToken, Exception> fail, Exception dispose) : DbDataReader
+    private sealed class FaultReader(FaultPoint point, Func<CancellationToken, Exception> fail, Exception dispose) : DbDataReader
     {
         internal int Navigations, Disposals;
         public override int FieldCount => 1;
         public override Task<bool> ReadAsync(CancellationToken token)
-            => failRead ? Task.FromException<bool>(fail(token)) : Task.FromResult(false);
+            => point == FaultPoint.Read ? Task.FromException<bool>(fail(token)) : Task.FromResult(point == FaultPoint.Mapping);
         public override Task<bool> NextResultAsync(CancellationToken token)
         {
             Navigations++;
@@ -114,7 +176,7 @@ internal static class GridFaults
         public override IEnumerator GetEnumerator() => throw new NotSupportedException();
         [return: DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields)]
         public override Type GetFieldType(int ordinal) => throw new NotSupportedException();
-        public override string GetName(int ordinal) => throw new NotSupportedException();
+        public override string GetName(int ordinal) => ordinal == 0 ? "value" : throw new IndexOutOfRangeException();
         public override int GetOrdinal(string name) => throw new NotSupportedException();
         public override bool GetBoolean(int ordinal) => throw new NotSupportedException();
         public override byte GetByte(int ordinal) => throw new NotSupportedException();

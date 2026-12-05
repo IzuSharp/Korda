@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using System.Data;
 using System.Data.Common;
 using System.Runtime.CompilerServices;
@@ -19,17 +18,6 @@ internal static class Program
         catch (KordaOrmException failure) when (failure.Code == code) { return; }
         catch (Exception failure) when (Equals(failure.Data["KordaCode"], code)) { return; }
         throw new InvalidDataException($"Expected {code}.");
-    }
-
-    private sealed class OutputArguments(OutputValue<long> output, IOutputSlot? claim = null) : ExecutionArguments<BoundArguments>(
-        new(new("output"), [], ParameterValues.Empty))
-    {
-        public override ImmutableArray<IOutputSlot> OutputSlots => [claim ?? output];
-        public override void Preflight(ProviderServices services, CommandType commandType) { }
-        public override void Bind(in ParameterTarget target, ProviderServices services) { }
-        public override void CaptureOutputs(in ParameterTarget target, ProviderServices services, PendingOutputValues pending)
-            => pending.Stage(output, 31L);
-        protected override Dapper.CommandFactory<BoundArguments> Factory(ProviderServices services) => services.Commands;
     }
 
     private sealed class CancelOnClaim(CancellationTokenSource source) : IOutputSlot
@@ -140,6 +128,7 @@ internal static class Program
     {
         if (args.Contains("native")) Require(!RuntimeFeature.IsDynamicCodeSupported);
         var services = new ProtocolServices();
+        await BatchFailureCases.Run();
         await RepeatWithUnknownCount(services);
         SequentialFailure(services);
         await NativeBatch(services);
@@ -158,9 +147,11 @@ internal static class Program
         // A previously consumed destination is visible before admission. The prefix remains executable.
         BatchPlan.Create(validPrefix).Execute(session);
         var empty = BatchPlan.Create();
+        try { _ = empty.ExecuteAsync(session, cancellationToken: new CancellationToken(true)); throw new InvalidDataException(); }
+        catch (OperationCanceledException ex) { Require(ex.CancellationToken.IsCancellationRequested); }
         Code("KORM-BATCH-CAPABILITY", () => empty.Execute(session, new(BatchTransport.NativeRequired)));
         Code("KORM-BATCH-OPTIONS", () => empty.Execute(session, new(TransactionMode: BatchTransactionMode.Existing)));
-        Require(empty.Execute(session).RecordsAffected == 0 && connection.State == ConnectionState.Closed);
+        Require(empty.Execute(session) is { RecordsAffected: 0, Commands.Length: 0 } && connection.State == ConnectionState.Closed);
         Code("KORM-BATCH-ENTRY", () => empty.Execute(session));
         var borrowed = Entry("create table sample(n integer unique)");
         Code("KORM-BATCH-ENTRY", () => BatchPlan.Create(borrowed, borrowed));
@@ -246,6 +237,14 @@ internal static class Program
         var template = SqlTemplates.DeclareMutation("update example set n=@p0", services.Profile,
             [new(value.Id, -1, 0, "p0", value.Type.Descriptor)]);
         ExecutionCommand Entry(long n) => template.Bind(ParameterValues.Empty.With(value, n)).AsCommand();
+        var optionsProbe = SqlTemplates.DeclareMutation("select 1", services.Profile, []);
+        var valid = optionsProbe.Bind(ParameterValues.Empty).AsCommand();
+        Code("KORM-BATCH-ENTRY", () => BatchPlan.Create(valid, null!));
+        var plan = BatchPlan.Create(valid);
+        Code("KORM-BATCH-OPTIONS", () => plan.Execute(session, new(TimeoutSeconds: -1)));
+        Require(connection.Batches == 0 && connection.State == ConnectionState.Closed);
+        Require(plan.Execute(session, new(BatchTransport.Sequential)).Kind == BatchExecutionKind.Sequential);
+        Require(connection.Batches == 0 && connection.State == ConnectionState.Closed);
         using var cts = new CancellationTokenSource();
         connection.OnExecute = (batch, token) =>
         {
@@ -292,7 +291,9 @@ internal static class Program
         catch (InvalidOperationException error) when (ReferenceEquals(error, disposing)) { }
         Require(!delayed.IsAvailable && connection.State == ConnectionState.Closed);
         connection.OnBatchDispose = null;
-        BatchPlan.Create(Entry(2)).Execute(session);
+        connection.OnExecute = (batch, _) => Require(batch.Timeout == 0);
+        var unlimited = BatchPlan.Create(Entry(2)).Execute(session, new(BatchTransport.NativeRequired, TimeoutSeconds: 0));
+        Require(unlimited.Kind == BatchExecutionKind.ProviderBatch && connection.State == ConnectionState.Closed);
         await session.DisposeAsync();
     }
 }

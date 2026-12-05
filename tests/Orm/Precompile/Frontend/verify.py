@@ -1,5 +1,6 @@
 """Build-host tests for Roslyn binding, evaluation order and scalar template parity."""
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -14,6 +15,7 @@ if __name__ == "__main__":
         # Full acceptance also needs the production catalogue and the cross-family corpus.
         coverage = HERE.parents[3] / "eng/orm/catalog/verify.py"
         subprocess.run(["python3", str(coverage), "--strict"], check=True)
+    os.environ["KORDA_TEST_OPERATION_CATALOG"] = str(HERE.parents[3] / "src/Orm/Language/Catalog/operations")
     suite = "all" if args.suite == "coverage" else args.suite
     command = ["dotnet", "run", "--configuration", "Release", "--project", str(HERE), "--", suite]
     if suite in ("all", "documents", "document-path-policies"):

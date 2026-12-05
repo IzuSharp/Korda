@@ -174,17 +174,27 @@ try
     });
     Check(SchemaBindingResolver.Resolve(strict,byName["mood"].Id) == moodCodec &&
         SchemaBindingResolver.Resolve(strict,byName["choices"].Id) == setCodec,"explicit enum and set bindings");
-    cmd.CommandText = "SELECT a FROM korda_driver_parent WHERE SLEEP(10)=0 ORDER BY a";
+    var shape = ResultShape.Flat([new(0, "a", SqlTypes.Int32.Descriptor)]);
+    var wait = SqlTemplates.Declare<int>("SELECT a FROM korda_driver_parent WHERE SLEEP(10)=0 ORDER BY a", profile, [], shape);
+    var fresh = SqlTemplates.Declare<int>("SELECT a FROM korda_driver_parent ORDER BY a", profile, [], shape);
+    await using var timed = await MySqlSession.BorrowAsync(db, family, options: new(TimeoutSeconds: 1));
     using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(250));
     var watch = System.Diagnostics.Stopwatch.StartNew();
-    try { await cmd.ExecuteScalarAsync(cancellation.Token); throw new Exception("Expected cancellation."); }
+    try
+    {
+        await wait.Bind(ParameterValues.Empty).SingleAsync(timed, cancellation.Token);
+        throw new InvalidOperationException("The running query ignored cancellation.");
+    }
     catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
-    Check(watch.Elapsed < TimeSpan.FromSeconds(5),"in-flight cancellation");
-    cmd.CommandTimeout = 1;
-    try { await cmd.ExecuteScalarAsync(); throw new Exception("Expected timeout."); }
+    Check(watch.Elapsed < TimeSpan.FromSeconds(5), "in-flight cancellation");
+    Check(await fresh.Bind(ParameterValues.Empty).SingleAsync(timed) == 1, "reused after cancellation");
+    try
+    {
+        await wait.Bind(ParameterValues.Empty).SingleAsync(timed);
+        throw new InvalidOperationException("The session ignored its one-second timeout.");
+    }
     catch (MySqlException error) when (error.ErrorCode == MySqlErrorCode.CommandTimeoutExpired) { }
-    cmd.CommandText = "SELECT 1";
-    Check(Convert.ToInt32(await cmd.ExecuteScalarAsync()) == 1,"reused after cancellation and timeout");
+    Check(await fresh.Bind(ParameterValues.Empty).SingleAsync(timed) == 1, "reused after timeout");
 }
 finally
 {

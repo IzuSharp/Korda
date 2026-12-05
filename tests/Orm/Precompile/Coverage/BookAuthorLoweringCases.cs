@@ -23,16 +23,37 @@ internal static class BookAuthorLoweringCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [new("profile", profile, "fixture")], catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 8) throw new InvalidDataException("Missing Book/Author lowering sites.");
+            if (sites.Length != 12) throw new InvalidDataException("Missing Book/Author lowering sites.");
+            var stable = Sql.One().As("n");
+            var ordinary = SqlRenderer.Render(Sql.Select(stable).Qualify(stable.Gt(Sql.Literal(0))), profile);
+            var draw = Sql.Rand().As("draw");
+            try
+            {
+                SqlRenderer.Render(Sql.Select(draw).Qualify(draw.Gt(Sql.Literal(0.5d))), profile);
+                throw new InvalidDataException("QUALIFY accepted a volatile projection alias.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "qualify.unsafe-alias") { }
             var failures = new List<string>();
             var replacements = new List<SiteReplacement>();
             foreach (var site in sites)
             {
                 var method = site.Site.Root.Syntax.Ancestors().OfType<MethodDeclarationSyntax>().First().Identifier.ValueText;
-                if (profile.Family != DatabaseFamily.PostgreSql && method == "VolatileSort")
+                if (method is "ReassignedQualifyAlias" or "ComputedQualifyAlias")
+                {
+                    if (site.Plan is not null || site.Diagnostic?.Code != "ORMPC004" || !site.RejectedProfiles.IsEmpty)
+                        failures.Add($"{method} admitted a changing field declaration: {site.Diagnostic}");
+                    continue;
+                }
+                string? refusal = method switch
+                {
+                    "VolatileSort" when profile.Family != DatabaseFamily.PostgreSql => "distinct-on.unsafe-ordering",
+                    "VolatileQualifyAlias" => "qualify.unsafe-alias",
+                    _ => null
+                };
+                if (refusal != null)
                 {
                     if (site.Plan is not null || site.Diagnostic?.Code != "ORMPC009" ||
-                        !site.RejectedProfiles.Any(p => p.Reason == "distinct-on.unsafe-ordering"))
+                        !site.RejectedProfiles.Any(p => p.Reason == refusal))
                         failures.Add($"{method}: {site.Diagnostic}");
                     continue;
                 }
@@ -50,6 +71,8 @@ internal static class BookAuthorLoweringCases
                         template.Result?.Columns.Length == 2 &&
                         template.AppliedRuleIds.Contains("distinct-on.row-number") == (profile.Family != DatabaseFamily.PostgreSql),
                     "Qualified" or "QualifiedTail" => template.AppliedRuleIds.Contains("qualify.window-filter"),
+                    "StableQualifyAlias" => template.Sql == ordinary.Sql && template.TemplateId == ordinary.Id &&
+                        template.Result?.Columns.Length == 1 && template.Result.Columns[0].Alias == "n",
                     "FilteredCount" or "FilteredSum" => template.Parameters.Length == 1 &&
                         template.Sql.Contains("FILTER", StringComparison.OrdinalIgnoreCase) == !mysqlFamily &&
                         (!mysqlFamily || template.Sql.Contains("CASE", StringComparison.OrdinalIgnoreCase)),

@@ -334,16 +334,16 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field)
     {
-        IField Projection() => expression.Operands[0].Binding.OperationId == "metadata.a01.field.as"
-            ? Field(expression.Operands[0]) : field(expression.Operands[0]);
+        IField Projection(ScalarExpressionPlan projected) => projected.Binding.OperationId == "metadata.a01.field.as"
+            ? Field(projected) : field(projected);
         return expression.Binding.OperationId switch
         {
             "query.order" when expression.ConstantValue is RetainedOrderedQuery ordered => ordered.Query,
             var id when ScalarExpressionPlan.IsQueryLayer(id) => ApplyQueryLayer(expression, input => Query(input, field)),
             "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
-            "select.projection" => Sql.Select(Sql.Project<object>(Projection())),
-            "select.distinct-projection" => Sql.Select(Sql.Project<object>(Projection())).Distinct(),
-            _ => Sql.Select(Sql.Project<object>(field(expression)))
+            "select.projection" => Sql.Select(Sql.Project<object>(Projection(expression.Operands[0]))),
+            "select.distinct-projection" => Sql.Select(Sql.Project<object>(Projection(expression.Operands[0]))).Distinct(),
+            _ => Sql.Select(Sql.Project<object>(Projection(expression)))
         };
     }
 

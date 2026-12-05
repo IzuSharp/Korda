@@ -30,6 +30,8 @@ internal static class ExtendedLiteralCases
         Reject("Sql.CastNull(Sql.Value(opaque))", "ORMPC004");
         Reject("Sql.DefaultValue<int>()", "ORMPC008");
         Reject("Sql.Value(SqlTypes.Int32)", "ORMPC008");
+        Add(Sql.Literal(37, SqlTypes.Int32).As("expected"));
+        Add(Sql.Value<string?>(null, SqlTypes.NullableText).As("maybe"), 1);
         Add(Sql.Literal(42, Sql.Value(17)));
         Add(Sql.Value(37, Sql.Literal(15)), 1);
         Add(Sql.Value(17, Sql.Value(23)), 1, "Sql.Value(type: Sql.Value(opaque.Length), value: opaque.Length)");
