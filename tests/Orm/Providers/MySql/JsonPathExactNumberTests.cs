@@ -96,6 +96,46 @@ internal static class JsonPathExactNumberTests
         catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.ColumnOrdinal == 0) { }
         if (MixedLiteralInteger(session) != -max || MixedLiteralDecimal(session) != 0.0000000000000000000000000001m)
             throw new InvalidDataException("A different scalar in the same document changed the selected exact number.");
+        foreach (var (value, expected) in new (string, BigInteger?)[]
+        {
+            ("-" + new string('9', 65), -max), ("1" + new string('0', 80) + "e-80", 1),
+            ("1.000", 1), ("-0e400", 0), ("0e-16383", 0), ("null", -23), ("true", -23), ("\"7\"", -23)
+        })
+            if (StoredInteger(session, Number(value), "$.n") != expected)
+                throw new InvalidDataException($"A captured exact integer changed for {value}.");
+        if (StoredInteger(session, null, "$.n") is not null ||
+            StoredInteger(session, Number("1"), "$.absent") != 17 ||
+            StoredInteger(session, JsonText.Parse("""{"n":[3,4]}"""), "$.n[*]") != -23)
+            throw new InvalidDataException("A captured exact integer lost its null, missing or multiple-item outcome.");
+
+        if (StoredDecimal(session, Number("1e-28")) != 0.0000000000000000000000000001m ||
+            StoredDecimal(session, Number("-1.25")) != -1.25m ||
+            StoredDecimal(session, Number("1" + new string('0', 80) + "e-80")) != 1m ||
+            StoredDecimal(session, Number("\"1.25\"")) != -23m ||
+            StoredDecimal(session, JsonText.Parse("{}")) != 17m)
+            throw new InvalidDataException("A fixed path lost the exact selected decimal or its SQL/JSON outcome.");
+
+        foreach (var value in new[] { "1e65", "-1e65", "1.00000000000000000000000000001" })
+            MustOverflow(() => StoredInteger(session, Number(value), "$.n"), value);
+        foreach (var value in new[] { "1e37", "-1e-29", "0e-16384", "0e1073741824", "1." + new string('0', 64) + "1" })
+            MustOverflow(() => StoredDecimal(session, Number(value)), value);
+        MustOverflow(() => CheckedPredicate(session, Number("1e37")), "predicate");
+        if (CheckedPredicate(session, Number("1.25")) != 1)
+            throw new InvalidDataException("The checked decimal could not be compared in a SQL predicate.");
+        try
+        {
+            _ = StoredDecimal(session, Number("79228162514264337593543950336"));
+            throw new InvalidDataException("A stored DECIMAL outside CLR decimal range reached the caller.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.ColumnOrdinal == 0) { }
+
+        static JsonText Number(string text) => JsonText.Parse("{\"n\":" + text + "}");
+        static void MustOverflow<T>(Func<T> query, string value)
+        {
+            try { _ = query(); }
+            catch (System.Data.Common.DbException error) when (error.SqlState == "22003") { return; }
+            throw new InvalidDataException($"The server accepted an unrepresentable physical numeric for {value}.");
+        }
     }
 
     private static BigInteger? Size(OrmSession session, JsonText? document, BigInteger fallback) =>
@@ -143,4 +183,19 @@ internal static class JsonPathExactNumberTests
     private static decimal? MixedLiteralDecimal(OrmSession session) =>
         Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("""{"q.n":[1e-28,1e-40],"n":1e309}""")),
             Sql.Literal("strict $.\"q.n\"[0]")).Returning(SqlTypes.NullableDecimal)).Single(session);
+
+    private static BigInteger? StoredInteger(OrmSession session, JsonText? document, string selector) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Value(selector, SqlTypes.Text)).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnEmpty(Sql.Value((BigInteger?)17, SqlTypes.NullableDecimalInteger))
+            .DefaultOnError(Sql.Value((BigInteger?)-23, SqlTypes.NullableDecimalInteger))).Single(session);
+
+    private static decimal? StoredDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnEmpty(Sql.Literal((decimal?)17, SqlTypes.NullableDecimal))
+            .DefaultOnError(Sql.Literal((decimal?)-23, SqlTypes.NullableDecimal))).Single(session);
+
+    private static int CheckedPredicate(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.One()).Where(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableDecimal).DefaultOnError(Sql.Literal((decimal?)1.25m, SqlTypes.NullableDecimal))
+            .Eq(Sql.Literal((decimal?)1.25m, SqlTypes.NullableDecimal))).Single(session);
 }
