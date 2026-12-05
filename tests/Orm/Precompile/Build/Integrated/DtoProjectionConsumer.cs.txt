@@ -89,6 +89,7 @@ internal static class Program
             BudgetedCollectionConsumer.Verify(session, db, DatabaseFamily.Sqlite);
             CapturedNestedConsumer.Verify(session, db, DatabaseFamily.Sqlite, limit == 32766);
             NestedPhaseConsumer.Verify(session, db, DatabaseFamily.Sqlite);
+            NestedScalarControlConsumer.Verify(session, db, DatabaseFamily.Sqlite);
             CombinedNestedConsumer.Verify(session, db, SqliteProfile.Create(limit), limit);
             MixedIntegerProjection.Check(session, limit == 32766);
             MembershipConsumer.Verify(session, limit == 32766, SqliteProfile.Create(limit));
@@ -104,5 +105,6 @@ internal static class Program
         Console.WriteLine(RuntimeCombinedShape.Check(20, SqliteProfile.Create()));
         Console.WriteLine(ClrTypeIdentity.FromRuntime(typeof(Reading)).CanonicalName);
         Console.WriteLine(string.Join(" ", InstalledNestedShapes.Render(SqliteProfile.Create()).Select(pair => pair.Key + "=" + pair.Value)));
+        Console.WriteLine(NestedScalarControlConsumer.GroupedIdentity(SqliteProfile.Create()));
     }
 }

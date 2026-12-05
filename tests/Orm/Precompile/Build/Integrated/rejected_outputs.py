@@ -50,9 +50,11 @@ class BadGrammar { public int Run(OrmSession s) => Sql.Queries(Sql.Select(Sql.On
 """
     invalid_order = Path(__file__).with_name("InvalidCollectionOrder.cs.txt").read_text()
     invalid_cte = Path(__file__).with_name("InvalidNestedCteScope.cs.txt").read_text()
+    invalid_stability = Path(__file__).with_name("InvalidNestedVolatile.cs.txt").read_text()
     for source, code, detail in [(collision, "ORMPC017", "CS0101"),
                                  (bad_grammar, "ORMPC008", "A block entry must be a nonreturning mutation, DDL or control statement."),
                                  (invalid_order, "ORMPC008", "KORM-NESTED-004 (collection.order-not-projectable)"),
+                                 (invalid_stability, "ORMPC008", "KORM-NESTED-004 (collection.stability)"),
                                  (invalid_cte, "ORMPC008", "The referenced CTE is outside its lexical scope."),
                                  (wide_nested_projections.invalid_source(), "ORMPC014", "The DTO requires exact mapped field types and constant aliases.")]:
         companion.write_text(source)

@@ -1,0 +1,24 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow] internal sealed record ScalarCollection([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<long?> Values);
+
+internal static class NestedScalarMultiplicity
+{
+    [SqlPrecompile(SqlPrecompilePolicy.Auto)]
+    internal static ScalarCollection Read(OrmSession session)
+    {
+        var source = Table.Define(Sql.Name("nested_scalar_inputs"));
+        return Sql.Select(Sql.Project<ScalarCollection>(Nested.Multiset(Sql.Select(
+            Sql.Scalar(Sql.Select(source.Column("v", SqlTypes.Int64)).From(source)))).As("Values"))).Single(session);
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Auto)]
+    internal static ScalarCollection ReadBounded(OrmSession session)
+    {
+        var source = Table.Define(Sql.Name("nested_scalar_inputs"));
+        return Sql.Select(Sql.Project<ScalarCollection>(Nested.Multiset(Sql.Select(
+            Sql.Scalar(Sql.Select(source.Column("v", SqlTypes.Int64)).From(source).LimitLiteral(1)))).As("Values"))).Single(session);
+    }
+}
