@@ -18,9 +18,9 @@ internal static class SqliteJsonIntegerWriter
     {
         static bool Bounded(SqlNode item) => item is not ParameterNode { ConversionId: not null } &&
             SqlSemanticBuilder.RelationalFieldType(item) is { } type && Bounds(type).HasValue;
-        // A bound or row member/index path may reach any leaf or a container.
+        // Navigation and filters select existing items, including containers and empty sequences.
         // The numeric conversion sends containers to ON ERROR on both receivers.
-        if (dynamicPath || steps.All(step => step.Kind is '.' or '['))
+        if (dynamicPath || steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r' || SqliteJsonFilter.IsFilter(step)))
         {
             if (SqliteJsonFixedInput.EveryScalarLeaf(document, Bounded)) return true;
             if (dynamicPath) return false;

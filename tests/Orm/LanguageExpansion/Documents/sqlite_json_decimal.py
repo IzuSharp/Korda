@@ -13,6 +13,7 @@ def reference_rows(run, rows, expression):
 
 def verify(directory, run):
     verify_integer_selection(directory, run)
+    verify_integer_sequences(directory, run)
     tokens = ["1", "-0", "0e200", "7.0", "0.0001", "0.00001", "-1e-28", "1.2500e-5",
               "1.249999999999999999999999999999", "-1.245", "1.245", "0.00499999999999",
               "0.0050000000000000000000000001", "1.234567890123456789012345678",
@@ -201,8 +202,37 @@ def verify_integer_selection(directory, run=None):
                 assert physical == [expected for _, _, expected in vectors], (receiver, physical)
 
 
+def verify_integer_sequences(directory, run=None):
+    vectors = [
+        ("wide", "$.ids[*] ? (@ == 9007199254740993)", [9007199254740993] * 3 + [-73]),
+        ("low", "$.ids[0 to 1] ? (@ < 0)", [-9223372036854775808] * 3 + [-73]),
+        ("multiple", "$.ids[0 to 1]", [-73] * 4),
+        ("member", "$.bag.* ? (@ == 7)", [7, 7, 7, -73]),
+        ("empty", "$.bag.* ? (@ == 8)", [71] * 4),
+        ("null", "$.ids[last to last]", [None, -73, -73, -73]),
+        ("strict", "strict $.absent[*]", [-73] * 4)]
+    modes = [("value", "VALUE", ""), ("query", "QUERY", ""),
+             ("conditional", "QUERY", "WITH CONDITIONAL WRAPPER"), ("array", "QUERY", "WITH UNCONDITIONAL WRAPPER")]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE decimal_inputs(e INTEGER,r INTEGER)")
+        db.execute("INSERT INTO decimal_inputs VALUES(71,-73)")
+        for name, path, values in vectors:
+            for (mode, receiver, wrapper), expected in zip(modes, values, strict=True):
+                sql = (directory / f"sqlite-json-integer-sequence-{name}-{mode}.sql").read_text()
+                actual = db.execute("SELECT n, typeof(n) FROM (" + sql + ")").fetchone()
+                assert actual == (expected, "integer" if expected is not None else "null"), (mode, path, actual)
+        if run:
+            doc = """'{"ids":[-9223372036854775808,9007199254740993,9007199254740992,null],"bag":{"a":7,"b":9}}'::jsonb"""
+            rows = ",".join(f"({i},'{path}')" for i, (_, path, _) in enumerate(vectors))
+            for i, (_, receiver, wrapper) in enumerate(modes):
+                actual = json.loads(run(f"""SELECT json_agg(JSON_{receiver}({doc}, p::jsonpath RETURNING numeric
+                    {wrapper} DEFAULT 71 ON EMPTY DEFAULT -73 ON ERROR) ORDER BY n) FROM (VALUES {rows}) path(n,p)"""))
+                assert actual == [v[i] for _, _, v in vectors], (receiver, wrapper, actual)
+
+
 def verify_local(directory):
     verify_integer_selection(directory)
+    verify_integer_sequences(directory)
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
         db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [
