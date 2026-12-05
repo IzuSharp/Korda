@@ -83,6 +83,7 @@ internal static class Program
             SchemaMemberConsumer.Verify(db, session, DatabaseFamily.Sqlite, limit == 32766);
             TextPatternConsumer.Verify(session, DatabaseFamily.Sqlite, limit == 32766);
             NestedApiConsumer.Verify(session, db);
+            InstalledNestedShapes.VerifyReader(db, services);
             ScopedCollectionConsumer.Verify(session, db, DatabaseFamily.Sqlite);
             WideNestedConsumer.Verify(session);
             BudgetedCollectionConsumer.Verify(session, db, DatabaseFamily.Sqlite);
@@ -102,5 +103,6 @@ internal static class Program
         Console.WriteLine(RuntimeTemplate());
         Console.WriteLine(RuntimeCombinedShape.Check(20, SqliteProfile.Create()));
         Console.WriteLine(ClrTypeIdentity.FromRuntime(typeof(Reading)).CanonicalName);
+        Console.WriteLine(string.Join(" ", InstalledNestedShapes.Render(SqliteProfile.Create()).Select(pair => pair.Key + "=" + pair.Value)));
     }
 }

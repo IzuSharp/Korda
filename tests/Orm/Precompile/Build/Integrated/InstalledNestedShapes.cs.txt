@@ -1,0 +1,67 @@
+using System.Data;
+using System.Data.Common;
+using Dapper;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow] internal sealed record InstalledRequiredChild(string Value);
+[DbRow] internal sealed record InstalledParent([property: DbNested(ResultMemberKind.OptionalRow)] NestedRow<InstalledRequiredChild> Child);
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare exact runtime template shapes and physical reader failures.")]
+internal static class InstalledNestedShapes
+{
+    internal static Dictionary<string,string> Render(SqlProfile profile) => new()
+    {
+        ["Required"] = SqlRenderer.Render(RuntimeNestedShapes.Required(() => 1, () => 2), profile).Id.Value,
+        ["AllNull"] = SqlRenderer.Render(RuntimeNestedShapes.AllNull(1), profile).Id.Value,
+        ["ByKey"] = SqlRenderer.Render(RuntimeNestedShapes.ByKey(), profile).Id.Value,
+        ["Ordered"] = SqlRenderer.Render(RuntimeNestedShapes.Ordered(1), profile).Id.Value,
+        ["Bag"] = SqlRenderer.Render(RuntimeNestedShapes.Bag(1), profile).Id.Value
+    };
+
+    internal static void VerifyReader(DbConnection db, ProviderServices services)
+    {
+        var template = SqlRenderer.Render(RuntimeNestedShapes.ByKey(), services.Profile);
+        string[] aliases = template.Result.Columns.Select(col => col.Alias).ToArray();
+        if (aliases.Length != 3) throw new InvalidDataException("Expected a presence column and two payload leaves.");
+        using var setup = db.CreateCommand();
+        void Write(string statement) { setup.CommandText = statement; setup.ExecuteNonQuery(); }
+        Write("CREATE TEMPORARY TABLE nested_presence_wires(p BIGINT NOT NULL, x INTEGER, y INTEGER, t TEXT)");
+        Write("INSERT INTO nested_presence_wires(p) VALUES (0),(1),(2)");
+        bool mysql = services.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        string quote = mysql ? "`" : "\"";
+        string Alias(int ordinal) => quote + aliases[ordinal].Replace(quote, quote + quote) + quote;
+        var mapper = Mapping<OptionalResult>.Get().Bind(template.Result, services);
+        string sql = $"SELECT p AS {Alias(0)}, x AS {Alias(1)}, y AS {Alias(2)} FROM nested_presence_wires WHERE p=2";
+        var corrupt = DapperAotExtensions.Command(db, sql, CommandType.Text, -1, CommandFactory.Simple);
+        try { corrupt.QuerySingle(default, mapper); throw new InvalidDataException("Presence 2 decoded as a valid row."); }
+        catch (KordaOrmException ex) when (ex.Code == "KORM-NESTED-002") { }
+        var child = Table.Define(Sql.Name("shape_key"), [new(["id"], true, true)]);
+        var payload = Nested.Optional(Sql.Project<InstalledRequiredChild>(child.Column("text_value", SqlTypes.Text).As("Value")),
+            child.Column("id", SqlTypes.Int32));
+        var logical = Sql.Select(Sql.Project<InstalledParent>(payload.As("Child"))).From(child);
+        var joined = SqlRenderer.Render(logical, services.Profile).Result;
+        aliases = joined.Columns.Select(column => column.Alias).ToArray();
+        InstalledParent Read(int present)
+        {
+            string data = $"SELECT p AS {Alias(0)}, t AS {Alias(1)} FROM nested_presence_wires WHERE p={present}";
+            var read = DapperAotExtensions.Command(db, data, CommandType.Text, -1, CommandFactory.Simple);
+            return read.QuerySingle(default, Mapping<InstalledParent>.Get().Bind(joined, services));
+        }
+        if (Read(0).Child.HasValue) throw new InvalidDataException("An absent child was present or read its required NULL.");
+        try { Read(1); throw new InvalidDataException("A present child accepted a required NULL."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-MAP-003") { }
+        Write("DROP TABLE nested_presence_wires");
+        CollectionResult compiled;
+        CollectionResult ordinary;
+        var session = OrmSession.Borrow(db, services.Profile, services);
+        try
+        {
+            compiled = NestedApiQueries.Bag(8, session);
+            ordinary = OrdinaryNestedApi.Bag(8, session);
+        }
+        finally { session.DisposeAsync().GetAwaiter().GetResult(); }
+        if (!compiled.Items.SequenceEqual([8,8]) || !ordinary.Items.SequenceEqual(compiled.Items))
+            throw new InvalidDataException("A nested result lost its items after its producing session was disposed.");
+    }
+}
