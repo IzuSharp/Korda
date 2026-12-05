@@ -436,7 +436,8 @@ internal static partial class Program
         SqlTemplates.DeclareMutation("CREATE TEMP TABLE day_paths (p TEXT, fallback TEXT)", profile, [])
             .Bind(ParameterValues.Empty).Execute(session);
         SqlTemplates.DeclareMutation("""
-            INSERT INTO day_paths VALUES ('$.v','1970-01-01'), ('$[0]','1980-01-01'), ('strict $.missing','1990-01-01')
+            INSERT INTO day_paths VALUES ('$.v','1970-01-01'), ('$[0]','1980-01-01'), ('strict $.missing','1990-01-01'),
+                ('$.v[ * ]','2000-01-01'), ('strict $[*][0]','2001-01-01'), ('$[*][0]','2002-01-01')
             """, profile, []).Bind(ParameterValues.Empty).Execute(session);
         var table = Table.Define(Sql.Name("day_paths"));
         var selector = table.Column("p", SqlTypes.Text);
@@ -452,7 +453,7 @@ internal static partial class Program
             Check(template.Parameters.Count(x => x.Slot == slot.Id) == 1);
             var source = query ? """[["2024-02-29"]]""" : """{"v":"now","v":"2024-02-29"}""";
             var actual = template.Bind(ParameterValues.Empty.With(slot, (JsonText?)Sql.Json(source))).ToList(session);
-            Check(template.Bind(ParameterValues.Empty.With(slot, (JsonText?)null)).ToList(session).SequenceEqual(new DateOnly?[3]));
+            Check(template.Bind(ParameterValues.Empty.With(slot, (JsonText?)null)).ToList(session).SequenceEqual(new DateOnly?[6]));
             if (query)
             {
                 string nested = new string('[', 64) + "\"2024-02-29\"" + new string(']', 64);
@@ -460,9 +461,14 @@ internal static partial class Program
                 Check(deep.Contains(leap));
             }
             DateOnly?[] expected = query
-                ? [null, leap, new DateOnly(1990, 1, 1)]
-                : [leap, new DateOnly(1980, 1, 1), new DateOnly(1990, 1, 1)];
+                ? [null, leap, new DateOnly(1990, 1, 1), null, leap, leap]
+                : [leap, new DateOnly(1980, 1, 1), new DateOnly(1990, 1, 1), leap, new DateOnly(2001, 1, 1), new DateOnly(2002, 1, 1)];
             Check(actual.Order().SequenceEqual(expected.Order()));
+            if (!query)
+            {
+                var many = ParameterValues.Empty.With(slot, (JsonText?)Sql.Json("""{"v":["2024-02-29","2024-03-01"]}"""));
+                Check(template.Bind(many).ToList(session).Contains(new DateOnly(2000, 1, 1)));
+            }
             if (query)
             {
                 // A row can select the root. PostgreSQL reads the zone name in
