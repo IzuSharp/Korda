@@ -134,7 +134,7 @@ internal static partial class Program
         {
             try
             {
-                SqlRenderer.Render(Sql.Select(Sql.JsonValue(ranges, "$.v").Returning(incorrect.Type)), session.Profile);
+                SqlRenderer.Render(Sql.Select(Sql.JsonValue(ranges, "$.v").Returning(incorrect.Type)), PostgreSqlProfile.Create());
                 throw new InvalidOperationException("A mismatched range carrier, subtype or schema selected the built-in conversion.");
             }
             catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" && ex.Operation == "json.returning.type") { }
