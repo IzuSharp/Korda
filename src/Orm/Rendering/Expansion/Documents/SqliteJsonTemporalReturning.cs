@@ -144,9 +144,8 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
             "CAST(substr(word,9,2) AS INTEGER) FROM decoded)");
         if (Kind == "timestamptz")
         {
-            writer.Write($" SELECT CASE WHEN {valid} THEN ");
+            writer.Write($", valid_calendar AS (SELECT * FROM calendar WHERE {valid})");
             WriteBoundInstant(writer);
-            writer.Write(" ELSE 1 END FROM calendar)");
         }
         else
         {
@@ -230,7 +229,7 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     private void WriteBoundInstant(ISqlWriter writer)
     {
         writer.Write("""
-            coalesce((WITH suffix(tail) AS (SELECT substr(word,20)), zone(pos,tail) AS (
+            , suffix(tail) AS (SELECT substr(word,20) FROM valid_calendar), zone(pos,tail) AS (
               SELECT max(instr(tail,'+'),instr(tail,'-'),instr(lower(tail),'z')),tail FROM suffix
             ), offset_parts(parts,compact,sign,frac) AS (
               SELECT replace(substr(tail,pos+1),':',''),instr(substr(tail,pos+1),':')=0,
@@ -240,10 +239,10 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
               SELECT CAST(CASE WHEN compact AND length(parts)>2 THEN substr(parts,1,length(parts)-2) ELSE substr(parts,1,2) END AS INTEGER),
                 CAST(CASE WHEN compact AND length(parts)>2 THEN substr(parts,-2) ELSE substr(parts,3,2) END AS INTEGER),
                 CASE WHEN compact THEN 0 ELSE CAST(substr(parts,5,2) AS INTEGER) END,sign,frac FROM offset_parts
-            ), utc_clock(n,frac) AS (
-              SELECT CAST(substr(word,12,2) AS INTEGER)*3600+CAST(substr(word,15,2) AS INTEGER)*60+
+            ), utc_clock(word,y,m,d,n,frac) AS (
+              SELECT word,y,m,d,CAST(substr(word,12,2) AS INTEGER)*3600+CAST(substr(word,15,2) AS INTEGER)*60+
                 CAST(substr(word,18,2) AS INTEGER)-sign*(h*3600+mn*60+s),frac
-              FROM offset_clock WHERE h<=15 AND mn<=59 AND s<=59
+              FROM offset_clock CROSS JOIN valid_calendar WHERE h<=15 AND mn<=59 AND s<=59
             ), utc_day(stamp,sec,frac) AS (
               SELECT CASE WHEN n<0 THEN CASE
                 WHEN d>1 THEN printf('%04d-%02d-%02d',y,m,d-1)
@@ -259,10 +258,11 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
             ), utc_value(v) AS MATERIALIZED (
               SELECT stamp||printf('T%02d:%02d:%02d.',sec/3600,sec/60%60,sec%60)||frac||'Z'
               FROM utc_day
-            ) SELECT
+            ), rounded_utc(result) AS MATERIALIZED (SELECT
             """ + " ");
         WriteRounded("v", writer);
-        writer.Write(" FROM utc_value),1)");
+        // There is at most one instant. An empty conversion selects the SQL/JSON error policy.
+        writer.Write(" FROM utc_value) SELECT coalesce(max(result),1) FROM rounded_utc)");
     }
 
     internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, bool convertsCalendar, ISqlWriter writer)

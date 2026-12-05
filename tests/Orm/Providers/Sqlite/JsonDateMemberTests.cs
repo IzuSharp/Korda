@@ -279,6 +279,15 @@ internal static partial class Program
                 (JsonText?)Sql.Json("{\"calendar.day\":\"" + word + "\"}"))).Single(session);
             Check(Read("0300-03-01 00:00:01.123456+00:00:02") ==
                 new DateTimeOffset(300, 2, 28, 23, 59, 59, TimeSpan.Zero).AddMilliseconds(123));
+            // A stored projection exposes parser-depth failures that a direct read can miss.
+            var definition = template.Sql.Replace("@p0", """'{"calendar.day":"0300-03-01 00:00:01.123456+00:00:02"}'""",
+                StringComparison.Ordinal);
+            SqlTemplates.DeclareMutation("CREATE TEMP VIEW utc_projection(instant) AS " + definition, profile, [])
+                .Bind(ParameterValues.Empty).Execute(session);
+            var view = Table.Define(Sql.Name("utc_projection"));
+            Check(Sql.Select(view.Column("instant", instantType)).From(view).Single(session) ==
+                new DateTimeOffset(300, 2, 28, 23, 59, 59, TimeSpan.Zero).AddMilliseconds(123));
+            SqlTemplates.DeclareMutation("DROP VIEW utc_projection", profile, []).Bind(ParameterValues.Empty).Execute(session);
             Check(Read("0400-02-28 23:59:59.999501-00:00:42") == new DateTimeOffset(400, 2, 29, 0, 0, 42, TimeSpan.Zero));
             Check(Read("2024-01-01 00:00:00.000001+15:59:59") == new DateTimeOffset(2023, 12, 31, 8, 0, 1, TimeSpan.Zero));
             Check(Read("2024-01-01 12:34:56.123456-000042") ==
