@@ -139,8 +139,7 @@ internal static class CompilerHost
                     .Select(read => NameInspectionLiteral.UnchangedLocalInitializer(read)).OfType<IInvocationOperation>()
                     .Where(call => matcher.Match(call.TargetMethod).Binding?.OperationId is "relation.values" or "join.divide-by" or "relation.with-ordinality");
                 sourceOperations = retainedRelations.SelectMany(call => call.DescendantsAndSelf()).Concat(sourceOperations);
-                var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations ??
-                    candidate.Plan?.ClosedMutationCommand?.ReceiverOperations ?? candidate.Plan?.Ddl?.ReceiverOperations;
+                var receiverOperations = candidate.Plan?.ReceiverOperations;
                 var bindingIds = new List<string>();
                 if (plan?.ScalarExpression is { } expression) bindingIds.AddRange(expression.SelectedMetadataOperations());
                 foreach (var operation in sourceOperations)

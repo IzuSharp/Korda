@@ -40,7 +40,7 @@ internal static class BoundNoInputCommandCases
         Func<SqlProfile, RenderedMutationTemplate>[] ordinary =
         [
             p => SqlRenderer.Render(Sql.DropTable("bound_drop_combined").ToCommand(), p),
-            p => SqlRenderer.Render(Sql.DropTable("bound_drop_separate").ToCommand(), p),
+            p => SqlRenderer.Render(Sql.DropTableIfExists("bound_drop_separate").WithIfExists(false).ToCommand(), p),
             p => SqlRenderer.Render(Sql.Command(SqliteProfile.Create(), "DELETE FROM bound_delete_combined WHERE id=4"), p),
             p => SqlRenderer.Render(Sql.Command(SqliteProfile.Create(), "DELETE FROM bound_delete_separate WHERE id=4"), p)
         ];
@@ -56,6 +56,9 @@ internal static class BoundNoInputCommandCases
                 boundary.Layouts.Values.Any(layout => !layout.OccurrenceTokenMap.IsEmpty || !layout.ListShapeInputIds.IsEmpty) ||
                 plan.Variants.Single().Templates.Values.Any(template => template.RequiresZeroRowsets != (plan.ExplicitScalar!.ClosedCommand!.Body is DeclaredSqlCommand)))
                 throw new InvalidDataException("An empty explicit binding must retain its own validation and declared-command result policy.");
+            if (site.Site.Root.Syntax.ToString().Contains(".WithIfExists(", StringComparison.Ordinal) &&
+                plan.ReceiverOperations?.Values.Contains("model.d01.droptable.WithIfExists") != true)
+                throw new InvalidDataException("The closed DROP TABLE lost its selected model operation.");
             var templates = plan.Variants.Single().Templates;
             foreach (var candidate in profiles)
             {

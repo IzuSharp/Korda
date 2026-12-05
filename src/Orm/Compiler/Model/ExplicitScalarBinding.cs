@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
+using Microsoft.CodeAnalysis.Text;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Korda.Orm.Compiler.Model;
@@ -29,6 +30,7 @@ internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvoc
 {
     internal (ControlStatementKind Kind, SqlName Name)? Setting { get; init; }
     internal ClosedBoundCommand? ClosedCommand { get; init; }
+    internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
     internal BoundMembership? Membership { get; init; }
     internal BoundWindow? Window { get; init; }
     internal DtoProjection? NestedMapping { get; init; }

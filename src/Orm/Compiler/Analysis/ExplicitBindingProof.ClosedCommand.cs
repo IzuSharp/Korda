@@ -3,6 +3,7 @@ using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
+using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Analysis;
 
@@ -33,6 +34,7 @@ internal static partial class ExplicitBindingProof
         })) return null;
         IStatementPart body;
         int relations = 0;
+        var receiverOperations = ImmutableDictionary<TextSpan, string>.Empty;
         var recipes = ImmutableArray.CreateBuilder<string>();
         switch (render.TargetMethod.Parameters[0].Type.ToDisplayString())
         {
@@ -44,6 +46,7 @@ internal static partial class ExplicitBindingProof
                     return null;
                 body = result.Command;
                 relations = result.RelationCount;
+                receiverOperations = result.ReceiverOperations;
                 recipes.AddRange(result.Recipes);
                 break;
             case "Korda.Orm.DeclaredSqlCommand":
@@ -64,6 +67,6 @@ internal static partial class ExplicitBindingProof
         recipes.Add(renderMethod.ReplayRecipeId!);
         if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
         return new(render, bind, command, [], profile, combined ? third.Value : bind.Arguments[0].Value,
-            bindMethod, ScalarValueType.Of(SqlTypes.Int32.Descriptor), recipes.ToImmutable()) { ClosedCommand = new(body, relations) };
+            bindMethod, ScalarValueType.Of(SqlTypes.Int32.Descriptor), recipes.ToImmutable()) { ClosedCommand = new(body, relations), ReceiverOperations = receiverOperations };
     }
 }

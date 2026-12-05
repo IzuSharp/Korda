@@ -60,8 +60,7 @@ internal static class FamilyRenderParity
             throw new InvalidDataException($"Compiled and ordinary rendering differ on {actual.Profile.Family} for {plan.Site.Root.Syntax}.");
 
         if (ProfilesByFamily.Count == 0) return;
-        var receivers = plan.StructuralQuery?.ReceiverOperations ?? plan.StructuralInputQuery?.ReceiverOperations ??
-            plan.Ddl?.ReceiverOperations ?? plan.ClosedMutationCommand?.ReceiverOperations;
+        var receivers = plan.ReceiverOperations;
         foreach (var operation in plan.Site.Root.DescendantsAndSelf())
         {
             if (receivers?.TryGetValue(operation.Syntax.Span, out var selected) == true)

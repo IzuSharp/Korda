@@ -106,7 +106,11 @@ internal static class ExplicitQueryProof
             recipes.Add(renderMethod.ReplayRecipeId!);
             if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
             return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 1].Value, bindMethod, result, recipes.ToImmutable())
-                { Window = new(body, parameters, inputs, raw) { Declarations = tables, ValueCalls = valueCalls.ToImmutable() }, NestedMapping = nested?.Mapping };
+                {
+                    Window = new(body, parameters, inputs, raw) { Declarations = tables, ValueCalls = valueCalls.ToImmutable() },
+                    NestedMapping = nested?.Mapping,
+                    ReceiverOperations = reader.ReceiverOperations.ToImmutable()
+                };
         }
         catch (Exception e) when (e is StructuralSqlOperand.Unproved or ArgumentException or KordaOrmException) { return null; }
     }

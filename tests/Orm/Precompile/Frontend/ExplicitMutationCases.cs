@@ -8,6 +8,7 @@ using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 
 internal static class ExplicitMutationCases
@@ -123,6 +124,11 @@ internal static class ExplicitMutationCases
         foreach (var (site, command) in returningSites.Zip(new[] { columnResult, columnResult, repeatedResult, mutation.ReturningResult(v), mutation.ReturningResult(Sql.Value(n)) }))
         {
             var plan = site.Plan ?? throw new InvalidDataException(site.Site.Root.Syntax + " " + site.Diagnostic?.Code + " " + site.Diagnostic?.Message);
+            var returningCall = site.Site.Root.Descendants().OfType<IInvocationOperation>().Single(call =>
+                call.TargetMethod.ContainingType.Name == nameof(DmlOperations) && call.TargetMethod.Name is nameof(DmlOperations.Returning) or nameof(DmlOperations.ReturningResult));
+            var selected = returningCall.TargetMethod.Name == nameof(DmlOperations.ReturningResult) ? "returning.update.fixed" : "returning.update.fields";
+            if (plan.ReceiverOperations?.GetValueOrDefault(returningCall.Syntax.Span) != selected)
+                throw new InvalidDataException("The explicit mutation lost its selected UPDATE returning operation.");
             if (plan.IsNonQuery || plan.ExplicitInputs.Length != 1 || !plan.Captures.IsEmpty)
                 throw new InvalidDataException("The bound mutation must return its projected row with one explicit input.");
             var templates = plan.Variants.Single().Templates;
