@@ -77,3 +77,50 @@ def verify(directory, run=None):
                         assert calls == (["doc"] if state == "null" else ["doc", state]), (name, wrapper, document, calls)
                     db.execute("DROP VIEW selected")
     assert next(expected, None) is None
+    verify_input_errors(directory, run)
+
+
+def verify_input_errors(directory, run):
+    # Whole-document conversion precedes both sequence filtering and result defaults.
+    cases = [
+        ('{"v":[],"other":1e131072}', "22003"),
+        (r'{"v":[true],"other":"\u0000"}', "22P05"),
+        (r'{"v":[true],"other":"\ud800"}', "22P02"),
+        (r'{"other":1e131072,"other":"\u0000","v":[]}', "22003"),
+        (r'{"other":"\u0000","other":1e131072,"v":[]}', "22P05"),
+    ]
+    if run:
+        rows = ",".join(f"({index},'{doc}')" for index, (doc, _) in enumerate(cases))
+        observed = run(f"""
+            CREATE FUNCTION pg_temp.temporal_input(d text) RETURNS text LANGUAGE plpgsql AS $$
+            BEGIN RETURN JSON_QUERY(d::json,'$.v[*].type()' RETURNING date
+                DEFAULT DATE '1900-01-01' ON EMPTY DEFAULT DATE '1901-01-01' ON ERROR)::text;
+            EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$;
+            SELECT pg_temp.temporal_input(d) FROM (VALUES {rows}) inputs(i,d) ORDER BY i;
+            """).splitlines()
+        assert observed == [code for _, code in cases], observed
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE temporal_items(d TEXT,e TEXT,r TEXT)")
+        calls = []
+        for name in ("doc", "empty", "error"):
+            db.create_function("temporal_" + name, 1, lambda value, name=name: calls.append(name) or value)
+        for label, (_, empty, error) in TYPES.items():
+            for name, wrapper in (("type", "plain"), ("boolean", "array"), ("null-filter", "conditional")):
+                sql = (directory / f"sqlite-temporal-item-{label}-{name}-{wrapper}.sql").read_text()
+                db.execute("CREATE TEMP VIEW selected AS " + sql)
+                for doc, code in cases:
+                    db.execute("DELETE FROM temporal_items")
+                    db.execute("INSERT INTO temporal_items VALUES (?,?,?)", (doc, empty, error))
+                    calls.clear()
+                    assert db.execute("SELECT v FROM selected WHERE 0").fetchall() == []
+                    assert db.execute("SELECT CASE WHEN 0 THEN v END FROM selected").fetchone() == (None,)
+                    assert not calls, (doc, calls)
+                    try:
+                        value = db.execute("SELECT v FROM selected WHERE v IS NOT NULL").fetchone()
+                    except sqlite3.OperationalError as exc:
+                        expected = "integer overflow" if code == "22003" else "malformed JSON"
+                        assert str(exc) == expected, (label, name, doc, code, exc)
+                    else:
+                        raise AssertionError((label, name, doc, code, value))
+                    assert calls == ["doc"], (label, name, doc, calls)
+                db.execute("DROP VIEW selected")

@@ -193,9 +193,9 @@ internal static class SqliteJsonPathWriter
             // document or its outcome policies can hide an unsupported row value.
             writer.Write($"CASE WHEN bound_path IS NULL THEN {jsonNull} ELSE (SELECT CASE WHEN failed=2 THEN " +
                 $"json_extract('[]','KORDA-SQLITE-JSON-COLUMN-PATH') WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ");
-        if ((floating || bigInteger || decimalResult is not null) &&
-            (document is LiteralNode or ColumnNode or ParameterNode || SqliteJsonFixedInput.StoredNumericChoice(document)) &&
-            !SqliteJsonLiteralInput.PortableDocument(document))
+        bool validateStoredNumber = (floating || bigInteger || decimalResult is not null) &&
+            (document is LiteralNode or ColumnNode or ParameterNode || SqliteJsonFixedInput.StoredNumericChoice(document));
+        if ((validateStoredNumber || nontemporalItem) && !SqliteJsonLiteralInput.PortableDocument(document))
             SqliteJsonInputDomain.WriteFailureCases(writer);
         if (!rowPath) writer.Write("ELSE (SELECT CASE ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;

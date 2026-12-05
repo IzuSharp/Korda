@@ -41,6 +41,16 @@ foreach (int limit in new[] { 32766, 41 })
             if (read(session, null, empty, error) is not null || !Equals(read(session, emptySequence, empty, error), empty) ||
                 !Equals(read(session, Sql.Json(rejected), empty, error), error))
                 throw new InvalidDataException("Unexpected SQL NULL, empty sequence or temporal coercion outcome.");
+            var invalid = Sql.Json("""{"v":[],"unused":1e131072}""");
+            try
+            {
+                read(session, invalid, empty, error);
+            }
+            catch (SqliteException ex) when (ex.SqliteErrorCode == 1 && ex.Message.Contains("integer overflow", StringComparison.Ordinal))
+            {
+                continue;
+            }
+            throw new InvalidDataException("A temporal path hid an unselected out-of-range JSON number.");
         }
     }
     CheckTemporalItem<DateOnly>(NestedTemporalQueries.TypeDate, OriginalNestedTemporalQueries.TypeDate,
