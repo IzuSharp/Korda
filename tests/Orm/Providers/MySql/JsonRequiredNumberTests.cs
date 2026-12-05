@@ -15,6 +15,11 @@ internal static class JsonRequiredNumberTests
         await Check(SqlTypes.UInt64, "18446744073709551615", ulong.MaxValue, "18446744073709551616", 7uL, 9uL);
         await Check(SqlTypes.Float32, "1.00000011920928955078125", float.BitIncrement(1f), "3.4028236e38", -7.25f, 9.25f);
         await Check(SqlTypes.Float64, "1.0000000000000002", double.BitIncrement(1d), "1e309", -7.25, 9.25);
+        await Check(SqlTypes.Decimal.Precision(3), "-9.5", -10m, "999.5", -7m, 9m);
+        var threeDigits = SqlTypes.NullableDecimal.Precision(3);
+        var half = Sql.Value(JsonText.Parse("""{"n":9.5}"""));
+        if (await Sql.Select(Sql.JsonQuery(half, Sql.Value("$.n")).Returning(threeDigits)).SingleAsync(session) != 10m)
+            throw new Exception("NUMERIC(3) did not round to zero fractional digits.");
         await Check(SqlTypes.Decimal.Precision(7, 2), "9.995", 10.00m, "99999.995", -7.25m, 9.25m);
 
         async Task Check<T>(SqlType<T> type, string input, T expected, string overflow, T empty, T error)
