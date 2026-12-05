@@ -315,25 +315,36 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         if (Kind == "date" || Precision == 6) { writer.Write(value); return; }
         int scale = 1;
         for (int p = Precision; p < 6; p++) scale *= 10;
-        bool time = Kind == "time";
-        int seconds = time ? 8 : 19;
+        if (Kind == "time")
+        {
+            string whole = "substr(" + value + ",1,8)";
+            string micros = FormattableString.Invariant($"((CAST(substr({value},10,6) AS INTEGER)+{scale / 2})/{scale}*{scale})");
+            writer.Write($"(CASE WHEN {value} IS NULL THEN NULL WHEN {micros}=1000000 THEN " +
+                $"(CASE WHEN {whole}='23:59:59' THEN '24:00:00' ELSE time({whole},'+1 second') END)||'.000000' " +
+                $"ELSE {whole}||'.'||printf('%06d',{micros}) END)");
+            return;
+        }
+
+        // Materialize the input once. Separate calendar fields also keep wrapped
+        // JSON_QUERY projections within the fixed SQLite 3.45 parser stack.
         // PostgreSQL rounds timestamp ties away from its 2000-01-01 epoch.
-        // UTC and local timestamps both use the codec's fixed-width ISO date.
-        string bias = (scale / 2).ToString(CultureInfo.InvariantCulture);
-        if (!time) bias += "-(" + value + " COLLATE BINARY < '2000-01-01')";
-        string rounded = FormattableString.Invariant($"((CAST(substr({value},{seconds+2},6) AS INTEGER)+{bias})/{scale}*{scale})");
-        string whole = "substr(" + value + ",1," + seconds.ToString(CultureInfo.InvariantCulture) + ")";
         string yearOverflow = Kind == "timestamptz" ? "abs(-9223372036854775808)" : "'10000-01-01T00:00:00'";
-        string carried = time
-            ? "CASE WHEN " + whole + "='23:59:59' THEN '24:00:00' ELSE time(" + whole + ",'+1 second') END"
-            : "CASE WHEN substr(" + whole + ",12,8)<>'23:59:59' THEN substr(" + whole + ",1,11)||" +
-                "time(substr(" + whole + ",12,8),'+1 second') ELSE (SELECT CASE WHEN d<" + DaysInMonth +
-                " THEN printf('%04d-%02d-%02dT00:00:00',y,m,d+1) WHEN m<12 THEN printf('%04d-%02d-01T00:00:00',y,m+1) " +
-                "WHEN y<9999 THEN printf('%04d-01-01T00:00:00',y+1) ELSE " + yearOverflow +
-                " END FROM (SELECT CAST(substr(" + whole + ",1,4) AS INTEGER) AS y,CAST(substr(" + whole +
-                ",6,2) AS INTEGER) AS m,CAST(substr(" + whole + ",9,2) AS INTEGER) AS d)) END";
-        writer.Write("(CASE WHEN " + value + " IS NULL THEN NULL WHEN " + rounded + "=1000000 THEN (" + carried +
-            ")||'.000000' ELSE " + whole + "||'.'||printf('%06d'," + rounded + ") END)");
-        if (Kind == "timestamptz") writer.Write("||'Z'");
+        string suffix = Kind == "timestamptz" ? "||'Z'" : "";
+        writer.Write(FormattableString.Invariant($$"""
+            (WITH rounding_input(word) AS MATERIALIZED (SELECT {{value}}),
+             rounding_parts(word,y,m,d,clock,micros) AS (
+               SELECT word,CAST(substr(word,1,4) AS INTEGER),CAST(substr(word,6,2) AS INTEGER),
+                      CAST(substr(word,9,2) AS INTEGER),substr(word,12,8),
+                      (CAST(substr(word,21,6) AS INTEGER)+{{scale / 2}}-(word COLLATE BINARY < '2000-01-01'))/{{scale}}*{{scale}}
+               FROM rounding_input
+             ), rounding_value(stamp,micros) AS (
+               SELECT CASE WHEN word IS NULL THEN NULL WHEN micros<1000000 THEN substr(word,1,19)
+                 WHEN clock<>'23:59:59' THEN substr(word,1,11)||time(clock,'+1 second')
+                 WHEN d<{{DaysInMonth}} THEN printf('%04d-%02d-%02dT00:00:00',y,m,d+1)
+                 WHEN m<12 THEN printf('%04d-%02d-01T00:00:00',y,m+1)
+                 WHEN y<9999 THEN printf('%04d-01-01T00:00:00',y+1) ELSE {{yearOverflow}} END,micros%1000000
+               FROM rounding_parts
+             ) SELECT stamp||printf('.%06d',micros){{suffix}} FROM rounding_value)
+            """));
     }
 }
