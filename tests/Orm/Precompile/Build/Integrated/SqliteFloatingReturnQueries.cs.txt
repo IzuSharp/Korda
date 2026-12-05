@@ -4,6 +4,14 @@ using Korda.Orm.Execution;
 
 internal static class SqliteFloatingReturnQueries
 {
+    internal static double? StoredChoiceValue(OrmSession session, Func<JsonText?> left, Func<JsonText?> right, string path) =>
+        Sql.Select(Sql.JsonValue(Sql.Coalesce(second: Sql.Value(right()), first: Sql.Value(left())), Sql.Value(path, SqlTypes.Text))
+            .Returning(SqlTypes.NullableFloat64).NullOnError()).Single(session);
+
+    internal static float? StoredCaseValue(OrmSession session, int pick, JsonText? left, JsonText? right) =>
+        Sql.Select(Sql.JsonValue(Sql.Case().When(Sql.Value(pick).Eq(Sql.One()), Sql.Value(left)).Else(Sql.Value(right)), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableFloat32).NullOnError()).Single(session);
+
     internal static float? StoredValueSingle(OrmSession session, JsonText? document, Func<string> path) =>
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Value(path(), SqlTypes.Text)).Returning(SqlTypes.NullableFloat32)
             .DefaultOnEmpty(Sql.Literal((float?)19)).DefaultOnError(Sql.Literal((float?)-17))).Single(session);

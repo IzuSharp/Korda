@@ -43,7 +43,8 @@ internal static class SqliteJsonPathWriter
             throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
         // These selectors and filters keep the chosen stored JSON lexeme intact.
         // A method that synthesizes a new item requires its own conversion rule.
-        bool storedInteger = bigInteger && (document is LiteralNode or ColumnNode or ParameterNode { ConversionId: null }) &&
+        bool storedChoice = (bigInteger || floating && !query) && SqliteJsonFixedInput.StoredNumericChoice(document);
+        bool storedInteger = bigInteger && (storedChoice || document is LiteralNode or ColumnNode or ParameterNode { ConversionId: null }) &&
             (dynamicPath || steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r' || SqliteJsonFilter.IsFilter(step)));
         if (bigInteger && !storedInteger && !SqliteJsonIntegerWriter.FitsSqliteInteger(document, steps, dynamicPath))
             throw Reject("integer-domain", "The SQLite arbitrary integer codec requires an input proven to fit its signed 64-bit storage.");
@@ -71,7 +72,7 @@ internal static class SqliteJsonPathWriter
         bool usesOriginalNumber = floating && (query || numericPath);
         bool chosenFloat = usesOriginalNumber && SqliteJsonFloatingResult.StoredChoice(document);
         bool storedFloat = chosenFloat || usesOriginalNumber && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode);
-        bool storedValueFloat = floating && !query && !numericPath && document is (ParameterNode { ConversionId: null } or ColumnNode) &&
+        bool storedValueFloat = floating && !query && !numericPath && (storedChoice || document is ParameterNode { ConversionId: null } or ColumnNode) &&
             (dynamicPath || steps.All(step => step.Kind is '.' or '['));
         storedFloat |= storedValueFloat;
         bool filteredQueryFloat = storedFloat && query && !numericPath &&
@@ -127,7 +128,7 @@ internal static class SqliteJsonPathWriter
                 RequireResult(shape + (single ? ".float32" : ".float64"),
                     single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             }
-            if (storedValueFloat) RequireResult(single ? "stored-scalar.float32" : "stored-scalar.float64",
+            if (storedValueFloat) RequireResult((storedChoice ? "stored-choice-scalar." : "stored-scalar.") + (single ? "float32" : "float64"),
                 single ? "document.sqlite.json1-stored-scalar-to-binary32" : "document.sqlite.json1-stored-scalar-to-binary64");
             if (filteredQueryFloat) RequireResult(single ? "stored-filter-or-method.float32" : "stored-filter-or-method.float64",
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
@@ -137,7 +138,8 @@ internal static class SqliteJsonPathWriter
                 RequireResult(query ? shape : (decimalStrings ? "scalar-" : "numeric-") + shape, decimalResult.Precision.HasValue ?
                     "document.sqlite.json1-bounded-decimal" : "document.sqlite.json1-unbounded-decimal");
             }
-            if (bigInteger) RequireResult(storedInteger ? "stored-decimal-integer" : "bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
+            if (bigInteger) RequireResult(storedChoice && storedInteger ? "stored-choice-decimal-integer" :
+                storedInteger ? "stored-decimal-integer" : "bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
             if (narrowInteger) RequireResult("checked-" + node.ResultType.Id.Value, "document.sqlite.json1-checked-integer");
             if (temporalDocument) RequireResult(query ? "singleton-temporal-path" : "homogeneous-temporal-path", "document.sqlite.json1-typed-temporal");
             if (temporalChoice) RequireResult("typed-temporal-choice", "document.sqlite.json1-typed-temporal");

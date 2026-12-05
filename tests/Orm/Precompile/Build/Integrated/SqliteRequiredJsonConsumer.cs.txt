@@ -25,6 +25,24 @@ internal static class SqliteRequiredJsonConsumer
                 throw new InvalidDataException("An object wildcard lost the selected exact integer or its wrapper policy.");
             ExpectIntegerOverflow(() => read(session, Sql.Json("""{"n":{"k":1.5}}"""), -17));
         }
+        var bigWord = Sql.Json("""{"n":"0x7fffffffffffffff"}""");
+        var bigNumber = Sql.Json("""{"n":9007199254740993}""");
+        foreach (var read in new Func<OrmSession, Func<JsonText?>, Func<JsonText?>, string, BigInteger?>[] {
+            SqliteRequiredJsonQueries.StoredChoiceInteger, OrdinarySqliteRequiredJsonQueries.StoredChoiceInteger })
+        {
+            var trace = new List<string>();
+            JsonText? Capture(string role, JsonText? document) { trace.Add(role); return document; }
+            if (read(session, () => Capture("first", bigWord), () => Capture("second", bigNumber), "$.n") != long.MaxValue ||
+                !trace.SequenceEqual(["second", "first"]) || read(session, () => null, () => null, "$.n") is not null)
+                throw new InvalidDataException("A stored integer choice changed captures, SQL NULL or the integer limit.");
+            ExpectIntegerOverflow(() => read(session, () => Sql.Json("""{"n":9223372036854775808}"""), () => null, "$.n"));
+        }
+        foreach (var read in new Func<OrmSession, int, JsonText?, JsonText?, BigInteger?>[] {
+            SqliteRequiredJsonQueries.StoredCaseInteger, OrdinarySqliteRequiredJsonQueries.StoredCaseInteger })
+        {
+            if (read(session, 1, bigWord, bigNumber) is not null || read(session, 0, bigWord, bigNumber) != 9007199254740993L)
+                throw new InvalidDataException("A chosen QUERY item lost its serialized quotes or exact integer digits.");
+        }
         var epoch = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero);
         foreach (var read in new Func<OrmSession, DateTimeOffset, DateTimeOffset>[] { SqliteRequiredJsonQueries.UtcValue, OrdinarySqliteRequiredJsonQueries.UtcValue })
         {

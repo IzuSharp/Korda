@@ -12,6 +12,20 @@ internal static class SqliteFloatingReturnConsumer
             if (Bits(expected) != Bits(compiled) || Bits(expected) != Bits(ordinary))
                 throw new InvalidDataException($"Expected SQLite floating result bits {Bits(expected)}, got {Bits(compiled)} / {Bits(ordinary)}.");
         }
+        var binaryWord = Sql.Json("""{"n":"0x1.000000000000080000001p0"}""");
+        var singleWord = Sql.Json("""{"n":"0x1.00000100000000000001p0"}""");
+        foreach (var read in new Func<OrmSession, Func<JsonText?>, Func<JsonText?>, string, double?>[] {
+            SqliteFloatingReturnQueries.StoredChoiceValue, OrdinarySqliteFloatingReturnQueries.StoredChoiceValue })
+        {
+            var trace = new List<string>();
+            JsonText? Capture(string role, JsonText? document) { trace.Add(role); return document; }
+            double? value = read(session, () => Capture("first", binaryWord), () => Capture("second", singleWord), "$.n");
+            if (value != BitConverter.Int64BitsToDouble(0x3ff0000000000001L) || !trace.SequenceEqual(["second", "first"]))
+                throw new InvalidDataException("A stored JSON choice changed capture order or rounded a hexadecimal tie twice.");
+            Equal(null, read(session, () => null, () => null, "$.n"), null);
+        }
+        Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.StoredCaseValue(session, 0, null, singleWord),
+            OrdinarySqliteFloatingReturnQueries.StoredCaseValue(session, 0, null, singleWord));
         var rawNumbers = Sql.Json("""{"n":["0x1.fp2","0x1.00000100000000000001p0","-0x0p-5","-INF","Infinity","0x1p-1074","1_0","nan(payload)",null]}""");
         foreach (var (path, single, wide) in new (string,float?,double?)[] {
             ("$.n[0]", 7.75f, 7.75), ("$.n[1]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),

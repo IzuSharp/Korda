@@ -1,5 +1,7 @@
 """Check selected JSON documents and evaluation order against PostgreSQL SQL/JSON."""
 
+from decimal import Decimal
+import math
 import sqlite3
 import struct
 
@@ -249,11 +251,18 @@ def verify(directory, run):
     verify_integral_floats(directory, run)
     verify_temporal(directory, run)
     verify_dynamic_temporal(directory, run)
+    verify_stored_choices(directory, run)
+
+
+def verify_stored_choices(directory, run):
     cases = [
         (1, '{"n":9.75527957177886534878744040434e23}', '{"n":"NaN"}'),
         (0, '{"n":"NaN"}', '{"n":1.0000000596046447753906250000000000001}'),
         (1, None, '{"n":3.5}'), (0, '{"n":-2.25}', None), (0, None, None),
         (1, 'null', '{"n":7}'), (0, '{"n":1}', '{}'), (1, '{"n":[2,3]}', '{"n":4}'),
+        (1, '{"n":"0x1.000000000000080000001p0"}', '{"n":"NaN"}'),
+        (0, '{"n":"-0"}', '{"n":9007199254740993}'),
+        (1, '{"n":9223372036854775808}', '{"n":"0xff"}'), (0, None, '{"n":"-inf"}'),
     ]
     forms = {"coalesce": "COALESCE(choice_a(a),choice_b(b))",
              "searched": "CASE WHEN pick=1 THEN choice_a(a) ELSE choice_b(b) END",
@@ -281,31 +290,52 @@ def verify(directory, run):
         for role in ("a", "b"):
             db.create_function("choice_" + role, 1, watcher(role))
         for label, form in forms.items():
-            for width, target, sender, fmt in [("single", "real", "float4send", ">f"),
-                                               ("double", "double precision", "float8send", ">d")]:
-                for suffix, receiver, path, policies in [
-                    ("", "JSON_QUERY", "$.n", "NULL ON ERROR"),
-                    ("-filter", "JSON_VALUE", '$.n ? (@.type() == "number")', "DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR"),
-                    ("-absolute", "JSON_VALUE", "$.n.abs()", "DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR"),
-                ]:
-                    sql = (directory / f"sqlite-choice-{label}{suffix}-{width}.sql").read_text()
-                    commands = list(setup)
-                    expression = form.replace("choice_", "pg_temp.choice_")
-                    for pick, left, right in cases:
-                        commands.extend(["DELETE FROM choice_docs", "DELETE FROM calls",
-                            f"INSERT INTO choice_docs VALUES (1,{pick},{word(left)},{word(right)})",
-                            f"""SELECT coalesce(encode({sender}({receiver}({expression},'{path}' RETURNING {target} {policies})),'hex'),'null')
-                                FROM choice_docs""",
-                            "SELECT 'calls=' || coalesce(string_agg(role,'' ORDER BY i),'') FROM calls"])
-                    observed = run(";\n".join(commands)).splitlines()
-                    assert len(observed) == 2 * len(cases), observed
-                    for i, (pick, left, right) in enumerate(cases):
-                        db.execute("DELETE FROM choice_docs")
-                        db.execute("INSERT INTO choice_docs VALUES (1,?,?,?)", (pick, left, right))
-                        calls.clear()
-                        value = db.execute(sql).fetchone()[0]
-                        bits = "null" if value is None else struct.pack(fmt, value).hex()
-                        assert [bits, "calls=" + "".join(calls)] == observed[2*i:2*i+2], (label, width, i, value, calls, observed)
+            targets = [("single", "real", "float4send", ">f"), ("double", "double precision", "float8send", ">d")]
+            selections = [(suffix + "-" + width, receiver, path, target, sender, fmt, policy)
+                          for width, target, sender, fmt in targets for suffix, receiver, path, policy in [
+                              ("", "JSON_QUERY", "$.n", "NULL ON ERROR"), ("-stored", "JSON_VALUE", "$.n", "NULL ON ERROR"),
+                              ("-filter", "JSON_VALUE", '$.n ? (@.type() == "number")', "DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR"),
+                              ("-absolute", "JSON_VALUE", "$.n.abs()", "DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR")]]
+            selections += [("-integer-" + receiver.lower(), "JSON_" + receiver, "$.n", "numeric", None, None, "NULL ON ERROR")
+                           for receiver in ("VALUE", "QUERY")]
+            for suffix, receiver, path, target, sender, fmt, policies in selections:
+                sql = (directory / f"sqlite-choice-{label}{suffix}.sql").read_text()
+                commands = list(setup)
+                expression = form.replace("choice_", "pg_temp.choice_")
+                result = f"{receiver}({expression},'{path}' RETURNING {target} {policies})"
+                wire = f"encode({sender}({result}),'hex')" if sender else f"({result})::text"
+                for pick, left, right in cases:
+                    commands.extend(["DELETE FROM choice_docs", "DELETE FROM calls",
+                        f"INSERT INTO choice_docs VALUES (1,{pick},{word(left)},{word(right)})",
+                        f"SELECT coalesce({wire},'null') FROM choice_docs",
+                        "SELECT 'calls=' || coalesce(string_agg(role,'' ORDER BY i),'') FROM calls"])
+                observed = run(";\n".join(commands)).splitlines()
+                assert len(observed) == 2 * len(cases), observed
+                for i, (pick, left, right) in enumerate(cases):
                     db.execute("DELETE FROM choice_docs")
+                    db.execute("INSERT INTO choice_docs VALUES (1,?,?,?)", (pick, left, right))
                     calls.clear()
-                    assert db.execute(sql).fetchall() == [] and not calls
+                    wire = observed[2*i]
+                    if wire == "null":
+                        expected, error = None, None
+                    elif fmt:
+                        expected = struct.unpack(fmt, bytes.fromhex(wire))[0]
+                        error = "KORDA-SQLITE-UNREPRESENTABLE-FLOAT-NAN" if math.isnan(expected) else None
+                    else:
+                        expected = Decimal(wire)
+                        fits = expected.is_finite() and expected == expected.to_integral_value() and -(1<<63) <= expected < (1<<63)
+                        error = None if fits else "integer overflow"
+                    try:
+                        value, = db.execute(sql).fetchone()
+                    except sqlite3.OperationalError as exc:
+                        assert error and error in str(exc), (suffix, label, i, wire, exc)
+                    else:
+                        assert not error and value == expected, (suffix, label, i, wire, value)
+                        if fmt and value is not None:
+                            assert struct.pack(fmt,value).hex() == wire
+                        elif value is not None:
+                            assert type(value) is int
+                    assert "calls=" + "".join(calls) == observed[2*i+1], (label, suffix, i, calls, observed)
+                db.execute("DELETE FROM choice_docs")
+                calls.clear()
+                assert db.execute(sql).fetchall() == [] and not calls

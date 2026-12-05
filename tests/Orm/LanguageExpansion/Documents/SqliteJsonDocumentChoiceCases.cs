@@ -19,6 +19,11 @@ internal static class SqliteJsonDocumentChoiceCases
             var query = Sql.JsonQuery(source, Sql.Literal("$.n"));
             Write(label + "-double", query.Returning(SqlTypes.NullableFloat64).NullOnError());
             Write(label + "-single", query.Returning(SqlTypes.NullableFloat32).NullOnError());
+            var selected = Sql.JsonValue(source, Sql.Literal("$.n"));
+            Write(label + "-stored-single", selected.Returning(SqlTypes.NullableFloat32).NullOnError());
+            Write(label + "-stored-double", selected.Returning(SqlTypes.NullableFloat64).NullOnError());
+            Write(label + "-integer-value", selected.Returning(SqlTypes.NullableDecimalInteger).NullOnError());
+            Write(label + "-integer-query", query.Returning(SqlTypes.NullableDecimalInteger).NullOnError());
             foreach (var (kind, path) in new[] { ("filter", "$.n ? (@.type() == \"number\")"), ("absolute", "$.n.abs()") })
             {
                 var value = Sql.JsonValue(source, Sql.Literal(path));
@@ -35,10 +40,16 @@ internal static class SqliteJsonDocumentChoiceCases
         Reject(Sql.JsonQuery(unstable, unfiltered).Returning(SqlTypes.NullableFloat64), "evaluation");
         var reformatted = Sql.Coalesce(parameter, Sql.JsonArray(Sql.Literal(1.0000000000000002)).Nullable());
         Reject(Sql.JsonQuery(reformatted, unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
-        // A choice between stored documents still permits a selected string such as "NaN".
-        // A following type() step also invalidates the proof established by a number filter.
+        // An uncorrelated volatile choice cannot run once per issuing row.
+        // A type() step changes the selected item after a number filter.
         var choice = Sql.Coalesce(parameter, parameter);
-        Reject(Sql.JsonValue(choice, unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        var custom = new Field<JsonText?>(Sql.NullableJsonType, ((ParameterNode)parameter.Node) with
+            { ConversionId = "fixture.custom-json-storage" }, ParameterValues.Empty);
+        Reject(Sql.JsonValue(Sql.Coalesce(parameter, custom), unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Reject(Sql.JsonQuery(Sql.Coalesce(parameter, custom), unfiltered).Returning(SqlTypes.NullableDecimalInteger), "integer-domain");
+        Reject(Sql.JsonValue(unstable, unfiltered).Returning(SqlTypes.NullableFloat64), "evaluation");
+        Reject(Sql.JsonQuery(unstable, unfiltered).Returning(SqlTypes.NullableDecimalInteger), "evaluation");
+        Reject(Sql.JsonValue(reformatted, unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
         Reject(Sql.JsonValue(choice, Sql.Literal("$.n ? (@.type() == \"number\").type()"))
             .Returning(SqlTypes.NullableFloat32), "floating-domain");
 
