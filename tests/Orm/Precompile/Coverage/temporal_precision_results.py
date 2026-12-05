@@ -241,6 +241,17 @@ def write(directory):
         compare(mysql, method, 'JsonText.Parse("""{"v":"now"}"""), ' + error, error)
         compare(mysql, method, 'JsonText.Parse("null"), ' + error, error)
         compare(mysql, method, "null, " + error, "(DateTimeOffset?)null")
+    for receiver, wrapper in (("Value", ""), ("Query", ".WithUnconditionalWrapper()")):
+        method = "UtcIntegerColumnArray" + receiver
+        methods.append(f'''    internal static DateTimeOffset? {method}(OrmSession s, int id, DateTimeOffset? bad)
+    {{
+        var items = Table.Define(Sql.Name("utc_array_items")).As("t");
+        return Sql.Select(Sql.Json{receiver}(Sql.JsonArray(items.Column("item", SqlTypes.NullableInt64)), Sql.Literal("$.type()")){wrapper}
+            .Returning(SqlTypes.NullableTimestampTz.Precision(3)).ErrorOnEmpty().DefaultOnError(Sql.Value(bad, SqlTypes.NullableTimestampTz.Precision(3))))
+            .From(items).Where(items.Column("id", SqlTypes.Int32).Eq(Sql.Value(id))).Single(s);
+    }}''')
+        for row in (1, 2, 3):
+            compare(mysql, method, f"{row}, {error}", error)
     methods.append('    internal static DateTimeOffset UtcRequired(OrmSession s) => '
                    'Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":"2000-01-01T00:00:00.123456+05:45"}""")), Sql.Literal("$.v"))'
                    '.Returning(SqlTypes.TimestampTz.Precision(3)).ErrorOnEmpty().ErrorOnError()).Single(s);')
@@ -321,6 +332,10 @@ internal static class PrecisionChecks
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
             using var setup = connection.CreateCommand();
+            setup.CommandText = "CREATE TEMPORARY TABLE utc_array_items(id INT PRIMARY KEY,item BIGINT NULL)";
+            setup.ExecuteNonQuery();
+            setup.CommandText = "INSERT INTO utc_array_items VALUES (1,NULL),(2,-9223372036854775808),(3,9223372036854775807)";
+            setup.ExecuteNonQuery();
             setup.CommandText = "CREATE TEMPORARY TABLE calendar_rows(id INT PRIMARY KEY,d DATE,ts DATETIME(6))";
             setup.ExecuteNonQuery();
             setup.CommandText = "INSERT INTO calendar_rows VALUES (1,'2000-02-29','2000-02-29 23:59:59.999999'),(2,NULL,NULL)";
