@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "3bd9d852e9625d041e337ec25b6db0f636e727e61d6fdc772c6a55c7775b260a";
+    internal const string Hash = "5a7bfc0acf69f62954bad8297d34a448cda08d11c7220edd96d757e67416b313";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17642,6 +17642,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.constructed-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.frozen-utc", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.frozen-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.literal-day-to-second", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.literal-day-to-second", ExpansionPhase.Dialect, null, ["mysql.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-decimal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-integer", SqlCapabilityState.Emulated,
@@ -25537,6 +25539,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.constructed-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.frozen-utc", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.frozen-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.literal-day-to-second", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.literal-day-to-second", ExpansionPhase.Dialect, null, ["mariadb.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-decimal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-integer", SqlCapabilityState.Emulated,

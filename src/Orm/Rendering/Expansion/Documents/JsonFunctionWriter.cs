@@ -123,6 +123,7 @@ internal static class JsonFunctionWriter
         if (pg && options && PostgresJsonPathDefaults.TryWrite(node, writer)) return;
         if (options && op is FunctionId.JsonValue or FunctionId.JsonQuery && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
+            if (MySqlJsonIntervalResult.TryWrite(node, writer)) return;
             node = MySqlDocumentPathWriter.RequiredTextWire(node, writer);
             if (op == FunctionId.JsonValue)
             {
