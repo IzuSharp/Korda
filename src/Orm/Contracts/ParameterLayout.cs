@@ -250,9 +250,6 @@ internal sealed class TemplateLayout
             if (occurrence.JsonTemporalMember is not null && (occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember or ParameterValueConstraint.SqliteJsonRowPathDate
                 ? profile.Family != DatabaseFamily.Sqlite : profile.Family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)))
                 throw Diagnostics.Conflict();
-            if (occurrence.Constraint == ParameterValueConstraint.MySqlJsonRowPathDate &&
-                occurrence.JsonTemporalMember is { IsQuery: true } && profile.Family != DatabaseFamily.MySql)
-                throw Diagnostics.Conflict();
             if (lists.TryGetValue(occurrence.Slot, out var list))
             {
                 if (occurrence.Type != list.ElementType || occurrence.ElementIndex < 0 || occurrence.ElementIndex >= list.Count)
