@@ -67,7 +67,7 @@ internal static class SqliteJsonPathWriter
         bool integralFloat = false;
         if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
         {
-            integralFloat = SqliteJsonFloatingResult.IntegralConstructor(document, steps, dynamicPath);
+            integralFloat = SqliteJsonIntegerWriter.IntegralConstructor(document, steps, dynamicPath);
             if (!integralFloat)
                 throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
         }

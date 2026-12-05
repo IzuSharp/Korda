@@ -48,23 +48,6 @@ internal static class SqliteJsonFloatingResult
         return item is LiteralNode { Value: TypedLiteral.DoubleValue number } && ExactJsonNumber(number.Value);
     }
 
-    internal static bool IntegralConstructor(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool variablePath)
-    {
-        // JSON1 serializes a signed INTEGER without converting to REAL. A
-        // member/index may select an integer, JSON null or a container.
-        if ((variablePath || steps.All(step => step.Kind is '.' or '[')) &&
-            SqliteJsonFixedInput.EveryScalarLeaf(document, Integer)) return true;
-        if (variablePath) return false;
-        return SqliteJsonFixedInput.EveryBranch(document, branch =>
-        {
-            var item = SqliteJsonFixedInput.Select(branch, steps, allowScalarFilters: true, allowScalarChoices: true);
-            return item is not null && SqliteJsonFixedInput.EveryBranch(item, Integer);
-        });
-
-        static bool Integer(SqlNode value) => value is LiteralNode or ParameterNode { ConversionId: null } &&
-            SqlSemanticBuilder.RelationalFieldType(value) is { } type && SqliteJsonIntegerWriter.Bounds(type).HasValue;
-    }
-
     private static bool ExactJsonNumber(double value)
     {
         // JSON1 guarantees fifteen significant decimal digits for a floating SQL input.
