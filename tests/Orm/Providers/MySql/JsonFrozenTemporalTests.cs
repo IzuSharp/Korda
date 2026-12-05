@@ -53,6 +53,25 @@ internal static class JsonFrozenTemporalTests
             }
             catch (MySqlException ex) when (ex.SqlState == "22003") { }
         }
+        foreach (var (text, path, expected) in new (string, string, DateOnly?)[]
+        {
+            ("""[{"v":"now"}]""", "strict $.v", error),
+            ("""{}""", "strict $.v", error),
+            ("""{"v":"2024-02-29"}""", "strict $.v", leap),
+            ("""[{"v":"2024-02-29"}]""", "lax $.v", leap),
+            ("""{"v":"now","levels":[{"v":"2024-02-29"}]}""", "$.levels[0].v", leap),
+            ("""{"levels":[]}""", "strict $.levels[0].v", error),
+            ("\"2024-02-29\"", "$[0]", leap),
+            ("\"2024-02-29\"", "$", leap)
+        })
+        {
+            var selected = Sql.JsonQuery(document, Sql.Literal(path)).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var plan = SqlRenderer.Render(Sql.Select(selected), profile);
+            var parameters = ParameterValues.Empty.With(source, (JsonText?)Sql.Json(text));
+            if (plan.Bind(parameters).Single(session) != expected)
+                throw new InvalidDataException($"The fixed selector {path} changed its selected date or error branch.");
+        }
         var fractional = Sql.JsonQuery(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp.Precision(3));
         var rounded = SqlRenderer.Render(Sql.Select(fractional), profile);
         var midnight = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29 23:59:59.999500"}"""));

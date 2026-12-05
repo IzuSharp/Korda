@@ -15,12 +15,14 @@ internal static class MySqlBoundJsonQueryTemporal
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
             return false;
-        var chain = path is LiteralNode { Value: TypedLiteral.TextValue text }
-            ? MySqlJsonMemberChain.Parse(text.Value, includeSimplePaths: true) : null;
+        var literalPath = (path as LiteralNode)?.Value as TypedLiteral.TextValue;
+        var chain = literalPath is not null ? MySqlJsonMemberChain.Parse(literalPath.Value, includeSimplePaths: true) : null;
         var pathParameter = path as ParameterNode;
         JsonTemporalMemberConstraint member;
-        if (chain is { Steps: [MySqlJsonMemberChain.Member single] })
+        if (chain is { Strict: false, Steps: [MySqlJsonMemberChain.Member single] })
             member = new(single.Selection.Name, type, query);
+        else if (chain is not null && literalPath is not null && SqliteMemberIndexPath.Accepts(literalPath.Value, allowNullCharacter: false))
+            member = new(null, type, query) { LiteralPath = literalPath.Value };
         else if (pathParameter is { ConversionId: null, Constraint: ParameterValueConstraint.None })
             member = new(null, type, query) { PathSlot = pathParameter.Slot };
         else return false;
