@@ -21550,6 +21550,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.literal-utc",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.literal-utc",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.required-text-or-json",
       "State": "Emulated",
       "ValidatorIds": [

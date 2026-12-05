@@ -3,6 +3,8 @@ from datetime import date, datetime, time
 import json
 import subprocess
 
+import mysql_json_utc_literals
+
 
 WRAPPERS = {"without": "WITHOUT ARRAY WRAPPER", "conditional": "WITH CONDITIONAL ARRAY WRAPPER",
             "array": "WITH UNCONDITIONAL ARRAY WRAPPER"}
@@ -103,6 +105,7 @@ def narrowed_cases(digits):
 
 
 def verify_oracle(run):
+    mysql_json_utc_literals.verify_oracle(run)
     expressions, expected = [], []
     narrowed_queries, narrow_expected = [], []
     for wrapper in WRAPPERS.values():
@@ -152,6 +155,7 @@ def verify_oracle(run):
 
 
 def verify(client, family, directory, env=None):
+    mysql_json_utc_literals.verify(client, family, directory, env)
     prefix = "MySql" if family == "mysql" else "MariaDb"
     statements = ["SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'"]
     expected = []

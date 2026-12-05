@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "c72f83ecb95fa495fceb63faf6ed3cde8882dc4da9d86cb9d2f687f40f3cb005";
+    internal const string Hash = "9069cf2af30ac97e6591a2c8ff2e2c3d069165abdf575802723afc5830f62ec7";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17510,6 +17510,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-integer", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.literal-utc", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.literal-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
@@ -25359,6 +25361,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-integer", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.literal-utc", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.literal-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,

@@ -631,6 +631,7 @@ class OrmImpactTests(unittest.TestCase):
             (["src/Orm/Rendering/Expansion/MariaProductFrames.cs"], {"aggregates", "aggregates.mariadb"}),
             ([user+"Documents/OrderedJsonArrayCases.cs", user+"Documents/ordered_json_arrays.py"],
              {"documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonUtcLiteral.cs"], {"documents.mysql", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/DocumentAggregateWriter.cs"],
              {"documents", "documents.mysql", "documents.mariadb", "documents.postgres"}),
             (["src/Orm/Rendering/Expansion/Documents/PostgresJsonPathDefaults.cs"], {"documents", "documents.postgres"}),
@@ -649,7 +650,9 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Documents/mysql_stored_paths.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlDocumentPathCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlJsonQueryTemporalCases.cs"], {"documents.mysql", "documents.mariadb"}),
+            ([user+"Documents/MySqlJsonUtcLiteralCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/mysql_json_query_temporals.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
+            ([user+"Documents/mysql_json_utc_literals.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
             *[(["src/Orm/Rendering/Expansion/Documents/" + name],
                {"documents", "documents.postgres", "documents.mysql", "documents.mariadb"})
               for name in ("SqliteJsonLiteralInput.cs", "SqliteJsonFixedInput.cs")],

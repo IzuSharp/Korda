@@ -82,7 +82,7 @@ internal static class SqliteJsonTemporalLiteral
         return null;
     }
 
-    private static string? Canonical(JsonElement item, string kind, int precision = 6)
+    internal static string? Canonical(JsonElement item, string kind, int precision = 6)
     {
         if (item.ValueKind != JsonValueKind.String) return null;
         string text = item.GetString()!;
