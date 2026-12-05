@@ -22,7 +22,8 @@ internal static class MySqlJsonExactNumberResult
         bool selection = bound is not null || chain is not null && chain.Steps.All(IsSelectionStep);
         bool literalNumber = !size && !wrapped && selection && node.Arguments[0] is LiteralNode &&
             MySqlJsonExactLiteral.Proves(node.Arguments[0], selector, integer, node.Operation == FunctionId.JsonQuery);
-        bool checkedNumber = selection && !wrapped && node.Arguments[0] is ParameterNode;
+        bool checkedNumber = selection && !size && !wrapped && !literalNumber &&
+            (node.Arguments[0] is ParameterNode || SqliteJsonLiteralInput.PortableDocument(node.Arguments[0]));
         bool checkedValue = checkedNumber && node.Operation == FunctionId.JsonValue;
         bool selectedNumber = literalNumber || checkedNumber;
         if (!size && !(selection && wrapped) && !selectedNumber)

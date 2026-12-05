@@ -194,8 +194,12 @@ def verify(client, family, directory, env=None):
             arguments = "@doc,@e"
         if case in ("text-captured-missing", "chain-captured-empty", "indexed-captured-empty"):
             arguments = "@e,@doc"
+        # NO_BACKSLASH_ESCAPES permits sending the actual UTF-8 statement without
+        # doubling its size for the server's packet limit.
+        statement = "'" + selected.replace("'", "''") + "'" if case.startswith("checked-decimal-") else (
+            "CONVERT(0x" + selected.encode().hex() + " USING utf8mb4)")
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
-                  "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
+                  "SET @stmt=" + statement + ", @doc=" + payload + "; " +
                   values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
         if group_limit is not None:
             script = f"SET SESSION group_concat_max_len={int(group_limit)}; " + script
@@ -204,6 +208,12 @@ def verify(client, family, directory, env=None):
         executed += 1
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
+    for kind, text, expected in (("value", "0xff", Decimal(255)), ("query", "0xff", None),
+                                 ("value", 7, Decimal(7)), ("query", 7, Decimal(7))):
+        result = execute("checked-decimal-" + kind, {"n": text})
+        assert result.returncode == 0, (kind, result.stderr)
+        value = result.stdout.strip()
+        assert (None if value == "NULL" else Decimal(value)) == expected, (kind, text, value)
     verify_root_subscripts(execute)
     verify_object_members(execute, client, family, env)
 

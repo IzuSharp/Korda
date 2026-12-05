@@ -148,6 +148,17 @@ internal static class JsonPathExactNumberTests
             MustOverflow(() => StoredValueInteger(session, StringDocument(word), "$.n"), word);
         MustOverflow(() => StoredValueDecimal(session, StringDocument("1e-29")), "decimal string scale");
 
+        foreach (var (selector, value, query) in new (string, BigInteger?, decimal?)[]
+        {
+            ("$.hex", 255, -23m), ("$.whole", 7, 7m), ("$.bad", -23, -23m),
+            ("$.nil", null, -23m), ("$.empty[*]", 17, 17m),
+            ("$.many[*]", -23, -23m), ("strict $.absent", -23, -23m)
+        })
+            if (MixedValueAt(session, selector) != value || MixedQueryAt(session, selector) != query)
+                throw new InvalidDataException($"A mixed literal produced an incorrect SQL numeric at {selector}.");
+        MustOverflow(() => MixedValueAt(session, "$.wide"), "mixed literal wide integer");
+        MustOverflow(() => MixedQueryAt(session, "$.wide"), "mixed literal wide decimal");
+
         var numericLimit = BigInteger.Pow(10, 131072);
         string boundary = "0x" + numericLimit.ToString("x", System.Globalization.CultureInfo.InvariantCulture);
         if (StoredValueDecimal(session, StringDocument(boundary)) != -23m)
@@ -233,5 +244,17 @@ internal static class JsonPathExactNumberTests
 
     private static decimal? StoredValueDecimal(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnError(Sql.Literal((decimal?)-23, SqlTypes.NullableDecimal))).Single(session);
+
+    private const string MixedNumbers = """{"hex":"0xff","whole":7,"bad":"0x__f","nil":null,"empty":[],"many":[1,2],"wide":1e200}""";
+
+    private static BigInteger? MixedValueAt(OrmSession session, string path) =>
+        Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse(MixedNumbers)), Sql.Value(path, SqlTypes.Text))
+            .Returning(SqlTypes.NullableDecimalInteger).DefaultOnEmpty(Sql.Literal((BigInteger?)17, SqlTypes.NullableDecimalInteger))
+            .DefaultOnError(Sql.Literal((BigInteger?)-23, SqlTypes.NullableDecimalInteger))).Single(session);
+
+    private static decimal? MixedQueryAt(OrmSession session, string path) =>
+        Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse(MixedNumbers)), Sql.Value(path, SqlTypes.Text))
+            .Returning(SqlTypes.NullableDecimal).DefaultOnEmpty(Sql.Literal((decimal?)17, SqlTypes.NullableDecimal))
             .DefaultOnError(Sql.Literal((decimal?)-23, SqlTypes.NullableDecimal))).Single(session);
 }
