@@ -14,6 +14,7 @@ if (args is ["--mysql-json-value", var mysqlDirectory])
     MySqlJsonValueCases.Run(mysqlDirectory);
     MySqlDocumentPathCases.Run(mysqlDirectory, DatabaseFamily.MySql);
     MySqlTemporalPrecisionCases.Run(mysqlDirectory, DatabaseFamily.MySql);
+    MySqlJsonQueryTemporalCases.Run(mysqlDirectory, DatabaseFamily.MySql);
     return;
 }
 if (args is ["--maria-json", var directory])
@@ -25,6 +26,7 @@ if (args is ["--maria-json", var directory])
     OrderedJsonArrayCases.Run(directory, profile);
     MariaJsonCases.Run(directory, profile);
     MySqlTemporalPrecisionCases.Run(directory, DatabaseFamily.MariaDb);
+    MySqlJsonQueryTemporalCases.Run(directory, DatabaseFamily.MariaDb);
     return;
 }
 var pg = new SqlProfile(DatabaseFamily.PostgreSql, new(18,0), new(19,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);
@@ -101,7 +103,9 @@ SqliteJsonScalarWireCases.Run(args[0]);
 PostgresJsonValueCases.Run(args[0]);
 MySqlDocumentPathCases.Run(args[0], DatabaseFamily.MySql, DatabaseFamily.MariaDb);
 MySqlTemporalPrecisionCases.Run(args[0], DatabaseFamily.MySql);
+MySqlJsonQueryTemporalCases.Run(args[0], DatabaseFamily.MySql);
 MySqlTemporalPrecisionCases.Run(args[0], DatabaseFamily.MariaDb);
+MySqlJsonQueryTemporalCases.Run(args[0], DatabaseFamily.MariaDb);
 DocumentInspectionCases.Run(args[0]);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 

@@ -1,0 +1,129 @@
+using System.Globalization;
+using System.Text.Json;
+
+namespace Korda.Orm;
+
+internal static class MySqlJsonQueryTemporalWriter
+{
+    internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
+    {
+        if (node.Returning is not { } target ||
+            MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(target) ?? target) is not { } store ||
+            node.Arguments is not [LiteralNode or ParameterNode or ColumnNode, LiteralNode { Value: TypedLiteral.TextValue path }] ||
+            MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true) is not { } chain)
+            return false;
+
+        var document = node.Arguments[0];
+        bool typeName = chain.Steps.LastOrDefault() is MySqlJsonMemberChain.ItemMethod { Size: false };
+        if (typeName && !chain.Steps.SkipLast(1).All(step => step is MySqlJsonMemberChain.Member or
+                MySqlJsonMemberChain.Subscript or MySqlJsonMemberChain.ArrayElements or MySqlJsonMemberChain.Filter)) return false;
+        if (node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
+            node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
+        string? wire = null;
+        if (!typeName)
+        {
+            if (document is not LiteralNode { Value: TypedLiteral.TextValue raw } ||
+                SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps) return false;
+            using var json = JsonDocument.Parse(raw.Value);
+            if (!SqliteJsonLiteralInput.TrySelectPortable(json.RootElement, steps, out var selected) ||
+                LiteralWire(selected, store) is not { } value) return false;
+            wire = value;
+        }
+
+        var profile = writer.Profile;
+        var capabilities = writer is RenderContext context ? context.Capabilities :
+            profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
+        string availability = typeName ? "json-query.item-type-temporal" : "json-query.literal-temporal";
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability,
+                "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect))
+            throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
+
+        var mariaColumn = profile.Family == DatabaseFamily.MariaDb ? document as ColumnNode : null;
+        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + (mariaColumn is null ? "j" : "status");
+        string present = alias + ".present";
+        writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
+        Outcome(node.OnEmpty, empty: true);
+        if (wire is not null)
+            writer.Write(" WHEN " + present + "=1 THEN '" + wire + "'");
+        writer.Write(" ELSE ");
+        Outcome(node.OnError, empty: false);
+        writer.Write(" END AS " + store + ") FROM ");
+        // A fixed literal and a fixed selector proved a single result. Keep both
+        // SQL defaults in their original lazy branches without sending a possibly
+        // large or non-binary64 JSON sibling through MySQL's binary JSON parser.
+        if (wire is not null) writer.Write("(SELECT 1 AS present)");
+        else if (mariaColumn is not null) MariaJsonColumnMembers.WriteCardinalitySource(mariaColumn, chain, writer);
+        else chain.Write(document, false, writer, keepNumberText: profile.Family == DatabaseFamily.MySql);
+        writer.Write(" AS " + alias + ")");
+        return true;
+
+        void Outcome(DocumentOutcome outcome, bool empty)
+        {
+            if (outcome.Policy == DocumentOnOutcome.Error)
+            {
+                if (profile.Family == DatabaseFamily.MariaDb)
+                    writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + present + " IS NOT NULL)");
+                else if (empty)
+                    writer.Write("JSON_VALUE(JSON_OBJECT('present'," + present + "), '$.missing' RETURNING DATE ERROR ON EMPTY)");
+                else writer.Write("CAST(18446744073709551615 AS UNSIGNED)+IF(" + present + " IS NULL,0,1)");
+                return;
+            }
+            MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);
+        }
+    }
+
+    // PostgreSQL's temporal input ignores punctuation around a singleton value.
+    // Distinct values inside an array, session-relative words and ambiguous date
+    // formats require other semantic and physical-domain proofs.
+    private static string? LiteralWire(JsonElement item, string store)
+    {
+        while (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
+        string? text = item.ValueKind switch
+        {
+            JsonValueKind.String => item.GetString(),
+            JsonValueKind.Number => item.GetRawText(),
+            _ => null
+        };
+        if (text is null) return null;
+        var culture = CultureInfo.InvariantCulture;
+        if (store == "DATE")
+            return Date(text) is { } date ? date.ToString("yyyy-MM-dd", culture) : null;
+
+        int precision = store[^2] - '0';
+        bool time = MySqlJsonTemporal.IsTime(store);
+        DateTime value;
+        if (time)
+        {
+            if (!TimeOnly.TryParseExact(text, ["HH:mm:ss", "HH:mm:ss.FFFFFF"], culture, DateTimeStyles.None, out var clock))
+                return null;
+            value = DateOnly.MinValue.ToDateTime(clock);
+        }
+        else if (Date(text) is { } day) value = day.ToDateTime(TimeOnly.MinValue);
+        else if (!DateTime.TryParseExact(text, ["yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd'T'HH:mm:ss.FFFFFF",
+                "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm:ss.FFFFFF"], culture, DateTimeStyles.None, out value) || value.Year < 1000)
+            return null;
+
+        long scale = 10;
+        for (int i = precision; i < 6; i++) scale *= 10;
+        long bias = scale / 2 - (!time && value.Year < 2000 ? 1 : 0);
+        long ticks = (value.Ticks + bias) / scale * scale;
+        if (ticks > DateTime.MaxValue.Ticks || time && ticks >= TimeSpan.TicksPerDay) return null;
+        return new DateTime(ticks).ToString(time ? "HH:mm:ss.ffffff" : "yyyy-MM-dd HH:mm:ss.ffffff", culture);
+    }
+
+    private static DateOnly? Date(string text)
+    {
+        if (text == "epoch") return new DateOnly(1970, 1, 1);
+        var culture = CultureInfo.InvariantCulture;
+        if (DateOnly.TryParseExact(text, ["yyyy-MM-dd", "yyyyMMdd"], culture, DateTimeStyles.None, out var date))
+            return date.Year >= 1000 ? date : null;
+        if (text.Length != 8 || text[4] != '-' ||
+            !int.TryParse(text.AsSpan(0, 4), NumberStyles.None, culture, out int year) || year < 1000 ||
+            !int.TryParse(text.AsSpan(5), NumberStyles.None, culture, out int ordinal) ||
+            ordinal < 1 || ordinal > (DateTime.IsLeapYear(year) ? 366 : 365)) return null;
+        return new DateOnly(year, 1, 1).AddDays(ordinal - 1);
+    }
+
+    private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.json-table-path.default-scope",
+        "A temporal JSON_QUERY fallback requires a typed literal, parameter or visible column.");
+}

@@ -76,7 +76,7 @@ internal static class MySqlDocumentPathWriter
         node = RequiredTextWire(node, writer);
         MySqlJsonOutcomePolicy.Validate(node, writer);
         bool query = node.Operation == FunctionId.JsonQuery;
-        if (query && MySqlJsonQueryNumberWriter.TryWrite(node, writer)) return;
+        if (query && (MySqlJsonQueryNumberWriter.TryWrite(node, writer) || MySqlJsonQueryTemporalWriter.TryWrite(node, writer))) return;
         var type = node.Returning ?? node.ResultType;
         bool boolean = MySqlJsonBoolean.Accepts(type);
         if (boolean) MySqlJsonBoolean.Require(writer, "json-path.scalar.boolean");

@@ -15,6 +15,7 @@ import postgres_json_value_defaults
 import mysql_document_paths
 import mysql_stored_paths
 import mysql_temporal_precision
+import mysql_json_query_temporals
 import os
 import platform
 import shlex
@@ -106,6 +107,7 @@ def verify_postgres(psql, directory, env=None):
     sqlite_json_stored_float.verify(directory, run)
     sqlite_json_absolute_date.verify(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
+    mysql_json_query_temporals.verify_oracle(run)
     postgres_json_value_defaults.verify(directory, run)
     mysql_json_query_numbers.verify_postgres(run)
     mysql_stored_paths.verify_postgres(psql, env)

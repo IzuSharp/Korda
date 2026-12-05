@@ -1,6 +1,7 @@
 """Exercise narrowed temporal JSON results and their physical column types on both engines."""
 
 import json
+import mysql_json_query_temporals
 import subprocess
 
 
@@ -88,4 +89,5 @@ def verify(client, family, directory, env=None):
                                 text=True, capture_output=True, env=env, check=True)
         assert actual.stdout.strip() == "01:02:03.000000", actual.stdout
         count += 1
+    mysql_json_query_temporals.verify(client, family, directory, env)
     print(f"{prefix} verified {count} prepared temporal precision, policy and physical-column cases.")
