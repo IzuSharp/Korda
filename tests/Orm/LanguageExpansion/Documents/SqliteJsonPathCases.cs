@@ -296,7 +296,7 @@ internal static class SqliteJsonPathCases
                 throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
         }
         var secondStamp = Sql.Value(Sql.Param("other_stamp", SqlTypes.NullableTimestamp));
-        void DynamicTemporal<T>(string name, SqlType<T> source, SqlType<T> result)
+        void DynamicTemporal<TSource, TResult>(string name, SqlType<TSource> source, SqlType<TResult> result)
         {
             var field = Sql.Value(Sql.Param(name + "_input", source));
             var calendar = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(field).NullOnNull()));
@@ -336,7 +336,13 @@ internal static class SqliteJsonPathCases
         DynamicTemporal("date", SqlTypes.NullableDate, SqlTypes.NullableDate);
         DynamicTemporal("time", SqlTypes.NullableTime, SqlTypes.NullableTime.Precision(3));
         DynamicTemporal("timestamp", SqlTypes.NullableTimestamp, SqlTypes.NullableTimestamp.Precision(3));
+        DynamicTemporal("date-as-stamp", SqlTypes.NullableDate, SqlTypes.NullableTimestamp.Precision(3));
+        DynamicTemporal("stamp-as-date", SqlTypes.NullableTimestamp, SqlTypes.NullableDate);
         DynamicTemporal("utc", SqlTypes.NullableTimestampTz, SqlTypes.NullableTimestampTz.Precision(3));
+        var localDate = Sql.JsonArray(Sql.Value(Sql.Param("date_only", SqlTypes.Date)));
+        var utcInstant = Sql.JsonArray(Sql.Value(Sql.Param("utc_instant", SqlTypes.TimestampTz)));
+        Reject(Sql.JsonQuery(localDate, Sql.Literal("$[0]")).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        Reject(Sql.JsonValue(utcInstant, Sql.Literal("$[0]")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         var stampPick = Table.Define(Sql.Name("stamp_choices")).Column("pick", SqlTypes.Int32);
         var choose = Tick("tick_pick", stampPick);
         var left = Sql.JsonArray(stamp);
