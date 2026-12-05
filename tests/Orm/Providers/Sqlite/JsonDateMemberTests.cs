@@ -10,6 +10,26 @@ internal static partial class Program
         var document = Sql.Value(input);
         var path = Sql.Literal("$.\"calendar.day\"");
         DateOnly? empty = new(1991, 1, 1), error = new(1992, 1, 1), leap = new(2024, 2, 29);
+        SqlTemplates.DeclareMutation("CREATE TEMP TABLE temporal_value_items (id INTEGER, doc TEXT)", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        SqlTemplates.DeclareMutation("""
+            INSERT INTO temporal_value_items VALUES
+            (1,NULL), (2,'{}'), (3,'{"v":[true]}'), (4,'{"v":[null]}'),
+            (5,'{"v":["now"]}'), (6,'{"v":[null,null]}')
+            """, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        var items = Table.Define(Sql.Name("temporal_value_items"));
+        var stored = items.Column("doc", Sql.NullableJsonType);
+        foreach (var (selectorText, expected) in new (string, DateOnly?[])[]
+        {
+            ("$.v[*].type()", [null, empty, error, error, error, error]),
+            ("$.v[*]?(@.type() == \"null\")", [null, empty, empty, null, empty, error])
+        })
+        {
+            var result = Sql.JsonValue(stored, Sql.Literal(selectorText)).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+            var rows = Sql.Select(result).From(items).OrderBy(items.Column("id", SqlTypes.Int32).Asc()).ToList(session);
+            Check(rows.SequenceEqual(expected));
+        }
         var scalar = Sql.JsonValue(document, path).Returning(SqlTypes.NullableDate)
             .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
         var serialized = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableDate)

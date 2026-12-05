@@ -71,7 +71,7 @@ internal static class SqliteJsonPathWriter
         bool serializedDateWhitespace = false;
         bool invalidTemporal = false;
         SqlNode? normalizedTemporal = null;
-        bool nontemporalItem = temporal is not null && query && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
+        bool nontemporalItem = temporal is not null && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
         if (temporal is not null && boundTemporalMember is null && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice)))
         {
             // A literal root, container or missing member has the same outcome
@@ -265,6 +265,8 @@ internal static class SqliteJsonPathWriter
         else if (boundTemporalMember is not null) temporal!.WriteBoundMember(query, writer);
         else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, serializedDateWhitespace, writer);
         else if (temporal is not null && !nontemporalItem && !invalidTemporal) temporal.WriteValue(query, temporalDocument || literalTemporal || normalizedTemporal is not null, normalizedTemporal is not null, writer);
+        else if (nontemporalItem && !query)
+            writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {jsonNull} ELSE {failure} END");
         else if (nontemporalItem || invalidTemporal || query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (storedInteger) SqliteJsonStoredInteger.Write(query, writer);
