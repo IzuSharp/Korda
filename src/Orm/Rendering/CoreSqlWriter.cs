@@ -135,7 +135,7 @@ internal static class CoreSqlWriter
         if (!select.OrderBy.IsEmpty)
         {
             w.Write(" ORDER BY ");
-            Sequence(select.OrderBy, sort => WindowSpecificationWriter.Sort(sort, false, w), w);
+            Sequence(select.OrderBy, sort => WindowSpecificationWriter.QuerySort(sort, select, w), w);
         }
         QueryTailWriter.Write(select.Limit, select.Offset, select.LimitWithTies, w);
         ExpansionSqlWriter.WriteLock(select, w);

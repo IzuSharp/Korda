@@ -72,6 +72,7 @@ await ScalarTests.ScalarMeasures(session, services.Profile);
 await ScalarTests.NullableTextFunctions(session);
 await ScalarTests.PromotedIntegerResults(session, profile, db, services);
 await ScalarTests.WindowIntegerResults(session, profile, db, services);
+await ProjectedOrderTests.Run(session, profile, db);
 await CurrentInstantTests.Run(session, db, services);
 await OffsetDateTimeTests.Run(session, services);
 await TemporalValuesTests.Run(session, db, services);
