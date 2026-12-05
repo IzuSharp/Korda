@@ -16,8 +16,9 @@ internal static class JsonFrozenUtcTests
         {
             var path = captured ? Sql.Value(selector) : Sql.Literal("$.v");
             var field = query ? Sql.JsonQuery(Sql.Value(source), path).WithUnconditionalWrapper() : Sql.JsonValue(Sql.Value(source), path);
-            var instant = field.Returning(SqlTypes.NullableTimestampTz.Precision(3))
-                .DefaultOnEmpty(Sql.Literal((DateTimeOffset?)empty)).DefaultOnError(Sql.Literal((DateTimeOffset?)error));
+            var target = SqlTypes.NullableTimestampTz.Precision(3);
+            var instant = field.Returning(target)
+                .DefaultOnEmpty(Sql.Literal((DateTimeOffset?)empty, target)).DefaultOnError(Sql.Literal((DateTimeOffset?)error, target));
             var plan = SqlRenderer.Render(Sql.Select(instant), profile);
             var required = SqlRenderer.Render(Sql.Select(field.Returning(SqlTypes.TimestampTz)), profile);
             foreach (var (text, key, expected) in new (string?, string, DateTimeOffset?)[]
