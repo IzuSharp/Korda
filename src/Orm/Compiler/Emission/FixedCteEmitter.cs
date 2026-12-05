@@ -1,55 +1,38 @@
-using System.Globalization;
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Analysis;
-using Korda.Orm.Compiler.Rewrite;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Emission;
 
 internal static class FixedCteEmitter
 {
-    private const string Orm = "global::Korda.Orm.";
-
-    internal static string Helpers(FixedCteProjection proof)
+    internal static (IReadOnlyList<TextChange> Edits, string Helpers,
+        ImmutableArray<(LocalDeclarationStatementSyntax Original, StatementSyntax Replacement)> Declarations)
+        Build(FixedCteProjection proof, string qualified)
     {
-        string definition = Definition(proof.Cte.Node);
-        return $$"""
-                internal readonly struct Args { }
-                private static {{Orm}}Query<int> Replay()
-                {
-                    var body = {{definition}};
-                    var table = {{Orm}}RelationalOperations.As(body, {{Quote(proof.Alias)}});
-                    var output = {{Orm}}Sql.Select(table.Column({{Quote(proof.Column)}}, {{Orm}}SqlTypes.Int32));
-                    return {{Orm}}RelationalOperations.With({{Orm}}QueryOperations.From(output, table), body);
-                }
+        const string capture = "global::Korda.Orm.Execution.CompiledRelationCapture";
+        string ids = "__kordaCteIds" + proof.Definition.SpanStart.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        while (proof.With.Syntax.SyntaxTree.GetRoot().DescendantTokens().Any(token => token.ValueText == ids)) ids += "_";
+        var reserve = SyntaxFactory.ParseStatement($"var {ids} = new {capture}({proof.RelationCount});");
+
+        // Keep the reservation at the first of the two adjacent, pure declarations.
+        // A surrounding expression may observe an identity before evaluating the terminal.
+        // On a profile miss replay the actual projections, filters and materialization directives.
+        string source = $"() => {{ {Inline(proof.Definition)} {Inline(proof.Reference)} return {proof.With.Syntax}; }}";
+        string helpers = $$"""
+            internal readonly struct Args({{capture}} ids, global::System.Func<global::Korda.Orm.Query<int>> source)
+            {
+                internal global::Korda.Orm.Query<int> Replay() => ids.Replay(source, static make => make());
+            }
             """;
+        return ([new(proof.With.Syntax.Span, $"new {qualified}.Args({ids}, {source})")], helpers,
+            [(proof.Definition, reserve), (proof.Reference, SyntaxFactory.EmptyStatement())]);
     }
 
-    private static string Definition(CteDefinitionNode cte)
-    {
-        if (cte.Body is not SelectNode query) throw RewriteVerifier.Invalid("Expected the proved CTE query.");
-        var fields = query.Projection.Select(item => item.Expression is LiteralNode { Value: TypedLiteral.IntegerValue n }
-            ? Orm + "Sql.Literal(" + checked((int)n.Value).ToString(CultureInfo.InvariantCulture) + ")"
-            : throw RewriteVerifier.Invalid("Expected the proved CTE literal."));
-        string prefix = Orm + "Sql";
-        if (!query.Ctes.IsEmpty)
-        {
-            string header = query.Ctes[0].ExplicitRecursiveKeyword ? "WithRecursive" : "With";
-            prefix += "." + header + "(new " + Orm + "Cte[] { " + string.Join(", ", query.Ctes.Select(Definition)) + " })";
-        }
-        string choice = query.Distinct.Kind == SelectDistinctKind.Distinct ? "SelectDistinct" : "Select";
-        string body = prefix + "." + choice + "(" + string.Join(", ", fields) + ")";
-        string name = Orm + "Sql.Name(" + Quote(cte.Name) + ")";
-        string method = cte.Materialization switch
-        {
-            CteMaterialization.Materialized => "AsMaterialized",
-            CteMaterialization.NotMaterialized => "AsNotMaterialized",
-            _ => "As"
-        };
-        if (!cte.HasDeclaredColumnNames)
-            return Orm + "NameOperations." + method + "(" + name + ", " + body + ")";
-        var aliases = cte.Columns.Columns.Select(column => Quote(column.Alias));
-        return Orm + "NameOperations.Fields(" + name + ", new string[] { " + string.Join(", ", aliases) + " })." + method + "(" + body + ")";
-    }
-
-    private static string Quote(string text) => SymbolDisplay.FormatLiteral(text, quote: true);
+    // The removed statements keep their original line breaks at the declaration sites.
+    private static string Inline(LocalDeclarationStatementSyntax statement) =>
+        statement.ReplaceTrivia(statement.DescendantTrivia(), (_, _) => default).NormalizeWhitespace("", " ").ToString();
 }
