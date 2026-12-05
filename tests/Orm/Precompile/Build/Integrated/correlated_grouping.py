@@ -73,20 +73,24 @@ foreach (int limit in new[] { 32766, 41 }) {
     stable = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "StableSqliteDefaultQueries.cs"]
     assert len(stable) == 9 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
     required = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteRequiredJsonQueries.cs"]
-    assert len(required) == 31 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
+    assert len(required) == 32 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
     floating = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteFloatingReturnQueries.cs"]
     assert len(floating) == 22 and all(site["classification"] == "Compiled" and site["templates"] for site in floating), floating
     prepare_json(app)
+    shutil.copyfile(Path(__file__).with_name("SqliteChangingJsonPath.cs.txt"), app / "SqliteChangingJsonPath.cs")
     custom = Path(__file__).with_name("CorrelatedColumnCopy.cs.txt").read_text()
     (app / "CorrelatedColumnCopy.cs").write_text(custom)
     (app / "OrdinaryCorrelatedColumnCopy.cs").write_text(custom.replace("internal static class CorrelatedColumnCopy",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the original custom snapshot.")] internal static class OrdinaryCorrelatedColumnCopy'))
     program = app / "Program.cs"
     program.write_text(program.read_text().replace("connection.Open();", "connection.Open(); CorrelatedJsonConsumer.Prepare(connection);")
-        .replace("CorrelatedGroupConsumer.Verify(connection, session);", "CorrelatedJsonConsumer.Verify(connection, session, profile.Family); CorrelatedColumnCopy.Verify(session); OrdinaryCorrelatedColumnCopy.Verify(session);"))
+        .replace("CorrelatedGroupConsumer.Verify(connection, session);", "CorrelatedJsonConsumer.Verify(connection, session, profile.Family); CorrelatedColumnCopy.Verify(session); OrdinaryCorrelatedColumnCopy.Verify(session); SqliteChangingJsonPath.Verify(connection, session);"))
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+    changing_path, = (s for s in sites if s["source"]["logicalPath"] == "SqliteChangingJsonPath.cs")
+    assert changing_path["classification"] == "RuntimeOptimizationMiss" and changing_path["missReasons"] == ["ORMPC004"]
+    assert not changing_path["templates"], changing_path
     outcomes = sorted((s for s in sites if s["source"]["logicalPath"] == "CorrelatedJsonQueries.cs"),
                       key=lambda s: s["source"]["startLine"])
     controls = [s for s in sites if s["source"]["logicalPath"] == "OriginalCorrelatedJsonQueries.cs"]

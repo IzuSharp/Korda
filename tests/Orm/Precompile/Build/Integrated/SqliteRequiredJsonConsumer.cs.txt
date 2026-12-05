@@ -112,6 +112,14 @@ internal static class SqliteRequiredJsonConsumer
             route.CommandText = "DROP TABLE integer_routes";
             route.ExecuteNonQuery();
         }
+        foreach (var read in new Func<OrmSession, long?, long?, System.Numerics.BigInteger?>[] {
+            SqliteRequiredJsonQueries.IntegerFilteredRange, OrdinarySqliteRequiredJsonQueries.IntegerFilteredRange })
+        {
+            if (read(session, -1, 9007199254740993L) != 9007199254740993L || read(session, null, -7) is not null)
+                throw new InvalidDataException("A filtered range changed the selected integer or the empty outcome.");
+            try { read(session, 1, 2); throw new InvalidDataException("A two-item JSON numeric result was accepted."); }
+            catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1) { }
+        }
         foreach (var read in new Func<OrmSession, JsonText?, string?>[] { SqliteRequiredJsonQueries.SerializedText, OrdinarySqliteRequiredJsonQueries.SerializedText })
             if (read(session, Sql.Json("""{"n":["🚀"]}""")) != "\"🚀\"" || read(session, Sql.Json("""{"n":[1,2]}""")) != "[1, 2]" ||
                 read(session, Sql.Json("""{"n":[1,2,3]}""")) != "bad" || read(session, Sql.Json("{}")) is not null)

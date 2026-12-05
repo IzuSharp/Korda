@@ -111,6 +111,29 @@ internal static class SqliteJsonDecimalCases
                     throw new InvalidOperationException("The selector was bound more than once or outside the parameter path.");
             }
         }
+        var bag = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("a"), Sql.Literal(7)),
+            Sql.JsonEntry(Sql.Literal("b"), Sql.Literal(9)));
+        var sequence = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("ids"),
+            Sql.JsonArray(Sql.Literal(long.MinValue), Sql.Literal(9007199254740993L),
+                Sql.Literal(9007199254740992L), Sql.Literal((long?)null)).NullOnNull()),
+            Sql.JsonEntry(Sql.Literal("bag"), bag));
+        foreach (var (name, selector) in new[] {
+            ("wide", "$.ids[*] ? (@ == 9007199254740993)"), ("low", "$.ids[0 to 1] ? (@ < 0)"),
+            ("multiple", "$.ids[0 to 1]"), ("member", "$.bag.* ? (@ == 7)"), ("empty", "$.bag.* ? (@ == 8)"),
+            ("null", "$.ids[last to last]"), ("strict", "strict $.absent[*]") })
+        {
+            var target = SqlTypes.NullableDecimalInteger;
+            var valueResult = Sql.JsonValue(sequence, Sql.Literal(selector)).Returning(target);
+            var queryResult = Sql.JsonQuery(sequence, Sql.Literal(selector)).Returning(target);
+            foreach (var (kind, field) in new[] { ("value", valueResult), ("query", queryResult),
+                ("conditional", queryResult.WithConditionalWrapper()), ("array", queryResult.WithUnconditionalWrapper()) })
+            {
+                var result = field.DefaultOnEmpty(rows.Column("e", target)).DefaultOnError(rows.Column("r", target));
+                File.WriteAllText(Path.Combine(directory, $"sqlite-json-integer-sequence-{name}-{kind}.sql"),
+                    "SELECT " + writer.Render(result.Node) + " AS n FROM decimal_inputs");
+            }
+        }
+        Reject(Sql.JsonValue(sequence, Sql.Literal("$.ids[*].string()")).Returning(SqlTypes.DecimalInteger), "integer-domain");
         // The SQLite affinity of a stored column does not guarantee its storage class.
         var parameter = Sql.Param("converted", SqlTypes.Int64);
         var converted = new Field<long>(parameter.Type, new ParameterNode(parameter.Id, parameter.Type.Descriptor)

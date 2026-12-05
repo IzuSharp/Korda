@@ -29,8 +29,8 @@ internal static class SqliteJsonIntegerWriter
     internal static bool IntegralConstructor(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath)
     {
         // JSON1 serializes a signed INTEGER without converting to REAL. A
-        // member/index may select an integer, JSON null or a container.
-        if ((dynamicPath || steps.All(step => step.Kind is '.' or '[')) &&
+        // non-transforming selector may retain integers, JSON null or containers.
+        if ((dynamicPath || steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r' || SqliteJsonFilter.IsFilter(step))) &&
             SqliteJsonFixedInput.EveryScalarLeaf(document, Integer)) return true;
         if (dynamicPath) return false;
         return SqliteJsonFixedInput.EveryBranch(document, branch =>

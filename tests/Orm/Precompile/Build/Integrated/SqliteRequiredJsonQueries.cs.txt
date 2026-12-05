@@ -86,6 +86,11 @@ internal static class SqliteRequiredJsonQueries
             .NullOnNull(), path).Returning(SqlTypes.NullableDecimalInteger).ErrorOnError()).From(routes).Single(session);
     }
 
+    internal static System.Numerics.BigInteger? IntegerFilteredRange(OrmSession session, long? first, long? last) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(first, SqlTypes.NullableInt64), Sql.Value(last, SqlTypes.NullableInt64))
+            .NullOnNull(), Sql.Literal("$[0 to 1] ? (@ > 0)")).WithConditionalWrapper()
+            .Returning(SqlTypes.NullableDecimalInteger).ErrorOnError()).Single(session);
+
     internal static string? SerializedText(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).WithConditionalWrapper()
             .Returning(SqlTypes.NullableText.Length(7)).DefaultOnError(Sql.Literal("bad", SqlTypes.NullableText.Length(7)))).Single(session);
