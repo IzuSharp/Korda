@@ -124,6 +124,21 @@ internal static partial class Program
         Check(Sql.Select(Sql.JsonQuery(ranges, "$.wide").Returning(AdvancedTypeCatalog.Int8Range.Type.AsNullable()).NullOnError()).Single(session) is null);
         RequiredDefault(AdvancedTypeCatalog.Int4Range.Type, SqlRange<int>.Empty, intRange);
         RequiredDefault(AdvancedTypeCatalog.Int8Range.Type, longRange, SqlRange<long>.Empty);
+        var incorrectRanges = new[]
+        {
+            Sql.PostgresRange<SqlRange<long>, int>(Sql.Name("pg_catalog", "int4range"), SqlTypes.Int32, "pg.int4range", static v => v),
+            Sql.PostgresRange<SqlRange<long>, int>(Sql.Name("pg_catalog", "int8range"), SqlTypes.Int32, "pg.int8range", static v => v),
+            Sql.PostgresRange<SqlRange<long>, long>(Sql.Name("other", "int8range"), SqlTypes.Int64, "pg.int8range", static v => v)
+        };
+        foreach (var incorrect in incorrectRanges)
+        {
+            try
+            {
+                SqlRenderer.Render(Sql.Select(Sql.JsonValue(ranges, "$.v").Returning(incorrect.Type)), session.Profile);
+                throw new InvalidOperationException("A mismatched range carrier, subtype or schema selected the built-in conversion.");
+            }
+            catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" && ex.Operation == "json.returning.type") { }
+        }
         var xml = SqlTypes.NullableReference(SqlXml.Type);
         var xmlInput = Sql.Value(Sql.Json("""{"valid":"<n/>","invalid":"<broken>","nil":null}"""));
         var xmlDefault = Sql.Value(SqlXml.ValueOf("<fallback/>"), SqlXml.Type);
