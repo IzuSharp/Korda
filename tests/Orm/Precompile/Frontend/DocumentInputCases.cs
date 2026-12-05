@@ -107,7 +107,7 @@ internal static partial class ArrayQueryCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 4 || sites.Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC004"))
+            if (sites.Length != 5 || sites.Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC004"))
                 throw new InvalidDataException("Unexpected diagnostics for unproved JSON input ownership: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
         }
     }
