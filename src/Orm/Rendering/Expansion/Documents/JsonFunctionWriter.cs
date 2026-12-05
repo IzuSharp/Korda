@@ -305,6 +305,7 @@ internal static class JsonFunctionWriter
                     // A bare parameter or column is rejected. Keep a single visit and its SQL NULL.
                     var (open, close) = pathResult.Id.Value switch
                     {
+                        _ when PathNumericType(pathResult) is not null => ("(+(", "))"),
                         "int16" or "int32" or "int64" or "float32" or "float64" => ("(+(", "))"),
                         "uuid" => ("pg_catalog.uuid_in(pg_catalog.uuid_out(", "))"),
                         "date" => ("pg_catalog.date_in(pg_catalog.date_out(", "))"),

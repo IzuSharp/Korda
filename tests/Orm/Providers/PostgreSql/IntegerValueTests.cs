@@ -52,6 +52,15 @@ internal static partial class Program
             Reject("KORM-TYPE-005", () => Sql.Select(Sql.JsonQuery(bad, path).Returning(type).DefaultOnError(fallback)).Single(session));
         }
 
+        var wideDefault = -(BigInteger.One << 160) + 23;
+        var defaults = Sql.Value(Sql.Json("""{"bad":{}}"""));
+        Check(await Sql.Select(Sql.JsonValue(defaults, path).Returning(SqlTypes.DecimalInteger)
+            .DefaultOnEmpty(Sql.Value(wideDefault))).SingleAsync(session) == wideDefault);
+        Check(await Sql.Select(Sql.JsonQuery(defaults, Sql.Literal("$.bad")).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnError(Sql.Value((BigInteger?)wideDefault))).SingleAsync(session) == wideDefault);
+        Check(await Sql.Select(Sql.JsonValue(defaults, path).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnEmpty(Sql.Value((decimal?)-1234.567m))).SingleAsync(session) == -1234.567m);
+
         var json = Sql.Value(Sql.Json("""{"n":1.245}"""));
         Check(await Sql.Select(Sql.JsonValue(json, path).Returning(SqlTypes.Decimal)).SingleAsync(session) == 1.245m);
         Check(await Sql.Select(Sql.JsonQuery(json, path).Returning(SqlTypes.Decimal.Precision(6, 2))).SingleAsync(session) == 1.25m);
