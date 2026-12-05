@@ -228,6 +228,11 @@ def verify_literal_domains(directory, run):
             compare("number-" + width, numbers, numeric_paths, "$.n[1]",
                     f"encode({send}(JSON_VALUE({{doc}},{{path}} RETURNING {target} DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex')",
                     lambda value: struct.pack(fmt, value).hex())
+            words = '{"n":["-0","-0.000","1.0000000596046447753906250000000000001","9.75527957177886534878744040434e23","1e309","1e-324",0,-0.0,null,"  -1.25e+1  "]}'
+            word_paths = [f"$.n[{index}]" for index in range(10)] + ["$.missing", "strict $.missing", "$"]
+            compare("numeric-strings-" + width, words, word_paths, "$.n[0]",
+                    f"encode({send}(JSON_VALUE({{doc}},{{path}} RETURNING {target} DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex')",
+                    lambda value: struct.pack(fmt, value).hex())
         for name, value, target, pattern in temporals:
             for receiver in ("value", "query"):
                 doc = json.dumps({"v":[value, None]} if receiver == "value" else [[value]], separators=(",", ":"))

@@ -32,6 +32,16 @@ internal static class SqliteJsonLiteralResultCases
             }
         }
 
+        var numericStrings = Sql.Literal(Sql.Json("""{"n":["-0","-0.000","1.0000000596046447753906250000000000001","9.75527957177886534878744040434e23","1e309","1e-324",0,-0.0,null,"  -1.25e+1  "]}"""));
+        foreach (var (kind, path) in new[] { ("bound", bound), ("row", col), ("fixed", Sql.Literal("$.n[0]")) })
+        {
+            var value = Sql.JsonValue(numericStrings, path);
+            Save("numeric-strings-single-" + kind, value.Returning(SqlTypes.NullableFloat32)
+                .DefaultOnEmpty(Sql.Literal((float?)19)).DefaultOnError(Sql.Literal((float?)-17)), kind);
+            Save("numeric-strings-double-" + kind, value.Returning(SqlTypes.NullableFloat64)
+                .DefaultOnEmpty(Sql.Literal((double?)19)).DefaultOnError(Sql.Literal((double?)-17)), kind);
+        }
+        Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""["nan(payload)","0xff"]""")), bound).Returning(SqlTypes.NullableFloat64), "floating-domain");
         var mixed = Sql.Literal(Sql.Json("""{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}"""));
         var last = Sql.JsonValue(mixed, Sql.Literal("strict $.n[last]"));
         Save("mixed-single", last.Returning(SqlTypes.NullableFloat32).ErrorOnError(), "fixed");

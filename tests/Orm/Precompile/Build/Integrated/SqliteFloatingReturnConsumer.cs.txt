@@ -12,6 +12,20 @@ internal static class SqliteFloatingReturnConsumer
             if (Bits(expected) != Bits(compiled) || Bits(expected) != Bits(ordinary))
                 throw new InvalidDataException($"Expected SQLite floating result bits {Bits(expected)}, got {Bits(compiled)} / {Bits(ordinary)}.");
         }
+        foreach (var (path, single, wide) in new (string,float?,double?)[] {
+            ("$.n[0]", -0.0f, -0.0), ("$.n[1]", -0.0f, -0.0),
+            ("$.n[2]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
+            ("$.n[3]", (float)9.755279571778865e23, BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            ("$.n[4]", -17, -17), ("$.n[5]", -17, -17), ("$.n[6]", 0.0f, 0.0),
+            ("$.n[7]", 0.0f, 0.0), ("$.n[8]", null, null), ("$.n[9]", -12.5f, -12.5),
+            ("$.missing", 19, 19), ("strict $.missing", -17, -17) })
+        {
+            int captures = 0;
+            string Path() { captures++; return path; }
+            Equal(single, SqliteFloatingReturnQueries.NumericStringSingle(session, Path), OrdinarySqliteFloatingReturnQueries.NumericStringSingle(session, Path));
+            Equal(wide, SqliteFloatingReturnQueries.NumericStringDouble(session, Path), OrdinarySqliteFloatingReturnQueries.NumericStringDouble(session, Path));
+            if (captures != 4) throw new InvalidDataException("The decimal string selector was evaluated an unexpected number of times.");
+        }
         Equal(BitConverter.UInt32BitsToSingle(0x3f800001), SqliteFloatingReturnQueries.MixedLiteralSingle(session),
             OrdinarySqliteFloatingReturnQueries.MixedLiteralSingle(session));
         Equal(1.0000000596046448, SqliteFloatingReturnQueries.MixedLiteralDouble(session), OrdinarySqliteFloatingReturnQueries.MixedLiteralDouble(session));

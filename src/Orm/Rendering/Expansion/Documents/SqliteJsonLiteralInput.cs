@@ -82,6 +82,19 @@ internal static class SqliteJsonLiteralInput
         return whole + exponent <= 131072 && fraction - exponent <= 16383;
     }
 
+    internal static bool NumericScalar(JsonElement value)
+    {
+        if (value.ValueKind != JsonValueKind.String) return Number(value);
+        // Only accept SQL floating input that also has JSON number syntax.
+        // NaN, hex, locale spellings and nonnumeric strings need separate rules.
+        try
+        {
+            using var lexical = JsonDocument.Parse(value.GetString()!);
+            return Number(lexical.RootElement);
+        }
+        catch (JsonException) { return false; }
+    }
+
     internal static bool Temporal(JsonElement value, string target)
     {
         if (value.ValueKind != JsonValueKind.String) return false;
