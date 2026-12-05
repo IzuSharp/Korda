@@ -27,6 +27,10 @@ internal static partial class StructuralJoinCases
             Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).SetForShare(true)),
             Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).SetForUpdate(true)),
             Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).ForUpdate().WaitFor(0)),
+            Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).SetForLockModeNoWait()),
+            Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).SetForLockModeNoWait().SetForLockModeSkipLocked()),
+            Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).SetForLockModeWait(0)),
+            Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).ForShare(left).SetForLockModeWait(4).SetForLockModeNoWait()),
             Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).WithCheckOption().WithReadOnly()),
             Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).WithReadOnly()),
             Case((left, right) => Sql.Select(left.Column("id", SqlTypes.Int32)).From(left).ForShare(new TableLike[] { left })),
@@ -44,6 +48,10 @@ internal static partial class StructuralJoinCases
                     Sql.Select(Sql.One()).ForUpdate().WaitFor(seconds).Single(session);
                 int Negative(OrmSession session) =>
                     Sql.Select(Sql.One()).ForUpdate().WaitFor(-1).Single(session);
+                int ModelWait(OrmSession session, int seconds) =>
+                    Sql.Select(Sql.One()).SetForLockModeWait(seconds).Single(session);
+                int ModelNegative(OrmSession session) =>
+                    Sql.Select(Sql.One()).SetForLockModeWait(-1).Single(session);
                 int Foreign(OrmSession session) {
                     var table = Table.Define(Sql.Name("local_table"));
                     var other = Table.Define(Sql.Name("elsewhere"));
@@ -56,7 +64,7 @@ internal static partial class StructuralJoinCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008"]))
+        if (!sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008"]))
             throw new InvalidDataException("Unexpected lock diagnostics: " + string.Join(", ", sites.Select(site => site.Diagnostic)));
     }
 }

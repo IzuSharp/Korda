@@ -11,6 +11,8 @@ def verify(db, directory):
     for name in ("doc", "empty", "error", "first", "next", "inner"):
         def tick(value, label=name):
             calls.append(label)
+            if label in ("empty", "error") and value == "raise in selected fallback":
+                raise ValueError("The selected SQL function raised")
             return value
         db.create_function("tick_" + name, 1, tick)
 
@@ -23,10 +25,142 @@ def verify(db, directory):
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
+    try:
+        db.execute((directory / "sqlite-constructor-on-empty.sql").read_text()).fetchone()
+    except sqlite3.OperationalError as error:
+        assert "malformed JSON" in str(error), error
+    else:
+        raise AssertionError("A missing member of a fixed constructor must select ERROR ON EMPTY.")
+
+    for receiver in ("value", "query"):
+        for state in ("present", "missing", "error"):
+            for policy in ("null-empty", "error-empty", "null-error", "error-error"):
+                name = f"independent-constructor-{receiver}-{state}-{policy}"
+                if (state,policy) in (("missing","error-empty"),("error","error-error")):
+                    try:
+                        db.execute(sql(name)).fetchone()
+                    except sqlite3.OperationalError as error:
+                        assert "malformed JSON" in str(error), (name,error)
+                    else:
+                        raise AssertionError(name)
+                else:
+                    check(name, (), "7" if state == "present" else None, ())
+    for receiver in ("value", "query"):
+        for policy, selecting in (("empty", "{}"), ("error", "invalid")):
+            case = "getter-" + receiver + "-" + policy
+            check(case, (selecting, '{"fallback":7}'), "7", ("doc", "empty"))
+            check(case, (selecting, '{"fallback":null}'), "null", ("doc", "empty"))
+            check(case, (selecting, '{}'), None, ("doc", "empty"))
+            check(case, (None, "invalid"), None)
+            check(case, ('{"n":5}', "invalid"), "5")
+            calls.clear()
+            try:
+                db.execute(sql(case), (selecting, "invalid")).fetchone()
+            except sqlite3.OperationalError as error:
+                assert "malformed JSON" in str(error) and calls == ["doc", "empty"], (case, error, calls)
+            else:
+                raise AssertionError("A selected malformed JSON getter must fail: " + case)
+    db.executescript("CREATE TABLE policy_groups(n INTEGER); INSERT INTO policy_groups VALUES(7),(9)")
+    check("independent-array-query", (), "7", ())
+    check("independent-ordered-array-query", (), "9", ())
+    observed = []
+    def group_value(item):
+        observed.append(item)
+        return item
+    db.create_function("tick_group", 1, group_value)
+    assert db.execute(sql("independent-grouped-array") + " FROM policy_groups").fetchall() == [("7",)]
+    assert observed == [7, 9], observed
+    observed.clear()
+    assert db.execute(sql("independent-grouped-array") + " FROM policy_groups WHERE 0").fetchall() == [(None,)]
+    assert not observed
+    # Moving a window or an independent aggregate into this barrier would
+    # calculate it over one row and change the outer result or cardinality.
+    for expr, direct, moved in (
+        ("json_group_array(n) OVER ()", ["[7,9]", "[7,9]"], ["[7]", "[9]"]),
+        ("json_group_array(7)", ["[7,7]"], ["[7]", "[7]"]),
+    ):
+        assert [r[0] for r in db.execute("SELECT " + expr + " FROM policy_groups")] == direct
+        assert [r[0] for r in db.execute("SELECT (SELECT d FROM (SELECT " + expr +
+                                         " AS d LIMIT 1 OFFSET 0)) FROM policy_groups")] == moved
+    check("independent-getter-input", ('{"nested":{"n":7}}',), "7", ())
+    for document, integer, token, with_default in (
+        ('{"n":7}', 7, "7", 7), ('{}', None, None, 13), ('{"n":null}', None, "null", None),
+        ('{"n":[1,2]}', None, "[1,2]", -7), (None, None, None, None),
+    ):
+        check("required-int64", (document,), integer, ())
+        check("required-json", (document,), token, ())
+        check("required-int64-default", (document,), with_default, ())
+    check("constructor-observed", ("7",), "7")
+    for number in (0, 1, -1, 9007199254740993, -(2**63), 2**63-1, None):
+        # A REAL fallback of 0 or 1 must remain distinct from the null/error markers.
+        for fallback in (None, 0.0, -0.0, 1.0, -0.25, 1.0000000000000002, float("-inf"), float("inf")):
+            result = float(number) if number is not None else None
+            check("independent-float-value", (number, fallback), result, ())
+            check("independent-float-query", (number, fallback), result if number is not None else fallback, ())
+            check("independent-float-wrapped", (number, fallback), fallback, ())
+            check("independent-float-absent", (fallback,), fallback, ())
+    for receiver in ("value", "query"):
+        for width in ("float32", "float64"):
+            for method, expected in (("abs", 2.5), ("floor", -3.0), ("ceiling", -2.0), ("size", 1.0),
+                                     ("integer", -3.0), ("bigint", -3.0)):
+                case = f"independent-numeric-item-{receiver}-{method}-{width}"
+                check(case, ('{"v":-2.5}', -17.0), expected, ())
+                check(case, ('{"v":"NaN"}', -17.0), 1.0 if method == "size" else -17.0, ())
+                check(case, ("{}", -17.0), None, ())
+    check("independent-float-literal", (), 0.5, ())
+
+    # Compare actual returned bits at finite rounding boundaries, including a
+    # sticky digit beyond the longest possible binary64 midpoint.
+    import struct
+    halfway = "1.00000000000000011102230246251565404236316680908203125"
+    for word, expected in [
+        ("9.75527957177886534878744040434e23", "44e9d26f3fb094fd"),
+        ("-2.622081572949530126873054674e-297", "825b6ff51a7c8243"),
+        (halfway, "3ff0000000000000"), (halfway + "0"*800 + "1", "3ff0000000000001"),
+        ("4.9406564584124654e-324", "0000000000000001"),
+        ("-1.7976931348623157e308", "ffefffffffffffff"),
+        (" \n-3.5\t ", "c00c000000000000"), ("-0.0e-7", "0000000000000000"),
+    ]:
+        value = struct.unpack(">d", bytes.fromhex(expected))[0]
+        check("float-stored", ('{"n":'+word+'}', -19.5), value)
+        check("independent-float-root", (word, -19.5), value, ())
+        check("float-stored-wrapped", ('{"n":'+word+'}', -19.5), -19.5)
+    for word in ('1e309', '1e-324', '"NaN"', '"12"', 'null', '[]', '{}'):
+        check("float-stored", ('{"n":'+word+'}', -19.5), -19.5)
+    check("float-stored", ('{}', -19.5), None)
+    check("float-stored", (None, -19.5), None)
+
+    single_half = "1.000000059604644775390625"
+    for word, bits in [(single_half, "3f800000"), (single_half+"0"*64+"1", "3f800001"),
+                       ("4611686293305294849", "5e800001"), ("-1.401298464324817e-45", "80000001"),
+                       ("3.40282346638528859811704183484516925440e38", "7f7fffff"), ("-0", "00000000")]:
+        want = struct.unpack(">f", bytes.fromhex(bits))[0]
+        check("float-single-stored", ('{"n":'+word+'}', -19.5), want)
+        check("independent-float-single-root", (word, -19.5), want, ())
+    for integer, bits in [(4611686293305294849, "5e800001"), (16777217, "4b800000"), (-(2**63), "df000000")]:
+        check("independent-single-constructed", (integer, -19.5), struct.unpack(">f", bytes.fromhex(bits))[0], ())
+    check("independent-single-constructed", (None, -19.5), None, ())
+    check("independent-single-missing", (float("inf"),), float("inf"), ())
+
+    for word in ('3.4028236e38', '1e-46', '"NaN"', 'true'):
+        check("float-single-stored", ('{"n":'+word+'}', -19.5), -19.5)
+
     for shape in ("index", "last", "query-index", "query-last"):
         for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
-                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):
+                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000"),
+                              ("1999-12-31T23:59:59.999499", "1999-12-31T23:59:59.999000"),
+                              ("1999-12-31T23:59:59.999500", "1999-12-31T23:59:59.999000"),
+                              ("1999-12-31T23:59:59.999501", "2000-01-01T00:00:00.000000"),
+                              ("2000-01-01T00:00:00.000500", "2000-01-01T00:00:00.001000")):
             check("temporal-" + shape, (raw,), expected, ())
+
+    for precision in range(7):
+        for raw, expected in utc_midpoints(precision):
+            for receiver in ("value", "query"):
+                case = f"utc-{receiver}-{precision}"
+                check(case, (raw, "2024-02-29T23:59:59.000000Z"), expected, ())
+                check(case, (None, expected), expected, ())
+                check(case, (None, None), None, ())
 
     for path, document, value, wrapped in (
         ("$.items[0]", '{"items":["abc"]}', "abc", '"abc"'),
@@ -50,6 +184,26 @@ def verify(db, directory):
     check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
     check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")
     check("word-fallbacks", ('{"n":null}', "  empty ", "xx!"), None)
+    for document, left, right, expected, visited in (
+        ('{}', "é😀a", "other", "😀a", ("doc", "empty")),
+        ('{}', None, "other", None, ("doc", "empty")),
+        ('invalid', "other", "é😀a", "😀", ("doc", "error")),
+        ('{"n":[]}', "other", "", "", ("doc", "error")),
+        ('{"n":"actual"}', "unused", "unused", "actual", ("doc",)),
+        ('{"n":null}', "unused", "unused", None, ("doc",)),
+        (None, "unused", "unused", None, ("doc",)),
+    ):
+        check("slice-fallbacks", (document, left, right), expected, visited)
+    failing_word = "raise in selected fallback"
+    check("slice-fallbacks", ('{"n":"actual"}', failing_word, failing_word), "actual")
+    for document, label in (('{}', 'empty'), ('invalid', 'error')):
+        calls.clear()
+        try:
+            db.execute(sql("slice-fallbacks"), (document, failing_word, failing_word)).fetchone()
+        except sqlite3.OperationalError as error:
+            assert "user-defined function raised exception" in str(error) and calls == ["doc", label], (error, calls)
+        else:
+            raise AssertionError((document, "expected the selected SQL function to raise"))
     check("length-fallbacks", ('{}', "é😀", None), 2, ("doc", "empty"))
     check("length-fallbacks", ('{}', "", None), 0, ("doc", "empty"))
     check("length-fallbacks", ('{"n":[]}', "é😀", None), None, ("doc", "error"))
@@ -137,10 +291,11 @@ def verify(db, directory):
                 check(q, ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
                 check(q, ('{"n":[0,1]}', None, uuid), uuid, ("doc", "error"))
 
-    for width in (16, 32, 64):
-        lower, upper = -(1 << (width - 1)), (1 << (width - 1)) - 1
+    integer_types = (("int8", -128, 127), ("uint8", 0, 255), ("uint16", 0, 65535), ("uint32", 0, 4294967295),
+                     ("int16", -32768, 32767), ("int32", -(2**31), 2**31-1), ("int64", -(2**63), 2**63-1))
+    for kind, lower, upper in integer_types:
         for sequence in (False, True):
-            case = f"int{width}" + ("-sequence" if sequence else "")
+            case = kind + ("-sequence" if sequence else "")
 
             def document(token):
                 return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
@@ -148,7 +303,10 @@ def verify(db, directory):
             for token, value in ((str(lower), lower), (str(upper), upper), (json.dumps(hex(lower)), lower),
                                  (json.dumps(bin(upper)), upper), ('"0O_17"', 15), ('" +0X_fF "', 255),
                                  ('"01_02"', 102), ("0.01e2", 1), ("10.0e1", 100), ("0e999", 0), ("null", None)):
-                check(case + "-defaults", (document(token), 2, 3), value)
+                if value is None or lower <= value <= upper:
+                    check(case + "-defaults", (document(token), 2, 3), value)
+                else:
+                    check(case + "-defaults", (document(token), 2, 3), 3, ("doc", "error"))
             for token in (str(lower - 1), str(upper + 1), json.dumps(hex(upper + 1)), "0e-1", "10e-1", "true",
                           "false", "9e999", "[]", "{}", '"1__0"', '"1_"', '"_1"', '"0b_2"', '"+ 1"', '"1e0"', '"1.0"'):
                 check(case + "-defaults", (document(token), 2, 3), 3, ("doc", "error"))
@@ -167,7 +325,7 @@ def verify(db, directory):
             else:
                 raise AssertionError((case, upper + 1))
 
-    for kind in ("boolean", "int16", "int32", "int64"):
+    for kind in ("boolean", *(t[0] for t in integer_types)):
         boolean = kind == "boolean"
         for sequence in (False, True):
             base = "query-" + kind + ("-sequence" if sequence else "")
@@ -357,9 +515,9 @@ def verify(db, directory):
             assert encoded.execute(sql("strict-object-members"), (members,)).fetchone()[0] == "[8,5,20,7,4,3,6,1]"
 
     for label, results in (
-        ("plain", ("\"hi\"", "null", "[1,2]", "error")),
-        ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
-        ("unconditional", ("[\"hi\"]", "[null]", "[[1,2]]", "[null,12,\"λ\",{}]")),
+        ("plain", ("\"hi\"", "null", "[1, 2]", "error")),
+        ("conditional", ("\"hi\"", "null", "[1, 2]", "[null, 12, \"λ\", {}]")),
+        ("unconditional", ("[\"hi\"]", "[null]", "[[1, 2]]", "[null, 12, \"λ\", {}]")),
         ("scalar", ("hi", None, "error", "error")),
     ):
         case = "sequence-" + label
@@ -393,9 +551,11 @@ def verify(db, directory):
         check(case, (b'{"n":1}', empty, error), error, ("doc", "error"))
         check(case, ('{"n":null}', empty, error), None if kind == "value" else 'null')
         for token in ('true', 'false', '1.200e28', '12345678901234567890123456789', '""', '"!"', '"λ"', '"a\\u0000b"'):
-            check(case, ('{"n":' + token + '}', empty, error), token)
+            expected = "12" + "0" * 27 if kind == "serialized" and token == "1.200e28" else token
+            check(case, ('{"n":' + token + '}', empty, error), expected)
         for token in ("[]", '{"a":2}'):
-            check(case, ('{"n":' + token + '}', empty, error), token if kind != "value" else error,
+            expected = '{"a": 2}' if kind == "serialized" and token.startswith("{") else token
+            check(case, ('{"n":' + token + '}', empty, error), expected if kind != "value" else error,
                   ("doc",) if kind != "value" else ("doc", "error"))
         for label, document in (("-error-empty", "{}"), ("-error-error", "broken")):
             calls.clear()
@@ -414,12 +574,19 @@ def verify(db, directory):
     for fallback in ('', 'not JSON', '0', '1', 'null', 'a\0b', None):
         check("serialized-defaults", ('{}', fallback, 'unused'), fallback, ("doc", "empty"))
         check("serialized-defaults", ('invalid', 'unused', fallback), fallback, ("doc", "error"))
+    # SQL text exposes PostgreSQL's JSONB serialization, including decimal scale
+    # and the last value of a duplicate key. The JSON result keeps its source spelling.
+    document = r'{"n":{"duplicate":1,"\u0064uplicate":2.500e-2,"a":[-0.00e1,true]}}'
+    check("serialized-defaults", (document, "empty", "error"), '{"a": [0.0, true], "duplicate": 0.02500}')
+    check("serialized-wrapped", (document,), '[{"a": [0.0, true], "duplicate": 0.02500}]')
     check("serialized-wrapped", ('{"n":"λ"}',), '["λ"]')
     check("serialized-wrapped", ('{"n":null}',), '[null]')
     text = "text-defaults"
     for token, wanted in ((r'"a\u0000b"', "a\0b"), ('""', ''), ('"!"', '!'), ('"0"', '0'), ('"1"', '1'),
-                          (r'"\ud83d\ude00"', '😀'), ('true', 'true'), ('false', 'false'), ('null', None),
-                          ('12345678901234567890123456789', '12345678901234567890123456789'), ('1.20e29', '1.20e29')):
+                          (r'"\ud83d\ude00"', '😀'), ('true', 't'), ('false', 'f'), ('null', None),
+                          ('"t"', 't'), ('"true"', 'true'), ('1.20', '1.20'), ('1.2300e-5', '0.000012300'),
+                          ('-0.00e1', '0.0'), ('1.2e4', '12000'), ('1e-9', '0.000000001'),
+                          ('12345678901234567890123456789', '12345678901234567890123456789'), ('1.20e29', '12' + '0' * 28)):
         check(text, ('{"n":' + token + '}', 'unused', 'unused'), wanted)
     for fallback in ('', '!', '1', 'null', 'a\0b', None):
         check(text, ('{}', fallback, 'wrong'), fallback, ("doc", "empty"))
@@ -485,6 +652,23 @@ def verify(db, directory):
     assert rows == [('first',), ('next',), (None,), ('actual',), (None,), ('invalid',), (None,)], rows
     assert calls == ['first', 'next'], calls
 
+    db.execute("ALTER TABLE default_child ADD COLUMN child_doc TEXT")
+    db.execute("""UPDATE default_child SET child_doc=CASE child_key WHEN 1 THEN '{"n":1}' ELSE '{}' END""")
+    seen = []
+    def json_child(document):
+        seen.append(document)
+        return document
+    db.create_function("tick_json_child", 1, json_child)
+    assert db.execute(sql("independent-source-document")).fetchone() == ("1",)
+    expected = [row[0] for row in db.execute("SELECT c.child_doc FROM default_parent p JOIN default_child c ON c.child_key=p.parent_key ORDER BY p.rowid")]
+    rows = db.execute(sql("independent-row-document") + " FROM default_parent ORDER BY rowid").fetchall()
+    assert seen == expected, (seen, expected)
+    control = """SELECT c.child_doc -> '$.n' FROM default_parent p LEFT JOIN default_child c
+                 ON c.child_key=p.parent_key ORDER BY p.rowid"""
+    assert rows == db.execute(control).fetchall(), rows
+    seen.clear()
+    assert db.execute(sql("independent-row-document") + " FROM default_parent WHERE 0").fetchall() == [] and not seen
+
     stable = " FROM default_parent ORDER BY rowid"
     cases = (("independent-empty", ("captured",), ["captured", "captured", "captured", "actual", None, "next", None]),
              ("independent-empty", (None,), [None, None, None, "actual", None, "next", None]),
@@ -501,3 +685,82 @@ def verify(db, directory):
     rows = db.execute("SELECT rank() OVER (ORDER BY word),result FROM default_ties ORDER BY result").fetchall()
     assert rows == [(1, "lower"), (1, "upper")], rows
     assert db.execute("SELECT count(*) FROM default_ties WHERE word='a'").fetchone() == (2,)
+
+def utc_midpoints(precision):
+    from datetime import datetime, timedelta
+    epoch = datetime(2000, 1, 1)
+    unit = 10 ** (6 - precision)
+    # PostgreSQL rounds the signed interval from its epoch, including an exact
+    # half on either side of midnight. Exercise the adjacent microseconds too.
+    distances = sorted({0, max(0, unit // 2 - 1), unit // 2, unit // 2 + 1, 3 * unit // 2})
+    for sign in (-1, 1):
+        for distance in distances:
+            raw = epoch + timedelta(microseconds=sign * distance)
+            rounded = epoch + timedelta(microseconds=sign * ((distance + unit // 2) // unit) * unit)
+            yield raw.isoformat(timespec="microseconds") + "Z", rounded.isoformat(timespec="microseconds") + "Z"
+
+
+def verify_utc_oracle(run):
+    for precision in range(7):
+        rows = ",".join(f"('{raw}'::timestamptz,'{expected}'::timestamptz)" for raw, expected in utc_midpoints(precision))
+        target = f"timestamptz({precision})"
+        for zone in ("UTC", "Asia/Kathmandu"):
+            sql = f"""SET TIME ZONE '{zone}';
+                SELECT count(*) FROM (VALUES {rows}) input(raw,expected)
+                WHERE JSON_VALUE(json_build_array(raw),'$[0]' RETURNING {target}) IS DISTINCT FROM expected
+                   OR JSON_QUERY(json_build_array(raw),'$[0]' RETURNING {target}) IS DISTINCT FROM expected"""
+            assert run(sql) == "0", (zone, precision)
+
+def verify_narrow_oracle(directory, run):
+    # PostgreSQL's base integer types have wider physical ranges. A checked
+    # domain supplies the precise common CLR range before the ON ERROR branch.
+    with sqlite3.connect(":memory:") as db:
+        for name in ("tick_doc", "tick_empty", "tick_error"):
+            db.create_function(name, 1, lambda value: value)
+        for kind, pgtype, lower, upper in (("int8", "smallint", -128, 127), ("uint8", "smallint", 0, 255),
+                                         ("uint16", "integer", 0, 65535), ("uint32", "bigint", 0, 4294967295)):
+            tokens = [str(x) for x in (lower-1, lower, -1, 0, 1, upper, upper+1)]
+            tokens += [json.dumps(hex(lower)), json.dumps(hex(upper)), '"-0"', '" 0b_101 "', '"01_02"',
+                       '"1__2"', '"1.0"', "1.0", "10e-1", "0.01e2", "1e99", "true", "false", "null", "[]", "{}"]
+            documents = ['{"n":' + word + '}' for word in tokens] + ["{}", None]
+            terms = ["(%d,%s)" % (i, "NULL" if doc is None else "'" + doc + "'") for i, doc in enumerate(documents)]
+            target = "pg_temp." + kind
+            pg = json.loads(run(f"""
+                CREATE TEMP TABLE domain_scope(n integer);
+                CREATE DOMAIN {target} AS {pgtype} CHECK (VALUE BETWEEN {lower} AND {upper});
+                SELECT json_agg(json_build_array(
+                    JSON_VALUE(d::json, '$.n' RETURNING {target} DEFAULT 2 ON EMPTY DEFAULT 3 ON ERROR),
+                    JSON_QUERY(d::json, '$.n' RETURNING {target} DEFAULT 2 ON EMPTY DEFAULT 3 ON ERROR)) ORDER BY i)
+                FROM (VALUES {','.join(terms)}) input(i,d)"""))
+            value = (directory / f"sqlite-path-{kind}-defaults.sql").read_text()
+            query = (directory / f"sqlite-path-query-{kind}-plain.sql").read_text()
+            for doc, expected in zip(documents, pg, strict=True):
+                results = [db.execute(sql, (doc, 2, 3)).fetchone()[0] for sql in (value, query)]
+                assert results == expected, (kind, doc, results, expected)
+
+
+def verify_floating_query_paths(directory, run):
+    import struct
+
+    documents = [None, "{}", '{"v":null}', '{"v":true}', '{"v":"NaN"}', '{"v":"12"}',
+                 '{"v":"false"}', '{"v":[]}', '{"v":[1,2]}', '{"v":{}}',
+                 '{"v":9.75527957177886534878744040434e23}', '{"v":1.0000000596046447753906250000000000001}',
+                 '{"v":1e309}', '{"v":1e-324}', '{"v":[0,1.25]}', '{"v":[1.25,2.5]}',
+                 '{"rows":[{"keep":true,"v":3.5},{"keep":false,"v":"bad"}]}',
+                 '{"rows":[{"keep":true,"v":"NaN"}]}', '{"rows":[{"keep":false,"v":23}]}']
+    inputs = json.dumps(documents).replace("'", "''")
+    paths = {"item": "$.v ? (@ != null)", "member": "$.rows[*] ? (@.keep == true).v",
+             "strict": "strict $.v[*] ? (@ > 0)", "type": "$.v.type()", "string": "$.v.string()",
+             "boolean": "$.v.boolean()", "regex": '$.v ? (@ like_regex "^NaN$")'}
+    with sqlite3.connect(":memory:") as db:
+        for label, path in paths.items():
+            for target, name, sender, fmt in (("real", "float32", "float4send", ">f"),
+                                              ("double precision", "float64", "float8send", ">d")):
+                reference = run(f"""SELECT coalesce(encode({sender}(JSON_QUERY(d::jsonb,'{path}' RETURNING {target}
+                    DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex'),'null')
+                    FROM jsonb_array_elements_text('{inputs}'::jsonb) WITH ORDINALITY source(d,i) ORDER BY i""").splitlines()
+                sql = (directory / f"sqlite-path-independent-float-path-{label}-{name}.sql").read_text()
+                for doc, expected in zip(documents, reference, strict=True):
+                    value = db.execute(sql, (doc, 19.0, -17.0)).fetchone()[0]
+                    bits = "null" if value is None else struct.pack(fmt, value).hex()
+                    assert bits == expected, (path, name, doc, bits, expected)

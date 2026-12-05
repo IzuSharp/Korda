@@ -1,4 +1,4 @@
-// Source: jOOQ 3.21.10 SelectQueryImpl.setForLockModeOf, initLockMode and setForUpdate.
+// Source: jOOQ 3.21.10 SelectQueryImpl.initLockMode, setForLockModeOf, setForLockModeWait, setForLockModeNoWait, setForLockModeSkipLocked and setForUpdate.
 using System.Collections.Immutable;
 
 namespace Korda.Orm;
@@ -29,6 +29,16 @@ public static partial class ExtendedRelationalOperations
     public static Query<T> SetForNoKeyUpdate<T>(this Query<T> query, bool enabled) => Mode(query, LockStrength.NoKeyUpdate, enabled);
     /// <summary>Changes the lock to FOR KEY SHARE, or clears the entire locking clause.</summary>
     public static Query<T> SetForKeyShare<T>(this Query<T> query, bool enabled) => Mode(query, LockStrength.KeyShare, enabled);
+
+    /// <summary>Creates or updates a row lock that immediately reports a conflicting lock.</summary>
+    public static Query<T> SetForLockModeNoWait<T>(this Query<T> query) =>
+        QueryOperations.WithWait(query, LockWait.NoWait, replacePolicy: true);
+    /// <summary>Creates or updates a row lock that skips rows with conflicting locks.</summary>
+    public static Query<T> SetForLockModeSkipLocked<T>(this Query<T> query) =>
+        QueryOperations.WithWait(query, LockWait.SkipLocked, replacePolicy: true);
+    /// <summary>Creates or updates a row lock with a nonnegative structural timeout in seconds.</summary>
+    public static Query<T> SetForLockModeWait<T>(this Query<T> query, int seconds) =>
+        QueryOperations.WithWait(query, LockWait.WaitFor, CheckedWaitSeconds(seconds), replacePolicy: true);
 
     /// <summary>Removes explicit OF targets while preserving the lock's strength and wait policy.</summary>
     public static Query<T> Of<T>(this Query<T> query) => Targets(query, []);

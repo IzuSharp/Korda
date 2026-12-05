@@ -113,11 +113,23 @@ internal static class DocumentFieldCases
         const string binaryLength = "Sql.JsonbArrayLength(Sql.Value(b)).WithJsonArrayLengthField(Sql.Value(b)).GetJsonArrayLengthField().AsField(Sql.GetDataType<JsonbText>())";
         Add(binaryLength, Sql.JsonbArrayLength(b).WithJsonArrayLengthField(b).GetJsonArrayLengthField().AsField(Sql.GetDataType<JsonbText>()));
 
+        AddNumber("SqlTypes.Int8", "(sbyte)number()", (sbyte)3, SqlTypes.Int8);
+        AddNumber("SqlTypes.UInt8", "(byte)number()", (byte)3, SqlTypes.UInt8);
+        AddNumber("SqlTypes.UInt16", "(ushort)number()", (ushort)3, SqlTypes.UInt16);
+        AddNumber("SqlTypes.UInt32", "(uint)number()", 3u, SqlTypes.UInt32);
+        AddNumber("SqlTypes.UInt64", "(ulong)number()", 3uL, SqlTypes.UInt64);
+        AddNumber("SqlTypes.Decimal.Precision(7,2)", "(decimal)number()", 3m, SqlTypes.Decimal.Precision(7, 2));
+        AddNumber("SqlTypes.NullableDecimal.Precision(7,2)", "(decimal?)number()", (decimal?)3m, SqlTypes.NullableDecimal.Precision(7, 2));
+
+        void AddNumber<T>(string descriptor, string expression, T fallback, SqlType<T> type) =>
+            Add($"Sql.JsonValue(Sql.Value(n), Sql.Literal(\"$.v\")).Returning({descriptor}).DefaultOnError(Sql.Value({expression},{descriptor}))",
+                Sql.JsonValue(n, Sql.Literal("$.v")).Returning(type).DefaultOnError(Sql.Value(fallback, type)));
+
         var methods = cases.Select((c, i) =>
         {
             string terminal = $"Sql.Select({c.Source}).Single(s)";
             if (c.Source == path) terminal = $"({terminal})!.Value.JsonData()";
-            return $"object S{i}(OrmSession s, JsonText j, JsonText? n, JsonbText b, JsonbText? nb, string key) => {terminal};";
+            return $"object S{i}(OrmSession s, JsonText j, JsonText? n, JsonbText b, JsonbText? nb, string key, System.Func<int> number) => {terminal};";
         });
         const string rejected = """
             object DynamicallyTyped(OrmSession s, JsonText j, SqlType<int?> result) =>
@@ -135,6 +147,9 @@ internal static class DocumentFieldCases
             object ClearedActiveDefault(OrmSession s, JsonText j) => Sql.Select(Sql.JsonValue(Sql.Value(j), "$.k").Returning(SqlTypes.NullableInt32)
                 .Default(Sql.Value((int?)3)).OnEmpty().WithJsonOnEmptyDefault(null)).Single(s);
             object WrongReturning(OrmSession s) => Sql.Select(Sql.Value(3).Returning(SqlTypes.NullableInt32)).Single(s);
+            object UnknownNumericFacets(OrmSession s, JsonText j, decimal value, int digits) => Sql.Select(
+                Sql.JsonValue(Sql.Value(j), Sql.Literal("$.v")).Returning(SqlTypes.Decimal.Precision(7,2))
+                    .DefaultOnError(Sql.Value(value, SqlTypes.Decimal.Precision(digits,2)))).Single(s);
             """;
         var textSource = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Doc {" + string.Join("\n", methods) + rejected + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -148,9 +163,8 @@ internal static class DocumentFieldCases
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, selected, catalog.Bindings, catalog.Matches, default);
         var rejectedCodes = sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).ToArray();
-        if (!rejectedCodes.SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC003", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
+        if (!rejectedCodes.SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC003", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012"]))
             throw new InvalidOperationException("Unexpected SQL/JSON option diagnostics: " + string.Join(", ", rejectedCodes));
-        if (sites.Length != cases.Count + 10) throw new InvalidOperationException("The compiler lost a document overload.");
         var edits = new List<SiteReplacement>();
         foreach (var (site, example) in sites.Zip(cases))
         {

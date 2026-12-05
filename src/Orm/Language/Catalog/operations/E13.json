@@ -196,7 +196,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/document_path_policies.py#write"
       ]
     },
     {
@@ -262,7 +263,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/document_path_policies.py#write"
       ]
     },
     {
@@ -471,7 +473,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/document_path_policies.py#write"
       ]
     },
     {
@@ -522,7 +525,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/document_path_policies.py#write"
       ]
     },
     {
@@ -6689,7 +6693,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/document_path_policies.py#write"
       ]
     },
     {
@@ -6740,7 +6745,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/document_path_policies.py#write"
       ]
     },
     {
@@ -16220,7 +16226,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONQuery receiver applies ERROR ON EMPTY to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONQueryOnStep.errorOnError.8bb55460f6d84a934fe1140f",
@@ -16246,7 +16253,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONQuery receiver applies ERROR ON ERROR to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONQueryOnStep.nullOnEmpty.91eb6c6db150a825fb1a7114",
@@ -16272,7 +16280,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONQuery receiver applies NULL ON EMPTY to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONQueryOnStep.nullOnError.1e4775196ad005021bcfffda",
@@ -16298,7 +16307,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONQuery receiver applies NULL ON ERROR to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONQueryReturningStep.returning.123abae578f565e46045ae17",
@@ -16349,7 +16359,8 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONValue receiver applies DEFAULT ON EMPTY to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONValueDefaultStep.onError.289543c56521b3d4036786a3",
@@ -16367,7 +16378,8 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONValue receiver applies DEFAULT ON ERROR to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONValueOnStep.default_.280fe713d8a5a189151aed8c",
@@ -16427,7 +16439,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONValue receiver applies ERROR ON EMPTY to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONValueOnStep.errorOnError.4b7f3546e3ebef12ffa9a945",
@@ -16453,7 +16466,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONValue receiver applies ERROR ON ERROR to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONValueOnStep.nullOnEmpty.12ca4d21235dc634edd04c88",
@@ -16479,7 +16493,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONValue receiver applies NULL ON EMPTY to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONValueOnStep.nullOnError.497c0101703617517c1da535",
@@ -16505,7 +16520,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONValue receiver applies NULL ON ERROR to the selected path. Compiled and original queries preserve the policy for literal and captured paths, SQL/JSON nulls, missing values and backend errors in the supported domain of each database profile. SQLite rejects out-of-domain captured wildcard and range selectors at binding."
     },
     {
       "Id": "org.jooq.JSONValueReturningStep.returning.123abae578f565e46045ae17",

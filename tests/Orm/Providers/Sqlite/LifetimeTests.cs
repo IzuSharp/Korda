@@ -26,7 +26,11 @@ internal static partial class Program
         var jsonValues = ParameterValues.Empty.With(jsonDoc, Sql.Json("""{"items":[4,9]}""")).With(jsonPath, "$.items[0]");
         Check(await pathTemplate.Bind(jsonValues).SingleAsync(session) == 4);
         Check(await pathTemplate.Bind(jsonValues.With(jsonPath, "strict $.items[1]")).SingleAsync(session) == 9);
-        foreach (string invalid in new[] { "$.items[*]", "$[01]", "$[2147483648]", "$.items[0]') --", "$.\0x" })
+        var memberValues = jsonValues.With(jsonDoc, Sql.Json("""{"display.name":7,"display.name":9,"\u00e9\ud83d\udc3e":13}"""));
+        Check(await pathTemplate.Bind(memberValues.With(jsonPath, "$.\"display.name\"")).SingleAsync(session) == 9);
+        Check(await pathTemplate.Bind(memberValues.With(jsonPath, "$.\u00e9\U0001f43e")).SingleAsync(session) == 13);
+        foreach (string invalid in new[] { "$.items[*]", "$[01]", "$[2147483648]", "$.items[0]') --", "$.\0x",
+            "$.\"unterminated", "$.\"\\uD800\"", "$.\"\\uDC00\"" })
         {
             try { pathTemplate.Bind(jsonValues.With(jsonPath, invalid)); throw new InvalidOperationException("Expected bound path rejection"); }
             catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path.path") { }

@@ -168,6 +168,61 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeNoWait",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeSkipLocked",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeWait",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "seconds",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
           "MethodName": "WaitFor",
           "GenericArity": 1,
           "Parameters": [
@@ -994,8 +1049,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "NoWait",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeNoWait",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1009,7 +1064,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForLockModeOf.1b9f064f249487edf0f2d181",
@@ -1119,8 +1174,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "SkipLocked",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeSkipLocked",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1134,7 +1189,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForLockModeWait.0caa38f35cd54ca85260e884",
@@ -1146,7 +1201,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "WaitFor",
+          "MethodName": "SetForLockModeWait",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1167,7 +1222,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForNoKeyUpdate.0146524521b4dd425dfe15a7",
@@ -1277,8 +1332,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "NoWait",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeNoWait",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1292,7 +1347,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateNoWait delegates to org.jooq.SelectQuery.setForLockModeNoWait.bfee739c87a02e7e557cbc8e, preserving the same lock strength, ordered targets and replacement wait policy."
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdateOf.5a96290e69b41a727f973791",
@@ -1405,8 +1461,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "SkipLocked",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeSkipLocked",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1420,7 +1476,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateSkipLocked delegates to org.jooq.SelectQuery.setForLockModeSkipLocked.b7e8c0fba9afc2695360586a, preserving the same lock strength, ordered targets and replacement wait policy."
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdateWait.870ae1cf711b603be930d181",
@@ -1432,7 +1489,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "WaitFor",
+          "MethodName": "SetForLockModeWait",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1453,7 +1510,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateWait delegates to org.jooq.SelectQuery.setForLockModeWait.0caa38f35cd54ca85260e884, preserving the same lock strength, ordered targets and replacement wait policy."
     }
   ],
   "SourceEntries": [

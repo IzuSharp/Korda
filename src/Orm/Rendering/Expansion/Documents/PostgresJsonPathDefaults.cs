@@ -69,6 +69,15 @@ internal static class PostgresJsonPathDefaults
         {
             if (outcome.DefaultValue is { } fallback)
             {
+                // An explicit varchar(n) cast truncates non-space characters. Use
+                // the server's SQL/JSON coercion for a selected correlated default.
+                if (JsonConstructorResult.CharacterLimit(node.ResultType) is not null)
+                {
+                    writer.Write("JSON_VALUE(pg_catalog.json_build_array(");
+                    writer.Visit(fallback, 0);
+                    writer.Write("), '$[0]' RETURNING " + result + " ERROR ON ERROR)");
+                    return;
+                }
                 writer.Write("CAST(");
                 writer.Visit(fallback, 0);
                 writer.Write(" AS " + carrier + ")");
@@ -82,6 +91,7 @@ internal static class PostgresJsonPathDefaults
         if (type == Sql.NullableJsonType.Descriptor || type == Sql.NullableJsonbType.Descriptor) return "'{}'";
         if (type == SqlTypes.NullableBinary.Descriptor || type == SqlTypes.NullableText.Descriptor ||
             type.Nullability == SqlNullability.Nullable && JsonConstructorResult.CharacterLimit(type) is not null) return "''";
+        if (JsonFunctionWriter.PathNumericType(type) is not null) return "0";
         if (type == SqlTypes.NullableBoolean.Descriptor) return "false";
         if (type == SqlTypes.NullableInt16.Descriptor || type == SqlTypes.NullableInt32.Descriptor ||
             type == SqlTypes.NullableInt64.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||

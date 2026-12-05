@@ -46,11 +46,16 @@ internal static class SerializedJsonWriter
             input + " WHERE length(v)>0 AND NOT (" + utf8 + ") UNION ALL SELECT " + next +
             ",unicode(CAST(substr(v," + next + ",4) AS TEXT)) FROM " + chars + " CROSS JOIN " + input +
             " WHERE " + next + "<=length(v)) SELECT CASE WHEN v IS NULL OR " + utf8 + " THEN v ELSE unhex((SELECT " +
-            "group_concat(CASE WHEN cp<128 THEN printf('%02X',cp) WHEN cp<2048 THEN printf('%02X%02X',192|(cp>>6),128|(cp&63)) " +
-            "WHEN cp<65536 THEN printf('%02X%02X%02X',224|(cp>>12),128|((cp>>6)&63),128|(cp&63)) ELSE " +
-            "printf('%02X%02X%02X%02X',240|(cp>>18),128|((cp>>12)&63),128|((cp>>6)&63),128|(cp&63)) END,'' ORDER BY i) " +
+            "group_concat(" + Utf8Hex("cp") + ",'' ORDER BY i) " +
             "FROM " + chars + ")) END FROM " + input + ")");
     }
+
+    internal static string Utf8Hex(string codePoint) => $$"""
+        CASE WHEN {{codePoint}}<128 THEN printf('%02X',{{codePoint}})
+          WHEN {{codePoint}}<2048 THEN printf('%02X%02X',192|({{codePoint}}>>6),128|({{codePoint}}&63))
+          WHEN {{codePoint}}<65536 THEN printf('%02X%02X%02X',224|({{codePoint}}>>12),128|(({{codePoint}}>>6)&63),128|({{codePoint}}&63))
+          ELSE printf('%02X%02X%02X%02X',240|({{codePoint}}>>18),128|(({{codePoint}}>>12)&63),128|(({{codePoint}}>>6)&63),128|({{codePoint}}&63)) END
+        """;
 
     private static void WriteBoundedText(SqlNode value, int size, ISqlWriter writer)
     {
