@@ -201,6 +201,25 @@ def write(directory):
                        f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{doc}""")), Sql.Literal("{path}")){wrapper}'
                        '.Returning(SqlTypes.NullableTimestampTz).DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(bad))).Single(s);')
         compare(mysql, tag, empty + ", " + error, expected)
+    for label, text, precision, readable in (("Epoch", "epoch", 6, False),
+            ("Before", "1970-01-01T00:00:00.999999Z", 6, False), ("RoundedIn", "1970-01-01T05:45:00.999999+05:45", 0, True),
+            ("After", "2038-01-19T03:14:07.500000Z", 6, False), ("RoundedOut", "2038-01-18T22:14:07.499999-05", 5, False)):
+        for receiver in ("Value", "Query"):
+            method = "UtcWire" + label + receiver
+            document = json.dumps({"v": text}, separators=(",", ":"))
+            value = (f'Sql.Json{receiver}(Sql.Literal(Sql.Json("""{document}""")), Sql.Literal("$.v"))'
+                     f'.Returning(SqlTypes.NullableTimestampTz.Precision({precision})).NullOnError()')
+            methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s) => Sql.Select({value}).Single(s);')
+            if readable:
+                mysql.append(f'        Compare("{method}", (DateTimeOffset?)DateTimeOffset.UnixEpoch.AddSeconds(1), '
+                             f'() => PrecisionOff.{method}(s), () => PrecisionAuto.{method}(s));')
+            else:
+                for cls in ("PrecisionOff", "PrecisionAuto"):
+                    mysql.append(f'        OutOfRange("{method}", () => {cls}.{method}(s));')
+            if label == "Epoch":
+                predicate = method + "Present"
+                methods.append(f'    internal static int {predicate}(OrmSession s) => Sql.Select(Sql.One()).Where(({value}).IsNotNull()).Single(s);')
+                mysql.append(f'        Compare("{predicate}", 1, () => PrecisionOff.{predicate}(s), () => PrecisionAuto.{predicate}(s));')
     for method, document, receiver, wrapper, reason in utc_context_sites():
         methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, DateTimeOffset? fallback) => '
                        f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{document}""")), Sql.Literal("$.v")){wrapper}'
@@ -271,6 +290,16 @@ internal static class PrecisionChecks
             if (!EqualityComparer<T>.Default.Equals(expected, a) || !EqualityComparer<T>.Default.Equals(expected, b))
                 throw new InvalidDataException($"{label}: expected {expected}, ordinary {a}, compiled {b}");
             observations += 2;
+        }
+        void OutOfRange(string name, Func<DateTimeOffset?> operation)
+        {
+            try { _ = operation(); }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-002" && error.Operation == "Read" && error.ColumnOrdinal == 0)
+            {
+                observations++;
+                return;
+            }
+            throw new InvalidDataException(name + " did not fail at the UTC result reader.");
         }
         void Missing(string name, string reason, Func<DateTimeOffset?> operation)
         {

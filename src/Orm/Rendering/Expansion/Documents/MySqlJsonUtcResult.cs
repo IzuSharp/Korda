@@ -107,14 +107,14 @@ internal static class MySqlJsonUtcResult
         string? canonical = SqliteJsonTemporalLiteral.Canonical(item, "timestamptz", precision);
         if (!DateTime.TryParseExact(canonical, "yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", culture, DateTimeStyles.None, out var input))
             return null;
-        // PostgreSQL rounds ties away from its 2000 epoch. The UTC codec has a narrower range than DATETIME.
+        // PostgreSQL rounds ties away from its 2000 epoch. The input is JSON text; the
+        // narrower UTC codec checks the actual result only if it crosses the reader boundary.
         long quantum = TimeSpan.TicksPerMicrosecond;
         for (int digit = precision; digit < 6; digit++) quantum *= 10;
         long bias = quantum / 2 - (input.Year < 2000 ? 1 : 0);
-        var minimum = DateTime.UnixEpoch.AddSeconds(1);
-        var maximum = DateTime.UnixEpoch.AddSeconds(int.MaxValue).AddMicroseconds(499999);
-        if (input < minimum || input > maximum) return null;
-        var rounded = new DateTime((input.Ticks + bias) / quantum * quantum);
-        return rounded < minimum || rounded > maximum ? null : rounded.ToString("yyyy-MM-dd HH:mm:ss.ffffff", culture);
+        long ticks = (input.Ticks + bias) / quantum * quantum;
+        if (ticks > DateTime.MaxValue.Ticks) return null;
+        var rounded = new DateTime(ticks);
+        return MySqlJsonTemporal.TimestampFits(rounded) ? rounded.ToString("yyyy-MM-dd HH:mm:ss.ffffff", culture) : null;
     }
 }
