@@ -12,6 +12,29 @@ internal static class SqliteFloatingReturnConsumer
             if (Bits(expected) != Bits(compiled) || Bits(expected) != Bits(ordinary))
                 throw new InvalidDataException($"Expected SQLite floating result bits {Bits(expected)}, got {Bits(compiled)} / {Bits(ordinary)}.");
         }
+        var rawNumbers = Sql.Json("""{"n":["0x1.fp2","0x1.00000100000000000001p0","-0x0p-5","-INF","Infinity","0x1p-1074","1_0","nan(payload)",null]}""");
+        foreach (var (path, single, wide) in new (string,float?,double?)[] {
+            ("$.n[0]", 7.75f, 7.75), ("$.n[1]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
+            ("$.n[2]", -0.0f, -0.0), ("$.n[3]", float.NegativeInfinity, double.NegativeInfinity),
+            ("$.n[4]", float.PositiveInfinity, double.PositiveInfinity), ("$.n[5]", -17, double.Epsilon),
+            ("$.n[6]", -17, -17), ("$.n[8]", null, null), ("$.missing", 19, 19), ("strict $.missing", -17, -17) })
+        {
+            int calls = 0;
+            string Path() { calls++; return path; }
+            Equal(single, SqliteFloatingReturnQueries.StoredValueSingle(session, rawNumbers, Path), OrdinarySqliteFloatingReturnQueries.StoredValueSingle(session, rawNumbers, Path));
+            Equal(wide, SqliteFloatingReturnQueries.StoredValueDouble(session, rawNumbers, Path), OrdinarySqliteFloatingReturnQueries.StoredValueDouble(session, rawNumbers, Path));
+            if (calls != 4) throw new InvalidDataException("The stored floating path changed its capture count.");
+        }
+        foreach (var read in new Func<OrmSession, JsonText?, Func<string>, double?>[] {
+            SqliteFloatingReturnQueries.StoredValueDouble, OrdinarySqliteFloatingReturnQueries.StoredValueDouble })
+        {
+            try
+            {
+                read(session, rawNumbers, () => "$.n[7]");
+                throw new InvalidDataException("A NaN became SQLite NULL or an ON ERROR default.");
+            }
+            catch (Exception ex) when (ex.ToString().Contains("KORDA-SQLITE-UNREPRESENTABLE-FLOAT-NAN", StringComparison.Ordinal)) { }
+        }
         foreach (var (path, single, wide) in new (string,float?,double?)[] {
             ("$.n[0]", -0.0f, -0.0), ("$.n[1]", -0.0f, -0.0),
             ("$.n[2]", BitConverter.UInt32BitsToSingle(0x3f800001), 1.0000000596046448),
