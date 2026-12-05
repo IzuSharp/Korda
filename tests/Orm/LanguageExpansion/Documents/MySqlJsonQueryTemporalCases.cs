@@ -45,6 +45,20 @@ internal static class MySqlJsonQueryTemporalCases
         Write("stamp-as-day", Sql.JsonQuery(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Value(stampArg))), Sql.Literal("$.v")),
             SqlTypes.NullableDate, new DateOnly(2001,2,3), new DateOnly(2004,5,6), stampArg.Id);
 
+        var clockArg = Sql.Param("clock", SqlTypes.NullableTime);
+        for (int digits = 0; digits < 6; digits++)
+        {
+            Write($"narrow-clock-{digits}", Sql.JsonQuery(Sql.JsonArray(Sql.Value(clockArg)), Sql.Literal("$[0]")),
+                SqlTypes.NullableTime.Precision(digits), new TimeOnly(1,2,3), new TimeOnly(4,5,6), clockArg.Id);
+            Write($"narrow-stamp-{digits}", Sql.JsonQuery(Sql.JsonArray(Sql.Value(stampArg)), Sql.Literal("$[0]")),
+                SqlTypes.NullableTimestamp.Precision(digits), new DateTime(2001,2,3), new DateTime(2004,5,6), stampArg.Id);
+        }
+
+        var errorClock = Sql.JsonQuery(Sql.JsonArray(Sql.Value(clockArg)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableTime.Precision(0)).ErrorOnError();
+        File.WriteAllText(Path.Combine(directory, $"{family}-query-temporal-narrow-error.sql"),
+            "SELECT " + new TestWriter(profile, _ => { }).Render(errorClock.Node));
+
         foreach (var (label, value) in new[] { ("inside", "9999-12-31T23:59:59.499999"), ("outside", "9999-12-31T23:59:59.500000") })
         {
             var document = Sql.Literal(Sql.Json('"' + value + '"'));

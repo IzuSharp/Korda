@@ -83,9 +83,36 @@ def canonical(wire, value):
     return datetime.fromisoformat(value)
 
 
+def narrowed_cases(digits):
+    step = 10 ** (6 - digits)
+    half = step // 2
+    for delta in (-1, 0, 1):
+        fraction = half + delta
+        source = f"01:02:03.{fraction:06}"
+        low = "01:02:03.000000"
+        high = f"01:02:{4 if digits == 0 else 3:02}." + ("000000" if digits == 0 else f"{step:06}")
+        yield "clock", source, low if delta < 0 else high, low if delta < 0 else high
+        for day, before_epoch in (("1999-12-31", True), ("2000-01-01", False)):
+            rounded = low if delta < 0 or before_epoch and delta == 0 else high
+            yield "stamp", day + " " + source, day + " " + rounded, day + " " + rounded
+    yield "clock", "23:59:59.999999", "24:00:00", "04:05:06"
+    yield "stamp", "2000-02-29 23:59:59.999999", "2000-03-01 00:00:00", "2000-03-01 00:00:00"
+    if digits == 3:
+        yield "stamp", "9999-12-31 23:59:59.499499", "9999-12-31 23:59:59.499", "9999-12-31 23:59:59.499"
+        yield "stamp", "9999-12-31 23:59:59.499500", "9999-12-31 23:59:59.5", "2004-05-06 00:00:00"
+
+
 def verify_oracle(run):
     expressions, expected = [], []
+    narrowed_queries, narrow_expected = [], []
     for wrapper in WRAPPERS.values():
+        for digits in range(6):
+            for name, argument, oracle, _ in narrowed_cases(digits):
+                kind = "time" if name == "clock" else "timestamp"
+                statement = (f"SELECT JSON_QUERY(JSON_ARRAY({kind} '{argument}'),'$[0]' RETURNING {kind}({digits}) "
+                             f"{wrapper} ERROR ON ERROR)::text")
+                narrowed_queries.append(statement)
+                narrow_expected.append((name, digits, argument, oracle))
         for day, stamp in CALENDAR:
             expressions.append(f"SELECT JSON_QUERY(JSON_ARRAY(DATE '{day}'),'$[0]' RETURNING timestamp(3) {wrapper} ERROR ON ERROR)::text")
             expected.append(("day-as-stamp", "datetime(3)", day + " 00:00:00"))
@@ -102,6 +129,13 @@ def verify_oracle(run):
                 expressions.append(f"SELECT coalesce(JSON_QUERY({source},'{path}' RETURNING {wire.replace('datetime','timestamp')} "
                                    f"{wrapper} DEFAULT '{empty}' ON EMPTY DEFAULT '{error}' ON ERROR)::text, 'NULL')")
                 expected.append((name, wire, typename_result(name, doc, empty, error)))
+    results = run(";\n".join(narrowed_queries)).splitlines()
+    for (name, digits, argument, oracle), value in zip(narrow_expected, results, strict=True):
+        if name == "clock" and oracle == "24:00:00":
+            assert value == oracle, (digits, argument, value, oracle)
+        else:
+            wire = "time" if name == "clock" else "datetime"
+            assert canonical(wire, value) == canonical(wire, oracle), (digits, argument, value, oracle)
     for wrapper in WRAPPERS.values():
         queries = [f"SELECT JSON_QUERY('{json.dumps(token)}'::jsonb,'$' RETURNING {wire.replace('datetime','timestamp')} "
                    f"{wrapper} ERROR ON ERROR)::text" for token, wire, _, _ in BOUNDARIES.values()]
@@ -122,6 +156,22 @@ def verify(client, family, directory, env=None):
     statements = ["SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'"]
     expected = []
     for wrapper in WRAPPERS:
+        for digits in range(6):
+            for name, wire in (("clock", "time"), ("stamp", "datetime")):
+                query = (directory / f"{prefix}-query-temporal-narrow-{name}-{digits}-{wrapper}.sql").read_text()
+                statements += ["SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q"]
+                for kind, argument, _, wanted in narrowed_cases(digits):
+                    if kind != name:
+                        continue
+                    statements += [f"SET @v='{argument}'", "EXECUTE q USING @v"]
+                    expected.append(("value", wire, wanted))
+                statements.append("DEALLOCATE PREPARE q")
+                if wrapper == "without":
+                    ddl = "CREATE TEMPORARY TABLE narrowed AS " + query
+                    statements += ["SET @q=CONVERT(0x" + ddl.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q",
+                                   "EXECUTE q USING @v", "DEALLOCATE PREPARE q", "SHOW COLUMNS FROM narrowed",
+                                   "DROP TEMPORARY TABLE narrowed"]
+                    expected.append(("column", wire, f"{wire}({digits})" if digits else wire))
         for name, wire in (("day-as-stamp", "datetime(3)"), ("stamp-as-day", "date")):
             query = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
             statements += ["SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q"]
@@ -161,6 +211,13 @@ def verify(client, family, directory, env=None):
             assert row.split("\t")[1].lower() == wanted, (family, row, wanted)
         else:
             assert canonical(wire, row) == canonical(wire, wanted), (family, wire, row, wanted)
+
+    error_clock = (directory / f"{prefix}-query-temporal-narrow-error.sql").read_text()
+    sql = ("SET @q=CONVERT(0x" + error_clock.encode().hex() + " USING utf8mb4), @v='23:59:59.999999'; "
+           "PREPARE q FROM @q; EXECUTE q USING @v")
+    failed = subprocess.run([*client, "--batch", "--skip-column-names"], input=sql + ";", capture_output=True,
+                            text=True, env=env)
+    assert failed.returncode and "1242 (21000)" in failed.stderr, (family, failed)
 
     def boundary(label):
         sql = (directory / f"{prefix}-query-temporal-boundary-{label}.sql").read_text()
