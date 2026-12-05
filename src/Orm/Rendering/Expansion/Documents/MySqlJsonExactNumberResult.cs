@@ -57,12 +57,12 @@ internal static class MySqlJsonExactNumberResult
             // Keep the overflow in the selected expression and bind the source once.
             writeInput = () => writer.Write(inputAlias + ".doc");
             writer.Write("(SELECT CASE WHEN ABS(");
-            MySqlJsonNumericDocument.Write(writer, writeInput, returnDocument: false);
+            MySqlJsonNumericDocument.Write(writer, writeInput, MySqlJsonNumericDocument.Result.NumericStatus);
             writer.Write(")=0 THEN ");
         }
         else if (validateInput)
             writeInput = () => MySqlJsonNumericDocument.Write(writer,
-                () => MySqlJsonScalarText.WriteDocumentText(node.Arguments[0], writer), returnDocument: true);
+                () => MySqlJsonScalarText.WriteDocumentText(node.Arguments[0], writer), MySqlJsonNumericDocument.Result.Document);
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
         Outcome(node.OnEmpty);
         if (selectedNumber && node.Operation == FunctionId.JsonValue)
