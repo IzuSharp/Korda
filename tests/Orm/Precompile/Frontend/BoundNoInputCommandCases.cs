@@ -75,7 +75,8 @@ internal static class BoundNoInputCommandCases
         var rewritten = RewriteVerifier.Apply(compilation, edits);
         using var image = new MemoryStream();
         var result = rewritten.Emit(image);
-        if (!result.Success) throw new InvalidDataException(string.Join("\n", result.Diagnostics));
+        if (!result.Success || result.Diagnostics.Any(d => d.Id == "CS9113"))
+            throw new InvalidDataException(string.Join("\n", result.Diagnostics));
         var assembly = Assembly.Load(image.ToArray());
         foreach (var site in compiled)
         {

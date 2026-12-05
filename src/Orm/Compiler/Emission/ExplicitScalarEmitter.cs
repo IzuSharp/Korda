@@ -136,6 +136,8 @@ internal static partial class ExplicitScalarEmitter
         }
         string renderedHandleType = setting ? queryType : origin;
         string sourceHandle = setting ? "query.Handle" : "query";
+        string retainedType = closed ? "" : renderedHandleType + " handle, ";
+        string retainedArgument = closed ? "" : sourceHandle + ", ";
         int i = 0;
         foreach (var profile in plan.ProfileCandidates.OrderBy(p => p.Name, StringComparer.Ordinal))
         {
@@ -154,7 +156,7 @@ internal static partial class ExplicitScalarEmitter
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs, requiresValidationMarker: closed));
             profiles.AppendLine($"        if (profile == Profile{i}) {{ {metrics.Hit}");
             if (!combined)
-                profiles.AppendLine($"            return new({sourceHandle}, {i}, null);");
+                profiles.AppendLine($"            return new({retainedArgument}{i}, null);");
             else if (closed)
                 profiles.AppendLine($"            return new(Plan{i}, Args.FromBinding(), null);");
             else if (binding.ParameterGroup is not null)
@@ -195,7 +197,7 @@ internal static partial class ExplicitScalarEmitter
                 {
             {{profiles}}
                     {{metrics.Miss}}
-                    return new({{sourceHandle}}, -1, {{Orm}}SqlRenderer.Render({{replayQuery}}, profile));
+                    return new({{retainedArgument}}-1, {{Orm}}SqlRenderer.Render({{replayQuery}}, profile));
                 }
             """;
         string renderBody = combined ? $$"""
@@ -207,7 +209,7 @@ internal static partial class ExplicitScalarEmitter
                 }
             """ : $$"""
             {{renderMethod}}
-                internal readonly struct Rendered({{renderedHandleType}} handle, int profile, {{templateType}}? fallback)
+                internal readonly struct Rendered({{retainedType}}int profile, {{templateType}}? fallback)
                 {
                     internal Invocation Bind({{Orm}}ParameterValues values)
                     {
