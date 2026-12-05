@@ -28,6 +28,17 @@ internal static class ProcedureOutputCases
                 if (grid.IsCompleted || early.Amount.IsAvailable || early.Doubled.IsAvailable)
                     throw new InvalidDataException("Early disposal published procedure outputs.");
             }
+            var missing = new Outputs();
+            try
+            {
+                await Entry(missing).QueryMultipleAsync<DynamicRecord, long, long>(session);
+                throw new InvalidDataException("The procedure unexpectedly supplied three results.");
+            }
+            catch (InvalidOperationException error) when (Equals(error.Data["KordaCode"], "KORM-GRID-MISSING"))
+            {
+                if (missing.Amount.IsAvailable || missing.Doubled.IsAvailable)
+                    throw new InvalidDataException("The incomplete tuple published procedure outputs.");
+            }
             var completed = new Outputs();
             await using (var grid = await Entry(completed).QueryMultipleAsync(session))
             {

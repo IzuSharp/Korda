@@ -19,6 +19,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         new Field<T>(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1), type.Descriptor), ParameterValues.Empty);
 
     internal List<ILocalReferenceOperation> TableReads { get; } = [];
+    private Dictionary<ILocalSymbol, IField>? retainedScalarAliases;
 
     internal sealed class Unproved(IOperation input, string code, string detail) : Exception(detail)
     {
@@ -293,6 +294,11 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             TableReads.Add(retainedOwner);
             IncludesStructuralQuery = true;
             return retainedField;
+        }
+        if (input is ILocalReferenceOperation fieldAlias && TryReadClosedFieldAlias(fieldAlias, out var aliasedField))
+        {
+            TableReads.Add(fieldAlias);
+            return aliasedField;
         }
         if (input is ILocalReferenceOperation retainedLocal && TryReadValuesLocal(retainedLocal, out var retainedValues)) return retainedValues;
         if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "Field" } } column)
