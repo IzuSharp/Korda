@@ -175,6 +175,24 @@ internal static class SqliteJsonLiteralResultCases
         var selectedDate = Sql.Literal("$.date");
         var selectedZone = Sql.Literal("$.z");
         var selectedStart = Sql.Literal("$.start");
+        var shortDates = Enumerable.Range(1, 12).Select(i => i.ToString("00", System.Globalization.CultureInfo.InvariantCulture))
+            .Select(field => field + "/" + field + "/" + field).ToArray();
+        var shortDateInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + "\"")) + "]"));
+        var shortStampInput = Sql.Literal(Sql.Json("[" + string.Join(",", shortDates.Select(date => "\"" + date + " 04:05:06.1236\"")) + "]"));
+        foreach (bool query in new[] { false, true })
+        {
+            string receiver = query ? "query" : "value";
+            var dates = query ? Sql.JsonQuery(shortDateInput, bound) : Sql.JsonValue(shortDateInput, bound);
+            var stamps = query ? Sql.JsonQuery(shortStampInput, bound) : Sql.JsonValue(shortStampInput, bound);
+            Save("short-order-" + receiver + "-date", dates.Returning(SqlTypes.NullableDate).NullOnError(), "bound");
+            Save("short-order-" + receiver + "-time", stamps.Returning(SqlTypes.NullableTime.Precision(3)).NullOnError(), "bound");
+            Save("short-order-" + receiver + "-timestamp", stamps.Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError(), "bound");
+            var changingOrder = Sql.Literal(Sql.Json("""{"v":"01/01/02"}"""));
+            var selected = query ? Sql.JsonQuery(changingOrder, Sql.Literal("$.v")) : Sql.JsonValue(changingOrder, Sql.Literal("$.v"));
+            Refuse(selected.Returning(SqlTypes.NullableDate).NullOnError(), "temporal-date-order");
+            var unzoned = query ? Sql.JsonQuery(shortStampInput, Sql.Literal("$[0]")) : Sql.JsonValue(shortStampInput, Sql.Literal("$[0]"));
+            Refuse(unzoned.Returning(SqlTypes.NullableTimestampTz).NullOnError(), "temporal-session-zone");
+        }
         Refuse(Sql.JsonValue(context, selectedDate).Returning(SqlTypes.NullableDate).NullOnError(), "temporal-date-order");
         Refuse(Sql.JsonQuery(context, selectedDate).Returning(SqlTypes.NullableTimestamp).WithUnconditionalWrapper(), "temporal-date-order");
         Refuse(Sql.JsonValue(context, selectedZone).Returning(SqlTypes.NullableTimestampTz), "temporal-session-zone");

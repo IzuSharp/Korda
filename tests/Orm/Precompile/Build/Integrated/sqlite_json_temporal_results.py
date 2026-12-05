@@ -10,6 +10,8 @@ import sys
 CONTEXT = [
     ("DateOrderValue", "JsonValue", "NullableDate", "01/02/03", "temporal-date-order"),
     ("DateOrderQuery", "JsonQuery", "NullableTimestamp", "01/02/03 04:05:06", "temporal-date-order"),
+    ("EqualMonthDayValue", "JsonValue", "NullableDate", "01/01/02", "temporal-date-order"),
+    ("EqualMonthDayQuery", "JsonQuery", "NullableTimestamp", "12/12/11 04:05:06", "temporal-date-order"),
     ("SessionZoneValue", "JsonValue", "NullableTimestampTz", "2024-01-01T00:00:00", "temporal-session-zone"),
     ("SessionZoneQuery", "JsonQuery", "NullableTimestampTz", "2024-01-01", "temporal-session-zone"),
     ("TransactionStartValue", "JsonValue", "NullableTime", "now", "temporal-transaction-start"),
@@ -208,6 +210,9 @@ CONTEXT_CALLS
                 throw new InvalidDataException($"Static temporal document returned {value} with {calls} path captures.");
         }
     }
+    Static(NestedTemporalQueries.ShortDateValue, OriginalNestedTemporalQueries.ShortDateValue, "$[0]", new DateOnly(2001,1,1));
+    Static(NestedTemporalQueries.ShortDateValue, OriginalNestedTemporalQueries.ShortDateValue, "$[1]", new DateOnly(2012,12,12));
+    Static(NestedTemporalQueries.ShortDateQuery, OriginalNestedTemporalQueries.ShortDateQuery, "$[0]", new DateTime(2012,12,12,4,5,6,124));
     Static(NestedTemporalQueries.CalendarDateValue, OriginalNestedTemporalQueries.CalendarDateValue, "$[0]", DateOnly.MinValue);
     Static(NestedTemporalQueries.CalendarDateValue, OriginalNestedTemporalQueries.CalendarDateValue, "$[1]", new DateOnly(2024,2,29));
     Static(NestedTemporalQueries.CalendarClockQuery, OriginalNestedTemporalQueries.CalendarClockQuery, "$", new TimeOnly(16,5));
@@ -307,5 +312,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 89 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 178 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 89
+    assert len(primary) == 91 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 182 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 91
