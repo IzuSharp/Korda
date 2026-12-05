@@ -74,6 +74,17 @@ def postgres_wire_sites():
                 # QUERY preserves the quotes of a JSON string. The network input function rejects them.
                 yield method, clr + ("?" if nullable else ""), expression, sample, value if receiver == "Value" else "null", nullable
 
+    for receiver in ("Value", "Query"):
+        for nullable in (False, True):
+            method = receiver + ("Optional" if nullable else "Required") + "EnumLabel"
+            declaration = ('Sql.PostgresType<string>(PostgresTypeFamily.Enum, Sql.Name("korda_wire", "status"), '
+                           '"postgresql.enum.text-labels.v1", static label => label)')
+            target = declaration + ".Type" + (".AsNullableReference()" if nullable else "")
+            path = "Sql.Value(p, SqlTypes.Text)" if nullable else 'Sql.Literal("$.v")'
+            expression = f"Sql.Json{receiver}(Sql.Value(d), {path}).Returning({target}).NullOnError()"
+            expected = '"Ready"' if receiver == "Value" else r'"\"Ready\""'
+            yield method, "string" + ("?" if nullable else ""), expression, "Ready", expected, nullable
+
     for name, clr, sample, value, query_value in (
             ("Citext", "string", "MiXeD", '"MiXeD"', r'"\"MiXeD\""'),
             ("Ltree", "string", "Root.Leaf", '"Root.Leaf"', "null"),
@@ -155,11 +166,17 @@ def write(directory):
     using var setupConnection = setupSource.OpenConnection();
     using var setupCommand = setupConnection.CreateCommand();
     setupCommand.CommandText = "CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public; " +
-        "CREATE EXTENSION IF NOT EXISTS ltree WITH SCHEMA public; CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public";
+        "CREATE EXTENSION IF NOT EXISTS ltree WITH SCHEMA public; CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public; " +
+        "CREATE SCHEMA IF NOT EXISTS korda_wire; DO $$ BEGIN IF pg_catalog.to_regtype('korda_wire.status') IS NULL THEN " +
+        "CREATE TYPE korda_wire.status AS ENUM ('Ready', '\\"Ready\\"'); END IF; END $$";
     setupCommand.ExecuteNonQuery();
 }
 """
     program = program.replace("using var pg = family", setup + "using var pg = family")
+    codecs = """new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs).AddPostgreSqlEnumLabels(
+            Sql.PostgresType<string>(PostgresTypeFamily.Enum, Sql.Name("korda_wire", "status"),
+                "postgresql.enum.text-labels.v1", static label => label), ["Ready", "\\"Ready\\""]).Build()"""
+    program = program.replace("PostgreSqlServices.DefaultCodecs", codecs)
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
         raise ValueError("Expected one four-provider dispatch in the physical consumer.")

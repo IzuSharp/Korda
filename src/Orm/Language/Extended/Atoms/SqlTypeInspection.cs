@@ -34,6 +34,15 @@ internal static class SqlTypeInspection
     internal static bool IsLob(SqlTypeDescriptor type) => type.Id.Value is "blob" or "clob" or "nclob";
     internal static bool IsOther(SqlTypeDescriptor type) => type.ClrType == typeof(object);
     internal static bool IsEnum(SqlTypeDescriptor type) => type.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal);
+    internal static SqlName? PostgresEnumLabelName(SqlTypeDescriptor type)
+    {
+        const string prefix = "pg.enum";
+        if (!IsEnum(type) || type.Facets != new TypeFacets() || type.ClrIdentity != SqlTypes.Text.Descriptor.ClrIdentity ||
+            SqlSemanticBuilder.DecodeQualifiedTypeName(type.Id.Value.AsSpan(prefix.Length)) is not { Segments.Length: 2 } name)
+            return null;
+        return name.Segments.All(segment => System.Text.Encoding.UTF8.GetByteCount(segment) <= 63) &&
+            SqlSemanticBuilder.QualifiedTypeId(prefix, name) == type.Id ? name : null;
+    }
     internal static bool IsSpatial(SqlTypeDescriptor type) => type.ClrType == typeof(SqlGeometry) || type.ClrType == typeof(SqlGeography);
     internal static bool IsMultiset(SqlTypeDescriptor type) => type.Id.Value == "nested.collection";
     internal static bool IsQualifiedRecord(SqlTypeDescriptor type) => type.Id.Value.StartsWith("pg.composite|", StringComparison.Ordinal);

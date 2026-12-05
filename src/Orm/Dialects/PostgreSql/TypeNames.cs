@@ -1,7 +1,3 @@
-using System.Buffers;
-using System.Globalization;
-using System.Text;
-
 namespace Korda.Orm;
 
 internal static class PostgreSqlTypeNames
@@ -19,7 +15,7 @@ internal static class PostgreSqlTypeNames
     {
         int separator = id.IndexOf('|');
         if (separator >= 0 && id[..separator] is "pg.domain" or "pg.enum" or "pg.range" or "pg.composite")
-            return writer.Quote(DecodeName(id.AsSpan(separator)));
+            return writer.Quote(SqlSemanticBuilder.DecodeQualifiedTypeName(id.AsSpan(separator)) ?? throw Invalid());
 
         if (facets.Domain is not null || facets.ElementType is not null) throw Invalid();
         if (id == "decimal" && facets is { Length: null, Precision: >= 1 and <= 1000 })
@@ -43,33 +39,6 @@ internal static class PostgreSqlTypeNames
             "json" => "json", "pg.jsonb" => "jsonb", "xml" => "xml", "postgresql.tid" => "pg_catalog.tid",
             _ => throw Invalid()
         };
-    }
-
-    // QualifiedTypeId stores each segment's UTF-8 byte count. Dots, quotes and
-    // even the separators in a segment are identifier content, never SQL syntax.
-    private static SqlName DecodeName(ReadOnlySpan<char> encoded)
-    {
-        var segments = new List<string>();
-        while (!encoded.IsEmpty)
-        {
-            int colon = encoded.IndexOf(':');
-            if (encoded[0] != '|' || colon < 2 || !int.TryParse(encoded[1..colon], NumberStyles.None,
-                    CultureInfo.InvariantCulture, out int remaining) || remaining == 0)
-                throw Invalid();
-            encoded = encoded[(colon + 1)..];
-            int chars = 0;
-            while (remaining > 0)
-            {
-                if (Rune.DecodeFromUtf16(encoded[chars..], out var rune, out int length) != OperationStatus.Done)
-                    throw Invalid();
-                remaining -= rune.Utf8SequenceLength;
-                chars += length;
-            }
-            if (remaining != 0) throw Invalid();
-            segments.Add(encoded[..chars].ToString());
-            encoded = encoded[chars..];
-        }
-        return new([.. segments]);
     }
 
     private static KordaOrmException Invalid() =>

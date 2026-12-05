@@ -13008,6 +13008,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.enum-label",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.enum.text-labels.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.hstore",
       "State": "Native",
       "ValidatorIds": [

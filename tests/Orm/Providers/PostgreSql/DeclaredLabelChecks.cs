@@ -16,6 +16,11 @@ internal static class DeclaredLabelChecks
             CREATE SCHEMA korda_label_fixture;
             CREATE TYPE korda_label_fixture.state AS ENUM ('Ready', 'ready', '', 'other');
             CREATE TYPE korda_label_fixture.foreign_state AS ENUM ('Ready');
+            CREATE TEMP TABLE json_label_outcomes(id integer, doc json, e korda_label_fixture.state,
+                r korda_label_fixture.state);
+            INSERT INTO json_label_outcomes VALUES (1,'{"v":"Ready"}','ready',''),
+                (2,NULL,'ready',''), (3,'{}','ready',''), (4,'{"v":null}','ready',''),
+                (5,'{"v":[1,2]}','ready',''), (6,'{"v":"unknown"}',NULL,NULL);
             """;
         command.ExecuteNonQuery();
         connection.ReloadTypes();
@@ -36,6 +41,31 @@ internal static class DeclaredLabelChecks
             DeclaredLabelQueries.Optional(null, session) != null)
             throw new InvalidDataException("A declared enum label lost case, emptiness, nullability or capture order.");
         Expect(() => DeclaredLabelQueries.Optional("other", session), "KORM-TYPE-008");
+
+        var matching = JsonText.Parse("""{"v":"Ready"}""");
+        if (DeclaredLabelQueries.DocumentValue(matching, session) != "Ready" ||
+            DeclaredLabelQueries.DocumentValue(JsonText.Parse("""{"v":"ready"}"""), session) != "ready" ||
+            DeclaredLabelQueries.DocumentQuery(matching, "$.v", session) is not null ||
+            DeclaredLabelQueries.DocumentValue(JsonText.Parse("""{"v":null}"""), session) is not null ||
+            DeclaredLabelQueries.DocumentQuery(null, "$.missing", session) is not null)
+            throw new InvalidDataException("SQL/JSON RETURNING changed enum labels, serialization or SQL NULL.");
+        Expect(() => DeclaredLabelQueries.DocumentValue(JsonText.Parse("""{"v":"other"}"""), session), "KORM-TYPE-008");
+
+        var rows = Table.Define(Sql.Name("json_label_outcomes"));
+        var doc = rows.Column("doc", Sql.GetDataType<JsonText?>());
+        var type = declaration.Type.AsNullableReference();
+        var path = Sql.Literal("$.v");
+        var emptyDefault = rows.Column("e", type);
+        var failed = rows.Column("r", type);
+        foreach (bool query in new[] { false, true })
+        {
+            var result = (query ? Sql.JsonQuery(doc, path) : Sql.JsonValue(doc, path)).Returning(type)
+                .DefaultOnEmpty(emptyDefault).DefaultOnError(failed);
+            var values = Sql.Select(result).From(rows).OrderBy(rows.Column("id", SqlTypes.Int32)).ToList(session);
+            string?[] expected = [query ? "" : "Ready", null, "ready", query ? "" : null, "", null];
+            if (!values.SequenceEqual(expected))
+                throw new InvalidDataException("A correlated enum default lost the row, SQL NULL or the selected outcome.");
+        }
 
         command.CommandText = """
             SELECT 'Ready'::korda_label_fixture.state, 'other'::korda_label_fixture.state,
