@@ -638,6 +638,12 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Documents/SqliteJsonDecimalCases.cs"], {"documents", "documents.postgres"}),
             ([user+"Documents/SqliteJsonTemporalItemCases.cs"], {"documents", "documents.postgres"}),
             ([user+"Documents/sqlite_json_temporal_items.py"], {"documents", "documents.postgres"}),
+            *[([user + "Documents/" + name], {"documents", "documents.postgres"}) for name in (
+                "SqliteJsonLiteralResultCases.cs", "SqliteJsonStoredIntegerCases.cs", "SqliteJsonStoredFloatCases.cs",
+                "sqlite_json_stored_integer.py", "sqlite_json_stored_float.py", "sqlite_json_absolute_date.py")],
+            *[(["src/Orm/Rendering/Expansion/Documents/" + name], {"documents", "documents.postgres"}) for name in (
+                "SqliteJsonStoredFloat.cs", "SqliteJsonStoredInteger.cs", "SqliteJsonFloatingNumber.cs", "SqliteJsonFloatingResult.cs",
+                "SqliteJsonIntegerWriter.cs", "SqliteJsonTemporalReturning.cs", "SqliteJsonNumericStep.cs", "SqliteJsonFilter.cs")],
             ([user+"Documents/mysql_stored_paths.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlDocumentPathCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/mysql_document_paths.py"], {"documents.mysql", "documents.mariadb", "documents.postgres"}),
