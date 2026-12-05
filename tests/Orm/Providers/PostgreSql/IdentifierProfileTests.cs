@@ -48,6 +48,7 @@ internal static partial class Program
                     Check(OrmSession.MatchesCompiledProfile(session, standard) == (limit == 63 && charset == "UTF8"));
 
                     string prefix = new string('x', limit - 2) + "é";
+                    await ProtectedIdentifierKey(connection, session, prefix, charset == "UTF8");
                     var table = Table.Define(new(["identifier_check"]));
                     var left = table.Column(prefix + "a", SqlTypes.Int64);
                     var right = table.Column(prefix + "b", SqlTypes.Int64);
