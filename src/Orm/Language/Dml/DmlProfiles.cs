@@ -73,25 +73,25 @@ internal static partial class DmlValidator
 
         if (node is DeleteNode { Using.IsEmpty: false } && family == DatabaseFamily.Sqlite)
             throw Unsupported(profile, "KORM-DIALECT-001", "DeleteUsing", "Delete.Using");
-        var names = PostgreSqlDmlNames.For(profile);
         if (node is InsertNode { Columns.Length: > 1 } values)
-            DistinctTargets(values.Columns.Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "InsertInto", names);
+            DistinctTargets(values.Columns.Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "InsertInto",
+                PostgreSqlDmlNames.For(profile, "Insert.Columns"));
         if (node is UpdateNode update && duplicateKey)
             CheckOldRowReferences(ScalarAssignments(update.Assignments, profile), profile, "Set");
         if (node is UpdateNode { Assignments: not [AssignmentNode] } namedUpdate && !duplicateKey)
             DistinctTargets(namedUpdate.Assignments.SelectMany(AssignedColumns)
-                .Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "Set", names);
+                .Select(column => DmlColumnNames.Key(column.Name.Segments[0], family)), "Set",
+                PostgreSqlDmlNames.For(profile, "Update.Assignments"));
         if (node is InsertNode { Conflict: { } conflict } insert)
-            CheckConflictProfile(insert, conflict, profile, names);
+            CheckConflictProfile(insert, conflict, profile);
     }
 
-    private static void CheckConflictProfile(InsertNode insert, ConflictNode conflict, SqlProfile profile,
-        IEqualityComparer<string> comparer)
+    private static void CheckConflictProfile(InsertNode insert, ConflictNode conflict, SqlProfile profile)
     {
         var target = conflict.Target;
         if (profile.Family is DatabaseFamily.Sqlite or DatabaseFamily.PostgreSql && conflict.Assignments.Length > 1)
             DistinctTargets(conflict.Assignments.Select(a => DmlColumnNames.Key(a.Target.Name.Segments[0], profile.Family)),
-                "OnConflict", comparer);
+                "OnConflict", PostgreSqlDmlNames.For(profile, "Insert.Conflict.Assignments"));
         if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
         {
             if (target.Kind != ConflictTargetKind.AnyUniqueKey || conflict.Action != ConflictAction.DoUpdate ||
@@ -110,7 +110,8 @@ internal static partial class DmlValidator
         if (target.Kind == ConflictTargetKind.Columns)
         {
             string Key(string name) => DmlColumnNames.Key(name, profile.Family);
-            var names = DistinctTargets(target.Columns.Select(column => Key(column.Name.Segments[0])), "OnConflict", comparer);
+            var names = DistinctTargets(target.Columns.Select(column => Key(column.Name.Segments[0])), "OnConflict",
+                PostgreSqlDmlNames.For(profile, "Insert.Conflict.Target"));
             if (insert.Target.Keys.IsEmpty) return;
             KordaOrmException? unresolved = null;
             foreach (var key in insert.Target.Keys)

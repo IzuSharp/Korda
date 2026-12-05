@@ -38,9 +38,15 @@ internal static partial class Program
         var other = table.Column("y", SqlTypes.Int64);
         var unverified = standard with { Settings = ImmutableDictionary<string, string>.Empty };
         DmlValidator.ValidateProfile(Sql.Update(table).Set(a, value).Set(other, value).AllRows().Node, unverified);
-        Fails("KORM-DIALECT-003", () => DmlValidator.ValidateProfile(mutations[0].Node, unverified));
+        Unresolved(mutations[0], unverified, "Insert.Columns",
+            "Profile setting 'max_identifier_length' must be 'a positive byte limit paired with the database encoding'.");
         var unresolved = standard with { Settings = standard.Settings.Add("max_identifier_length", "63").Add("server_encoding", "EUC_JP") };
-        Fails("KORM-DIALECT-003", () => DmlValidator.ValidateProfile(mutations[0].Node, unresolved));
+        const string encodingMessage = "Profile setting 'server_encoding' must be 'UTF8 or LATIN1'.";
+        Unresolved(mutations[0], unresolved, "Insert.Columns", encodingMessage);
+        Unresolved(mutations[1], unresolved, "Update.Assignments", encodingMessage);
+        Unresolved(duplicateSet, unresolved, "Insert.Conflict.Assignments", encodingMessage);
+        Unresolved(Sql.InsertInto(table, a).Values(value).OnConflict(a).DoNothing(), unresolved,
+            "Insert.Conflict.Target", encodingMessage);
 
         var clipped = new string('z', 63);
         var first = table.Column(clipped + "a", SqlTypes.Int64);
@@ -72,7 +78,14 @@ internal static partial class Program
         var omitted = (InsertNode)DmlValidator.ValidateProfile(conflict.SetNonKeyToExcluded().AsInsert().Node, unresolved);
         Check(omitted.Conflict!.Assignments.Select(a => a.Target.Name.Segments[0]).SequenceEqual(["score"]),
             "A later physical key match protects the incoming assignment.");
-        Fails("KORM-DIALECT-003", () => DmlValidator.ValidateProfile(
-            conflict.SetNonPrimaryKeyToExcluded().AsInsert().Node, unresolved));
+        Unresolved(conflict.SetNonPrimaryKeyToExcluded().AsInsert(), unresolved, "Insert.Conflict.Assignments", encodingMessage);
+
+        static void Unresolved(Mutation mutation, SqlProfile profile, string path, string message)
+        {
+            try { DmlValidator.ValidateProfile(mutation.Node, profile); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-003" && error.Operation == "IdentifierLength" &&
+                error.Profile == profile && error.ExpressionPath == path && error.Message == message) { return; }
+            throw new Exception($"Expected the PostgreSQL identifier diagnostic at {path}.");
+        }
     }
 }

@@ -7,7 +7,7 @@ internal static partial class DmlValidator
     private static InsertNode ResolveExcludedKeys(InsertNode insert, ConflictNode conflict, SqlProfile profile)
     {
         var result = ImmutableArray.CreateBuilder<AssignmentNode>();
-        var comparer = PostgreSqlDmlNames.For(profile);
+        var comparer = PostgreSqlDmlNames.For(profile, "Insert.Conflict.Assignments");
         foreach (var entry in conflict.Assignments)
         {
             AssignmentNode? selected = entry;
