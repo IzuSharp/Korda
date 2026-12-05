@@ -54,6 +54,7 @@ def verify(directory, run):
 
 
 def verify_explicit_offsets(directory, run):
+    verify_instant_bounds(directory, run)
     values = ["2000-01-01T00:59:59.999500+01:00", "2024-03-01T01:00:00.000499+01:00",
               "0001-01-01T14:00:00+14:00", "9999-12-31T09:59:59.999999-14:00",
               "2024-02-28T23:30:45.123-02:15", "2024-02-29T12:34:56Z", None,
@@ -189,3 +190,37 @@ def verify_session_inputs(directory, run):
             calls.clear()
             assert db.execute(sql).fetchone() == (value,), name
             assert calls == ([] if name == "epoch-instant" else [value]), (name, calls)
+
+def verify_instant_bounds(directory, run):
+    inputs = ["0001-01-01T00:00:00+14:00", "0001-01-01T00:00:00.500001+00:00:01",
+              "0001-01-01T00:00:00.500000+00:00:01", "0001-01-01T00:00:00.999501+00:00:01",
+              "0001-01-01T00:00:00.999500+00:00:01", "9999-12-31T23:59:59.499999Z",
+              "9999-12-31T23:59:59.500000Z", "9999-12-31T23:59:59-00:00:01"]
+    cases = []
+    queries = []
+    for index, text in enumerate(inputs):
+        for precision in (0, 3, 6):
+            for operation, wrapper in (("value", ""), ("query", " WITH UNCONDITIONAL ARRAY WRAPPER")):
+                cases.append(f"instant-range-{index}-{precision}-{operation}")
+                result = f"""JSON_{operation}('"{text}"'::json, '$' RETURNING timestamptz({precision}){wrapper}
+                    DEFAULT TIMESTAMPTZ '1997-01-01 00:00:00Z' ON ERROR)"""
+                queries.append(f"""SELECT CASE WHEN v < TIMESTAMPTZ '0001-01-01Z' OR v >= TIMESTAMPTZ '10000-01-01Z'
+                    THEN 'outside' ELSE to_char(v, 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') END FROM (SELECT {result} v) x""")
+    expected = run("SET TIME ZONE 'UTC';" + ";".join(queries)).splitlines()
+    assert len(expected) == 48 and 0 < expected.count("outside") < len(expected)
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER, error_instant TEXT)")
+        db.execute("INSERT INTO paths VALUES(1,'1997-01-01T00:00:00.000000Z')")
+        for case, value in zip(cases, expected, strict=True):
+            sql = (directory / ("sqlite-literal-" + case + ".sql")).read_text()
+            db.execute("DROP VIEW IF EXISTS checked_result")
+            db.execute("CREATE TEMP VIEW checked_result(v) AS " + sql.replace("?", "'$'"))
+            assert db.execute("SELECT v FROM checked_result WHERE 0").fetchall() == []
+            assert db.execute("SELECT CASE WHEN 0 THEN v ELSE 17 END FROM checked_result").fetchone() == (17,)
+            for statement in ("SELECT v FROM checked_result", "SELECT 1 FROM checked_result WHERE v IS NOT NULL"):
+                try:
+                    row = db.execute(statement).fetchone()
+                except sqlite3.OperationalError as exc:
+                    assert value == "outside" and "integer overflow" in str(exc), (case, exc, value)
+                else:
+                    assert value != "outside" and row == ((value,) if statement.startswith("SELECT v") else (1,)), (case, row, value)

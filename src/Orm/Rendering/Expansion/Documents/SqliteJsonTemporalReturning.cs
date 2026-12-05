@@ -53,7 +53,7 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     internal bool ProvesDocument(SqlNode node, bool query) => SqliteJsonFixedInput.EveryScalarLeaf(node,
         leaf => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind, singletonArraysOnly: query);
 
-    internal void WriteValue(bool query, bool maySelectArray, ISqlWriter writer)
+    internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, ISqlWriter writer)
     {
         // A wrapper leaves a single ISO temporal input unchanged in PostgreSQL.
         // Selected JSON null uses ON ERROR for QUERY, and returns SQL NULL for VALUE.
@@ -62,14 +62,24 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
             writer.Write("CASE WHEN j IS NULL THEN NULL ELSE (WITH RECURSIVE temporal_item(v) AS (" +
                 "SELECT j UNION ALL SELECT v -> 0 FROM temporal_item WHERE json_type(v)='array' AND json_array_length(v)=1) " +
                 "SELECT CASE WHEN json_type(v)='text' THEN ");
-            WriteRounded("(v ->> '$')", writer);
+            WriteResult("(v ->> '$')");
             writer.Write(" ELSE 1 END FROM temporal_item WHERE json_type(v)<>'array' OR json_array_length(v)<>1) END");
             return;
         }
         writer.Write("CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN " + (query ? "1" : "0") +
             " WHEN json_type(j)='text' THEN ");
-        WriteRounded("(j ->> '$')", writer);
+        WriteResult("(j ->> '$')");
         writer.Write(" ELSE 1 END");
+
+        void WriteResult(string value)
+        {
+            if (Kind != "timestamptz" || !normalizedLiteral) { WriteRounded(value, writer); return; }
+            // Unlike an ordinary SQL/JSON input error, a proved out-of-range
+            // instant is a checked conversion failure, including inside WHERE.
+            writer.Write($"CASE WHEN {value} GLOB '0000-*' OR {value} GLOB '10000-*' THEN abs(-9223372036854775808) ELSE ");
+            WriteRounded(value, writer);
+            writer.Write(" END");
+        }
     }
 
     internal void WriteFallback(SqlNode value, ISqlWriter writer)
@@ -95,9 +105,10 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         if (!time) bias += "-(" + value + " COLLATE BINARY < '2000-01-01')";
         string rounded = FormattableString.Invariant($"((CAST(substr({value},{seconds+2},6) AS INTEGER)+{bias})/{scale}*{scale})");
         string whole = "substr(" + value + ",1," + seconds.ToString(CultureInfo.InvariantCulture) + ")";
+        string yearOverflow = Kind == "timestamptz" ? "abs(-9223372036854775808)" : "'10000-01-01T00:00:00'";
         string carried = time
             ? "CASE WHEN " + whole + "='23:59:59' THEN '24:00:00' ELSE time(" + whole + ",'+1 second') END"
-            : "coalesce(strftime('%Y-%m-%dT%H:%M:%S'," + whole + ",'+1 second'),'10000-01-01T00:00:00')";
+            : "coalesce(strftime('%Y-%m-%dT%H:%M:%S'," + whole + ",'+1 second')," + yearOverflow + ")";
         writer.Write("(CASE WHEN " + value + " IS NULL THEN NULL WHEN " + rounded + "=1000000 THEN (" + carried +
             ")||'.000000' ELSE " + whole + "||'.'||printf('%06d'," + rounded + ") END)");
         if (Kind == "timestamptz") writer.Write("||'Z'");

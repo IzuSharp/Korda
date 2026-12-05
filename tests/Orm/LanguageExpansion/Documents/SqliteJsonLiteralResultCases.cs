@@ -107,10 +107,25 @@ internal static class SqliteJsonLiteralResultCases
             Save($"offset-{precision}-query-{kind}", Sql.JsonQuery(wrappedInstant, path).Returning(target)
                 .WithUnconditionalWrapper().DefaultOnEmpty(emptyInstant).DefaultOnError(errorInstant), kind);
         }
+        string[] boundaries = ["0001-01-01T00:00:00+14:00", "0001-01-01T00:00:00.500001+00:00:01",
+            "0001-01-01T00:00:00.500000+00:00:01", "0001-01-01T00:00:00.999501+00:00:01",
+            "0001-01-01T00:00:00.999500+00:00:01", "9999-12-31T23:59:59.499999Z",
+            "9999-12-31T23:59:59.500000Z", "9999-12-31T23:59:59-00:00:01"];
+        for (int i = 0; i < boundaries.Length; i++)
+        foreach (int precision in new[] { 0, 3, 6 })
+        {
+            var input = Sql.Literal(Sql.Json("\"" + boundaries[i] + "\""));
+            var target = SqlTypes.NullableTimestampTz.Precision(precision);
+            var fallback = Table.Define(Sql.Name("paths")).Column("error_instant", target);
+            Save($"instant-range-{i}-{precision}-value", Sql.JsonValue(input, bound)
+                .Returning(target).DefaultOnError(fallback), "bound");
+            Save($"instant-range-{i}-{precision}-query", Sql.JsonQuery(input, bound)
+                .Returning(target).WithUnconditionalWrapper().DefaultOnError(fallback), "bound");
+        }
         Save("offset-mixed", Sql.JsonValue(mixedInstant, Sql.Literal("$.v[0]")).Returning(SqlTypes.NullableTimestampTz).ErrorOnError(), "fixed");
         Refuse(Sql.JsonValue(mixedInstant, bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
         foreach (var invalid in new[] { "2024-01-01T00:00:00", "now", "2024-01-01T00:00:00.0000001+00:00",
-            "0001-01-01T00:00:00+14:00", "2024-00-01T00:00:00+00:00",
+            "2024-00-01T00:00:00+00:00",
             "2024-01-01T00:00:00+16:00", "2024-01-01T00:00:00+01:60", "2024-01-01T00:00:00+01:02:60",
             "2024-01-01T00:00:00+155959" })
             Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("\"" + invalid + "\"")), bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");

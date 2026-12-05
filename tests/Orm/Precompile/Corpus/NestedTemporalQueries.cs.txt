@@ -25,12 +25,16 @@ internal static class NestedTemporalQueries
             .Returning(SqlTypes.NullableTimestamp.Precision(3)).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
 
     internal static DateTimeOffset? ExplicitOffsetValue(OrmSession session, Func<string> path) =>
-        Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""["2000-01-01T00:59:59.999500+01:00","2024-02-28T23:30:45.123-02:15",null,"2000-01-01T00:00:00+15:59:59","2000-01-01T00:00:00-0230"]""")),
+        Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""["2000-01-01T00:59:59.999500+01:00","2024-02-28T23:30:45.123-02:15",null,"2000-01-01T00:00:00+15:59:59","2000-01-01T00:00:00-0230","0001-01-01T00:00:00.999501+00:00:01","0001-01-01T00:00:00.999500+00:00:01","9999-12-31T23:59:59.999500Z"]""")),
             Sql.Value(path(), SqlTypes.Text)).Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().ErrorOnError()).Single(session);
 
     internal static DateTimeOffset? ExplicitOffsetQuery(OrmSession session, Func<string> path) =>
         Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""[["2000-01-01T00:59:59.999500+1"]]""")), Sql.Value(path(), SqlTypes.Text))
             .Returning(SqlTypes.NullableTimestampTz.Precision(6)).WithUnconditionalWrapper().NullOnEmpty().ErrorOnError()).Single(session);
+
+    internal static DateTimeOffset? CheckedInstantQuery(OrmSession session, string path) =>
+        Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""[["0001-01-01T00:00:00+14:00"]]""")), Sql.Value(path, SqlTypes.Text))
+            .Returning(SqlTypes.NullableTimestampTz).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
 
     internal static DateOnly? AbsoluteDateValue(OrmSession session, Func<string> path, DateOnly? empty, DateOnly? error) =>
         Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""["00010101",20240229,"2023.366","2024/060","j2460370","J5373484","epoch","2024/2/9",null]""")),
