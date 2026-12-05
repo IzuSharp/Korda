@@ -150,6 +150,7 @@ if (suite is "all" or "evaluation")
 }
 if (suite is "all" or "semantics" or "documents")
 {
+    ArrayQueryCases.VerifyAdvancedJson(compilation.RemoveAllSyntaxTrees(), profiles);
     DocumentFieldCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentOutcomeModels(compilation.RemoveAllSyntaxTrees(), profiles);
 }
