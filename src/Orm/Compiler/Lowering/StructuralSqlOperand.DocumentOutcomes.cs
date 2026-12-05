@@ -42,7 +42,7 @@ internal sealed partial class StructuralSqlOperand
             {
                 var parameter = argument.Parameter!;
                 args[parameter.Ordinal] = hasDefault && parameter.Ordinal == 1
-                    ? ReadDocumentDefault(argument.Value, parameter.Type)
+                    ? ReadDocumentField(argument.Value, parameter.Type)
                     : Read(argument.Value, parameter.Type);
             }
             value = StructuralDocumentConstructor.Outcome(method.Name, args, input);
@@ -54,7 +54,7 @@ internal sealed partial class StructuralSqlOperand
         return true;
     }
 
-    private object? ReadDocumentDefault(IOperation input, ITypeSymbol type)
+    private object? ReadDocumentField(IOperation input, ITypeSymbol type)
     {
         if (input is ILocalReferenceOperation column)
         {

@@ -1,0 +1,26 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SqliteChangingJsonPath
+{
+    private static System.Numerics.BigInteger? Read(OrmSession session, bool second)
+    {
+        var routes = Table.Define(Sql.Name("changing_integer_paths"));
+        var path = routes.Column("p", SqlTypes.Text);
+        if (second) path = routes.Column("q", SqlTypes.Text);
+        return Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Literal(7L), Sql.Literal(9007199254740993L)), path)
+            .Returning(SqlTypes.NullableDecimalInteger)).From(routes).Single(session);
+    }
+
+    internal static void Verify(System.Data.Common.DbConnection connection, OrmSession session)
+    {
+        using var setup = connection.CreateCommand();
+        setup.CommandText = "CREATE TEMP TABLE changing_integer_paths(p TEXT, q TEXT); " +
+            "INSERT INTO changing_integer_paths VALUES('$[0]', '$[1]')";
+        setup.ExecuteNonQuery();
+        if (Read(session, false) != 7 || Read(session, true) != 9007199254740993L)
+            throw new InvalidDataException("The changing JSON path was frozen to its initial column.");
+        setup.CommandText = "DROP TABLE changing_integer_paths";
+        setup.ExecuteNonQuery();
+    }
+}
