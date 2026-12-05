@@ -49,7 +49,8 @@ internal static class StructuralQueryCompiler
             p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.named-columns" or "model.collection" or "mutation.delta-table" or "composite.record-origin");
         bool retainedAggregate = false;
         bool? retainsWindowTable = null;
-        bool capturedWindow = false, valueInputs = false, operatorModel = false, joinInspection = false;
+        bool capturedWindow = false, operatorModel = false, joinInspection = false;
+        bool valueInputs = binding.ResultRuleId == "mutation.returning-model" && StructuralSqlOperand.IsReturningCommand(source);
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
         {

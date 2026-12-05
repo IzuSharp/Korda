@@ -556275,7 +556275,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>",
-      "OperationId": "merge.returning",
+      "OperationId": null,
       "ReceiverRole": "Mutation",
       "ParameterRoles": [
         {
@@ -556297,7 +556297,34 @@
       "ResultRuleId": "mutation.returning-model",
       "EvaluationRecipeId": "fluent.arguments",
       "ReplayRecipeId": "Korda.Orm.DmlOperations.Returning",
-      "AvailabilityId": "merge.pg18"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "returning.delete.fields",
+          "AvailabilityId": "returning.delete.fields"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "returning.insert.fields",
+          "AvailabilityId": "returning.insert.fields"
+        },
+        {
+          "ReceiverKind": "merge",
+          "OperationId": "merge.returning",
+          "AvailabilityId": "merge.pg18"
+        },
+        {
+          "ReceiverKind": "store",
+          "OperationId": "returning.store.fields",
+          "AvailabilityId": "returning.store.fields"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "returning.update.fields",
+          "AvailabilityId": "returning.update.fields"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
