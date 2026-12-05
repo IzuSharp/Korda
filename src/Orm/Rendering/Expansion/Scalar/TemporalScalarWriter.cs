@@ -46,12 +46,12 @@ internal static class TemporalScalarWriter
                 });
                 return true;
             case FunctionId.OffsetTime or FunctionId.CurrentOffsetTime:
-                if (!postgres || writer.Profile.MinimumVersion.Major != 18 || node.ResultType.Facets.Precision > 6)
-                    throw OffsetTimeUnavailable(writer.Profile);
                 string operation = node.Function == FunctionId.OffsetTime ? "scalar.offsetTime" : "scalar.currentOffsetTime";
+                if (!postgres || writer.Profile.MinimumVersion.Major != 18 || node.ResultType.Facets.Precision > 6)
+                    throw ExpansionSelect.Unsupported(writer.Profile, operation, "Function.Type", "OffsetTime");
                 var row = writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(operation, operation);
                 if (row is not { State: SqlCapabilityState.Native } || !row.RequiredCodecIds.Contains("postgresql.timetz.exact.v1"))
-                    throw OffsetTimeUnavailable(writer.Profile);
+                    throw ExpansionSelect.Unsupported(writer.Profile, operation, "Function.Type", "OffsetTime");
                 if (node.Function == FunctionId.CurrentOffsetTime) Text("CURRENT_TIME");
                 else Argument();
                 return true;
@@ -137,7 +137,7 @@ internal static class TemporalScalarWriter
                 if (!postgres || writer.Profile.MinimumVersion.Major != 18 || input?.Id.Value != "timetz" || input.Facets.Precision > 6 ||
                     writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(id, id) is not { State: SqlCapabilityState.Native } zoneRow ||
                     !zoneRow.RequiredCodecIds.Contains("postgresql.timetz.exact.v1"))
-                    throw OffsetTimeUnavailable(writer.Profile);
+                    throw ExpansionSelect.Unsupported(writer.Profile, id, "Function.Operand", "OffsetTime");
                 Wrap("CAST(EXTRACT(" + zone + " FROM ", ") AS INTEGER)");
                 return true;
             case FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime:
@@ -218,8 +218,4 @@ internal static class TemporalScalarWriter
                 return false;
         }
     }
-
-    private static KordaOrmException OffsetTimeUnavailable(SqlProfile profile) =>
-        new("KORM-DIALECT-001", "OffsetTime", "The selected profile requires an exact PostgreSQL 18 timetz codec and precision at most six.")
-            { Profile = profile };
 }

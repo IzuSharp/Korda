@@ -133,7 +133,7 @@ internal static class TemporalPartWriter
         var row = writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(operation, operation);
         if (codec is null || row?.State is not (SqlCapabilityState.Native or SqlCapabilityState.Emulated) ||
             !row.RequiredCodecIds.Contains(codec) || node.ResultType.Id.Value != "interval-day-second" || node.ResultType.Facets.Precision is < 0 or > 6)
-            throw new KordaOrmException("KORM-DIALECT-001", operation, "An exact day-to-second result codec and supported precision are required.");
+            throw ExpansionSelect.Unsupported(writer.Profile, operation, "Function.ResultType");
         switch (family)
         {
             case DatabaseFamily.PostgreSql:

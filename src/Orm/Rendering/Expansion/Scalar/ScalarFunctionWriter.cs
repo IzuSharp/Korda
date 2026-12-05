@@ -18,7 +18,7 @@ internal static class ScalarFunctionWriter
                 DatabaseFamily.Sqlite => ("LENGTH(", ")"),
                 DatabaseFamily.PostgreSql => ("CAST(CHAR_LENGTH(", ") AS BIGINT)"),
                 DatabaseFamily.MySql or DatabaseFamily.MariaDb => ("CAST(CHAR_LENGTH(", ") AS SIGNED)"),
-                _ => throw ExpansionSelect.Unsupported(writer.Profile, "text.length64.profile")
+                _ => throw ExpansionSelect.Unsupported(writer.Profile, "text.length64.profile", "Function.Length")
             };
             writer.Write(prefix);
             writer.Visit(value, 0);
@@ -61,8 +61,8 @@ internal static class ScalarFunctionWriter
             Binary(op);
             if (mysql) Sql(" AS SIGNED)");
         }
-        KordaOrmException Unimplemented() => new("KORM-DIALECT-001", node.Function.ToString(),
-            "The scalar operation has no implemented grammar for this profile.") { Profile = writer.Profile };
+        KordaOrmException Unimplemented(string? path = null) =>
+            ExpansionSelect.Unsupported(writer.Profile, node.Function.ToString(), path ?? "Function." + node.Function);
 
         if (PortableScalarWriter.TryWrite(node, writer)) return true;
 
@@ -78,7 +78,7 @@ internal static class ScalarFunctionWriter
             FunctionId.Trunc when sqlite && node.ResultType.Id.Value == "float64" => "sqlite.numeric-trunc.decimal-places",
             _ => null
         };
-        if (limitation is not null) throw ExpansionSelect.Unsupported(writer.Profile, limitation);
+        if (limitation is not null) throw ExpansionSelect.Unsupported(writer.Profile, limitation, "Function." + node.Function);
 
         // Text-protocol and prepared parameters can infer DECIMAL or BIGINT for the
         // same Float64 expression. Preserve the operation's rounding and expose its declared wire type.
@@ -90,10 +90,11 @@ internal static class ScalarFunctionWriter
         {
             case FunctionId.VendorAesDecrypt or FunctionId.VendorAesEncrypt when mysql:
                 if (!writer.Profile.Settings.TryGetValue("block_encryption_mode", out var mode) || mode != "aes-128-ecb")
-                    throw Unimplemented();
+                    throw Unimplemented("Profile.Settings.block_encryption_mode");
                 Call(node.Function == FunctionId.VendorAesEncrypt ? "AES_ENCRYPT" : "AES_DECRYPT"); break;
             case FunctionId.VendorCompress or FunctionId.VendorUncompress or FunctionId.VendorUncompressedLength when mysql:
-                if (!writer.Profile.Settings.TryGetValue("have_compress", out var compression) || compression != "YES") throw Unimplemented();
+                if (!writer.Profile.Settings.TryGetValue("have_compress", out var compression) || compression != "YES")
+                    throw Unimplemented("Profile.Settings.have_compress");
                 Call(node.Function switch { FunctionId.VendorCompress => "COMPRESS", FunctionId.VendorUncompress => "UNCOMPRESS", _ => "UNCOMPRESSED_LENGTH" }); break;
             case FunctionId.VendorDesDecrypt or FunctionId.VendorDesEncrypt when family == DatabaseFamily.MariaDb:
                 Call(node.Function == FunctionId.VendorDesDecrypt ? "DES_DECRYPT" : "DES_ENCRYPT"); break;
@@ -101,7 +102,7 @@ internal static class ScalarFunctionWriter
                 Call(node.Function == FunctionId.VendorDecode ? "DECODE" : "ENCODE"); break;
             case FunctionId.VendorPassword when family == DatabaseFamily.MariaDb:
                 if (!writer.Profile.Settings.TryGetValue("old_passwords", out var oldPasswords) || oldPasswords != "0")
-                    throw Unimplemented();
+                    throw Unimplemented("Profile.Settings.old_passwords");
                 if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql("CAST(");
                 Call("PASSWORD");
                 if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql(" AS BINARY)");

@@ -31,8 +31,9 @@ internal static partial class Program
             "CurrentOffsetTime executes against the transaction clock.");
         foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb, DatabaseFamily.Sqlite })
         {
-            Expect("KORM-DIALECT-001", () => Render(Sql.CurrentOffsetTime(), family));
-            Expect("KORM-DIALECT-001", () => Render(preserved, family));
+            FeatureRefused(Sql.CurrentOffsetTime().Node, family, "scalar.currentOffsetTime", "Function.Type", "OffsetTime");
+            FeatureRefused(preserved.Node, family, "scalar.offsetTime", "Function.Type", "OffsetTime");
+            FeatureRefused(Sql.TimezoneHour(preserved).Node, family, "scalar.timezoneHour", "Function.Operand", "OffsetTime");
         }
         Expect("KORM-DIALECT-001", () => Render(preserved, DatabaseFamily.PostgreSql));
     }

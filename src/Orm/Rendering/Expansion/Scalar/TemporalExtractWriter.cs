@@ -63,8 +63,7 @@ internal static class TemporalExtractWriter
         }
 
         KordaOrmException Unsupported(string path) =>
-            new("KORM-DIALECT-001", "Extract", $"Feature '{id}' is not supported by profile '{family}'.")
-                { Profile = writer.Profile, ExpressionPath = path };
+            ExpansionSelect.Unsupported(writer.Profile, id, path, "Extract");
     }
 
     private static string? PostgreSql(SqlDatePart part)
