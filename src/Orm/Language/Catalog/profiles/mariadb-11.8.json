@@ -22966,6 +22966,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-value.frozen-date-row-selector",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.temporal-json-item",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-value.member-chain.bound-or-literal.nullable-int16",
       "State": "Emulated",
       "ValidatorIds": [

@@ -18,8 +18,11 @@ internal static class MariaStoredJsonPath
     internal static void WriteIntegerValue(TableNode table, ColumnNode document, ColumnNode path, ISqlWriter writer) =>
         WriteSelection(table, document, path, true, false, writer, integerValue: true);
 
+    internal static void WriteDateOutcome(TableNode table, ParameterNode document, ColumnNode path, ISqlWriter writer) =>
+        WriteSelection(table, document, path, false, false, writer, dateValue: true);
+
     private static void WriteSelection(TableNode table, SqlNode document, SqlNode path, bool value, bool wrapped, ISqlWriter writer,
-        bool integerValue = false)
+        bool integerValue = false, bool dateValue = false)
     {
         // No outer references inside WITH on MariaDB. Carry the original document and
         // selector through each walk. Equal rows always yield the same ordered sequence.
@@ -77,7 +80,19 @@ internal static class MariaStoredJsonPath
             MySqlBoundIndexRange.OrderBy(rows, true) + ") AS pos,COUNT(*) OVER(PARTITION BY f.id) AS n," +
             "MAX(f.v IS NULL) OVER(PARTITION BY f.id) AS bad FROM " + rows + " AS f)");
 
-        if (integerValue)
+        if (dateValue)
+        {
+            // Preserve the row id through date_input as its "present" key. Correlate
+            // with the real outer selector only after materializing the shared walk.
+            writer.Write("," + ns + "frozen_words AS (SELECT id AS present,JSON_TYPE(v) AS kind,JSON_UNQUOTE(v) AS word FROM " +
+                done + " WHERE pos=1 AND bad=0 AND n=1)");
+            MySqlFrozenJsonDate.WriteSource(writer, query: false, ns);
+            writer.Write("," + chosen + " AS (SELECT d.original,d.selector,CASE WHEN d.bad=1 OR d.n<>1 THEN 'error' " +
+                "WHEN JSON_TYPE(d.v)='NULL' THEN 'null' WHEN converted.kind='STRING' AND converted.item IS NOT NULL " +
+                "AND NOT (" + MySqlJsonTemporal.InvalidDate("converted.item") + ") THEN converted.item ELSE 'error' END AS result " +
+                "FROM " + done + " AS d LEFT JOIN " + ns + "date_input AS converted ON converted.present=d.id WHERE d.pos=1)");
+        }
+        else if (integerValue)
         {
             string digits = ns + "s";
             string position = ns + "f";
