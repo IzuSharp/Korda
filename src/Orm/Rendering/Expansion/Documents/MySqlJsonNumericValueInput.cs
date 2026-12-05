@@ -4,11 +4,6 @@ namespace Korda.Orm;
 
 internal static class MySqlJsonNumericValueInput
 {
-    // The first rejected PostgreSQL NUMERIC integer is 10^131072. In hexadecimal
-    // its lower 32768 nibbles are zero. Keep its upper coefficient once for the
-    // comparison of a radix string having exactly the boundary's bit length.
-    private static readonly string Limit = Convert.ToBase64String(
-        BigInteger.Pow(5, 131072).ToByteArray(isUnsigned: true, isBigEndian: true));
     private static string StorageLimit(int bits)
     {
         var magnitude = BigInteger.Pow(10, 65);
@@ -51,27 +46,16 @@ internal static class MySqlJsonNumericValueInput
             "LEFT(word,1)='-' AS neg FROM lexemes)," +
             "parts AS (SELECT tokens.*,CASE BINARY LEFT(unsigned_word,2) WHEN '0x' THEN 16 WHEN '0b' THEN 2 WHEN '0o' THEN 8 END AS radix," +
             "SUBSTR(unsigned_word,3) AS body FROM tokens),words AS (SELECT parts.*," +
-            "TRIM(LEADING '0' FROM REPLACE(body,'_','')) AS raw_digits FROM parts)," +
+            "CASE radix WHEN 2 THEN 1 WHEN 8 THEN 3 ELSE 4 END AS bits,TRIM(LEADING '0' FROM REPLACE(body,'_','')) AS raw_digits FROM parts)," +
             "radices AS (SELECT * FROM words WHERE number_item=0 AND JSON_TYPE(v)='STRING' AND radix IS NOT NULL AND " +
             "LEFT(word,2) NOT IN ('-+','+-','++','--') AND body<>'' AND RIGHT(body,1)<>'_' AND LOCATE('__',body)=0 AND " +
             validDigits + ")," +
-            "limits AS (SELECT radices.*,CASE radix WHEN 2 THEN 435412 WHEN 8 THEN 145138 ELSE 108853 END AS width," +
-            "CASE radix WHEN 2 THEN 60 WHEN 8 THEN 20 ELSE 15 END AS stride," + StorageBounds + " AS storage_limit FROM radices),");
-        // 7,257 groups of 60 bits cover all three radices. At the single boundary
-        // length, compare their native digits in order without expanding the input
-        // bit by bit. Binary strings give constant-offset byte slices.
-        writer.Write("edge AS (SELECT radix,stride,CAST(LPAD(raw_digits,7257*stride,'0') AS BINARY) AS word," +
-            "CAST(LPAD(CONCAT(TRIM(LEADING '0' FROM HEX(FROM_BASE64('" + Limit +
-            "'))),REPEAT('0',32768)),108855,'0') AS BINARY) AS boundary FROM limits " +
-            "WHERE CHAR_LENGTH(raw_digits)=width LIMIT 1),");
-        const string input = "CAST(CONV(SUBSTR(word,(chunk-1)*stride+1,stride),radix,10) AS UNSIGNED)";
-        const string maximum = "CAST(CONV(SUBSTR(boundary,(chunk-1)*15+1,15),16,10) AS UNSIGNED)";
-        writer.Write("mismatch AS (SELECT MIN(chunk) AS chunk FROM edge JOIN JSON_TABLE(" +
-            "CONCAT('[',REPEAT('0,',7256),'0]'),'$[*]' COLUMNS(chunk FOR ORDINALITY)) AS offsets " +
-            "WHERE " + input + "<>" + maximum + ")," +
-            "magnitudes AS (SELECT limits.*,CASE WHEN CHAR_LENGTH(raw_digits)=width THEN " +
-            "(SELECT " + input + "<" + maximum + " FROM edge CROSS JOIN mismatch) " +
-            "ELSE CHAR_LENGTH(raw_digits)<width END AS in_numeric FROM limits)," +
+            "limits AS (SELECT radices.*,435411 DIV bits+1 AS width,60 DIV bits AS stride,48 DIV bits w,131072 DIV bits z," +
+            "CAST(raw_digits AS BINARY) AS digit_bytes," + StorageBounds + " AS storage_limit FROM radices),");
+        writer.Write("magnitudes AS (SELECT limits.*,CASE WHEN CHAR_LENGTH(raw_digits)=width THEN " +
+            "CASE STRCMP(LEFT(digit_bytes,8),CASE radix WHEN 2 THEN '11011000' WHEN 8 THEN '15424745' ELSE 'd8a7940b' END) " +
+            "WHEN -1 THEN 1 WHEN 1 THEN 0 ELSE " + MySqlJsonNumericRadixLimit.BelowLimit +
+            " END ELSE CHAR_LENGTH(raw_digits)<width END AS in_numeric FROM limits)," +
             "small AS (SELECT raw_digits,radix,stride FROM magnitudes WHERE CHAR_LENGTH(raw_digits)<CHAR_LENGTH(storage_limit) OR " +
             "CHAR_LENGTH(raw_digits)=CHAR_LENGTH(storage_limit) AND BINARY raw_digits<BINARY storage_limit)," +
             "limbs(rest,radix,stride,n) AS (SELECT raw_digits,radix,stride,CAST(0 AS DECIMAL(65,0)) FROM small " +

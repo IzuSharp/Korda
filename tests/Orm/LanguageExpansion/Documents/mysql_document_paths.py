@@ -1004,6 +1004,34 @@ def verify_root_subscripts(execute):
         assert execute(f"range-query-strict-{label}", None).stdout.strip() == "NULL"
 
 
+def _verify_numeric_radix_carries():
+    """Certify the single carry used for each of the six fixed SQL coefficient squares."""
+    base = 1 << 96
+    number = 5 ** 2048
+    for _ in range(6):
+        # Isolate each convolution coefficient in a 256-bit lane. At most
+        # 3,200 products of two 96-bit limbs contribute to any coefficient.
+        raw = number.to_bytes((number.bit_length() + 7) // 8, "little")
+        expanded = b"".join(raw[i:i + 12].ljust(32, b"\0") for i in range(0, len(raw), 12))
+        square = int.from_bytes(expanded, "little") ** 2
+        packed = square.to_bytes((square.bit_length() + 7) // 8, "little")
+        coefficients = [int.from_bytes(packed[i:i + 32], "little") for i in range(0, len(packed), 32)] + [0, 0]
+        carry = 0
+        normalized = bytearray()
+        for i, value in enumerate(coefficients):
+            digit = value % base
+            if i >= 1:
+                digit += coefficients[i - 1] // base % base
+            if i >= 2:
+                digit += coefficients[i - 2] // (base * base)
+            assert digit <= 2 * base - 2
+            carry, low = divmod(digit + carry, base)
+            normalized.extend(low.to_bytes(12, "little"))
+        number *= number
+        assert carry == 0 and int.from_bytes(normalized, "little") == number
+    assert number << 131072 == 10 ** 131072
+
+
 def verify_packet(client, family, directory, env=None):
     """Replay the prepared source at the actual 4096-byte server limit."""
     prefix = "MySql" if family == "mysql" else "MariaDb"
@@ -1021,8 +1049,16 @@ def verify_packet(client, family, directory, env=None):
     oversized = run("SELECT OCTET_LENGTH('" + "x" * 65536 + "')")
     packet_errors = ("ERROR 1153 ", "ERROR 2006 ") if family == "mariadb" else ("ERROR 1153 ",)
     assert oversized.returncode and any(line.startswith(packet_errors) for line in oversized.stderr.splitlines()), family
+    _verify_numeric_radix_carries()
     forms = ["direct", "derived", "ctas"]
     checked = 0
+    for receiver in ("value", "query"):
+        query = (directory / f"{prefix}-path-checked-decimal-{receiver}.sql").read_text()
+        result = run("SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
+                     "SET @q=" + quoted(query) + "; PREPARE q FROM @q; "
+                     """SET @doc='{"n":7}'; EXECUTE q USING @doc;""")
+        assert result.returncode == 0 and Decimal(result.stdout.strip()) == 7, (receiver, result.stderr, result.stdout)
+        checked += 1
     if family == "mysql":
         # A small selected value can live beyond ICU's 2 KiB UTF-16 scratch
         # buffer on a connection that accepts a full 4 KiB document.
