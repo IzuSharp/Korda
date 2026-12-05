@@ -14,11 +14,18 @@ internal static partial class ExplicitBindingProof
     {
         problem = null;
         if (!Receiver(terminal, out var bind) || !TerminalOrder(terminal) || !Positional(bind) ||
-            matcher.Match(bind.TargetMethod).Binding is not { OperationId: "execution.bind", ReplayRecipeId: "Korda.Orm.RenderedMutationTemplate.Bind" } bindMethod ||
-            bind.Instance is not IInvocationOperation render || !Positional(render) ||
-            matcher.Match(render.TargetMethod).Binding is not { OperationId: "execution.render", ReplayRecipeId: "Korda.Orm.SqlRenderer.Render" } renderMethod ||
-            render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile }, { ArgumentKind: ArgumentKind.DefaultValue }] ||
-            !ProviderProfileFactory.IsTrusted(profile) || bind.Arguments is not [{ Value: { } values }]) return null;
+            matcher.Match(bind.TargetMethod).Binding is not { } bindMethod) return null;
+        bool combined = bindMethod.OperationId == "execution.render-and-bind";
+        var render = combined ? bind : bind.Instance as IInvocationOperation;
+        if (render is null || !Positional(render) ||
+            matcher.Match(render.TargetMethod).Binding is not { } renderMethod ||
+            render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile }, var third] ||
+            render.TargetMethod.Parameters[0].Type.ToDisplayString() != "Korda.Orm.SqlStatement" ||
+            !ProviderProfileFactory.IsTrusted(profile)) return null;
+        if (!combined && (bindMethod.ReplayRecipeId != "Korda.Orm.RenderedMutationTemplate.Bind" ||
+            renderMethod.OperationId != "execution.render" || third.ArgumentKind != ArgumentKind.DefaultValue ||
+            bind.Arguments.Length != 1)) return null;
+        var values = combined ? third.Value : bind.Arguments[0].Value;
 
         var recipes = ImmutableArray.CreateBuilder<string>();
         var candidate = query;
@@ -67,7 +74,7 @@ internal static partial class ExplicitBindingProof
         argumentRecipes.Add(binding.ReplayRecipeId!);
         argumentRecipes.AddRange(recipes);
         argumentRecipes.Add(renderMethod.ReplayRecipeId!);
-        argumentRecipes.Add(bindMethod.ReplayRecipeId!);
+        if (!combined) argumentRecipes.Add(bindMethod.ReplayRecipeId!);
         return new(render, bind, query, [handle], profile, values, bindMethod, valueType, argumentRecipes.ToImmutable()) { Setting = set };
     }
 }

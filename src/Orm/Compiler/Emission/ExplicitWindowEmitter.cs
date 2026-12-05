@@ -50,7 +50,13 @@ internal static partial class ExplicitScalarEmitter
         foreach (var (type, i) in tokens.Select((t, i) => (t, i)))
             snapshots.AppendLine($"        internal readonly {Orm}CapturedParameter<{type}> C{i} = c{i};");
         snapshots.AppendLine("    }");
-        string callback = window is BoundMutationHandles ? $"global::System.Func<WindowHandles, {Orm}Mutation>" : $"global::System.Func<WindowHandles, {Orm}Query<{row}>>";
+        string statementType = window switch
+        {
+            BoundMutationHandles => Orm + "Mutation",
+            BoundWindow { Body: ReturningMutation<object> } => $"{Orm}ReturningMutation<{row}>",
+            _ => $"{Orm}Query<{row}>"
+        };
+        string callback = $"global::System.Func<WindowHandles, {statementType}>";
         var handles = types.Select((type, i) => $"{Orm}Param<{type}> H{i}").ToList();
         var reads = window.Inputs.Select((slot, i) => (Start: binding.Handles[i].Syntax.SpanStart, Text: $"{Orm}Param<{types[slot]}> handle{i}")).ToList();
         var firstReads = types.Select((_, i) => "handle" + window.Inputs.IndexOf(i)).ToList();

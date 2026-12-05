@@ -36,6 +36,20 @@ internal sealed partial class StructuralSqlOperand
                 store = true;
                 input = cast.Operand;
             }
+            var receiverInput = input is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } conversion
+                ? conversion.Operand : input;
+            if (argument.Parameter.Ordinal == 0 && receiverInput is IInvocationOperation mutation && windowHandles is { Count: > 0 } &&
+                mutation.Descendants().OfType<ILocalReferenceOperation>().Any(read => windowHandles.ContainsKey(read.Local)))
+            {
+                var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+                if (NameInspectionLiteral.ExplicitMutation(mutation, windowHandles, matcher, bindings) is { } command)
+                {
+                    args[0] = command;
+                    recipes.AddRange(bindings.Select(method => method.ReplayRecipeId!));
+                    TableReads.AddRange(mutation.Descendants().OfType<ILocalReferenceOperation>().Where(read => !windowHandles.ContainsKey(read.Local)));
+                    continue;
+                }
+            }
             if (argument.Parameter.Type is INamedTypeSymbol { Name: nameof(TableIdentity<int>), ContainingAssembly.Name: "Korda.Orm.Language" })
             {
                 var bindings = ImmutableArray.CreateBuilder<MethodBinding>();

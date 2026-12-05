@@ -18,6 +18,7 @@ internal static class ExplicitQueryProof
             .Select(call => (Call: call, Binding: matcher.Match(call.TargetMethod).Binding))
             .Where(pair => pair.Binding?.ResultRuleId is "window.mixed" or "comparison.mixed" or "conditional.mixed").ToArray();
         bool combined = ReferenceEquals(render, bind);
+        bool returning = StructuralSqlOperand.IsReturningCommand(query);
         var valueCalls = ImmutableArray.CreateBuilder<WindowRawInput>();
         if (nested is not null && combined)
         {
@@ -47,7 +48,7 @@ internal static class ExplicitQueryProof
         var table = model.Compilation.GetTypeByMetadataName("Korda.Orm.Table");
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         bool IsDeclaration(ILocalReferenceOperation read) => SymbolEqualityComparer.Default.Equals(read.Type, table) ||
-            nested is not null && SymbolEqualityComparer.Default.Equals(read.Type?.OriginalDefinition, field);
+            (nested is not null || returning) && SymbolEqualityComparer.Default.Equals(read.Type?.OriginalDefinition, field);
         var tables = locals.Where(IsDeclaration).ToImmutableArray();
         if (mixed && (!tables.IsEmpty || nested is not null)) return null;
         var handles = locals.Where(read => !IsDeclaration(read)).ToImmutableArray();
@@ -85,7 +86,7 @@ internal static class ExplicitQueryProof
             symbolic = (rawArgument.Value, frozen);
             raw = new(call, mixedCalls[0].Binding!, rawArgument, carrier, type);
         }
-        var reader = new StructuralSqlOperand(matcher, recipes, known, symbolic) { ReadProjectedColumns = nested is not null };
+        var reader = new StructuralSqlOperand(matcher, recipes, known, symbolic) { ReadProjectedColumns = nested is not null || returning };
         try
         {
             for (int i = 0; i < valueCalls.Count; i++)
@@ -96,10 +97,12 @@ internal static class ExplicitQueryProof
                     input.Descriptor, input.Call);
                 reader.AddRoutineValue(input.Call, frozen, comparison: false, assignment: false);
             }
-            IStatementPart? body = nested is null ? reader.Read(query, query.Type!) as Query<object> : nested.Read(reader, matcher, recipes);
-            if (body is null || nested is null && (!reader.IncludesStructuralQuery || body.DeclaredResult?.Columns.Length != 1) ||
+            IStatementPart? body = nested is null ? reader.Read(query, query.Type!) as IStatementPart : nested.Read(reader, matcher, recipes);
+            if (body is null || nested is null && (body is not (Query<object> or ReturningMutation<object>) || !reader.IncludesStructuralQuery || body.DeclaredResult?.Columns.Length != 1) ||
                 ids.Used != 0 || valueCalls.Count != 0 && !reader.ReadAllRoutineValues ||
                 !tables.Select(r => r.Syntax.Span).ToHashSet().SetEquals(reader.TableReads.Select(r => r.Syntax.Span))) return null;
+            if (returning && !QueryExpressions.CapturedSlots(body.StatementNode).ToHashSet().SetEquals(
+                Enumerable.Range(1, parameters.Length).Select(slot => new SlotId(slot)))) return null;
             recipes.Add(renderMethod.ReplayRecipeId!);
             if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
             return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 1].Value, bindMethod, result, recipes.ToImmutable())

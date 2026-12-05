@@ -73,7 +73,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         return json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
 
     def compiled(manifest, *, include_pair=False):
-        queries = [s for s in manifest["sites"] if s["source"]["logicalPath"] not in ("NullableColumns.cs", "CapturedReturning.cs") and "select.projection" in s["bindingIds"] and s["classification"] == "Compiled"]
+        queries = [s for s in manifest["sites"] if s["source"]["logicalPath"] not in ("NullableColumns.cs", "CapturedReturning.cs", "BoundReturning.cs") and "select.projection" in s["bindingIds"] and s["classification"] == "Compiled"]
         if include_pair:
             assert len(queries) == 2
             source = (here / "SchemaProjectionConsumer.cs.txt").read_text()
@@ -148,6 +148,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         shutil.copyfile(here / "SchemaProjectionConsumer.cs.txt", app / "Program.cs")
         shutil.copyfile(here / "SchemaCommandConsumer.cs.txt", app / "Commands.cs")
         shutil.copyfile(here / "CapturedReturningConsumer.cs.txt", app / "CapturedReturning.cs")
+        shutil.copyfile(here / "BoundReturningQueries.cs.txt", app / "BoundReturning.cs")
         shutil.copyfile(here / "SchemaGetterConsumer.cs.txt", app / "Getters.cs")
         shutil.copyfile(here / "NullableSchemaColumns.cs.txt", app / "NullableColumns.cs")
         run("dotnet", "build", project, "-c", "Release", "-m:1")
@@ -171,11 +172,13 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
             ["atom.a05.eq", "delete.target", "delete.where"], ["atom.a05.ge", "delete.target", "delete.where"],
             ["insert.defaults", "insert.target", "insert.target-columns"], ["insert.defaults", "insert.target", "insert.target-columns"],
             ["update.confirm-all-rows", "update.set", "update.target"]]
+        bound = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "BoundReturning.cs"]
+        assert len(bound) == 2 and all(s["classification"] == "Compiled" and s["templates"] for s in bound), bound
         captured = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CapturedReturning.cs"]
         assert len(captured) == 4 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 and
             {"returning.update.fields", "update.set", "execution.single"} <= set(s["bindingIds"]) and
             "merge.returning" not in s["bindingIds"] for s in captured), captured
-        returning = [s for s in manifest["sites"] if s not in nullable_sites and s not in captured and any(key.startswith("returning.") for key in s["bindingIds"])]
+        returning = [s for s in manifest["sites"] if s not in nullable_sites and s not in captured and s not in bound and any(key.startswith("returning.") for key in s["bindingIds"])]
         assert all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in returning)
         assert sorted(key for s in returning for key in s["bindingIds"] if key.startswith("returning.")) == [
             "returning.delete.fixed", "returning.insert.fixed", "returning.insert.fixed", "returning.update.fixed", "returning.update.fixed"]

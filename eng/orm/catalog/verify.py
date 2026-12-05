@@ -27,43 +27,41 @@ def binding_key(row):
 
 
 
+def rendering_boundaries():
+    orm = "Korda.Orm."
+    boundaries = {}
+    for receiver in ("Query", "ReturningMutation", "Mutation", "DdlCommand", "SqlStatement", "DeclaredSqlCommand"):
+        typed = receiver in ("Query", "ReturningMutation")
+        for method, option, typed_result, command_result, operation in (
+                ("Render", "RenderShape", "RenderedTemplate", "RenderedMutationTemplate", "execution.render"),
+                ("RenderAndBind", "ParameterValues", "BoundCommand", "BoundMutation", "execution.render-and-bind")):
+            documentation = (orm + "SqlRenderer." + method + ("``1" if typed else "")
+                             + "(" + orm + receiver + ("{``0}" if typed else "") + "," + orm + "SqlProfile," + orm + option + ")")
+            parameters = [orm + receiver + ("`1<!!0>" if typed else ""), orm + "SqlProfile", orm + option]
+            result = orm + (typed_result + "`1<!!0>" if typed else command_result)
+            boundaries["M:" + documentation] = ("Rendering", orm + "SqlRenderer", method, int(typed), parameters, result, operation)
+    boundaries["M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)"] = (
+        "Contracts", orm + "RenderedMutationTemplate", "Bind", 0, [orm + "ParameterValues"], orm + "BoundMutation", "execution.bind")
+    boundaries["M:Korda.Orm.TemplateBindingExtensions.Bind``1(Korda.Orm.RenderedTemplate{``0},Korda.Orm.ParameterValues)"] = (
+        "Rendering", orm + "TemplateBindingExtensions", "Bind", 1, [orm + "RenderedTemplate`1<!!0>", orm + "ParameterValues"],
+        orm + "BoundCommand`1<!!0>", "execution.bind")
+    return boundaries
+
+
+RENDERING_BOUNDARIES = rendering_boundaries()
+
+
 def rendering_abi(row):
-    # These C07 boundaries consume a query/template. They do not contribute SQL signatures.
-    nonquery = {
-        "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
-            ("Rendering", "Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.SqlStatement", "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
-             "Korda.Orm.RenderedMutationTemplate", "execution.render"),
-        "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.Mutation,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
-            ("Rendering", "Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.Mutation", "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
-             "Korda.Orm.RenderedMutationTemplate", "execution.render"),
-        "M:Korda.Orm.SqlRenderer.RenderAndBind(Korda.Orm.Mutation,Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)":
-            ("Rendering", "Korda.Orm.SqlRenderer", "RenderAndBind", ["Korda.Orm.Mutation", "Korda.Orm.SqlProfile", "Korda.Orm.ParameterValues"],
-             "Korda.Orm.BoundMutation", "execution.render-and-bind"),
-        "M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)":
-            ("Contracts", "Korda.Orm.RenderedMutationTemplate", "Bind", ["Korda.Orm.ParameterValues"], "Korda.Orm.BoundMutation", "execution.bind"),
-    }
-    if row["DocumentationId"] in nonquery:
-        assembly, *expected = nonquery[row["DocumentationId"]]
-        return (row["Assembly"] == f"Korda.Orm.{assembly}, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null" and
-                [row[key] for key in ("DeclaringType", "MethodName", "ParameterTypes", "ReturnType", "OperationId")] == expected and
-                row["GenericArity"] == 0 and row["RefKinds"] == ["none"] * len(row["ParameterTypes"]))
-    if row["Assembly"] != "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
+    # These C07 boundaries operate on statement handles and templates outside the SQL signature inventory.
+    expected = RENDERING_BOUNDARIES.get(row["DocumentationId"])
+    if expected is None:
         return False
-    generic = "`1<!!0>"
-    methods = {
-        "M:Korda.Orm.SqlRenderer.Render``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
-            ("Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.Query" + generic, "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
-             "Korda.Orm.RenderedTemplate" + generic, "execution.render"),
-        "M:Korda.Orm.SqlRenderer.RenderAndBind``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)":
-            ("Korda.Orm.SqlRenderer", "RenderAndBind", ["Korda.Orm.Query" + generic, "Korda.Orm.SqlProfile", "Korda.Orm.ParameterValues"],
-             "Korda.Orm.BoundCommand" + generic, "execution.render-and-bind"),
-        "M:Korda.Orm.TemplateBindingExtensions.Bind``1(Korda.Orm.RenderedTemplate{``0},Korda.Orm.ParameterValues)":
-            ("Korda.Orm.TemplateBindingExtensions", "Bind", ["Korda.Orm.RenderedTemplate" + generic, "Korda.Orm.ParameterValues"],
-             "Korda.Orm.BoundCommand" + generic, "execution.bind"),
-    }
-    actual = row["DeclaringType"], row["MethodName"], row["ParameterTypes"], row["ReturnType"], row["OperationId"]
-    return (actual == methods.get(row["DocumentationId"]) and row["GenericArity"] == 1 and
-            row["RefKinds"] == ["none"] * len(row["ParameterTypes"]))
+    assembly, owner, method, arity, parameters, result, operation = expected
+    return (row["Assembly"] == f"Korda.Orm.{assembly}, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null"
+            and (row["DeclaringType"], row["MethodName"], row["GenericArity"], row["ParameterTypes"], row["ReturnType"],
+                 row["OperationId"]) == (owner, method, arity, parameters, result, operation)
+            and row["RefKinds"] == ["none"] * len(parameters))
+
 
 def verify_source_boundaries(family):
     # The pin exposes a QOM interface for Convert and a no-type implementation file.
@@ -722,6 +720,9 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
             continue
         if row["OperationId"] not in operations.get(key, ()):
             raise ValueError(f"ORMPC026 wrong method or operation {row['DocumentationId']}")
+    missing_boundaries = RENDERING_BOUNDARIES.keys() - {row["DocumentationId"] for row in registered.values()}
+    if missing_boundaries:
+        raise ValueError(f"ORMPC026 missing rendering boundaries: {sorted(missing_boundaries)}")
     if convenience:
         raise ValueError(f"ORMPC026 missing advanced convenience bindings: {sorted(convenience)}")
     verify_admitted_signatures(admitted, registered, profile_states)

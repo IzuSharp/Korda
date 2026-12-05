@@ -23,7 +23,7 @@ internal static class ExplicitSettingCases
                 }
                 System.Threading.Tasks.Task<int> Identifier(OrmSession s, ParameterValues v) {
                     var p = Sql.Param("value", SqlTypes.Int32);
-                    return SqlRenderer.Render(Sql.Set(Sql.Name("sql_safe_updates"), p), MariaDbProfile.Create(0)).Bind(v).ExecuteAsync(s);
+                    return SqlRenderer.RenderAndBind(Sql.Set(Sql.Name("sql_safe_updates"), p), MariaDbProfile.Create(0), v).ExecuteAsync(s);
                 }
                 int LocalString(OrmSession s, ParameterValues v) {
                     var p = Sql.Param("value", SqlTypes.Int32);

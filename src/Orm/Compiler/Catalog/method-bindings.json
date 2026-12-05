@@ -564912,6 +564912,342 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Nested.Optional",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRenderer.Render``1(Korda.Orm.ReturningMutation{``0},Korda.Orm.SqlProfile,Korda.Orm.RenderShape)",
+      "DeclaringType": "Korda.Orm.SqlRenderer",
+      "MethodName": "Render",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.ReturningMutation`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "Korda.Orm.RenderShape"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RenderedTemplate`1<!!0>",
+      "OperationId": "execution.render",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRenderer.Render",
+      "ResultRuleId": "render.template",
+      "EvaluationRecipeId": "render.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.SqlRenderer.Render",
+      "AvailabilityId": "execution.render"
+    },
+    {
+      "Assembly": "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRenderer.RenderAndBind``1(Korda.Orm.ReturningMutation{``0},Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)",
+      "DeclaringType": "Korda.Orm.SqlRenderer",
+      "MethodName": "RenderAndBind",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.ReturningMutation`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "Korda.Orm.ParameterValues"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BoundCommand`1<!!0>",
+      "OperationId": "execution.render-and-bind",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "ResultRuleId": "binding.bound-command",
+      "EvaluationRecipeId": "bind.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "AvailabilityId": "execution.render-and-bind"
+    },
+    {
+      "Assembly": "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.DdlCommand,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)",
+      "DeclaringType": "Korda.Orm.SqlRenderer",
+      "MethodName": "Render",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlCommand",
+        "Korda.Orm.SqlProfile",
+        "Korda.Orm.RenderShape"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RenderedMutationTemplate",
+      "OperationId": "execution.render",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRenderer.Render",
+      "ResultRuleId": "render.template",
+      "EvaluationRecipeId": "explicit.render",
+      "ReplayRecipeId": "Korda.Orm.SqlRenderer.Render",
+      "AvailabilityId": "execution.render"
+    },
+    {
+      "Assembly": "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRenderer.RenderAndBind(Korda.Orm.DdlCommand,Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)",
+      "DeclaringType": "Korda.Orm.SqlRenderer",
+      "MethodName": "RenderAndBind",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlCommand",
+        "Korda.Orm.SqlProfile",
+        "Korda.Orm.ParameterValues"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BoundMutation",
+      "OperationId": "execution.render-and-bind",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "ResultRuleId": "binding.bound-command",
+      "EvaluationRecipeId": "bind.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "AvailabilityId": "execution.render-and-bind"
+    },
+    {
+      "Assembly": "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRenderer.RenderAndBind(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)",
+      "DeclaringType": "Korda.Orm.SqlRenderer",
+      "MethodName": "RenderAndBind",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlStatement",
+        "Korda.Orm.SqlProfile",
+        "Korda.Orm.ParameterValues"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BoundMutation",
+      "OperationId": "execution.render-and-bind",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "ResultRuleId": "binding.bound-command",
+      "EvaluationRecipeId": "bind.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "AvailabilityId": "execution.render-and-bind"
+    },
+    {
+      "Assembly": "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.DeclaredSqlCommand,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)",
+      "DeclaringType": "Korda.Orm.SqlRenderer",
+      "MethodName": "Render",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeclaredSqlCommand",
+        "Korda.Orm.SqlProfile",
+        "Korda.Orm.RenderShape"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RenderedMutationTemplate",
+      "OperationId": "execution.render",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRenderer.Render",
+      "ResultRuleId": "render.template",
+      "EvaluationRecipeId": "explicit.render",
+      "ReplayRecipeId": "Korda.Orm.SqlRenderer.Render",
+      "AvailabilityId": "execution.render"
+    },
+    {
+      "Assembly": "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRenderer.RenderAndBind(Korda.Orm.DeclaredSqlCommand,Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)",
+      "DeclaringType": "Korda.Orm.SqlRenderer",
+      "MethodName": "RenderAndBind",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeclaredSqlCommand",
+        "Korda.Orm.SqlProfile",
+        "Korda.Orm.ParameterValues"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BoundMutation",
+      "OperationId": "execution.render-and-bind",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "ResultRuleId": "binding.bound-command",
+      "EvaluationRecipeId": "bind.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "AvailabilityId": "execution.render-and-bind"
     }
   ]
 }

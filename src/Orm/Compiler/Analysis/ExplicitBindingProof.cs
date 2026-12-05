@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Lowering;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -40,6 +41,10 @@ internal static partial class ExplicitBindingProof
             if (render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile }, var third] ||
                 (!combined && third.ArgumentKind != ArgumentKind.DefaultValue) ||
                 !ProviderProfileFactory.IsTrusted(profile) || !Positional(render) || !Positional(query)) return null;
+            if (retained is null && StructuralSqlOperand.IsReturningCommand(query))
+                return endpoint.ValueType is { } returningType
+                    ? ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, returningType, model, matcher, token)
+                    : null;
             var completeQuery = query;
             MethodBinding? page = null;
             ILocalReferenceOperation? pageHandle = null;

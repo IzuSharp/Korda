@@ -62,6 +62,13 @@ internal static class ExplicitMutationCases
         }
         methods.Add($"int Reassigned(OrmSession s, ParameterValues values) {{ {locals} n=Sql.Param(\"other\",SqlTypes.Int32); return SqlRenderer.Render({d}.Limit(n), PostgreSqlProfile.Create()).Bind(values).Execute(s); }}");
         methods.Add($"int Superseded(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.Render({d}.Limit(n).Limit(wide), PostgreSqlProfile.Create()).Bind(values).Execute(s); }}");
+        const string returning = "Sql.Update(t).Set(v,n).AllRows().Returning(Sql.Select(v).Projection)";
+        methods.Add($"int RenderReturning(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.Render({returning}, PostgreSqlProfile.Create()).Bind(values).Single(s); }}");
+        methods.Add($"int BindReturning(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.RenderAndBind({returning}, PostgreSqlProfile.Create(), values).Single(s); }}");
+        const string repeated = "Sql.Update(t).Set(v,n).AllRows().Returning(Sql.Select(Sql.Value(n)).Projection)";
+        methods.Add($"int RepeatedReturning(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.RenderAndBind({repeated}, PostgreSqlProfile.Create(), values).Single(s); }}");
+        methods.Add($"int SupersededReturning(OrmSession s, ParameterValues values) {{ {locals} return SqlRenderer.RenderAndBind({u}.Limit(n).Limit(wide).Returning(Sql.Select(v).Projection), PostgreSqlProfile.Create(), values).Single(s); }}");
+        methods.Add($"int Twice(OrmSession s, ParameterValues values) {{ {locals} var bound = SqlRenderer.RenderAndBind({returning}, PostgreSqlProfile.Create(), values); return bound.Single(s) + bound.Single(s); }}");
         var source = "using Korda.Orm; using Korda.Orm.Execution; class Sites {" + string.Join("\n", methods) + "}";
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("ExplicitMutations.cs"));
@@ -69,9 +76,18 @@ internal static class ExplicitMutationCases
         var errors = compilation.GetSemanticModel(tree).GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
         if (errors.Any()) throw new InvalidDataException(string.Join("\n", errors));
         var catalog = MethodBindingCatalog.Core;
-        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
-            SqlPrecompilePolicy.Require, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default)
-            .Where(site => site.Site.TerminalSymbolId.Contains("MutationExecutionExtensions.Execute", StringComparison.Ordinal)).ToArray();
+        var matcher = new KnownMethodMatcher(catalog.Bindings, catalog.Matches);
+        var renderer = compilation.GetTypeByMetadataName("Korda.Orm.SqlRenderer")!;
+        foreach (var method in renderer.GetMembers().OfType<IMethodSymbol>().Where(m => m.DeclaredAccessibility == Accessibility.Public &&
+                     m.Name is nameof(SqlRenderer.Render) or nameof(SqlRenderer.RenderAndBind)))
+        {
+            var operation = method.Name == nameof(SqlRenderer.Render) ? "execution.render" : "execution.render-and-bind";
+            if (matcher.Match(method).Binding?.OperationId != operation)
+                throw new InvalidDataException("Missing public renderer boundary: " + method.GetDocumentationCommentId());
+        }
+        var results = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
+        var sites = results.Where(site => site.Site.TerminalSymbolId.Contains("MutationExecutionExtensions.Execute", StringComparison.Ordinal)).ToArray();
         if (sites.Length != cases.Length + 2 || sites.Skip(cases.Length).Any(s => s.Plan is not null)) throw new InvalidDataException("Mutable and superseded handles must retain ordinary execution.");
         var edits = new List<SiteReplacement>();
         foreach (var (site, fixture) in sites.Zip(cases))
@@ -90,6 +106,33 @@ internal static class ExplicitMutationCases
                     actual.Parameters.Zip(expected.Parameters).Any(p => p.First with { Slot = p.Second.Slot } != p.Second) ||
                     plan.BindingBoundaries.Single().Layouts[new(0, profile.Name)].OccurrenceTokenMap.Any(t => t.SourceKind != TokenSourceKind.ExplicitParameterInput))
                     throw new InvalidDataException(fixture.Source + " mismatch on " + profile.Name + ": compiled " + actual?.TemplateId + " " + actual?.Sql + " " + string.Join(",",actual?.Parameters ?? []) + "; ordinary " + expected.Id + " " + expected.Sql + " " + string.Join(",",expected.Parameters));
+            }
+            if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var reason)) throw new InvalidDataException(reason);
+            edits.Add(edit);
+        }
+        var returningSites = results.Where(s => s.Site.TerminalSymbolId.Contains("QueryExecutionExtensions.Single", StringComparison.Ordinal)).ToArray();
+        if (returningSites.Length != 6 || returningSites.Skip(3).Any(s => s.Plan is not null))
+            throw new InvalidDataException("A superseded input or a shared bound mutation must retain ordinary execution.");
+        var mutation = Sql.Update(t).Set(v, n).AllRows();
+        var columnResult = mutation.Returning(Sql.Select(v).Projection);
+        var repeatedResult = mutation.Returning(Sql.Select(Sql.Value(n)).Projection);
+        foreach (var (site, command) in returningSites.Zip(new[] { columnResult, columnResult, repeatedResult }))
+        {
+            var plan = site.Plan ?? throw new InvalidDataException(site.Site.Root.Syntax + " " + site.Diagnostic?.Code + " " + site.Diagnostic?.Message);
+            if (plan.IsNonQuery || plan.ExplicitInputs.Length != 1 || !plan.Captures.IsEmpty)
+                throw new InvalidDataException("The bound mutation must return its projected row with one explicit input.");
+            var templates = plan.Variants.Single().Templates;
+            foreach (var profile in profiles)
+            {
+                RenderedTemplate<int> ordinary;
+                try { ordinary = SqlRenderer.Render(command, profile.Profile); }
+                catch (KordaOrmException e) when (e.Operation == "UpdateReturning" && !templates.ContainsKey(profile.Name)) { continue; }
+                if (!templates.TryGetValue(profile.Name, out var actual) || actual.TemplateId != ordinary.Id ||
+                    actual.Sql != ordinary.Sql || actual.Parameters.Length != ordinary.Parameters.Length ||
+                    actual.Parameters.Zip(ordinary.Parameters).Any(pair => pair.First with { Slot = pair.Second.Slot } != pair.Second) ||
+                    plan.BindingBoundaries.Single().Layouts[new(0, profile.Name)].OccurrenceTokenMap.Any(token =>
+                        token.SourceKind != TokenSourceKind.ExplicitParameterInput || token.SourceId != 0))
+                    throw new InvalidDataException("The returning template or its physical parameter changed on " + profile.Name);
             }
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var reason)) throw new InvalidDataException(reason);
             edits.Add(edit);

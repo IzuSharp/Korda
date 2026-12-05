@@ -47,7 +47,7 @@ internal static partial class ExplicitBindingProof
 
 internal static partial class NameInspectionLiteral
 {
-    internal static Mutation? ExplicitMutation(IInvocationOperation query, Dictionary<ILocalSymbol, WindowHandle> parameters,
+    internal static Mutation? ExplicitMutation(IInvocationOperation query, IReadOnlyDictionary<ILocalSymbol, WindowHandle> parameters,
         KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
         try { return Read(query) is Mutation mutation && ReferenceEquals(mutation.Captured, ParameterValues.Empty) ? mutation : null; }

@@ -63,7 +63,7 @@ internal static class SchemaCommands
         return (row.Value1, row.Value22);
     }
 
-    private static void VerifyCapturedReturning(SqliteConnection db, OrmSession session)
+    private static void VerifyCapturedReturning(SqliteConnection db, OrmSession session, int limit)
     {
         using var inspect = db.CreateCommand();
         inspect.CommandText = "CREATE TEMP TABLE return_order(first INTEGER, second INTEGER); INSERT INTO return_order VALUES (0, 0)";
@@ -98,6 +98,26 @@ internal static class SchemaCommands
             if (run(Read, session) != 72 || !events.SequenceEqual(order) || (long)inspect.ExecuteScalar()! != 1708)
                 throw new Exception("UPDATE RETURNING changed source evaluation, parameter order, or the returned value.");
         }
+        foreach (var run in new Func<int, Func<Param<int>, ParameterValues>, Func<OrmSession>, int>[]
+                     { BoundReturningQueries.Combined, BoundReturningQueries.Separate })
+        {
+            events.Clear();
+            OrmSession Session() { events.Add("session"); return session; }
+            ParameterValues Values(Param<int> parameter) { events.Add("values"); return ParameterValues.Empty.With(parameter, 41); }
+            if (run(limit, Values, Session) != 41 || !events.SequenceEqual(["values", "session"]))
+                throw new InvalidDataException("Binding must finish before the session expression and return the stored value.");
+            inspect.CommandText = "SELECT first FROM return_order";
+            if ((long)inspect.ExecuteScalar()! != 41) throw new InvalidDataException("UPDATE RETURNING left the wrong physical value.");
+            events.Clear();
+            try
+            {
+                run(limit, _ => { events.Add("values"); return ParameterValues.Empty.With(Sql.Param("returned value", SqlTypes.Int32), 99); }, Session);
+                throw new InvalidDataException("A different parameter handle with the same name was accepted.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
+            if (!events.SequenceEqual(["values"]) || (long)inspect.ExecuteScalar()! != 41)
+                throw new InvalidDataException("A failed explicit bind evaluated the session or mutated the row.");
+        }
         inspect.CommandText = "DROP TABLE return_order";
         inspect.ExecuteNonQuery();
     }
@@ -114,7 +134,7 @@ internal static class SchemaCommands
         {
             var profile = SqliteProfile.Create(limit);
             var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
-            VerifyCapturedReturning(db, OrmSession.Borrow(db, profile, services));
+            VerifyCapturedReturning(db, OrmSession.Borrow(db, profile, services), limit);
             using var seed = db.CreateCommand();
             seed.CommandText = "INSERT INTO Archive(Id) VALUES(7100000001),(7100000002),(7100000003)";
             seed.ExecuteNonQuery();
