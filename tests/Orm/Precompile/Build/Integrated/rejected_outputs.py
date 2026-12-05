@@ -62,11 +62,7 @@ class BadGrammar { public int Run(OrmSession s) => Sql.Queries(Sql.Select(Sql.On
             assert run.returncode and code in run.stdout and detail in run.stdout, run.stdout
             print(mode, next(line.strip() for line in run.stdout.splitlines() if code in line), flush=True)
             if code == "ORMPC023":
-                reports = [json.loads(path.read_bytes()) for path in (store / "requests").glob("*/result.json")]
-                rejected = [r for r in reports if any(d["code"] == code for d in r["diagnostics"])]
-                assert rejected and all(not r["generatedFiles"] and not r["replacements"] for r in rejected)
-                assert all(d["source"]["logicalPath"] == companion.name and d["source"]["startLine"] == 1
-                           for r in rejected for d in r["diagnostics"] if d["code"] == code)
+                assert not list((store / "requests").glob("*/result.json"))
             assert not prepared.exists() and query.read_text() == original and companion.read_text() == source
             assert set((store / "generations").iterdir()) == generations
             assert all(p.read_bytes() == contents for p, contents in baseline.items())
