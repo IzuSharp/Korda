@@ -15,6 +15,7 @@ internal static class StableSqliteDefaultQueries
             .DefaultOnEmpty(Sql.ScalarReference(Sql.Select(table.Column("word", SqlTypes.NullableText)).From(table)
                 .Where(table.Column("id", SqlTypes.Int32).Eq(Sql.Value(id)))))
             .DefaultOnError(Sql.ScalarReference(Sql.Select(table.Column("word", SqlTypes.NullableText)).From(table)
+                .Where(table.Column("id", SqlTypes.Int32).Le(Sql.Literal(int.MaxValue)))
                 .OrderBy(table.Column("id", SqlTypes.Int32).Asc()).LimitLiteral(1)))).Single(session);
     }
 

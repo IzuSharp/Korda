@@ -391,17 +391,37 @@ internal static class SqliteJsonPathWriter
         // Every operand must be repeatable and the selected row must be determined.
         if (!operands.All(child => SqlSemanticBuilder.Effects(child).CanDuplicate)) return false;
         if (query.Limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } } ||
-            RelationalValidator.ProvesAtMostOne(query with { Limit = null }, requireNonNullKeyValues: true, acceptsKeyColumn: IsIntegerKey))
+            RelationalValidator.ProvesAtMostOne(query with { Limit = null }, requireNonNullKeyValues: true, acceptsKeyEquality: (column, _) => IsIntegerKey(column)))
             return true;
         if (query.From is not TableNode table) return false;
-        // A text UNIQUE index may override the column collation. Ordering by that
-        // column alone can then tie distinct keys. Integer keys compare numerically.
+        // An INTEGER-affinity key can contain TEXT in a non-STRICT table. Different
+        // index and column collations can tie those values. A numeric upper bound
+        // excludes both TEXT and BLOB in SQLite's storage-class ordering.
         var order = query.OrderBy.Select(sort => sort.Expression).OfType<ColumnNode>()
             .Where(column => column.Relation == table.Relation && column.Name.Segments.Length == 1 &&
-                IsIntegerKey(column))
+                IsIntegerKey(column) && HasNumericUpperBound(query.Where, column))
             .Select(column => column.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
         return table.Keys.Any(key => !key.IsPartial && key.AllNotNull && key.Columns.All(order.Contains));
 
         static bool IsIntegerKey(ColumnNode column) => column.Type.Id.Value is "int16" or "int32" or "int64";
+    }
+
+    private static bool HasNumericUpperBound(SqlNode? predicate, ColumnNode ordered)
+    {
+        if (predicate is JunctionNode { Operation: BooleanKind.And } conjunction)
+            return HasNumericUpperBound(conjunction.Left, ordered) || HasNumericUpperBound(conjunction.Right, ordered);
+        if (predicate is not CompareNode comparison) return false;
+        return comparison.Comparison switch
+        {
+            ComparisonKind.Lt or ComparisonKind.Le => Bounded(comparison.Left, comparison.Right),
+            ComparisonKind.Gt or ComparisonKind.Ge => Bounded(comparison.Right, comparison.Left),
+            ComparisonKind.Eq => Bounded(comparison.Left, comparison.Right) || Bounded(comparison.Right, comparison.Left),
+            _ => false
+        };
+
+        bool Bounded(SqlNode key, SqlNode value) => key is ColumnNode column && column.Relation == ordered.Relation &&
+            column.Name.Segments is [var name] && name == ordered.Name.Segments[0] &&
+            (value is LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int16" or "int32" or "int64" } ||
+             value is ParameterNode { Type.Id.Value: "int16" or "int32" or "int64" });
     }
 }

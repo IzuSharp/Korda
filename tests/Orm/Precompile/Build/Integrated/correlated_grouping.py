@@ -76,6 +76,9 @@ foreach (int limit in new[] { 32766, 41 }) {
     assert len(required) == 28 and all(site["classification"] == "Compiled" and site["templates"] for site in required), required
     floating = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "SqliteFloatingReturnQueries.cs"]
     assert len(floating) == 18 and all(site["classification"] == "Compiled" and site["templates"] for site in floating), floating
+    shutil.copyfile(Path(__file__).with_name("UnprovedSqliteKeyOrder.cs.txt"), app / "UnprovedSqliteKeyOrder.cs")
+    run("dotnet", "build", project, "-c", "Release", "--no-restore", "-p:KordaOrmPrecompileMode=Require",
+        env=env, failure="error ORMPC027")
     prepare_json(app)
     custom = Path(__file__).with_name("CorrelatedColumnCopy.cs.txt").read_text()
     (app / "CorrelatedColumnCopy.cs").write_text(custom)
@@ -87,6 +90,9 @@ foreach (int limit in new[] { 32766, 41 }) {
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+    unproved, = (site for site in sites if site["source"]["logicalPath"] == "UnprovedSqliteKeyOrder.cs")
+    assert unproved["classification"] == "RuntimeProfileUnknown" and not unproved["templates"], unproved
+    assert unproved["missReasons"] == ["ORMPC027"], unproved
     outcomes = sorted((s for s in sites if s["source"]["logicalPath"] == "CorrelatedJsonQueries.cs"),
                       key=lambda s: s["source"]["startLine"])
     controls = [s for s in sites if s["source"]["logicalPath"] == "OriginalCorrelatedJsonQueries.cs"]
