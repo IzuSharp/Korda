@@ -67,6 +67,7 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text))
                 .Returning(SqlTypes.Nullable(Sql.ArrayType(SqlTypes.NullableInt32).Type)).NullOnError())),
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(Sql.ArrayType(SqlTypes.Int64).Type))),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(Sql.ArrayType(SqlTypes.Int64).Type.AsNullable()))),
             Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.v"))
                 .Returning(SqlTypes.Nullable(Sql.ArrayType(SqlTypes.NullableInt64).Type)).NullOnEmpty())),
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(Sql.ArrayType(SqlTypes.NullableText).Type)))
