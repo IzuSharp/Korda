@@ -39,28 +39,35 @@ internal static class SqliteJsonTemporalItemCases
             }
         }
 
-        var date = SqlTypes.NullableDate;
-        var stored = Watch("temporal_doc", document);
-        var emptyDay = Watch("temporal_empty", table.Column("e", date));
-        var errorDay = Watch("temporal_error", table.Column("r", date));
-        foreach (var (name, path) in new[] { ("size", "$.size()"), ("integer", "$.v.integer()"),
-            ("filtered", "$.v[*].integer()?(@ > 0)"), ("strict", "strict $.v.integer()") })
+        WriteIntegers("date", SqlTypes.NullableDate);
+        WriteIntegers("time", SqlTypes.NullableTime.Precision(3));
+        WriteIntegers("stamp", SqlTypes.NullableTimestamp.Precision(3));
+
+        void WriteIntegers<T>(string label, SqlType<T> target)
         {
-            var value = Sql.JsonValue(stored, Sql.Literal(path)).Returning(date);
-            var query = Sql.JsonQuery(stored, Sql.Literal(path)).Returning(date);
-            foreach (var (kind, projection) in new[] { ("value", value), ("plain", query), ("without", query.WithoutWrapper()),
-                ("conditional", query.WithConditionalWrapper()), ("array", query.WithUnconditionalWrapper()) })
+            var stored = Watch("temporal_doc", document);
+            var empty = Watch("temporal_empty", table.Column("e", target));
+            var error = Watch("temporal_error", table.Column("r", target));
+            foreach (var (name, path) in new[] { ("size", "$.size()"), ("integer", "$.v.integer()"),
+                ("filtered", "$.v[*].integer()?(@ > 0)"), ("strict", "strict $.v.integer()"),
+                ("index", "strict $.v[0].integer()?(@ > 0)") })
             {
-                var writer = new TestWriter(profile, _ => throw new InvalidOperationException("Unexpected integer date capture."));
-                var result = projection.DefaultOnEmpty(emptyDay).DefaultOnError(errorDay);
-                if (name != "size" && kind is ("conditional" or "array"))
+                var value = Sql.JsonValue(stored, Sql.Literal(path)).Returning(target);
+                var query = Sql.JsonQuery(stored, Sql.Literal(path)).Returning(target);
+                foreach (var (kind, projection) in new[] { ("value", value), ("plain", query), ("without", query.WithoutWrapper()),
+                    ("conditional", query.WithConditionalWrapper()), ("array", query.WithUnconditionalWrapper()) })
                 {
-                    try { writer.Render(result.Node); }
-                    catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
-                    throw new InvalidOperationException("Multiple wrapped integers can form a different calendar.");
+                    var writer = new TestWriter(profile, _ => throw new InvalidOperationException("Unexpected integer temporal capture."));
+                    var result = projection.DefaultOnEmpty(empty).DefaultOnError(error);
+                    if (name is ("integer" or "filtered") && kind is ("conditional" or "array"))
+                    {
+                        try { writer.Render(result.Node); }
+                        catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
+                        throw new InvalidOperationException("A wrapped sequence may have several items.");
+                    }
+                    File.WriteAllText(Path.Combine(directory, $"sqlite-integer-{label}-{name}-{kind}.sql"),
+                        "SELECT " + writer.Render(result.Node) + " AS v FROM temporal_items");
                 }
-                File.WriteAllText(Path.Combine(directory, $"sqlite-integer-date-{name}-{kind}.sql"),
-                    "SELECT " + writer.Render(result.Node) + " AS v FROM temporal_items");
             }
         }
 
