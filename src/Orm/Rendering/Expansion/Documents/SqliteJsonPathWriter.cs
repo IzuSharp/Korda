@@ -212,9 +212,16 @@ internal static class SqliteJsonPathWriter
             // document or its outcome policies can hide an unsupported row value.
             writer.Write($"CASE WHEN bound_path IS NULL THEN {jsonNull} ELSE (SELECT CASE WHEN failed=2 THEN " +
                 $"json_extract('[]','KORDA-SQLITE-JSON-COLUMN-PATH') WHEN d IS NULL THEN {jsonNull} WHEN {invalidDocument} THEN {failure} ");
-        // Validate a stored input before extraction, preserving the SQLite character and binary domains.
+        // A numeric item method consumes the root scalar under its own checked
+        // conversion and ON ERROR policy. A container can still hide an invalid
+        // number in another member before the method is evaluated.
         if (node.Returning is not null && !SqliteJsonLiteralInput.PortableDocument(document))
-            SqliteJsonInputDomain.WriteFailureCases(writer, preserveEmbeddedNul: !floating && !bigInteger && decimalResult is null && temporal is null);
+        {
+            bool numericItemAtRoot = !dynamicPath && steps.Count > 0 && SqliteJsonItemMethods.ConvertsNumericItem(steps[0].Kind);
+            SqliteJsonInputDomain.WriteFailureCases(writer,
+                preserveEmbeddedNul: !floating && !bigInteger && decimalResult is null && temporal is null,
+                numericItemAtRoot);
+        }
         if (!rowPath) writer.Write("ELSE (SELECT CASE ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);

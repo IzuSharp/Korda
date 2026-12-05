@@ -5,7 +5,7 @@ internal static class SqliteJsonInputDomain
     // SQL/JSON converts the input document before selecting items or applying
     // ON ERROR. Check the original numeric lexemes, including duplicate and
     // unselected members. JSON1's numeric atoms have already lost precision.
-    internal static void WriteFailureCases(ISqlWriter writer, bool preserveEmbeddedNul)
+    internal static void WriteFailureCases(ISqlWriter writer, bool preserveEmbeddedNul, bool numericItemAtRoot)
     {
         // A short document with only small exponents cannot exceed PostgreSQL
         // NUMERIC's 131072 whole digits or 16383 fractional digits.
@@ -16,8 +16,9 @@ internal static class SqliteJsonInputDomain
         // checked Boolean, integer and UUID syntax or a character/byte result.
         string nulProbe = preserveEmbeddedNul ? "" : "instr(d,char(92)||'u0000')>0 OR ";
         string nulFailure = preserveEmbeddedNul ? "" : "code='u0000' OR ";
+        string scanRoot = numericItemAtRoot ? "json_type(d) NOT IN ('integer','real') AND " : "";
         writer.Write($$"""
-             WHEN ({{nulProbe}}d GLOB ('*'||char(92)||'u[dD][89a-fA-F]???*')
+             WHEN {{scanRoot}}({{nulProbe}}d GLOB ('*'||char(92)||'u[dD][89a-fA-F]???*')
                OR (length(CAST(d AS BLOB))>=16000 OR d GLOB '*[0-9][eE][+0-9-][0-9][0-9]*')
                  AND EXISTS(SELECT 1 FROM json_tree(d) WHERE typeof(atom)='real')) AND CASE (
               WITH RECURSIVE input_bytes(doc,unit) AS MATERIALIZED (SELECT CAST(d AS BLOB),length(CAST('a' AS BLOB))),
