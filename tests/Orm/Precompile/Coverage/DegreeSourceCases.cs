@@ -138,6 +138,22 @@ internal static class DegreeSourceCases
                             failures.Add($"{row.Source} lost its reversed operands: {template.Sql}");
                     }
                 }
+                if (manifest == "merge-key-only.json")
+                {
+                    foreach (var candidate in profiles)
+                    {
+                        string? reason = candidate.Profile.Family switch
+                        {
+                            DatabaseFamily.PostgreSql => null,
+                            DatabaseFamily.Sqlite => "Merge",
+                            _ => "KeyedMerge",
+                        };
+                        var rejection = site.RejectedProfiles.SingleOrDefault(item => item.Candidate.Name == candidate.Name);
+                        if (site.Plan.Variants.Single().Templates.ContainsKey(candidate.Name) != (reason is null) ||
+                            rejection?.Reason != reason)
+                            failures.Add($"{row.Source} unexpected {candidate.Name} keyed MERGE route: {rejection?.Reason}");
+                    }
+                }
                 if (manifest == "implicit-key-sources.json")
                     ForeignKeyDegreeCases.CheckImplicitProfile(row.Scenario!, site, profiles);
                 if (row.SelectedOperation is { } selected &&
