@@ -82,10 +82,12 @@ internal static partial class SqlSemanticBuilder
 
     internal static Condition ScalarArrayMembership(IField array, IField value)
     {
+        var arrayType = array.TypeDescriptor;
+        var valueType = value.TypeDescriptor;
         var source = QueryProjection.Payload(array);
         var item = QueryProjection.Payload(value);
-        RequireArrayItemType(source.ArrayBaseType, value.TypeDescriptor);
-        return new(ArrayContains(source.Node, array.TypeDescriptor, item.Node, value.TypeDescriptor),
+        RequireArrayItemType(source.ArrayBaseType, valueType);
+        return new(ArrayContains(source.Node, arrayType, item.Node, valueType),
             ParameterValues.MergeCaptured(source.Captured, item.Captured));
     }
 
