@@ -30,14 +30,14 @@ internal static class SqliteJsonDocumentChoiceCases
 
         var parameter = Sql.Value(Sql.Param("doc", Sql.NullableJsonType));
         var unstable = Sql.Coalesce(Watch("choice_a", parameter), parameter);
-        var path = Sql.Literal("$.n");
-        Reject(Sql.JsonQuery(unstable, path).Returning(SqlTypes.NullableFloat64), "evaluation");
+        var unfiltered = Sql.Literal("$.n");
+        Reject(Sql.JsonQuery(unstable, unfiltered).Returning(SqlTypes.NullableFloat64), "evaluation");
         var reformatted = Sql.Coalesce(parameter, Sql.JsonArray(Sql.Literal(1.0000000000000002)).Nullable());
-        Reject(Sql.JsonQuery(reformatted, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Reject(Sql.JsonQuery(reformatted, unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
         // A choice between stored documents still permits a selected string such as "NaN".
         // A following type() step also invalidates the proof established by a number filter.
         var choice = Sql.Coalesce(parameter, parameter);
-        Reject(Sql.JsonValue(choice, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Reject(Sql.JsonValue(choice, unfiltered).Returning(SqlTypes.NullableFloat64), "floating-domain");
         Reject(Sql.JsonValue(choice, Sql.Literal("$.n ? (@.type() == \"number\").type()"))
             .Returning(SqlTypes.NullableFloat32), "floating-domain");
 
