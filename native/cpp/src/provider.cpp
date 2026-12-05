@@ -151,7 +151,19 @@ PGresult* receive(PGconn* connection, const CallContext& context)
     {
         context.check();
         if (!PQconsumeInput(connection))
+        {
+            // EOF can arrive with an ErrorResponse already in libpq's input buffer.
+            // Keep its SQLSTATE without waiting for more input on the failed socket.
+            while (!PQisBusy(connection))
+            {
+                std::unique_ptr<PGresult, decltype(&PQclear)> reply(PQgetResult(connection), PQclear);
+                if (!reply)
+                    break;
+                if (PQresultErrorField(reply.get(), PG_DIAG_SQLSTATE))
+                    throw postgres_error(reply.get());
+            }
             throw postgres_error();
+        }
         if (!PQisBusy(connection))
             return PQgetResult(connection);
         wait_socket(PQsocket(connection), false, context);

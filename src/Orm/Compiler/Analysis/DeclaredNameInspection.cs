@@ -163,7 +163,8 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return prefix.Definition;
         }
-        if (binding.ResultRuleId is "metadata.cte-declaration" or "metadata.cte-prefix" or "metadata.cte-list" && call is not null)
+        if (call is not null && (binding.ResultRuleId is "metadata.cte-declaration" or "metadata.cte-prefix" or "metadata.cte-list" ||
+            binding.ResultRuleId == "cte.query-model" && binding.OperationId is "cte.as" or "cte.replace-materialization"))
             return CteDeclaration(call, binding, matcher, bindings);
         if (binding.ResultRuleId != "metadata.named-declaration") return null;
         var args = call?.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray() ?? [];

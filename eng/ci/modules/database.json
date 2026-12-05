@@ -177,7 +177,7 @@
   },
   "native-checks": {
     "tests": ["native/cpp/tests/"],
-    "checks": ["database.native-tests"]
+    "checks": ["database.native-test-format", "database.native-tests"]
   },
   "interop-build": {
     "tests": ["eng/ci/interop/", "native/cpp/tests/interop.cmake"],

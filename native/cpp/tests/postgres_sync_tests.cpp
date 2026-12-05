@@ -1220,6 +1220,13 @@ int main(int argc, char** argv)
         commit_probe_fallback(uri, true, false);
         std::cout << "CASE failed savepoint SQLSTATE priority\n" << std::flush;
         commit_probe_fallback(uri, true, true);
+        std::cout << "CASE terminal error after successful script rows\n" << std::flush;
+        auto terminating = ProviderConnection::open(configuration(uri).provider, {});
+        const auto terminated = rejected(
+            [&] { terminating->execute_script("SELECT 1; SELECT pg_terminate_backend(pg_backend_pid())", {}); });
+        check(terminated.status == NW_DOMAIN_ERROR && terminated.code == 1 && terminated.provider == "57P01",
+              "a server-terminated script preserves its fatal SQLSTATE after earlier results");
+        terminating->close();
         std::cout << "CASE protocol states\n" << std::flush;
         protocol_states(uri);
         std::cout << "CASE grouped metadata confirmation\n" << std::flush;

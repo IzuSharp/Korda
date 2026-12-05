@@ -12,6 +12,7 @@ internal static partial class Program
         using var sql = new StreamReader(typeof(Program).Assembly.GetManifestResourceStream("Fixture.sql")!);
         ddl.CommandText = sql.ReadToEnd();
         ddl.ExecuteNonQuery();
+        VerifyDeclaredAffinities(conn);
         var options = new SchemaReadOptions(SqliteProfile.Create(), [], [], new("Example.Rows",true,false), [], UnresolvedTypePolicy.Record);
         var reader = new SqliteCatalogReader();
         var result = await reader.ReadAsync(conn,options);
