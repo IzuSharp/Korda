@@ -41,6 +41,21 @@ internal static partial class Program
             catch (SqliteException ex) when (ex.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { }
         }
 
+        SqlTemplates.DeclareMutation("""INSERT INTO integer_dates VALUES (4,'{"v":105960}'),(5,'{"v":235960}'),(6,'{"v":[240229]}')""", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        var clock = Sql.JsonValue(number, integerPath).Returning(SqlTypes.NullableTime.Precision(3)).NullOnError();
+        Check(Sql.Select(clock).From(numbers).Where(numberId.Eq(Sql.Literal(4))).Single(session) == new TimeOnly(11, 0));
+        try
+        {
+            _ = Sql.Select(clock).From(numbers).Where(numberId.Eq(Sql.Literal(5))).Single(session);
+            throw new InvalidOperationException("The TimeOnly reader accepted PostgreSQL's 24:00 endpoint.");
+        }
+        catch (KordaOrmException ex) when (ex.Code == "KORM-TYPE-005") { }
+        var indexed = Sql.JsonQuery(number, Sql.Literal("strict $.v[0].integer()")).WithUnconditionalWrapper()
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError();
+        Check(Sql.Select(indexed).From(numbers).Where(numberId.Eq(Sql.Literal(6))).Single(session) ==
+            new DateTime(2024, 2, 29, 0, 0, 0, DateTimeKind.Unspecified));
+
         var stored = items.Column("doc", Sql.GetDataType<JsonText?>());
         foreach (var (selectorText, expected) in new (string, DateOnly?[])[]
         {
