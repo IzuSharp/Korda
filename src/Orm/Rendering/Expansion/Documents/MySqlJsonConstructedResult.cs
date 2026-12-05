@@ -136,7 +136,10 @@ internal static class MySqlJsonConstructedResult
         return full == SqlTypes.TimestampTz.Descriptor || full == SqlTypes.NullableTimestampTz.Descriptor ? precision : null;
     }
 
-    private static bool ExactInteger(SqlTypeDescriptor source) =>
+    private static bool ExactInteger(SqlTypeDescriptor source) => FixedWidthInteger(source) ||
+        source == SqlTypes.DecimalInteger.Descriptor || source == SqlTypes.NullableDecimalInteger.Descriptor;
+
+    internal static bool FixedWidthInteger(SqlTypeDescriptor source) =>
         source == SqlTypes.Int8.Descriptor || source == SqlTypes.NullableInt8.Descriptor ||
         source == SqlTypes.UInt8.Descriptor || source == SqlTypes.NullableUInt8.Descriptor ||
         source == SqlTypes.Int16.Descriptor || source == SqlTypes.NullableInt16.Descriptor ||
@@ -144,8 +147,7 @@ internal static class MySqlJsonConstructedResult
         source == SqlTypes.Int32.Descriptor || source == SqlTypes.NullableInt32.Descriptor ||
         source == SqlTypes.UInt32.Descriptor || source == SqlTypes.NullableUInt32.Descriptor ||
         source == SqlTypes.Int64.Descriptor || source == SqlTypes.NullableInt64.Descriptor ||
-        source == SqlTypes.UInt64.Descriptor || source == SqlTypes.NullableUInt64.Descriptor ||
-        source == SqlTypes.DecimalInteger.Descriptor || source == SqlTypes.NullableDecimalInteger.Descriptor;
+        source == SqlTypes.UInt64.Descriptor || source == SqlTypes.NullableUInt64.Descriptor;
 
     private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.json-table-path.default-scope",
         "A constructed SQL/JSON fallback requires a typed literal, parameter or visible column.");

@@ -12,7 +12,7 @@ internal static class MySqlJsonUtcResult
         if ((!query && node.Operation != FunctionId.JsonValue) || node.Returning is not { } target ||
             MySqlJsonConstructedResult.UtcPrecision(target) is not int precision ||
             writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00" ||
-            node.Arguments is not [LiteralNode or ParameterNode or ColumnNode, LiteralNode { Value: TypedLiteral.TextValue path }] ||
+            node.Arguments is not [LiteralNode or ParameterNode or ColumnNode or JsonConstructionNode, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             MySqlJsonMemberChain.Parse(path.Value, includeSimplePaths: true) is not { } chain ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject)
@@ -21,7 +21,12 @@ internal static class MySqlJsonUtcResult
         var sourceType = node.Arguments[0] switch
         {
             ParameterNode { ConversionId: null } parameter => parameter.Type,
-            ColumnNode { ConversionId: null } column => column.Type,
+            JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null,
+                Arguments: [ColumnNode { ConversionId: null } item] } when MySqlJsonConstructedResult.FixedWidthInteger(item.Type) =>
+                Sql.JsonType.Descriptor,
+            // MySQL can store binary JSON that exceeds the current connection's packet
+            // limit. Text conversion then loses the input, including NULs in keys or values.
+            ColumnNode { ConversionId: null } column when writer.Profile.Family == DatabaseFamily.MariaDb => column.Type,
             _ => null
         };
         bool rootTypeName = (sourceType == Sql.JsonType.Descriptor || sourceType == Sql.NullableJsonType.Descriptor) &&
