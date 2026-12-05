@@ -12,6 +12,8 @@ CONTEXT = [
     ("DateOrderQuery", "JsonQuery", "NullableTimestamp", "01/02/03 04:05:06", "temporal-date-order"),
     ("EqualMonthDayValue", "JsonValue", "NullableDate", "01/01/02", "temporal-date-order"),
     ("EqualMonthDayQuery", "JsonQuery", "NullableTimestamp", "12/12/11 04:05:06", "temporal-date-order"),
+    ("CenturyDateValue", "JsonValue", "NullableDate", "01/01/40", "temporal-date-order"),
+    ("LeapClockQuery", "JsonQuery", "NullableTime", "02/02/29 04:05:06", "temporal-date-order"),
     ("SessionZoneValue", "JsonValue", "NullableTimestampTz", "2024-01-01T00:00:00", "temporal-session-zone"),
     ("SessionZoneQuery", "JsonQuery", "NullableTimestampTz", "2024-01-01", "temporal-session-zone"),
     ("TransactionStartValue", "JsonValue", "NullableTime", "now", "temporal-transaction-start"),
