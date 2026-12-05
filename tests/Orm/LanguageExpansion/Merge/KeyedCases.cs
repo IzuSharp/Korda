@@ -35,11 +35,23 @@ internal static partial class Program
         Fail("KORM-QUERY-002", () => Sql.MergeInto(target, price).Key(id));
         Fail("KORM-QUERY-002", () => Sql.MergeInto(target, price).Key(Price));
         Fail("KORM-QUERY-002", () => keyed.Key(sku, sku));
-        var incoming = Sql.Select(SourcePrice, SourceId).From(Incoming);
+        var incoming = Sql.Select(SourcePrice.As("src_price"), SourceId.As("src_id")).From(Incoming);
         var query = Sql.MergeInto(target).Columns(price, id).Key(id).Select(incoming);
         Check(KeyedSql(query).Contains("WHEN MATCHED THEN UPDATE SET \"price\" = ", StringComparison.Ordinal),
             "query-source update omits match keys");
-        Fail("KORM-QUERY-002", () => Sql.MergeInto(target, price, id).Select(incoming));
+        var reordered = Sql.MergeInto(target, price, id).Select(incoming);
+        Check(KeyedSql(reordered).Contains("\"t\".\"id\" = \"__korda_keyed\".\"src_price\"", StringComparison.Ordinal),
+            "an omitted key uses the source position even when its input target has a different ordinal");
+        var declaration = Table.Define(new(["keyed_position"]), [new(["v"], true, true)]);
+        var inputId = declaration.Column("id", SqlTypes.Int64);
+        var projection = Sql.Select(Sql.Literal(201L).As("input_id"));
+        var externalKey = declaration.WithColumns(inputId, declaration.Column("v", SqlTypes.Int64));
+        var positional = Sql.MergeInto(externalKey, inputId).Select(projection);
+        Fail("KORM-QUERY-002", () => Sql.MergeInto(declaration, inputId).Select(projection));
+        var wrongType = declaration.WithColumns(inputId, declaration.Column("v", SqlTypes.Text));
+        Fail("KORM-QUERY-002", () => Sql.MergeInto(wrongType, inputId).Select(projection));
+        var composite = Table.Define(new(["composite"]), [new(["a", "b"], true, true)]);
+        Fail("KORM-QUERY-002", () => Sql.MergeInto(composite, composite.Column("a", SqlTypes.Int64)).Select(projection));
         var aligned = Sql.MergeInto(target, id, price).Select(Sql.Select(SourceId, SourcePrice).From(Incoming));
         KeyedSql(aligned);
         Fail("KORM-QUERY-002", () => Sql.MergeInto(target, id).Select(Sql.Select(SourceId).From(Incoming)));
@@ -67,6 +79,7 @@ internal static partial class Program
         File.WriteAllText(Path.Combine(directory, "keyed-trigger.sql"), KeyedSql(triggered));
         File.WriteAllText(Path.Combine(directory, "keyed-default.sql"), KeyedSql(omitted));
         File.WriteAllText(Path.Combine(directory, "keyed-select.sql"), KeyedSql(query));
+        File.WriteAllText(Path.Combine(directory, "keyed-select-positional.sql"), KeyedSql(positional));
     }
 
     private static string KeyedSql(KeyedMerge command, SqlProfile? profile = null)

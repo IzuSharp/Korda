@@ -145,9 +145,6 @@ internal static class KeyedMergeSemantics
             if (primary is null || primary.IsPartial)
                 throw DmlValidator.Invalid("MergeKey", "Omitted keys require a declared primary key.");
             keys = primary.Columns;
-            if (command.Source is QuerySource && !command.Columns.Take(keys.Length)
-                .Select(column => column.Name.Segments[0]).SequenceEqual(keys, StringComparer.Ordinal))
-                throw DmlValidator.Invalid("MergeKey", "An implicit query-source primary key must lead the input columns in declared order.");
         }
         else
         {
@@ -158,10 +155,24 @@ internal static class KeyedMergeSemantics
                     throw DmlValidator.Invalid("MergeKey", "Expected unique typed keys present in the target inputs.");
             keys = command.Keys.Select(key => key.Name.Segments[0]).ToImmutableArray();
         }
-        if (command.Source is QuerySource && command.Columns.Length == keys.Length)
-            throw DmlValidator.Invalid("KeyedMerge", "A query-source matched update requires a non-key column.");
+        if (command.Source is QuerySource)
+        {
+            if (keys.Length > command.Columns.Length)
+                throw DmlValidator.Invalid("MergeKey", "The query source is shorter than the match key.");
+            for (var i = 0; command.Keys.IsEmpty && i < keys.Length; i++)
+                DmlValidator.RequireType(ImplicitQueryKey(command, keys[i]).Type, command.Columns[i].Type, "MergeKey");
+            if (command.Columns.All(column => keys.Contains(column.Name.Segments[0], StringComparer.Ordinal)))
+                throw DmlValidator.Invalid("KeyedMerge", "A query-source matched update requires a non-key column.");
+        }
         return keys;
     }
+
+    // MergeUpsert.getStandardMerge pairs omitted primary-key fields with leading source positions.
+    // A key outside the input list needs its descriptor from the declared physical table.
+    internal static ColumnNode ImplicitQueryKey(KeyedMergeNode command, string name) =>
+        command.Target.DeclaredColumns.FirstOrDefault(column => column.Name.Segments[0] == name) ??
+        command.Columns.FirstOrDefault(column => column.Name.Segments[0] == name) ??
+        throw DmlValidator.Invalid("MergeKey", "A primary-key column outside the input requires its declared SQL type.");
 
     internal static void Validate(KeyedMergeNode command, ImmutableHashSet<CteId> visible, string path)
     {

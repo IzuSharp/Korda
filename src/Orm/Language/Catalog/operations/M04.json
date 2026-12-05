@@ -43480,8 +43480,7 @@
           "ReturnType": "Korda.Orm.KeyedMerge"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed deprecated keyed MERGE SELECT requires at least one key and one non-key assignment. With a single target field the matched update is empty, which the four-profile contract rejects before SQL emission (KORM-QUERY-002/KeyedMerge). The public CLR method is bound; degrees 2–22 have positive PostgreSQL executions."
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.MergeValuesStep1.values.62da93717011e18ca7bc3c02",
