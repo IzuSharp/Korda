@@ -64,7 +64,7 @@ internal static class MySqlJsonConstructedResult
     {
         if (target == SqlTypes.DecimalInteger.Descriptor || target == SqlTypes.NullableDecimalInteger.Descriptor)
         {
-            if (!ExactInteger(source)) return null;
+            if (!ExactInteger(source) && DeclaredDecimal(source) is not { Scale: 0 }) return null;
             string codec = profile.Family == DatabaseFamily.MySql ? "mysql.decimal-integer.exact.v1" : "mariadb.decimal-integer.exact.v1";
             return new("DECIMAL(65,0)", "json-path.constructed-integer", "document.mysql-family.constructed-integer", codec, true);
         }
@@ -72,7 +72,8 @@ internal static class MySqlJsonConstructedResult
         {
             // DECIMAL(65,28) holds every System.Decimal and every fixed-width integer.
             // A BigInteger source may have more integral digits than this wire allows.
-            bool knownDecimal = source == SqlTypes.Decimal.Descriptor || source == SqlTypes.NullableDecimal.Descriptor;
+            bool knownDecimal = source == SqlTypes.Decimal.Descriptor || source == SqlTypes.NullableDecimal.Descriptor ||
+                DeclaredDecimal(source).HasValue;
             if (!knownDecimal && (source.Id.Value == "decimal-integer" || !ExactInteger(source))) return null;
             return new("DECIMAL(65,28)", "json-path.constructed-decimal", "document.mysql-family.constructed-decimal", Numeric: true);
         }
@@ -86,6 +87,12 @@ internal static class MySqlJsonConstructedResult
         var optional = MySqlJsonTemporal.Optional(target) ?? target;
         return query && MySqlJsonTemporal.Store(optional) is string store && ExactlyRepresentable(source, optional)
             ? new(store, "json-query.constructed-temporal", "document.mysql-family.constructed-temporal") : null;
+    }
+
+    private static JsonNumberTarget? DeclaredDecimal(SqlTypeDescriptor source)
+    {
+        var optional = source.Nullability == SqlNullability.NonNull ? JsonNumberTarget.OptionalNumber(source) : source;
+        return JsonNumberTarget.FacetedDecimal(optional);
     }
 
     internal static int? UtcPrecision(SqlTypeDescriptor type)

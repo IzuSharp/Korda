@@ -85,5 +85,20 @@ internal static class JsonIntegerTests
             .Returning(SqlTypes.DecimalInteger)).SingleAsync(session);
         if (nullQuery != limit || nullValue is not null || absentValue != -limit || unsigned != ulong.MaxValue)
             throw new Exception($"Constructed integer QUERY null={nullQuery}, VALUE null={nullValue}, absent={absentValue}, UInt64={unsigned}.");
+
+        const decimal whole = -9999999999999999999999999999m;
+        var integral = Sql.JsonArray(Sql.Value(whole, SqlTypes.Decimal.Precision(28)));
+        var optionalIntegral = Sql.JsonArray(Sql.Value((decimal?)whole, SqlTypes.NullableDecimal.Precision(28, 0)));
+        var numeric = Sql.JsonArray(Sql.Value((decimal?)-0.0000000000000000000000000001m, SqlTypes.NullableDecimal.Precision(28, 28)));
+        if (await Sql.Select(Sql.JsonValue(integral, path).Returning(SqlTypes.DecimalInteger)).SingleAsync(session) != new BigInteger(whole) ||
+            await Sql.Select(Sql.JsonQuery(optionalIntegral, path).Returning(SqlTypes.NullableDecimalInteger)).SingleAsync(session) != new BigInteger(whole) ||
+            await Sql.Select(Sql.JsonQuery(numeric, path).Returning(SqlTypes.Decimal)).SingleAsync(session) != -0.0000000000000000000000000001m)
+            throw new Exception("The declared fixed-point source lost significant digits in a JSON result.");
+        try
+        {
+            _ = await Sql.Select(Sql.JsonQuery(numeric, path).Returning(SqlTypes.DecimalInteger)).SingleAsync(session);
+            throw new Exception("A fractional JSON value was accepted as an exact integer.");
+        }
+        catch (KordaOrmException e) when (e.Code is "KORM-DIALECT-001" or "KORM-MAP-003") { }
     }
 }
