@@ -136,7 +136,8 @@ def verify_typed_inputs(directory, run):
                 assert observed == [code for _, code, _ in inputs], (receiver, kind, observed)
                 rendered = (directory / f"sqlite-path-input-{receiver}-{kind}.sql").read_text()
                 db.execute("CREATE TEMP VIEW selected AS " + rendered)
-                for (doc, _), code in zip(inputs, observed, strict=True):
+                for doc, source_code, text_code in inputs:
+                    code = text_code if kind in ("text", "varchar", "binary", "json") else source_code
                     db.execute("DELETE FROM path_rows")
                     db.execute("INSERT INTO path_rows VALUES(?,'$.missing')", (doc,))
                     assert db.execute("SELECT v FROM selected WHERE 0").fetchall() == []
