@@ -68,6 +68,49 @@ def write(directory):
     (directory / "Checks.cs").write_text(HEADER + template.replace("        // SQL/JSON result cases", "\n".join(cases)))
 
 
+def verify_admitted_results(family, active, observations, modes):
+    # The sample values are the same for the four provider fixtures. QUERY
+    # passes serialized JSON to the result type, while VALUE unwraps scalars.
+    values = {name: "value/" + str(value) for name, _, value in TYPES}
+    values.update({
+        "Binary": "bytes/616263", "Date": "date/2020-02-03", "Time": "time/12:13:14.1234560",
+        "OffsetTime": "offset-time/43994123456000/0", "Timestamp": "date-time/2020-02-03T12:13:14.1234560",
+        "TimestampTz": "instant/2020-02-03T12:13:14.1234560+00:00", "Varchar3": "value/abc",
+        "Decimal7_2": "value/1.25", "Time3": "time/12:13:14.1230000", "Timestamp3": "date-time/2020-02-03T12:13:14.1230000",
+    })
+    quoted = {"Text": 'value/"abc"', "Binary": "bytes/2261626322", "Varchar3": None, "Uuid": None}
+    json_null = {"Text": "value/null", "Json": "value/null", "Binary": "bytes/6E756C6C"}
+    time_types = {"Date", "Time", "Time3", "Timestamp", "Timestamp3"}
+    for receiver in ("Value", "Query"):
+        # Assert the already verified templates. A previously restricted shape can
+        # become available only with the same independent value and null checks.
+        if family == "PostgreSql":
+            restricted = {"UInt64"}
+        elif family == "Sqlite":
+            restricted = time_types | {"UInt64", "DecimalInteger", "OffsetTime", "TimestampTz"}
+            if receiver == "Value":
+                restricted |= {"Float32", "Float64"}
+        else:
+            restricted = {"Decimal", "DecimalInteger", "OffsetTime", "TimestampTz"}
+            if receiver == "Query":
+                restricted |= time_types
+        for target, value in values.items():
+            for nullable in ("Optional", "Required"):
+                sql_null = "null" if nullable == "Optional" else "KORM-MAP-003/Read"
+                selected = quoted.get(target, value) if receiver == "Query" else value
+                wanted = (selected or sql_null, sql_null, json_null.get(target, sql_null) if receiver == "Query" else sql_null)
+                for spelling in ("Literal", "Captured"):
+                    name = receiver + target + nullable + spelling
+                    if name not in active:
+                        if target not in restricted:
+                            raise ValueError(f"{family} {name} is missing its established result template.")
+                        continue
+                    for mode in modes:
+                        actual = tuple(observations[mode, name, case] for case in ("typed", "empty", "json-null"))
+                        if actual != wanted:
+                            raise ValueError(f"{family} {mode} {name} expected {wanted}, got {actual}.")
+
+
 def check(directory, profiles):
     manifest = json.loads((directory / "manifest.json").read_bytes())
     sources = directory / "consumer"
@@ -115,8 +158,11 @@ def check(directory, profiles):
             if line.startswith("typed-result\t"):
                 _, mode, name, case, ordinary, auto = line.split("\t")
                 key = mode, name, case
-                if observations.setdefault(key, ordinary) != ordinary or auto != ordinary:
-                    raise ValueError(f"{family} {key} ordinary and compiled outcomes differ or repeat inconsistently.")
+                if key in observations:
+                    raise ValueError(f"{family} {key} has more than one observed result.")
+                if auto != ordinary:
+                    raise ValueError(f"{family} {key} ordinary and compiled outcomes differ.")
+                observations[key] = ordinary
         modes = ("native", "replay") if family == "Sqlite" else ("native",)
         keys = {(mode, name, case) for mode in modes for name in expected for case in ("typed", "empty", "json-null")}
         if (observations.keys() != keys or not any(line.startswith(family + " ") and
@@ -125,6 +171,7 @@ def check(directory, profiles):
         if family == "Sqlite" and any(observations["replay", name, case] != observations["native", name, case]
                                     for _, name, case in keys):
             raise ValueError("Changing the SQLite profile changed a typed result.")
+        verify_admitted_results(family, set(active), observations, modes)
         if family != "PostgreSql":
             for receiver in ("Value", "Query"):
                 for nullable in ("Required", "Optional"):
@@ -140,45 +187,14 @@ def check(directory, profiles):
                             raise ValueError(f"{family} {name} reached the database without its offset-time codec.")
         # ORM-TYPES restricts native UInt64 transport to declared profiles.
         unsigned_rejection = {"PostgreSql": "json.returning.type", "Sqlite": "document.sqlite.json-path.returning"}.get(family)
-        for name in (method for method in expected if "UInt64" in method):
-            candidates = [c for c in compiled[name]["candidates"] if c["provenance"] == digest]
-            if unsigned_rejection:
+        if unsigned_rejection:
+            for name in (method for method in expected if "UInt64" in method):
+                candidates = [c for c in compiled[name]["candidates"] if c["provenance"] == digest]
                 if not candidates or any(c["rejectionReason"] != unsigned_rejection for c in candidates) or name in active:
                     raise ValueError(f"{family} {name} must reject its unavailable UInt64 carrier.")
-                outcomes = ("KORM-DIALECT-001/" + unsigned_rejection,) * 3
-            else:
-                if name not in active:
-                    raise ValueError(f"{family} {name} is missing a UInt64 template.")
-                null = "KORM-MAP-003/Read" if "Required" in name else "null"
-                outcomes = ("value/7", null, null)
-            for mode in modes:
-                actual = tuple(observations[mode, name, case] for case in ("typed", "empty", "json-null"))
-                if actual != outcomes:
-                    raise ValueError(f"{family} {mode} {name} expected {outcomes}, got {actual}.")
-        if family in ("MySql", "MariaDb"):
-            for receiver in ("Value", "Query"):
-                for nullable in ("Required", "Optional"):
-                    for spelling in ("Literal", "Captured"):
-                        name = receiver + "Varchar3" + nullable + spelling
-                        # VALUE removes the string delimiters, QUERY counts both
-                        # when assigning the serialized value to VARCHAR(3).
-                        wanted = "value/abc" if receiver == "Value" else "KORM-MAP-003/Read" if nullable == "Required" else "null"
-                        if name not in active or observations["native", name, "typed"] != wanted:
-                            raise ValueError(f"{family} {name} needs a template and the correct width outcome.")
-        if family == "PostgreSql":
-            # A matching ordinary diagnostic can mask a missing converter in both routes.
-            # Check the installed provider read the selected wire values for every spelling.
-            exact = {"Int8": "value/-7", "UInt8": "value/7", "UInt16": "value/7", "UInt32": "value/7",
-                     "DecimalInteger": "value/7", "OffsetTime": "offset-time/43994123456000/0",
-                     "TimestampTz": "instant/2020-02-03T12:13:14.1234560+00:00"}
-            for base, value in exact.items():
-                for receiver in ("Value", "Query"):
-                    for nullable in ("Required", "Optional"):
-                        for spelling in ("Literal", "Captured"):
-                            method = receiver + base + nullable + spelling
-                            actual = observations["native", method, "typed"]
-                            if method not in active or actual != value:
-                                raise ValueError(f"{method} needs a PostgreSQL template and {value}, got {actual}.")
+                wanted = "KORM-DIALECT-001/" + unsigned_rejection
+                if any(observations[mode, name, case] != wanted for mode in modes for case in ("typed", "empty", "json-null")):
+                    raise ValueError(f"{family} {name} expected {wanted} for every input.")
         kinds = Counter(observations["native", name, "typed"].split("/", 1)[0] for name in expected)
         result[family] = {"sites": len(expected), "withTemplate": len(active), "outsideTemplate": sorted(expected - set(active)),
                           "ordinaryCompiledComparisons": len(observations), "typedInputOutcomes": dict(sorted(kinds.items()))}
