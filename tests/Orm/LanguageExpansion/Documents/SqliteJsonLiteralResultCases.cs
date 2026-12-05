@@ -62,7 +62,21 @@ internal static class SqliteJsonLiteralResultCases
                 Save("absolute-fixed-" + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-" + policy,
                     candidate.DefaultOnError(errorDate), "fixed");
         }
-        var times = Sql.Literal(Sql.Json("""["12:34","12:34:56.123","00:00:00-14:00","23:59:59.999500+14:00","12:34:56.000001-07:00","12:34:56Z",null,"0405","040506.000001","04:05 PM","4:05 am","12:00 AM","12:00 PM","1:23:45.1234 PM","235959.999500"]"""));
+        var calendarDates = Sql.Literal(Sql.Json("""["2024-02-29T23:30:45.125-08:00","0001-01-01T00:00:00+14:00","2024-02-29T040506.123+05:45","9999-12-31 11:59 PM","2024-03-01",null]"""));
+        var wrappedCalendarDate = Sql.Literal(Sql.Json("""[["2024-02-29T23:30:45.125-08:00"]]"""));
+        foreach (var (kind, path) in new[] { ("bound", bound), ("row", col), ("fixed", Sql.Literal("$[0]")) })
+        {
+            Save("calendar-value-" + kind, Sql.JsonValue(calendarDates, path).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(emptyDate).DefaultOnError(errorDate), kind);
+            Save("calendar-query-" + kind, Sql.JsonQuery(wrappedCalendarDate, path).Returning(SqlTypes.NullableDate)
+                .WithUnconditionalWrapper().DefaultOnEmpty(emptyDate).DefaultOnError(errorDate), kind);
+        }
+        foreach (var invalid in new[] { "2024-02-29T12:34:56", "2024-02-29 040506", "2024-02-30 12:34:56", "0405-00:00" })
+            Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("\"" + invalid + "\"")), bound).Returning(SqlTypes.NullableTime), "temporal-domain");
+        var ambiguous = Sql.Literal(Sql.Json("\"2024-02-29T0405-07:45\""));
+        Refuse(Sql.JsonQuery(ambiguous, bound).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Refuse(Sql.JsonValue(ambiguous, bound).Returning(SqlTypes.NullableTimestampTz), "temporal-domain");
+        var times = Sql.Literal(Sql.Json("""["12:34","12:34:56.123","00:00:00-14:00","23:59:59.999500+14:00","12:34:56.000001-07:00","12:34:56Z",null,"0405","040506.000001","04:05 PM","4:05 am","12:00 AM","12:00 PM","1:23:45.1234 PM","235959.999500","2024-02-29 23:30:45.125-08:00","0001-01-01 00:00:00+14:00","2024-02-29 4:05 PM","2024-02-29 23:59:59.999500"]"""));
         var stamps = Sql.Literal(Sql.Json("""["1999-12-31 23:59:59.999500","2000-01-01T00:00:00.000500+14:00","0001-01-01T00:00:00+14:00","2024-02-29","2024-02-29T12:34","2024-02-29T23:59:59.999500Z",null,"2024-01-02T040506.123","2024-01-02 04:05 PM","2024-01-02T12:00 AM","2024-01-02 1:23:45.1234 PM"]"""));
         var oneTime = Sql.Literal(Sql.Json("""[["23:59:59.999500+14:00"]]"""));
         var oneStamp = Sql.Literal(Sql.Json("""[["1999-12-31T23:59:59.999500-07:00"]]"""));
@@ -79,7 +93,7 @@ internal static class SqliteJsonLiteralResultCases
         Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""["now","12:30"]""")), bound).Returning(SqlTypes.NullableTime), "temporal-domain");
         Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""["13:15 PM"]""")), bound).Returning(SqlTypes.NullableTime), "temporal-domain");
         Refuse(Sql.JsonQuery(Sql.Literal(Sql.Json("""["01/02/03 11:12"]""")), bound).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
-        var instants = Sql.Literal(Sql.Json("""["2000-01-01T00:59:59.999500+01:00","2024-03-01T01:00:00.000499+01:00","0001-01-01T14:00:00+14:00","9999-12-31T09:59:59.999999-14:00","2024-02-28T23:30:45.123-02:15","2024-02-29T12:34:56Z",null]"""));
+        var instants = Sql.Literal(Sql.Json("""["2000-01-01T00:59:59.999500+01:00","2024-03-01T01:00:00.000499+01:00","0001-01-01T14:00:00+14:00","9999-12-31T09:59:59.999999-14:00","2024-02-28T23:30:45.123-02:15","2024-02-29T12:34:56Z",null,"2024-02-29T040506.123+05:45","2024-02-29 040506.123+05:45","2024-02-29T12:34+05:45","2024-02-29 23:30:45-08:00","2000-01-01 005959.999500+01:00"]"""));
         var wrappedInstant = Sql.Literal(Sql.Json("""[["2000-01-01T00:59:59.999500+01:00"]]"""));
         var mixedInstant = Sql.Literal(Sql.Json("""{"else":"now","v":["2024-01-01T00:00:00+03:30"]}"""));
         foreach (var (kind, path) in new[] { ("bound", bound), ("row", col), ("fixed", Sql.Literal("$[0]")) })

@@ -25,33 +25,62 @@ internal static class SqliteJsonTemporalLiteral
     {
         if (item.ValueKind != JsonValueKind.String) return null;
         string text = item.GetString()!;
-        if (kind == "timestamptz") return Utc(text);
         var input = text.AsSpan();
-        int originalLength = input.Length;
-        if (input.EndsWith("Z", StringComparison.Ordinal)) input = input[..^1];
-        else if (input.Length >= 6 && input[^3] == ':' && input[^6] is '+' or '-')
+        if (!StripOffset(ref input, out TimeSpan? offset)) return null;
+
+        bool hasDate = input.Length >= 10 && input[4] == '-' && input[7] == '-';
+        DateOnly date = default;
+        if (hasDate)
         {
-            var suffix = input[^5..];
-            if (!Digits(suffix[..2], out int hours) || !Digits(suffix[3..], out int minutes) ||
-                minutes > 59 || hours > 14 || hours == 14 && minutes != 0) return null;
-            input = input[..^6];
-        }
-        bool hasZone = originalLength != input.Length;
-        string prefix = "";
-        if (kind == "timestamp")
-        {
-            if (input.Length < 10 || !DateOnly.TryParseExact(input[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture,
-                    DateTimeStyles.None, out _)) return null;
-            prefix = input[..10].ToString() + "T";
-            if (input.Length == 10) return input.Length == text.Length ? prefix + "00:00:00.000000" : null;
+            if (!DateOnly.TryParseExact(input[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out date)) return null;
+            if (input.Length == 10)
+            {
+                if (offset.HasValue) return null;
+                return kind switch { "date" => text, "timestamp" => text + "T00:00:00.000000", _ => null };
+            }
             if (input[10] is not ('T' or ' ')) return null;
+            // PostgreSQL's time_in accepts a full date only before a space and a colon clock.
+            if (kind == "time" && (input[10] != ' ' || !input[11..].Contains(':'))) return null;
             input = input[11..];
         }
-        var clock = LocalClock(input, hasZone);
-        return clock is null ? null : prefix + clock;
+        else if (kind != "time") return null;
+
+        // PostgreSQL tokenizes compact HHMM followed by a minus sign as a date field.
+        // Even -00:00 follows that lexical rule, despite being arithmetically zero.
+        if (offset.HasValue && input.Length == 4 && text.Length >= 6 && text[^6] == '-' &&
+            !input.Contains(':')) return null;
+        if (LocalClock(input, offset.HasValue) is not { } clock) return null;
+        var culture = CultureInfo.InvariantCulture;
+        if (kind == "date") return date.ToString("yyyy-MM-dd", culture);
+        if (kind == "time") return clock.ToString("HH:mm:ss.ffffff", culture);
+        var stamp = date.ToDateTime(clock);
+        if (kind == "timestamp") return stamp.ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff", culture);
+        if (offset is null) return null;
+        long utcTicks = stamp.Ticks - offset.Value.Ticks;
+        return utcTicks < DateTime.MinValue.Ticks || utcTicks > DateTime.MaxValue.Ticks ? null
+            : new DateTime(utcTicks, DateTimeKind.Utc).ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", culture);
     }
 
-    private static string? LocalClock(ReadOnlySpan<char> text, bool hasZone)
+    private static bool StripOffset(ref ReadOnlySpan<char> input, out TimeSpan? offset)
+    {
+        offset = null;
+        if (input.EndsWith("Z", StringComparison.Ordinal))
+        {
+            input = input[..^1];
+            offset = TimeSpan.Zero;
+        }
+        else if (input.Length >= 6 && input[^3] == ':' && input[^6] is '+' or '-')
+        {
+            if (!Digits(input.Slice(input.Length - 5, 2), out int hours) || !Digits(input[^2..], out int minutes) ||
+                minutes > 59 || hours > 14 || hours == 14 && minutes != 0) return false;
+            offset = TimeSpan.FromMinutes((hours * 60 + minutes) * (input[^6] == '+' ? 1 : -1));
+            input = input[..^6];
+        }
+        return true;
+    }
+
+    private static TimeOnly? LocalClock(ReadOnlySpan<char> text, bool hasZone)
     {
         bool am = text.EndsWith(" AM", StringComparison.OrdinalIgnoreCase);
         bool pm = text.EndsWith(" PM", StringComparison.OrdinalIgnoreCase);
@@ -83,26 +112,15 @@ internal static class SqliteJsonTemporalLiteral
         }
         if (hour > 23 || minute > 59 || second > 59 || (am || pm) && hour is < 1 or > 12) return null;
         if (am || pm) hour = hour % 12 + (pm ? 12 : 0);
-        string clock = new TimeOnly(hour, minute, second).ToString("HH:mm:ss", CultureInfo.InvariantCulture);
-        return clock + "." + fraction.ToString().PadRight(6, '0');
+        int microseconds = 0;
+        foreach (char digit in fraction) microseconds = microseconds * 10 + digit - '0';
+        for (int i = fraction.Length; i < 6; i++) microseconds *= 10;
+        return new TimeOnly(hour, minute, second, microseconds / 1000, microseconds % 1000);
     }
 
     private static bool Digits(ReadOnlySpan<char> text, out int value) =>
         int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out value) &&
         !text.ContainsAnyExceptInRange('0', '9');
-
-    private static string? Utc(string text)
-    {
-        bool zulu = text.EndsWith('Z');
-        int end = text.Length - (zulu ? 1 : 6);
-        if (end < 19 || !zulu && text[end] is not ('-' or '+')) return null;
-        if (end > 19 && (end is < 21 or > 26 || text[19] != '.' || text.AsSpan(20, end - 20).ContainsAnyExceptInRange('0', '9')))
-            return null;
-        string format = end == 19 ? "yyyy-MM-dd'T'HH:mm:ss" : "yyyy-MM-dd'T'HH:mm:ss.FFFFFF";
-        return DateTimeOffset.TryParseExact(text, format + (zulu ? "'Z'" : "zzz"), CultureInfo.InvariantCulture,
-            DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var instant)
-            ? instant.ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", CultureInfo.InvariantCulture) : null;
-    }
 
     private static void Write(JsonElement item, string kind, Utf8JsonWriter writer)
     {
