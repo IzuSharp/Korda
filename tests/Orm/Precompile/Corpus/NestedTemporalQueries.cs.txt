@@ -4,6 +4,10 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static DateTimeOffset? ComponentInstant(OrmSession session) => Sql.Select(
+        Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":[["2000-02-29","23:45:54.123500-04:30"]]}""")), Sql.Literal("strict $.v[0]"))
+            .Returning(SqlTypes.NullableTimestampTz.Precision(3)).WithUnconditionalWrapper().NullOnError()).Single(session);
+
     internal static DateOnly? EscapedDateValue(OrmSession session, Func<string> path) => Sql.Select(
         Sql.JsonValue(Sql.Literal(Sql.Json("""["\tepoch"]""")), Sql.Value(path()))
             .Returning(SqlTypes.NullableDate).NullOnEmpty().DefaultOnError(Sql.Literal((DateOnly?)new DateOnly(1992,1,1), SqlTypes.NullableDate))).Single(session);

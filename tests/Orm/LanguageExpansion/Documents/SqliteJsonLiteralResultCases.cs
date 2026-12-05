@@ -198,6 +198,19 @@ internal static class SqliteJsonLiteralResultCases
             .WithUnconditionalWrapper().DefaultOnEmpty(emptyDate).DefaultOnError(errorDate), "bound");
         var components = Sql.Literal(Sql.Json("""["2024-02-29","04:05:06"]"""));
         Refuse(Sql.JsonQuery(components, bound).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        var pair = Sql.Literal(Sql.Json("""{"v":[["2000-02-29","23:45:54.123500-04:30"]],"other":"now"}"""));
+        var pairPath = Sql.Literal("strict $.v[0]");
+        foreach (var (name, q) in new[] { ("plain", Sql.JsonQuery(pair, pairPath)),
+            ("conditional", Sql.JsonQuery(pair, pairPath).WithConditionalWrapper()),
+            ("wrapped", Sql.JsonQuery(pair, pairPath).WithUnconditionalWrapper()) })
+        {
+            Save("paired-date-" + name, q.Returning(SqlTypes.NullableDate).NullOnError(), "fixed");
+            Save("paired-time-" + name, q.Returning(SqlTypes.NullableTime.Precision(3)).NullOnError(), "fixed");
+            Save("paired-stamp-" + name, q.Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError(), "fixed");
+            Save("paired-instant-" + name, q.Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnError(), "fixed");
+        }
+        Save("paired-component-value", Sql.JsonValue(pair, pairPath).Returning(SqlTypes.NullableDate)
+            .DefaultOnError(errorDate), "fixed");
         foreach (bool query in new[] { false, true })
         {
             string receiver = query ? "query" : "value";

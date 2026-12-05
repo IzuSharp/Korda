@@ -269,6 +269,25 @@ def verify_short_date_order(directory, run):
         db.create_function("fallback", 0, lambda: visits.append(1) or "1997-01-01")
         db.create_function("empty", 0, lambda: visits.append(2) or "1991-01-01")
         db.execute("CREATE VIEW paths AS SELECT 1 id, fallback() error_date, empty() empty_date")
+        doc = json.dumps({"v": [["2000-02-29", "23:45:54.123500-04:30"]], "other": "now"})
+        for name, mode in (("plain", ""), ("conditional", " WITH CONDITIONAL WRAPPER"), ("wrapped", " WITH UNCONDITIONAL WRAPPER")):
+            for stem, typ, fmt in (("date", "date", "YYYY-MM-DD"), ("time", "time(3)", "HH24:MI:SS.US"),
+                    ("stamp", "timestamp(3)", 'YYYY-MM-DD"T"HH24:MI:SS.US'), ("instant", "timestamptz(3)", 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')):
+                expr = f"JSON_QUERY('{doc}'::json,'strict $.v[0]' RETURNING {typ}{mode} NULL ON ERROR)"
+                if stem == "time":
+                    expr = "date '2000-01-01'+" + expr
+                if stem == "instant":
+                    expr += " AT TIME ZONE 'UTC'"
+                case = (directory / f"sqlite-literal-paired-{stem}-{name}.sql").read_text()
+                visits.clear()
+                actual = db.execute("SELECT * FROM (" + case + ")").fetchone()[0]
+                for zone in ("UTC", "America/New_York"):
+                    expected = run(f"SET TIME ZONE '{zone}'; SELECT to_char({expr},'{fmt}')")
+                    assert actual == expected and not visits, (name, stem, actual, expected, visits)
+        value = (directory / "sqlite-literal-paired-component-value.sql").read_text()
+        visits.clear()
+        assert db.execute(value).fetchone() == ("1997-01-01",) and visits == [1]
+        assert run(f"SELECT JSON_VALUE('{doc}'::json,'strict $.v[0]' RETURNING date DEFAULT DATE '1997-01-01' ON ERROR)") == "1997-01-01"
         plural = (directory / "sqlite-literal-short-order-list-default.sql").read_text()
         for path, outcome, trace in (("$", "1997-01-01", [1]), ("$[1]", "2002-02-02", []), ("$.missing", "1991-01-01", [2])):
             visits.clear()

@@ -14,14 +14,15 @@ internal static class SqliteJsonTemporalLiteral
     {
         if (!SqliteJsonLiteralInput.Proves(source, steps, dynamicPath,
                 value => Canonical(value, target.Kind, target.Precision) is not null, singletonArraysOnly: query,
-                acceptDocument: query ? CompleteDateList : null)) return null;
+                acceptDocument: query ? AcceptsCalendarArray : null)) return null;
         return Rewrite(source);
 
         // A member or index can select one complete calendar from this flat
         // list. Selecting the list supplies multiple complete dates to the
         // temporal input function, which takes ON ERROR for every date order.
-        bool CompleteDateList(JsonElement root)
+        bool AcceptsCalendarArray(JsonElement root)
         {
+            if (!dynamicPath && TryDateClockPair(root, steps, target, out _, out _)) return true;
             if (root.ValueKind != JsonValueKind.Array || root.GetArrayLength() < 2) return false;
             foreach (var element in root.EnumerateArray())
             {
@@ -56,13 +57,38 @@ internal static class SqliteJsonTemporalLiteral
                     using (var document = JsonDocument.Parse(original.Value))
                     {
                         var output = new ArrayBufferWriter<byte>();
-                        using (var writer = new Utf8JsonWriter(output)) Write(document.RootElement, target, writer);
+                        JsonElement selected = default;
+                        string? combined = null;
+                        if (query && !dynamicPath) TryDateClockPair(document.RootElement, steps, target, out selected, out combined);
+                        using (var writer = new Utf8JsonWriter(output))
+                            Write(document.RootElement, target, writer, selected, combined);
                         return literal with { Value = new TypedLiteral.TextValue(Encoding.UTF8.GetString(output.WrittenSpan)) };
                     }
                 default:
                     return node; // A proved SQL NULL literal has no JSON to normalize.
             }
         }
+    }
+
+    private static bool TryDateClockPair(JsonElement root, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps,
+        SqliteJsonTemporalReturning target, out JsonElement item, out string? combined)
+    {
+        combined = null;
+        if (!SqliteJsonLiteralInput.TrySelectPortable(root, steps, out item)) return false;
+        while (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
+        if (item.ValueKind != JsonValueKind.Array || item.GetArrayLength() != 2 ||
+            item[0].ValueKind != JsonValueKind.String || item[1].ValueKind != JsonValueKind.String) return false;
+        string day = item[0].GetString()!, clock = item[1].GetString()!;
+        if (!DateOnly.TryParseExact(day, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _) ||
+            clock.Length < 8 || clock[2] != ':' || clock[5] != ':') return false;
+        var local = clock.AsSpan();
+        if (!StripOffset(ref local, out var offset) || local.Length > 8 && local[8] != '.' ||
+            !LocalClock(local, offset.HasValue).HasValue) return false;
+        // The punctuation surrounding these two complete fields is skipped by the
+        // temporal input function. Reversed fields and arbitrary fragments have
+        // different behavior and need a separate proof.
+        combined = Canonical(day + " " + clock, target.Kind, target.Precision);
+        return combined is not null;
     }
 
     internal static string? ConversionRestriction(SqlNode source, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps,
@@ -72,6 +98,8 @@ internal static class SqliteJsonTemporalLiteral
             json.Type != Sql.JsonType.Descriptor && json.Type != Sql.NullableJsonType.Descriptor) return null;
         using var document = JsonDocument.Parse(literal.Value);
         if (!SqliteJsonLiteralInput.TrySelectPortable(document.RootElement, steps, out var item)) return null;
+        if (!query && item.ValueKind is JsonValueKind.Array or JsonValueKind.Object)
+            return "invalid-temporal-literal";
         // QUERY coerces the serialized singleton through the temporal type. VALUE rejects a container.
         while (query && item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
         if (item.ValueKind != JsonValueKind.String) return null;
@@ -149,11 +177,13 @@ internal static class SqliteJsonTemporalLiteral
     }
 
     internal static string? Canonical(JsonElement item, string kind, int precision = 6)
+        => item.ValueKind == JsonValueKind.String ? Canonical(item.GetString()!, kind, precision) : null;
+
+    private static string? Canonical(string text, string kind, int precision)
     {
-        if (item.ValueKind != JsonValueKind.String) return null;
         // Ordinary ASCII space survives JSON serialization and PostgreSQL's
         // temporal scanner skips it. Escaped control whitespace remains significant for QUERY.
-        string text = item.GetString()!.Trim(' ');
+        text = text.Trim(' ');
         var input = text.AsSpan();
         // An absolute calendar result requires agreement across MDY, DMY and
         // YMD. A local TIME discards the date, so it only needs every possible
@@ -292,13 +322,21 @@ internal static class SqliteJsonTemporalLiteral
         int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out value) &&
         !text.ContainsAnyExceptInRange('0', '9');
 
-    private static void Write(JsonElement item, SqliteJsonTemporalReturning target, Utf8JsonWriter writer)
+    private static void Write(JsonElement item, SqliteJsonTemporalReturning target, Utf8JsonWriter writer,
+        JsonElement selected, string? combined)
     {
+        if (combined is not null && item.Equals(selected))
+        {
+            writer.WriteStartArray();
+            writer.WriteStringValue(combined);
+            writer.WriteEndArray();
+            return;
+        }
         switch (item.ValueKind)
         {
             case JsonValueKind.Array:
                 writer.WriteStartArray();
-                foreach (var element in item.EnumerateArray()) Write(element, target, writer);
+                foreach (var element in item.EnumerateArray()) Write(element, target, writer, selected, combined);
                 writer.WriteEndArray();
                 break;
             case JsonValueKind.Object:
@@ -306,7 +344,7 @@ internal static class SqliteJsonTemporalLiteral
                 foreach (var property in item.EnumerateObject())
                 {
                     writer.WritePropertyName(property.Name);
-                    Write(property.Value, target, writer);
+                    Write(property.Value, target, writer, selected, combined);
                 }
                 writer.WriteEndObject();
                 break;
