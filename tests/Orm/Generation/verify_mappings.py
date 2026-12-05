@@ -33,6 +33,10 @@ def main():
         subprocess.run(["dotnet", "publish", str(project), "-c", "Release", "-r", "linux-x64",
                         "-p:PublishAot=true", "-o", output], check=True)
         subprocess.run([Path(output) / "Mappings"], check=True)
+    with tempfile.TemporaryDirectory(prefix="orm-manual-mapping-") as output:
+        subprocess.run(["dotnet", "publish", str(project), "-c", "Release", "-r", "linux-x64",
+                        "-p:MappingCase=NO_GENERATOR", "-p:PublishAot=true", "-o", output], check=True)
+        subprocess.run([Path(output) / "Mappings"], check=True)
     external = project.parent.parent / "External" / "Consumer" / "Consumer.csproj"
     invalid = subprocess.run(["dotnet", "build", str(external), "-c", "Release",
                               "-p:RegistrarCase=MISMATCHED_ROW_REGISTRAR"],
