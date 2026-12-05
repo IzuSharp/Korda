@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "d02a5c14de5a766de8373d3de52f2baefb39a7bc41b06f239101228406f0f1d5";
+    internal const string Hash = "c405293b382a772fd2123a49a32af53e30fec4a0d0acc335cce271af04ea661f";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17334,10 +17334,14 @@ internal static class ExpansionCatalog
             ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.constructed-decimal", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.constructed-decimal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.constructed-integer", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.constructed-integer", ExpansionPhase.Dialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.constructed-scalar.boolean", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.constructed-utc", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.constructed-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
@@ -25155,10 +25159,14 @@ internal static class ExpansionCatalog
             ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.constructed-decimal", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.constructed-decimal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.constructed-integer", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.constructed-integer", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.constructed-scalar.boolean", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.constructed-utc", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.constructed-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.required-result", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,

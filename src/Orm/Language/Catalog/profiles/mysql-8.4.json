@@ -21466,6 +21466,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.constructed-decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.constructed-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.constructed-integer",
       "State": "Emulated",
       "ValidatorIds": [
@@ -21490,6 +21503,21 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-path.constructed-utc",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.constructed-utc",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
       "Transport": "Any"
     },
     {

@@ -7,6 +7,7 @@ from typed_result_matrix import CORPUS
 TEMPORALS = (
     ("Time", "TimeOnly", "12:13:14", "new TimeOnly(12, 13, 14)"),
     ("Timestamp", "DateTime", "1999-12-31 12:13:14", "new DateTime(1999, 12, 31, 12, 13, 14)"),
+    ("TimestampTz", "DateTimeOffset", "1999-12-31 12:13:14+00", "new DateTimeOffset(1999, 12, 31, 12, 13, 14, TimeSpan.Zero)"),
 )
 
 
@@ -25,16 +26,22 @@ def write(directory):
                 tag = sql + str(digits) + ("Required" if required else "Optional")
                 result = clr if required else clr + "?"
                 cast_null = f"({result})null"
-                for spelling, output in (("Same", facet), ("Wide", target)):
+                forms = [("Same", facet, "Query", ""), ("Wide", target, "Query", "")]
+                if sql == "TimestampTz":
+                    forms.extend([("Scalar", target, "Value", ""), ("Wrapped", target, "Query", ".WithUnconditionalWrapper()")])
+                for spelling, output, receiver, wrapper in forms:
                     name = spelling + tag
                     methods.append(f"    internal static {result} {name}(OrmSession s, {clr}? v) => "
-                                   f'Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(v, SqlTypes.Nullable{sql}.Precision({digits}))), '
-                                   f'Sql.Literal("$[0]")).Returning({output}).NullOnError()).Single(s);')
+                                   f'Sql.Select(Sql.Json{receiver}(Sql.JsonArray(Sql.Value(v, SqlTypes.Nullable{sql}.Precision({digits}))), '
+                                   f'Sql.Literal("$[0]")){wrapper}.Returning({output}).NullOnError()).Single(s);')
                     compare(common, name, sample, sample)
                     if required:
                         required_null(common, name, "null")
                     else:
                         compare(common, name, "null", cast_null)
+                if sql == "TimestampTz":
+                    # The reviewed UTC conversion applies to the typed construction above.
+                    continue
                 for spelling, selector, arguments in (
                     ("Fixed", 'Sql.Literal("$.v")', ""),
                     ("Captured", "Sql.Value(path, SqlTypes.Text)", "string path, "),

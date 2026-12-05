@@ -228,6 +228,8 @@ internal static class StructuralArrayModel
             ("int64", SqlNullability.Nullable) => Read(SqlTypes.NullableInt64),
             ("uint64", SqlNullability.NonNull) => Read(SqlTypes.UInt64),
             ("uint64", SqlNullability.Nullable) => Read(SqlTypes.NullableUInt64),
+            ("decimal-integer", SqlNullability.NonNull) => Read(SqlTypes.DecimalInteger),
+            ("decimal-integer", SqlNullability.Nullable) => Read(SqlTypes.NullableDecimalInteger),
             ("float32", SqlNullability.NonNull) => Read(SqlTypes.Float32),
             ("float32", SqlNullability.Nullable) => Read(SqlTypes.NullableFloat32),
             ("float64", SqlNullability.NonNull) => Read(SqlTypes.Float64),
