@@ -12,6 +12,16 @@ var u = users.As("u");
 var uid = u.Column("id", SqlTypes.Int64);
 var uscore = u.Column("score", SqlTypes.NullableInt32);
 var slot = Sql.Param("id", SqlTypes.Int64);
+var aliasedInsert = Sql.InsertInto(u, uid).Values(Sql.Value(7L, SqlTypes.Int64));
+var aliasError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(aliasedInsert, profile));
+Check(aliasError.Profile == profile && aliasError.ExpressionPath == "Insert.Target.Alias" &&
+    aliasError.Message == "Feature 'InsertTargetAlias' is not supported by profile 'MariaDb'.", aliasError.Message);
+var keyedTable = Table.Define(Sql.Name("keyed"), [new(["id"], true, true)]);
+var keyedId = keyedTable.Column("id", SqlTypes.Int64);
+var keyedMerge = Sql.MergeInto(keyedTable, keyedId).Key(keyedId).Values(7L);
+var keyError = Reject("KORM-DIALECT-004", () => SqlRenderer.Render(keyedMerge, profile));
+Check(keyError.Profile == profile && keyError.ExpressionPath == "KeyedMerge.Keys" &&
+    keyError.Message == "Conflict policy 'KeyedMerge' cannot preserve its declared target on 'MariaDb'.", keyError.Message);
 var unsafeSort = Sql.Rand().Asc().NullsLast();
 var orderingError = Reject("KORM-DIALECT-006", () => SqlRenderer.Render(
     Sql.Select(uid).From(u).OrderBy(uid.Asc(), unsafeSort), profile));

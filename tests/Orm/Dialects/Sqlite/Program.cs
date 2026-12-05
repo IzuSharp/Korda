@@ -84,6 +84,10 @@ Check(local.Sql.Contains("""ORDER BY "u"."id" DESC LIMIT @p0) AS "__korda_set_0"
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(rows.ExceptAll(c), profile));
 var insert = Sql.InsertInto(users, id, name).FromSelect(Sql.Select(id, name).From(users));
 var upsert = SqlRenderer.Render(insert.OnAnyUniqueKey().DoNothing(), profile);
+var defaultConflict = Sql.InsertInto(Table.Define(Sql.Name("defaults"))).DefaultValues().OnAnyUniqueKey().DoNothing();
+var defaultError = Reject("KORM-DIALECT-004", () => SqlRenderer.Render(defaultConflict, profile));
+Check(defaultError.Profile == profile && defaultError.ExpressionPath == "Insert.Conflict" &&
+    defaultError.Message == "Conflict policy 'DefaultValuesConflict' cannot preserve its declared target on 'Sqlite'.", defaultError.Message);
 Check(upsert.Sql.Contains("WHERE 1 ON CONFLICT DO NOTHING", StringComparison.Ordinal) && upsert.Parameters.IsEmpty, upsert.Sql);
 Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnAnyUniqueKey().DoUpdate(Sql.Set(id, Sql.Excluded(id))), profile));
 var change = Sql.Update(users).Set(name, Sql.Value("newName", SqlTypes.Text)).Where(id.Eq(1L));

@@ -60,7 +60,7 @@ internal sealed class DataChangeDeltaLowering(SqlProfile profile, ExpansionNames
         if (node is not DataChangeDeltaNode delta) return Children(node);
         if (!changes.TryGetValue(delta.Change, out var change))
         {
-            if (profile.Family != DatabaseFamily.PostgreSql || profile.MinimumVersion.Major != 18 || profile.MaximumExclusive > new Version(19, 0))
+            if (!DmlValidator.IsPostgreSql18(profile))
                 throw ExpansionSelect.Unsupported(profile, "delta." + Event(delta.Image) + "." + Verb(delta.Mutation) + ".writable-cte");
             var body = (DmlNode)Visit(delta.Mutation);
             // A nested local CTE referenced by the change cannot be detached

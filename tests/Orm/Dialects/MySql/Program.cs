@@ -9,6 +9,16 @@ var id = u.Column("id", SqlTypes.Int64);
 var score = u.Column("score", SqlTypes.Int64);
 var nullableScore = u.Column("score", SqlTypes.NullableInt64);
 var n = Sql.Param("n", SqlTypes.Int64);
+var aliasedInsert = Sql.InsertInto(u, id).Values(Sql.Value(7L, SqlTypes.Int64));
+var aliasError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(aliasedInsert, profile));
+Check(aliasError.Profile == profile && aliasError.ExpressionPath == "Insert.Target.Alias" &&
+    aliasError.Message == "Feature 'InsertTargetAlias' is not supported by profile 'MySql'.", aliasError.Message);
+var keyedTable = Table.Define(Sql.Name("keyed"), [new(["id"], true, true)]);
+var keyedId = keyedTable.Column("id", SqlTypes.Int64);
+var keyedMerge = Sql.MergeInto(keyedTable, keyedId).Key(keyedId).Values(7L);
+var keyError = Fail("KORM-DIALECT-004", () => SqlRenderer.Render(keyedMerge, profile));
+Check(keyError.Profile == profile && keyError.ExpressionPath == "KeyedMerge.Keys" &&
+    keyError.Message == "Conflict policy 'KeyedMerge' cannot preserve its declared target on 'MySql'.", keyError.Message);
 var unsafeSort = Sql.Rand().Asc().NullsLast();
 var orderingError = Fail("KORM-DIALECT-006", () => SqlRenderer.Render(
     Sql.Select(id).From(u).OrderBy(id.Asc(), unsafeSort), profile));

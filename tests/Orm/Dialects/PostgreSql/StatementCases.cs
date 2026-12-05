@@ -45,6 +45,19 @@ internal static partial class Program
         var email = Users.Column("email", SqlTypes.Text);
         var insert = Sql.InsertInto(Users, id, name, score, email).Values(Sql.Value(1L, SqlTypes.Int64),
             Sql.Value("Ada2", SqlTypes.Text), Sql.Value(99L, SqlTypes.NullableInt64), Sql.Value("a", SqlTypes.Text));
+        var keyed = Sql.MergeInto(Users, id, name).Key(id).Values(1L, "Ada2");
+        var delta = Sql.NewTable(insert, Sql.Project<long>(id.As("id")));
+        var changedIds = Sql.Select(delta.Column("id", SqlTypes.Int64)).From(delta);
+        string keyedSql = SqlRenderer.Render(keyed, Pg).Sql;
+        string deltaSql = SqlRenderer.Render(changedIds, Pg).Sql;
+        foreach (var upper in new[] { new Version(19, 0, 0), new Version(19, 0, 0, 0) })
+        {
+            var equivalent = Pg with { MaximumExclusive = upper };
+            Exact(SqlRenderer.Render(keyed, equivalent).Sql, keyedSql);
+            Exact(SqlRenderer.Render(changedIds, equivalent).Sql, deltaSql);
+        }
+        var outOfRange = Pg with { MaximumExclusive = new(19, 0, 0, 1) };
+        Reject("KORM-DIALECT-003", () => SqlRenderer.Render(keyed, outOfRange));
         var update = Sql.Set(name, Sql.Excluded(name));
         var command = insert.OnConflict(id).DoUpdate(update).Returning(Sql.Project<Row<long,string>>(id.As("Id"), name.As("Name")));
         var result = SqlRenderer.RenderAndBind(command, Pg);
