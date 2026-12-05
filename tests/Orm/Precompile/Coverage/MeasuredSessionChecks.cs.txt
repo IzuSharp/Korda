@@ -1,0 +1,53 @@
+using System.Diagnostics.Metrics;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.MySql;
+using MySqlConnector;
+
+internal static class MeasuredSessionChecks
+{
+    internal static async Task Run(MySqlConnection connection, DatabaseFamily family, string connectionString)
+    {
+        using var listener = new MeterListener();
+        long hits = 0, misses = 0;
+        listener.InstrumentPublished = (instrument, owner) =>
+        {
+            if (instrument.Meter.Name == "Korda.Orm" && instrument.Name == "korda.orm.precompile.dispatches")
+                owner.EnableMeasurementEvents(instrument);
+        };
+        listener.SetMeasurementEventCallback<long>((instrument, count, tags, state) =>
+        {
+            foreach (var tag in tags)
+            {
+                if (tag.Value is "CompiledHit") hits += count;
+                if (tag.Value is "RuntimeProfileMiss") misses += count;
+            }
+        });
+        listener.Start();
+
+        using var source = new MySqlDataSourceBuilder(connectionString).Build();
+        await using (var session = await MySqlSession.OpenAsync(source, family))
+            Check(session, true, "OpenAsync");
+        await using (var session = await MySqlSession.BorrowAsync(connection, family))
+            Check(session, true, "BorrowAsync");
+
+        await using var different = await source.OpenConnectionAsync();
+        using var change = different.CreateCommand();
+        change.CommandText = family == DatabaseFamily.MariaDb
+            ? "SET SESSION group_concat_max_len = 1048569"
+            : "SET SESSION block_encryption_mode = 'aes-256-cbc'";
+        await change.ExecuteNonQueryAsync();
+        await using var changed = await MySqlSession.BorrowAsync(different, family);
+        Check(changed, false, "changed setting");
+
+        void Check(OrmSession session, bool expectHit, string entry)
+        {
+            long originalHits = hits, originalMisses = misses;
+            if (PrecisionOff.MeasuredSessionValue(session, 31) != 31 || hits != originalHits || misses != originalMisses)
+                throw new InvalidDataException($"{family}/{entry} did not execute Off as ordinary code.");
+            if (PrecisionAuto.MeasuredSessionValue(session, 42) != 42 ||
+                hits != originalHits + (expectHit ? 1 : 0) || misses != originalMisses + (expectHit ? 0 : 1))
+                throw new InvalidDataException($"{family}/{entry} dispatch failed. Hits={hits - originalHits}, misses={misses - originalMisses}.");
+        }
+    }
+}

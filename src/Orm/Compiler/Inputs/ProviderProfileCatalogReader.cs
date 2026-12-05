@@ -56,10 +56,35 @@ internal static class ProviderProfileCatalogReader
                 }
                 if (settings.EnumerateObject().Count() != profile.Settings.Count) throw Invalid();
                 string name = profiles.Length > 1 ? fileName + "-" + profile.Settings["lower_case_table_names"] : fileName;
-                candidates.Add(new(name, profile, "catalog:" + asset.File.Sha256, Opportunistic: true));
+                string provenance = "catalog:" + asset.File.Sha256;
+                candidates.Add(new(name, profile, provenance, Opportunistic: true));
+                if (domain.TryGetProperty("DefaultSessionSettings", out var sessionSettings))
+                    candidates.Add(new(name + "-default-session", WithSessionSettings(profile, sessionSettings),
+                        provenance, Opportunistic: true));
             }
         }
         return candidates.ToImmutable();
+    }
+
+    private static SqlProfile WithSessionSettings(SqlProfile profile, JsonElement settings)
+    {
+        string[] expected = profile.Family switch
+        {
+            DatabaseFamily.MySql => ["block_encryption_mode", "have_compress"],
+            DatabaseFamily.MariaDb => ["block_encryption_mode", "group_concat_max_len", "have_compress", "old_passwords"],
+            _ => throw Invalid()
+        };
+        if (settings.ValueKind != JsonValueKind.Object || settings.EnumerateObject().Count() != expected.Length)
+            throw Invalid();
+        var measured = profile.Settings.ToBuilder();
+        foreach (var name in expected)
+        {
+            if (!settings.TryGetProperty(name, out var entry) || entry.ValueKind != JsonValueKind.String ||
+                entry.GetString() is not { } value || !profile.AcceptsAdditionalSetting(name, value))
+                throw Invalid();
+            measured.Add(name, value);
+        }
+        return profile with { Settings = measured.ToImmutable() };
     }
 
     private static bool VersionMatches(Version actual, string text)

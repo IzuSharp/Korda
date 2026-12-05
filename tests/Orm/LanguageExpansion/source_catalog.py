@@ -106,7 +106,17 @@ def verify(root=ROOT):
         if path.parts[0] == "profiles":
             keys(data, "FormatVersion", "RuleSetId", "ProfileDomain", "Entries")
             require(data["RuleSetId"] == path.stem, f"Misplaced capability profile {path}")
-            keys(data["ProfileDomain"], "Family", "MinimumVersion", "MaximumExclusive", "Placeholders", "RequiredSettings")
+            domain = data["ProfileDomain"]
+            fields = ["Family", "MinimumVersion", "MaximumExclusive", "Placeholders", "RequiredSettings"]
+            if domain["Family"] in ("MySql", "MariaDb"):
+                fields.append("DefaultSessionSettings")
+                settings = domain["DefaultSessionSettings"]
+                expected = ["block_encryption_mode", "have_compress"]
+                if domain["Family"] == "MariaDb":
+                    expected = ["block_encryption_mode", "group_concat_max_len", "have_compress", "old_passwords"]
+                keys(settings, *expected)
+                require(all(isinstance(v, str) and v for v in settings.values()), "Invalid default session setting")
+            keys(domain, *fields)
             for row in data["Entries"]:
                 keys(row, "OperationId", "AvailabilityId", "State", "ValidatorIds", "LoweringRuleId",
                      "Phase", "ReasonId", "RequiredCodecIds", "Transport")

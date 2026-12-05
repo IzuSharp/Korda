@@ -212,7 +212,7 @@ def check_manifest(manifest, sources, catalog):
         templates = {t["profileIdentity"] for t in site["templates"]}
         for profile, provenance in profile_ids.items():
             candidates = [c for c in site["candidates"] if c["provenance"] == provenance]
-            assert len(candidates) == (3 if profile in ("mysql-8.4", "mariadb-11.8") else 1), (name, profile)
+            assert len(candidates) == (6 if profile in ("mysql-8.4", "mariadb-11.8") else 1), (name, profile)
             assert all(c["rejectionReason"] is None and c["profileIdentity"] in templates for c in candidates), (name, profile)
         covered.add(name)
     original = [s for s in data["sites"] if s["source"]["logicalPath"] == "OriginalPathPolicies.cs"]
@@ -226,7 +226,7 @@ def check_manifest(manifest, sources, catalog):
     for site in column_sites:
         assert site["classification"] == "Compiled"
         assert {c["provenance"] for c in site["candidates"]} == set(profile_ids.values())
-        assert len(site["candidates"]) == len(site["templates"]) == 8
+        assert len(site["candidates"]) == len(site["templates"]) == 14
         assert all(c["rejectionReason"] is None for c in site["candidates"])
         assert {c["profileIdentity"] for c in site["candidates"]} == {t["profileIdentity"] for t in site["templates"]}
     return len(compiled), sum(len(s["templates"]) for s in compiled.values()), len(original)
