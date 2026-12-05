@@ -54,6 +54,14 @@ def postgres_wire_sites():
                 path = 'Sql.Value(p, SqlTypes.Text)' if nullable else 'Sql.Literal("$.v")'
                 expression = f"Sql.Json{receiver}(Sql.Value(d), {path}).Returning({descriptor}).NullOnError()"
                 yield method, result, expression, sample, expected, nullable
+    for receiver in ("Value", "Query"):
+        expected = 'SqlXml.ValueOf("<n/>")' if receiver == "Value" else r'SqlXml.ValueOf("\"<n/>\"")'
+        for nullable in (False, True):
+            method = receiver + ("Optional" if nullable else "Required") + "Xml"
+            target = "SqlTypes.NullableReference(SqlXml.Type)" if nullable else "SqlXml.Type"
+            path = 'Sql.Value(p, SqlTypes.Text)' if nullable else 'Sql.Literal("$.v")'
+            expression = f"Sql.Json{receiver}(Sql.Value(d), {path}).Returning({target}).NullOnError()"
+            yield method, "SqlXml?" if nullable else "SqlXml", expression, "<n/>", expected, nullable
 
 
 def write_postgres_wire(directory):
