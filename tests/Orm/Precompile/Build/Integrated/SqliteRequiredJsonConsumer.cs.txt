@@ -1,4 +1,5 @@
 #nullable enable
+using System.Numerics;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
@@ -6,6 +7,7 @@ internal static class SqliteRequiredJsonConsumer
 {
     internal static void Verify(System.Data.Common.DbConnection connection, OrmSession session)
     {
+        VerifyStoredInteger(session);
         var epoch = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero);
         foreach (var read in new Func<OrmSession, DateTimeOffset, DateTimeOffset>[] { SqliteRequiredJsonQueries.UtcValue, OrdinarySqliteRequiredJsonQueries.UtcValue })
         {
@@ -273,6 +275,36 @@ internal static class SqliteRequiredJsonConsumer
                     throw new InvalidDataException("The required JSON result changed its token.");
             Missing(() => read(session, null));
             Missing(() => read(session, empty));
+        }
+    }
+
+    private static void VerifyStoredInteger(OrmSession session)
+    {
+        Func<OrmSession, JsonText?, string, BigInteger?, BigInteger?, BigInteger?>[] reads = [
+            SqliteRequiredJsonQueries.StoredIntegerValue, OrdinarySqliteRequiredJsonQueries.StoredIntegerValue,
+            SqliteRequiredJsonQueries.StoredIntegerQuery, OrdinarySqliteRequiredJsonQueries.StoredIntegerQuery];
+        for (int index = 0; index < reads.Length; index++)
+        {
+            bool value = index < 2;
+            var read = reads[index];
+            BigInteger? At(string item) => read(session, Sql.Json("{\"n\":" + item + "}"), "$.n", 31, -17);
+            if (At("-9223372036854775808.00") != long.MinValue || At("9223372036854775807") != long.MaxValue ||
+                At("9007199254740993") != 9007199254740993L || At("1.230e2") != 123 ||
+                At("\"0xff\"") != (value ? 255 : -17) || At("null") != (value ? (int?)null : -17) ||
+                At("\"bad\"") != -17 || At("false") != -17 ||
+                read(session, Sql.Json("{}"), "$.missing", 31, -17) != 31 || read(session, null, "$.n", 31, -17) is not null)
+                throw new InvalidDataException("The stored JSON integer lost its NUMERIC result or selected a different outcome.");
+            foreach (var item in new[] { "1.5", "9223372036854775808", "-9223372036854775809", "1e-100", value ? "\"NaN\"" : "1e65" })
+            {
+                try { At(item); }
+                catch (Microsoft.Data.Sqlite.SqliteException e) when (e.SqliteErrorCode == 1 && e.Message.Contains("integer overflow", StringComparison.Ordinal))
+                { continue; }
+                throw new InvalidDataException("An unrepresentable SQL NUMERIC did not fail checked INTEGER conversion: " + item);
+            }
+            try { read(session, Sql.Json("[2,3]"), "$[last]", 31, -17); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path.path")
+            { continue; }
+            throw new InvalidDataException("The captured SQLite raw integer path accepted an unsupported relative index.");
         }
     }
 

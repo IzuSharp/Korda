@@ -5,6 +5,8 @@ import json
 import sqlite3
 import struct
 
+import sqlite_json_stored_integer
+
 
 def reference_rows(run, rows, expression):
     # PostgreSQL bug 19621 retained a previous row's outcome on NULL input before 18.7.
@@ -13,6 +15,7 @@ def reference_rows(run, rows, expression):
 
 
 def verify(directory, run):
+    sqlite_json_stored_integer.verify(directory, run)
     verify_integer_selection(directory, run)
     verify_integer_sequences(directory, run)
     tokens = ["1", "-0", "0e200", "7.0", "0.0001", "0.00001", "-1e-28", "1.2500e-5",

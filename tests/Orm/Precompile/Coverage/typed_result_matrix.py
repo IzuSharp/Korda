@@ -87,7 +87,7 @@ def verify_admitted_results(family, active, observations, modes):
         if family == "PostgreSql":
             restricted = {"UInt64"}
         elif family == "Sqlite":
-            restricted = time_types | {"UInt64", "DecimalInteger", "OffsetTime", "TimestampTz"}
+            restricted = time_types | {"UInt64", "OffsetTime", "TimestampTz"}
             if receiver == "Value":
                 restricted |= {"Float32", "Float64"}
         else:
