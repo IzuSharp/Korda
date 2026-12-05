@@ -138,6 +138,25 @@ Check(scalar.Sql.Contains(" LIMIT 1)", StringComparison.Ordinal), scalar.Sql);
 var aggregate = SqlRenderer.Render(Sql.Select(Sql.Scalar(Sql.Select(Sql.Count()).From(users))), profile);
 Check(aggregate.Sql.Contains("COUNT(*)", StringComparison.OrdinalIgnoreCase), aggregate.Sql);
 var money = users.Column("salary", SqlTypes.Decimal);
+var low = Sql.Literal(2m);
+var high = Sql.Literal(10m);
+var first = Sql.Literal(1);
+var second = Sql.Literal(2);
+void RejectDecimal<T>(Field<T> field, string path)
+{
+    var error = Reject("KORM-TYPE-004", () => SqlRenderer.Render(Sql.Select(field), profile));
+    Check(error.Operation == "Sqlite.Decimal" && error.ExpressionPath == path && error.Profile == profile, error.Message);
+}
+RejectDecimal(Sql.Greatest(low, high), "Function");
+RejectDecimal(Sql.Least(low, high), "Function");
+RejectDecimal(low.NullIf(high), "Function");
+RejectDecimal(Sql.Field(low, high), "Function");
+RejectDecimal(Sql.Decode(low, second, (high, first)), "Function");
+RejectDecimal(Sql.Case(low, SqlTypes.Int32).When(high, first).Else(second), "Case");
+var decimalChoice = SqlRenderer.Render(Sql.Select(Sql.Decode(first, high, (second, low)).As("v")), profile);
+Check(decimalChoice.Result.Columns is [{ Type.Id.Value: "decimal" }], decimalChoice.Sql);
+Check(SqlRenderer.Render(Sql.Select(Sql.Greatest(low)), profile).Sql == SqlRenderer.Render(Sql.Select(low), profile).Sql,
+    "An extremum with a single decimal operand has no comparison.");
 Reject("KORM-TYPE-004", () => SqlRenderer.Render(rows.Where(money.Eq(1m)), profile));
 Reject("KORM-TYPE-004", () => SqlRenderer.Render(rows.OrderBy(money.Asc()), profile));
 Reject("KORM-TYPE-004", () => SqlRenderer.Render(Sql.Select(Sql.Sum(money)).From(users), profile));

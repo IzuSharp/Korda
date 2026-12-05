@@ -20,6 +20,9 @@ internal static class SqliteTypeNames
             ArithmeticNode n => DecimalType(n.ResultType),
             CastNode n => DecimalType(n.ResultType),
             TryCastNode n => DecimalType(n.ResultType),
+            CaseNode { Operand: { } value } => Decimal(value),
+            FunctionNode { Function: FunctionId.Greatest or FunctionId.Least or FunctionId.NullIf or
+                FunctionId.Decode or FunctionId.FieldPosition, Arguments: [var compared, ..] } => Decimal(compared),
             FunctionNode n => DecimalAggregate(n.ConversionId) ||
                 n.Function is FunctionId.Min or FunctionId.Max && n.Arguments.Any(Decimal),
             AggregateCallNode n => DecimalAggregate(n.ConversionId) || n.WithinGroup.Any(DecimalSort) ||
