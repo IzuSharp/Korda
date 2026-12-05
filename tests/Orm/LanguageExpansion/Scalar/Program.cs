@@ -35,21 +35,18 @@ internal static partial class Program
         Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Hour));
         Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Day, SqlTypes.Text));
         Expect("KORM-QUERY-002", () => Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Day, SqlTypes.Int32));
+        var unsupportedUnit = Sql.ExtractLarge(new TimeOnly(1, 0), SqlDatePart.Nanosecond);
         foreach (var family in Enum.GetValues<DatabaseFamily>())
-        {
-            var writer = new Writer(family);
-            var extract = Sql.ExtractLarge(new TimeOnly(1, 0), SqlDatePart.Nanosecond);
-            try { writer.Visit(extract.Node, 0); }
-            catch (KordaOrmException error)
-            {
-                Check(error.Code == "KORM-DIALECT-001" && error.Operation == "Extract" &&
-                    ReferenceEquals(error.Profile, writer.Profile) && error.ExpressionPath == "Extract.Unit" &&
-                    error.Message == $"Feature 'temporal.extractLarge' is not supported by profile '{family}'." &&
-                    writer.Sql.Length == 0 && writer.Parameters.Count == 0, "Unsupported extraction unit");
-                continue;
-            }
-            throw new InvalidOperationException($"Expected an unsupported extraction unit on {family}.");
-        }
+            FeatureRefused(unsupportedUnit.Node, family, "temporal.extractLarge", "Extract.Unit", "Extract");
+        FeatureRefused(Sql.Md5("a").Node, DatabaseFamily.Sqlite, "sqlite.digest.md5-unavailable", "Function.Md5");
+        FeatureRefused(Sql.RegexpReplaceFirst("a", "a", "b").Node, DatabaseFamily.MariaDb,
+            "mariadb.regex.replacement-occurrence-unavailable", "Function.RegexpReplaceFirst");
+        var compressed = Sql.VendorCompress(new byte[] { 42 });
+        FeatureRefused(compressed.Node, DatabaseFamily.PostgreSql, "VendorCompress", "Function.VendorCompress");
+        FeatureRefused(compressed.Node, DatabaseFamily.MySql, "VendorCompress", "Profile.Settings.have_compress");
+        FeatureRefused(Sql.VendorAesEncrypt(new byte[] { 42 }, new byte[] { 41 }).Node,
+            DatabaseFamily.MariaDb, "VendorAesEncrypt", "Profile.Settings.block_encryption_mode");
+        FeatureRefused(Sql.VendorPassword("a").Node, DatabaseFamily.MariaDb, "VendorPassword", "Profile.Settings.old_passwords");
         Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new DateOnly(2024, 1, 1), SqlDatePart.Year, SqlTypes.Decimal), DatabaseFamily.Sqlite));
         VerifyTextFactories();
         VerifyScalarModelEdges();
@@ -423,7 +420,7 @@ internal static partial class Program
         var node = (FunctionNode)field.Node;
         foreach (var family in new[] { DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
-            Expect("KORM-DIALECT-001", () => Render(field, family));
+            FeatureRefused(field.Node, family, "duration.timestampDiff", "Function.ResultType");
             var writer = new Writer(family, rules: new TemporalGrammarRules());
             writer.Visit(node, 0);
             int index = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? 1 : 0;
@@ -544,6 +541,21 @@ internal static partial class Program
             Parameters.Add(new(slot, elementIndex, Parameters.Count, string.Empty, type) { Constraint = constraint });
             return numbered ? "$" + Parameters.Count.ToString(CultureInfo.InvariantCulture) : "?";
         }
+    }
+
+    private static void FeatureRefused(SqlNode node, DatabaseFamily family, string feature, string path, string? operation = null)
+    {
+        var writer = new Writer(family);
+        try { writer.Visit(node, 0); }
+        catch (KordaOrmException error)
+        {
+            Check(error.Code == "KORM-DIALECT-001" && error.Operation == (operation ?? feature) &&
+                error.Profile == writer.Profile && error.ExpressionPath == path &&
+                error.Message == $"Feature '{feature}' is not supported by profile '{family}'." &&
+                writer.Sql.Length == 0 && writer.Parameters.Count == 0, $"Invalid refusal for {feature} on {family}");
+            return;
+        }
+        throw new InvalidOperationException($"Expected a refusal for {feature} on {family}.");
     }
 
     private static void Expect(string code, Action action)
