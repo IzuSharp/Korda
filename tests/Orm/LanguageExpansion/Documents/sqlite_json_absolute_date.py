@@ -245,12 +245,16 @@ def verify_short_date_order(directory, run):
         db.execute("INSERT INTO paths VALUES(1)")
         for receiver in ("value", "query"):
             for kind, pg_type, fmt in (("date", "date", "YYYY-MM-DD"), ("time", "time(3)", "HH24:MI:SS.US"),
+                                       ("clock", "time(3)", "HH24:MI:SS.US"),
                                        ("timestamp", "timestamp(3)", 'YYYY-MM-DD"T"HH24:MI:SS.US')):
-                value = json.dumps(dates if kind == "date" else [d + " 04:05:06.1236" for d in dates])
-                paths = [f"$[{i}]" for i in range(12)] + ["$.missing", "strict $.missing"]
+                samples = dates if kind == "date" else [d + " 04:05:06.1236" for d in dates]
+                if kind == "clock":
+                    samples = ["01/01/02 04:05:06.1236", "12/01/09 04:05:06.1236+03:30", "04/06/08 04:05:06.1236-0230"]
+                value = json.dumps(samples)
+                paths = [f"$[{i}]" for i in range(len(samples))] + ["$.missing", "strict $.missing"]
                 expression = f"JSON_{receiver}('{value}'::json,p::jsonpath RETURNING {pg_type} NULL ON ERROR)"
                 # PostgreSQL formats a standalone time through a same-day timestamp.
-                if kind == "time":
+                if kind in ("time", "clock"):
                     expression = f"(date '2000-01-01' + {expression})"
                 selected = ",".join(f"('{p}',{i})" for i, p in enumerate(paths))
                 query = f"SELECT coalesce(to_char({expression},'{fmt}'),'null') FROM (VALUES {selected}) paths(p,i) ORDER BY i"

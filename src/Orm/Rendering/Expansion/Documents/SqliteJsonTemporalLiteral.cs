@@ -69,10 +69,8 @@ internal static class SqliteJsonTemporalLiteral
             (kind == "time" || !DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
             return "invalid-temporal-literal";
 
-        if (kind != "time" && text.Length >= 8 && text[2] == '/' && text[5] == '/' &&
-            Digits(text[..2], out int first) && Digits(text.Slice(3, 2), out int second) &&
-            first is >= 1 and <= 12 && second is >= 1 and <= 12 &&
-            Digits(text.Slice(6, 2), out int last) && (first != second || last is >= 1 and <= 12 && last != first) &&
+        if (kind != "time" && ShortDateFields(text, out int first, out int second, out int last) &&
+            (first != second || last is >= 1 and <= 12 && last != first) &&
             (text.Length == 8 || text[8] == ' ' && LocalClock(text[9..], false).HasValue))
             return "temporal-date-order";
 
@@ -82,18 +80,27 @@ internal static class SqliteJsonTemporalLiteral
         return null;
     }
 
+    private static bool ShortDateFields(ReadOnlySpan<char> input, out int first, out int second, out int last)
+    {
+        first = second = last = 0;
+        return input.Length >= 8 && input[2] == '/' && input[5] == '/' &&
+            Digits(input[..2], out first) && first is >= 1 and <= 12 &&
+            Digits(input.Slice(3, 2), out second) && second is >= 1 and <= 12 &&
+            Digits(input.Slice(6, 2), out last);
+    }
+
     internal static string? Canonical(JsonElement item, string kind, int precision = 6)
     {
         if (item.ValueKind != JsonValueKind.String) return null;
         string text = item.GetString()!;
         var input = text.AsSpan();
-        // Month/day/year, day/month/year and year/month/day all yield the
-        // same Gregorian date only when all three short fields agree here.
-        if ((input.Length == 8 || input.Length > 8 && input[8] == ' ') && input[2] == '/' && input[5] == '/' &&
-            Digits(input[..2], out int field) && field is >= 1 and <= 12 &&
-            input[..2].SequenceEqual(input.Slice(3, 2)) && input[..2].SequenceEqual(input.Slice(6, 2)))
+        // An absolute calendar result requires agreement across MDY, DMY and
+        // YMD. A local TIME discards the date, so it only needs every possible
+        // order to be valid. The clock parser below excludes named zones.
+        if (ShortDateFields(input, out int first, out int second, out int last) && last is >= 1 and <= 12 &&
+            (input.Length == 8 || input[8] == ' ') && (kind == "time" || first == second && first == last))
         {
-            text = $"20{text[..2]}-{text[..2]}-{text[..2]}{text[8..]}";
+            text = $"20{text[6..8]}-{text[..2]}-{text[3..5]}{text[8..]}";
             input = text.AsSpan();
         }
         if (input.Equals("epoch", StringComparison.OrdinalIgnoreCase))
@@ -101,6 +108,7 @@ internal static class SqliteJsonTemporalLiteral
                 "timestamptz" => "1970-01-01T00:00:00.000000Z", _ => null };
         if (!StripOffset(ref input, out TimeSpan? offset)) return null;
         bool negativeOffset = offset.HasValue && text[input.Length] == '-';
+        bool colonOffset = negativeOffset && text.AsSpan(input.Length + 1).Contains(':');
 
         bool hasDate = input.Length >= 10 && input[4] == '-' && input[7] == '-';
         DateOnly date = default;
@@ -120,10 +128,10 @@ internal static class SqliteJsonTemporalLiteral
         }
         else if (kind != "time") return null;
 
-        // PostgreSQL tokenizes compact HHMM followed by a minus sign as a date field.
-        // Even -00:00 follows that lexical rule, despite being arithmetically zero.
-        if (negativeOffset && input.Length == 4 &&
-            !input.Contains(':')) return null;
+        // A minus sign after compact digits changes PostgreSQL's tokenization.
+        // HHMMSS-04:30 fails even though HHMMSS-0430 and HHMMSS.0-04:30 parse.
+        if (negativeOffset && (input.Length == 4 || input.Length == 6 && colonOffset) &&
+            !input.Contains(':') && !input.Contains('.')) return null;
         if (LocalClock(input, offset.HasValue) is not { } clock) return null;
         var culture = CultureInfo.InvariantCulture;
         if (kind == "date") return date.ToString("yyyy-MM-dd", culture);
