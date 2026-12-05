@@ -45,15 +45,30 @@ foreach (int limit in new[] { 32766, 41 })
         (NestedTemporalQueries.CoalescedTimestamp,false), (OriginalNestedTemporalQueries.CoalescedTimestamp,false),
         (NestedTemporalQueries.ChosenField,false), (OriginalNestedTemporalQueries.ChosenField,false),
         (NestedTemporalQueries.CoalescedField,true), (OriginalNestedTemporalQueries.CoalescedField,true) })
-    foreach (var (pick, left, right, expected) in new (int,DateTime?,DateTime?,DateTime?)[] {
-        (1, beforeEpoch, leapDay, new DateTime(1999,12,31,23,59,59,999)),
-        (0, beforeEpoch, leapDay, new DateTime(2024,3,1)), (1, null, leapDay, coalescesField ? new DateTime(2024,3,1) : null), (0, beforeEpoch, null, null) })
     {
-        var order = new List<string>();
-        DateTime? Get(string role, DateTime? value) { order.Add(role); return value; }
-        var actual = read(session,pick,() => Get("left",left),() => Get("right",right));
-        if (actual != expected || !order.SequenceEqual(new[] { "left", "right" }))
-            throw new InvalidDataException($"Conditional timestamp {pick} returned {actual:O} with calls {string.Join(",",order)}.");
+        var first = coalescesField ? new DateTime(1999,12,31,23,59,59,990) : beforeEpoch;
+        var second = coalescesField ? new DateTime(2024,2,29,23,59,59,980) : leapDay;
+        var expectedFirst = coalescesField ? first : new DateTime(1999,12,31,23,59,59,999);
+        var expectedSecond = coalescesField ? second : new DateTime(2024,3,1);
+        foreach (var (pick, left, right, expected) in new (int,DateTime?,DateTime?,DateTime?)[] {
+            (1, first, second, expectedFirst), (0, first, second, expectedSecond),
+            (1, null, second, coalescesField ? expectedSecond : null), (0, first, null, null) })
+        {
+            var order = new List<string>();
+            DateTime? Get(string role, DateTime? value) { order.Add(role); return value; }
+            var actual = read(session,pick,() => Get("left",left),() => Get("right",right));
+            if (actual != expected || !order.SequenceEqual(new[] { "left", "right" }))
+                throw new InvalidDataException($"Conditional timestamp {pick} returned {actual:O} with calls {string.Join(",",order)}.");
+        }
+        if (coalescesField)
+        {
+            try
+            {
+                read(session, 0, () => beforeEpoch, () => second);
+                throw new InvalidDataException("Accepted a timestamp exceeding the declared source precision.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-005") { }
+        }
     }
 }
 ''')
