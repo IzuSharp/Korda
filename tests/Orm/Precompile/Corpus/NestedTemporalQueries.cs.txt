@@ -4,6 +4,26 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static DateOnly? TypeDate(OrmSession session, JsonText? document, DateOnly? empty, DateOnly? error) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.v[*].type()?(@ == \"number\")"))
+            .Returning(SqlTypes.NullableDate).WithUnconditionalWrapper()
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableDate)).DefaultOnError(Sql.Value(error, SqlTypes.NullableDate))).Single(session);
+
+    internal static TimeOnly? BooleanTime(OrmSession session, JsonText? document, TimeOnly? empty, TimeOnly? error) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.v[*].boolean()"))
+            .Returning(SqlTypes.NullableTime).WithConditionalWrapper()
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableTime)).DefaultOnError(Sql.Value(error, SqlTypes.NullableTime))).Single(session);
+
+    internal static DateTime? FilteredTimestamp(OrmSession session, JsonText? document, DateTime? empty, DateTime? error) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.v[*]?(@.type() == \"boolean\")"))
+            .Returning(SqlTypes.NullableTimestamp).WithUnconditionalWrapper()
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableTimestamp)).DefaultOnError(Sql.Value(error, SqlTypes.NullableTimestamp))).Single(session);
+
+    internal static DateTimeOffset? StrictUtc(OrmSession session, JsonText? document, DateTimeOffset? empty, DateTimeOffset? error) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("strict $.v[*].boolean()"))
+            .Returning(SqlTypes.NullableTimestampTz).WithUnconditionalWrapper()
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableTimestampTz)).DefaultOnError(Sql.Value(error, SqlTypes.NullableTimestampTz))).Single(session);
+
     internal static DateOnly? MixedLiteralDateValue(OrmSession session) => Sql.Select(
         Sql.JsonValue(Sql.Literal(Sql.Json("""{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}""")), Sql.Literal("strict $.\"d.key\"[0][0]"))
             .Returning(SqlTypes.NullableDate).ErrorOnError()).Single(session);

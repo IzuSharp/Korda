@@ -9,6 +9,7 @@ import mysql_json_value
 import sqlite_json_doc_choice
 import sqlite_json_paths
 import sqlite_json_regex
+import sqlite_json_temporal_items
 import sqlite_json_column_paths
 import postgres_json_value_defaults
 import mysql_document_paths
@@ -64,6 +65,7 @@ def aggregate_profiles(family, row):
 def verify_sqlite(directory):
     sqlite_json_regex.verify_local(directory)
     sqlite_json_decimal.verify_local(directory)
+    sqlite_json_temporal_items.verify(directory)
     sqlite_json_column_paths.verify(directory)
     with sqlite3.connect(":memory:") as db:
         assert db.execute((directory / "Sqlite-inspection.sql").read_text()).fetchone() == (17, 23, "<r/>", 29)
@@ -98,6 +100,7 @@ def verify_postgres(psql, directory, env=None):
     sqlite_json_paths.verify_narrow_oracle(directory, run)
     sqlite_json_paths.verify_floating_query_paths(directory, run)
     sqlite_json_doc_choice.verify(directory, run)
+    sqlite_json_temporal_items.verify(directory, run)
     sqlite_json_decimal.verify(directory, run)
     sqlite_json_stored_float.verify(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18

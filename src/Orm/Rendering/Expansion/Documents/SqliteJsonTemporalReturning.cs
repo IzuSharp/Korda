@@ -18,6 +18,19 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         return null;
     }
 
+    // SQL/JSON type names, booleans and JSON null cannot be temporal input,
+    // including when PostgreSQL parses the punctuation around a singleton.
+    internal static bool RejectsSequenceItems(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    {
+        for (int i = steps.Count - 1; i >= 0; i--)
+        {
+            var step = steps[i];
+            if (step.Kind is 't' or 'b' || step is { Kind: '=', Path: "boolean" or "null" }) return true;
+            if (!SqliteJsonFilter.IsFilter(step)) break;
+        }
+        return false;
+    }
+
     internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, out bool usesChoice)
     {
         bool conditional = SqliteJsonFixedInput.IsChoice(document);

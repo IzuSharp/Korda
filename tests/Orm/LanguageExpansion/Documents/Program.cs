@@ -94,6 +94,7 @@ SqliteJsonDocumentChoiceCases.Run(args[0]);
 SqliteJsonDecimalCases.Run(args[0]);
 SqliteJsonStoredIntegerCases.Run(args[0]);
 SqliteJsonStoredFloatCases.Run(args[0]);
+SqliteJsonTemporalItemCases.Run(args[0]);
 SqliteJsonRegexCases.Run(args[0]);
 SqliteJsonColumnPathCases.Run(args[0]);
 SqliteJsonScalarWireCases.Run(args[0]);
