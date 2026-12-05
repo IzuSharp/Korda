@@ -2,6 +2,8 @@
 from datetime import datetime
 import json
 import subprocess
+import tempfile
+from pathlib import Path
 
 EMPTY = "2007-01-02 03:04:05"
 ERROR = "2008-02-03 04:05:06"
@@ -176,3 +178,31 @@ def verify_escaped_input(client, family, directory, env):
                 assert result.returncode and f"ERROR {code} (" in result.stderr, (family, wrapper, result)
             else:
                 assert result.returncode == 0 and result.stdout.strip() == "NULL", (family, wrapper, result)
+
+def verify_stored_packet(client, directory, env):
+    """A stored row may exceed the current connection's packet size."""
+    numbers = "[" + "1," * 3000
+    text = '{"padding":"' + "x" * 5000 + '","value":"'
+    documents = [(numbers + "1]", False), (numbers + "1e131072]", True),
+                 (numbers + "0e-16383]", False), (numbers + "0e-16384]", True),
+                 (text + r'\u0000"}', True), (text + r'\\u0000"}', False)]
+    selection = (directory / "MariaDb-utc-stored-type.sql").read_text()
+    with tempfile.TemporaryDirectory() as work:
+        data = Path(work) / "documents.tsv"
+        data.write_text("".join(f"{i}\t{doc}\n" for i, (doc, _) in enumerate(documents)), encoding="utf-8")
+        source = str(data).replace("'", "''")
+        setup = ("CREATE TEMPORARY TABLE utc_packet(id INT,payload JSON); "
+                 f"LOAD DATA LOCAL INFILE '{source}' INTO TABLE utc_packet FIELDS TERMINATED BY 0x09 "
+                 "ESCAPED BY '' LINES TERMINATED BY 0x0A; "
+                 "SELECT @@max_allowed_packet,COUNT(*),MIN(OCTET_LENGTH(payload))>@@max_allowed_packet FROM utc_packet; ")
+        for i, (_, invalid) in enumerate(documents):
+            result = subprocess.run([*client, "--local-infile=1", "--net-buffer-length=1024",
+                                     "--batch", "--raw", "--skip-column-names"],
+                                    input=setup + selection + f" WHERE `j`.`id`={i}", text=True, capture_output=True, env=env)
+            rows = result.stdout.splitlines()
+            assert rows[:1] == ["4096\t6\t1"], (i, result)
+            if invalid:
+                assert result.returncode and "(22003)" in result.stderr, (i, result)
+            else:
+                assert result.returncode == 0 and rows[1:] == ["NULL"], (i, result)
+    return len(documents)

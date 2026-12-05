@@ -1069,6 +1069,9 @@ def verify_packet(client, family, directory, env=None):
     _verify_numeric_radix_carries()
     forms = ["direct", "derived", "ctas"]
     checked = 0
+    if family == "mariadb":
+        from mysql_json_utc_literals import verify_stored_packet
+        checked += verify_stored_packet(client, directory, env)
     for receiver in ("value", "query"):
         query = (directory / f"{prefix}-path-checked-decimal-{receiver}.sql").read_text()
         result = run("SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "

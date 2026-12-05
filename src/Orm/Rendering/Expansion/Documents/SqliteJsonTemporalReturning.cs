@@ -31,27 +31,45 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         return false;
     }
 
-    internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, out bool usesChoice)
+    internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, out bool usesChoice, out bool convertsCalendar)
     {
         bool conditional = SqliteJsonFixedInput.IsChoice(document);
+        bool converted = false;
         bool proven = SqliteJsonFixedInput.EveryBranch(document, leaf =>
         {
             var item = SqliteJsonFixedInput.Select(leaf, steps, allowScalarFilters: true, allowScalarChoices: true);
             if (item is null) return false;
             conditional |= SqliteJsonFixedInput.IsChoice(item);
-            // The codec stores six fractional digits at every declared source
-            // precision. Each possible document and selected scalar has the same temporal kind.
-            return SqlSemanticBuilder.RelationalFieldType(item) is { } type && Target(type)?.Kind == Kind;
+            // The codec stores six fractional digits at every declared source precision.
+            return AcceptsSource(item, ref converted);
         });
         usesChoice = proven && conditional;
+        convertsCalendar = proven && converted;
         return proven;
     }
 
     // A member/index path may select a container and invoke ON ERROR for JSON_VALUE.
     // For JSON_QUERY, PostgreSQL's temporal input accepts the punctuation
     // around a single scalar. Only a chain of singleton arrays proves that form.
-    internal bool ProvesDocument(SqlNode node, bool query) => SqliteJsonFixedInput.EveryScalarLeaf(node,
-        leaf => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind, singletonArraysOnly: query);
+    internal bool ProvesDocument(SqlNode node, bool query, out bool convertsCalendar)
+    {
+        bool converted = false;
+        bool proven = SqliteJsonFixedInput.EveryScalarLeaf(node, leaf => AcceptsSource(leaf, ref converted), singletonArraysOnly: query);
+        convertsCalendar = proven && converted;
+        return proven;
+    }
+
+    private bool AcceptsSource(SqlNode item, ref bool converted)
+    {
+        if (SqlSemanticBuilder.RelationalFieldType(item) is not { } type || Target(type) is not { } source) return false;
+        if (source.Kind == Kind) return true;
+        // Only these closed carriers have the SQLite codec's canonical calendar representation.
+        if ((source.Kind, Kind) is not (("date", "timestamp") or ("timestamp", "date")) ||
+            !SqliteJsonFixedInput.EveryBranch(item, branch =>
+                branch is LiteralNode or ParameterNode { ConversionId: null })) return false;
+        converted = true;
+        return true;
+    }
 
     private const string DaysInMonth = "CASE WHEN m=2 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0)) " +
         "WHEN m IN (4,6,9,11) THEN 30 ELSE 31 END";
@@ -191,7 +209,7 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         writer.Write(" FROM utc_value),1)");
     }
 
-    internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, ISqlWriter writer)
+    internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, bool convertsCalendar, ISqlWriter writer)
     {
         // A wrapper leaves a single ISO temporal input unchanged in PostgreSQL.
         // Selected JSON null uses ON ERROR for QUERY, and returns SQL NULL for VALUE.
@@ -211,6 +229,12 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
 
         void WriteResult(string value)
         {
+            if (convertsCalendar)
+            {
+                if (Kind == "date") writer.Write("substr(" + value + ",1,10)");
+                else WriteRounded("(CASE WHEN length(" + value + ")=10 THEN " + value + "||'T00:00:00.000000' ELSE " + value + " END)", writer);
+                return;
+            }
             if (Kind != "timestamptz" || !normalizedLiteral) { WriteRounded(value, writer); return; }
             // Unlike an ordinary SQL/JSON input error, a proved out-of-range
             // instant is a checked conversion failure, including inside WHERE.
