@@ -192,7 +192,8 @@ internal static partial class StructuralDocumentConstructor
             object Array<T>(PostgresResultArrays.Shape<T> shape) => descriptor.Nullability == SqlNullability.Nullable
                 ? operation.Run(shape.Optional) : operation.Run(shape.Required);
         }
-        if (SqlTypeInspection.PostgresEnumLabelName(descriptor) is not null) return Apply(SqlTypes.Text);
+        if (descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && SqlTypeInspection.PostgresEnumResultName(descriptor) is not null)
+            return Apply(SqlTypes.Text);
         if (PostgresExtensionTypes.Name(descriptor) is { } extension)
             return extension switch
             {

@@ -38,6 +38,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     internal ImmutableArray<int> RetainedValueOrdinals { get; init; } = [];
     internal ImmutableArray<RecordNavigationCell> NavigationCells { get; init; }
     internal string? DtoResultType { get; init; }
+    internal PostgresDeclarationRecipe? ProjectedDeclaration { get; init; }
     internal DtoProjection? NestedMapping { get; init; }
     internal ImmutableArray<IInvocationOperation> RoutineValues { get; init; } = [];
     internal ListParameterShape? MembershipList { get; init; }

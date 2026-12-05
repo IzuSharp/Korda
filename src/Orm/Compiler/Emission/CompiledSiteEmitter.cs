@@ -55,7 +55,8 @@ internal static class CompiledSiteEmitter
         {
             if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow || terminal.IsArrayRow) && plan.StructuralQuery is not null) &&
                 !(terminal.IsArrayRow && plan.StructuralInputQuery is not null) &&
-                !(terminal.IsTypedRow && plan.StructuralInputQuery?.RetainedValuesTable is not null) && plan.ScalarExpression?.Declaration?.UsesPortableCarrier != true && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
+                !(terminal.IsTypedRow && plan.StructuralInputQuery?.RetainedValuesTable is not null) && plan.ScalarExpression?.Declaration?.UsesPortableCarrier != true &&
+                plan.StructuralInputQuery?.ProjectedDeclaration is null && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!(plan.DeclaredCommand is not null ? DeclaredCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) :
@@ -190,7 +191,7 @@ internal static class CompiledSiteEmitter
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
         string resultType = terminal is { IsDynamicRecord: true } or { IsTypedRow: true } or { IsArrayRow: true } || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
-            : plan.DtoProjection?.ResultTypeName ?? plan.StructuralInputQuery?.DtoResultType ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
+            : plan.DtoProjection?.ResultTypeName ?? plan.StructuralInputQuery?.DtoResultType ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.StructuralInputQuery?.ProjectedDeclaration?.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
         ImmutableArray<(LocalDeclarationStatementSyntax Original, StatementSyntax Replacement)> declarations = [];
         string helpers, replayQuery;
@@ -308,7 +309,7 @@ internal static class CompiledSiteEmitter
                     var dto = plan.DtoProjection ?? plan.StructuralInputQuery?.NestedMapping;
                     string initializer = dto is not null && dto.OutputFields.Any(field => field.Member.Nested is not null)
                         ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType,
-                            plan.ScalarExpression?.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
+                            plan.ScalarExpression?.Declaration is { UsesPortableCarrier: true } declared ? declared : null, plan.StructuralInputQuery?.ProjectedDeclaration);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     string create = template.RenderRelationCount == 0 ? "new" : Exec + $"CompiledQuery<Args,{resultType}>.ForRenderedRelations";
                     string relations = template.RenderRelationCount == 0 ? "" : ", " + template.RenderRelationCount.ToString(System.Globalization.CultureInfo.InvariantCulture);

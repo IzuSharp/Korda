@@ -34,7 +34,7 @@ internal static class JsonFunctionWriter
     internal static string PathReturningType(SqlTypeDescriptor type, ISqlWriter writer)
     {
         if (PathNumericType(type) is { } numeric) return numeric;
-        if (SqlTypeInspection.PostgresEnumLabelName(type) is { } enumName) return writer.Quote(enumName);
+        if (SqlTypeInspection.PostgresEnumResultName(type) is { } enumName) return writer.Quote(enumName);
         if (PostgresExtensionTypes.Name(type) is { } extension) return "public." + extension;
         if ((PostgresNetworkTypes.Name(type) ?? PostgresIntegerRangeResult.Name(type) ?? PostgresResultArrays.StoreName(type)) is { } native) return "pg_catalog." + native;
         if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "pg_catalog.tid";
@@ -88,7 +88,8 @@ internal static class JsonFunctionWriter
         string? declared = pg && node.Returning is { } target
             ? PostgresNetworkTypes.Name(target) ?? PostgresIntegerRangeResult.Name(target) ??
                 PostgresResultArrays.StoreName(target) ?? PostgresExtensionTypes.Name(target) ??
-                (SqlTypeInspection.PostgresEnumLabelName(target) is not null ? "enum-label" : null)
+                (SqlTypeInspection.PostgresEnumResultName(target) is null ? null :
+                    target.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity ? "enum-label" : "enum-mapped")
             : null;
         if (op is FunctionId.JsonQuery or FunctionId.JsonValue or FunctionId.JsonbQuery or FunctionId.JsonbValue &&
             node.Returning is { } returning && (returning.Id.Value == "timetz" ||
@@ -100,6 +101,7 @@ internal static class JsonFunctionWriter
             var (shape, codec) = (declared ?? returning.Id.Value) switch
             {
                 "enum-label" => ("enum-label", "postgresql.enum.text-labels.v1"),
+                "enum-mapped" => ("enum-mapped", "enum.labels"),
                 "citext" or "hstore" or "ltree" => (declared!, "postgresql.public." + declared + ".v1"),
                 "int4[]" => ("array-int4", null),
                 "int8[]" => ("array-int8", null),
@@ -372,7 +374,7 @@ internal static class JsonFunctionWriter
                         // A SQL NULL array on the right preserves dimensions, lower bounds and SQL NULL.
                         _ when declared is "int4[]" or "int8[]" or "text[]" => ("pg_catalog.array_cat(", ",NULL::pg_catalog." + declared + ")"),
                         _ when declared is "int4range" or "int8range" => ("((", ") OPERATOR(pg_catalog.+) 'empty'::pg_catalog." + declared + ")"),
-                        _ when declared == "enum-label" => ("pg_catalog.textin(pg_catalog.enum_out(", "))"),
+                        _ when declared is "enum-label" or "enum-mapped" => ("pg_catalog.textin(pg_catalog.enum_out(", "))"),
                         _ when declared == "citext" => ("public.citextin(public.citextout(", "))"),
                         _ when declared == "ltree" => ("public.ltree_in(public.ltree_out(", "))"),
                         _ when declared == "hstore" => ("public.hstore_in(public.hstore_out(", "))"),

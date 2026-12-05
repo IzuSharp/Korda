@@ -13023,6 +13023,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.enum-mapped",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "enum.labels"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.hstore",
       "State": "Native",
       "ValidatorIds": [

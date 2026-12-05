@@ -59,7 +59,8 @@ internal static class RoutineValueInputs
     }
 
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
-        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null)
+        SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null,
+        ScopedMultisetQuery? multiset = null, DeclaredJsonProjection? declared = null)
     {
         problem = new(root, "ORMPC004", "The routine requires independently reached, ordered SQL value captures and a closed declaration.");
         var planner = new ScalarExpressionPlanner(model, site, matcher, token) { RetainsCaptureTypeAtSource = true };
@@ -127,7 +128,8 @@ internal static class RoutineValueInputs
                     descriptor, call), comparison);
                 slots.Add(new(slots.Count, raw, descriptor, inputType));
             }
-            IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as Query<object> : multiset.Read(reader, matcher, recipes);
+            IStatementPart? body = declared?.Read(reader, recipes) ?? multiset?.Read(reader, matcher, recipes) ??
+                (IStatementPart?)(reader.Read(root, root.Type!) as Query<object>);
             if (body?.StatementNode is not QueryNode query || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
             {
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
@@ -156,6 +158,7 @@ internal static class RoutineValueInputs
                     ReceiverOperations = reader.ReceiverOperations.ToImmutable(),
                     SurroundingTables = [.. reader.TableReads],
                     DtoResultType = multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,
+                    ProjectedDeclaration = declared?.Declaration,
                     NestedMapping = multiset?.Mapping
                 };
         }

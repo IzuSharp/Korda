@@ -24,6 +24,27 @@ internal static partial class Program
         Check(await Sql.Select(Sql.Param("forecast", Sky.Rain, map.Type)).SingleAsync(session) == Sky.Rain);
         await RoundTrip(connection, services, map.Type.AsNullable(), (Sky?)null);
 
+        var type = map.Type.AsNullable();
+        var row = Table.Define(Sql.Name("native_enum_json_outcomes"));
+        command.CommandText = """CREATE TEMP TABLE native_enum_json_outcomes(d json, f "Sky.State"); INSERT INTO native_enum_json_outcomes VALUES ('{}','PLUIE')""";
+        await command.ExecuteNonQueryAsync();
+        var fallback = row.Column("f", type);
+        var member = Sql.Literal("$.weather");
+        var document = Sql.Value(Sql.Json("""{"weather":"clair"}"""));
+        Check(await Sql.Select(Sql.JsonValue(document, member).Returning(map.Type)).SingleAsync(session) == Sky.Clear);
+        Check(await Sql.Select(Sql.JsonQuery(document, member).Returning(type)
+            .DefaultOnError(Sql.Value((Sky?)Sky.Rain, type))).SingleAsync(session) == Sky.Rain);
+        var stored = row.Column("d", Sql.GetDataType<JsonText?>());
+        Check(await Sql.Select(Sql.JsonValue(stored, member).Returning(type).DefaultOnEmpty(fallback))
+            .From(row).SingleAsync(session) == Sky.Rain);
+        try
+        {
+            await Sql.Select(Sql.JsonValue(Sql.Value(Sql.Json("""{"weather":"unexpected"}""")), member)
+                .Returning(type)).SingleAsync(session);
+            throw new InvalidDataException("An undeclared SQL/JSON enum label passed the registered reader.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-TYPE-008") { }
+
         var parameter = services.Parameters.Create(command, map.Type, Sky.Clear, new(default, -1, 0, "", map.Type.Descriptor));
         Check(parameter is NpgsqlParameter<string> { TypedValue: "clair" } && ((NpgsqlParameter)parameter).DataTypeName == schema + "." + typeName);
         command.Parameters.Add(parameter);

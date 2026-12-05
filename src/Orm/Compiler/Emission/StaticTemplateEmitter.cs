@@ -119,7 +119,8 @@ internal static partial class StaticTemplateEmitter
             $"{profileField}, [{Parameters(template)}], [], \"0.4.0\", {Orm}StatementSessionRequirement.{template.SessionRequirement}, [{rules}], {zeroRowsets})";
     }
 
-    internal static string Flat(RenderedPlan template, string profileField, string resultType, string? singleColumnType, PostgresDeclarationRecipe? portable = null)
+    internal static string Flat(RenderedPlan template, string profileField, string resultType, string? singleColumnType,
+        PostgresDeclarationRecipe? portable = null, PostgresDeclarationRecipe? projected = null)
     {
         if (template.Result is not { } result || result.Columns.IsEmpty || result.Columns.Length != result.Members.Length ||
             singleColumnType is not null && result.Columns.Length != 1 ||
@@ -131,6 +132,10 @@ internal static partial class StaticTemplateEmitter
         if (portable is not null && (!portable.UsesPortableCarrier || result.Columns is not [var only] ||
             only.Type != portable.ValueType.Descriptor || only.ConversionId != portable.CodecId || singleColumnType != portable.ValueType.Keyword ||
             template.Parameters.Any(p => p.Type != portable.ValueType.Descriptor))) throw RewriteVerifier.Invalid("Invalid declared PostgreSQL scalar projection.");
+        if (projected is not null && (portable is not null || projected.EnumName is null ||
+            result.Columns is not [var output] || output.Type != projected.ValueType.Descriptor ||
+            output.ConversionId is not null || singleColumnType != projected.ValueType.Keyword))
+            throw RewriteVerifier.Invalid("Invalid declared PostgreSQL SQL/JSON result.");
         var columns = new List<string>();
         var members = new List<string>();
         for (int i = 0; i < result.Columns.Length; i++)
@@ -141,8 +146,8 @@ internal static partial class StaticTemplateEmitter
                 member.Width != 1 || column.Ordinal != i)
                 throw RewriteVerifier.Invalid("The SQL result does not have contiguous scalar columns.");
             var type = singleColumnType ?? RuntimeType(column.Type);
-            columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type, portable)}, {Literal(column.ConversionId)})");
-            members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type, portable)})");
+            columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type, projected ?? portable)}, {Literal(column.ConversionId)})");
+            members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type, projected ?? portable)})");
         }
         string shape = $"new {Orm}ResultShape([{string.Join(", ", columns)}], [{string.Join(", ", members)}])";
         return QueryTemplate(template, profileField, resultType, shape, portable);

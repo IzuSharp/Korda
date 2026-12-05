@@ -65,7 +65,8 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         SqlTypeId id;
         try { id = SqlSemanticBuilder.QualifiedTypeId(domain ? "pg.domain" : "pg.enum", name); }
         catch (KordaOrmException error) when (error.Code == "KORM-TYPE-001") { return null; }
-        var descriptor = SqlTypeDescriptor.FromMetadata(id, ClrIdentityBuilder.FromSymbol(carrier, compilation), nullability, new());
+        var descriptor = SqlTypeDescriptor.FromMetadata(id, ClrIdentityBuilder.FromSymbol(carrier, compilation), nullability, new())
+            with { HasMetadataEnumCarrier = !domain };
         var scalar = new ScalarValueType(SpecialType.None, carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
             domain ? "Domain" : "Enum", descriptor);
         var route = referenceDomain ? ReferenceDomain : domain ? RegisteredDomain : RegisteredEnum;

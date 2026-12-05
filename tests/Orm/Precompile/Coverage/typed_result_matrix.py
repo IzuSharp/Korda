@@ -85,6 +85,18 @@ def postgres_wire_sites():
             expected = '"Ready"' if receiver == "Value" else r'"\"Ready\""'
             yield method, "string" + ("?" if nullable else ""), expression, "Ready", expected, nullable
 
+    for receiver in ("Value", "Query"):
+        for nullable in (False, True):
+            method = receiver + ("Optional" if nullable else "Required") + "NativeEnum"
+            clr = "WireStatus?" if nullable else "WireStatus"
+            optional = ", SqlNullability.Nullable" if nullable else ""
+            target = (f'Sql.PostgresType<{clr}>(PostgresTypeFamily.Enum, Sql.Name("korda_wire", "native_status"), '
+                      f'"enum.labels", static value => value{optional}).Type')
+            path = "Sql.Value(p, SqlTypes.Text)" if nullable else 'Sql.Literal("$.v")'
+            expression = f"Sql.Json{receiver}(Sql.Value(d), {path}).Returning({target})"
+            expected = "WireStatus.Ready" if receiver == "Value" else "WireStatus.QuotedReady"
+            yield method, clr, expression, "Ready", expected, nullable
+
     for name, clr, sample, value, query_value in (
             ("Citext", "string", "MiXeD", '"MiXeD"', r'"\"MiXeD\""'),
             ("Ltree", "string", "Root.Leaf", '"Root.Leaf"', "null"),
@@ -168,14 +180,18 @@ def write(directory):
     setupCommand.CommandText = "CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public; " +
         "CREATE EXTENSION IF NOT EXISTS ltree WITH SCHEMA public; CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public; " +
         "CREATE SCHEMA IF NOT EXISTS korda_wire; DO $$ BEGIN IF pg_catalog.to_regtype('korda_wire.status') IS NULL THEN " +
-        "CREATE TYPE korda_wire.status AS ENUM ('Ready', '\\"Ready\\"'); END IF; END $$";
+        "CREATE TYPE korda_wire.status AS ENUM ('Ready', '\\"Ready\\"'); END IF; " +
+        "IF pg_catalog.to_regtype('korda_wire.native_status') IS NULL THEN " +
+        "CREATE TYPE korda_wire.native_status AS ENUM ('Ready', '\\"Ready\\"'); END IF; END $$";
     setupCommand.ExecuteNonQuery();
 }
 """
     program = program.replace("using var pg = family", setup + "using var pg = family")
     codecs = """new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs).AddPostgreSqlEnumLabels(
             Sql.PostgresType<string>(PostgresTypeFamily.Enum, Sql.Name("korda_wire", "status"),
-                "postgresql.enum.text-labels.v1", static label => label), ["Ready", "\\"Ready\\""]).Build()"""
+                "postgresql.enum.text-labels.v1", static label => label), ["Ready", "\\"Ready\\""]).AddPostgreSqlEnum(
+                EnumMap<WireStatus>.Create(Sql.Name("korda_wire", "native_status"),
+                    [(WireStatus.Ready, "Ready"), (WireStatus.QuotedReady, "\\"Ready\\"")])).Build()"""
     program = program.replace("PostgreSqlServices.DefaultCodecs", codecs)
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
