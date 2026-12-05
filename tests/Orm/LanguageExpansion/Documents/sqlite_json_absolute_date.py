@@ -95,7 +95,18 @@ def verify_explicit_offsets(directory, run):
             sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
             db.execute("DELETE FROM paths")
             db.execute("INSERT INTO paths VALUES(1,?,?,?)", (path, empty, error))
-            row = db.execute("SELECT * FROM (" + sql + ")", (path,) if kind == "bound" else ()).fetchone()
+            parameters = (path,) if kind == "bound" else ()
+            if instant.startswith("10000-"):
+                # This successful PostgreSQL conversion rounds past the maximum
+                # SQLite UTC result. ON ERROR cannot replace a checked overflow.
+                try:
+                    db.execute("WITH result(v) AS (" + sql + ") SELECT v FROM result WHERE v IS NOT NULL", parameters)
+                except sqlite3.OperationalError as exc:
+                    assert "integer overflow" in str(exc), (name, path, instant, exc)
+                else:
+                    raise AssertionError((name, path, instant, "expected checked overflow"))
+                continue
+            row = db.execute("SELECT * FROM (" + sql + ")", parameters).fetchone()
             assert row == (None if instant == "null" else instant,), (name, path, instant, row)
             db.execute("DROP VIEW IF EXISTS utc_result")
             if kind == "bound":
