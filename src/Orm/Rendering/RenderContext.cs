@@ -82,6 +82,12 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
         return null;
     }
 
+    internal bool OnlyProjectsNullColumn(SqlNode expression, ColumnNode column) =>
+        root is SelectNode { Projection: [var projection], From: TableNode, Joins.IsEmpty: true,
+            GroupBy.IsEmpty: true, Where: NullTestNode { Negated: false, Expression: ColumnNode filtered } } &&
+        ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression) &&
+        filtered == column;
+
     internal void RequireTemporalContext(SlotId slot, JsonTemporalMemberConstraint member) =>
         frozenValueContext = (slot, member);
 

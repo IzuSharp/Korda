@@ -4,6 +4,36 @@ using MySqlConnector;
 
 internal static class JsonFrozenTemporalTests
 {
+    private static void CheckStoredCalendarSource(OrmSession session, SqlProfile profile)
+    {
+        var table = Table.Define(Sql.Name("stored_calendar_source"));
+        var document = table.Column("document", Sql.GetDataType<JsonText?>());
+        var member = Sql.JsonValue(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableDate);
+        var fallback = table.Column("fallback", SqlTypes.NullableDate);
+        var rowDefault = member.DefaultOnEmpty(fallback).DefaultOnError(fallback);
+        var selection = Sql.Select(rowDefault).From(table);
+        foreach (var query in new[] { Sql.Select(member.NullOnError()).From(table), selection,
+            selection.Where(document.IsNotNull()), selection.Where(fallback.IsNull()) })
+        {
+            try
+            {
+                SqlRenderer.Render(query, profile);
+                throw new InvalidDataException("The native DATE coercion admitted an unconstrained stored JSON scalar.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.mysql-family.json-path.temporal-domain") { }
+        }
+        void Execute(string sql) => SqlTemplates.DeclareMutation(sql, profile, []).Bind(ParameterValues.Empty).Execute(session);
+        Execute("CREATE TEMPORARY TABLE stored_calendar_source (document JSON, fallback DATE)");
+        Execute("""INSERT INTO stored_calendar_source VALUES ('{"v":"now"}','1990-01-01'),(NULL,'1991-01-01')""");
+        var skipped = Sql.Select(rowDefault).From(table).Where(Sql.False());
+        var onlyNull = Sql.Select(rowDefault).From(table).Where(document.IsNull());
+        if (SqlRenderer.RenderAndBind(onlyNull, profile).Single(session) is not null)
+            throw new InvalidDataException("A stored SQL NULL reached its date fallback.");
+        if (SqlRenderer.RenderAndBind(skipped, profile).ToList(session).Count != 0)
+            throw new InvalidDataException("The unvisited stored DATE projection evaluated a row.");
+    }
+
     private static void CheckTableDate(OrmSession session, SqlProfile profile)
     {
         void Execute(string sql) => SqlTemplates.DeclareMutation(sql, profile, []).Bind(ParameterValues.Empty).Execute(session);
@@ -140,6 +170,7 @@ internal static class JsonFrozenTemporalTests
 
     internal static void Run(OrmSession session, SqlProfile profile)
     {
+        CheckStoredCalendarSource(session, profile);
         CheckTableDate(session, profile);
         if (profile.Family == DatabaseFamily.MySql) CheckStoredDatePath(session, profile);
         JsonFrozenUtcTests.Run(session, profile);

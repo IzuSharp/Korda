@@ -142,6 +142,13 @@ internal static class JsonFunctionWriter
             {
                 if (family == DatabaseFamily.MariaDb && MariaRowSelectorDate.TryWrite(node, writer)) return;
                 if (node.Returning?.Id.Value == "date" && MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return;
+                if (node.Returning?.Id.Value == "date" && node.Arguments is
+                    [ColumnNode storedDocument, LiteralNode { Value: TypedLiteral.TextValue storedPath }] &&
+                    MySqlJsonMemberChain.Parse(storedPath.Value, includeSimplePaths: true) is { } navigation &&
+                    !navigation.Steps.Any(step => step is MySqlJsonMemberChain.ItemMethod) &&
+                    (writer is not RenderContext visited || visited.FrozenProjectionRuns(node) != false &&
+                        !visited.OnlyProjectsNullColumn(node, storedDocument)))
+                    throw Unsupported("document.mysql-family.json-path.temporal-domain");
                 if (writer is RenderContext context) MySqlBoundJsonQueryTemporal.CheckValueContext(node, context);
                 node = MySqlDocumentPathWriter.RequiredValueWire(node, writer);
             }
