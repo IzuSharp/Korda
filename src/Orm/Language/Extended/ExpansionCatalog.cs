@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "c6209bd58bfef04ea49aeb6b023298a831c56395173e792e4c1071ff21772b4a";
+    internal const string Hash = "8013fdca3cb7f9c6c197e221898db4689d845119f73e99d857ef430e9d11d448";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17340,6 +17340,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.member-chain", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.required-number", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.required-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.required-temporal", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.required-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.root-ascii-member.bound-or-literal.nullable-text", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.root-ascii-member", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.root-object-wildcard.bound-or-literal.nullable-text", SqlCapabilityState.Emulated,
@@ -25143,6 +25145,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.member-chain", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.required-number", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.required-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-value.required-temporal", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.required-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.root-ascii-member.bound-or-literal.nullable-text", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.root-ascii-member", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-value.root-object-wildcard.bound-or-literal.nullable-text", SqlCapabilityState.Emulated,

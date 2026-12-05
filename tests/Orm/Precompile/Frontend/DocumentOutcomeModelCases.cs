@@ -109,6 +109,35 @@ internal static partial class ArrayQueryCases
             !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(integerCompilation, plan, out _, out _)))
             throw new InvalidDataException("Unsigned and Int8 JSON results must retain their typed field through the outcome chain.");
 
+        var temporalSource = SourceText.From("""
+            using System; using Korda.Orm; using Korda.Orm.Execution;
+            class TemporalDefaults {
+                TimeOnly Read(OrmSession s, JsonText? doc, TimeOnly fallback) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v")).Returning(SqlTypes.Time.Precision(3))
+                        .DefaultOnError(Sql.Value(fallback, SqlTypes.Time.Precision(3)))).Single(s);
+                DateTime? Optional(OrmSession s, JsonText? doc, DateTime? fallback) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp.Precision(0))
+                        .DefaultOnEmpty(Sql.Value(fallback, SqlTypes.NullableTimestamp.Precision(0)))).Single(s);
+                TimeOnly Changing(OrmSession s, JsonText? doc, TimeOnly fallback, int digits) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v")).Returning(SqlTypes.Time.Precision(3))
+                        .DefaultOnError(Sql.Value(fallback, SqlTypes.Time.Precision(digits)))).Single(s);
+            }
+            """, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var temporalTree = CSharpSyntaxTree.ParseText(temporalSource, path: Path.GetFullPath("TemporalDefaults.cs"));
+        var temporalCompilation = basis.AddSyntaxTrees(temporalTree);
+        var temporalSites = FluentFrontend.Analyze(temporalCompilation, temporalTree, temporalTree.FilePath,
+            Convert.ToHexStringLower(temporalSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, mysqlProfiles,
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).ToArray();
+        if (temporalSites.Length != 3 || temporalSites[2].Plan is not null || temporalSites[2].Diagnostic?.Code != "ORMPC012")
+            throw new InvalidDataException("Unexpected temporal capture classification: " + string.Join(", ", temporalSites.Select(s => s.Diagnostic)));
+        foreach (var site in temporalSites.Take(2))
+        {
+            if (site.Plan is not { } plan || plan.Variants.Single().Templates.Count != mysqlProfiles.Length ||
+                !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(temporalCompilation, plan, out var edit, out _))
+                throw new InvalidDataException("A fixed temporal capture lost its precision: " + site.Diagnostic);
+            Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(temporalCompilation, [edit]);
+        }
+
         const string sqliteCases = """
             using Korda.Orm; using Korda.Orm.Execution;
             class SqliteDocumentOutcomes {

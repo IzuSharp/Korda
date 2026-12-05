@@ -43,33 +43,41 @@ internal static class MySqlOutcomeRuleCases
             throw new Exception("Invalid numeric query rule produced SQL.");
         }
         var numberRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.required-number");
-        CheckRequiredNumber(SqlTypes.Int8, SqlTypes.NullableInt8, (sbyte)-1);
-        CheckRequiredNumber(SqlTypes.UInt8, SqlTypes.NullableUInt8, (byte)1);
-        CheckRequiredNumber(SqlTypes.Int16, SqlTypes.NullableInt16, (short)-1);
-        CheckRequiredNumber(SqlTypes.UInt16, SqlTypes.NullableUInt16, (ushort)1);
-        CheckRequiredNumber(SqlTypes.Int32, SqlTypes.NullableInt32, -1);
-        CheckRequiredNumber(SqlTypes.UInt32, SqlTypes.NullableUInt32, 1u);
-        CheckRequiredNumber(SqlTypes.Int64, SqlTypes.NullableInt64, -1L);
-        CheckRequiredNumber(SqlTypes.UInt64, SqlTypes.NullableUInt64, 1uL);
-        CheckRequiredNumber(SqlTypes.Float32, SqlTypes.NullableFloat32, 1.25f);
-        CheckRequiredNumber(SqlTypes.Float64, SqlTypes.NullableFloat64, 1.25);
-        CheckRequiredNumber(SqlTypes.Decimal.Precision(7, 2), SqlTypes.NullableDecimal.Precision(7, 2), 1.25m);
+        CheckRequiredValue(numberRule, SqlTypes.Int8, SqlTypes.NullableInt8, (sbyte)-1);
+        CheckRequiredValue(numberRule, SqlTypes.UInt8, SqlTypes.NullableUInt8, (byte)1);
+        CheckRequiredValue(numberRule, SqlTypes.Int16, SqlTypes.NullableInt16, (short)-1);
+        CheckRequiredValue(numberRule, SqlTypes.UInt16, SqlTypes.NullableUInt16, (ushort)1);
+        CheckRequiredValue(numberRule, SqlTypes.Int32, SqlTypes.NullableInt32, -1);
+        CheckRequiredValue(numberRule, SqlTypes.UInt32, SqlTypes.NullableUInt32, 1u);
+        CheckRequiredValue(numberRule, SqlTypes.Int64, SqlTypes.NullableInt64, -1L);
+        CheckRequiredValue(numberRule, SqlTypes.UInt64, SqlTypes.NullableUInt64, 1uL);
+        CheckRequiredValue(numberRule, SqlTypes.Float32, SqlTypes.NullableFloat32, 1.25f);
+        CheckRequiredValue(numberRule, SqlTypes.Float64, SqlTypes.NullableFloat64, 1.25);
+        CheckRequiredValue(numberRule, SqlTypes.Decimal.Precision(7, 2), SqlTypes.NullableDecimal.Precision(7, 2), 1.25m);
 
-        void CheckRequiredNumber<T>(SqlType<T> required, SqlType<T?> optional, T fallback) where T : struct
+        var temporalRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.required-temporal");
+        CheckRequiredValue(temporalRule, SqlTypes.Date, SqlTypes.NullableDate, new DateOnly(2000, 2, 29));
+        for (int precision = 0; precision <= 6; precision++)
+        {
+            CheckRequiredValue(temporalRule, SqlTypes.Time.Precision(precision), SqlTypes.NullableTime.Precision(precision), new TimeOnly(12, 34));
+            CheckRequiredValue(temporalRule, SqlTypes.Timestamp.Precision(precision), SqlTypes.NullableTimestamp.Precision(precision), new DateTime(2000, 2, 29, 12, 34, 0));
+        }
+
+        void CheckRequiredValue<T>(DialectCapability rule, SqlType<T> required, SqlType<T?> optional, T fallback) where T : struct
         {
             var a = Sql.JsonValue(document, path).Returning(required).DefaultOnError(Sql.Value(fallback, required));
             var b = Sql.JsonValue(document, path).Returning(optional).DefaultOnError(Sql.Value((T?)fallback, optional));
             var renderer = new TestWriter(profile, _ => { });
             if (a.Type != required || b.Type != optional || renderer.Render(a.Node) != renderer.Render(b.Node))
                 throw new Exception($"Required {required.Descriptor} changed its conversion SQL on {profile.Family}.");
-            foreach (var bad in new[] { numberRule with { Phase = ExpansionPhase.AfterDialect },
-                numberRule with { LoweringRuleId = "document.json-table-path.boolean" } })
+            foreach (var bad in new[] { rule with { Phase = ExpansionPhase.AfterDialect },
+                rule with { LoweringRuleId = "document.json-table-path.boolean" } })
             {
                 var invalid = profile with { Rules = new WrongRule(bad) };
-                try { _ = new TestWriter(invalid, _ => throw new Exception("Invalid numeric rule visited an operand.")).Render(a.Node); }
+                try { _ = new TestWriter(invalid, _ => throw new Exception("Invalid required-result rule visited an operand.")).Render(a.Node); }
                 catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" &&
                     e.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
-                throw new Exception($"Invalid numeric RETURNING rule accepted for {required.Descriptor}.");
+                throw new Exception($"Invalid RETURNING rule accepted for {required.Descriptor}.");
             }
         }
         var uuidRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-path.scalar.uuid");

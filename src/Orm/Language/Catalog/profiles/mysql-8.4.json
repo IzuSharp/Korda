@@ -21977,6 +21977,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-value.required-temporal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.required-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-value.root-ascii-member.bound-or-literal.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
