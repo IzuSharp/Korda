@@ -4,7 +4,7 @@ namespace Korda.Orm;
 
 internal static class SemanticValidation
 {
-    internal static void Validate(SqlNode root, SqlProfile profile)
+    internal static IDialectRules Validate(SqlNode root, SqlProfile profile)
     {
         switch (root)
         {
@@ -21,9 +21,13 @@ internal static class SemanticValidation
                 SqlSemanticBuilder.CompleteDdl(ddl);
                 break;
         }
+        var rules = profile.Rules ?? throw new KordaOrmException("KORM-DIALECT-001", "render.requires-profile-factory",
+            $"Feature 'Fluent Render without {profile.Family}Profile.Create' is not supported by profile '{profile.Family}'.")
+            { Profile = profile, ExpressionPath = "Profile.Rules" };
         RelationalValidator.ValidateProfile(root, profile);
         DmlValidator.ValidateProfile(root, profile);
         SqlFragmentWriter.ValidateProfiles(root, profile);
+        return rules;
     }
 
     internal static ImmutableArray<ListParameterShape> Lists(SqlNode root, RenderShape shape)
