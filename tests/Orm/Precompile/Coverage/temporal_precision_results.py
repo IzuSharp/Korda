@@ -150,6 +150,7 @@ def write(directory):
         ("UtcArrayValue", '{"v":["2000-01-01T00:00:00.123456+05:45"]}', "$.v", False, error),
         ("UtcJsonNull", '{"v":null}', "$.v", False, "(DateTimeOffset?)null"),
         ("UtcQueryNull", '{"v":null}', "$.v", True, error),
+        ("UtcSplitOffset", '{"v":"2000-02-29 040506-04:30"}', "$.v", True, error),
         ("UtcAbsent", "{}", "$.v", False, empty),
         ("UtcStrict", "{}", "strict $.v", True, error),
     ):

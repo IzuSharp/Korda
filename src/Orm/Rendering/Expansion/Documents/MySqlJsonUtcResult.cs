@@ -60,6 +60,8 @@ internal static class MySqlJsonUtcResult
                     match = query ? FixedMatch.Error : FixedMatch.SqlNull;
                 else if (!query && item.ValueKind is JsonValueKind.Array or JsonValueKind.Object)
                     match = FixedMatch.Error;
+                else if (item.ValueKind == JsonValueKind.String && SqliteJsonTemporalLiteral.InvalidCompactClockWithOffset(item.GetString().AsSpan()))
+                    match = FixedMatch.Error;
                 else if (AbsoluteWire(item, precision, query) is { } absolute)
                 {
                     wire = absolute;
