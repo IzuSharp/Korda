@@ -317,9 +317,13 @@ internal static class SqliteJsonPathWriter
                     // SELECT intact, with its own aggregate, ordering and correlation.
                     correlated |= QuantifiedComparisons.OuterReferences(source).Count != 0;
                     return true;
+                case NullabilityNode { ConversionId: null }:
+                case CaseNode { ConversionId: null }:
+                case FunctionNode { Function: FunctionId.Coalesce, ConversionId: null, Distinct: false }:
                 case JsonConstructionNode:
-                    // Built-in scalar JSON expressions are deterministic in their children.
-                    // Inspect both outcome arms and every sibling for an outer reference.
+                    // These operations introduce no independent volatility. A fixed document
+                    // inside a conditional can be reused even without an outer row reference.
+                    // Inspect every operand, including conditions and unselected alternatives.
                     bool stableInputs = true;
                     foreach (var child in QueryExpressions.Children(operand)) stableInputs &= ScalarInput(child);
                     return stableInputs && Scalar(operand);
