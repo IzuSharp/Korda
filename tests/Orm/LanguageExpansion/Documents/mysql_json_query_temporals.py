@@ -15,6 +15,19 @@ LITERALS = {
     "old": (["1999-12-31T23:59:59.999500"], "$[0]", "datetime(3)", "1999-12-31 23:59:59.999"),
     "new": (["2000-01-01 23:59:59.999500"], "$[0]", "datetime(3)", "2000-01-02 00:00:00.000"),
 }
+# PostgreSQL can represent the unrounded year and the following midnight. The
+# MySQL-family provider declares a calendar and fractional upper bound, so its
+# ON ERROR arm must also catch a result that rounds across that bound.
+BOUNDARIES = {
+    "stamp-outside": ("9999-12-31T23:59:59.500000", "datetime(6)", "9999-12-31 23:59:59.5", "2004-05-06 04:05:06"),
+    "stamp-edge": ("9999-12-31T23:59:59.499999", "datetime(6)", "9999-12-31 23:59:59.499999", "9999-12-31 23:59:59.499999"),
+    "stamp-round-past": ("9999-12-31T23:59:59.499500", "datetime(3)", "9999-12-31 23:59:59.5", "2004-05-06 04:05:06"),
+    "stamp-round-inside": ("9999-12-31T23:59:59.499499", "datetime(3)", "9999-12-31 23:59:59.499", "9999-12-31 23:59:59.499"),
+    "stamp-next-year": ("9999-12-31T23:59:59.500001", "datetime(0)", "10000-01-01 00:00:00", "2004-05-06 04:05:06"),
+    "clock-next-day": ("23:59:59.999500", "time(3)", "24:00:00", "04:05:06"),
+    "clock-last": ("23:59:59.999499", "time(3)", "23:59:59.999", "23:59:59.999"),
+    "date-too-early": ("0999-02-03", "date", "0999-02-03", "2004-05-06"),
+}
 TYPENAMES = {
     "date-type": ("$.v.type()", "date", "2001-02-03", "2004-05-06"),
     "strict-time-type": ("strict $.v.type()", "time(3)", "01:02:03.000", "04:05:06.000"),
@@ -78,6 +91,11 @@ def verify_oracle(run):
                 expressions.append(f"SELECT coalesce(JSON_QUERY({source},'{path}' RETURNING {wire.replace('datetime','timestamp')} "
                                    f"{wrapper} DEFAULT '{empty}' ON EMPTY DEFAULT '{error}' ON ERROR)::text, 'NULL')")
                 expected.append((name, wire, typename_result(name, doc, empty, error)))
+    for wrapper in WRAPPERS.values():
+        queries = [f"SELECT JSON_QUERY('{json.dumps(token)}'::jsonb,'$' RETURNING {wire.replace('datetime','timestamp')} "
+                   f"{wrapper} ERROR ON ERROR)::text" for token, wire, _, _ in BOUNDARIES.values()]
+        raw = run(";\n".join(queries)).splitlines()
+        assert raw == [value for _, _, value, _ in BOUNDARIES.values()], (wrapper, raw)
     for mode in ROW_PATHS:
         for _, document, empty, error, wanted in row_results(mode):
             source = "NULL::jsonb" if document is None else "'" + json.dumps(document) + "'::jsonb"
@@ -98,6 +116,10 @@ def verify(client, family, directory, env=None):
             statements += ["CREATE TEMPORARY TABLE result AS " + source, "SELECT n FROM result",
                            "SHOW COLUMNS FROM result", "DROP TEMPORARY TABLE result"]
             expected += [("value", wire, value), ("column", wire, wire)]
+        for name, (_, wire, _, value) in BOUNDARIES.items():
+            query = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
+            statements.append(query)
+            expected.append(("value", wire, value))
         for name, (_, wire, empty, error) in TYPENAMES.items():
             query = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
             statements += ["SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q"]
@@ -120,6 +142,16 @@ def verify(client, family, directory, env=None):
             assert row.split("\t")[1].lower() == wanted, (family, row, wanted)
         else:
             assert canonical(wire, row) == canonical(wire, wanted), (family, wire, row, wanted)
+
+    def boundary(label):
+        sql = (directory / f"{prefix}-query-temporal-boundary-{label}.sql").read_text()
+        return subprocess.run([*client, "--batch", "--skip-column-names"], input=sql + ";", capture_output=True, text=True, env=env)
+    inside = boundary("error-inside")
+    assert inside.returncode == 0 and inside.stdout.strip() == "9999-12-31 23:59:59.499999", (family, inside)
+    outside = boundary("error-outside")
+    assert outside.returncode and ("1690 (22003)" if family == "mysql" else "1242 (21000)") in outside.stderr, (family, outside)
+    missing = boundary("null")
+    assert missing.returncode == 0 and missing.stdout.strip() == "NULL", (family, missing)
 
     source = (directory / f"{prefix}-query-temporal-errors.sql").read_text()
     for document, mysql_code in (({}, "3966 (22035)"), ({"v": False}, "1690 (22003)")):

@@ -26,8 +26,7 @@ internal static class MySqlJsonQueryTemporalWriter
                 SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps) return false;
             using var json = JsonDocument.Parse(raw.Value);
             if (!SqliteJsonLiteralInput.TrySelectPortable(json.RootElement, steps, out var selected) ||
-                LiteralWire(selected, store) is not { } value) return false;
-            wire = value;
+                !TryLiteralWire(selected, store, out wire)) return false;
         }
 
         var profile = writer.Profile;
@@ -51,7 +50,7 @@ internal static class MySqlJsonQueryTemporalWriter
         // A fixed literal and a fixed selector proved a single result. Keep both
         // SQL defaults in their original lazy branches without sending a possibly
         // large or non-binary64 JSON sibling through MySQL's binary JSON parser.
-        if (wire is not null) writer.Write("(SELECT 1 AS present)");
+        if (!typeName) writer.Write("(SELECT 1 AS present)");
         else if (mariaColumn is not null) MariaJsonColumnMembers.WriteCardinalitySource(mariaColumn, chain, writer);
         else chain.Write(document, false, writer, keepNumberText: profile.Family == DatabaseFamily.MySql);
         writer.Write(" AS " + alias + ")");
@@ -75,8 +74,11 @@ internal static class MySqlJsonQueryTemporalWriter
     // PostgreSQL's temporal input ignores punctuation around a singleton value.
     // Distinct values inside an array, session-relative words and ambiguous date
     // formats require other semantic and physical-domain proofs.
-    private static string? LiteralWire(JsonElement item, string store)
+    // A recognized input outside the provider's physical range takes ON ERROR.
+    // An unknown spelling still needs a separate input grammar before admission.
+    private static bool TryLiteralWire(JsonElement item, string store, out string? wire)
     {
+        wire = null;
         while (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
         string? text = item.ValueKind switch
         {
@@ -84,10 +86,14 @@ internal static class MySqlJsonQueryTemporalWriter
             JsonValueKind.Number => item.GetRawText(),
             _ => null
         };
-        if (text is null) return null;
+        if (text is null) return false;
         var culture = CultureInfo.InvariantCulture;
         if (store == "DATE")
-            return Date(text) is { } date ? date.ToString("yyyy-MM-dd", culture) : null;
+        {
+            if (Date(text) is not { } date) return false;
+            if (date.Year >= 1000) wire = date.ToString("yyyy-MM-dd", culture);
+            return true;
+        }
 
         int precision = store[^2] - '0';
         bool time = MySqlJsonTemporal.IsTime(store);
@@ -95,20 +101,23 @@ internal static class MySqlJsonQueryTemporalWriter
         if (time)
         {
             if (!TimeOnly.TryParseExact(text, ["HH:mm:ss", "HH:mm:ss.FFFFFF"], culture, DateTimeStyles.None, out var clock))
-                return null;
+                return false;
             value = DateOnly.MinValue.ToDateTime(clock);
         }
         else if (Date(text) is { } day) value = day.ToDateTime(TimeOnly.MinValue);
         else if (!DateTime.TryParseExact(text, ["yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd'T'HH:mm:ss.FFFFFF",
-                "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm:ss.FFFFFF"], culture, DateTimeStyles.None, out value) || value.Year < 1000)
-            return null;
+                "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm:ss.FFFFFF"], culture, DateTimeStyles.None, out value))
+            return false;
 
         long scale = 10;
         for (int i = precision; i < 6; i++) scale *= 10;
         long bias = scale / 2 - (!time && value.Year < 2000 ? 1 : 0);
         long ticks = (value.Ticks + bias) / scale * scale;
-        if (ticks > DateTime.MaxValue.Ticks || time && ticks >= TimeSpan.TicksPerDay) return null;
-        return new DateTime(ticks).ToString(time ? "HH:mm:ss.ffffff" : "yyyy-MM-dd HH:mm:ss.ffffff", culture);
+        if (ticks > DateTime.MaxValue.Ticks || time && ticks >= TimeSpan.TicksPerDay) return true;
+        var rounded = new DateTime(ticks);
+        if (!time && (!MySqlJsonTemporal.TimestampFits(value) || !MySqlJsonTemporal.TimestampFits(rounded))) return true;
+        wire = rounded.ToString(time ? "HH:mm:ss.ffffff" : "yyyy-MM-dd HH:mm:ss.ffffff", culture);
+        return true;
     }
 
     private static DateOnly? Date(string text)
@@ -116,9 +125,9 @@ internal static class MySqlJsonQueryTemporalWriter
         if (text == "epoch") return new DateOnly(1970, 1, 1);
         var culture = CultureInfo.InvariantCulture;
         if (DateOnly.TryParseExact(text, ["yyyy-MM-dd", "yyyyMMdd"], culture, DateTimeStyles.None, out var date))
-            return date.Year >= 1000 ? date : null;
+            return date;
         if (text.Length != 8 || text[4] != '-' ||
-            !int.TryParse(text.AsSpan(0, 4), NumberStyles.None, culture, out int year) || year < 1000 ||
+            !int.TryParse(text.AsSpan(0, 4), NumberStyles.None, culture, out int year) || year < 1 ||
             !int.TryParse(text.AsSpan(5), NumberStyles.None, culture, out int ordinal) ||
             ordinal < 1 || ordinal > (DateTime.IsLeapYear(year) ? 366 : 365)) return null;
         return new DateOnly(year, 1, 1).AddDays(ordinal - 1);
