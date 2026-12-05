@@ -58,16 +58,61 @@ internal static class MySqlJsonUtcLiteralCases
             File.WriteAllText(Path.Combine(directory, $"{family}-utc-type-{label}-error.sql"), "SELECT " + sql);
         }
 
-        foreach (var token in new[] { "now", "2000-01-01T00:00:00", "04/05/2001 06:07:08+00", "epoch", "infinity",
-                     "1970-01-01T00:00:00.999999Z", "2038-01-19T03:14:07.500000Z" })
+        foreach (var (token, missing) in new[] {
+                     (" now ", "temporal-transaction-start"), ("today", "temporal-transaction-start"),
+                     ("04/05/2001 06:07:08+00", "temporal-date-order"), ("2000-01-01T00:00:00", "temporal-session-zone"),
+                     ("2000-01-01 00:00:00 America/New_York", "temporal-zone-rules")
+                 })
+        {
+            var document = Sql.Literal(Sql.Json("{\"v\":\"" + token + "\"}"));
+            var member = Sql.Literal("$.v");
+            foreach (var field in new[] { Sql.JsonValue(document, member), Sql.JsonQuery(document, member),
+                         Sql.JsonQuery(document, member).WithConditionalWrapper(), Sql.JsonQuery(document, member).WithUnconditionalWrapper() })
+                Reject(field.Returning(SqlTypes.NullableTimestampTz).DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(invalid)).Node, missing);
+        }
+
+        var escaped = Sql.Literal(Sql.Json("""{"v":"\tNOW\n"}"""));
+        var selector = Sql.Literal("$.v");
+        Reject(Sql.JsonValue(escaped, selector).Returning(SqlTypes.NullableTimestampTz).NullOnError().Node, "temporal-transaction-start");
+        foreach (var (label, field) in new[] { ("query", Sql.JsonQuery(escaped, selector)),
+                     ("conditional", Sql.JsonQuery(escaped, selector).WithConditionalWrapper()),
+                     ("array", Sql.JsonQuery(escaped, selector).WithUnconditionalWrapper()) })
+        {
+            var result = field.Returning(SqlTypes.NullableTimestampTz).DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(invalid));
+            string sql = new TestWriter(profile, _ => { }).Render(result.Node);
+            File.WriteAllText(Path.Combine(directory, $"{family}-utc-escaped-{label}.sql"), "SELECT " + sql + " AS n");
+            foreach (bool fail in new[] { false, true })
+            {
+                var policy = field.Returning(SqlTypes.NullableTimestampTz);
+                var observed = fail ? policy.NullOnEmpty().ErrorOnError() : policy.ErrorOnEmpty().NullOnError();
+                string branch = fail ? "fail" : "null";
+                File.WriteAllText(Path.Combine(directory, $"{family}-utc-escaped-{label}-{branch}.sql"),
+                    "SELECT " + new TestWriter(profile).Render(observed.Node));
+            }
+        }
+
+        // A bound value, a captured selector or an invalid JSONB sibling cannot establish the selected clock dependency.
+        Reject(Sql.JsonValue(Sql.Value(source), selector).Returning(SqlTypes.NullableTimestampTz).Node, null);
+        Reject(Sql.JsonQuery(Sql.Literal(Sql.Json("""{"v":"now"}""")), Sql.Value(Sql.Param("path", SqlTypes.Text))).Returning(SqlTypes.NullableTimestampTz).Node, null);
+        Reject(Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":"now","bad":1e131072}""")), selector).Returning(SqlTypes.NullableTimestampTz).Node, null);
+        foreach (var token in new[] { "epoch", "infinity", "1970-01-01T00:00:00.999999Z", "2038-01-19T03:14:07.500000Z" })
         {
             var document = Sql.Literal(Sql.Json("\"" + token + "\""));
             foreach (var field in new[] { Sql.JsonValue(document, Sql.Literal("$")), Sql.JsonQuery(document, Sql.Literal("$")) })
+                Reject(field.Returning(SqlTypes.NullableTimestampTz).Node, null);
+        }
+
+        void Reject(SqlNode node, string? missing)
+        {
+            const string prefix = "document.mysql-family.json-path.temporal-";
+            try { new TestWriter(profile, _ => { }).Render(node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001")
             {
-                try { new TestWriter(profile).Render(field.Returning(SqlTypes.NullableTimestampTz).Node); }
-                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001") { continue; }
-                throw new InvalidOperationException("Admitted unproved UTC input " + token);
+                if (missing is null ? !error.Operation.StartsWith(prefix, StringComparison.Ordinal) :
+                    error.Operation == "document.mysql-family.json-path." + missing && error.Profile == profile) return;
+                throw new InvalidOperationException($"Wrong UTC diagnostic {error.Operation} for {missing ?? "an unproved input"}.", error);
             }
+            throw new InvalidOperationException("An unproved UTC input was admitted.");
         }
     }
 }

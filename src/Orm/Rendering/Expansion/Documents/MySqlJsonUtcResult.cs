@@ -22,14 +22,17 @@ internal static class MySqlJsonUtcResult
             (parameter.Type == Sql.JsonType.Descriptor || parameter.Type == Sql.NullableJsonType.Descriptor) &&
             chain.Steps is [MySqlJsonMemberChain.ItemMethod { Size: false }];
         string? wire = null;
+        string? missingContext = null;
         var match = FixedMatch.Error;
         if (!rootTypeName)
         {
             if (node.Arguments[0] is not LiteralNode document ||
                 document.Type != Sql.JsonType.Descriptor && document.Type != Sql.NullableJsonType.Descriptor ||
                 SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps ||
-                !TryLiteral(document, steps, strict, query, precision, out match, out wire)) return false;
+                !TryLiteral(document, steps, strict, query, precision, out match, out wire, out missingContext)) return false;
         }
+
+        if (missingContext is not null) throw MySqlJsonTemporal.MissingContext(writer, query, missingContext);
 
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
@@ -45,15 +48,30 @@ internal static class MySqlJsonUtcResult
     }
 
     private static bool TryLiteral(LiteralNode document, List<SqliteJsonSequenceWriter.Step> steps, bool strict,
-        bool query, int precision, out FixedMatch match, out string? wire)
+        bool query, int precision, out FixedMatch match, out string? wire, out string? missingContext)
     {
         wire = null;
+        missingContext = null;
         match = FixedMatch.SqlNull;
         if (document.Value is TypedLiteral.TextValue raw)
         {
             using var json = JsonDocument.Parse(raw.Value);
             if (SqliteJsonLiteralInput.TrySelectPortable(json.RootElement, steps, out var item))
             {
+                // The reason applies to the selected string, before QUERY serializes any wrapper.
+                if (item.ValueKind == JsonValueKind.String)
+                {
+                    string text = item.GetString()!;
+                    missingContext = SqlJsonTemporalContext.Missing(text, "timestamptz", query);
+                    if (missingContext is not null) return true;
+                    // A serialized tab, CR or LF is an escape sequence in QUERY. The same
+                    // decoded word needs transaction start in VALUE, but fails QUERY conversion.
+                    if (query && SqlJsonTemporalContext.Missing(text, "timestamptz", false) == "temporal-transaction-start")
+                    {
+                        match = FixedMatch.Error;
+                        return true;
+                    }
+                }
                 if (query)
                     while (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
                 if (item.ValueKind == JsonValueKind.Null)

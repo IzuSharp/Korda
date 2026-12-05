@@ -38,6 +38,7 @@ def cases():
 
 def verify_oracle(run):
     verify_type_oracle(run)
+    verify_context_oracle(run)
     selects, values = [], []
     for label, mode, doc, digits, wrapper, expected in cases():
         receiver = "JSON_VALUE" if mode == "value" else "JSON_QUERY"
@@ -53,6 +54,7 @@ def verify_oracle(run):
 
 def verify(client, family, directory, env=None):
     verify_type_input(client, family, directory, env)
+    verify_escaped_input(client, family, directory, env)
     prefix = "MySql" if family == "mysql" else "MariaDb"
     statements = [f"SET time_zone='+00:00',@empty='{EMPTY}',@error='{ERROR}'"]
     expected = []
@@ -123,3 +125,49 @@ def verify_type_input(client, family, directory, env):
                 assert result.returncode == 0 and result.stdout.strip() == "NULL", (family, mode, result)
             else:
                 assert result.returncode and f"ERROR {code} (" in result.stderr, (family, mode, result)
+
+def verify_context_oracle(run):
+    for style, slash in (("MDY", "2001-04-05 06:07:08"), ("DMY", "2001-05-04 06:07:08"), ("YMD", "NULL")):
+        for zone, local in (("UTC", "2000-01-01 00:00:00"), ("Asia/Tokyo", "1999-12-31 15:00:00")):
+            statements = [f"SET DateStyle='ISO,{style}'", f"SET TimeZone='{zone}'", "BEGIN"]
+            expected = []
+            for mode, wrapper in WRAPPERS.items():
+                receiver = "JSON_VALUE" if mode == "value" else "JSON_QUERY"
+                def convert(text):
+                    source = json.dumps({"v": text}).encode().hex()
+                    return (f"{receiver}(convert_from(decode('{source}','hex'),'UTF8')::jsonb,'$.v' RETURNING timestamptz"
+                            f" {wrapper} NULL ON ERROR)")
+                rows = [("04/05/2001 06:07:08+00", slash), ("2000-01-01T00:00:00", local),
+                        ("2000-01-01 00:00:00 America/New_York", "2000-01-01 05:00:00"),
+                        ("2000-07-01 00:00:00 America/New_York", "2000-07-01 04:00:00")]
+                for token, result in rows:
+                    statements.append(f"SELECT coalesce(({convert(token)} AT TIME ZONE 'UTC')::text, 'NULL')")
+                    expected.append(result)
+                for token in (" now ", "\tNOW\n"):
+                    statements.append(f"SELECT coalesce(({convert(token)} = transaction_timestamp())::text, 'NULL')")
+                    expected.append("true" if mode == "value" or token == " now " else "NULL")
+                # The same already-open transaction must continue to see its original start.
+                statements.append("DO $$ BEGIN PERFORM pg_sleep(0.002); END $$")
+                statements.append(f"SELECT ({convert('now')} = transaction_timestamp())::text")
+                expected.append("true")
+            assert run(";".join([*statements, "ROLLBACK"])).splitlines() == expected, (style, zone)
+
+
+def verify_escaped_input(client, family, directory, env):
+    prefix = "MySql" if family == "mysql" else "MariaDb"
+    args = [*client, "--batch", "--raw", "--skip-column-names"]
+    for wrapper in ("query", "conditional", "array"):
+        base = directory / f"{prefix}-utc-escaped-{wrapper}.sql"
+        ddl = "CREATE TEMPORARY TABLE observed AS " + base.read_text()
+        sql = (f"SET time_zone='+00:00',@empty='{EMPTY}',@error='{ERROR}',@s=CONVERT(0x{ddl.encode().hex()} USING utf8mb4);"
+               "PREPARE q FROM @s; EXECUTE q USING @empty,@error; SELECT n FROM observed; SHOW COLUMNS FROM observed")
+        value, column = subprocess.check_output(args, input=sql, text=True, env=env).splitlines()
+        assert datetime.fromisoformat(value) == datetime.fromisoformat(ERROR) and column.split("\t")[1:3] == ["datetime(6)", "YES"]
+        for branch in ("fail", "null"):
+            sql = base.with_stem(base.stem + "-" + branch).read_text()
+            result = subprocess.run(args, input=sql, text=True, env=env, capture_output=True)
+            if branch == "fail":
+                code = 1690 if family == "mysql" else 1242
+                assert result.returncode and f"ERROR {code} (" in result.stderr, (family, wrapper, result)
+            else:
+                assert result.returncode == 0 and result.stdout.strip() == "NULL", (family, wrapper, result)
