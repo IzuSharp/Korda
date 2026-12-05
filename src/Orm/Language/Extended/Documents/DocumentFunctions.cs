@@ -74,17 +74,21 @@ public static partial class Sql
     /// <summary>Sets the explicit SQL/JSON RETURNING type.</summary>
     public static Field<TResult> Returning<T,TResult>(this Field<T> source, SqlType<TResult> type)
     {
-        if (source.Node is JsonConstructionNode json) DocumentArguments.RequireFallbacks(json, type.Descriptor);
-        SqlNode node = source.Node switch
+        return new(type, DocumentReturningNode(source.Node, type.Descriptor), source.Captured);
+    }
+
+    internal static SqlNode DocumentReturningNode(SqlNode source, SqlTypeDescriptor type)
+    {
+        if (source is JsonConstructionNode json) DocumentArguments.RequireFallbacks(json, type);
+        return source switch
         {
             JsonConstructionNode { Operation: FunctionId.JsonObject or FunctionId.JsonbObject or FunctionId.JsonArray or FunctionId.JsonbArray
                 or FunctionId.JsonQuery or FunctionId.JsonbQuery or FunctionId.JsonValue or FunctionId.JsonbValue } n =>
-                n with { ResultType = type.Descriptor, Returning = type.Descriptor },
+                n with { ResultType = type, Returning = type },
             AggregateCallNode { Operation: AggregateId.JsonArrayAgg or AggregateId.JsonbArrayAgg or AggregateId.JsonObjectAgg or AggregateId.JsonbObjectAgg } n =>
-                n with { ResultType = type.Descriptor, Returning = type.Descriptor },
+                n with { ResultType = type, Returning = type },
             _ => throw DocumentOption("This operation does not support a SQL/JSON RETURNING clause.")
         };
-        return new(type, node, source.Captured);
     }
 
     /// <summary>Specifies an SQL NULL result for an empty SQL/JSON path.</summary>

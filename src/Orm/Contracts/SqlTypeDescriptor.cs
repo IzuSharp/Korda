@@ -86,6 +86,8 @@ public sealed record SqlTypeDescriptor
     public Type ClrType => RuntimeClrType ?? throw new InvalidOperationException("A metadata-only SQL descriptor has no runtime CLR type.");
 
     internal Type? RuntimeClrType { get; }
+    // A source-defined enum is available as compiler metadata without loading the consumer assembly.
+    internal bool HasMetadataEnumCarrier { get; init; }
 
     /// <summary>Creates a descriptor from a closed runtime CLR carrier.</summary>
     public SqlTypeDescriptor(SqlTypeId id, Type clrType, SqlNullability nullability, TypeFacets facets)

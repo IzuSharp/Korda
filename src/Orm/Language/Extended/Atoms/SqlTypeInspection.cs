@@ -37,7 +37,7 @@ internal static class SqlTypeInspection
     internal static SqlName? PostgresEnumResultName(SqlTypeDescriptor type)
     {
         const string prefix = "pg.enum";
-        if (!IsEnum(type) || type.Facets != new TypeFacets() || (type.ClrIdentity != SqlTypes.Text.Descriptor.ClrIdentity &&
+        if (!IsEnum(type) || type.Facets != new TypeFacets() || (type.ClrIdentity != SqlTypes.Text.Descriptor.ClrIdentity && !type.HasMetadataEnumCarrier &&
                 (type.RuntimeClrType is not { } carrier || !(System.Nullable.GetUnderlyingType(carrier) ?? carrier).IsEnum)) ||
             SqlSemanticBuilder.DecodeQualifiedTypeName(type.Id.Value.AsSpan(prefix.Length)) is not { Segments.Length: 2 } name)
             return null;
