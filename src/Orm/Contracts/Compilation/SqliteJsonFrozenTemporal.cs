@@ -38,6 +38,14 @@ internal static class SqliteJsonFrozenTemporal
         var root = document.RootElement;
         JsonElement item;
         var path = constraint.ResolvedPath ?? constraint.LiteralPath;
+        bool checkValueContext = mysql && !constraint.IsQuery && constraint.ResultType.Id.Value != "timestamptz";
+        if (checkValueContext && path is not null && !SqliteMemberIndexPath.Accepts(path, allowNullCharacter: false))
+        {
+            // Existing VALUE paths also support wildcards, methods and relative subscripts.
+            // Retain their physical outcome when no string can depend on missing context.
+            if (ContainsContextDependentString(root, constraint.ResultType.Id.Value)) throw Unproven(mysql);
+            return;
+        }
         if (path is not null || root.ValueKind == JsonValueKind.Array)
         {
             var selected = path is not null ? SqliteMemberIndexPath.Select(path, root) :
@@ -56,6 +64,13 @@ internal static class SqliteJsonFrozenTemporal
         }
         if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False) return;
         if (!constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array) return;
+        if (checkValueContext)
+        {
+            if (item.ValueKind == JsonValueKind.String &&
+                SqlJsonTemporalContext.Missing(item.GetString()!, constraint.ResultType.Id.Value, false) is { } needed)
+                throw MissingContext(mysql, needed);
+            return;
+        }
         if (item.ValueKind != JsonValueKind.String) throw Unproven(mysql);
 
         string text = item.GetString()!;
@@ -69,8 +84,7 @@ internal static class SqliteJsonFrozenTemporal
         else if (CanonicalShape(text, kind) ||
             mysql && kind == "timestamp" && CanonicalShape(text, "date")) return;
         if (SqlJsonTemporalContext.Missing(text, kind, constraint.IsQuery) is { } reason)
-            throw new KordaOrmException("KORM-DIALECT-001", ProviderPrefix(mysql) + reason,
-                "The selected temporal value requires PostgreSQL context unavailable on this connection.");
+            throw MissingContext(mysql, reason);
         if (mysql) throw Unproven(mysql);
 
         var word = text.AsSpan().Trim(' ');
@@ -84,6 +98,17 @@ internal static class SqliteJsonFrozenTemporal
             (kind == "time" || mdy is null && dmy is null && ymd is null)) return;
         throw Unproven(mysql);
     }
+
+    private static bool ContainsContextDependentString(JsonElement item, string kind) => item.ValueKind switch
+    {
+        JsonValueKind.String => SqlJsonTemporalContext.Missing(item.GetString()!, kind, false) is not null,
+        JsonValueKind.Object => item.EnumerateObject().Any(property => ContainsContextDependentString(property.Value, kind)),
+        JsonValueKind.Array => item.EnumerateArray().Any(child => ContainsContextDependentString(child, kind)),
+        _ => false
+    };
+
+    private static KordaOrmException MissingContext(bool mysql, string reason) => new("KORM-DIALECT-001",
+        ProviderPrefix(mysql) + reason, "The selected temporal value requires PostgreSQL context unavailable on this connection.");
 
     internal static bool CanonicalShape(ReadOnlySpan<char> text, string kind)
     {

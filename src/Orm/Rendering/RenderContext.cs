@@ -14,6 +14,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     private readonly int maximumParameters = int.Parse(profile.Settings["max_parameters"], NumberStyles.None, CultureInfo.InvariantCulture);
     private long occurrenceCount;
     private bool staticOnly;
+    private (SlotId Slot, JsonTemporalMemberConstraint Member)? frozenValueContext;
     private ScopeFrame? scope;
     public SqlProfile Profile => profile;
     internal DialectCapabilitySet Capabilities => capabilities;
@@ -63,6 +64,9 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
           Distinct.Kind: SelectDistinctKind.All, Hint: null, LockClause: null, Limit: null, Offset: null, Seek: null } &&
         ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression);
 
+    internal void RequireTemporalContext(SlotId slot, JsonTemporalMemberConstraint member) =>
+        frozenValueContext = (slot, member);
+
     internal string CollectParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint,
         JsonTemporalMemberConstraint? jsonMember = null)
     {
@@ -70,6 +74,11 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
         if (++occurrenceCount > maximumParameters) return string.Empty;
         int ordinal = parameters.Count;
         var name = profile.Placeholders == PlaceholderStyle.Named ? "p" + ordinal.ToString(CultureInfo.InvariantCulture) : "";
+        if (constraint == ParameterValueConstraint.None && frozenValueContext is { } check && slot == check.Slot)
+        {
+            constraint = ParameterValueConstraint.MySqlJsonTemporalMember;
+            jsonMember = check.Member;
+        }
         var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint, JsonTemporalMember = jsonMember };
         ParameterConstraintValidator.ValidateMetadata(occurrence);
         parameters.Add(occurrence);

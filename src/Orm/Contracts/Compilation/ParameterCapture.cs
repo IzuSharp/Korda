@@ -72,7 +72,8 @@ public static class ParameterCapture
             path.Type.Descriptor.Id.Value != "text" || path.Type.Descriptor.Nullability != SqlNullability.NonNull)
             throw Diagnostics.Conflict();
         bool mysql = occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember;
-        if (mysql && !SqliteMemberIndexPath.Accepts(path.Value, allowNullCharacter: false))
+        bool checkedScalar = mysql && !member.IsQuery && member.ResultType.Id.Value != "timestamptz";
+        if (mysql && !checkedScalar && !SqliteMemberIndexPath.Accepts(path.Value, allowNullCharacter: false))
             throw new KordaOrmException("KORM-DIALECT-001", "document.mysql-family.json-path.temporal-path",
                 "This MySQL-family temporal conversion requires named members and nonnegative array indices.");
         if (!mysql && !SqliteMemberIndexPath.Accepts(path.Value))

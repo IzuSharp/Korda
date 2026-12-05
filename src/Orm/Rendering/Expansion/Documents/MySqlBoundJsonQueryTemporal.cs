@@ -2,6 +2,25 @@ namespace Korda.Orm;
 
 internal static class MySqlBoundJsonQueryTemporal
 {
+    internal static void CheckValueContext(JsonConstructionNode node, RenderContext context)
+    {
+        if (node is not { Operation: FunctionId.JsonValue, Returning: { } target,
+                Arguments: [ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } document, var path] } ||
+            target.Id.Value is not ("date" or "time" or "timestamp") || !SqliteJsonFrozenTemporal.Supports(target) ||
+            !context.IsSingleProjection(node)) return;
+        // This query will evaluate its sole projection. Constrain just the physical uses of the
+        // original document, preserving the provider's existing VALUE conversion and parameter order.
+        JsonTemporalMemberConstraint? member = path switch
+        {
+            LiteralNode { Value: TypedLiteral.TextValue literal } when SqliteMemberIndexPath.Accepts(literal.Value, allowNullCharacter: false)
+                => new(null, target, false) { LiteralPath = literal.Value },
+            ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } selector
+                => new(null, target, false) { PathSlot = selector.Slot },
+            _ => null
+        };
+        if (member is not null) context.RequireTemporalContext(document.Slot, member);
+    }
+
     internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
     {
         if (node.Returning is not { } type) return false;

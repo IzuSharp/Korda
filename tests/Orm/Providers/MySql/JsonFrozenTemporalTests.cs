@@ -106,6 +106,29 @@ internal static class JsonFrozenTemporalTests
                 return capturedPath ? values.With(selector, "$.v") : values;
             }
         }
+        foreach (bool captured in new[] { false, true })
+        {
+            var path = captured ? Sql.Value(selector) : Sql.Literal("$.v");
+            var scalar = Sql.JsonValue(document, path).Returning(SqlTypes.NullableDate).NullOnError();
+            var plan = SqlRenderer.Render(Sql.Select(scalar), profile);
+            foreach (var (token, reason) in new[] { ("now", "transaction-start"), ("today", "transaction-start"),
+                ("tomorrow", "transaction-start"), ("yesterday", "transaction-start"), ("01/02/03", "date-order") })
+            {
+                var values = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("{\"v\":\"" + token + "\"}"));
+                if (captured) values = values.With(selector, "$.v");
+                try
+                {
+                    plan.Bind(values);
+                    throw new InvalidDataException($"The missing JSON_VALUE context for {token} went undetected.");
+                }
+                catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
+                    ex.Operation == "document.mysql-family.json-path.temporal-" + reason) { }
+            }
+            var ordinary = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29","unused":"now"}"""));
+            if (captured) ordinary = ordinary.With(selector, "$.v");
+            if (plan.Bind(ordinary).Single(session) != leap)
+                throw new InvalidDataException("An unselected relative date changed the checked VALUE.");
+        }
         var fractional = Sql.JsonQuery(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp.Precision(3));
         var rounded = SqlRenderer.Render(Sql.Select(fractional), profile);
         var midnight = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29 23:59:59.999500"}"""));
