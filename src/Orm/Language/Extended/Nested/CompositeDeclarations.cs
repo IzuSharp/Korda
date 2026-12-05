@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -163,6 +164,33 @@ internal static partial class SqlSemanticBuilder
             catch (EncoderFallbackException error) { throw new KordaOrmException("KORM-TYPE-001", "TypeName", "A type name must be valid Unicode.", error); }
         }
         return new(id.ToString());
+    }
+
+    // QualifiedTypeId stores each segment's UTF-8 byte count. Dots, quotes and
+    // even the separators in a segment are identifier content, never SQL syntax.
+    internal static SqlName? DecodeQualifiedTypeName(ReadOnlySpan<char> encoded)
+    {
+        var segments = new List<string>();
+        while (!encoded.IsEmpty)
+        {
+            int colon = encoded.IndexOf(':');
+            if (encoded[0] != '|' || colon < 2 || !int.TryParse(encoded[1..colon], NumberStyles.None,
+                    CultureInfo.InvariantCulture, out int remaining) || remaining == 0)
+                return null;
+            encoded = encoded[(colon + 1)..];
+            int chars = 0;
+            while (remaining > 0)
+            {
+                if (Rune.DecodeFromUtf16(encoded[chars..], out var rune, out int length) != OperationStatus.Done)
+                    return null;
+                remaining -= rune.Utf8SequenceLength;
+                chars += length;
+            }
+            if (remaining != 0) return null;
+            segments.Add(encoded[..chars].ToString());
+            encoded = encoded[chars..];
+        }
+        return new([.. segments]);
     }
 
     // jOOQ UDTConstructor.accept and UDTPathFieldImpl, 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177).

@@ -14,9 +14,10 @@ internal static class PostgresJsonPathDefaults
             !SqlSemanticBuilder.Effects(document).CanDuplicate || !SqlSemanticBuilder.Effects(path).CanDuplicate)
             return false;
 
-        string? marker = ProbeDefault(node.ResultType);
-        if (marker is null || scalar && node.Wrapper != JsonWrapper.Default) return false;
-        string result = JsonFunctionWriter.PathReturningType(node.ResultType);
+        bool enumLabel = SqlTypeInspection.PostgresEnumLabelName(node.ResultType) is not null;
+        string? marker = enumLabel ? null : ProbeDefault(node.ResultType);
+        if (!enumLabel && marker is null || scalar && node.Wrapper != JsonWrapper.Default) return false;
+        string result = JsonFunctionWriter.PathReturningType(node.ResultType, writer);
         string wrapper = node.Wrapper switch
         {
             JsonWrapper.Unconditional => " WITH UNCONDITIONAL WRAPPER",
@@ -35,6 +36,13 @@ internal static class PostgresJsonPathDefaults
         string onError = SelectedOutcome(node.OnError, false);
         string onEmpty = SelectedOutcome(node.OnEmpty, true);
         string probe = "DEFAULT CAST(" + marker + " AS " + result + ")";
+        // A named enum can be empty or use any spelling for its labels. Classify the
+        // selected JSON sequence without inventing a default label. Only VALUE can
+        // successfully yield SQL NULL from one matched JSON null.
+        const string sequence = "JSON_QUERY(d,p RETURNING jsonb WITH UNCONDITIONAL WRAPPER NULL ON EMPTY DEFAULT '[]' ON ERROR)";
+        string emptyInput = enumLabel ? sequence + " IS NULL" : native + " " + probe + " ON EMPTY NULL ON ERROR) IS NOT NULL";
+        string invalidInput = enumLabel ? (scalar ? sequence + " <> '[null]'::pg_catalog.jsonb" : "TRUE") :
+            native + " NULL ON EMPTY " + probe + " ON ERROR) IS NOT NULL";
         // PostgreSQL 18.0 can retain a JSON-valued subquery's previous SQL NULL flag
         // across rescans. CASE establishes the observed result for the current row.
         string observed = "CASE WHEN d IS NOT NULL THEN " + native + " NULL ON EMPTY NULL ON ERROR) END";
@@ -43,8 +51,7 @@ internal static class PostgresJsonPathDefaults
         // even if a successful conversion returns the marker itself or SQL NULL.
         writer.Write("((coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN ARRAY[NULL::" + carrier +
             "] WHEN v IS NOT NULL THEN ARRAY[v::" + carrier + "] WHEN " +
-            native + " " + probe + " ON EMPTY NULL ON ERROR) IS NOT NULL THEN " + onEmpty + " WHEN " +
-            native + " NULL ON EMPTY " + probe + " ON ERROR) IS NOT NULL THEN " + onError + " ELSE ARRAY[v::" + carrier +
+            emptyInput + " THEN " + onEmpty + " WHEN " + invalidInput + " THEN " + onError + " ELSE ARRAY[v::" + carrier +
             "] END FROM (SELECT d,p," + observed + " AS v FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d, CAST(");

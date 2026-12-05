@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "da4e3c4c75155794445bb7c5c5a0262ce2120bc01669a01fd547e1d8359b702f";
+    internal const string Hash = "9798525ba3750db47e797f01f107a8f759596fddbe3a2bd919c0b34da5eff443";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -1921,6 +1921,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.cidr.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.citext", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.public.citext.v1"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.enum-label", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.enum.text-labels.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.hstore", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.public.hstore.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.inet", SqlCapabilityState.Native,

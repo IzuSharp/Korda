@@ -109,6 +109,21 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
             lift.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(LogicalDataTypes).Assembly.FullName &&
             lift.Arguments.Length == 1;
         var declarationType = nullableDeclaration ? lift!.Arguments[0].Value : input;
+        if (declarationType is IPropertyReferenceOperation { Instance: IInvocationOperation declared, Property.GetMethod: { } enumGetter } &&
+            enumGetter.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.PostgresTypeDeclaration`1.get_Type" &&
+            enumGetter.ContainingAssembly.Identity.GetDisplayName() == typeof(PostgresTypeDeclaration<>).Assembly.FullName &&
+            declared.Arguments.FirstOrDefault(arg => arg.Parameter?.Name == "snapshot")?.Value is
+                IDelegateCreationOperation { Target: IAnonymousFunctionOperation { Symbol.IsStatic: true } } &&
+            input.SemanticModel is { } declarationModel &&
+            PostgresDeclarationFactory.Resolve(declared, matcher, declarationModel.Compilation, out var enumProof) is
+                { EnumName: not null, CodecId: "postgresql.enum.text-labels.v1" } label)
+        {
+            bindings.AddRange(enumProof);
+            if (!nullableDeclaration) return label.ValueType.Descriptor;
+            if (matcher.Match(lift!.TargetMethod).Binding is not { } lifting) return null;
+            bindings.Add(lifting);
+            return label.ValueType.Descriptor with { Nullability = SqlNullability.Nullable };
+        }
         if (declarationType is IPropertyReferenceOperation { Instance: { } owner, Property.GetMethod: { } typeGetter } &&
             typeGetter.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.PostgresTypeDeclaration`1.get_Type" &&
             typeGetter.ContainingAssembly.Identity.GetDisplayName() == typeof(PostgresTypeDeclaration<>).Assembly.FullName &&
