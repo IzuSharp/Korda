@@ -150,6 +150,12 @@ internal static partial class Program
             RelationalValidator.ValidateProfile(Sql.ScalarReference(lookup.LimitLiteral(1)).Node, sqlite);
         }
 
+        var outer = table.As("outer_values");
+        var mixedStorage = scan.Where(tenant.Eq(Sql.Literal(1)).And(id.Eq(outer.Column("id", SqlTypes.Int32))));
+        Reject("KORM-DIALECT-006", () => RelationalValidator.ValidateProfile(Sql.Scalar(mixedStorage).Node, sqlite));
+        Reject("KORM-DIALECT-006", () => RelationalValidator.ValidateProfile(mixedStorage.IsNull().Node, sqlite));
+        RelationalValidator.ValidateProfile(Sql.Scalar(mixedStorage.LimitLiteral(1)).Node, sqlite);
+
         var optionalKey = Table.Define(new(["optional_keys"]), [new(["id"], false, false)]);
         var optionalId = optionalKey.Column("id", SqlTypes.NullableInt32);
         var optionalRows = Sql.Select(optionalId).From(optionalKey);

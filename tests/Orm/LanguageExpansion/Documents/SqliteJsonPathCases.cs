@@ -154,7 +154,7 @@ internal static class SqliteJsonPathCases
             .DefaultOnError(Sql.Literal((string?)"invalid", SqlTypes.NullableText)));
         Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(Tick("tick_child", childText))
             .From(child).OrderBy(key.Asc()).LimitLiteral(1))), "default");
-        var keyed = Table.Define(Sql.Name("default_child"), [new TableKeyDefinition(["child_key"], true, true)]);
+        var keyed = Table.Define(Sql.Name("default_child"), [new TableKeyDefinition(["child_key"], false, true)]);
         var keyedId = keyed.Column("child_key", SqlTypes.Int32);
         var keyedWord = keyed.Column("child_word", SqlTypes.NullableText);
         var childDocument = keyed.Column("child_doc", type);
@@ -167,7 +167,9 @@ internal static class SqliteJsonPathCases
             .Where(keyedId.Eq(Sql.Literal(1)))), path).NullOnError(), "evaluation");
         var word = Sql.ScalarReference(Sql.Select(emptyText));
         var exact = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).Where(keyedId.Eq(Sql.Literal(2))));
-        var ordered = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).OrderBy(keyedId.Asc()).LimitLiteral(1));
+        var orderedRows = Sql.Select(keyedWord).From(keyed);
+        var ordered = Sql.ScalarReference(orderedRows.Where(Sql.Literal(int.MaxValue).Gt(keyedId))
+            .OrderBy(keyedId.Asc()).LimitLiteral(1));
         var none = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).LimitLiteral(0));
         Emit("independent-empty", parentValue.DefaultOnEmpty(word).DefaultOnError(exact), emptyText);
         Emit("independent-error", parentValue.DefaultOnEmpty(none).DefaultOnError(ordered));
@@ -175,6 +177,9 @@ internal static class SqliteJsonPathCases
             .DefaultOnEmpty(exact).DefaultOnError(word), emptyText);
         Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(childText).From(child)
             .OrderBy(key.Asc()).LimitLiteral(1))), "default");
+        Reject(parentValue.DefaultOnError(Sql.ScalarReference(orderedRows.OrderBy(keyedId.Asc()).LimitLiteral(1))), "default");
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(orderedRows.Where(keyedId.Ge(Sql.Literal(0)))
+            .OrderBy(keyedId.Asc()).LimitLiteral(1))), "default");
         var words = Table.Define(Sql.Name("default_ties"), [new TableKeyDefinition(["word"], false, true)]);
         Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(words.Column("result", SqlTypes.NullableText)).From(words)
             .OrderBy(words.Column("word", SqlTypes.Text).Asc()).LimitLiteral(1))), "default");
@@ -182,6 +187,8 @@ internal static class SqliteJsonPathCases
             .Where(words.Column("word", SqlTypes.Text).Eq(Sql.Literal("a"))))), "default");
         Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(words.Column("result", SqlTypes.NullableText)).From(words)
             .Where(words.Column("word", SqlTypes.Text).Eq(parent.Column("lookup", SqlTypes.Text))))), "default");
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(keyedWord).From(keyed)
+            .Where(keyedId.Eq(threshold)))), "default");
         Reject(parentValue.DefaultOnError(Sql.ScalarReference(Sql.Select(Tick("tick_child", keyedWord)).From(keyed)
             .Where(keyedId.Eq(Sql.Literal(1))))), "default");
         Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
