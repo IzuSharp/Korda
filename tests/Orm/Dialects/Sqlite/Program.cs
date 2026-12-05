@@ -73,8 +73,17 @@ Check(returning.Sql.EndsWith(""" RETURNING "id" AS "Id", "name" AS "Name" """.Tr
     && returning.Result.Columns is [{ Alias:"Id", Type.Id.Value:"int64" }, { Alias:"Name", Type.Id.Value:"text" }], returning.Sql);
 var other = users.As("other");
 Reject("KORM-DIALECT-005", () => SqlRenderer.Render(change.From(other).Returning(Sql.Project<long>(other.Column("id", SqlTypes.Int64))), profile));
-Reject("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(Sql.Scalar(rows)), profile));
-Reject("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(Sql.Scalar(rows.Limit(1))), profile));
+void RejectScalar(string operation, Action render)
+{
+    var error = Reject("KORM-DIALECT-006", render);
+    string path = operation + ".Query";
+    Check(error.Profile == profile && error.Operation == operation && error.ExpressionPath == path &&
+        error.Message == $"Lowering 'ScalarCardinality' cannot preserve evaluation semantics at '{path}'.", error.Message);
+}
+RejectScalar("Scalar", () => SqlRenderer.Render(Sql.Select(Sql.Scalar(rows)), profile));
+RejectScalar("Scalar", () => SqlRenderer.Render(Sql.Select(Sql.Scalar(rows.Limit(1))), profile));
+RejectScalar("Select.IsNull", () => SqlRenderer.Render(Sql.SelectOne().Where(rows.IsNull()), profile));
+RejectScalar("Select.IsNotNull", () => SqlRenderer.Render(Sql.SelectOne().Where(rows.IsNotNull()), profile));
 var scalar = SqlRenderer.Render(Sql.Select(Sql.Scalar(rows.LimitLiteral(1))), profile);
 Check(scalar.Sql.Contains(" LIMIT 1)", StringComparison.Ordinal), scalar.Sql);
 var aggregate = SqlRenderer.Render(Sql.Select(Sql.Scalar(Sql.Select(Sql.Count()).From(users))), profile);
@@ -162,12 +171,12 @@ static void Check(bool condition, string message)
     if (!condition) throw new InvalidOperationException(message);
 }
 
-static void Reject(string code, Action action)
+static KordaOrmException Reject(string code, Action action)
 {
     try { action(); }
     catch (KordaOrmException error)
     {
-        if (error.Code == code) return;
+        if (error.Code == code) return error;
         throw new InvalidOperationException($"Expected {code}, received {error.Code} at {error.Operation}.", error);
     }
     throw new InvalidOperationException("Expected pre-emission diagnostic " + code);
