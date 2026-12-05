@@ -16,6 +16,12 @@ internal static class JsonFunctionWriter
     // existing CLR codecs independently validate the precision of a read.
     internal static string? PathNumericType(SqlTypeDescriptor type)
     {
+        // PostgreSQL supplies the same integer wire type used for an ordinary
+        // field. Its registered reader checks the narrower CLR range at Read.
+        if (type == SqlTypes.Int8.Descriptor || type == SqlTypes.NullableInt8.Descriptor ||
+            type == SqlTypes.UInt8.Descriptor || type == SqlTypes.NullableUInt8.Descriptor) return "smallint";
+        if (type == SqlTypes.UInt16.Descriptor || type == SqlTypes.NullableUInt16.Descriptor) return "integer";
+        if (type == SqlTypes.UInt32.Descriptor || type == SqlTypes.NullableUInt32.Descriptor) return "bigint";
         if (type == SqlTypes.DecimalInteger.Descriptor || type == SqlTypes.NullableDecimalInteger.Descriptor) return "numeric";
         if (type.Id.Value != "decimal") return null;
         var plain = type with { Facets = type.Facets with { Precision = null, Scale = null } };
