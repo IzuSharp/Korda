@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "42725ff1532bde672c07f9e11491ce335fb5c692728e92ffc472c245e5ac438e";
+    internal const string Hash = "c212bbcdb06664a597aebb90cf2c304c9d8a91921fe6a95dd56c9d68f4d90ece";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -9000,6 +9000,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-typed-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.literal-absolute-date", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-absolute-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-query", "sqlite.json-query.literal-interval-day-second", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-literal-interval", ExpansionPhase.Dialect, null, ["sqlite.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.literal-local-time", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-local-clock", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-query", "sqlite.json-query.literal-local-timestamp", SqlCapabilityState.Emulated,
@@ -9190,6 +9192,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-typed-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.literal-absolute-date", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-absolute-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "sqlite.json-value.literal-interval-day-second", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-literal-interval", ExpansionPhase.Dialect, null, ["sqlite.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.literal-local-time", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-local-clock", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "sqlite.json-value.literal-local-timestamp", SqlCapabilityState.Emulated,
@@ -9778,6 +9782,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-typed-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.literal-absolute-date", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-absolute-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "sqlite.json-query.literal-interval-day-second", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-literal-interval", ExpansionPhase.Dialect, null, ["sqlite.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.literal-local-time", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-local-clock", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-query.literal-local-timestamp", SqlCapabilityState.Emulated,
@@ -9960,6 +9966,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-typed-temporal", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.literal-absolute-date", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-absolute-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "sqlite.json-value.literal-interval-day-second", SqlCapabilityState.Emulated,
+            ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-literal-interval", ExpansionPhase.Dialect, null, ["sqlite.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.literal-local-time", SqlCapabilityState.Emulated,
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default", "document.sqlite.json-path.temporal-domain"], "document.sqlite.json1-local-clock", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-value.literal-local-timestamp", SqlCapabilityState.Emulated,
@@ -17680,6 +17688,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.constructed-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.frozen-utc", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.frozen-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.literal-day-to-second", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.literal-day-to-second", ExpansionPhase.Dialect, null, ["mysql.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-decimal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-integer", SqlCapabilityState.Emulated,
@@ -25575,6 +25585,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.constructed-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.frozen-utc", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.frozen-utc", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.literal-day-to-second", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.literal-day-to-second", ExpansionPhase.Dialect, null, ["mariadb.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-decimal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.literal-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.literal-integer", SqlCapabilityState.Emulated,

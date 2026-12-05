@@ -38,14 +38,12 @@ internal static class MySqlJsonQueryTemporalWriter
                 "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
 
-        WriteResult(node, writer, store, wire, FixedMatch.Value, typeName ? chain : null);
+        WriteResult(node, writer, store, wire, SqlJsonFixedMatch.Value, typeName ? chain : null);
         return true;
     }
 
-    internal enum FixedMatch { Error = -1, Empty = 0, Value = 1, SqlNull = 2 }
-
     internal static void WriteResult(JsonConstructionNode node, ISqlWriter writer, string store, string? wire,
-        FixedMatch match, MySqlJsonMemberChain? chain = null, bool rootTypeName = false)
+        SqlJsonFixedMatch match, MySqlJsonMemberChain? chain = null, bool rootTypeName = false)
     {
         var profile = writer.Profile;
         var document = node.Arguments[0];
@@ -59,7 +57,7 @@ internal static class MySqlJsonQueryTemporalWriter
         WriteOutcome(node.OnEmpty, true, present, store, writer);
         if (wire is not null)
             writer.Write(" WHEN " + present + "=1 THEN '" + wire + "'");
-        if (match == FixedMatch.SqlNull || rootTypeName) writer.Write(" WHEN " + present + "=2 THEN NULL");
+        if (match == SqlJsonFixedMatch.SqlNull || rootTypeName) writer.Write(" WHEN " + present + "=2 THEN NULL");
         writer.Write(" ELSE ");
         WriteOutcome(node.OnError, false, present, store, writer);
         writer.Write(" END AS " + store + ") FROM ");
@@ -101,7 +99,7 @@ internal static class MySqlJsonQueryTemporalWriter
             else writer.Write("CAST(18446744073709551615 AS UNSIGNED)+IF(" + present + " IS NULL,0,1)");
             return;
         }
-        if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.InstantValue })
+        if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.IntervalValue })
         {
             writer.Visit(outcome.DefaultValue, 0);
             return;

@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text.Json;
-using FixedMatch = Korda.Orm.MySqlJsonQueryTemporalWriter.FixedMatch;
 
 namespace Korda.Orm;
 
@@ -33,7 +32,7 @@ internal static class MySqlJsonUtcResult
             chain.Steps is [MySqlJsonMemberChain.ItemMethod { Size: false }];
         string? wire = null;
         string? missingContext = null;
-        var match = FixedMatch.Error;
+        var match = SqlJsonFixedMatch.Error;
         if (!rootTypeName)
         {
             if (node.Arguments[0] is not LiteralNode document ||
@@ -58,11 +57,11 @@ internal static class MySqlJsonUtcResult
     }
 
     private static bool TryLiteral(LiteralNode document, List<SqliteJsonSequenceWriter.Step> steps, bool strict,
-        bool query, int precision, out FixedMatch match, out string? wire, out string? missingContext)
+        bool query, int precision, out SqlJsonFixedMatch match, out string? wire, out string? missingContext)
     {
         wire = null;
         missingContext = null;
-        match = FixedMatch.SqlNull;
+        match = SqlJsonFixedMatch.SqlNull;
         if (document.Value is TypedLiteral.TextValue raw)
         {
             using var json = JsonDocument.Parse(raw.Value);
@@ -78,22 +77,22 @@ internal static class MySqlJsonUtcResult
                     // decoded word needs transaction start in VALUE, but fails QUERY conversion.
                     if (query && SqlJsonTemporalContext.Missing(text, "timestamptz", false) == "temporal-transaction-start")
                     {
-                        match = FixedMatch.Error;
+                        match = SqlJsonFixedMatch.Error;
                         return true;
                     }
                 }
                 if (query)
                     while (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
                 if (item.ValueKind == JsonValueKind.Null)
-                    match = query ? FixedMatch.Error : FixedMatch.SqlNull;
+                    match = query ? SqlJsonFixedMatch.Error : SqlJsonFixedMatch.SqlNull;
                 else if (!query && item.ValueKind is JsonValueKind.Array or JsonValueKind.Object)
-                    match = FixedMatch.Error;
+                    match = SqlJsonFixedMatch.Error;
                 else if (item.ValueKind == JsonValueKind.String && SqliteJsonTemporalLiteral.InvalidCompactClockWithOffset(item.GetString().AsSpan()))
-                    match = FixedMatch.Error;
+                    match = SqlJsonFixedMatch.Error;
                 else if (AbsoluteWire(item, precision, query) is { } absolute)
                 {
                     wire = absolute;
-                    match = FixedMatch.Value;
+                    match = SqlJsonFixedMatch.Value;
                 }
                 else return false;
             }
@@ -101,7 +100,7 @@ internal static class MySqlJsonUtcResult
             else if (steps.Count > 0 && steps[^1].Kind == '.' &&
                 SqliteJsonLiteralInput.TrySelectPortable(json.RootElement, steps.GetRange(0, steps.Count - 1), out var parent) &&
                 parent.ValueKind == JsonValueKind.Object && !parent.TryGetProperty(SqliteJsonFixedInput.MemberName(steps[^1].Path), out _))
-                match = strict ? FixedMatch.Error : FixedMatch.Empty;
+                match = strict ? SqlJsonFixedMatch.Error : SqlJsonFixedMatch.Empty;
             else return false;
         }
         else if (document.Value is not TypedLiteral.NullValue) return false;

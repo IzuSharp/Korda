@@ -9,6 +9,7 @@ import mysql_json_value
 import sqlite_json_doc_choice
 import sqlite_json_paths
 import sqlite_json_regex
+import sql_json_intervals
 import sqlite_json_temporal_items
 import sqlite_json_column_paths
 import postgres_json_value_defaults
@@ -68,6 +69,7 @@ def verify_sqlite(directory):
     sqlite_json_regex.verify_local(directory)
     sqlite_json_decimal.verify_local(directory)
     sqlite_json_temporal_items.verify(directory)
+    sql_json_intervals.verify_sqlite(directory)
     sqlite_json_column_paths.verify(directory)
     with sqlite3.connect(":memory:") as db:
         assert db.execute((directory / "Sqlite-inspection.sql").read_text()).fetchone() == (17, 23, "<r/>", 29)
@@ -110,6 +112,7 @@ def verify_postgres(psql, directory, env=None):
     sqlite_json_absolute_date.verify_local_clocks(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
     mysql_json_query_temporals.verify_oracle(run)
+    sql_json_intervals.verify_oracle(run)
     postgres_json_value_defaults.verify(directory, run)
     mysql_json_query_numbers.verify_postgres(run)
     mysql_stored_paths.verify_postgres(psql, env)

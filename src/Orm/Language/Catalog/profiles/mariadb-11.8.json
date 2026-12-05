@@ -22179,6 +22179,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.literal-day-to-second",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.literal-day-to-second",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mariadb.interval-day-second.micros.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.literal-decimal",
       "State": "Emulated",
       "ValidatorIds": [

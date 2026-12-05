@@ -5,6 +5,7 @@ internal static class MySqlJsonQueryTemporalCases
     internal static void Run(string directory, DatabaseFamily family)
     {
         MySqlJsonUtcLiteralCases.Run(directory, family);
+        SqlJsonIntervalCases.Run(directory, family);
         var profile = ExpansionFixtureProfiles.For(family);
         var raw = Sql.Param("document", Sql.NullableJsonType);
         var stored = Sql.Value(raw);
