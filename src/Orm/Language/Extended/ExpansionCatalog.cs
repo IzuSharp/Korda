@@ -17776,6 +17776,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.binary-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.fixed-path.exact-number", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.serialized-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-query.frozen-document-row-path-date", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.frozen-temporal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.item-type-temporal", SqlCapabilityState.Emulated,

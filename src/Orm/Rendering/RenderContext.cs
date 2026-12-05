@@ -60,19 +60,21 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     // A known empty page still needs the original SQL, parameter slots and result metadata.
     internal bool? FrozenProjectionRuns(SqlNode expression) => FrozenProjectionRuns(expression, out _);
 
-    internal bool? FrozenProjectionRuns(SqlNode expression, out bool fromTable, bool allowTablePagination = false)
+    internal bool? FrozenProjectionRuns(SqlNode expression, out bool fromTable, bool allowStoredPathRows = false)
     {
         fromTable = false;
         if (root is not SelectNode
-            { Projection: [var projection], From: null or NoTableNode or TableNode, Where: null or TruthNode,
+            { Projection: [var projection], From: null or NoTableNode or TableNode,
               Having: null, Qualify: null, Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true,
-              OrderBy.IsEmpty: true, Ctes.IsEmpty: true, Distinct.Kind: SelectDistinctKind.All, Hint: null,
+              Ctes.IsEmpty: true, Distinct.Kind: SelectDistinctKind.All, Hint: null,
               LockClause: null, Seek: null, LimitPercent: false, LimitWithTies: false } select ||
             !ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression))
             return null;
+        bool storedRows = allowStoredPathRows && select.From is TableNode;
+        if (!storedRows && (select.Where is not (null or TruthNode) || !select.OrderBy.IsEmpty)) return null;
         if (select.Where is TruthNode { Value: false } || select.Limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } })
             return false;
-        fromTable = select.From is TableNode && (allowTablePagination || select.Limit is null && select.Offset is null);
+        fromTable = select.From is TableNode && (storedRows || select.Limit is null && select.Offset is null);
         if (select.From is null or NoTableNode &&
             select.Limit is null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: > 0 } } &&
             select.Offset is null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } })

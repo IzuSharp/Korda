@@ -183,7 +183,7 @@ internal static class SqliteJsonFrozenTemporal
             case JsonValueKind.String:
                 var dateText = item.GetString()!;
                 return CanonicalShape(dateText, "date") && (!mysql || dateText[0] != '0');
-            case JsonValueKind.Number when !query:
+            case JsonValueKind.Number when !query || mysql:
                 return ProvesNumericRowDate(item.GetRawText(), mysql);
             case JsonValueKind.Object when !query:
                 // Only the last value of a duplicate key is visible to jsonb.

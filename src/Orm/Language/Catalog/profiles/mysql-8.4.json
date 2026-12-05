@@ -22032,6 +22032,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-query.frozen-document-row-path-date",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.temporal-json-item",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.frozen-temporal",
       "State": "Emulated",
       "ValidatorIds": [
