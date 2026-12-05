@@ -41,6 +41,18 @@ internal static class JsonFrozenTemporalTests
                 relative = relative.With(selector, "$.v");
                 bad = bad.With(selector, "$.v");
             }
+            var retained = SqlRenderer.Render(Sql.Select(field).LimitLiteral(2).Offset(Sql.Literal(0)), profile);
+            var absolute = ParameterValues.Empty.With(source, (JsonText?)Sql.Json("""{"v":"2024-02-29"}"""));
+            if (dynamicPath) absolute = absolute.With(selector, "$.v");
+            if (retained.Bind(absolute).Single(session) != leap)
+                throw new InvalidDataException("A constant row window changed the selected absolute date.");
+            try
+            {
+                retained.Bind(relative);
+                throw new InvalidDataException("The retained projection lost its transaction clock check.");
+            }
+            catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" &&
+                ex.Operation == "document.mysql-family.json-path.temporal-transaction-start") { }
             try
             {
                 template.Bind(relative);

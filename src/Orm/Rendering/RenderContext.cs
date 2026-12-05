@@ -57,11 +57,14 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     }
 
     // Checking a document before opening the command requires an expression
-    // that executes even on otherwise empty inputs. A bare scalar SELECT has one row.
+    // that executes even on otherwise empty inputs. A positive literal row limit and
+    // a zero literal offset preserve the sole row of a scalar SELECT.
     internal bool IsSingleProjection(SqlNode expression) => root is SelectNode
         { Projection: [var projection], From: null or NoTableNode, Where: null or TruthNode { Value: true }, Having: null, Qualify: null,
           Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true, OrderBy.IsEmpty: true, Ctes.IsEmpty: true,
-          Distinct.Kind: SelectDistinctKind.All, Hint: null, LockClause: null, Limit: null, Offset: null, Seek: null } &&
+          Distinct.Kind: SelectDistinctKind.All, Hint: null, LockClause: null, Seek: null, LimitPercent: false, LimitWithTies: false,
+          Limit: null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: > 0 } },
+          Offset: null or LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } } } &&
         ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression);
 
     internal void RequireTemporalContext(SlotId slot, JsonTemporalMemberConstraint member) =>

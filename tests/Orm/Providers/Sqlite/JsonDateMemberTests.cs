@@ -195,10 +195,26 @@ internal static partial class Program
         }
         catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { }
 
-        // The engine can skip a filtered projection entirely. Its temporal
-        // operator cannot use the eager document constraint.
-        try { SqlRenderer.Render(Sql.Select(scalar).Where(Sql.False()), profile); }
-        catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { return; }
-        throw new InvalidOperationException("A filtered projection installed an unconditional document constraint.");
+        var absolute = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"calendar.day":"2024-02-29"}"""));
+        var relative = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"calendar.day":"now"}"""));
+        foreach (var result in new[] { scalar, serialized })
+        {
+            var retained = SqlRenderer.Render(Sql.Select(result).LimitLiteral(1).Offset(Sql.Literal(0L)), profile);
+            Check(retained.Bind(absolute).Single(session) == leap);
+            try
+            {
+                retained.Bind(relative);
+                throw new InvalidOperationException("The retained projection lost its transaction clock check.");
+            }
+            catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start") { }
+        }
+        var selected = Sql.Select(scalar);
+        foreach (var skipped in new[] { selected.Where(Sql.False()), selected.LimitLiteral(0),
+            selected.LimitLiteral(1).Offset(Sql.Literal(1L)), selected.Limit(1) })
+        {
+            try { SqlRenderer.Render(skipped, profile); }
+            catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
+            throw new InvalidOperationException("A potentially skipped projection installed an unconditional document constraint.");
+        }
     }
 }
