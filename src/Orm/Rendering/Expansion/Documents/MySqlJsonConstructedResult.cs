@@ -91,16 +91,22 @@ internal static class MySqlJsonConstructedResult
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
         // For QUERY, serializing an entire object can make its key part of PostgreSQL date input.
         // Spaces and ASCII punctuation other than signs and decimal points add no date or time token.
-        var column = document switch
+        SqlNode? input = document switch
         {
-            { Operation: FunctionId.JsonArray, Arguments: [ColumnNode c] } => c,
-            { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key }, Value: ColumnNode c }] }
+            { Operation: FunctionId.JsonArray, Arguments: [var element] } => element,
+            { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key }, Value: var element }] }
                 when !key.Value.Contains('\0') && (!query || key.Value.All(ch =>
-                    ch is >= ' ' and <= '~' and not ('+' or '-' or '.') && !char.IsAsciiLetterOrDigit(ch))) => c,
+                    ch is >= ' ' and <= '~' and not ('+' or '-' or '.') && !char.IsAsciiLetterOrDigit(ch))) => element,
             _ => null
         };
-        if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null) return false;
-        string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(column.Type) ?? column.Type);
+        var sourceType = input switch
+        {
+            ColumnNode { ConversionId: null } column => column.Type,
+            ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } parameter => parameter.Type,
+            _ => null
+        };
+        if (selector.Type != SqlTypes.Text.Descriptor || sourceType is null) return false;
+        string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(sourceType) ?? sourceType);
         if (sourceStore is null) return false;
         bool clock = MySqlJsonTemporal.IsTime(sourceStore);
         var capabilities = writer is RenderContext context ? context.Capabilities :
@@ -109,13 +115,15 @@ internal static class MySqlJsonConstructedResult
                 "document.mysql-family.constructed-temporal", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(writer.Profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
-        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document) + "j";
+        string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document);
+        string alias = prefix + "j";
         string present = alias + ".present", value = alias + ".v";
         string item = query ? "CASE WHEN JSON_TYPE(" + value + ")='ARRAY' AND JSON_LENGTH(" + value +
             ")=1 THEN JSON_EXTRACT(" + value + ",'$[0]') ELSE " + value + " END" : value;
-        string source = MySqlStoredJsonPath.Column(column, writer);
+        string binding = prefix + "f";
+        string source = input is ColumnNode stored ? MySqlStoredJsonPath.Column(stored, writer) : binding + ".v";
         var (converted, invalid) = CapturedTemporalValue(source, sourceStore, store,
-            column.Type.Facets.Precision, target.Facets.Precision);
+            sourceType.Facets.Precision, target.Facets.Precision);
         // Preserve the server's serialized width for the declared precision.
         // Only a source scalar can yield a string beginning with a digit.
         string sample = clock ? "'12:34:56'" : "'2000-01-01 00:00:00'";
@@ -124,11 +132,19 @@ internal static class MySqlJsonConstructedResult
         // Walk the two possible shapes independently so the recursive CTE never has to
         // see the outer row. MariaDB cannot correlate through that derived table.
         bool countSizeItems = wrapped && !MySqlJsonTemporal.IsTime(store);
-        writer.Write("(CASE WHEN " + source + " IS NULL THEN ");
+        writer.Write("(");
+        if (input is ParameterNode captured)
+        {
+            // Give one prepared placeholder its stock temporal type before walking either JSON shape.
+            writer.Write("WITH " + binding + " AS (SELECT CAST(");
+            writer.Visit(captured, 0);
+            writer.Write(" AS " + sourceStore + ") AS v) SELECT ");
+        }
+        writer.Write("CASE WHEN " + source + " IS NULL THEN ");
         WriteSelected(false);
         writer.Write(" ELSE ");
         WriteSelected(true);
-        writer.Write(" END)");
+        writer.Write(input is ParameterNode ? " END FROM " + binding + ")" : " END)");
         return true;
 
         void WriteSelected(bool hasValue)
