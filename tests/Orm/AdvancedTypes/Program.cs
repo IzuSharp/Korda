@@ -17,6 +17,7 @@ internal static class Program
         Case(nameof(AdvancedCompilerMetadataTests.Descriptors), AdvancedCompilerMetadataTests.Descriptors);
         Case(nameof(AdvancedCompilerMetadataTests.LambdaAndDocuments), AdvancedCompilerMetadataTests.LambdaAndDocuments);
         Case(nameof(AdvancedCompilerMetadataTests.ArrayAndRange), AdvancedCompilerMetadataTests.ArrayAndRange);
+        Case(nameof(AdvancedCompilerMetadataTests.ArrayCaptureOwnership), AdvancedCompilerMetadataTests.ArrayCaptureOwnership);
         Case(nameof(AdvancedCompilerMetadataTests.FrozenDeclaredParameter), AdvancedCompilerMetadataTests.FrozenDeclaredParameter);
     }
 
