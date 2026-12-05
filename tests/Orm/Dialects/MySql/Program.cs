@@ -67,8 +67,17 @@ foreach (var mode in new[] { 0, 1, 2 })
 }
 Fail("KORM-DIALECT-003", () => MySqlProfile.Create(3));
 foreach (var key in profile.Settings.Keys.Where(key => key != "command_transport"))
-    Fail("KORM-DIALECT-003", () => SqlRenderer.Render(query, profile with { Settings = profile.Settings.Remove(key) }));
-Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile with { Settings = profile.Settings.Remove("command_transport") }));
+{
+    var changed = profile with { Settings = profile.Settings.Remove(key) };
+    var error = Fail("KORM-DIALECT-003", () => SqlRenderer.Render(query, changed));
+    string required = key == "lower_case_table_names" ? "0, 1 or 2" : profile.Settings[key];
+    Check(error.Operation == key && error.Profile == changed && error.Message == $"Profile setting '{key}' must be '{required}'.", error.Message);
+}
+var missingTransport = profile with { Settings = profile.Settings.Remove("command_transport") };
+var transportError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, missingTransport));
+Check(transportError.Operation == "mysql.transport" && transportError.Profile == missingTransport &&
+    transportError.ExpressionPath == "Profile.Settings.command_transport" &&
+    transportError.Message == "Feature 'mysqlconnector.text' is not supported by profile 'MySql'.", transportError.Message);
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile with { Settings = profile.Settings.SetItem("command_transport", "prepared") }));
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile with { MinimumVersion = new Version(8,3,99) }));
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(query, profile with { MaximumExclusive = new Version(8,5,1) }));
@@ -86,7 +95,9 @@ Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("pg", Adva
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
 
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u), profile));
-Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+var clockError = Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+Check(clockError.Operation == "mysql.type" && clockError.Profile == profile && clockError.ExpressionPath == "Parameter.Type" &&
+    clockError.Message == "Feature 'timetz' is not supported by profile 'MySql'.", clockError.Message);
 
 var list = Sql.ListParam("ids", SqlTypes.Int64);
 Fail("KORM-DIALECT-002", () => SqlRenderer.Render(query.Where(id.In(list)), profile, RenderShape.Empty.WithList(list, 65536)));
@@ -115,9 +126,9 @@ static void Check(bool success, string detail)
 {
     if (!success) throw new InvalidOperationException(detail);
 }
-static void Fail(string code, Action action)
+static KordaOrmException Fail(string code, Action action)
 {
     try { action(); }
-    catch (KordaOrmException error) when (error.Code == code) { return; }
+    catch (KordaOrmException error) when (error.Code == code) { return error; }
     throw new InvalidOperationException("Expected " + code);
 }

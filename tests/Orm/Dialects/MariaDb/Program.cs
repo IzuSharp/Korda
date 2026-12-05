@@ -69,7 +69,14 @@ foreach (var (minimum, maximum) in new[] { (new Version(11, 8), new Version(11, 
 }
 var patchInterval = profile with { MinimumVersion = new Version(11, 8), MaximumExclusive = new Version(11, 8, 1) };
 Check(SqlRenderer.Render(projection, patchInterval).Sql == SqlRenderer.Render(projection, profile).Sql, "nonempty patch interval");
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.Remove("command_transport") }));
+var clockError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+Check(clockError.Operation == "mariadb.type" && clockError.Profile == profile && clockError.ExpressionPath == "Parameter.Type" &&
+    clockError.Message == "Feature 'timetz' is not supported by profile 'MariaDb'.", clockError.Message);
+var missingTransport = profile with { Settings = profile.Settings.Remove("command_transport") };
+var transportError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, missingTransport));
+Check(transportError.Operation == "command_transport" && transportError.Profile == missingTransport &&
+    transportError.ExpressionPath == "Profile.Settings.command_transport" &&
+    transportError.Message == "Feature 'mysqlconnector.text' is not supported by profile 'MariaDb'.", transportError.Message);
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.SetItem("command_transport", "prepared") }));
 var outer = users.As("U");
 var joined = projection.Join(outer, uid.Eq(outer.Column("id", SqlTypes.Int64)));
@@ -104,9 +111,9 @@ static void Check(bool condition, string detail)
     if (!condition) throw new InvalidOperationException(detail);
 }
 
-static void Reject(string code, Action render)
+static KordaOrmException Reject(string code, Action render)
 {
     try { render(); }
-    catch (KordaOrmException error) when (error.Code == code) { return; }
+    catch (KordaOrmException error) when (error.Code == code) { return error; }
     throw new InvalidOperationException("Expected " + code);
 }

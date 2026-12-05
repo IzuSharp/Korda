@@ -36,11 +36,10 @@ public static class MariaDbProfile
     {
         if (profile.Family != DatabaseFamily.MariaDb) throw Invalid("family", "MariaDb", profile);
         if (profile.Placeholders != PlaceholderStyle.Named) throw Invalid("placeholders", "Named", profile);
-        if (!MariaDbCapabilityTable.SupportsInterval(profile)) throw Invalid("version", "[11.8.0,11.9.0)", profile);
+        if (!MariaDbLowering.SupportsInterval(profile)) throw Invalid("version", "[11.8.0,11.9.0)", profile);
         // Transport mismatches are an unsupported command contract (ORM-C07).
         if (profile.Settings.GetValueOrDefault("command_transport") != "mysqlconnector.text")
-            throw new KordaOrmException("KORM-DIALECT-001", "command_transport",
-                "MariaDB 11.8 requires the mysqlconnector.text command transport.") { Profile = profile };
+            throw MariaDbLowering.Unsupported(profile, "command_transport", "mysqlconnector.text", "Profile.Settings.command_transport");
         foreach (var (name, required) in Settings)
             if (profile.Settings.GetValueOrDefault(name) != required) throw Invalid(name, required, profile);
         if (profile.Settings.GetValueOrDefault("lower_case_table_names") is not ("0" or "1" or "2"))
