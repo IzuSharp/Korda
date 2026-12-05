@@ -7,8 +7,9 @@ internal static partial class Program
     {
         using var setup = connection.CreateCommand();
         setup.CommandText = """
-            CREATE TEMP TABLE kordajson_rows(i integer, d json, e integer, r integer);
-            INSERT INTO kordajson_rows VALUES (1,'{"n":[1,2]}',3,-7),(2,NULL,3,-7),(3,NULL,3,-7),
+            CREATE TEMP TABLE kordajson_rows(i integer, d json, e integer, r integer,
+                je json DEFAULT '[]', jr json DEFAULT 'null', be jsonb DEFAULT '[]', br jsonb DEFAULT 'null');
+            INSERT INTO kordajson_rows(i,d,e,r) VALUES (1,'{"n":[1,2]}',3,-7),(2,NULL,3,-7),(3,NULL,3,-7),
                 (4,'{"n":9}',3,-7),(5,'{}',3,-7),(6,NULL,3,-7)
             """;
         setup.ExecuteNonQuery();
@@ -26,6 +27,18 @@ internal static partial class Program
             foreach (var projection in new[] { literal, correlated })
                 Check(Sql.Select(projection).From(rows).OrderBy(rows.Column("i", SqlTypes.Int32)).ToList(session).SequenceEqual(expected));
         }
+        // SQL/JSON null, a response containing JSON null, and a valid scalar on
+        // the following row must remain distinguishable through a correlated default.
+        var json = Sql.GetDataType<JsonText?>();
+        var binary = Sql.GetDataType<JsonbText?>();
+        var raw = Sql.JsonValue(document, member).Returning(json)
+            .DefaultOnEmpty(rows.Column("je", json)).DefaultOnError(rows.Column("jr", json));
+        var rawBinary = Sql.JsonValue(document, member).Returning(binary)
+            .DefaultOnEmpty(rows.Column("be", binary)).DefaultOnError(rows.Column("br", binary));
+        var order = rows.Column("i", SqlTypes.Int32);
+        string?[] wanted = ["null", null, null, "9", "[]", null];
+        Check(Sql.Select(raw).From(rows).OrderBy(order).ToList(session).Select(v => v?.JsonData()).SequenceEqual(wanted));
+        Check(Sql.Select(rawBinary).From(rows).OrderBy(order).ToList(session).Select(v => v?.JsonData()).SequenceEqual(wanted));
     }
 
     private static void JsonOutcomeDefaults(OrmSession session)
