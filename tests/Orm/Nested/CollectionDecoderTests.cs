@@ -28,7 +28,21 @@ internal static class CollectionDecoderTests
         Program.Reject("KORM-NESTED-005", () => Read("[[1]]", new(4, 1, 2)));
         Program.Reject("KORM-NESTED-005", () => Read("[[1],[2]]", new(128, 1, 2)));
         Program.Reject("KORM-NESTED-005", () => Read("[[1]]", new(128, 1, 1)));
-        Program.Reject("KORM-NESTED-005", () => Read("{\"$korda_error\":\"nested-budget\"}"));
+        const string sentinel = "{\"$korda_error\":\"nested-budget\"}";
+        Program.Reject("KORM-NESTED-005", () => Read(sentinel));
+        Program.Reject("KORM-NESTED-005", () => Read(sentinel + " \r\n"));
+        Program.Reject("KORM-NESTED-003", () => Read(sentinel + "[]"));
+        Program.Reject("KORM-NESTED-003", () => Read(sentinel + "!"));
+
+        var embedded = Encoding.UTF8.GetBytes("[[" + sentinel + ",1]]");
+        Program.Reject("KORM-NESTED-005", () => NestedJsonDecoder.ReadCollection<long>(embedded,
+            new(embedded, shape, "parent", normal.MaxDepth), ReadChild));
+        long ReadChild(ref Utf8JsonReader reader, NestedReadContext parent)
+        {
+            reader.Read();
+            _ = NestedJsonDecoder.ReadCollectionValue<long>(ref reader, parent.Child(shape, "children"), ReadLong);
+            throw new Exception("The embedded budget sentinel was accepted.");
+        }
 
         var bytes = "[[1]]"u8.ToArray();
         Program.Reject("KORM-NESTED-003", () => NestedJsonDecoder.ReadCollection<long>(bytes,
