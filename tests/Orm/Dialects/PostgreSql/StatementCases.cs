@@ -25,8 +25,16 @@ internal static partial class Program
         var nanoseconds = SqlTypes.Define<SqlOffsetTime>(SqlTypes.OffsetTime.Descriptor with
             { Facets = new(Precision: 9) }, SqlTypes.OffsetTime);
         Reject("KORM-TYPE-006", () => SqlRenderer.Render(Sql.Select(offset.Cast(nanoseconds)), Pg));
-        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(U.Column("at", nanoseconds)).From(U), Pg));
-        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", nanoseconds))), Pg));
+        var impreciseColumn = Sql.Select(U.Column("at", nanoseconds)).From(U);
+        var impreciseParameter = Sql.Select(Sql.Value(Sql.Param("clock", nanoseconds)));
+        foreach (var (node, path) in new[] { (impreciseColumn.Node, "Column.Type"), (impreciseParameter.Node, "Parameter.Type") })
+        {
+            var error = Reject("KORM-DIALECT-001", () => Pg.Rules!.Lower(node, Pg));
+            Check(error.Operation == "scalar.offsetTime" && error.Profile == Pg && error.ExpressionPath == path);
+            Exact(error.Message, "Feature 'scalar.offsetTime' is not supported by profile 'PostgreSql'.");
+        }
+        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(impreciseColumn, Pg));
+        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(impreciseParameter, Pg));
         var domain = DomainType<long>.Create(Sql.Name("sp.äce", """q"|:x"""), SqlTypes.Int64, _ => true);
         var f = U.Column("amount", domain.Type);
         Exact(SqlRenderer.Render(Sql.Select(f.Cast(domain.Type).As("n")).From(U), Pg).Sql,

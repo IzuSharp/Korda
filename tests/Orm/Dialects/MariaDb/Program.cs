@@ -106,7 +106,18 @@ Check(SqlRenderer.Render(projection, patchInterval).Sql == SqlRenderer.Render(pr
 var castError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
 Check(castError.Operation == "mariadb.cast" && castError.Profile == profile && castError.ExpressionPath == "Cast.Type" &&
     castError.Message == "Feature 'CAST(boolean)' is not supported by profile 'MariaDb'.", castError.Message);
-var clockError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime))), profile));
+var unsupportedClock = Sql.Select(Sql.Value(Sql.Param("clock", SqlTypes.NullableOffsetTime)));
+var unsupportedField = Sql.Select(u.Column("clock", SqlTypes.OffsetTime)).From(u);
+foreach (var (node, storagePath) in new[] { (unsupportedClock.Node, "Parameter.Type"), (unsupportedField.Node, "Column.Type") })
+{
+    var error = Reject("KORM-DIALECT-001", () => profile.Rules!.Lower(node, profile));
+    Check(error.Operation == "mariadb.type" && error.Profile == profile && error.ExpressionPath == storagePath &&
+        error.Message == "Feature 'timetz' is not supported by profile 'MariaDb'.", error.Message);
+}
+var literalError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(new DateOnly(999, 12, 31), SqlTypes.Date)), profile));
+Check(literalError.Operation == "mariadb.literal.date" && literalError.ExpressionPath == "Literal.Value" && literalError.Profile == profile &&
+    literalError.Message == "Feature 'mariadb.literal.date' is not supported by profile 'MariaDb'.", literalError.Message);
+var clockError = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(unsupportedClock, profile));
 Check(clockError.Operation == "mariadb.type" && clockError.Profile == profile && clockError.ExpressionPath == "Parameter.Type" &&
     clockError.Message == "Feature 'timetz' is not supported by profile 'MariaDb'.", clockError.Message);
 var missingTransport = profile with { Settings = profile.Settings.Remove("command_transport") };

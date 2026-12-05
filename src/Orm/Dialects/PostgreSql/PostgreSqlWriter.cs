@@ -9,7 +9,8 @@ internal sealed class PostgreSqlWriter : IDialectRules
 
     public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) => PostgreSqlCapabilityTable.Resolve(profile);
 
-    public SqlNode Lower(SqlNode root, SqlProfile profile) => NestedLowering.Lower(root, profile);
+    public SqlNode Lower(SqlNode root, SqlProfile profile) =>
+        new PostgreSqlLowering(profile).Visit(NestedLowering.Lower(root, profile));
 
     // PostgreSQL transmits a domain using its base representation. Restore its SQL identity at every occurrence.
     public string FormatParameter(string placeholder, SqlTypeDescriptor type, ISqlWriter writer) =>
@@ -18,9 +19,7 @@ internal sealed class PostgreSqlWriter : IDialectRules
 
     public void Write(SqlNode node, ISqlWriter writer, int parentPrecedence)
     {
-        if (node is ParameterNode or ColumnNode &&
-            SqlSemanticBuilder.RelationalFieldType(node) is { Id.Value: "timetz" } offsetTime)
-            PostgreSqlLowering.ValidateOffsetTime(offsetTime, writer.Profile);
+        PostgreSqlLowering.ValidateStorage(node, writer.Profile);
 
         switch (node)
         {

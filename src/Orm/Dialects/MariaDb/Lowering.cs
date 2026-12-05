@@ -1,7 +1,14 @@
 namespace Korda.Orm;
 
-internal static class MariaDbLowering
+internal sealed class MariaDbLowering(SqlProfile profile) : SqlTreeRewriter
 {
+    protected override SqlNode RewriteNode(SqlNode node)
+    {
+        if (node is ColumnNode or ParameterNode)
+            MariaDbTypeNames.Validate(node, profile);
+        return Children(node);
+    }
+
     internal static bool SupportsInterval(SqlProfile profile)
     {
         if (profile.MinimumVersion is not { } start || profile.MaximumExclusive is not { } end) return false;

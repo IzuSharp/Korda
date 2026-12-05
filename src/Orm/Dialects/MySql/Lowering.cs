@@ -1,7 +1,14 @@
 namespace Korda.Orm;
 
-internal static class MySqlLowering
+internal sealed class MySqlLowering(SqlProfile profile) : SqlTreeRewriter
 {
+    protected override SqlNode RewriteNode(SqlNode node)
+    {
+        if (node is ColumnNode or ParameterNode)
+            MySqlTypeNames.Validate(node, profile);
+        return Children(node);
+    }
+
     internal static void ValidateSettings(SqlProfile profile)
     {
         if (profile.Family != DatabaseFamily.MySql ||
