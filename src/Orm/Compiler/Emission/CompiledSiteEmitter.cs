@@ -266,14 +266,17 @@ internal static class CompiledSiteEmitter
             localReplacement = localReplacement! with { OtherDefinitions = discarded.ToImmutable() };
             helpers += $"\n    internal static Args Discard<T>({Orm}CapturedParameter<T> value) => default;\n";
         }
-        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync", terminal?.IsTypedRow == true, DispatchInstrumentation.For(compilation));
+        string? columnType = terminal?.IsTypedRow == true || resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null || plan.StructuralInputQuery?.DtoResultType is not null
+            ? null : terminal?.IsArrayRow == true ? terminal.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)
+            : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
+        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync", columnType, DispatchInstrumentation.For(compilation));
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, Declarations = declarations };
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan,
-        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync, bool positionalRow, DispatchInstrumentation metrics)
+        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync, string? columnType, DispatchInstrumentation metrics)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
@@ -302,8 +305,6 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = positionalRow || resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null || plan.StructuralInputQuery?.DtoResultType is not null
-                        ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
                     var dto = plan.DtoProjection ?? plan.StructuralInputQuery?.NestedMapping;
                     string initializer = dto is not null && dto.OutputFields.Any(field => field.Member.Nested is not null)
                         ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType,

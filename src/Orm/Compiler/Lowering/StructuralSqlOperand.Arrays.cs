@@ -20,6 +20,18 @@ internal sealed partial class StructuralSqlOperand
         if (input is not IInvocationOperation call) return false;
         var method = call.TargetMethod;
         var binding = matcher.Match(method).Binding;
+        if (call.Arguments is [{ Value: IPropertyReferenceOperation { Instance: { } arrayOwner } member }] &&
+            member.Property.OriginalDefinition.GetDocumentationCommentId() == "P:Korda.Orm.SqlArrayType`2.Type" &&
+            member.Property.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlArrayType<,>).Assembly.FullName &&
+            (method.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.SqlTypes.Nullable``1(Korda.Orm.SqlType{``0})" &&
+                method.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlTypes).Assembly.FullName ||
+                binding?.ReplayRecipeId == "Korda.Orm.LogicalDataTypes.AsNullable") &&
+            Read(arrayOwner, arrayOwner.Type!) is StructuralArrayType arrayType)
+        {
+            result = arrayType.NullableDescriptor;
+            if (binding?.ReplayRecipeId is { } liftRecipe) recipes.Add(liftRecipe);
+            return true;
+        }
         if (method.ContainingAssembly.Name == "Korda.Orm.Language" && call.Arguments is [var type] &&
             (method.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.Sql.ArrayType``1(Korda.Orm.SqlType{``0})" ||
              binding?.ReplayRecipeId == "Korda.Orm.DataTypeOperations.Array") &&
