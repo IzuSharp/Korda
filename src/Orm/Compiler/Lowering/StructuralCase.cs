@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
@@ -22,6 +23,8 @@ internal static class StructuralCase
         {
             (nameof(CaseOperations.When), [Condition predicate, Field<T> field]) => new Searched<T>(Builder.When(predicate, field)),
             (nameof(CaseOperations.Else), [Field<T> field]) => Builder.Else(field),
+            (nameof(CaseOperations.End), []) when DocumentScalar.Field(at.Type) is { } document =>
+                StructuralDocumentConstructor.WithType(document.Descriptor, new CloseCase(Builder.Node, Builder.Captured), at),
             _ => throw Unknown(at)
         };
     }
@@ -34,9 +37,16 @@ internal static class StructuralCase
         {
             (nameof(CaseOperations.When), [Field<TValue> search, Field<T> result]) => new Simple<TValue,T>(Builder.When(search, result)),
             (nameof(CaseOperations.Else), [Field<T> result]) => Builder.Else(result),
+            (nameof(CaseOperations.End), []) when DocumentScalar.Field(at.Type) is { } document =>
+                StructuralDocumentConstructor.WithType(document.Descriptor, new CloseCase(Builder.Node, Builder.Captured), at),
             (nameof(CaseOperations.MapFields), [Pairs fields]) => new Simple<TValue,T>(Builder.MapFields(FieldMap<TValue,T>(fields, at))),
             _ => throw Unknown(at)
         };
+    }
+
+    private sealed record CloseCase(CaseNode Node, ParameterValues Captured) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => CaseOperations.Close(Node, Captured, type);
     }
 
     internal static object Start(SqlTypeDescriptor result, IField? operand, IOperation at) =>
@@ -146,6 +156,8 @@ internal static class StructuralCase
             Field<double> => Apply<double>(), Field<double?> => Apply<double>(),
             Field<decimal> => Apply<decimal>(), Field<decimal?> => Apply<decimal>(),
             Field<bool> => Apply<bool>(), Field<bool?> => Apply<bool>(),
+            Field<JsonText> or Field<JsonText?> => Apply<JsonText>(),
+            Field<JsonbText> or Field<JsonbText?> => Apply<JsonbText>(),
             _ => throw Unknown(at)
         };
 

@@ -5,6 +5,23 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonFixedInput
 {
+    internal static bool IsChoice(SqlNode document) => document is NullabilityNode { ConversionId: null } nullable
+        ? IsChoice(nullable.Value)
+        : document is CaseNode or FunctionNode { Function: FunctionId.Coalesce };
+
+    // CASE and COALESCE preserve the selected document. An omitted ELSE produces
+    // a SQL NULL document, which cannot introduce an item of a different type.
+    internal static bool EveryBranch(SqlNode document, Func<SqlNode, bool> accepts) => document switch
+    {
+        NullabilityNode { ConversionId: null } nullable => EveryBranch(nullable.Value, accepts),
+        FunctionNode { Function: FunctionId.Coalesce, ConversionId: null, Distinct: false } coalesce =>
+            coalesce.Arguments.Length >= 2 && coalesce.Arguments.All(value => EveryBranch(value, accepts)),
+        CaseNode { ConversionId: null } choice => !choice.Branches.IsEmpty &&
+            choice.Branches.All(branch => EveryBranch(branch.Result, accepts)) &&
+            (choice.Else is null || EveryBranch(choice.Else, accepts)),
+        _ => accepts(document)
+    };
+
     internal static SqlNode? Select(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool allowScalarFilters = false, bool allowRowColumns = false)
     {
         if (!KnownDocument(document, allowRowColumns) || steps.Count == 0) return null;

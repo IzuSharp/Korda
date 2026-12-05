@@ -4,7 +4,44 @@ import sqlite3
 import struct
 
 
+def verify_temporal(directory, run):
+    inputs = [
+        ("2024-02-29T23:59:59.999999", "1999-12-31T23:59:59.999500"),
+        ("2000-01-01T00:00:00.000500", "2024-02-29T12:34:56.555555"),
+        (None, "2024-02-29T12:34:56.555555"),
+        ("2024-02-29T12:34:56.555555", None),
+    ]
+    rows = [1, 0, 1, -1, 0]
+    with sqlite3.connect(":memory:") as sqlite:
+        sqlite.execute("CREATE TABLE stamp_choices(i INTEGER, pick INTEGER)")
+        calls = []
+        sqlite.create_function("tick_pick", 1, lambda value: calls.append(value) or value)
+        for left, right in inputs:
+            def pg_value(value):
+                return "NULL::timestamp" if value is None else "'" + value + "'::timestamp"
+            for label in ("searched", "simple", "coalesced"):
+                choose = {
+                    "searched": "CASE WHEN pick=1 THEN a ELSE b END",
+                    "simple": "CASE pick WHEN 1 THEN a ELSE b END",
+                    "coalesced": "COALESCE(CASE WHEN pick=1 THEN a END,b)",
+                }[label]
+                for receiver in ("value", "query"):
+                    sql = (directory / f"sqlite-temporal-choice-{label}-{receiver}.sql").read_text()
+                    ref = (f"SELECT coalesce(to_char(JSON_{receiver.upper()}({choose}, '$[0]' "
+                           """RETURNING timestamp(3) NULL ON ERROR), 'YYYY-MM-DD"T"HH24:MI:SS.US'), 'null') """
+                           f"FROM (VALUES {','.join(f'({i},{p})' for i,p in enumerate(rows))}) r(i,pick), "
+                           f"(SELECT json_build_array({pg_value(left)}) a,json_build_array({pg_value(right)}) b) docs ORDER BY i")
+                    sqlite.executemany("INSERT INTO stamp_choices VALUES (?,?)", enumerate(rows))
+                    calls.clear()
+                    actual = [row[0] or "null" for row in sqlite.execute(sql, (left, right))]
+                    assert actual == run(ref).splitlines() and calls == rows, (label, receiver, left, right, actual, calls)
+                    sqlite.execute("DELETE FROM stamp_choices")
+                    calls.clear()
+                    assert list(sqlite.execute(sql, (left, right))) == [] and not calls
+
+
 def verify(directory, run):
+    verify_temporal(directory, run)
     cases = [
         (1, '{"n":9.75527957177886534878744040434e23}', '{"n":"NaN"}'),
         (0, '{"n":"NaN"}', '{"n":1.0000000596046447753906250000000000001}'),

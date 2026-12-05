@@ -62,7 +62,7 @@ internal static class SqliteJsonPathWriter
             throw Reject("input", "The input requires the declared JSON text storage representation.");
         // A changing scalar requires a proven outer row. A fixed constructor
         // or repeatable scalar can be reused across rows without changing it.
-        if (temporal is null && (!floating || storedFloat) && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
+        if ((!floating || storedFloat) && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
@@ -73,8 +73,9 @@ internal static class SqliteJsonPathWriter
         var errorRule = PolicyRule(node.OnError.Policy, "error");
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
+        bool temporalChoice = temporal is not null && SqliteJsonFixedInput.IsChoice(document);
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (requiredResult || utcResult || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
+        if (requiredResult || utcResult || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
             emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
@@ -97,6 +98,7 @@ internal static class SqliteJsonPathWriter
             }
             if (bigInteger) RequireResult("bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
             if (narrowInteger) RequireResult("checked-" + node.ResultType.Id.Value, "document.sqlite.json1-checked-integer");
+            if (temporalChoice) RequireResult("typed-temporal-choice", "document.sqlite.json1-typed-temporal");
             if (utcResult) RequireResult("typed-utc-timestamp", "document.sqlite.json1-typed-temporal");
             void RequireResult(string shape, string rule)
             {

@@ -52,7 +52,9 @@ internal sealed partial class StructuralSqlOperand
             value = CaptureCase(call, binding);
             return true;
         }
-        if (rule is not ("case.staged" or "conditional.closed-model" or "conditional.parameter" or "conditional.mixed")) return false;
+        bool documentFallback = binding.OperationId == "atom.a07.coalesce" && rule == "scalar.required-fallback" &&
+            DocumentScalar.Field(call.Type) is not null;
+        if (!documentFallback && rule is not ("case.staged" or "conditional.closed-model" or "conditional.parameter" or "conditional.mixed")) return false;
         if (rule is "conditional.parameter" or "conditional.mixed" && windowHandles is null) return false;
         var args = new object?[method.Parameters.Length];
         var receiver = call.Instance is { } original ? Read(original, original.Type!) : null;

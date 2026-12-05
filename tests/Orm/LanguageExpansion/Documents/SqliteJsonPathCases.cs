@@ -294,6 +294,30 @@ internal static class SqliteJsonPathCases
             if (slots.Count != 2 || slots.Any(slot => slot != stamp.Node))
                 throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
         }
+        var secondStamp = Sql.Value(Sql.Param("other_stamp", SqlTypes.NullableTimestamp));
+        var stampPick = Table.Define(Sql.Name("stamp_choices")).Column("pick", SqlTypes.Int32);
+        var choose = Tick("tick_pick", stampPick);
+        var left = Sql.JsonArray(stamp);
+        var right = Sql.JsonArray(secondStamp);
+        var stampPath = Sql.Literal("$[0]");
+        var timestamp = SqlTypes.NullableTimestamp.Precision(3);
+        var searched = Sql.Case().When(choose.Eq(Sql.One()), left).Else(right);
+        var simple = Sql.Case(choose).When(Sql.One(), left).Else(right);
+        var firstStamp = Sql.Case().When(choose.Eq(Sql.One()), left).End().Coalesce(right);
+        foreach (var (label, selectedStamp) in new[] { ("searched", searched), ("simple", simple), ("coalesced", firstStamp) })
+        foreach (var (receiver, projection) in new[] { ("value", Sql.JsonValue(selectedStamp, stampPath)), ("query", Sql.JsonQuery(selectedStamp, stampPath)) })
+        {
+            var slots = new List<ParameterNode>();
+            var sql = new TestWriter(profile, slots.Add).Render(projection.Returning(timestamp).NullOnError().Node);
+            if (!slots.SequenceEqual(new[] { stamp.Node, secondStamp.Node }))
+                throw new InvalidOperationException("A conditional temporal document changed capture order.");
+            File.WriteAllText(Path.Combine(directory, $"sqlite-temporal-choice-{label}-{receiver}.sql"),
+                "SELECT " + sql + " FROM stamp_choices ORDER BY i");
+        }
+        var unknown = Sql.Case().When(stampPick.Eq(Sql.One()), left).Else(Sql.JsonArray(Sql.Literal("unproven")));
+        Reject(Sql.JsonValue(unknown, stampPath).Returning(timestamp), "temporal-domain");
+        var uncorrelated = Sql.Case().When(Tick("tick_pick", Sql.One()).Eq(Sql.One()), left).Else(right);
+        Reject(Sql.JsonQuery(uncorrelated, stampPath).Returning(timestamp), "evaluation");
         var utc = Sql.Value(Sql.Param("utc", SqlTypes.NullableTimestampTz));
         var utcPath = Sql.Literal("$[0]");
         var utcArray = Sql.JsonArray(utc);
@@ -463,9 +487,16 @@ internal static class SqliteJsonPathCases
         foreach (var receiver in new[] { "json-value", "json-query" })
         {
             foreach (var operation in new[] { "document.returning", "document." + receiver })
+            {
                 if (caps.Require(operation, "sqlite." + receiver + ".required-result") is not
                     { State: SqlCapabilityState.Emulated, LoweringRuleId: "document.sqlite.json1-required-result" })
                     throw new InvalidOperationException("Missing required SQLite result: " + receiver);
+                var temporalRule = caps.Require(operation, "sqlite." + receiver + ".typed-temporal-choice");
+                if (temporalRule is not { State: SqlCapabilityState.Emulated, Phase: ExpansionPhase.Dialect,
+                        LoweringRuleId: "document.sqlite.json1-typed-temporal" } ||
+                    !temporalRule.ValidatorIds.Contains("document.sqlite.json-path.temporal-domain"))
+                    throw new InvalidOperationException("Missing the conditional temporal result rule for " + receiver);
+            }
         }
         foreach (var id in new[] { "document.null-on-empty", "document.error-on-empty", "document.null-on-error", "document.error-on-error" })
         {

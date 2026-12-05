@@ -18,14 +18,14 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         return null;
     }
 
-    internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
-    {
-        if (SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true) is not { } value ||
-            SqlSemanticBuilder.RelationalFieldType(value) is not { } type) return false;
-        // The SQLite codec stores six fractional digits for every declared source
-        // precision. The result precision controls rounding of the selected value.
-        return Target(type)?.Kind == Kind;
-    }
+    internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps) =>
+        SqliteJsonFixedInput.EveryBranch(document, leaf =>
+        {
+            var item = SqliteJsonFixedInput.Select(leaf, steps, allowScalarFilters: true);
+            // The codec stores six fractional digits at every declared source
+            // precision. Each possible document must supply the same temporal kind.
+            return item is not null && SqlSemanticBuilder.RelationalFieldType(item) is { } type && Target(type)?.Kind == Kind;
+        });
 
     internal void WriteValue(bool query, ISqlWriter writer)
     {
