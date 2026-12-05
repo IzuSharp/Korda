@@ -79,6 +79,17 @@ internal static class SqliteFloatingReturnConsumer
             catch (InvalidOperationException ex) when (ReferenceEquals(ex, failure)) { }
             if (!trace.SequenceEqual(["second"])) throw new InvalidDataException("COALESCE evaluated a later capture after an exception.");
         }
+        var negative = Sql.Json("""{"n":-9.75527957177886534878744040434e23}""");
+        foreach (var (left, right, pick, filtered, absolute) in new (JsonText?, JsonText?, int, float?, double?)[] {
+            (aboveHalf, negative, 0, BitConverter.UInt32BitsToSingle(0x3f800001), BitConverter.Int64BitsToDouble(0x44e9d26f3fb094fd)),
+            (nonnumeric, good, 1, 19, -17), (null, good, 0, 3.5f, 3.5), (absent, good, 1, 19, 19),
+            (null, null, 1, null, null) })
+        {
+            Equal(filtered, SqliteFloatingReturnQueries.FilteredCoalescedValue(session, left, right),
+                OrdinarySqliteFloatingReturnQueries.FilteredCoalescedValue(session, left, right));
+            Equal(absolute, SqliteFloatingReturnQueries.AbsoluteCaseValue(session, pick, left, right),
+                OrdinarySqliteFloatingReturnQueries.AbsoluteCaseValue(session, pick, left, right));
+        }
         var belowZero = Sql.Json("""{"n":-0.00000000000000000001}""");
         Equal(-1d, SqliteFloatingReturnQueries.FloorDouble(session, belowZero),
             OrdinarySqliteFloatingReturnQueries.FloorDouble(session, belowZero));

@@ -39,24 +39,29 @@ def verify(directory, run):
         for label, form in forms.items():
             for width, target, sender, fmt in [("single", "real", "float4send", ">f"),
                                                ("double", "double precision", "float8send", ">d")]:
-                sql = (directory / f"sqlite-choice-{label}-{width}.sql").read_text()
-                commands = list(setup)
-                expression = form.replace("choice_", "pg_temp.choice_")
-                for pick, left, right in cases:
-                    commands.extend(["DELETE FROM choice_docs", "DELETE FROM calls",
-                        f"INSERT INTO choice_docs VALUES (1,{pick},{word(left)},{word(right)})",
-                        f"""SELECT coalesce(encode({sender}(JSON_QUERY({expression},'$.n' RETURNING {target} NULL ON ERROR)),'hex'),'null')
-                            FROM choice_docs""",
-                        "SELECT 'calls=' || coalesce(string_agg(role,'' ORDER BY i),'') FROM calls"])
-                observed = run(";\n".join(commands)).splitlines()
-                assert len(observed) == 2 * len(cases), observed
-                for i, (pick, left, right) in enumerate(cases):
+                for suffix, receiver, path, policies in [
+                    ("", "JSON_QUERY", "$.n", "NULL ON ERROR"),
+                    ("-filter", "JSON_VALUE", '$.n ? (@.type() == "number")', "DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR"),
+                    ("-absolute", "JSON_VALUE", "$.n.abs()", "DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR"),
+                ]:
+                    sql = (directory / f"sqlite-choice-{label}{suffix}-{width}.sql").read_text()
+                    commands = list(setup)
+                    expression = form.replace("choice_", "pg_temp.choice_")
+                    for pick, left, right in cases:
+                        commands.extend(["DELETE FROM choice_docs", "DELETE FROM calls",
+                            f"INSERT INTO choice_docs VALUES (1,{pick},{word(left)},{word(right)})",
+                            f"""SELECT coalesce(encode({sender}({receiver}({expression},'{path}' RETURNING {target} {policies})),'hex'),'null')
+                                FROM choice_docs""",
+                            "SELECT 'calls=' || coalesce(string_agg(role,'' ORDER BY i),'') FROM calls"])
+                    observed = run(";\n".join(commands)).splitlines()
+                    assert len(observed) == 2 * len(cases), observed
+                    for i, (pick, left, right) in enumerate(cases):
+                        db.execute("DELETE FROM choice_docs")
+                        db.execute("INSERT INTO choice_docs VALUES (1,?,?,?)", (pick, left, right))
+                        calls.clear()
+                        value = db.execute(sql).fetchone()[0]
+                        bits = "null" if value is None else struct.pack(fmt, value).hex()
+                        assert [bits, "calls=" + "".join(calls)] == observed[2*i:2*i+2], (label, width, i, value, calls, observed)
                     db.execute("DELETE FROM choice_docs")
-                    db.execute("INSERT INTO choice_docs VALUES (1,?,?,?)", (pick, left, right))
                     calls.clear()
-                    value = db.execute(sql).fetchone()[0]
-                    bits = "null" if value is None else struct.pack(fmt, value).hex()
-                    assert [bits, "calls=" + "".join(calls)] == observed[2*i:2*i+2], (label, width, i, value, calls, observed)
-                db.execute("DELETE FROM choice_docs")
-                calls.clear()
-                assert db.execute(sql).fetchall() == [] and not calls
+                    assert db.execute(sql).fetchall() == [] and not calls
