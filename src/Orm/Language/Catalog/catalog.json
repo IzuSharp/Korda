@@ -267,7 +267,7 @@
     },
     {
       "Path": "profiles/postgresql-18.json",
-      "Sha256": "ccc35c6f6a88e0a2ed65f13bde4c416450009e40e5df8d8fbca91539f31069e4"
+      "Sha256": "794a0467e5e57080a2785486aa12982bfcd933d276e3086acb07a70a9a0dd19f"
     },
     {
       "Path": "profiles/sqlite-3.45.json",

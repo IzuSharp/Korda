@@ -25,9 +25,9 @@ internal static class PostgresJsonPathDefaults
             _ => ""
         };
         string native = (query ? "JSON_QUERY" : "JSON_VALUE") + "(d,p RETURNING " + result + wrapper;
-        // PostgreSQL json has no equality operator. Its text representation preserves
+        // PostgreSQL json and xml have no equality operator. Their text representation preserves
         // the original serialization. Keep other values typed to preserve full precision.
-        string carrier = result is "json" or "jsonb" ? "text" : result;
+        string carrier = result is "json" or "jsonb" or "xml" ? "text" : result;
         string array = carrier + "[]";
         string onError = SelectedOutcome(node.OnError, false);
         string onEmpty = SelectedOutcome(node.OnEmpty, true);
@@ -103,6 +103,7 @@ internal static class PostgresJsonPathDefaults
             type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor ||
             type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
             type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor) return "0";
+        if (type == SqlXml.Type.Descriptor || type == SqlTypes.NullableReference(SqlXml.Type).Descriptor) return "'<v/>'";
         if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "'(0,1)'";
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "'00000000-0000-0000-0000-000000000000'";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "'2000-01-01'";

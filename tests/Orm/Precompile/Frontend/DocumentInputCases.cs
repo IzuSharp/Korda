@@ -33,7 +33,10 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(SqlTypes.NullableDayToSecond).NullOnError())),
             Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(SqlTypes.DayToSecond))),
             Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text)).Returning(SqlTypes.NullableTupleId).NullOnError())),
-            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(SqlTypes.TupleId)))
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(SqlTypes.TupleId))),
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(SqlXml.Type))),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text))
+                .Returning(SqlTypes.NullableReference(SqlXml.Type)).NullOnError()))
         ], [], "PostgresJsonWireTypes", ", JsonText? OptionalDocument, string RuntimePath");
         const string methods = """
             #nullable enable

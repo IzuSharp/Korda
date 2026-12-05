@@ -105,6 +105,20 @@ internal static partial class Program
         Check(Sql.Select(QueryDate("$.bad").DefaultOnError(Sql.Value((DateOnly?)new DateOnly(2000, 1, 1))))
             .Single(session) == new DateOnly(2000, 1, 1));
         Check(Sql.Select(QueryDate("$.absent")).Single(session) is null);
+        var xml = SqlTypes.NullableReference(SqlXml.Type);
+        var xmlInput = Sql.Value(Sql.Json("""{"valid":"<n/>","invalid":"<broken>","nil":null}"""));
+        var xmlDefault = Sql.Value(SqlXml.ValueOf("<fallback/>"), SqlXml.Type);
+        var valueXml = Sql.JsonValue(xmlInput, "$.valid").Returning(xml);
+        var queryXml = Sql.JsonQuery(xmlInput, "$.valid").Returning(xml);
+        Check(Sql.Select(valueXml).Single(session)?.Data == "<n/>");
+        // The native JSON_QUERY keeps the quotes of a selected JSON string.
+        Check(Sql.Select(queryXml).Single(session)?.Data == "\"<n/>\"");
+        Check(Sql.Select(Sql.JsonQuery(xmlInput, "$.invalid").Returning(SqlXml.Type)
+            .DefaultOnError(xmlDefault)).Single(session).Data == "<fallback/>");
+        Check(Sql.Select(Sql.JsonValue(xmlInput, "$.missing").Returning(SqlXml.Type)
+            .DefaultOnEmpty(xmlDefault)).Single(session).Data == "<fallback/>");
+        Check(Sql.Select(Sql.JsonValue(xmlInput, "$.nil").Returning(xml).NullOnError()).Single(session) is null);
+        RequiredDefault(SqlXml.Type, SqlXml.ValueOf("<empty/>"), SqlXml.ValueOf("<error/>"));
         RequiredDefault(SqlTypes.TupleId, new SqlTupleId(0, 1), new SqlTupleId(42, 3));
         RequiredDefault(SqlTypes.DayToSecond, TimeSpan.FromMicroseconds(1), TimeSpan.FromDays(-2));
         RequiredDefault(SqlTypes.Boolean, true, false);
