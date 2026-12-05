@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "ed2a09ad6de0aa2fa7846c65858b20bc74765d96c32ad1dfac9e0b1415e89413";
+    internal const string Hash = "e70272314c6ce77242d8f92fbda141f9d5704e133dff80e7a3b4e76a9b2089a5";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -17302,6 +17302,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.constructed-integer", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.constructed-integer", ExpansionPhase.Dialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.constructed-scalar.boolean", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,
@@ -25121,6 +25123,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.constructed-integer", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.constructed-integer", ExpansionPhase.Dialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.constructed-scalar.boolean", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.json-table-path.boolean", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.required-text-or-json", SqlCapabilityState.Emulated,

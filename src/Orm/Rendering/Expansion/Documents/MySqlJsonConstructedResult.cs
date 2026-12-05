@@ -1,20 +1,22 @@
 namespace Korda.Orm;
 
-internal static class MySqlJsonQueryTemporal
+internal static class MySqlJsonConstructedResult
 {
     internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
     {
-        if (node.Operation != FunctionId.JsonQuery || node.Returning is not { } target)
+        bool query = node.Operation == FunctionId.JsonQuery;
+        if ((!query && node.Operation != FunctionId.JsonValue) || node.Returning is not { } target)
             return false;
         var optional = MySqlJsonTemporal.Optional(target) ?? target;
-        string? store = MySqlJsonTemporal.Store(optional);
+        bool integer = target == SqlTypes.DecimalInteger.Descriptor || target == SqlTypes.NullableDecimalInteger.Descriptor;
+        string? store = integer ? "DECIMAL(65,0)" : query ? MySqlJsonTemporal.Store(optional) : null;
         if (store is null ||
             node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
             SqliteJsonFixedInput.Select(document, steps) is not { } item ||
             SqlSemanticBuilder.RelationalFieldType(item) is not { } source ||
-            !ExactlyRepresentable(source, optional))
+            !(integer ? ExactInteger(source) : ExactlyRepresentable(source, optional)))
             return false;
         bool omitNull = document is { Operation: FunctionId.JsonArray, NullPolicy: DocumentNullPolicy.Absent,
             Arguments.Length: 1 } && steps.Count == 1;
@@ -24,8 +26,11 @@ internal static class MySqlJsonQueryTemporal
         var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-query.constructed-temporal",
-                "document.mysql-family.constructed-temporal", ExpansionPhase.Dialect))
+        string availability = integer ? "json-path.constructed-integer" : "json-query.constructed-temporal";
+        string lowering = integer ? "document.mysql-family.constructed-integer" : "document.mysql-family.constructed-temporal";
+        string codec = profile.Family == DatabaseFamily.MySql ? "mysql.decimal-integer.exact.v1" : "mariadb.decimal-integer.exact.v1";
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
+            integer && !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains(codec))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + "j";
@@ -33,10 +38,11 @@ internal static class MySqlJsonQueryTemporal
         string value = alias + ".item";
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0" + (omitNull ? " OR " + value + " IS NULL" : "") + " THEN ");
         Outcome(node.OnEmpty);
-        // PostgreSQL temporal input accepts the single ISO item even with an array
-        // wrapper. Converting a serialized JSON null selects ON ERROR.
-        writer.Write(" WHEN " + value + " IS NULL THEN ");
-        Outcome(node.OnError);
+        // PostgreSQL accepts a single wrapped ISO temporal. A wrapped number
+        // cannot be read as NUMERIC, and a serialized JSON null selects ON ERROR.
+        writer.Write(integer && query && node.Wrapper == JsonWrapper.Unconditional ? " WHEN 1=1 THEN " : " WHEN " + value + " IS NULL THEN ");
+        if (query) Outcome(node.OnError);
+        else writer.Write("NULL");
         writer.Write(" ELSE " + value + " END AS " + store + ") FROM JSON_TABLE(");
         writer.Visit(omitNull ? document with { NullPolicy = DocumentNullPolicy.Null } : document, 0);
         string literal = "'" + sqlPath.Replace("'", "''", StringComparison.Ordinal) + "'";
@@ -48,10 +54,23 @@ internal static class MySqlJsonQueryTemporal
         {
             if (outcome.Policy is DocumentOnOutcome.Error or DocumentOnOutcome.EmptyObject or DocumentOnOutcome.EmptyArray)
                 writer.Write("(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + present + " IS NOT NULL)");
+            else if (integer && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.BigIntegerValue })
+                writer.Visit(outcome.DefaultValue, 0);
             else
                 MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);
         }
     }
+
+    private static bool ExactInteger(SqlTypeDescriptor source) =>
+        source == SqlTypes.Int8.Descriptor || source == SqlTypes.NullableInt8.Descriptor ||
+        source == SqlTypes.UInt8.Descriptor || source == SqlTypes.NullableUInt8.Descriptor ||
+        source == SqlTypes.Int16.Descriptor || source == SqlTypes.NullableInt16.Descriptor ||
+        source == SqlTypes.UInt16.Descriptor || source == SqlTypes.NullableUInt16.Descriptor ||
+        source == SqlTypes.Int32.Descriptor || source == SqlTypes.NullableInt32.Descriptor ||
+        source == SqlTypes.UInt32.Descriptor || source == SqlTypes.NullableUInt32.Descriptor ||
+        source == SqlTypes.Int64.Descriptor || source == SqlTypes.NullableInt64.Descriptor ||
+        source == SqlTypes.UInt64.Descriptor || source == SqlTypes.NullableUInt64.Descriptor ||
+        source == SqlTypes.DecimalInteger.Descriptor || source == SqlTypes.NullableDecimalInteger.Descriptor;
 
     private static bool ExactlyRepresentable(SqlTypeDescriptor source, SqlTypeDescriptor target)
     {
@@ -64,5 +83,5 @@ internal static class MySqlJsonQueryTemporal
     }
 
     private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.json-table-path.default-scope",
-        "A temporal JSON_QUERY fallback requires a typed literal, parameter or visible column.");
+        "A constructed SQL/JSON fallback requires a typed literal, parameter or visible column.");
 }

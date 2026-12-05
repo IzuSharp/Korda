@@ -7,6 +7,7 @@ internal static class JsonIntegerTests
 {
     internal static async Task Run(OrmSession session, DatabaseFamily family)
     {
+        await ConstructedExactIntegers(session);
         await Check(SqlTypes.NullableInt8, sbyte.MinValue, sbyte.MaxValue);
         await Check(SqlTypes.NullableUInt8, byte.MinValue, byte.MaxValue);
         await Check(SqlTypes.NullableInt16, short.MinValue, short.MaxValue);
@@ -50,5 +51,38 @@ internal static class JsonIntegerTests
                 await Sql.Select(Value(overflow).DefaultOnError(Sql.Value<T?>(null, type))).SingleAsync(session) is not null)
                 throw new Exception(family + " integer JSON fallback lost its bound value or width " + type.Descriptor.Id);
         }
+    }
+
+    private static async Task ConstructedExactIntegers(OrmSession session)
+    {
+        var path = Sql.Literal("$[0]");
+        var limit = BigInteger.Pow(10, 65) - 1;
+        foreach (var integer in new[] { -limit, (BigInteger.One << 91) + 1, limit })
+        {
+            var document = Sql.JsonArray(Sql.Value(integer));
+            var selected = Sql.JsonValue(document, path).Returning(SqlTypes.DecimalInteger);
+            var serialized = Sql.JsonQuery(document, path).WithConditionalWrapper().Returning(SqlTypes.NullableDecimalInteger);
+            var wrapped = Sql.JsonQuery(document, path).WithUnconditionalWrapper().Returning(SqlTypes.DecimalInteger)
+                .DefaultOnError(Sql.Value(-integer));
+            if (await Sql.Select(selected).SingleAsync(session) != integer ||
+                await Sql.Select(serialized).SingleAsync(session) != integer ||
+                await Sql.Select(wrapped).SingleAsync(session) != -integer)
+                throw new Exception("A constructed integer lost digits or selected the wrong wrapper outcome.");
+        }
+
+        var none = Sql.Value((long?)null);
+        var jsonNull = Sql.JsonArray(none);
+        var absent = Sql.JsonArray(none).AbsentOnNull();
+        var error = Sql.Literal((BigInteger?)limit);
+        var empty = Sql.Value((BigInteger?)(-limit));
+        if (await Sql.Select(Sql.JsonQuery(jsonNull, path).Returning(SqlTypes.NullableDecimalInteger)
+                .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session) != limit ||
+            await Sql.Select(Sql.JsonValue(jsonNull, path).Returning(SqlTypes.NullableDecimalInteger)
+                .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session) is not null ||
+            await Sql.Select(Sql.JsonValue(absent, path).Returning(SqlTypes.NullableDecimalInteger)
+                .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session) != -limit ||
+            await Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Literal(ulong.MaxValue)), path)
+                .Returning(SqlTypes.DecimalInteger)).SingleAsync(session) != ulong.MaxValue)
+            throw new Exception("Constructed integer NULL, absence or unsigned input changed.");
     }
 }

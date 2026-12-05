@@ -21466,6 +21466,21 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.constructed-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.constructed-integer",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mysql.decimal-integer.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.constructed-scalar.boolean",
       "State": "Emulated",
       "ValidatorIds": [
