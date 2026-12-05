@@ -9,16 +9,41 @@ internal static class SqliteJsonTemporalLiteral
 {
     // Normalize fixed data only when the selected clock value is independent of the
     // database or host timezone. Keep its JSON shape and SQL path evaluation intact.
-    internal static LiteralNode? Normalize(SqlNode source, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps,
+    internal static SqlNode? Normalize(SqlNode source, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps,
         bool dynamicPath, bool query, SqliteJsonTemporalReturning target)
     {
-        if (source is not LiteralNode { Value: TypedLiteral.TextValue original } literal ||
-            !SqliteJsonLiteralInput.Proves(source, steps, dynamicPath, value => Canonical(value, target.Kind, target.Precision) is not null, singletonArraysOnly: query))
-            return null;
-        using var document = JsonDocument.Parse(original.Value);
-        var output = new ArrayBufferWriter<byte>();
-        using (var writer = new Utf8JsonWriter(output)) Write(document.RootElement, target, writer);
-        return literal with { Value = new TypedLiteral.TextValue(Encoding.UTF8.GetString(output.WrittenSpan)) };
+        if (!SqliteJsonLiteralInput.Proves(source, steps, dynamicPath,
+                value => Canonical(value, target.Kind, target.Precision) is not null, singletonArraysOnly: query)) return null;
+        return Rewrite(source);
+
+        // The proof admits only immutable JSON literals and their original CASE,
+        // COALESCE and nullability wrappers. Leave every condition and operand in
+        // place so SQL still chooses the document and evaluates its inputs once.
+        SqlNode Rewrite(SqlNode node)
+        {
+            switch (node)
+            {
+                case CaseNode choice:
+                    return choice with
+                    {
+                        Branches = [.. choice.Branches.Select(branch => branch with { Result = Rewrite(branch.Result) })],
+                        Else = choice.Else is null ? null : Rewrite(choice.Else)
+                    };
+                case FunctionNode { Function: FunctionId.Coalesce } coalesce:
+                    return coalesce with { Arguments = [.. coalesce.Arguments.Select(Rewrite)] };
+                case NullabilityNode nullable:
+                    return nullable with { Value = Rewrite(nullable.Value) };
+                case LiteralNode { Value: TypedLiteral.TextValue original } literal:
+                    using (var document = JsonDocument.Parse(original.Value))
+                    {
+                        var output = new ArrayBufferWriter<byte>();
+                        using (var writer = new Utf8JsonWriter(output)) Write(document.RootElement, target, writer);
+                        return literal with { Value = new TypedLiteral.TextValue(Encoding.UTF8.GetString(output.WrittenSpan)) };
+                    }
+                default:
+                    return node; // A proved SQL NULL literal has no JSON to normalize.
+            }
+        }
     }
 
     internal static string? ConversionRestriction(SqlNode source, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps,

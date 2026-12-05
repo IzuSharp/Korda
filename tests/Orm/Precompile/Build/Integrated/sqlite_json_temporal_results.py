@@ -159,6 +159,16 @@ CONTEXT_CALLS
         foreach (var path in new[] { "$", "$[0]", "$[0][0]" })
             if (read(session,() => path) != new DateTimeOffset(1999,12,31,23,59,59,TimeSpan.Zero).AddTicks(9995000))
                 throw new InvalidDataException("SQLite changed the instant in an explicitly offset nested singleton.");
+    foreach (var read in new Func<OrmSession,int,Func<string>,DateTimeOffset?>[] { NestedTemporalQueries.LiteralChoiceValue, OriginalNestedTemporalQueries.LiteralChoiceValue,
+                 NestedTemporalQueries.LiteralChoiceQuery, OriginalNestedTemporalQueries.LiteralChoiceQuery })
+        foreach (var (pick, expected) in new[] { (1, new DateTimeOffset(2000,1,1,2,30,0,TimeSpan.Zero)),
+                                                (2, new DateTimeOffset(1999,12,31,15,0,1,TimeSpan.Zero)) })
+        {
+            int calls = 0;
+            if (read(session,pick,() => { calls++; return "$[0]"; }) != expected || calls != 1 ||
+                read(session,pick,() => "$.absent") is not null)
+                throw new InvalidDataException("The immutable temporal CASE selected a wrong result or repeated its path capture.");
+        }
     foreach (var read in new Func<OrmSession,string,DateTimeOffset?>[] { NestedTemporalQueries.CheckedInstantQuery, OriginalNestedTemporalQueries.CheckedInstantQuery })
     {
         ExpectOverflow(() => read(session, "$[0]"));
@@ -297,5 +307,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 87 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 174 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 87
+    assert len(primary) == 89 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 178 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 89

@@ -55,7 +55,7 @@ internal static class SqliteJsonPathWriter
         bool literalTemporal = false;
         bool absoluteDate = false;
         bool invalidTemporal = false;
-        LiteralNode? normalizedTemporal = null;
+        SqlNode? normalizedTemporal = null;
         bool nontemporalItem = temporal is not null && query && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
         if (temporal is not null && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice)))
         {
@@ -147,6 +147,7 @@ internal static class SqliteJsonPathWriter
             if (nontemporalItem) RequireResult("nontemporal-item", "document.sqlite.json1-typed-temporal");
             if (normalizedTemporal is not null)
             {
+                if (SqliteJsonFixedInput.IsChoice(document)) RequireResult("literal-temporal-choice", "document.sqlite.json1-typed-temporal");
                 if (temporal!.Kind == "date") RequireResult("literal-absolute-date", "document.sqlite.json1-absolute-date");
                 else if (utcResult) RequireResult("literal-offset-instant", "document.sqlite.json1-explicit-offset-instant");
                 else RequireResult("literal-local-" + temporal!.Kind, "document.sqlite.json1-local-clock");

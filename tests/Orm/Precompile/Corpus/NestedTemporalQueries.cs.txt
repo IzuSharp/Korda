@@ -32,6 +32,16 @@ internal static class NestedTemporalQueries
         Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""[["2000-01-01T00:59:59.999500+1"]]""")), Sql.Value(path(), SqlTypes.Text))
             .Returning(SqlTypes.NullableTimestampTz.Precision(6)).WithUnconditionalWrapper().NullOnEmpty().ErrorOnError()).Single(session);
 
+    internal static DateTimeOffset? LiteralChoiceValue(OrmSession session, int pick, Func<string> path) => Sql.Select(
+        Sql.JsonValue(Sql.Case(Sql.Value(pick)).When(Sql.One(), Sql.Literal(Sql.Json("""["2000-01-01 00:00:00-0230"]""")))
+            .Else(Sql.Literal(Sql.Json("""["2000-01-01 00:00:00+8:59:59"]"""))), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTimestampTz).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTimeOffset? LiteralChoiceQuery(OrmSession session, int pick, Func<string> path) => Sql.Select(
+        Sql.JsonQuery(Sql.Coalesce(Sql.Case().When(Sql.Value(pick).Eq(Sql.One()), Sql.Literal(Sql.Json("""["2000-01-01 00:00:00-0230"]""")).Nullable()).End(),
+            Sql.Literal(Sql.Json("""["2000-01-01 00:00:00+8:59:59"]""")).Nullable()), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableTimestampTz).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
+
     internal static DateTimeOffset? CheckedInstantQuery(OrmSession session, string path) =>
         Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""[["0001-01-01T00:00:00+14:00"]]""")), Sql.Value(path, SqlTypes.Text))
             .Returning(SqlTypes.NullableTimestampTz).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
