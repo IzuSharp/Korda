@@ -9,11 +9,14 @@ internal static class MariaRowSelectorDate
             writer is not RenderContext context || MySqlStoredJsonPath.Table(document, selector, writer) is not { } table)
             return false;
 
-        const string availability = "json-value.frozen-date-row-selector";
+        bool query = node.Operation == FunctionId.JsonQuery;
+        if (query && node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without)) return false;
+        string availability = query ? "json-query.frozen-date-row-selector" : "json-value.frozen-date-row-selector";
         if (!ExpansionLowering.Emulated(context.Capabilities, "document.returning", availability,
                 "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(writer.Profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
+        bool skipped = context.FrozenProjectionRuns(node, out _, allowStoredPathRows: true) == false;
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, () =>
             ExpansionSelect.Unsupported(writer.Profile, "document.json-table-path.default-scope"));
         string path = MySqlStoredJsonPath.Column(selector, writer);
@@ -32,10 +35,15 @@ internal static class MariaRowSelectorDate
         writer.Write(" WHEN " + selected + "='null' THEN NULL WHEN " + selected + "='error' THEN ");
         MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, selected, "DATE", writer);
         writer.Write(" ELSE " + selected + " END END) END AS DATE) FROM JSON_TABLE(JSON_ARRAY(");
-        MySqlJsonNumericDocument.Write(writer, () => writer.Write(context.CollectParameter(document.Slot, -1, document.Type,
-            ParameterValueConstraint.MySqlJsonRowPathDate, new(null, type, false))), MySqlJsonNumericDocument.Result.RootTypeStatus);
+        MySqlJsonNumericDocument.Write(writer, () =>
+        {
+            string parameter = context.CollectParameter(document.Slot, -1, document.Type,
+                skipped ? ParameterValueConstraint.None : ParameterValueConstraint.MySqlJsonRowPathDate,
+                skipped ? null : new(null, type, query) { UnwrappedQuery = query });
+            writer.Write(skipped ? "CASE WHEN FALSE THEN " + parameter + " ELSE NULL END" : parameter);
+        }, MySqlJsonNumericDocument.Result.RootTypeStatus);
         writer.Write("),'$' COLUMNS(kind BIGINT PATH '$[0]')) AS " + prefix + "input CROSS JOIN JSON_TABLE(JSON_ARRAY(");
-        MariaStoredJsonPath.WriteDateOutcome(table, document, selector, writer);
+        MariaStoredJsonPath.WriteDateOutcome(table, document, selector, query, writer);
         writer.Write("),'$' COLUMNS(outcome VARCHAR(32) PATH '$[0]')) AS " + prefix + "item)");
         return true;
     }

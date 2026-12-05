@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "ba78a47c570f403de468702fa20564147a8acd8603e5fecd7717df40f2881c67";
+    internal const string Hash = "5cb51d2582e8416ef67e5a7b0901720fc5921239eb32f91dfc0396319cc82753";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -25693,6 +25693,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "document.mysql-family.binary-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.fixed-path.exact-number", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.serialized-number", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-query.frozen-date-row-selector", SqlCapabilityState.Emulated,
+            ["document.json-options"], "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.frozen-temporal", SqlCapabilityState.Emulated,
             ["document.json-options"], "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.item-type-temporal", SqlCapabilityState.Emulated,

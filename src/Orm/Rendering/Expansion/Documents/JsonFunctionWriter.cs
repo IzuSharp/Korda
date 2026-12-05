@@ -138,9 +138,9 @@ internal static class JsonFunctionWriter
         {
             if (MySqlJsonIntervalResult.TryWrite(node, writer)) return;
             node = MySqlDocumentPathWriter.RequiredTextWire(node, writer);
+            if (family == DatabaseFamily.MariaDb && MariaRowSelectorDate.TryWrite(node, writer)) return;
             if (op == FunctionId.JsonValue)
             {
-                if (family == DatabaseFamily.MariaDb && MariaRowSelectorDate.TryWrite(node, writer)) return;
                 if (node.Returning?.Id.Value == "date" && MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return;
                 if (node.Returning?.Id.Value == "date" && node.Arguments is
                     [ColumnNode storedDocument, LiteralNode { Value: TypedLiteral.TextValue storedPath }] &&

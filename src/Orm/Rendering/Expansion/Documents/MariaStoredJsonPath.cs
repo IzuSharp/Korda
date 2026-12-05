@@ -18,11 +18,11 @@ internal static class MariaStoredJsonPath
     internal static void WriteIntegerValue(TableNode table, ColumnNode document, ColumnNode path, ISqlWriter writer) =>
         WriteSelection(table, document, path, true, false, writer, integerValue: true);
 
-    internal static void WriteDateOutcome(TableNode table, ParameterNode document, ColumnNode path, ISqlWriter writer) =>
-        WriteSelection(table, document, path, false, false, writer, dateValue: true);
+    internal static void WriteDateOutcome(TableNode table, ParameterNode document, ColumnNode path, bool query, ISqlWriter writer) =>
+        WriteSelection(table, document, path, false, false, writer, dateQuery: query);
 
     private static void WriteSelection(TableNode table, SqlNode document, SqlNode path, bool value, bool wrapped, ISqlWriter writer,
-        bool integerValue = false, bool dateValue = false)
+        bool integerValue = false, bool? dateQuery = null)
     {
         // No outer references inside WITH on MariaDB. Carry the original document and
         // selector through each walk. Equal rows always yield the same ordered sequence.
@@ -48,8 +48,9 @@ internal static class MariaStoredJsonPath
             else MySqlStoredJsonPath.WritePath(path, writer);
             writer.Write((field is null ? " AS doc" : " AS path") + " LIMIT 1) AS " + ns + "input");
         }
+        // The recursive column inherits its anchor width. type() can return a JSON string longer than a small input.
         writer.Write(" WHERE " + original + " IS NOT NULL AND " + MySqlMemberIndexTokens.Valid(selector, false) + " AND " + budget + ")," +
-            walk + "(id,original,selector,v,tail,strict_mode,ord) AS (SELECT id,original,selector,original," +
+            walk + "(id,original,selector,v,tail,strict_mode,ord) AS (SELECT id,original,selector,COALESCE(original,'\"boolean\"')," +
             "SUBSTRING(path,LOCATE('$',path)+1),LOWER(LEFT(path,6))='strict',order_seed.ord FROM " + raw + MySqlBoundIndexRange.OrderSeed);
 
         // Read one token and descend one level in the same recursive row. Independent
@@ -80,15 +81,26 @@ internal static class MariaStoredJsonPath
             MySqlBoundIndexRange.OrderBy(rows, true) + ") AS pos,COUNT(*) OVER(PARTITION BY f.id) AS n," +
             "MAX(f.v IS NULL) OVER(PARTITION BY f.id) AS bad FROM " + rows + " AS f)");
 
-        if (dateValue)
+        if (dateQuery is bool query)
         {
             // Preserve the row id through date_input as its "present" key. Correlate
             // with the real outer selector only after materializing the shared walk.
-            writer.Write("," + ns + "frozen_words AS (SELECT id AS present,JSON_TYPE(v) AS kind,JSON_UNQUOTE(v) AS word FROM " +
-                done + " WHERE pos=1 AND bad=0 AND n=1)");
-            MySqlFrozenJsonDate.WriteSource(writer, query: false, ns);
+            if (query)
+            {
+                string items = ns + "date_items";
+                writer.Write("," + items + "(id,v) AS (SELECT id,v FROM " + done + " WHERE pos=1 AND bad=0 AND n=1 " +
+                    "UNION ALL SELECT id,JSON_EXTRACT(v,'$[0]') FROM " + items + " WHERE JSON_TYPE(v)='ARRAY' AND JSON_LENGTH(v)=1)," +
+                    ns + "frozen_words AS (SELECT id AS present,JSON_TYPE(v) AS kind,JSON_UNQUOTE(v) AS word FROM " + items +
+                    " WHERE COALESCE(JSON_TYPE(v),'NULL')<>'ARRAY' OR JSON_LENGTH(v)<>1)");
+            }
+            else
+            {
+                writer.Write("," + ns + "frozen_words AS (SELECT id AS present,JSON_TYPE(v) AS kind,JSON_UNQUOTE(v) AS word FROM " +
+                    done + " WHERE pos=1 AND bad=0 AND n=1)");
+            }
+            MySqlFrozenJsonDate.WriteSource(writer, query, ns);
             writer.Write("," + chosen + " AS (SELECT d.original,d.selector,CASE WHEN d.bad=1 OR d.n<>1 THEN 'error' " +
-                "WHEN JSON_TYPE(d.v)='NULL' THEN 'null' WHEN converted.kind='STRING' AND converted.item IS NOT NULL " +
+                (query ? "" : "WHEN JSON_TYPE(d.v)='NULL' THEN 'null' ") + "WHEN converted.kind='STRING' AND converted.item IS NOT NULL " +
                 "AND NOT (" + MySqlJsonTemporal.InvalidDate("converted.item") + ") THEN converted.item ELSE 'error' END AS result " +
                 "FROM " + done + " AS d LEFT JOIN " + ns + "date_input AS converted ON converted.present=d.id WHERE d.pos=1)");
         }
