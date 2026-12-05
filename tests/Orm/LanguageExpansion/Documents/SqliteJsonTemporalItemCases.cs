@@ -19,6 +19,7 @@ internal static class SqliteJsonTemporalItemCases
         Write("time", SqlTypes.NullableTime.Precision(3));
         Write("stamp", SqlTypes.NullableTimestamp.Precision(3));
         Write("utc", SqlTypes.NullableTimestampTz.Precision(3));
+        Write("interval", SqlTypes.NullableDayToSecond);
 
         void Write<T>(string label, SqlType<T> target)
         {

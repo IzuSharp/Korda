@@ -12,6 +12,7 @@ PATHS = {
 WRAPPERS = {"value": None, "plain": "WITHOUT ARRAY WRAPPER", "conditional": "WITH CONDITIONAL ARRAY WRAPPER",
             "array": "WITH UNCONDITIONAL ARRAY WRAPPER"}
 TYPES = {
+    "interval": ("interval day to second", "7.123 seconds", "-11.321 seconds"),
     "date": ("date", "1900-01-01", "1901-01-01"),
     "time": ("time(3)", "01:02:03.100000", "04:05:06.200000"),
     "stamp": ("timestamp(3)", "1900-01-01T01:02:03.100000", "1901-01-01T04:05:06.200000"),
@@ -53,7 +54,7 @@ def verify(directory, run=None):
                     for state in ("null", "error" if name == "strict" else "empty", "empty",
                                   "empty" if name in ("text-filter", "null-filter") else "error"))
     with sqlite3.connect(":memory:") as db:
-        db.execute("CREATE TABLE temporal_items(d TEXT,e TEXT,r TEXT)")
+        db.execute("CREATE TABLE temporal_items(d TEXT,e,r)")
         calls = []
         for name in ("doc", "empty", "error"):
             def capture(value, name=name):
@@ -61,6 +62,8 @@ def verify(directory, run=None):
                 return value
             db.create_function("temporal_" + name, 1, capture)
         for label, (_, empty, error) in TYPES.items():
+            if label == "interval":
+                empty, error = 7_123_000, -11_321_000
             for name in PATHS:
                 for wrapper in WRAPPERS:
                     sql = (directory / f"sqlite-temporal-item-{label}-{name}-{wrapper}.sql").read_text()
