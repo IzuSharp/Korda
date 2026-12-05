@@ -854,9 +854,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             {
                 (SpecialType.System_String, nameof(DataTypeOperations.Length), 2) =>
                     KnownDescriptor(model, source, nameof(SqlTypes.Text)) || KnownDescriptor(model, source, nameof(SqlTypes.NullableText)),
-                (SpecialType.System_Decimal, nameof(DataTypeOperations.Precision), 3) =>
+                (SpecialType.System_Decimal, nameof(DataTypeOperations.Precision), 2 or 3) =>
                     KnownDescriptor(model, source, type.Member),
-                (_, nameof(DataTypeOperations.Precision), 2) when type.Descriptor.Id.Value is "time" or "timestamp" =>
+                (_, nameof(DataTypeOperations.Precision), 2) when type.Descriptor.Id.Value is "time" or "timestamp" or "timestamptz" =>
                     KnownDescriptor(model, source, type.Member),
                 _ => false
             };
