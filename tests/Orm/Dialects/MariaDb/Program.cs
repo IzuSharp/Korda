@@ -12,6 +12,17 @@ var u = users.As("u");
 var uid = u.Column("id", SqlTypes.Int64);
 var uscore = u.Column("score", SqlTypes.NullableInt32);
 var slot = Sql.Param("id", SqlTypes.Int64);
+var projectedRandom = Sql.Rand().As("observed");
+var projectedSort = Sql.Select(uid, projectedRandom).From(u);
+var projectedLast = SqlRenderer.Render(projectedSort.OrderBy(projectedRandom.Asc().NullsLast()), profile);
+Check(projectedLast.Sql.EndsWith("ORDER BY 2 ASC", StringComparison.Ordinal) &&
+    projectedLast.Sql.Split("RAND()", StringSplitOptions.None).Length == 2, "sort the projected random value once");
+var projectedRank = Sql.RowNumber().Over(Sql.Window().OrderBy(uid.Asc())).As("ranked");
+var rankedSort = SqlRenderer.Render(Sql.Select(projectedRank).From(u).OrderBy(projectedRank.Desc().NullsFirst()), profile);
+Check(rankedSort.Sql.EndsWith("ORDER BY 1 DESC", StringComparison.Ordinal), "order by a projected non-null window rank");
+var hintedOrder = SqlRenderer.Render(projectedSort.Hint(profile, "/* projected */").OrderBy(projectedRandom.Desc().NullsFirst()), profile);
+Check(hintedOrder.Sql.Contains("/* projected */", StringComparison.Ordinal) &&
+    hintedOrder.Sql.EndsWith("ORDER BY 2 DESC", StringComparison.Ordinal), "hinted SELECT retains the projected order key");
 var projection = Sql.Select(uid.As("Id")).From(u);
 var repeat = SqlRenderer.Render(projection.Where(uid.Eq(slot).Or(uid.Gt(slot))), profile);
 Check(repeat.Parameters.Select(p => (p.Slot, p.Name)).SequenceEqual([(slot.Id, "p0"), (slot.Id, "p1")])

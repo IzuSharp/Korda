@@ -12938,6 +12938,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-path.timetz",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.timetz.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.xml-agg",
       "AvailabilityId": "default",
       "State": "Native",

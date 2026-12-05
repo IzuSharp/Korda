@@ -18,28 +18,68 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         return null;
     }
 
-    internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    // SQL/JSON type names, booleans and JSON null cannot be temporal input,
+    // including when PostgreSQL parses the punctuation around a singleton.
+    internal static bool RejectsSequenceItems(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
-        if (SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true) is not { } value ||
-            SqlSemanticBuilder.RelationalFieldType(value) is not { } type) return false;
-        return Kind switch
+        for (int i = steps.Count - 1; i >= 0; i--)
         {
-            "date" => type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor,
-            "time" => type == SqlTypes.Time.Descriptor || type == SqlTypes.NullableTime.Descriptor,
-            "timestamp" => type == SqlTypes.Timestamp.Descriptor || type == SqlTypes.NullableTimestamp.Descriptor,
-            "timestamptz" => type == SqlTypes.TimestampTz.Descriptor || type == SqlTypes.NullableTimestampTz.Descriptor,
-            _ => false
-        };
+            var step = steps[i];
+            if (step.Kind is 't' or 'b' || step is { Kind: '=', Path: "boolean" or "null" }) return true;
+            if (!SqliteJsonFilter.IsFilter(step)) break;
+        }
+        return false;
     }
 
-    internal void WriteValue(bool query, ISqlWriter writer)
+    internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, out bool usesChoice)
     {
-        // PostgreSQL's temporal type input accepts a single quoted ISO item with or
-        // without the JSON_QUERY array wrapper. JSON null still goes to ON ERROR.
+        bool conditional = SqliteJsonFixedInput.IsChoice(document);
+        bool proven = SqliteJsonFixedInput.EveryBranch(document, leaf =>
+        {
+            var item = SqliteJsonFixedInput.Select(leaf, steps, allowScalarFilters: true, allowScalarChoices: true);
+            if (item is null) return false;
+            conditional |= SqliteJsonFixedInput.IsChoice(item);
+            // The codec stores six fractional digits at every declared source
+            // precision. Each possible document and selected scalar has the same temporal kind.
+            return SqlSemanticBuilder.RelationalFieldType(item) is { } type && Target(type)?.Kind == Kind;
+        });
+        usesChoice = proven && conditional;
+        return proven;
+    }
+
+    // A member/index path may select a container and invoke ON ERROR for JSON_VALUE.
+    // For JSON_QUERY, PostgreSQL's temporal input accepts the punctuation
+    // around a single scalar. Only a chain of singleton arrays proves that form.
+    internal bool ProvesDocument(SqlNode node, bool query) => SqliteJsonFixedInput.EveryScalarLeaf(node,
+        leaf => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind, singletonArraysOnly: query);
+
+    internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, ISqlWriter writer)
+    {
+        // A wrapper leaves a single ISO temporal input unchanged in PostgreSQL.
+        // Selected JSON null uses ON ERROR for QUERY, and returns SQL NULL for VALUE.
+        if (query && maySelectArray)
+        {
+            writer.Write("CASE WHEN j IS NULL THEN NULL ELSE (WITH RECURSIVE temporal_item(v) AS (" +
+                "SELECT j UNION ALL SELECT v -> 0 FROM temporal_item WHERE json_type(v)='array' AND json_array_length(v)=1) " +
+                "SELECT CASE WHEN json_type(v)='text' THEN ");
+            WriteResult("(v ->> '$')");
+            writer.Write(" ELSE 1 END FROM temporal_item WHERE json_type(v)<>'array' OR json_array_length(v)<>1) END");
+            return;
+        }
         writer.Write("CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN " + (query ? "1" : "0") +
             " WHEN json_type(j)='text' THEN ");
-        WriteRounded("(j ->> '$')", writer);
+        WriteResult("(j ->> '$')");
         writer.Write(" ELSE 1 END");
+
+        void WriteResult(string value)
+        {
+            if (Kind != "timestamptz" || !normalizedLiteral) { WriteRounded(value, writer); return; }
+            // Unlike an ordinary SQL/JSON input error, a proved out-of-range
+            // instant is a checked conversion failure, including inside WHERE.
+            writer.Write($"CASE WHEN {value} GLOB '0000-*' OR {value} GLOB '10000-*' THEN abs(-9223372036854775808) ELSE ");
+            WriteRounded(value, writer);
+            writer.Write(" END");
+        }
     }
 
     internal void WriteFallback(SqlNode value, ISqlWriter writer)
@@ -65,9 +105,10 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         if (!time) bias += "-(" + value + " COLLATE BINARY < '2000-01-01')";
         string rounded = FormattableString.Invariant($"((CAST(substr({value},{seconds+2},6) AS INTEGER)+{bias})/{scale}*{scale})");
         string whole = "substr(" + value + ",1," + seconds.ToString(CultureInfo.InvariantCulture) + ")";
+        string yearOverflow = Kind == "timestamptz" ? "abs(-9223372036854775808)" : "'10000-01-01T00:00:00'";
         string carried = time
             ? "CASE WHEN " + whole + "='23:59:59' THEN '24:00:00' ELSE time(" + whole + ",'+1 second') END"
-            : "coalesce(strftime('%Y-%m-%dT%H:%M:%S'," + whole + ",'+1 second'),'10000-01-01T00:00:00')";
+            : "coalesce(strftime('%Y-%m-%dT%H:%M:%S'," + whole + ",'+1 second')," + yearOverflow + ")";
         writer.Write("(CASE WHEN " + value + " IS NULL THEN NULL WHEN " + rounded + "=1000000 THEN (" + carried +
             ")||'.000000' ELSE " + whole + "||'.'||printf('%06d'," + rounded + ") END)");
         if (Kind == "timestamptz") writer.Write("||'Z'");

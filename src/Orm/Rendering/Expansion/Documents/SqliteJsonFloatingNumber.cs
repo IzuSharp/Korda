@@ -8,15 +8,43 @@ internal static class SqliteJsonFloatingNumber
     internal static readonly string Double = Value(single: false);
     internal static readonly string Single = Value(single: true);
 
-    private static string Value(bool single)
+    internal static readonly string ScalarDouble = Value(single: false, scalar: true);
+    internal static readonly string ScalarSingle = Value(single: true, scalar: true);
+
+    internal static readonly string StoredDouble = Value(single: false, scalar: true, stored: true);
+    internal static readonly string StoredSingle = Value(single: true, scalar: true, stored: true);
+
+    // A JSON INTEGER holds the exact Int64. Casting through a double first can
+    // round a value onto a binary32 midpoint. Shift the signed integer directly
+    // and break ties on the retained mantissa, including Int64.MinValue.
+    internal const string IntegralSingle = """
+        (WITH RECURSIVE
+          integral_input(n) AS (SELECT j ->> '$'),
+          magnitude(n,m,bits) AS (
+            SELECT n,CASE WHEN n < 0 THEN ~n ELSE n END,0 FROM integral_input
+            UNION ALL SELECT n,m >> 1,bits+1 FROM magnitude WHERE m>=16777216
+          ),
+          retained(q,unit,remainder) AS (
+            SELECT n >> bits,1 << bits,n & ((1 << bits)-1) FROM magnitude WHERE m<16777216
+          )
+          SELECT CAST(q+CASE WHEN unit>1 AND (remainder>unit/2 OR (remainder=unit/2 AND (q & 1)=1))
+            THEN 1 ELSE 0 END AS REAL)*unit FROM retained)
+        """;
+
+    private static string Value(bool single, bool scalar = false, bool stored = false)
     {
         int precision = single ? 24 : 53;
+        string lexeme = scalar ? "CASE json_type(j) WHEN 'text' THEN j ->> '$' ELSE j END" : "j";
+        string input = stored ? SqliteJsonStoredFloat.Input : $"item_input(j) AS (SELECT trim({lexeme},char(9,10,13,32)))";
+        // SQL/JSON parses a JSON number as NUMERIC, whose zero has no sign.
+        // A selected string is parsed by the floating input routine and retains -0.
+        string zero = scalar ? "CASE WHEN negative AND json_type(j)='text' THEN -0.0 ELSE 0.0 END" : "0.0";
         string integerRange = single ? " AND (j ->> '$') BETWEEN -16777216 AND 16777216" : "";
         string maxFinite = single ? "3.4028234663852886e38" : "1.7976931348623157e308";
         return FormattableString.Invariant($$"""
         CASE WHEN typeof(j ->> '$')='integer'{{integerRange}} THEN CAST((j ->> '$') AS REAL)
         ELSE coalesce((WITH RECURSIVE
-          item_input(j) AS (SELECT trim(j,char(9,10,13,32))),
+          {{input}},
           {{SqliteJsonIntegerWriter.DecimalInput("item_input")}},
           normalized(digits,magnitude) AS (
             SELECT coefficient,length(coefficient)-1+min(1099511627776,max(-1099511627776,exponent))-fraction
@@ -51,9 +79,11 @@ internal static class SqliteJsonFloatingNumber
               THEN printf('%014d',CAST(substr(limbs,1,14) AS INTEGER)*factor/100000000000000) ELSE '' END ||
               (WITH RECURSIVE offsets(pos) AS (
                   VALUES(1) UNION ALL SELECT pos+14 FROM offsets WHERE pos+14<=length(limbs)
+                ), limbs_at(pos,high,low) AS (
+                  SELECT pos,CAST(substr(limbs,pos,14) AS INTEGER)*factor,
+                    CAST(substr(limbs,pos+14,14) AS INTEGER)*factor FROM offsets
                 )
-                SELECT group_concat(printf('%014d',CAST(substr(limbs,pos,14) AS INTEGER)*factor%100000000000000
-                  +CAST(substr(limbs,pos+14,14) AS INTEGER)*factor/100000000000000),'' ORDER BY pos) FROM offsets),full_factor,full_factor
+                SELECT group_concat(printf('%014d',high%100000000000000+low/100000000000000),'' ORDER BY pos) FROM limbs_at),full_factor,full_factor
             FROM product WHERE remaining>0
           ),
           magnitude(digits,scale,binary_exp,sticky) AS (
@@ -82,9 +112,10 @@ internal static class SqliteJsonFloatingNumber
             SELECT CASE WHEN exponent<0 THEN value/(1<<min(-exponent,32)) ELSE value*(1<<min(exponent,32)) END,
               CASE WHEN exponent<0 THEN min(0,exponent+32) ELSE max(0,exponent-32) END FROM scaled WHERE exponent<>0
           )
-          SELECT CASE WHEN coefficient='' THEN 0.0 ELSE
+          SELECT CASE WHEN coefficient='' THEN {{zero}} ELSE
             (SELECT CASE WHEN negative THEN -value ELSE value END FROM scaled
-             WHERE exponent=0 AND value>0 AND value<={{maxFinite}}) END FROM decimal_parts),X'01') END
+             WHERE exponent=0 AND value>0 AND value<={{maxFinite}}) END FROM decimal_parts
+          {{(stored ? SqliteJsonStoredFloat.Specials(single) : "")}}),X'01') END
         """);
     }
 }

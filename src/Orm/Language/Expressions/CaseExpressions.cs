@@ -125,7 +125,7 @@ public static partial class CaseOperations
     public static Field<TResult?> EndReference<TValue, TResult>(this SimpleCaseBuilder<TValue, TResult> c) where TResult : class? =>
         Close(c.Node, c.Captured, Sql.ReferenceResult(c.ResultType));
 
-    private static Field<T> Close<T>(CaseNode node, ParameterValues captured, SqlType<T> result) =>
+    internal static Field<T> Close<T>(CaseNode node, ParameterValues captured, SqlType<T> result) =>
         new(result, SqlSemanticBuilder.CaseEnd(node, result.Descriptor), captured);
 }
 

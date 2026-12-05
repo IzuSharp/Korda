@@ -1,10 +1,30 @@
 using System.Data.Common;
 using System.Globalization;
+using System.Diagnostics.Metrics;
+using System.Security.Cryptography;
+using System.Text.Json;
 
 internal static class Checks
 {
-    internal static void Run(OrmSession session, string mode)
+    internal static void Run(OrmSession session, SqlProfile profile, string mode)
     {
+        Console.WriteLine($"typed-profile\t{mode}\t{ProfileIdentity(profile)}");
+        using var meter = new MeterListener();
+        long hits = 0, misses = 0;
+        meter.InstrumentPublished = (instrument, listener) =>
+        {
+            if (instrument.Meter.Name == "Korda.Orm" && instrument.Name == "korda.orm.precompile.dispatches")
+                listener.EnableMeasurementEvents(instrument);
+        };
+        meter.SetMeasurementEventCallback<long>((instrument, count, tags, state) =>
+        {
+            foreach (var tag in tags)
+            {
+                if (tag.Value is "CompiledHit") hits += count;
+                if (tag.Value is "RuntimeProfileMiss") misses += count;
+            }
+        });
+        meter.Start();
         var empty = JsonText.Parse("{}");
         var jsonNull = JsonText.Parse("{\"v\":null}");
         // SQL/JSON result cases
@@ -17,11 +37,41 @@ internal static class Checks
 
             void Observe(string input, JsonText document)
             {
+                long previousHits = hits, previousMisses = misses;
                 string original = Read(ordinary, document);
+                if (hits != previousHits || misses != previousMisses)
+                    throw new InvalidDataException($"Explicit Off dispatched a precompiled site at {method}/{input}.");
                 string candidate = Read(compiled, document);
+                Console.WriteLine($"typed-dispatch\t{mode}\t{method}\t{input}\t{hits - previousHits}\t{misses - previousMisses}");
                 Console.WriteLine($"typed-result\t{mode}\t{method}\t{input}\t{original}\t{candidate}");
             }
         }
+    }
+
+    // Describe the profile actually attached to the physical session in the
+    // canonical form used by the installed compiler's candidate manifest.
+    private static string ProfileIdentity(SqlProfile profile)
+    {
+        using var data = new MemoryStream();
+        using (var json = new Utf8JsonWriter(data))
+        {
+            json.WriteStartObject();
+            json.WriteString("family", profile.Family.ToString());
+            json.WriteString("minimum", profile.MinimumVersion.ToString());
+            json.WriteString("maximum", profile.MaximumExclusive.ToString());
+            json.WriteString("placeholders", profile.Placeholders.ToString());
+            json.WriteStartArray("settings");
+            foreach (var setting in profile.Settings.OrderBy(pair => pair.Key, StringComparer.Ordinal))
+            {
+                json.WriteStartObject();
+                json.WriteString("Key", setting.Key);
+                json.WriteString("Value", setting.Value);
+                json.WriteEndObject();
+            }
+            json.WriteEndArray();
+            json.WriteEndObject();
+        }
+        return Convert.ToHexStringLower(SHA256.HashData(data.ToArray()));
     }
 
     private static string Read(Func<JsonText, object?> read, JsonText document)
@@ -34,6 +84,7 @@ internal static class Checks
                 byte[] bytes => "bytes/" + Convert.ToHexString(bytes),
                 DateTime timestamp => "date-time/" + timestamp.ToString("O", CultureInfo.InvariantCulture),
                 DateTimeOffset instant => "instant/" + instant.ToString("O", CultureInfo.InvariantCulture),
+                SqlOffsetTime offset => FormattableString.Invariant($"offset-time/{offset.NanosecondsOfDay}/{offset.OffsetSeconds}"),
                 TimeOnly time => "time/" + time.ToString("O", CultureInfo.InvariantCulture),
                 DateOnly date => "date/" + date.ToString("O", CultureInfo.InvariantCulture),
                 IFormattable value => "value/" + value.ToString(null, CultureInfo.InvariantCulture),

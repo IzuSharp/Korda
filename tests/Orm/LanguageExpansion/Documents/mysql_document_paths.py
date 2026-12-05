@@ -168,9 +168,14 @@ def verify(client, family, directory, env=None):
         assert run.returncode != 0 and "1054" in run.stderr and "j.payload" in run.stderr, run
         executed += 1
 
-    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None, group_limit=None):
+    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None, group_limit=None,
+                unused=None):
         nonlocal executed
         selected = (directory / (prefix + "-path-" + case + ".sql")).read_text()
+        if unused == "case":
+            selected = "SELECT CASE WHEN @take THEN (" + selected + ") ELSE 7 END"
+        elif unused == "no-rows":
+            selected += " FROM (SELECT 1 WHERE @take) AS empty_input"
         representation = document if raw else json.dumps(document, ensure_ascii=False)
         payload = "NULL" if document is None else "CONVERT(0x" + representation.encode().hex() + " USING utf8mb4)"
         if correlated:
@@ -194,9 +199,15 @@ def verify(client, family, directory, env=None):
             arguments = "@doc,@e"
         if case in ("text-captured-missing", "chain-captured-empty", "indexed-captured-empty"):
             arguments = "@e,@doc"
+        # NO_BACKSLASH_ESCAPES permits sending the actual UTF-8 statement without
+        # doubling its size for the server's packet limit.
+        statement = "'" + selected.replace("'", "''") + "'" if case.startswith("checked-decimal-") else (
+            "CONVERT(0x" + selected.encode().hex() + " USING utf8mb4)")
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
-                  "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
+                  "SET @stmt=" + statement + ", @doc=" + payload + "; " +
                   values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
+        if unused is not None:
+            script = "SET @take=0; " + script
         if group_limit is not None:
             script = f"SET SESSION group_concat_max_len={int(group_limit)}; " + script
         if metadata:
@@ -204,6 +215,19 @@ def verify(client, family, directory, env=None):
         executed += 1
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
+    for kind, text, expected in (("value", "0xff", Decimal(255)), ("query", "0xff", None),
+                                 ("value", 7, Decimal(7)), ("query", 7, Decimal(7))):
+        result = execute("checked-decimal-" + kind, {"n": text})
+        assert result.returncode == 0, (kind, result.stderr)
+        value = result.stdout.strip()
+        assert (None if value == "NULL" else Decimal(value)) == expected, (kind, text, value)
+    for kind in ("value", "query"):
+        for context in ("case", "no-rows"):
+            result = execute("checked-decimal-" + kind, '{"n":7,"unused":1e131072}', raw=True, unused=context)
+            assert result.returncode == 0, (kind, context, result.stderr)
+            value = result.stdout.strip()
+            expected = Decimal(7) if context == "case" else None
+            assert (Decimal(value) if value else None) == expected, (kind, context, value)
     verify_root_subscripts(execute)
     verify_object_members(execute, client, family, env)
 
@@ -738,7 +762,7 @@ def boolean_expected(row, shape, invalid):
     return {"null": None, "empty": str(1-invalid), "error": str(invalid), "0": "0", "1": "1"}[role]
 
 
-def verify_boolean_postgres(psql):
+def verify_boolean_postgres(psql, env=None):
     cases = boolean_cases()
     def literal(text):
         return "NULL" if text is None else "convert_from(decode('" + text.encode().hex() + "','hex'),'UTF8')"
@@ -751,7 +775,7 @@ def verify_boolean_postgres(psql):
             calls.append(f"{op}(d,p RETURNING boolean {wrap} DEFAULT {not invalid} ON EMPTY DEFAULT {bool(invalid)} ON ERROR)")
             expected.append([boolean_expected(row, shape, invalid) for row in cases])
     statement = "SELECT json_build_array(" + ",".join(calls) + ") FROM (VALUES " + data + ") v(i,d,p) ORDER BY i"
-    output = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=statement, text=True, capture_output=True, check=True)
+    output = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=statement, text=True, capture_output=True, check=True, env=env)
     for i,row in enumerate(output.stdout.splitlines()):
         observed = [None if value is None else str(int(value)) for value in json.loads(row)]
         assert observed == [column[i] for column in expected], (cases[i], observed, [column[i] for column in expected])

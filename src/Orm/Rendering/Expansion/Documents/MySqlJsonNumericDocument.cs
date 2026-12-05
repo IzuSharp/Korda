@@ -1,0 +1,37 @@
+namespace Korda.Orm;
+
+internal static class MySqlJsonNumericDocument
+{
+    // PostgreSQL accepts JSON text and converts the complete input to JSONB before
+    // evaluating a SQL/JSON path. Defer this check until the SQL expression runs.
+    internal static void Write(ISqlWriter writer, Action writeInput, bool returnDocument)
+    {
+        writer.Write("(WITH supplied AS (SELECT CONVERT(");
+        writeInput();
+        writer.Write(" USING utf8mb4) AS raw LIMIT 1), input_text AS (SELECT raw,REPLACE(raw,0x5c5c,'_') AS slashes FROM supplied)," +
+            // Erase pairs of backslashes before detecting escaped NULs or quotes.
+            // Removing complete quoted strings leaves only numeric tokens and JSON syntax.
+            "words AS (SELECT TRIM(BOTH ',' FROM REGEXP_REPLACE(REGEXP_REPLACE(REPLACE(slashes,0x5c22,'_')," +
+            "'\"[^\"]*\"',' '),'[^0-9.eE+-]+',',')) AS list FROM input_text)," +
+            "payload AS (SELECT list,CHAR_LENGTH(list)-CHAR_LENGTH(REPLACE(list,',',''))+1 AS n FROM words)," +
+            "tokens AS (SELECT t FROM payload JOIN JSON_TABLE(CASE WHEN CHAR_LENGTH(list)+2*n+2<=@@max_allowed_packet " +
+            "THEN CONCAT('[\"',REPLACE(list,',','\",\"'),'\"]') ELSE '[]' END,'$[*]' COLUMNS(t LONGTEXT PATH '$')) j " +
+            // Near the packet limit, enumerate offsets with compact zeros instead of
+            // multiplying the input length by escaping every token into a new array.
+            "UNION ALL SELECT SUBSTRING_INDEX(SUBSTRING_INDEX(list,',',i),',',-1) FROM payload JOIN JSON_TABLE(" +
+            "CASE WHEN CHAR_LENGTH(list)+2*n+2>@@max_allowed_packet THEN CONCAT('[',REPEAT('0,',n-1),'0]') ELSE '[]' END," +
+            "'$[*]' COLUMNS(i FOR ORDINALITY)) offsets)," +
+            "parts AS (SELECT SUBSTRING_INDEX(LOWER(t),'e',1) AS mant," +
+            "IF(LOCATE('e',LOWER(t)),SUBSTRING_INDEX(LOWER(t),'e',-1),'0') AS e FROM tokens WHERE t REGEXP '^-?[0-9]')," +
+            "numbers AS (SELECT TRIM(LEADING '-' FROM mant) AS m,IF(LEFT(e,1)='-',-1,1)*" +
+            "CAST(COALESCE(NULLIF(LEFT(TRIM(LEADING '0' FROM TRIM(LEADING '+' FROM TRIM(LEADING '-' FROM e))),11),''),'0') AS SIGNED) AS exp FROM parts)," +
+            "digits AS (SELECT exp,REPLACE(m,'.','') AS d,CHAR_LENGTH(SUBSTRING_INDEX(m,'.',1)) AS beforedot," +
+            "IF(LOCATE('.',m),CHAR_LENGTH(SUBSTRING_INDEX(m,'.',-1)),0) AS frac FROM numbers) " +
+            "SELECT CASE WHEN LOCATE(0x5c7530303030,BINARY slashes)>0 OR EXISTS(SELECT 1 FROM digits " +
+            "WHERE exp>1073741823 OR frac-exp>16383 OR TRIM(LEADING '0' FROM d)<>'' AND " +
+            "beforedot-CHAR_LENGTH(d)+CHAR_LENGTH(TRIM(LEADING '0' FROM d))+exp>131072) " +
+            (returnDocument
+                ? "THEN CAST(ABS(CAST('-9223372036854775808' AS SIGNED)+IF(raw IS NOT NULL,0,1)) AS CHAR) ELSE raw"
+                : "THEN CAST('-9223372036854775808' AS SIGNED) ELSE 0") + " END FROM input_text)");
+    }
+}

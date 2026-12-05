@@ -155,6 +155,11 @@ def verify(db, directory):
             check("temporal-" + shape, (raw,), expected, ())
 
     for precision in range(7):
+        fraction = "5" + "0" * 5 if precision else "000000"
+        for year, rounded in (("1999", "00"), ("2000", "01" if precision else "00")):
+            raw = f"{year}-01-02T00:00:00.{fraction}Z"
+            check(f"utc-widen-{precision}", (raw,), raw, ())
+            check(f"utc-round-{precision}", (raw,), f"{year}-01-02T00:00:{rounded}.000000Z", ())
         for raw, expected in utc_midpoints(precision):
             for receiver in ("value", "query"):
                 case = f"utc-{receiver}-{precision}"
@@ -497,6 +502,21 @@ def verify(db, directory):
     ):
         check("strict-" + label, (document,), wrapped)
         check("strict-scalar-" + label, (document,), value)
+
+    # The existing root floor conversion handles its own numeric error. In
+    # a container the same out-of-range number fails initial input validation,
+    # even when no member can match the path.
+    for label in ("absolute", "floor", "ceiling", "to-string", "to-boolean", "to-int", "to-bigint"):
+        for prefix, fallback in (("strict-", "{}"), ("strict-scalar-", -17)):
+            name = prefix + label
+            check(name, ("1e131072",), fallback)
+            calls.clear()
+            try:
+                db.execute(sql(name), ('{"hidden":1e131072}',)).fetchone()
+            except sqlite3.OperationalError as error:
+                assert str(error) == "integer overflow" and calls == ["doc"], (name, error, calls)
+            else:
+                raise AssertionError((name, "an out-of-range nested numeric was accepted"))
 
     check("absolute-number-spelling", ("-0.0300",), "0.0300")
     check("absolute-number-spelling", ("1.2e60",), "12" + "0" * 59)

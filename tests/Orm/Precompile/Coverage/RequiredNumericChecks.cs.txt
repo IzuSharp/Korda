@@ -8,6 +8,14 @@ internal static class RequiredChecks
         // Numeric result cases
         DecimalFacets(session, family, NumberQueries.Decimal);
         DecimalFacets(session, family, NumberOff.Decimal);
+        ChoiceQueries.Run(session);
+        Console.WriteLine($"checked-choice\t{family}\tAuto");
+        ChoiceOff.Run(session);
+        Console.WriteLine($"checked-choice\t{family}\tOff");
+        ExactNumberQueries.Run(session);
+        Console.WriteLine($"checked-exact-number\t{family}\tAuto");
+        ExactNumberOff.Run(session);
+        Console.WriteLine($"checked-exact-number\t{family}\tOff");
 
         void Check<T>(string name, bool query, string good, T expected, string overflow, T absent, T bad,
             params Func<OrmSession, Func<JsonText?>, Func<T>, Func<T>, T>[] methods) where T : struct, IEquatable<T>
@@ -25,7 +33,7 @@ internal static class RequiredChecks
             {
                 samples.Add(("quoted-integer", Number("\"7\""), bad));
                 samples.Add(("serialized-scale", Number(good + (good.Contains('.') ? "0" : ".0")),
-                    name is "QueryDecimal" or "QueryFloat32" or "QueryFloat64" ? expected : bad));
+                    typeof(T) == typeof(decimal) || typeof(T) == typeof(float) || typeof(T) == typeof(double) ? expected : bad));
             }
             foreach (var method in methods)
             {

@@ -50,7 +50,9 @@ internal static partial class Program
         var result = SqlRenderer.RenderAndBind(command, Pg);
         Exact(result.Template.Sql, Fixture("pg-upsert"));
         Check(result.Template.Result.Columns is [{ Alias: "Id" }, { Alias: "Name" }]);
-        Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnAnyUniqueKey().DoUpdate(update), Pg));
+        var conflict = Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnAnyUniqueKey().DoUpdate(update), Pg));
+        Check(conflict.ExpressionPath == "Insert.Conflict.Target" && conflict.Profile?.Family == DatabaseFamily.PostgreSql);
+        Exact(conflict.Message, "Conflict policy 'ConflictTarget' cannot preserve its declared target on 'PostgreSql'.");
         var targeted = insert.OnConflict(id).TargetWhere(id.Gt(0L)).DoUpdate(update).ConflictUpdateWhere(name.IsNotNull());
         var sql = SqlRenderer.Render(targeted, Pg).Sql;
         Check(sql.IndexOf(" WHERE ", StringComparison.Ordinal) < sql.IndexOf(" DO UPDATE", StringComparison.Ordinal) &&
@@ -71,6 +73,12 @@ internal static partial class Program
         var r = cte.As("c");
         var query = Sql.Select(r.Column("id", SqlTypes.Int64)).From(r).With(cte);
         var with = SqlRenderer.Render(query, Pg);
+        var nested = query.AsTable("nested_change");
+        var error = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(
+            Sql.Select(nested.Column("id", SqlTypes.Int64)).From(nested), Pg));
+        Check(error.Operation == "DmlCteTopLevel" && error.Profile?.Family == DatabaseFamily.PostgreSql);
+        Check(error.ExpressionPath == "Cte.Body");
+        Exact(error.Message, "Feature 'DmlCteTopLevel' is not supported by profile 'PostgreSql'.");
         var select = (SelectNode)query.Node;
         var recursive = select with { Ctes = [select.Ctes[0] with { Recursive = true }] };
         Reject("KORM-QUERY-002", () => SqlRenderer.Render(new Query<long>(query.Projection, recursive, query.Captured), Pg));

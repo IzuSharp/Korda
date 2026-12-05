@@ -3,6 +3,44 @@ using Korda.Orm.Execution;
 
 internal static partial class Program
 {
+    private static void JsonNullRows(Npgsql.NpgsqlConnection connection, OrmSession session)
+    {
+        using var setup = connection.CreateCommand();
+        setup.CommandText = """
+            CREATE TEMP TABLE kordajson_rows(i integer, d json, e integer, r integer,
+                je json DEFAULT '[]', jr json DEFAULT 'null', be jsonb DEFAULT '[]', br jsonb DEFAULT 'null');
+            INSERT INTO kordajson_rows(i,d,e,r) VALUES (1,'{"n":[1,2]}',3,-7),(2,NULL,3,-7),(3,NULL,3,-7),
+                (4,'{"n":9}',3,-7),(5,'{}',3,-7),(6,NULL,3,-7)
+            """;
+        setup.ExecuteNonQuery();
+        var rows = Table.Define(Sql.Name("kordajson_rows"));
+        var document = rows.Column("d", Sql.GetDataType<JsonText?>());
+        var member = Sql.Literal("$.n");
+        int?[] expected = [-7, null, null, 9, 3, null];
+        foreach (var receiver in new[] { Sql.JsonValue(document, member), Sql.JsonQuery(document, member) })
+        {
+            var result = receiver.Returning(SqlTypes.NullableInt32);
+            var literal = result.DefaultOnEmpty(Sql.Literal((int?)3, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)-7, SqlTypes.NullableInt32));
+            var correlated = result.DefaultOnEmpty(rows.Column("e", SqlTypes.NullableInt32))
+                .DefaultOnError(rows.Column("r", SqlTypes.NullableInt32));
+            foreach (var projection in new[] { literal, correlated })
+                Check(Sql.Select(projection).From(rows).OrderBy(rows.Column("i", SqlTypes.Int32)).ToList(session).SequenceEqual(expected));
+        }
+        // SQL/JSON null, a response containing JSON null, and a valid scalar on
+        // the following row must remain distinguishable through a correlated default.
+        var json = Sql.GetDataType<JsonText?>();
+        var binary = Sql.GetDataType<JsonbText?>();
+        var raw = Sql.JsonValue(document, member).Returning(json)
+            .DefaultOnEmpty(rows.Column("je", json)).DefaultOnError(rows.Column("jr", json));
+        var rawBinary = Sql.JsonValue(document, member).Returning(binary)
+            .DefaultOnEmpty(rows.Column("be", binary)).DefaultOnError(rows.Column("br", binary));
+        var order = rows.Column("i", SqlTypes.Int32);
+        string?[] wanted = ["null", null, null, "9", "[]", null];
+        Check(Sql.Select(raw).From(rows).OrderBy(order).ToList(session).Select(v => v?.JsonData()).SequenceEqual(wanted));
+        Check(Sql.Select(rawBinary).From(rows).OrderBy(order).ToList(session).Select(v => v?.JsonData()).SequenceEqual(wanted));
+    }
+
     private static void JsonOutcomeDefaults(OrmSession session)
     {
         var document = Sql.Value(Sql.Json("{\"bad\":\"text\"}"));
@@ -45,6 +83,25 @@ internal static partial class Program
         Check(Sql.Select(QueryDate("$.bad").DefaultOnError(Sql.Value((DateOnly?)new DateOnly(2000, 1, 1))))
             .Single(session) == new DateOnly(2000, 1, 1));
         Check(Sql.Select(QueryDate("$.absent")).Single(session) is null);
+        RequiredDefault(SqlTypes.Boolean, true, false);
+        RequiredDefault(SqlTypes.Int32, int.MinValue, 0);
+        RequiredDefault(SqlTypes.Float32, -1.25f, 0f);
+        RequiredDefault(SqlTypes.Text.Length(3), "abc", "xy");
+        RequiredDefault(SqlTypes.Date, new DateOnly(2024, 2, 29), new DateOnly(2000, 1, 1));
+        RequiredDefault(SqlTypes.OffsetTime, new SqlOffsetTime(86_400_000_000_000L, 0), new SqlOffsetTime(0, -3723));
+
+        void RequiredDefault<T>(SqlType<T> type, T empty, T error)
+        {
+            var values = Sql.Cte("defaults", Sql.Select(Sql.Value(empty, type).As("e"), Sql.Value(error, type).As("r")));
+            var row = values.As("v");
+            var d = Sql.Value(Sql.Json("""{"bad":{"x":42}}"""));
+            Field<T> Value(string path) => Sql.JsonValue(d, path).Returning(type)
+                .DefaultOnEmpty(row.Column("e", type)).DefaultOnError(row.Column("r", type));
+            var emptyResult = Sql.Select(Value("$.absent")).From(row).With(values).Single(session);
+            var invalidResult = Sql.Select(Value("$.bad")).From(row).With(values).Single(session);
+            Check(EqualityComparer<T>.Default.Equals(emptyResult, empty) && EqualityComparer<T>.Default.Equals(invalidResult, error));
+        }
+
         var binary = Sql.JsonbValue(Sql.Value(Sql.Jsonb("{}")), "$.absent");
         Check(Sql.Select(binary.DefaultOnEmpty(Sql.Value((JsonbText?)Sql.Jsonb("[42]")))).Single(session)?.JsonData() == "[42]");
 

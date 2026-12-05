@@ -42,6 +42,8 @@ else
 await JsonTemporalPrecisionTests.Run(session);
 await JsonIntegerTests.Run(session, family);
 await JsonRequiredNumberTests.Run(session);
+JsonChoiceResultTests.Run(session);
+JsonPathExactNumberTests.Run(session);
 var other = family == DatabaseFamily.MySql ? DatabaseFamily.MariaDb : DatabaseFamily.MySql;
 await Error("KORM-EXEC-001", async () => { await using var wrong = await MySqlSession.BorrowAsync(db,other); });
 await Error("KORM-EXEC-001", () => { _ = new MySqlServices(profile,MySqlServices.DefaultCodecs(other)); return Task.CompletedTask; });
@@ -71,6 +73,7 @@ await ScalarTests.ScalarMeasures(session, services.Profile);
 await ScalarTests.NullableTextFunctions(session);
 await ScalarTests.PromotedIntegerResults(session, profile, db, services);
 await ScalarTests.WindowIntegerResults(session, profile, db, services);
+await ProjectedOrderTests.Run(session, profile, db);
 await CurrentInstantTests.Run(session, db, services);
 await OffsetDateTimeTests.Run(session, services);
 await TemporalValuesTests.Run(session, db, services);

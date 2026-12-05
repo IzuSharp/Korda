@@ -1,0 +1,261 @@
+"""Compare absolute SQL/JSON calendar spellings under different PostgreSQL date and timezone settings."""
+import json
+import sqlite3
+
+
+def verify(directory, run):
+    verify_session_inputs(directory, run)
+    values = ["00010101", 20240229, "2023.366", "2024/060", "j2460370", "J5373484", "epoch",
+              "2024/2/9", "2024.2.29", "0004-02-29", "99991231", None]
+    dates = json.dumps(values)
+    singleton = json.dumps([["J2460370"]])
+    cases = []
+    for kind in ("bound", "row"):
+        for i in range(len(values)):
+            cases.append(("absolute-list-value-" + kind, dates, f"$[{i}]", "VALUE", "", kind))
+        for path in ("$", "$[0]", "$[0][0]", "$[0][0][0]", "$.absent", "strict $.absent"):
+            cases.append(("absolute-singleton-query-" + kind, singleton, path, "QUERY", "", kind))
+    for i in range(len(values)):
+        for label, wrapper in [("omit", ""), ("array", " WITH UNCONDITIONAL WRAPPER")]:
+            cases.append((f"absolute-fixed-{i}-{label}", dates, f"$[{i}]", "QUERY", wrapper, "fixed"))
+    calendar = ["2024-02-29T23:30:45.125-08:00", "0001-01-01T00:00:00+14:00",
+                "2024-02-29T040506.123+05:45", "9999-12-31 11:59 PM", "2024-03-01", None]
+    for kind in ("bound", "row", "fixed"):
+        for receiver, source, paths, wrapper in [
+            ("value", calendar, [f"$[{i}]" for i in range(len(calendar))] + ["$.absent", "strict $.absent"], ""),
+            ("query", [[calendar[0]]], ["$", "$[0]", "$[0][0]", "$.absent", "strict $.absent"], " WITH UNCONDITIONAL WRAPPER")]:
+            for path in (["$[0]"] if kind == "fixed" else paths):
+                cases.append((f"calendar-{receiver}-{kind}", json.dumps(source), path, receiver.upper(), wrapper, kind))
+    queries = []
+    for _, doc, path, receiver, wrapper, kind in cases:
+        empty = "" if kind == "fixed" else " DEFAULT make_date(1991,1,1) ON EMPTY"
+        expression = f"JSON_{receiver}('{doc}'::json,'{path}' RETURNING date{wrapper}{empty} DEFAULT make_date(1992,1,1) ON ERROR)"
+        queries.append(f"SELECT coalesce(to_char({expression},'YYYY-MM-DD'),'null')")
+    observed = None
+    for style in ("ISO, MDY", "German, DMY", "SQL, YMD"):
+        for zone in ("UTC", "Pacific/Honolulu"):
+            result = run(f"SET DateStyle='{style}'; SET TIME ZONE '{zone}';" + ";".join(queries)).splitlines()
+            assert len(result) == len(cases)
+            if observed is None:
+                observed = result
+            else:
+                assert result == observed, (style, zone, result)
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER,p TEXT,empty_date TEXT,error_date TEXT)")
+        for (name, doc, path, _, _, kind), expected in zip(cases, observed, strict=True):
+            sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
+            db.execute("DELETE FROM paths")
+            db.execute("INSERT INTO paths VALUES(1,?,'1991-01-01','1992-01-01')", (path,))
+            actual, = db.execute("SELECT * FROM (" + sql + ")", (path,) if kind == "bound" else ()).fetchone()
+            assert (actual or "null") == expected, (name, doc, path, expected, actual)
+            db.execute("DROP VIEW IF EXISTS absolute_result")
+            db.execute("CREATE TEMP VIEW absolute_result(v) AS " + (sql.replace("?", "'" + path + "'") if kind == "bound" else sql))
+            assert db.execute("SELECT v FROM absolute_result WHERE v IS NOT NULL").fetchone() == (None if actual is None else (actual,))
+
+
+def verify_explicit_offsets(directory, run):
+    verify_literal_choices(directory, run)
+    verify_instant_bounds(directory, run)
+    values = ["2000-01-01T00:59:59.999500+01:00", "2024-03-01T01:00:00.000499+01:00",
+              "0001-01-01T14:00:00+14:00", "9999-12-31T09:59:59.999999-14:00",
+              "2024-02-28T23:30:45.123-02:15", "2024-02-29T12:34:56Z", None,
+              "2024-02-29T040506.123+05:45", "2024-02-29 040506.123+05:45", "2024-02-29T12:34+05:45",
+              "2024-02-29 23:30:45-08:00", "2000-01-01 005959.999500+01:00"]
+    values.extend("2000-01-01 00:00:00" + offset for offset in
+                  ("+01", "+530", "-0230", "+8:59:59", "-00:00:45", "+15:59:59", "-15:59", "z"))
+    empty = "1991-01-01T00:00:00.000000Z"
+    error = "1992-01-01T00:00:00.000000Z"
+    cases = []
+    for precision in (0, 3, 6):
+        for receiver, document, paths in [
+            ("value", values, [f"$[{i}]" for i in range(len(values))] + ["$.missing", "strict $.missing", "$"]),
+            ("query", [["2000-01-01T00:59:59.999500+1"]], ["$", "$[0]", "$[0][0]", "$.missing", "strict $.missing"])]:
+            for kind in ("row", "bound", "fixed"):
+                for path in (["$[0]"] if kind == "fixed" else paths):
+                    name = f"offset-{precision}-{receiver}-{kind}"
+                    wrapper = " WITH UNCONDITIONAL WRAPPER" if receiver == "query" else ""
+                    cases.append((name, json.dumps(document), path, kind, receiver, precision, wrapper))
+    cases.append(("offset-mixed", json.dumps({"else": "now", "v": ["2024-01-01T00:00:00+03:30"]}),
+                  "$.v[0]", "fixed", "value", 6, ""))
+    queries = []
+    for _, doc, path, _, receiver, precision, wrapper in cases:
+        stamp = (f"JSON_{receiver}('{doc}'::json,'{path}' RETURNING timestamptz({precision}){wrapper}"
+                 f" DEFAULT '{empty}'::timestamptz ON EMPTY DEFAULT '{error}'::timestamptz ON ERROR)")
+        queries.append(f"""SELECT coalesce(to_char({stamp} AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),'null')""")
+    expected = None
+    for zone in ("UTC", "Pacific/Honolulu", "Asia/Kathmandu"):
+        observed = run(f"SET TIME ZONE '{zone}';" + ";".join(queries)).splitlines()
+        assert len(observed) == len(cases)
+        if expected is None:
+            expected = observed
+        else:
+            assert expected == observed, zone
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER,p TEXT,empty_instant TEXT,error_instant TEXT)")
+        for (name, _, path, kind, *rest), instant in zip(cases, expected, strict=True):
+            sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
+            db.execute("DELETE FROM paths")
+            db.execute("INSERT INTO paths VALUES(1,?,?,?)", (path, empty, error))
+            parameters = (path,) if kind == "bound" else ()
+            if instant.startswith("10000-"):
+                # This successful PostgreSQL conversion rounds past the maximum
+                # SQLite UTC result. ON ERROR cannot replace a checked overflow.
+                try:
+                    db.execute("WITH result(v) AS (" + sql + ") SELECT v FROM result WHERE v IS NOT NULL", parameters)
+                except sqlite3.OperationalError as exc:
+                    assert "integer overflow" in str(exc), (name, path, instant, exc)
+                else:
+                    raise AssertionError((name, path, instant, "expected checked overflow"))
+                continue
+            row = db.execute("SELECT * FROM (" + sql + ")", parameters).fetchone()
+            assert row == (None if instant == "null" else instant,), (name, path, instant, row)
+            db.execute("DROP VIEW IF EXISTS utc_result")
+            if kind == "bound":
+                sql = sql.replace("?", "'" + path + "'")
+            db.execute("CREATE TEMP VIEW utc_result(v) AS " + sql)
+            assert db.execute("SELECT v FROM utc_result WHERE v IS NOT NULL").fetchone() == (None if row[0] is None else row)
+
+
+def verify_local_clocks(directory, run):
+    times = ["12:34", "12:34:56.123", "00:00:00-14:00", "23:59:59.999500+14:00",
+             "12:34:56.000001-07:00", "12:34:56Z", None, "0405", "040506.000001", "04:05 PM",
+             "4:05 am", "12:00 AM", "12:00 PM", "1:23:45.1234 PM", "235959.999500", "2024-02-29 23:30:45.125-08:00",
+             "0001-01-01 00:00:00+14:00", "2024-02-29 4:05 PM", "2024-02-29 23:59:59.999500"]
+    stamps = ["1999-12-31 23:59:59.999500", "2000-01-01T00:00:00.000500+14:00",
+              "0001-01-01T00:00:00+14:00", "2024-02-29", "2024-02-29T12:34",
+              "2024-02-29T23:59:59.999500Z", None, "2024-01-02T040506.123",
+              "2024-01-02 04:05 PM", "2024-01-02T12:00 AM", "2024-01-02 1:23:45.1234 PM"]
+    cases = []
+    queries = []
+    for precision in (0, 3, 6):
+        for kind, sql_type, value, singleton in [
+            ("time", "time", times, times[3]), ("stamp", "timestamp", stamps, "1999-12-31T23:59:59.999500-07:00")]:
+            for receiver, source, paths in [
+                ("value", value, [f"$[{i}]" for i in range(len(value))] + ["$", "$.missing", "strict $.missing"]),
+                ("query", [[singleton]], ["$", "$[0]", "$[0][0]", "$.missing", "strict $.missing"])]:
+                wrapper = " WITH UNCONDITIONAL WRAPPER" if receiver == "query" else ""
+                for mode in ("fixed", "row", "bound"):
+                    for path in (["$[0]"] if mode == "fixed" else paths):
+                        name = f"local-{precision}-{kind}-{receiver}-{mode}"
+                        cases.append((name, mode, path))
+                        project = (f"JSON_{receiver}('{json.dumps(source)}'::json,'{path}' RETURNING "
+                                   f"{sql_type}({precision}){wrapper} NULL ON EMPTY NULL ON ERROR)")
+                        formatted = ("split_part(v::text,'.',1)||'.'||rpad(split_part(v::text,'.',2),6,'0')"
+                                     if kind == "time" else """to_char(v,'YYYY-MM-DD"T"HH24:MI:SS.US')""")
+                        queries.append(f"SELECT coalesce({formatted},'null') FROM (SELECT {project} AS v) r")
+    expected = None
+    for style in ("ISO, MDY", "ISO, YMD"):
+        for zone in ("UTC", "Pacific/Honolulu", "Asia/Kathmandu"):
+            observed = run(f"SET DateStyle='{style}';SET TIME ZONE '{zone}';" + ";".join(queries)).splitlines()
+            assert len(observed) == len(cases)
+            if expected is None:
+                expected = observed
+            else:
+                assert observed == expected, (style, zone)
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER,p TEXT)")
+        for (name, mode, path), value in zip(cases, expected, strict=True):
+            db.execute("DELETE FROM paths")
+            db.execute("INSERT INTO paths VALUES(1,?)", (path,))
+            sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
+            row = db.execute("SELECT * FROM (" + sql + ")", (path,) if mode == "bound" else ()).fetchone()
+            assert row == (None if value == "null" else value,), (name, path, value, row)
+            db.execute("DROP VIEW IF EXISTS local_result")
+            if mode == "bound":
+                sql = sql.replace("?", "'" + path + "'")
+            db.execute("CREATE TEMP VIEW local_result(v) AS " + sql)
+            assert db.execute("SELECT v FROM local_result WHERE v IS NOT NULL").fetchone() == (None if row[0] is None else row)
+
+
+def verify_session_inputs(directory, run):
+    for receiver, wrapper in (("VALUE", ""), ("QUERY", " WITH UNCONDITIONAL ARRAY WRAPPER")):
+        def convert(word, kind):
+            return f"""JSON_{receiver}('"{word}"'::json,'$' RETURNING {kind}{wrapper} ERROR ON ERROR)"""
+        date = convert("01/02/03", "date")
+        stamp = convert("01/02/03 04:05:06", "timestamp")
+        for order, expected in (("MDY", "2003-01-02"), ("DMY", "2003-02-01"), ("YMD", "2001-02-03")):
+            assert run(f"SET DateStyle='ISO, {order}'; SELECT {date},{stamp};") == expected + "|" + expected + " 04:05:06"
+        zone = convert("2024-01-01T00:00:00", "timestamptz")
+        local = convert("2024-01-01T00:00:00", "timestamp")
+        explicit = convert("2024-01-01T00:00:00+03:30", "timestamptz")
+        epoch = convert("epoch", "timestamptz")
+        for setting, instant in (("UTC", "2024-01-01 00:00:00"), ("Pacific/Honolulu", "2024-01-01 10:00:00")):
+            result = run(f"SET TIME ZONE '{setting}'; SELECT {zone} AT TIME ZONE 'UTC',{local},{explicit} AT TIME ZONE 'UTC',{epoch} AT TIME ZONE 'UTC';")
+            assert result == instant + "|2024-01-01 00:00:00|2023-12-31 20:30:00|1970-01-01 00:00:00"
+        now = ",".join(convert("now", kind) for kind in ("date", "time", "timestamp", "timestamptz"))
+        observed = run("BEGIN; CREATE TEMP TABLE before_query(v int); SELECT " + now +
+                       "; SELECT pg_sleep(0.15); SELECT " + now + "; SELECT clock_timestamp()>transaction_timestamp()+interval '0.1 seconds'; ROLLBACK;").splitlines()
+        assert observed[0] == observed[-2] and observed[-1] == "t", observed
+    errors = run("""SELECT JSON_VALUE('"today"'::json,'$' RETURNING time DEFAULT TIME '07:08:09' ON ERROR),
+                         JSON_QUERY('"2024-02-30"'::json,'$' RETURNING date DEFAULT DATE '1999-02-28' ON ERROR);""")
+    assert errors == "07:08:09|1999-02-28", errors
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE defaults(id INTEGER, e_time TEXT, e_date TEXT)")
+        db.execute("INSERT INTO defaults VALUES(1,'07:08:09.000000','1999-02-28')")
+        calls = []
+        db.create_function("observed", 1, lambda value: calls.append(value) or value)
+        db.execute("CREATE VIEW paths AS SELECT id, observed(e_time) AS error_time, observed(e_date) AS error_date FROM defaults")
+        assert db.in_transaction
+        for name, value in (("invalid-relative-time", "07:08:09.000000"), ("invalid-calendar", "1999-02-28"),
+                            ("epoch-instant", "1970-01-01T00:00:00.000000Z")):
+            sql = (directory / ("sqlite-literal-" + name + ".sql")).read_text()
+            calls.clear()
+            assert db.execute(sql).fetchone() == (value,), name
+            assert calls == ([] if name == "epoch-instant" else [value]), (name, calls)
+
+def verify_instant_bounds(directory, run):
+    inputs = ["0001-01-01T00:00:00+14:00", "0001-01-01T00:00:00.500001+00:00:01",
+              "0001-01-01T00:00:00.500000+00:00:01", "0001-01-01T00:00:00.999501+00:00:01",
+              "0001-01-01T00:00:00.999500+00:00:01", "9999-12-31T23:59:59.499999Z",
+              "9999-12-31T23:59:59.500000Z", "9999-12-31T23:59:59-00:00:01"]
+    cases = []
+    queries = []
+    for index, text in enumerate(inputs):
+        for precision in (0, 3, 6):
+            for operation, wrapper in (("value", ""), ("query", " WITH UNCONDITIONAL ARRAY WRAPPER")):
+                cases.append(f"instant-range-{index}-{precision}-{operation}")
+                result = f"""JSON_{operation}('"{text}"'::json, '$' RETURNING timestamptz({precision}){wrapper}
+                    DEFAULT TIMESTAMPTZ '1997-01-01 00:00:00Z' ON ERROR)"""
+                queries.append(f"""SELECT CASE WHEN v < TIMESTAMPTZ '0001-01-01Z' OR v >= TIMESTAMPTZ '10000-01-01Z'
+                    THEN 'outside' ELSE to_char(v, 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') END FROM (SELECT {result} v) x""")
+    expected = run("SET TIME ZONE 'UTC';" + ";".join(queries)).splitlines()
+    assert len(expected) == 48 and 0 < expected.count("outside") < len(expected)
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER, error_instant TEXT)")
+        db.execute("INSERT INTO paths VALUES(1,'1997-01-01T00:00:00.000000Z')")
+        for case, value in zip(cases, expected, strict=True):
+            sql = (directory / ("sqlite-literal-" + case + ".sql")).read_text()
+            db.execute("DROP VIEW IF EXISTS checked_result")
+            db.execute("CREATE TEMP VIEW checked_result(v) AS " + sql.replace("?", "'$'"))
+            assert db.execute("SELECT v FROM checked_result WHERE 0").fetchall() == []
+            assert db.execute("SELECT CASE WHEN 0 THEN v ELSE 17 END FROM checked_result").fetchone() == (17,)
+            for statement in ("SELECT v FROM checked_result", "SELECT 1 FROM checked_result WHERE v IS NOT NULL"):
+                try:
+                    row = db.execute(statement).fetchone()
+                except sqlite3.OperationalError as exc:
+                    assert value == "outside" and "integer overflow" in str(exc), (case, exc, value)
+                else:
+                    assert value != "outside" and row == ((value,) if statement.startswith("SELECT v") else (1,)), (case, row, value)
+
+def verify_literal_choices(directory, run):
+    west = """'["2000-01-01 00:00:00-0230"]'::json"""
+    east = """'["2000-01-01 00:00:00+8:59:59"]'::json"""
+    searched = f"CASE WHEN pick=1 THEN {west} END"
+    sources = {"searched": searched, "simple": f"CASE pick WHEN 1 THEN {west} ELSE {east} END",
+               "coalesce": f"coalesce({searched},{east})", "constant": f"coalesce({west},{east})"}
+    with sqlite3.connect(":memory:") as db:
+        calls = []
+        db.create_function("observed", 2, lambda role, value: calls.append(role) or value)
+        db.execute("CREATE TABLE flags(id INTEGER)")
+        db.executemany("INSERT INTO flags VALUES(?)", [(1,), (2,)])
+        db.execute("CREATE VIEW paths AS SELECT id, observed('pick',id) pick, observed('error','1997-01-01T00:00:00.000000Z') error_instant FROM flags")
+        for shape, source in sources.items():
+            for receiver, wrapper in (("value", ""), ("query", " WITH UNCONDITIONAL ARRAY WRAPPER")):
+                sql = (directory / f"sqlite-literal-choice-instant-{shape}-{receiver}.sql").read_text()
+                for path in ("$[0]", "$.absent"):
+                    expression = f"""JSON_{receiver}({source},'{path}' RETURNING timestamptz{wrapper} NULL ON EMPTY NULL ON ERROR)"""
+                    expected = run(f"""SET TIME ZONE 'UTC'; SELECT coalesce(to_char({expression},'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),'null')
+                        FROM (VALUES(1),(2)) flags(pick) ORDER BY pick""").splitlines()
+                    calls.clear()
+                    actual = [row[0] or "null" for row in db.execute(sql, (path,))]
+                    assert actual == expected and calls == ([] if shape == "constant" else ["pick", "pick"]), (shape, receiver, path, actual, expected, calls)

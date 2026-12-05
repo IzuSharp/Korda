@@ -83,6 +83,8 @@ internal static class MySqlResultConversions
             }
             switch (node)
             {
+                case JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Returning: { } instantType }
+                    when typeId == "timestamptz" && MySqlJsonConstructedResult.UtcPrecision(instantType).HasValue:
                 case FunctionNode { Function: FunctionId.Microsecond } when family == DatabaseFamily.MySql && typeId == "int32":
                 case JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Returning: { } result }
                     when typeId == "uuid" && MySqlJsonUuid.Accepts(result):
@@ -145,6 +147,10 @@ internal static class MySqlResultConversions
                     return Carries(lift.Value);
                 case ScalarSubqueryNode scalar:
                     return ProjectionOrigins.Output(scalar.Query, 0, Carries);
+                // MySQL can widen a signed INT CASE to BIGINT when the query materializes
+                // its output (including SELECT DISTINCT). Both widths use the checked reader.
+                case CaseNode { ResultType.Id.Value: "int32" } when family == DatabaseFamily.MySql && typeId == "int32":
+                    return true;
                 case CaseNode choice:
                     return choice.Branches.Any(b => Carries(b.Result)) || choice.Else is { } fallback && Carries(fallback);
                 case FunctionNode { Function: FunctionId.Greatest or FunctionId.Least } extremum when typeId is "int16" or "int32" or "int64":

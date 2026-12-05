@@ -56,10 +56,11 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
 
     internal static JsonNumberTarget? FacetedDecimal(SqlTypeDescriptor? type)
     {
-        if (type?.Facets is not { Precision: int precision, Scale: int scale, Domain: null, Length: null, ElementType: null } facets ||
-            precision is < 1 or > 28 || scale < 0 || scale > precision ||
+        if (type?.Facets is not { Precision: int precision, Domain: null, Length: null, ElementType: null } facets ||
+            precision is < 1 or > 28 || facets.Scale < 0 || facets.Scale > precision ||
             type != (SqlTypes.NullableDecimal.Descriptor with { Facets = facets })) return null;
 
+        int scale = facets.Scale ?? 0;
         string whole = precision == scale ? "0" : new string('9', precision - scale);
         string maximum = scale == 0 ? whole : whole + "." + new string('9', scale);
         return new(FormattableString.Invariant($"DECIMAL({precision},{scale})"), "-" + maximum, maximum, precision, scale);

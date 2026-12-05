@@ -9,6 +9,16 @@ var id = u.Column("id", SqlTypes.Int64);
 var score = u.Column("score", SqlTypes.Int64);
 var nullableScore = u.Column("score", SqlTypes.NullableInt64);
 var n = Sql.Param("n", SqlTypes.Int64);
+var projectedRandom = Sql.Rand().As("observed");
+var projectedSort = Sql.Select(id, projectedRandom).From(u);
+var projectedLast = SqlRenderer.Render(projectedSort.OrderBy(projectedRandom.Asc().NullsLast()), profile);
+Check(projectedLast.Sql.EndsWith("ORDER BY 2 ASC", StringComparison.Ordinal) &&
+    projectedLast.Sql.Split("RAND()", StringSplitOptions.None).Length == 2, "sort the projected random value once");
+var projectedRank = Sql.RowNumber().Over(Sql.Window().OrderBy(id.Asc())).As("ranked");
+var rankedSort = SqlRenderer.Render(Sql.Select(projectedRank).From(u).OrderBy(projectedRank.Desc().NullsFirst()), profile);
+Check(rankedSort.Sql.EndsWith("ORDER BY 1 DESC", StringComparison.Ordinal), "order by a projected non-null window rank");
+Fail("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(id.As("observed")).From(u)
+    .OrderBy(projectedRandom.Asc().NullsLast()), profile));
 var query = Sql.Select(id.As("Id")).From(u);
 var repeat = SqlRenderer.Render(query.Where(score.Ge(n).Or(id.Eq(n))).OrderBy(id.Asc()), profile);
 Snapshot("mysql-repeat", repeat.Sql,

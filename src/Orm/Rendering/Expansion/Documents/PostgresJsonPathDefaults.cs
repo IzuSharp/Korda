@@ -32,13 +32,17 @@ internal static class PostgresJsonPathDefaults
         string onError = SelectedOutcome(node.OnError, false);
         string onEmpty = SelectedOutcome(node.OnEmpty, true);
         string probe = "DEFAULT CAST(" + marker + " AS " + result + ")";
+        // PostgreSQL 18.0 can retain a JSON-valued subquery's previous SQL NULL flag
+        // across rescans. CASE establishes the observed result for the current row.
+        string observed = "CASE WHEN d IS NOT NULL THEN " + native + " NULL ON EMPTY NULL ON ERROR) END";
         // Only probe when the native result is SQL NULL. A non-null probe default
         // then identifies its outcome without colliding with a legitimate result,
         // even if a successful conversion returns the marker itself or SQL NULL.
-        writer.Write("((coalesce(nullif(coalesce((SELECT CASE WHEN v IS NOT NULL THEN ARRAY[v::" + carrier + "] WHEN " +
+        writer.Write("((coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN ARRAY[NULL::" + carrier +
+            "] WHEN v IS NOT NULL THEN ARRAY[v::" + carrier + "] WHEN " +
             native + " " + probe + " ON EMPTY NULL ON ERROR) IS NOT NULL THEN " + onEmpty + " WHEN " +
             native + " NULL ON EMPTY " + probe + " ON ERROR) IS NOT NULL THEN " + onError + " ELSE ARRAY[v::" + carrier +
-            "] END FROM (SELECT d,p," + native + " NULL ON EMPTY NULL ON ERROR) AS v FROM (SELECT ");
+            "] END FROM (SELECT d,p," + observed + " AS v FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d, CAST(");
         writer.Visit(path, 0);
@@ -88,22 +92,25 @@ internal static class PostgresJsonPathDefaults
 
     private static string? ProbeDefault(SqlTypeDescriptor type)
     {
-        if (type == Sql.NullableJsonType.Descriptor || type == Sql.NullableJsonbType.Descriptor) return "'{}'";
-        if (type == SqlTypes.NullableBinary.Descriptor || type == SqlTypes.NullableText.Descriptor ||
-            type.Nullability == SqlNullability.Nullable && JsonConstructorResult.CharacterLimit(type) is not null) return "''";
+        if (type == Sql.JsonType.Descriptor || type == Sql.NullableJsonType.Descriptor ||
+            type == Sql.JsonbType.Descriptor || type == Sql.NullableJsonbType.Descriptor) return "'{}'";
+        if (JsonConstructorResult.Binary(type) || type == SqlTypes.Text.Descriptor || type == SqlTypes.NullableText.Descriptor ||
+            JsonConstructorResult.CharacterLimit(type) is not null) return "''";
         if (JsonFunctionWriter.PathNumericType(type) is not null) return "0";
-        if (type == SqlTypes.NullableBoolean.Descriptor) return "false";
-        if (type == SqlTypes.NullableInt16.Descriptor || type == SqlTypes.NullableInt32.Descriptor ||
-            type == SqlTypes.NullableInt64.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
-            type == SqlTypes.NullableFloat64.Descriptor) return "0";
-        if (type == SqlTypes.NullableUuid.Descriptor) return "'00000000-0000-0000-0000-000000000000'";
-        if (type == SqlTypes.NullableDate.Descriptor) return "'2000-01-01'";
+        if (type == SqlTypes.Boolean.Descriptor || type == SqlTypes.NullableBoolean.Descriptor) return "false";
+        if (type == SqlTypes.Int16.Descriptor || type == SqlTypes.NullableInt16.Descriptor ||
+            type == SqlTypes.Int32.Descriptor || type == SqlTypes.NullableInt32.Descriptor ||
+            type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor ||
+            type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
+            type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor) return "0";
+        if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "'00000000-0000-0000-0000-000000000000'";
+        if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "'2000-01-01'";
         if (type.Facets.Precision is not (>= 0 and <= 6)) return null;
         var standard = type with { Facets = type.Facets with { Precision = 6 } };
-        if (standard == SqlTypes.NullableTime.Descriptor) return "'12:00:00'";
-        if (standard == SqlTypes.NullableOffsetTime.Descriptor) return "'12:00:00+00'";
-        if (standard == SqlTypes.NullableTimestamp.Descriptor) return "'2000-01-01 12:00:00'";
-        if (standard == SqlTypes.NullableTimestampTz.Descriptor) return "'2000-01-01 12:00:00+00'";
+        if (standard == SqlTypes.Time.Descriptor || standard == SqlTypes.NullableTime.Descriptor) return "'12:00:00'";
+        if (standard == SqlTypes.OffsetTime.Descriptor || standard == SqlTypes.NullableOffsetTime.Descriptor) return "'12:00:00+00'";
+        if (standard == SqlTypes.Timestamp.Descriptor || standard == SqlTypes.NullableTimestamp.Descriptor) return "'2000-01-01 12:00:00'";
+        if (standard == SqlTypes.TimestampTz.Descriptor || standard == SqlTypes.NullableTimestampTz.Descriptor) return "'2000-01-01 12:00:00+00'";
         return null;
     }
 

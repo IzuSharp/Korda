@@ -106,6 +106,50 @@ internal static class WindowSpecificationWriter
     private static bool IsWindowPosition(SqlNode node) => SqlSemanticBuilder.Unalias(node) is
         ParameterNode or LiteralNode { Value: TypedLiteral.IntegerValue };
 
+    internal static void QuerySort(SortNode sort, SelectNode select, ISqlWriter writer)
+    {
+        if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+            sort.Nulls != NullOrder.Unspecified && !SqlSemanticBuilder.Effects(sort.Expression).CanDuplicate)
+        {
+            bool sharesProjection = false;
+            for (int index = 0; index < select.Projection.Length; index++)
+            {
+                var item = select.Projection[index];
+                bool named = sort.Expression is AliasNode alias && alias.Alias == item.Alias;
+                bool same = QueryExpressions.Equivalent(item.Expression, sort.Expression);
+                sharesProjection |= named || same;
+                if (named && same && (NeverNullSortKey(item.Expression) || MaterializedDistinctOrder(sort, select)))
+                {
+                    // A bare ordinal reads the visible output. Adding an IS NULL term can
+                    // make the engines re-evaluate even a named volatile SELECT expression.
+                    writer.Write((index + 1).ToString(CultureInfo.InvariantCulture));
+                    writer.Write(sort.Direction.SqlSuffix());
+                    return;
+                }
+            }
+            if (sharesProjection) throw UnsafeNullOrder(writer);
+        }
+        Sort(sort, boundedRange: false, writer);
+    }
+
+    private static bool MaterializedDistinctOrder(SortNode sort, SelectNode select) =>
+        (sort.Nulls == NullOrder.First) == (sort.Direction != SortDirection.Descending) &&
+        select is { Distinct.Kind: SelectDistinctKind.Distinct, Projection.Length: 1, OrderBy.Length: 1,
+            From: TableNode, Joins.IsEmpty: true, GroupBy.IsEmpty: true, Where: null, Having: null,
+            Windows.IsEmpty: true, Hint: null, SelectOption: null, Limit: null, Offset: null };
+
+    private static KordaOrmException UnsafeNullOrder(ISqlWriter writer) =>
+        new("KORM-DIALECT-006", "order.nulls",
+            "Explicit NULL ordering would evaluate an unsafe sort expression twice.") { Profile = writer.Profile };
+
+    private static bool NeverNullSortKey(SqlNode expression) => expression switch
+    {
+        FunctionNode { Function: FunctionId.Rand or FunctionId.Uuid } => true,
+        OverNode { Function: FunctionNode { Function: FunctionId.RowNumber or FunctionId.Rank or FunctionId.DenseRank } } => true,
+        WindowCallNode { Function: FunctionNode { Function: FunctionId.RowNumber or FunctionId.Rank or FunctionId.DenseRank } } => true,
+        _ => false
+    };
+
     internal static void Sort(SortNode sort, bool boundedRange, ISqlWriter writer, bool windowKey = false)
     {
         bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
@@ -122,8 +166,7 @@ internal static class WindowSpecificationWriter
                 writer.Write(sort.Nulls == NullOrder.First ? " IS NOT NULL) ASC, " : " IS NULL) ASC, ");
             }
             else if (!nativeOrder)
-                throw new KordaOrmException("KORM-DIALECT-006", "order.nulls",
-                    "Explicit NULL ordering would evaluate an unsafe sort expression twice.") { Profile = writer.Profile };
+                throw UnsafeNullOrder(writer);
         }
         // MySqlConnector may inline a numeric parameter as a bare column position.
         // Explicit positional ORDER BY literals keep their ordinary query meaning.

@@ -37,10 +37,6 @@ internal static class MySqlJsonQueryNumberWriter
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported);
         string source = prefix + "j", number = floating ? source + ".n" : prefix + "k.n";
         string presence = source + ".present", rawText = source + ".t", digits = prefix + "s";
-        string kind = "JSON_TYPE(f.v)";
-        string text = "JSON_UNQUOTE(f.v)";
-        string rawNumber = kind + " IN ('INTEGER','UNSIGNED INTEGER','DECIMAL','DOUBLE')";
-        string marked = kind + "='STRING' AND LEFT(" + text + ",1)='~' AND RIGHT(" + text + ",1)<>'~'";
         string invalid = presence + "<>1 OR COALESCE(" + source + ".number_item,0)=0 OR " + number +
             " IS NULL OR " + number + " NOT BETWEEN " + target.Minimum + " AND " + target.Maximum;
         if (target.Store is "SIGNED" or "UNSIGNED")
@@ -72,16 +68,7 @@ internal static class MySqlJsonQueryNumberWriter
         writer.Write(")");
         return true;
 
-        void WriteInput()
-        {
-            writer.Write("(SELECT f.present,f.v," + (mysql ? "(" + rawNumber + " OR (" + marked + "))" : rawNumber) +
-                " AS number_item," + (mysql ? "IF(" + marked + ",SUBSTR(" + text + ",2)," + text + ")" : text) + " AS t FROM ");
-            if (pathParameter is not null)
-                MySqlBoundJsonPath.Write(node.Arguments[0], pathParameter, false, writer, keepNumberText: mysql);
-            else
-                chain!.Write(node.Arguments[0], false, writer, keepNumberText: mysql);
-            writer.Write(" AS f)");
-        }
+        void WriteInput() => WriteSelectedNumber(node.Arguments[0], pathParameter, chain, writer);
 
         void Outcome(DocumentOutcome outcome, bool empty)
         {
@@ -97,6 +84,23 @@ internal static class MySqlJsonQueryNumberWriter
             else
                 throw Unsupported();
         }
+    }
+
+    internal static void WriteSelectedNumber(SqlNode document, ParameterNode? pathParameter, MySqlJsonMemberChain? chain,
+        ISqlWriter writer, Action? writeInput = null)
+    {
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        string kind = "JSON_TYPE(f.v)";
+        string text = "JSON_UNQUOTE(f.v)";
+        string rawNumber = kind + " IN ('INTEGER','UNSIGNED INTEGER','DECIMAL','DOUBLE')";
+        string marked = kind + "='STRING' AND LEFT(" + text + ",1)='~' AND RIGHT(" + text + ",1)<>'~'";
+        writer.Write("(SELECT f.present,f.v," + (mysql ? "(" + rawNumber + " OR (" + marked + "))" : rawNumber) +
+            " AS number_item," + (mysql ? "IF(" + marked + ",SUBSTR(" + text + ",2)," + text + ")" : text) + " AS t FROM ");
+        if (pathParameter is not null)
+            MySqlBoundJsonPath.Write(document, pathParameter, false, writer, keepNumberText: mysql, writeInput: writeInput);
+        else
+            chain!.Write(document, false, writer, keepNumberText: mysql, writeInput: writeInput);
+        writer.Write(" AS f)");
     }
 
     private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.json-table-path.default-scope",

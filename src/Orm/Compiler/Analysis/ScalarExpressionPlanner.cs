@@ -362,8 +362,17 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             witness.TargetMethod.TypeArguments is [var actual] && DocumentScalar.Find(actual) == document &&
             matcher.Match(witness.TargetMethod).Binding is { OperationId: "metadata.a01.type.closed", ReplayRecipeId: "Korda.Orm.Sql.GetDataType" })
             return ScalarLeaf(call, binding, parentGroup, document, document.Descriptor);
-        if (id is "atom.a02.value" or "atom.a02.literal" && (call.TargetMethod.Parameters.Length == 1 || binding.ResultRuleId == "atom.field-witness") && ScalarValueType.DocumentAtom(carrier) is { } documentType)
-            return Leaf(call, binding, parentGroup, documentType);
+        if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.DocumentAtom(carrier) is { } documentType)
+        {
+            if (call.TargetMethod.Parameters.Length == 1 || binding.ResultRuleId == "atom.field-witness")
+                return Leaf(call, binding, parentGroup, documentType);
+            if (id == "atom.a02.value" && call.Arguments.SingleOrDefault(a => a.Parameter?.Ordinal == 1) is { } descriptor &&
+                ClosedDocumentType(descriptor.Value, carrier) is { } proved)
+            {
+                var leaf = ScalarLeaf(call, binding, parentGroup, documentType, documentType.Descriptor);
+                return leaf is null ? null : leaf with { ConstantBindings = [proved] };
+            }
+        }
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
         if ((TemporalFieldRecipes.Function(binding).HasValue || AggregateFieldRecipes.Function(binding).HasValue ||
@@ -734,9 +743,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         {
             if (descriptor is null || call.TargetMethod.TypeArguments is not [var carrier])
                 return Reject(call, "ORMPC012", "The operand requires an exact SQL type.");
-            if (DocumentScalar.Find(carrier) is { } document && descriptor.Value is IInvocationOperation witness &&
-                witness.TargetMethod.TypeArguments is [var actual] && DocumentScalar.Find(actual) == document &&
-                matcher.Match(witness.TargetMethod).Binding is { OperationId: "metadata.a01.type.closed", ReplayRecipeId: not null } proved)
+            if (ClosedDocumentType(descriptor.Value, carrier) is { } proved)
                 closedDocument = proved;
             else if (ScalarValueType.Find(carrier) is not { } type || !KnownDescriptor(model, descriptor.Value, type.Member))
                 return Reject(call, "ORMPC012", "The operand requires a proved source and its exact built-in SQL type.");
@@ -755,6 +762,11 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         FinishGroup(call, binding, operation, inputs, id, parentGroup);
         return new ScalarExpressionPlan(binding, call, null, null, [operand], []) { ConstantBindings = closedDocument is null ? [] : [closedDocument] };
     }
+
+    private MethodBinding? ClosedDocumentType(IOperation input, ITypeSymbol carrier) =>
+        DocumentScalar.Find(carrier) is { } document && input is IInvocationOperation { Arguments: [], TargetMethod.TypeArguments: [var actual] } getter &&
+        DocumentScalar.Find(actual) == document && matcher.Match(getter.TargetMethod).Binding is
+            { OperationId: "metadata.a01.type.closed", ReplayRecipeId: "Korda.Orm.Sql.GetDataType" } proved ? proved : null;
 
     private ScalarExpressionPlan? Fold(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
@@ -859,9 +871,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             {
                 (SpecialType.System_String, nameof(DataTypeOperations.Length), 2) =>
                     KnownDescriptor(model, source, nameof(SqlTypes.Text)) || KnownDescriptor(model, source, nameof(SqlTypes.NullableText)),
-                (SpecialType.System_Decimal, nameof(DataTypeOperations.Precision), 3) =>
+                (SpecialType.System_Decimal, nameof(DataTypeOperations.Precision), 2 or 3) =>
                     KnownDescriptor(model, source, type.Member),
-                (_, nameof(DataTypeOperations.Precision), 2) when type.Descriptor.Id.Value is "time" or "timestamp" =>
+                (_, nameof(DataTypeOperations.Precision), 2) when type.Descriptor.Id.Value is "time" or "timestamp" or "timestamptz" =>
                     KnownDescriptor(model, source, type.Member),
                 _ => false
             };

@@ -14,12 +14,33 @@ internal static class SqliteJsonIntegerWriter
         return null;
     }
 
-    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath)
     {
-        if (steps is [.., { Kind: 's' or 'i' or 'l' }]) return true;
-        var item = SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true);
-        return item is not null && SqlSemanticBuilder.RelationalFieldType(item)?.Id.Value is
-            "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64";
+        // Filters keep their input item intact, including a signed range established
+        // by size(), integer() or bigint(). A later transformation starts a new proof.
+        for (int index = steps.Count - 1; index >= 0; index--)
+        {
+            if (steps[index].Kind is 's' or 'i' or 'l') return true;
+            if (!SqliteJsonFilter.IsFilter(steps[index])) break;
+        }
+        return IntegralConstructor(document, steps, dynamicPath);
+    }
+
+    internal static bool IntegralConstructor(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath)
+    {
+        // JSON1 serializes a signed INTEGER without converting to REAL. A
+        // non-transforming selector may retain integers, JSON null or containers.
+        if ((dynamicPath || steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r' || SqliteJsonFilter.IsFilter(step))) &&
+            SqliteJsonFixedInput.EveryScalarLeaf(document, Integer)) return true;
+        if (dynamicPath) return false;
+        return SqliteJsonFixedInput.EveryBranch(document, branch =>
+        {
+            var item = SqliteJsonFixedInput.Select(branch, steps, allowScalarFilters: true, allowScalarChoices: true);
+            return item is not null && SqliteJsonFixedInput.EveryBranch(item, Integer);
+        });
+
+        static bool Integer(SqlNode value) => value is LiteralNode or ParameterNode { ConversionId: null } &&
+            SqlSemanticBuilder.RelationalFieldType(value) is { } type && Bounds(type).HasValue;
     }
 
     internal static readonly string DecimalParts = DecimalInput(null);

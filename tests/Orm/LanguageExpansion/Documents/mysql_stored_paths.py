@@ -139,22 +139,23 @@ def changing_list_cases():
     ]
 
 
-def verify_postgres(psql):
+def verify_postgres(psql, env=None):
     from mysql_document_paths import verify_boolean_postgres
-    verify_boolean_postgres(psql)
+    verify_boolean_postgres(psql, env)
     def text(value):
         if value is None:
             return "NULL"
         return "convert_from(decode('" + value.encode().hex() + "','hex'),'UTF8')"
 
     cases = wildcard_cases() + item_method_cases() + relative_index_cases() + changing_range_cases() + changing_list_cases()
-    source = ",".join(f"({i},{text(doc)}::json,{text(selector)}::jsonpath)"
-                      for i, (doc, selector, _, _) in enumerate(cases))
-    query = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
-             "JSON_QUERY(d,p WITH UNCONDITIONAL ARRAY WRAPPER NULL ON EMPTY NULL ON ERROR)) "
-             "FROM (VALUES " + source + ") AS inputs(i,d,p) ORDER BY i")
+    # PostgreSQL 18.0 can reuse the previous ON ERROR result for the next row's SQL NULL.
+    # Execute each reference expression independently in one psql session.
+    expression = ("SELECT JSON_BUILD_ARRAY(JSON_VALUE(d,p RETURNING text DEFAULT 'missing' ON EMPTY DEFAULT 'invalid' ON ERROR),"
+                  "JSON_QUERY(d,p WITH UNCONDITIONAL ARRAY WRAPPER NULL ON EMPTY NULL ON ERROR))")
+    query = ";".join(f"{expression} FROM (VALUES ({text(doc)}::json,{text(path)}::jsonpath)) AS inputs(d,p)"
+                     for doc, path, _, _ in cases)
     result = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=query + ";",
-                            text=True, capture_output=True, check=True)
+                            text=True, capture_output=True, check=True, env=env)
     assert [json.loads(row) for row in result.stdout.splitlines()] == [[scalar, wrapped] for _, _, scalar, wrapped in cases]
 
 

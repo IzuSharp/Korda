@@ -45,10 +45,16 @@ def sites():
 def write(directory):
     directory.mkdir(exist_ok=True, parents=True)
     program = (CORPUS / "DocumentPathPolicyProgram.cs.txt").read_text()
+    # The ordinary provider fixture registers these two closed Npgsql readers.
+    # Include their real wire results in the typed RETURNING comparison.
+    builder = "new NpgsqlSlimDataSourceBuilder(dsn)"
+    if program.count(builder) != 1:
+        raise ValueError("Expected one PostgreSQL data source builder.")
+    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions()")
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
         raise ValueError("Expected one four-provider dispatch in the physical consumer.")
-    (directory / "Program.cs").write_text(program.replace(call, 'Checks.Run(session, selected == profile ? "native" : "replay");'))
+    (directory / "Program.cs").write_text(program.replace(call, 'Checks.Run(session, selected, selected == profile ? "native" : "replay");'))
     methods, cases = [], []
     for method, result, expression, value in sites():
         methods.append(f"    internal static {result} {method}(OrmSession s,JsonText? d,string p) => Sql.Select({expression}).Single(s);")
@@ -60,6 +66,47 @@ def write(directory):
         (directory / (cls + ".cs")).write_text(HEADER + attribute + "\ninternal static class " + cls + "\n{\n" + "\n".join(methods) + "\n}\n")
     template = Path(__file__).with_name("TypedResultChecks.cs.txt").read_text()
     (directory / "Checks.cs").write_text(HEADER + template.replace("        // SQL/JSON result cases", "\n".join(cases)))
+
+
+def verify_admitted_results(family, active, observations, modes):
+    # The sample values are the same for the four provider fixtures. QUERY
+    # passes serialized JSON to the result type, while VALUE unwraps scalars.
+    values = {name: "value/" + str(value) for name, _, value in TYPES}
+    values.update({
+        "Binary": "bytes/616263", "Date": "date/2020-02-03", "Time": "time/12:13:14.1234560",
+        "OffsetTime": "offset-time/43994123456000/0", "Timestamp": "date-time/2020-02-03T12:13:14.1234560",
+        "TimestampTz": "instant/2020-02-03T12:13:14.1234560+00:00", "Varchar3": "value/abc",
+        "Decimal7_2": "value/1.25", "Time3": "time/12:13:14.1230000", "Timestamp3": "date-time/2020-02-03T12:13:14.1230000",
+    })
+    quoted = {"Text": 'value/"abc"', "Binary": "bytes/2261626322", "Varchar3": None, "Uuid": None}
+    json_null = {"Text": "value/null", "Json": "value/null", "Binary": "bytes/6E756C6C"}
+    time_types = {"Date", "Time", "Time3", "Timestamp", "Timestamp3"}
+    for receiver in ("Value", "Query"):
+        # Assert the already verified templates. A previously restricted shape can
+        # become available only with the same independent value and null checks.
+        if family == "PostgreSql":
+            restricted = {"UInt64"}
+        elif family == "Sqlite":
+            restricted = time_types | {"UInt64", "OffsetTime", "TimestampTz"}
+        else:
+            restricted = {"OffsetTime", "TimestampTz"}
+            if receiver == "Query":
+                restricted |= time_types
+        for target, value in values.items():
+            for nullable in ("Optional", "Required"):
+                sql_null = "null" if nullable == "Optional" else "KORM-MAP-003/Read"
+                selected = quoted.get(target, value) if receiver == "Query" else value
+                wanted = (selected or sql_null, sql_null, json_null.get(target, sql_null) if receiver == "Query" else sql_null)
+                for spelling in ("Literal", "Captured"):
+                    name = receiver + target + nullable + spelling
+                    if name not in active:
+                        if target not in restricted:
+                            raise ValueError(f"{family} {name} is missing its established result template.")
+                        continue
+                    for mode in modes:
+                        actual = tuple(observations[mode, name, case] for case in ("typed", "empty", "json-null"))
+                        if actual != wanted:
+                            raise ValueError(f"{family} {mode} {name} expected {wanted}, got {actual}.")
 
 
 def check(directory, profiles):
@@ -95,30 +142,89 @@ def check(directory, profiles):
             raise ValueError(f"{name} is missing compiler candidate evidence.")
     result = {}
     for family, digest in digests.items():
-        active = []
-        for name, site in compiled.items():
-            candidates = {c["profileIdentity"] for c in site["candidates"] if c["provenance"] == digest and c["rejectionReason"] is None}
-            templates = {t["profileIdentity"] for t in site["templates"]}
-            if not candidates <= templates:
-                raise ValueError(f"{name} has an admitted {family} profile without its template.")
-            if candidates:
-                active.append(name)
         lines = (directory / (family + ".log")).read_text().splitlines()
+        modes = ("native", "replay") if family == "Sqlite" else ("native",)
+        physical = {}
+        dispatches = {}
+        for line in lines:
+            if line.startswith("typed-profile\t"):
+                _, mode, identity = line.split("\t")
+                if mode in physical:
+                    raise ValueError(f"{family} has duplicate profile evidence for {mode}.")
+                physical[mode] = identity
+            elif line.startswith("typed-dispatch\t"):
+                _, mode, name, case, hits, misses = line.split("\t")
+                key = mode, name, case
+                if key in dispatches:
+                    raise ValueError(f"{family} {key} has duplicate dispatch evidence.")
+                dispatches[key] = int(hits), int(misses)
+        if physical.keys() != set(modes) or len(set(physical.values())) != len(modes):
+            raise ValueError(f"{family} is missing distinct physical session profiles.")
+        active = set()
+        refusals = {}
+        for name, site in compiled.items():
+            candidates = {c["profileIdentity"]: c["rejectionReason"] for c in site["candidates"] if c["provenance"] == digest}
+            templates = {t["profileIdentity"] for t in site["templates"]}
+            if not {identity for identity, reason in candidates.items() if reason is None} <= templates:
+                raise ValueError(f"{name} has an admitted {family} profile without its template.")
+            if physical["native"] not in candidates:
+                raise ValueError(f"{family} {name} was not analyzed for the physical native profile.")
+            if reason := candidates[physical["native"]]:
+                refusals[name] = reason
+            else:
+                active.add(name)
+            for mode, identity in physical.items():
+                if mode == "replay" and identity in candidates:
+                    raise ValueError(f"{family} {name} replay unexpectedly matches a compiled profile.")
+                wanted = (1, 0) if identity in templates else (0, 1)
+                for case in ("typed", "empty", "json-null"):
+                    if dispatches.get((mode, name, case)) != wanted:
+                        raise ValueError(f"{family} {mode} {name}/{case} expected physical dispatch {wanted}.")
         observations = {}
         for line in lines:
             if line.startswith("typed-result\t"):
                 _, mode, name, case, ordinary, auto = line.split("\t")
                 key = mode, name, case
-                if observations.setdefault(key, ordinary) != ordinary or auto != ordinary:
-                    raise ValueError(f"{family} {key} ordinary and compiled outcomes differ or repeat inconsistently.")
-        modes = ("native", "replay") if family == "Sqlite" else ("native",)
+                if key in observations:
+                    raise ValueError(f"{family} {key} has more than one observed result.")
+                if auto != ordinary:
+                    raise ValueError(f"{family} {key} ordinary and compiled outcomes differ.")
+                observations[key] = ordinary
         keys = {(mode, name, case) for mode in modes for name in expected for case in ("typed", "empty", "json-null")}
-        if (observations.keys() != keys or not any(line.startswith(family + " ") and
+        if (observations.keys() != keys or dispatches.keys() != keys or not any(line.startswith(family + " ") and
                 line.endswith(" dynamic=False JSON path policies verified") for line in lines)):
             raise ValueError(f"Incomplete {family} Native AOT consumer.")
         if family == "Sqlite" and any(observations["replay", name, case] != observations["native", name, case]
                                     for _, name, case in keys):
             raise ValueError("Changing the SQLite profile changed a typed result.")
+        for name, reason in refusals.items():
+            for case in ("typed", "empty", "json-null"):
+                if observations["native", name, case] != "KORM-DIALECT-001/" + reason:
+                    raise ValueError(f"{family} {name}/{case} expected its declared refusal {reason}.")
+        verify_admitted_results(family, set(active), observations, modes)
+        if family != "PostgreSql":
+            for receiver in ("Value", "Query"):
+                for nullable in ("Required", "Optional"):
+                    for spelling in ("Literal", "Captured"):
+                        name = receiver + "OffsetTime" + nullable + spelling
+                        candidates = [c for c in compiled[name]["candidates"] if c["provenance"] == digest]
+                        # MariaDbRules rejects a timetz field before the SQL/JSON renderer.
+                        reason = "mariadb.type" if family == "MariaDb" else "document.returning.timetz"
+                        if not candidates or any(c["rejectionReason"] != reason for c in candidates) or name in active:
+                            raise ValueError(f"{family} {name} must reject an unavailable offset-time codec.")
+                        if any(observations["native", name, case] != "KORM-DIALECT-001/" + reason
+                               for case in ("typed", "empty", "json-null")):
+                            raise ValueError(f"{family} {name} reached the database without its offset-time codec.")
+        # ORM-TYPES restricts native UInt64 transport to declared profiles.
+        unsigned_rejection = {"PostgreSql": "json.returning.type", "Sqlite": "document.sqlite.json-path.returning"}.get(family)
+        if unsigned_rejection:
+            for name in (method for method in expected if "UInt64" in method):
+                candidates = [c for c in compiled[name]["candidates"] if c["provenance"] == digest]
+                if not candidates or any(c["rejectionReason"] != unsigned_rejection for c in candidates) or name in active:
+                    raise ValueError(f"{family} {name} must reject its unavailable UInt64 carrier.")
+                wanted = "KORM-DIALECT-001/" + unsigned_rejection
+                if any(observations[mode, name, case] != wanted for mode in modes for case in ("typed", "empty", "json-null")):
+                    raise ValueError(f"{family} {name} expected {wanted} for every input.")
         kinds = Counter(observations["native", name, "typed"].split("/", 1)[0] for name in expected)
         result[family] = {"sites": len(expected), "withTemplate": len(active), "outsideTemplate": sorted(expected - set(active)),
                           "ordinaryCompiledComparisons": len(observations), "typedInputOutcomes": dict(sorted(kinds.items()))}

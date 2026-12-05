@@ -241,41 +241,52 @@ internal static class SqliteJsonFilter
         var direct = valueComparisons.Where(step => step.FilterMember is null).ToArray();
         bool ordered = direct.Any(step => !IsBooleanOrNull(step));
         bool simple = direct.Any(IsBooleanOrNull);
-        string comparison = "";
+        var predicates = new List<(string Guard, string Condition)>();
+        if (steps.Any(step => step.Kind is 'e' or 'v'))
+            predicates.Add(("s.op IN ('e','v')", membership));
+        if (steps.Any(step => step.Kind is 'w' or 'W'))
+            predicates.Add(("s.op IN ('w','W')", "(s.op='w')=(" + unknownMember + ")"));
+        const string compare = "s.op IN ('p','n','u','k')";
+        static bool NumericLiteral(SqliteJsonSequenceWriter.Step step) =>
+            step.Path[1] == '-' || char.IsAsciiDigit(step.Path[1]);
         if (regex.Length > 0)
         {
-            const string pattern = " WHEN s.op IN ('p','n','u','k') AND substr(s.p,1,1) IN ('^','$','#','~')";
+            const string pattern = compare + " AND substr(s.p,1,1) IN ('^','$','#','~')";
             bool withMember = regex.Any(step => step.FilterMember is not null);
             bool withoutMember = regex.Any(step => step.FilterMember is null);
             if (withMember)
-                comparison += pattern + (withoutMember ? " AND s.member_path IS NOT NULL" : "") + " THEN " +
-                    KeepComparison(SqliteJsonRegex.State(item, strict, member: true));
+                predicates.Add((pattern + (withoutMember ? " AND s.member_path IS NOT NULL" : ""),
+                    KeepComparison(SqliteJsonRegex.State(item, strict, member: true))));
             if (withoutMember)
-                comparison += pattern + " THEN " + KeepComparison(SqliteJsonRegex.State(item, strict, member: false));
+                predicates.Add((pattern, KeepComparison(SqliteJsonRegex.State(item, strict, member: false))));
         }
         if (direct.Length != valueComparisons.Length)
         {
             string guard = direct.Length == 0 ? "" : " AND s.member_path IS NOT NULL";
-            comparison += " WHEN s.op IN ('p','n','u','k')" + guard + " THEN " +
-                KeepComparison(SqliteJsonOrderedComparison.State(item, strict, member: true));
+            bool numeric = valueComparisons.Where(step => step.FilterMember is not null).All(NumericLiteral);
+            predicates.Add((compare + guard, KeepComparison(SqliteJsonOrderedComparison.State(item, strict, numeric, member: true))));
         }
         if (simple)
         {
             string guard = ordered ? " AND substr(s.p,2,1) IN ('n','t','f')" : "";
-            comparison += " WHEN s.op IN ('p','n','u','k')" + guard + " THEN " +
-                KeepComparison(SqliteJsonFilterComparison.State(item, strict));
+            predicates.Add((compare + guard, KeepComparison(SqliteJsonFilterComparison.State(item, strict))));
         }
         if (ordered)
-            comparison += " WHEN s.op IN ('p','n','u','k') THEN " + KeepComparison(SqliteJsonOrderedComparison.State(item, strict));
+        {
+            bool numeric = direct.Where(step => !IsBooleanOrNull(step)).All(NumericLiteral);
+            predicates.Add((compare, KeepComparison(SqliteJsonOrderedComparison.State(item, strict, numeric))));
+        }
+        if (steps.Any(step => step.Kind is '=' or '!'))
+            predicates.Add(("s.op IN ('=','!')", "(s.op='=')=((" + type + ")=s.p COLLATE BINARY)"));
+        // The path fixes which filter operations this walk can encounter. Avoid
+        // adding unreachable subqueries to SQLite 3.45's bounded parser stack.
+        string predicate = predicates.Count == 1 ? predicates[0].Condition :
+            "CASE " + string.Join(" ", predicates.Select(p => $"WHEN {p.Guard} THEN {p.Condition}")) + " END";
         return $$"""
             UNION ALL
             SELECT w.i + 1,{{item}},{{order}}{{(checkedItems ? ",0" : "")}}
             FROM walk w JOIN steps s ON s.i=w.i{{attached}}
-            WHERE w.item IS NOT NULL AND s.op IN ({{Operators}}) AND CASE
-              WHEN s.op IN ('e','v') THEN {{membership}}
-              WHEN s.op IN ('w','W') THEN (s.op='w')=({{unknownMember}})
-              {{comparison}}
-              ELSE (s.op='=') = (({{type}})=s.p COLLATE BINARY) END
+            WHERE w.item IS NOT NULL AND s.op IN ({{Operators}}) AND {{predicate}}
             """;
     }
 }
