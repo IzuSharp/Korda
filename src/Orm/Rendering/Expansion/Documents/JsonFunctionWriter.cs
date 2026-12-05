@@ -34,6 +34,7 @@ internal static class JsonFunctionWriter
     internal static string PathReturningType(SqlTypeDescriptor type)
     {
         if (PathNumericType(type) is { } numeric) return numeric;
+        if (PostgresExtensionTypes.Name(type) is { } extension) return "public." + extension;
         if ((PostgresNetworkTypes.Name(type) ?? PostgresIntegerRangeResult.Name(type) ?? PostgresResultArrays.StoreName(type)) is { } native) return "pg_catalog." + native;
         if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "pg_catalog.tid";
         if (type == SqlXml.Type.Descriptor || type == SqlTypes.NullableReference(SqlXml.Type).Descriptor) return "xml";
@@ -83,7 +84,7 @@ internal static class JsonFunctionWriter
             else if (!MySqlJsonPacket.TryWriteUnary(node,writer)) WriteConstructor();
             return;
         }
-        string? declared = pg && node.Returning is { } target ? PostgresNetworkTypes.Name(target) ?? PostgresIntegerRangeResult.Name(target) ?? PostgresResultArrays.StoreName(target) : null;
+        string? declared = pg && node.Returning is { } target ? PostgresNetworkTypes.Name(target) ?? PostgresIntegerRangeResult.Name(target) ?? PostgresResultArrays.StoreName(target) ?? PostgresExtensionTypes.Name(target) : null;
         if (op is FunctionId.JsonQuery or FunctionId.JsonValue or FunctionId.JsonbQuery or FunctionId.JsonbValue &&
             node.Returning is { } returning && (returning.Id.Value == "timetz" ||
                 pg && returning.Id.Value is "xml" or "interval-day-second" or "postgresql.tid" || declared is not null))
@@ -93,6 +94,7 @@ internal static class JsonFunctionWriter
                 profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
             var (shape, codec) = (declared ?? returning.Id.Value) switch
             {
+                "citext" or "hstore" or "ltree" => (declared!, "postgresql.public." + declared + ".v1"),
                 "int4[]" => ("array-int4", null),
                 "int8[]" => ("array-int8", null),
                 "text[]" => ("array-text", null),
@@ -363,6 +365,9 @@ internal static class JsonFunctionWriter
                         // A SQL NULL array on the right preserves dimensions, lower bounds and SQL NULL.
                         _ when declared is "int4[]" or "int8[]" or "text[]" => ("pg_catalog.array_cat(", ",NULL::pg_catalog." + declared + ")"),
                         _ when declared is "int4range" or "int8range" => ("((", ") OPERATOR(pg_catalog.+) 'empty'::pg_catalog." + declared + ")"),
+                        _ when declared == "citext" => ("public.citextin(public.citextout(", "))"),
+                        _ when declared == "ltree" => ("public.ltree_in(public.ltree_out(", "))"),
+                        _ when declared == "hstore" => ("public.hstore_in(public.hstore_out(", "))"),
                         _ when declared == "inet" => ("pg_catalog.inet_in(pg_catalog.inet_out(", "))"),
                         _ when declared == "cidr" => ("pg_catalog.cidr_in(pg_catalog.cidr_out(", "))"),
                         "xml" => ("pg_catalog.xml_in(pg_catalog.xml_out(", "))"),

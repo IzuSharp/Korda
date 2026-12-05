@@ -107,6 +107,7 @@ internal static class PostgresJsonPathDefaults
             type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
             type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor) return "0";
         if (PostgresResultArrays.StoreName(type) is not null) return "'{}'";
+        if (PostgresExtensionTypes.Name(type) is not null) return "''";
         if (PostgresIntegerRangeResult.Name(type) is not null) return "'empty'";
         if (PostgresNetworkTypes.Name(type) is not null) return "'127.0.0.1/32'";
         if (type == SqlXml.Type.Descriptor || type == SqlTypes.NullableReference(SqlXml.Type).Descriptor) return "'<v/>'";

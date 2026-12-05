@@ -6,6 +6,9 @@ using System.Text.Json;
 
 internal static class Checks
 {
+    private static bool? HstoreEntries(System.Collections.Immutable.ImmutableDictionary<string,string?>? value) =>
+        value is null ? null : value.Count == 2 && value["Key"] is null && value["key"] == "lower";
+
     private static bool? ArrayEntries<T>(SqlArray<T>? result, T[] expected)
     {
         if (result is not { } array) return null;

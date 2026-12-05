@@ -74,6 +74,18 @@ def postgres_wire_sites():
                 # QUERY preserves the quotes of a JSON string. The network input function rejects them.
                 yield method, clr + ("?" if nullable else ""), expression, sample, value if receiver == "Value" else "null", nullable
 
+    for name, clr, sample, value, query_value in (
+            ("Citext", "string", "MiXeD", '"MiXeD"', r'"\"MiXeD\""'),
+            ("Ltree", "string", "Root.Leaf", '"Root.Leaf"', "null"),
+            ("Hstore", "System.Collections.Immutable.ImmutableDictionary<string,string?>", "Key=>NULL, key=>lower", "true", "null")):
+        for receiver in ("Value", "Query"):
+            for nullable in (False, True):
+                method = receiver + ("Optional" if nullable else "Required") + name
+                target = f"AdvancedTypeCatalog.{name}.Type" + (".AsNullableReference()" if nullable else "")
+                path = 'Sql.Value(p, SqlTypes.Text)' if nullable else 'Sql.Literal("$.v")'
+                expression = f"Sql.Json{receiver}(Sql.Value(d),{path}).Returning({target}).NullOnError()"
+                yield method, clr + ("?" if nullable else ""), expression, sample, value if receiver == "Value" else query_value, nullable
+
     for name, clr, lower, upper in (("Int4Range", "int", 1, 4), ("Int8Range", "long", 9007199254740993, 9007199254740998)):
         for receiver in ("Value", "Query"):
             for nullable in (False, True):
@@ -116,6 +128,8 @@ def write_postgres_wire(directory):
             original = f"ArrayEntries({original}, {expected})"
             compiled = f"ArrayEntries({compiled}, {expected})"
             expected = "true"
+        if method.endswith("Hstore"):
+            original, compiled = f"HstoreEntries({original})", f"HstoreEntries({compiled})"
         checks.append(f'            Wire("{method}", JsonText.Parse({document}), {expected}, {str(nullable).lower()}, '
                       f'd => {original}, d => {compiled});')
     for cls in ("CompiledWire", "OriginalWire"):
@@ -132,7 +146,20 @@ def write(directory):
     builder = "new NpgsqlSlimDataSourceBuilder(dsn)"
     if program.count(builder) != 1:
         raise ValueError("Expected one PostgreSQL data source builder.")
-    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions().EnableNetworkTypes().EnableRanges().EnableArrays()")
+    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions().EnableNetworkTypes().EnableRanges().EnableArrays().EnableLTree()")
+    # The private PostgreSQL fixture owns its database. Install the extensions before
+    # building the data source so its binary codecs can resolve this database's OIDs.
+    setup = """if (family == "PostgreSql")
+{
+    using var setupSource = new NpgsqlSlimDataSourceBuilder(dsn).Build();
+    using var setupConnection = setupSource.OpenConnection();
+    using var setupCommand = setupConnection.CreateCommand();
+    setupCommand.CommandText = "CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA public; " +
+        "CREATE EXTENSION IF NOT EXISTS ltree WITH SCHEMA public; CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public";
+    setupCommand.ExecuteNonQuery();
+}
+"""
+    program = program.replace("using var pg = family", setup + "using var pg = family")
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
         raise ValueError("Expected one four-provider dispatch in the physical consumer.")

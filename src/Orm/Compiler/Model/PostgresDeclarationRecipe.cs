@@ -145,6 +145,9 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
 
     internal static SqlTypeDescriptor? NullableResult(string member) => member switch
     {
+        nameof(AdvancedTypeCatalog.Citext) => SqlTypes.NullableReference(PostgresExtensionTypes.Citext.Type).Descriptor,
+        nameof(AdvancedTypeCatalog.Ltree) => SqlTypes.NullableReference(PostgresExtensionTypes.Ltree.Type).Descriptor,
+        nameof(AdvancedTypeCatalog.Hstore) => SqlTypes.NullableReference(PostgresExtensionTypes.Hstore.Type).Descriptor,
         nameof(AdvancedTypeCatalog.Inet) => PostgresNetworkTypes.NullableInet.Descriptor,
         nameof(AdvancedTypeCatalog.Cidr) => PostgresNetworkTypes.NullableCidr.Descriptor,
         nameof(AdvancedTypeCatalog.Int4Range) => NullableInt4Range.Descriptor,
