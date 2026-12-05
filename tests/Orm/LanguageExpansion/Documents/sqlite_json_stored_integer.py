@@ -15,6 +15,14 @@ def verify(directory, run):
               "true", "false", "[]", "[4]", "{}", "null"]
     cases = [('{"n":' + token + '}', "$.n") for token in tokens] + [("{}", "$.n"), (None, "$.n")]
     dynamic = [("{}", "strict $.n"), ('{"n":[2,3]}', "$.n[1]"), ('{"v.k":4}', '$."v.k"'), ("[null]", "$[0]")]
+    selections = {"items": "strict $.n[*]", "members": "strict $.n.*", "range": "$.n[0 to last]",
+                  "positive": "$.n[*] ? (@ > 0)", "numeric": '$.n[*] ? (@.type() == "number")'}
+    containers = [None, "{}", '{"n":null}', '{"n":[]}', '{"n":{}}', '{"n":23}', '{"n":[null]}',
+                  '{"n":[1,2]}', '{"n":[-3,9]}', '{"n":{"a":0,"b":1}}',
+                  '{"n":[0,9223372036854775808]}', '{"n":{"a":[1],"b":null}}']
+    elements = ["1.00", "-9223372036854775808", "9223372036854775808", "1.5", '"-0x80"', '"not numeric"']
+    for element in elements:
+        containers.extend(['{"n":[' + element + ']}', '{"n":{"v":' + element + '}}'])
     bounds = -(1 << 63), (1 << 63) - 1
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE stored_integer(d TEXT,p TEXT,e INTEGER,r INTEGER)")
@@ -24,8 +32,9 @@ def verify(directory, run):
         for label, receiver, wrapper in [("value", "VALUE", ""), ("query", "QUERY", ""),
                                          ("conditional", "QUERY", " WITH CONDITIONAL WRAPPER"),
                                          ("array", "QUERY", " WITH UNCONDITIONAL WRAPPER")]:
-            for kind in ("fixed", "bound", "row"):
-                inputs = cases if kind == "fixed" else cases + dynamic
+            for kind in ("fixed", "bound", "row", *selections):
+                inputs = ([(doc, selections[kind]) for doc in containers] if kind in selections
+                          else cases if kind == "fixed" else cases + dynamic)
                 values = ",".join(f"({index}," + ("NULL" if doc is None else "'" + doc + "'") + ",'" + path + "')"
                                   for index, (doc, path) in enumerate(inputs))
                 expression = f"JSON_{receiver}(d::json,p::jsonpath RETURNING numeric{wrapper} DEFAULT 31 ON EMPTY DEFAULT -17 ON ERROR)"
@@ -38,7 +47,9 @@ def verify(directory, run):
                 db.execute("DROP VIEW IF EXISTS stored_result")
                 db.execute("CREATE TEMP VIEW stored_result AS " + definition)
                 db.execute("DELETE FROM stored_integer")
-                db.execute("""INSERT INTO stored_integer VALUES('{"n":9007199254740993}','$.n',31,-17)""")
+                view_doc = ('{"n":{"v":9007199254740993}}' if kind == "members" else
+                            '{"n":[9007199254740993]}' if kind in selections else '{"n":9007199254740993}')
+                db.execute("INSERT INTO stored_integer VALUES(?,'$.n',31,-17)", (view_doc,))
                 direct, = db.execute("SELECT n FROM stored_result WHERE n IS NOT NULL").fetchone()
                 assert direct == (-17 if label == "array" else 9007199254740993), (kind, label, direct)
                 for (doc, path), wire in zip(inputs, expected, strict=True):

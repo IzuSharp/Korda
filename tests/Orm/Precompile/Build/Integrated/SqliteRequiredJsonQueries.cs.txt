@@ -64,6 +64,14 @@ internal static class SqliteRequiredJsonQueries
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDecimalInteger)
             .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableDecimalInteger)).DefaultOnError(Sql.Value(error, SqlTypes.NullableDecimalInteger))).Single(session);
 
+    internal static System.Numerics.BigInteger? StoredPositiveInteger(OrmSession session, JsonText? document, System.Numerics.BigInteger? error) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n[*] ? (@ > 0)")).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnError(Sql.Value(error, SqlTypes.NullableDecimalInteger))).Single(session);
+
+    internal static System.Numerics.BigInteger? StoredMemberInteger(OrmSession session, JsonText? document, System.Numerics.BigInteger? error) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("strict $.n.*")).Returning(SqlTypes.NullableDecimalInteger)
+            .WithConditionalWrapper().DefaultOnError(Sql.Value(error, SqlTypes.NullableDecimalInteger))).Single(session);
+
     internal static System.Numerics.BigInteger? WideQuery(OrmSession session, JsonText? document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.bigint()"))
             .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
