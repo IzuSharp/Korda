@@ -78,10 +78,15 @@ internal static class JsonTemporalPrecisionTests
         var day = input.Column("day", date);
         var array = Sql.JsonArray(day);
         var obj = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("a.b"), day));
+        var punctuation = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("!:"), day));
         foreach (var (operation, expected) in new[]
         {
             (Sql.JsonValue(obj.NullOnNull(), Sql.Value("$[0].\"a.b\"")), new[] { null, first, second }),
             (Sql.JsonValue(obj.AbsentOnNull(), Sql.Value("$.\"a.b\"")), new[] { empty, first, second }),
+            (Sql.JsonQuery(punctuation.NullOnNull(), Sql.Value("$")).WithoutWrapper(), new[] { error, first, second }),
+            (Sql.JsonQuery(punctuation.AbsentOnNull(), Sql.Value("$[0]")), new[] { error, first, second }),
+            (Sql.JsonQuery(punctuation.AbsentOnNull(), Sql.Value("$.\"!:\"")), new[] { empty, first, second }),
+            (Sql.JsonQuery(punctuation.NullOnNull(), Sql.Value("$.type()")), new[] { error, error, error }),
             (Sql.JsonQuery(array.NullOnNull(), Sql.Value("$")), new[] { error, first, second }),
             (Sql.JsonQuery(array.AbsentOnNull(), Sql.Value("$[*]")), new[] { empty, first, second }),
             (Sql.JsonValue(array.NullOnNull(), Sql.Value("$[0,0]")), new[] { error, error, error }),
@@ -170,6 +175,19 @@ internal static class JsonTemporalPrecisionTests
             var seconds = SqlTypes.Define<DateTime?>(SqlTypes.NullableTimestamp.Descriptor with { Facets = new(Precision: 0) });
             DateTime? missing = new DateTime(1980, 1, 1), error = new DateTime(1990, 1, 1);
             var selector = Sql.Value("$[0]");
+            var order = table.Column("id", SqlTypes.Int32).Asc();
+            DateOnly? errorDay = new DateOnly(1990, 1, 1), emptyDay = new DateOnly(1980, 1, 1);
+            var missingDay = Sql.JsonValue(Sql.JsonArray(clock).NullOnNull(), selector).Returning(SqlTypes.NullableDate)
+                .DefaultOnEmpty(Sql.Literal(emptyDay)).DefaultOnError(Sql.Literal(errorDay));
+            var days = await Sql.Select(missingDay).From(table).OrderBy(order).ToListAsync(session);
+            if (!days.SequenceEqual(new[] { errorDay, errorDay, errorDay, null }))
+                throw new InvalidDataException("A clock-only JSON value supplied a calendar day or lost SQL NULL.");
+            TimeOnly? errorClock = new TimeOnly(2, 2, 2), emptyClock = new TimeOnly(1, 1, 1);
+            var missingClock = Sql.JsonQuery(Sql.JsonArray(day).AbsentOnNull(), selector).Returning(SqlTypes.NullableTime)
+                .DefaultOnEmpty(Sql.Literal(emptyClock)).DefaultOnError(Sql.Literal(errorClock));
+            var clocks = await Sql.Select(missingClock).From(table).OrderBy(order).ToListAsync(session);
+            if (!clocks.SequenceEqual(new[] { errorClock, errorClock, errorClock, emptyClock }))
+                throw new InvalidDataException("A date-only JSON query supplied a clock or lost its empty outcome.");
             foreach (var (operation, expected) in new[]
             {
                 (Sql.JsonValue(Sql.JsonArray(stamp).AbsentOnNull(), selector),
