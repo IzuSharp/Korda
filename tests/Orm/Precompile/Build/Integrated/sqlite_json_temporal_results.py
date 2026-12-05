@@ -98,6 +98,7 @@ foreach (int limit in new[] { 32766, 41 })
             foreach (var (doc, expected) in new (string?,DateOnly?)[] {
                 (null, null), ("{}", null), ("""{"selected":null}""", query ? errorDay : null),
                 ("""{"other":"now","selected":"2024-02-29"}""", new DateOnly(2024,2,29)),
+                ("""{"selected":"0300-02-29"}""", errorDay), ("""{"selected":"0400-02-29"}""", new DateOnly(400,2,29)),
                 ("""{"selected":"2023-02-29"}""", errorDay) })
             {
                 int captures = 0;

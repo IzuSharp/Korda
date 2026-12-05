@@ -53,6 +53,24 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     internal bool ProvesDocument(SqlNode node, bool query) => SqliteJsonFixedInput.EveryScalarLeaf(node,
         leaf => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind, singletonArraysOnly: query);
 
+    internal static void WriteBoundDateMember(bool query, ISqlWriter writer)
+    {
+        // The frozen string has exactly four year, two month and two day digits.
+        // SQLite's Julian conversion accepts 0300-02-29 on the minimum version.
+        // Check the proleptic Gregorian calendar used by the DATE wire contract.
+        writer.Write($$"""
+            CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {{(query ? "1" : "0")}}
+              WHEN json_type(j)='text' THEN (
+                SELECT CASE WHEN m BETWEEN 1 AND 12 AND d BETWEEN 1 AND
+                  CASE WHEN m=2 THEN 28+(y%4=0 AND (y%100<>0 OR y%400=0))
+                    WHEN m IN (4,6,9,11) THEN 30 ELSE 31 END
+                  THEN word ELSE 1 END
+                FROM (SELECT word,CAST(substr(word,1,4) AS INTEGER) AS y,CAST(substr(word,6,2) AS INTEGER) AS m,
+                  CAST(substr(word,9,2) AS INTEGER) AS d FROM (SELECT j ->> '$' AS word)))
+              ELSE 1 END
+            """);
+    }
+
     internal void WriteValue(bool query, bool maySelectArray, bool normalizedLiteral, ISqlWriter writer)
     {
         // A wrapper leaves a single ISO temporal input unchanged in PostgreSQL.

@@ -251,13 +251,7 @@ internal static class SqliteJsonPathWriter
             SqliteJsonScalarWire.Write(width, binary, writer);
             writer.Write(" END");
         }
-        else if (boundDateMember is not null)
-        {
-            // Bind admitted canonical ISO dates or a proven conversion failure.
-            // Dates normalized by SQLite (for example February 30) select ON ERROR.
-            writer.Write("CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN " + (query ? failure : jsonNull) +
-                " WHEN json_type(j)='text' AND date(j ->> '$','+0 days')=(j ->> '$') THEN j ->> '$' ELSE " + failure + " END");
-        }
+        else if (boundDateMember is not null) SqliteJsonTemporalReturning.WriteBoundDateMember(query, writer);
         else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, serializedDateWhitespace, writer);
         else if (temporal is not null && !nontemporalItem && !invalidTemporal) temporal.WriteValue(query, temporalDocument || literalTemporal || normalizedTemporal is not null, normalizedTemporal is not null, writer);
         else if (nontemporalItem || invalidTemporal || query && node.Wrapper == JsonWrapper.Unconditional)

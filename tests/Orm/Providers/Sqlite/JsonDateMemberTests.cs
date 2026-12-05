@@ -23,6 +23,8 @@ internal static partial class Program
                 (null, null), ("{}", empty), ("""{"calendar.day":null}""", query ? error : null),
                 ("""{"calendar.day":"2024-02-29","unused":"now"}""", leap),
                 ("""{"calendar.day":"now","calendar.day":"2024-02-29"}""", leap),
+                ("""{"calendar.day":"0300-02-29"}""", error),
+                ("""{"calendar.day":"0400-02-29"}""", new DateOnly(400, 2, 29)),
                 ("""{"calendar.day":"2023-02-29"}""", error), ("""{"calendar.day":false}""", error)
             })
             {
