@@ -26,6 +26,9 @@ internal static partial class Program
                 ("""{"calendar.day":[[["2024-02-29"]]]}""", query ? leap : error),
                 ("""{"calendar.day":[700101]}""", query ? new DateOnly(1970, 1, 1) : error),
                 ("""{"calendar.day":[null]}""", error),
+                ("""{"calendar.day":20240229.0}""", error), ("""{"calendar.day":2024.002}""", new DateOnly(2024, 1, 2)),
+                ("""{"calendar.day":300.060}""", new DateOnly(300, 3, 1)),
+                ("""{"calendar.day":300.366}""", new DateOnly(301, 1, 1)), ("""{"calendar.day":5874897.366}""", error),
                 ("""{"calendar.day":20240229}""", leap), ("""{"calendar.day":2.0240229e7}""", leap),
                 ("""{"calendar.day":"Feb 29 2024"}""", leap), ("""{"calendar.day":"29 February 0300"}""", error),
                 ("""{"calendar.day":"epoch"}""", new DateOnly(1970, 1, 1)), ("""{"calendar.day":"00000101"}""", error),
@@ -39,17 +42,25 @@ internal static partial class Program
                 JsonText? value = text is null ? null : JsonText.Parse(text);
                 Check(template.Bind(ParameterValues.Empty.With(input, value)).Single(session) == result);
             }
-            // A stored jsonb numeric retains its written scale. PostgreSQL can
-            // parse 700101.001 as a date in year 700101, outside DateOnly's range.
-            foreach (var raw in new[] { "20240229.0", "700101.001", "2024.002" })
+            foreach (var raw in new[] { "700101.001", "1.20240229e8", "9999.366" })
+            {
+                var outside = (JsonText?)JsonText.Parse("{\"calendar.day\":" + raw + "}");
+                try
+                {
+                    template.Bind(ParameterValues.Empty.With(input, outside)).Single(session);
+                    throw new InvalidOperationException("A valid PostgreSQL date outside the SQLite carrier took ON ERROR.");
+                }
+                catch (SqliteException exception) when (exception.Message.Contains("integer overflow", StringComparison.OrdinalIgnoreCase)) { }
+            }
+            foreach (var (raw, reason) in new[] { ("0.001", "temporal-date-order"), ("42949692960101", "temporal-domain") })
             {
                 var otherForm = (JsonText?)JsonText.Parse("{\"calendar.day\":" + raw + "}");
                 try
                 {
                     template.Bind(ParameterValues.Empty.With(input, otherForm));
-                    throw new InvalidOperationException("A scaled numeric bypassed its distinct calendar grammar.");
+                    throw new InvalidOperationException("A numeric date with an unknown profile result passed the input proof.");
                 }
-                catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { }
+                catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path." + reason) { }
             }
             var paddedNow = JsonText.Parse("""{"calendar.day":"\tNOW\n"}""");
             if (query)
@@ -74,7 +85,7 @@ internal static partial class Program
             foreach (var (text, reason) in new[]
             {
                 ("now", "temporal-transaction-start"), ("01/02/03", "temporal-date-order"),
-                ("Feb 29 2024", "temporal-domain")
+                ("Nonesuch", "temporal-domain")
             })
             {
                 var value = JsonText.Parse("{\"calendar.day\":\"" + text + "\"}");

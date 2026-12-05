@@ -60,16 +60,20 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     {
         // Bind checked the selected lexical form. SQL distinguishes an invalid
         // calendar day, an input error, a missing member and a JSON null.
-        string valid = Kind == "time" ? "length(word)>=8 AND substr(word,3,1)=':' AND substr(word,6,1)=':'" :
-            (Kind == "date" ? "length(word)=10" : "length(word)>=19") +
-                " AND substr(word,5,1)='-' AND substr(word,8,1)='-' AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
-
         string accepted = Kind == "date" ? query ? "json_type(j) IN ('text','integer','real','array')" :
             "json_type(j) IN ('text','integer','real')" : "json_type(j)='text'";
         writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? "1" : "0")} " +
-            $"WHEN {accepted} THEN (SELECT CASE WHEN {valid} THEN ");
+            $"WHEN {accepted} THEN ");
+        if (Kind == "date")
+        {
+            WriteFrozenDate(query, writer);
+            writer.Write(" ELSE 1 END");
+            return;
+        }
+        string valid = Kind == "time" ? "length(word)>=8 AND substr(word,3,1)=':' AND substr(word,6,1)=':'" :
+            "length(word)>=19 AND substr(word,5,1)='-' AND substr(word,8,1)='-' AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
+        writer.Write($"(SELECT CASE WHEN {valid} THEN ");
         if (Kind == "timestamptz") WriteBoundInstant(writer);
-        else if (Kind == "date") writer.Write("CASE WHEN y>0 THEN word ELSE 1 END");
         else
         {
             string canonical = Kind == "timestamp"
@@ -81,33 +85,68 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         }
         writer.Write(" ELSE 1 END FROM (SELECT word,CAST(substr(word,1,4) AS INTEGER) AS y," +
             "CAST(substr(word,6,2) AS INTEGER) AS m,CAST(substr(word,9,2) AS INTEGER) AS d " +
-            "FROM (");
-        if (Kind == "date") WriteFrozenDateWord(query, writer);
-        else writer.Write("SELECT j ->> '$' AS word");
-        writer.Write("))) ELSE 1 END");
+            "FROM (SELECT j ->> '$' AS word))) ELSE 1 END");
     }
 
-    private static void WriteFrozenDateWord(bool query, ISqlWriter writer)
+    private static void WriteFrozenDate(bool query, ISqlWriter writer)
     {
         // Bind proves each selected item. ISO input keeps its original month/day
         // validation. An unscaled six-digit calendar follows PostgreSQL's 1970 pivot.
         string descend = query ? " UNION ALL SELECT v -> 0 FROM date_item WHERE json_type(v)='array' AND json_array_length(v)=1" : "";
         writer.Write($$"""
-            WITH RECURSIVE date_item(v) AS (SELECT j{{descend}}),
-            date_word(w) AS (SELECT CASE json_type(v) WHEN 'text' THEN v ->> '$' WHEN 'integer' THEN CAST(v ->> '$' AS TEXT)
-              WHEN 'real' THEN CAST(CAST(v ->> '$' AS INTEGER) AS TEXT) END FROM date_item WHERE json_type(v)<>'array'),
+            coalesce((WITH RECURSIVE date_item(v) AS (SELECT j{{descend}}),
+            leaf(v,k) AS (SELECT v,json_type(v) FROM date_item WHERE json_type(v)<>'array'),
+            date_word(w) AS (SELECT v ->> '$' FROM leaf WHERE k='text'),
             pieces(w,a,b,y) AS (SELECT w,substr(w,1,instr(w,' ')-1),
               substr(w,instr(w,' ')+1,length(w)-instr(w,' ')-5),substr(w,-4) FROM date_word),
             fields(w,y,mon,day) AS (SELECT w,y,
               CASE WHEN a GLOB '[0-9]*' THEN b ELSE a END,
-              CASE WHEN a GLOB '[0-9]*' THEN a ELSE b END FROM pieces)
-            SELECT CASE WHEN lower(w)='epoch' THEN '1970-01-01'
+              CASE WHEN a GLOB '[0-9]*' THEN a ELSE b END FROM pieces),
+            """);
+        WriteFrozenNumericDate(writer);
+        writer.Write($$"""
+            ,formatted(word) AS (SELECT CASE WHEN lower(w)='epoch' THEN '1970-01-01'
               WHEN length(w) IN (6,8) AND w NOT GLOB '*[^0-9]*' THEN
                 CASE WHEN length(w)=8 THEN '' WHEN substr(w,1,2)<'70' THEN '20' ELSE '19' END ||
                 substr(w,1,length(w)-4)||'-'||substr(w,-4,2)||'-'||substr(w,-2)
               WHEN instr(w,' ')>0 AND length(mon)>=3 THEN printf('%s-%02d-%02d',y,
                 (instr('janfebmaraprmayjunjulaugsepoctnovdec',lower(substr(mon,1,3)))+2)/3,CAST(day AS INTEGER))
-              ELSE w END AS word FROM fields
+              ELSE w END FROM fields UNION ALL SELECT result FROM numeric_result),
+            calendar_parts(word,y,m,d) AS (SELECT word,CAST(substr(word,1,4) AS INTEGER),
+              CAST(substr(word,6,2) AS INTEGER),CAST(substr(word,9,2) AS INTEGER) FROM formatted)
+            SELECT CASE WHEN length(word)=10 AND substr(word,5,1)='-' AND substr(word,8,1)='-'
+              AND y>0 AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND {{DaysInMonth}} THEN word ELSE 1 END
+            FROM calendar_parts),1)
+            """);
+    }
+
+    private static void WriteFrozenNumericDate(ISqlWriter writer)
+    {
+        // The frozen input classifier has identified the numeric grammar. A SQL/JSON
+        // error and an exact PostgreSQL date outside the CLR range have different outcomes.
+        writer.Write($$"""
+            tokens(t) AS (SELECT lower(trim(v,char(9,10,13,32))) FROM leaf WHERE k IN ('integer','real')),
+              parts(t,m,e) AS (SELECT t,CASE WHEN instr(t,'e')>0 THEN substr(t,1,instr(t,'e')-1) ELSE t END,
+                CASE WHEN instr(t,'e')>0 THEN CAST(substr(t,instr(t,'e')+1) AS INTEGER) ELSE 0 END FROM tokens),
+              numeric_date(x,dscale) AS (SELECT CAST(t AS REAL),max(0,
+                CASE WHEN instr(m,'.')=0 THEN 0 ELSE length(m)-instr(m,'.') END-e) FROM parts),
+              source(x,n,dscale) AS (SELECT x,CAST(x AS INTEGER),dscale FROM numeric_date),
+              calendar(y,m,d,ordinal,dscale) AS (SELECT
+                CASE WHEN dscale=0 THEN n/10000 + CASE WHEN n BETWEEN 100000 AND 699999 THEN 2000
+                  WHEN n BETWEEN 700000 AND 999999 THEN 1900 ELSE 0 END ELSE n END,
+                n/100%100,n%100,CASE WHEN dscale=3 THEN CAST(round((x-n)*1000) AS INTEGER) END,dscale
+                FROM source WHERE x>=0 AND (dscale=0 AND n BETWEEN 100000 AND 58748971231
+                  OR dscale=3 AND n BETWEEN 100 AND 5874897)),
+              checked AS (SELECT *,y%4=0 AND (y%100<>0 OR y%400=0) AS leap FROM calendar),
+              anchored AS (SELECT *,CASE WHEN leap THEN '2000-01-01' ELSE '2001-01-01' END AS reference,
+                printf('+%d days',ordinal-1) AS day_offset FROM checked),
+              numeric_result(result) AS (SELECT CASE
+              WHEN dscale=0 AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND {{DaysInMonth}} THEN
+                CASE WHEN y>9999 THEN abs(-9223372036854775808) ELSE printf('%04d-%02d-%02d',y,m,d) END
+              WHEN dscale=3 AND ordinal BETWEEN 1 AND 366 AND (y<5874897 OR ordinal<=365) THEN
+                CASE WHEN y>9999 OR y=9999 AND ordinal=366 THEN abs(-9223372036854775808)
+                  ELSE printf('%04d',y+(ordinal=366 AND NOT leap))||substr(date(reference,day_offset),5) END
+              END FROM anchored)
             """);
     }
 
