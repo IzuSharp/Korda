@@ -29,20 +29,26 @@ internal static class MySqlJsonConstructedResult
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document) + "j";
         string present = alias + ".present";
         string value = alias + ".item";
+        // MySQL JSON_TABLE can round a late timestamp to the next date, even
+        // returning NULL at 9999-12-31. Both calendar conversions use the
+        // date component of the known ISO representation before the final cast.
+        string converted = result.CalendarDate ? "LEFT(" + value + ",10)" : value;
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0" + (omitNull ? " OR " + value + " IS NULL" : "") + " THEN ");
         Outcome(node.OnEmpty);
         // PostgreSQL accepts a single wrapped ISO temporal. A wrapped number
         // cannot be read as NUMERIC, and a serialized JSON null selects ON ERROR.
-        writer.Write(result.Numeric && query && node.Wrapper == JsonWrapper.Unconditional ? " WHEN 1=1 THEN " : " WHEN " + value + " IS NULL THEN ");
+        string invalid = result.Numeric && query && node.Wrapper == JsonWrapper.Unconditional ? "1=1" : value + " IS NULL";
+        if (result.CalendarDate) invalid += " OR " + MySqlJsonTemporal.InvalidDate(converted);
+        writer.Write(" WHEN " + invalid + " THEN ");
         if (query) Outcome(node.OnError);
         else writer.Write("NULL");
-        writer.Write(" ELSE " + value + " END AS " + result.Store + ") FROM JSON_TABLE(");
+        writer.Write(" ELSE " + converted + " END AS " + result.Store + ") FROM JSON_TABLE(");
         writer.Visit(omitNull ? document with { NullPolicy = DocumentNullPolicy.Null } : document, 0);
         string literal = "'" + sqlPath.Replace("'", "''", StringComparison.Ordinal) + "'";
         // MySQL 8.4 JSON_TABLE converts a JSON unsigned integer through Int64
         // when the column is DECIMAL. Read the proven integral digits, including
         // the optional sign, before the outer exact DECIMAL(65,0) cast.
-        string itemStore = result.Numeric ? "VARCHAR(66)" : result.Store;
+        string itemStore = result.Numeric ? "VARCHAR(66)" : result.CalendarDate ? "VARCHAR(26)" : result.Store;
         writer.Write(", '$' COLUMNS(present INT EXISTS PATH " + literal + ", item " + itemStore + " PATH " + literal +
             " NULL ON EMPTY NULL ON ERROR)) AS " + alias + ")");
         return true;
@@ -58,7 +64,8 @@ internal static class MySqlJsonConstructedResult
         }
     }
 
-    private sealed record Result(string Store, string Availability, string Lowering, string? Codec = null, bool Numeric = false);
+    private sealed record Result(string Store, string Availability, string Lowering, string? Codec = null,
+        bool Numeric = false, bool CalendarDate = false);
 
     private static Result? Resolve(SqlTypeDescriptor source, SqlTypeDescriptor target, bool query, SqlProfile profile)
     {
@@ -85,8 +92,13 @@ internal static class MySqlJsonConstructedResult
                 "document.mysql-family.constructed-utc", "clock.utc-datetime");
         }
         var optional = MySqlJsonTemporal.Optional(target) ?? target;
-        return query && MySqlJsonTemporal.Store(optional) is string store && ExactlyRepresentable(source, optional)
-            ? new(store, "json-query.constructed-temporal", "document.mysql-family.constructed-temporal") : null;
+        if (!query || MySqlJsonTemporal.Store(optional) is not { } store) return null;
+        string? inputStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(source) ?? source);
+        bool calendarDate = inputStore == "DATE" && store.StartsWith("DATETIME(", StringComparison.Ordinal) ||
+            store == "DATE" && inputStore?.StartsWith("DATETIME(", StringComparison.Ordinal) == true;
+        return calendarDate || ExactlyRepresentable(source, optional)
+            ? new(store, "json-query.constructed-temporal", "document.mysql-family.constructed-temporal", CalendarDate: calendarDate)
+            : null;
     }
 
     private static JsonNumberTarget? DeclaredDecimal(SqlTypeDescriptor source)
