@@ -88,6 +88,7 @@ with tempfile.TemporaryDirectory() as directory:
         result = subprocess.run(["dotnet", fixture, "--access-failure", failure, previous], capture_output=True,
                                 text=True, env=os.environ | {"KORDA_SCHEMA_ACCESS_FIXTURE": settings})
         assert result.returncode == 3 and not result.stdout and result.stderr.strip(), (failure, result.returncode)
+        assert ("sqlite=14" if failure == "unreachable" else "sqlite=23") in result.stderr, (failure, result.stderr)
         assert canary not in result.stderr and previous.read_bytes() == SNAPSHOT.read_bytes()
         assert list(previous.parent.iterdir()) == [previous]
     run("--help")

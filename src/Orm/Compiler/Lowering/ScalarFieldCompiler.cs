@@ -514,6 +514,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "document.is-not-json":
             case "model.e13.isjson.replace-field":
             case "model.e13.isnotjson.replace-field": return DocumentTest(expression);
+            case "advanced.range.contains": return AdvancedRangeContains(expression);
             case "pg-type.range-contains": return PostgresRangeContains(expression);
             case "model.operator-converse":
                 try { return Predicate(operands.Single()).Converse(); }

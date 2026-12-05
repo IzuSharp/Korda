@@ -88,7 +88,7 @@ public sealed class MySqlCatalogReader : ISchemaCatalogReader
                     relation.Ddl = DdlScanner.Columns(ddl,out var definition);
                     definitions.Add(definition);
                 }
-            }).ConfigureAwait(false);
+            }, relation.Name).ConfigureAwait(false);
         }
 
         await Rows(CatalogQueries.Columns,r =>
@@ -158,12 +158,20 @@ public sealed class MySqlCatalogReader : ISchemaCatalogReader
             family.ToString(),verified.ServerVersion.ToString(),[.. verified.Profile.Settings.Select(kv => new SchemaSetting(kv.Key,kv.Value))]);
         return (new(1,profile,options.Generation,[..types.Values],[..tables.Values.Select(t => t.Build())],[]),definitions);
 
-        async Task Rows(string sql, Action<MySqlDataReader> apply)
+        async Task Rows(string sql, Action<MySqlDataReader> apply, SchemaQualifiedName? relation = null)
         {
             await using var command = db.CreateCommand();
             command.CommandText = sql;
-            await using var reader = await command.ExecuteReaderAsync(token).ConfigureAwait(false);
-            while (await reader.ReadAsync(token).ConfigureAwait(false)) apply(reader);
+            try
+            {
+                await using var reader = await command.ExecuteReaderAsync(token).ConfigureAwait(false);
+                while (await reader.ReadAsync(token).ConfigureAwait(false)) apply(reader);
+            }
+            catch (MySqlException error) when (relation is not null)
+            {
+                error.Data[typeof(SchemaQualifiedName)] = relation;
+                throw;
+            }
         }
     }
 
