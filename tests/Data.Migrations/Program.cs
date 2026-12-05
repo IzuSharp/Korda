@@ -132,9 +132,7 @@ internal static partial class Suite
     private static async Task PostgreSqlFailureAndCancellation(string connection, MigrationBundle original)
     {
         await using var source = Source(DatabaseProvider.PostgreSql, connection); Observe(source);
-        var next = new MigrationBundle(DatabaseProvider.PostgreSql, [.. original.Entries, new(3, "cancel", "CREATE TABLE canceled(id INTEGER); SELECT pg_sleep(0.2)")]);
-        using var cancellation = new CancellationTokenSource(); var watch = Stopwatch.StartNew(); var pending = source.Administration.MigrateAsync(next, cancellationToken: cancellation.Token);
-        await Task.Delay(30); cancellation.Cancel(); await Throws<OperationCanceledException>(() => pending); Check(pending.IsCanceled, "ordinary PG cancellation retains canceled Task status"); Check(watch.Elapsed >= TimeSpan.FromMilliseconds(180), "PG cancellation retains the dispatched native future");
+        await CancelDispatchedPostgreSqlMigration(source, original);
         Check(!(await source.Administration.GetTablesAsync()).Any(x => x.Name == "canceled"), "PG canceled migration explicitly rolled back");
         var successful = new MigrationBundle(DatabaseProvider.PostgreSql, [.. original.Entries, new(3, "commit", "CREATE TABLE committed(id INTEGER)")]);
         Check((await source.Administration.MigrateAsync(successful)).AppliedCount == 1, "next migration succeeds after canceled dedicated connection closed");
@@ -144,6 +142,40 @@ internal static partial class Suite
         var failure = await Throws<DatabaseException>(() => source.Administration.MigrateAsync(terminated));
         Check(failure.ProviderCode == "57P01" && failure.Kind == DatabaseErrorKind.Provider && failure.InnerException is DatabaseException, "actual PG provider failure retains failed rollback/close without replacing primary identity");
         await ObserveCleanupSnapshot(source, terminated, false);
+    }
+    private static async Task CancelDispatchedPostgreSqlMigration(DataSource source, MigrationBundle original)
+    {
+        await using var observer = await source.OpenSessionAsync();
+        var pid = await observer.ScalarAsync(SqlCommand.Create(
+            "SELECT pg_backend_pid()::bigint FROM pg_advisory_lock(0, pg_backend_pid())"), Codecs.Int64);
+        var script = $"CREATE TABLE canceled(id INTEGER); SELECT pg_advisory_xact_lock(0, {pid})";
+        var bundle = new MigrationBundle(DatabaseProvider.PostgreSql, [.. original.Entries, new(3, "cancel", script)]);
+        var waiting = SqlCommand.Create("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND NOT granted " +
+            "AND pg_backend_pid() = ANY(pg_blocking_pids(pid))");
+        using var cancellation = new CancellationTokenSource();
+        var pending = source.Administration.MigrateAsync(bundle, cancellationToken: cancellation.Token);
+        var timeout = TimeSpan.FromSeconds(15);
+        try
+        {
+            var watch = Stopwatch.StartNew();
+            while (await observer.ScalarAsync(waiting, Codecs.Int64) != 1)
+            {
+                if (pending.IsCompleted || watch.Elapsed >= timeout)
+                    throw new InvalidOperationException("The migration did not reach the observer's PostgreSQL advisory lock.");
+                await Task.Delay(10);
+            }
+            cancellation.Cancel();
+            Check(await observer.ScalarAsync(waiting, Codecs.Int64) == 1 && !pending.IsCompleted,
+                "PG cancellation retains the dispatched migration until its blocked script returns");
+        }
+        finally
+        {
+            cancellation.Cancel();
+            Check(await observer.ScalarAsync(SqlCommand.Create("SELECT pg_advisory_unlock(0, pg_backend_pid())"), Codecs.Boolean),
+                "the independent session released its migration lock");
+        }
+        var stopped = await Throws<OperationCanceledException>(() => pending.WaitAsync(timeout));
+        Check(stopped.CancellationToken == cancellation.Token && pending.IsCanceled, "PG cancellation preserves the token and canceled Task status");
     }
     private static async Task ObserveCleanupSnapshot(DataSource source, MigrationBundle bundle, bool cancel)
     {
