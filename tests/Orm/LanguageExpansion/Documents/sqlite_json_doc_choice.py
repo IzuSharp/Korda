@@ -178,8 +178,15 @@ def verify_float_sequences(directory, run):
                     assert actual == expected, (key,receiver,width,expected,actual)
                     # A stored view is parsed when it is defined and expanded
                     # when queried. Exercise both stock SQLite parser depths.
-                    assert sql.count("?") == 2
-                    definition = sql.replace("?", "9007199254740993", 1).replace("?", "-9007199254740993", 1)
+                    # Have SQLite expand its actual bound variables. Its GLOB
+                    # string literals can also contain question marks.
+                    expanded = []
+                    db.set_trace_callback(expanded.append)
+                    try:
+                        db.execute(sql, values[0]).fetchone()
+                    finally:
+                        db.set_trace_callback(None)
+                    definition, = expanded
                     db.execute("DROP VIEW IF EXISTS selected_numbers")
                     db.execute("CREATE TEMP VIEW selected_numbers AS " + definition)
                     value, = db.execute("SELECT * FROM selected_numbers").fetchone()
