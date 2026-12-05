@@ -1,4 +1,5 @@
 """Reject mixed cohorts before applying replacements or changing a retained generation."""
+import hashlib
 import json
 import shutil
 import subprocess
@@ -46,16 +47,28 @@ class Queries {
 using Korda.Orm.Execution;
 class BadGrammar { public int Run(OrmSession s) => Sql.Queries(Sql.Select(Sql.One())).Block().Execute(s); }
 """
-    for source, code, detail in [(collision, "ORMPC017", "CS0101"), (bad_grammar, "ORMPC008", "A block entry must be a nonreturning mutation, DDL or control statement.")]:
+    def checksum(digest):
+        return f'#pragma checksum "./Queries.cs" "{{8829d00f-11b8-4213-878b-770e8597ac16}}" "{digest}"\n'
+
+    for source, code, detail in [
+        (collision, "ORMPC017", "CS0101"),
+        (bad_grammar, "ORMPC008", "A block entry must be a nonreturning mutation, DDL or control statement."),
+        (checksum("00" * 32), "ORMPC023", "Companion.cs(1,1"),
+    ]:
         companion.write_text(source)
         for mode in ["Auto", "Require"]:
             run = subprocess.run([*base, "--no-restore", "-p:KordaOrmPrecompileMode=" + mode],
                                  cwd=app, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             assert run.returncode and code in run.stdout and detail in run.stdout, run.stdout
             print(mode, next(line.strip() for line in run.stdout.splitlines() if code in line), flush=True)
+            if code == "ORMPC023":
+                assert not list((store / "requests").glob("*/result.json"))
             assert not prepared.exists() and query.read_text() == original and companion.read_text() == source
             assert set((store / "generations").iterdir()) == generations
             assert all(p.read_bytes() == contents for p, contents in baseline.items())
+    companion.write_text(checksum(hashlib.sha256(query.read_bytes()).hexdigest()))
+    subprocess.run([*base, "--no-restore"], cwd=app, env=env, check=True)
+    assert prepared.exists()
     companion.unlink()
     subprocess.run([*base, "--no-restore"], cwd=app, env=env, check=True)
     assert prepared.exists() and pointer.read_bytes() == baseline[pointer]

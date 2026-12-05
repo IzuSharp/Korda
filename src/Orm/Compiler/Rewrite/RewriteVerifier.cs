@@ -20,8 +20,9 @@ internal sealed record LocalQueryReplacement(InvocationExpressionSyntax Original
     internal ImmutableArray<(InvocationExpressionSyntax Original, ExpressionSyntax Replacement)> OtherDefinitions { get; init; } = [];
 }
 
-internal sealed class RebindException(Diagnostic diagnostic) : InvalidOperationException("ORMPC017: " + diagnostic.Id)
+internal sealed class RebindException(Diagnostic diagnostic, string code = "ORMPC017") : InvalidOperationException(code + ": " + diagnostic.Id)
 {
+    internal string Code { get; } = code;
     internal Diagnostic Diagnostic { get; } = diagnostic;
 }
 
@@ -33,6 +34,9 @@ internal static class RewriteVerifier
         IEnumerable<Diagnostic>? deferredInputs = null, Func<SyntaxTree, SourceText>? originalDebugText = null)
     {
         var rewritten = original;
+        var debugSources = sites.Select(s => s.Original.SyntaxTree).Distinct()
+            .ToDictionary(tree => tree, tree => originalDebugText?.Invoke(tree) ?? tree.GetText());
+        SourceMapWriter.VerifyChecksums(original, debugSources);
         var deferred = (deferredInputs ?? []).ToLookup(d => d.Location.SourceTree!);
         var allowed = new HashSet<(SyntaxTree Tree, TextSpan Span, string Id, string Message)>();
         foreach (var d in deferred.SelectMany(group => group))
@@ -50,8 +54,10 @@ internal static class RewriteVerifier
             int previousEnd = 0;
             foreach (var site in group.OrderBy(s => s.Region.Start))
             {
-                if (!names.Add(site.GeneratedPath) || !replacements.TryAdd(site.Original, site.Replacement))
-                    throw Invalid("Duplicate generated document or source replacement.");
+                if (!replacements.TryAdd(site.Original, site.Replacement))
+                    throw Invalid("Duplicate source replacement.");
+                if (!names.Add(site.GeneratedPath))
+                    throw SourceMapWriter.Conflict(site.Original.GetLocation(), site.GeneratedPath);
                 if (site.Original.ContainsDirectives || site.Region.Start < previousEnd)
                     throw Invalid("A source region overlaps another owner or contains an active directive.");
                 previousEnd = site.Region.End;
@@ -96,7 +102,7 @@ internal static class RewriteVerifier
                         : CallerInfoPreserver.Preserve(model, expression, (ExpressionSyntax)withChildren)).WithAdditionalAnnotations(marker);
                 return pending.TryGetValue(node, out var input) ? result.WithAdditionalAnnotations(input) : result;
             });
-            var changed = tree.WithRootAndOptions(SourceMapWriter.MapDocument(output, tree, originalDebugText?.Invoke(tree) ?? tree.GetText()), tree.Options);
+            var changed = tree.WithRootAndOptions(SourceMapWriter.MapDocument(output, tree, debugSources[tree]), tree.Options);
             rewritten = rewritten.ReplaceSyntaxTree(tree, changed);
             foreach (var (node, marker) in pending)
             {
