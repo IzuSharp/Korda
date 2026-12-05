@@ -293,6 +293,12 @@ def verify_short_date_order(directory, run):
         visits.clear()
         assert db.execute(value).fetchone() == ("1997-01-01",) and visits == [1]
         assert run(f"SELECT JSON_VALUE('{doc}'::json,'strict $.v[0]' RETURNING date DEFAULT DATE '1997-01-01' ON ERROR)") == "1997-01-01"
+        # JSON_VALUE rejects the selected array before interpreting its nested relative clock.
+        invalid = (directory / "sqlite-literal-relative-array-value.sql").read_text()
+        visits.clear()
+        assert db.execute(invalid).fetchone() == ("1997-01-01",) and visits == [1]
+        assert run("""SELECT JSON_VALUE('{"w":[["now"]]}'::json,'$.w' RETURNING date
+            DEFAULT DATE '1997-01-01' ON ERROR)""") == "1997-01-01"
         plural = (directory / "sqlite-literal-short-order-list-default.sql").read_text()
         for path, outcome, trace in (("$", "1997-01-01", [1]), ("$[1]", "2002-02-02", []), ("$.missing", "1991-01-01", [2])):
             visits.clear()

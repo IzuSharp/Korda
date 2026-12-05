@@ -38,24 +38,46 @@ internal static class MySqlJsonQueryTemporalWriter
                 "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
 
+        WriteResult(node, writer, store, wire, FixedMatch.Value, typeName ? chain : null);
+        return true;
+    }
+
+    internal enum FixedMatch { Error = -1, Empty = 0, Value = 1, SqlNull = 2 }
+
+    internal static void WriteResult(JsonConstructionNode node, ISqlWriter writer, string store, string? wire,
+        FixedMatch match, MySqlJsonMemberChain? chain = null, bool rootTypeName = false)
+    {
+        var profile = writer.Profile;
+        var document = node.Arguments[0];
         var mariaColumn = profile.Family == DatabaseFamily.MariaDb ? document as ColumnNode : null;
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + (mariaColumn is null ? "j" : "status");
         string present = alias + ".present";
-        writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
+        writer.Write("(SELECT CAST(CASE ");
+        if (rootTypeName)
+            writer.Write("WHEN " + present + "<-1 THEN ABS(" + present + ") ");
+        writer.Write("WHEN " + present + "=0 THEN ");
         WriteOutcome(node.OnEmpty, true, present, store, writer);
         if (wire is not null)
             writer.Write(" WHEN " + present + "=1 THEN '" + wire + "'");
+        if (match == FixedMatch.SqlNull || rootTypeName) writer.Write(" WHEN " + present + "=2 THEN NULL");
         writer.Write(" ELSE ");
         WriteOutcome(node.OnError, false, present, store, writer);
         writer.Write(" END AS " + store + ") FROM ");
-        // A fixed literal and a fixed selector proved a single result. Keep both
+        // A fixed literal and selector established the path outcome. Keep both
         // SQL defaults in their original lazy branches without sending a possibly
         // large or non-binary64 JSON sibling through MySQL's binary JSON parser.
-        if (!typeName) writer.Write("(SELECT 1 AS present)");
+        if (rootTypeName)
+        {
+            // A valid document has exactly one type name. Validate the entire input once, even when the fallback is NULL.
+            writer.Write("(SELECT ");
+            MySqlJsonNumericDocument.Write(writer, () => MySqlJsonScalarText.WriteDocumentText(document, writer),
+                MySqlJsonNumericDocument.Result.RootTypeStatus);
+            writer.Write(" AS present LIMIT 1)");
+        }
+        else if (chain is null) writer.Write(FormattableString.Invariant($"(SELECT {(int)match} AS present)"));
         else if (mariaColumn is not null) MariaJsonColumnMembers.WriteCardinalitySource(mariaColumn, chain, writer);
         else chain.Write(document, false, writer, keepNumberText: profile.Family == DatabaseFamily.MySql);
         writer.Write(" AS " + alias + ")");
-        return true;
     }
 
     internal static void WriteOutcome(DocumentOutcome outcome, bool empty, string present, string store, ISqlWriter writer)
@@ -67,6 +89,11 @@ internal static class MySqlJsonQueryTemporalWriter
             else if (empty)
                 writer.Write("JSON_VALUE(JSON_OBJECT('present'," + present + "), '$.missing' RETURNING DATE ERROR ON EMPTY)");
             else writer.Write("CAST(18446744073709551615 AS UNSIGNED)+IF(" + present + " IS NULL,0,1)");
+            return;
+        }
+        if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.InstantValue })
+        {
+            writer.Visit(outcome.DefaultValue, 0);
             return;
         }
         MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);

@@ -170,6 +170,38 @@ def write(directory):
         fallback = {"DateOnly": "new DateOnly(2004,5,6)", "TimeOnly": "new TimeOnly(4,5,6)",
                     "DateTime": "new DateTime(2004,5,6,4,5,6)"}[result]
         compare(mysql, name, fallback, expected or fallback)
+    empty = "new DateTimeOffset(2007,1,2,3,4,5,TimeSpan.Zero)"
+    error = "new DateTimeOffset(2008,2,3,4,5,6,TimeSpan.Zero)"
+    absolute = "new DateTimeOffset(1999,12,31,18,15,0,TimeSpan.Zero).AddTicks(1234560)"
+    for tag, doc, path, query, expected in (
+        ("UtcOffset", '{"v":"2000-01-01T00:00:00.123456+05:45"}', "$.v", False, absolute),
+        ("UtcNested", '{"v":[["2000-01-01T00:00:00.123456+05:45"]]}', "$.v", True, absolute),
+        ("UtcArrayValue", '{"v":["2000-01-01T00:00:00.123456+05:45"]}', "$.v", False, error),
+        ("UtcJsonNull", '{"v":null}', "$.v", False, "(DateTimeOffset?)null"),
+        ("UtcQueryNull", '{"v":null}', "$.v", True, error),
+        ("UtcSplitOffset", '{"v":"2000-02-29 040506-04:30"}', "$.v", True, error),
+        ("UtcAbsent", "{}", "$.v", False, empty),
+        ("UtcStrict", "{}", "strict $.v", True, error),
+    ):
+        receiver = "Query" if query else "Value"
+        wrapper = ".WithUnconditionalWrapper()" if query else ""
+        methods.append(f'    internal static DateTimeOffset? {tag}(OrmSession s, DateTimeOffset? absent, DateTimeOffset? bad) => '
+                       f'Sql.Select(Sql.Json{receiver}(Sql.Literal(Sql.Json("""{doc}""")), Sql.Literal("{path}")){wrapper}'
+                       '.Returning(SqlTypes.NullableTimestampTz).DefaultOnEmpty(Sql.Value(absent)).DefaultOnError(Sql.Value(bad))).Single(s);')
+        compare(mysql, tag, empty + ", " + error, expected)
+    for receiver in ("Value", "Query"):
+        method = "UtcRootType" + receiver
+        methods.append(f'    internal static DateTimeOffset? {method}(OrmSession s, JsonText? doc, DateTimeOffset? bad) => '
+                       f'Sql.Select(Sql.Json{receiver}(Sql.Value(doc), Sql.Literal("$.type()")).Returning(SqlTypes.NullableTimestampTz)'
+                       '.DefaultOnError(Sql.Value(bad))).Single(s);')
+        compare(mysql, method, 'JsonText.Parse("""{"v":"now"}"""), ' + error, error)
+        compare(mysql, method, 'JsonText.Parse("null"), ' + error, error)
+        compare(mysql, method, "null, " + error, "(DateTimeOffset?)null")
+    methods.append('    internal static DateTimeOffset UtcRequired(OrmSession s) => '
+                   'Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":"2000-01-01T00:00:00.123456+05:45"}""")), Sql.Literal("$.v"))'
+                   '.Returning(SqlTypes.TimestampTz.Precision(3)).ErrorOnEmpty().ErrorOnError()).Single(s);')
+    mysql.append('        Compare("UtcRequired", new DateTimeOffset(1999,12,31,18,15,0,TimeSpan.Zero).AddTicks(1230000), '
+                 '() => PrecisionOff.UtcRequired(s), () => PrecisionAuto.UtcRequired(s));')
     methods.append('    internal static DateOnly? StringType(OrmSession s, JsonText? doc, DateOnly? empty, DateOnly? error) => '
                    'Sql.Select(Sql.JsonQuery(Sql.Value(doc), Sql.Literal("$.v.type()")).WithConditionalWrapper()'
                    '.Returning(SqlTypes.NullableDate).DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error))).Single(s);')
