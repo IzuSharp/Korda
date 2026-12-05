@@ -19,6 +19,28 @@ internal static partial class Program
         Check(await Sql.Select(Sql.TimestampDiff(last, DateTime.MinValue).As("value")).SingleAsync(session) == last - DateTime.MinValue);
         Check(await Sql.Select(Sql.TimestampDiffNullable((DateTime?)null, before).As("value")).SingleAsync(session) == null);
 
+        var json = Sql.Literal(Sql.Json("""{"elapsed":"-1 day +02:03:04.555555"}"""));
+        var intervalType = SqlTypes.Define(SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 3) },
+            SqlTypes.NullableDayToSecond);
+        var path = Sql.Literal("$.elapsed");
+        var calendar = Sql.JsonQuery(json, path).WithUnconditionalWrapper().Returning(intervalType);
+        Check(await Sql.Select(calendar).SingleAsync(session) == TimeSpan.FromMilliseconds(-79_015_444));
+        foreach (var (lexeme, fits) in new[] { ("922337203685.477580", true), ("922337203685.477581", false) })
+        {
+            var selected = Sql.JsonValue(Sql.Literal(Sql.Json(lexeme)), Sql.Literal("$")).Returning(SqlTypes.NullableDayToSecond);
+            var read = Sql.Select(selected.NullOnError());
+            if (fits) Check(await read.SingleAsync(session) == TimeSpan.FromTicks(9_223_372_036_854_775_800));
+            else
+            {
+                try
+                {
+                    _ = await read.SingleAsync(session);
+                    throw new InvalidOperationException("A valid SQL interval exceeded the TimeSpan wire boundary.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-MAP-002" && error.ColumnOrdinal == 0) { }
+            }
+        }
+
         var duration = TimeSpan.FromTicks(-12_340);
         using var command = connection.CreateCommand();
         ParameterOccurrence occurrence = new(default, -1, 0, "duration", SqlTypes.DayToSecond.Descriptor);

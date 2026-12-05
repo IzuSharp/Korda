@@ -1,6 +1,6 @@
 using Korda.Orm;
 
-internal static class MySqlJsonIntervalCases
+internal static class SqlJsonIntervalCases
 {
     internal static void Run(string directory, DatabaseFamily family)
     {

@@ -1,4 +1,6 @@
 """Compare fixed SQL/JSON elapsed values, independent day rounding and signed integer metadata."""
+import re
+import sqlite3
 import subprocess
 
 # Keep numeric payloads as JSON spellings, including values beyond binary64 precision.
@@ -48,7 +50,7 @@ def verify_oracle(run):
         assert rows == expected, (style, next(((a, b) for a, b in zip(rows, expected) if a != b), None))
 
 
-def verify(client, family, directory, env=None):
+def verify_mysql(client, family, directory, env=None):
     prefix = "MySql" if family == "mysql" else "MariaDb"
     statements, expected = [], []
     for name, _, digits, mode, _, want in cases():
@@ -64,4 +66,32 @@ def verify(client, family, directory, env=None):
     rows = result.stdout.splitlines()
     for (name, digits, mode, want), raw, column in zip(expected, rows[::2], rows[1::2], strict=True):
         actual = None if raw == "NULL" else int(raw)
-        assert actual == want and column.split("\t")[1] in ("bigint", "bigint(20)"), (family, name, digits, mode, actual, want, column)
+        physical_type = column.split("\t")[1]
+        assert actual == want and re.fullmatch(r"bigint(?:\([0-9]+\))?", physical_type), (
+            family, name, digits, mode, actual, want, physical_type)
+
+def verify_sqlite(directory):
+    with sqlite3.connect(":memory:") as db:
+        calls = []
+        for role in ("empty", "error"):
+            db.create_function(role + "_interval", 1, lambda value, role=role: calls.append(role) or value)
+        for name, _, digits, mode, _, want in cases():
+            sql = (directory / f"Sqlite-interval-{name}-{digits}-{mode}.sql").read_text()
+            before, between, after = sql.split("?")
+            unit = 10 ** (6 - digits)
+            expected_calls = (["empty"] if name == "missing" else ["error"] if name in ("boolean", "strict-missing") or
+                              name == "single" and mode == "value" or name == "null" and mode != "value" else [])
+            bound = before + "empty_interval(?)" + between + "error_interval(?)" + after
+            args = (41 * unit, 43 * unit)
+            calls.clear()
+            value, = db.execute(bound, args).fetchone()
+            assert value == want and type(value) is type(want), (name, digits, mode, value, want)
+            assert calls == expected_calls, (name, digits, mode, calls)
+            # CREATE VIEW forbids host parameters. Keep the UDF operands at the same SQL positions.
+            stored = before + f"empty_interval({args[0]})" + between + f"error_interval({args[1]})" + after
+            db.execute("CREATE TEMP VIEW frozen_interval AS " + stored)
+            calls.clear()
+            assert db.execute("SELECT n FROM frozen_interval WHERE 0").fetchall() == [] and not calls
+            value, = db.execute("SELECT n FROM frozen_interval").fetchone()
+            assert value == want and type(value) is type(want) and calls == expected_calls, (name, digits, mode)
+            db.execute("DROP VIEW frozen_interval")
