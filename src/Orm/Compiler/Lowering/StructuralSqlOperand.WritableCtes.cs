@@ -82,7 +82,7 @@ internal sealed partial class StructuralSqlOperand
              method.ReturnType.Name.StartsWith("InsertRows", StringComparison.Ordinal)))
         {
             var proof = NameInspectionLiteral.ReadClosedMutationCommand(call, matcher, out var diagnostic);
-            if (proof is not { Values: null })
+            if (proof is not { Values: null, AssignmentGroups.IsEmpty: true })
             {
                 if (diagnostic == "ORMPC008") throw new Unproved(call, diagnostic, "The mutation declaration is invalid.");
                 return false;

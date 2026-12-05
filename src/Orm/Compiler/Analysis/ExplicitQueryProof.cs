@@ -94,7 +94,7 @@ internal static class ExplicitQueryProof
                 var placeholder = SqlSemanticBuilder.Parameter(new SlotId(i + 1), input.Descriptor);
                 var frozen = StructuralArrayModel.RecoverField(new SqlFieldOperand(placeholder, ParameterValues.Empty, input.Descriptor),
                     input.Descriptor, input.Call);
-                reader.AddRoutineValue(input.Call, frozen, comparison: false);
+                reader.AddRoutineValue(input.Call, frozen, comparison: false, assignment: false);
             }
             IStatementPart? body = nested is null ? reader.Read(query, query.Type!) as Query<object> : nested.Read(reader, matcher, recipes);
             if (body is null || nested is null && (!reader.IncludesStructuralQuery || body.DeclaredResult?.Columns.Length != 1) ||

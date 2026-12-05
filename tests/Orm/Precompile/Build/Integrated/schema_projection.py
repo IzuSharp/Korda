@@ -73,7 +73,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         return json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
 
     def compiled(manifest, *, include_pair=False):
-        queries = [s for s in manifest["sites"] if s["source"]["logicalPath"] != "NullableColumns.cs" and "select.projection" in s["bindingIds"] and s["classification"] == "Compiled"]
+        queries = [s for s in manifest["sites"] if s["source"]["logicalPath"] not in ("NullableColumns.cs", "CapturedReturning.cs") and "select.projection" in s["bindingIds"] and s["classification"] == "Compiled"]
         if include_pair:
             assert len(queries) == 2
             source = (here / "SchemaProjectionConsumer.cs.txt").read_text()
@@ -92,6 +92,46 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
     assert custom["classification"] == "RuntimeOptimizationMiss" and custom["missReasons"] == ["ORMPC012"]
     generated, = initial["analyzedSchemas"]
     assert generated["referenceHash"] == "source" and generated["additionalFileIdentity"] == "Archive.korda-schema.json"
+    # CLI-generated physical declarations are a complete source owner without a second host generation.
+    cli = folder / "cli-owner"
+    cli.mkdir()
+    cli_snapshot = copy.deepcopy(snapshot)
+    cli_snapshot["generation"]["namespace"] = "Renamed.Physical"
+    schema = cli / "Archive.korda-schema.json"
+    schema.write_text(json.dumps(cli_snapshot))
+    (cli / "Model.cs").write_text((model / "Model.cs").read_text().replace("Example.Archive", "Renamed.Physical"))
+    tool = here.parents[4] / "src/Orm/SchemaTool"
+    runner("dotnet", "build", tool, "-c", "Release", "-m:1", "-p:RestoreLockedMode=true")
+    run("dotnet", tool / "bin/Release/net11.0/Korda.Orm.SchemaTool.dll", "generate", "--input", schema, "--output", cli / "Generated")
+    cli_project = cli / "CliOwner.csproj"
+    cli_project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
+<ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>
+<PackageReference Include="Korda.Orm" Version="[{version}]"/>
+<AdditionalFiles Include="{schema.name}" KordaOrmGeneration="$(SchemaMode)"/></ItemGroup></Project>''')
+    build_cli = ["dotnet", "build", cli_project, "-c", "Release", "-m:1"]
+    run(*build_cli, "-p:SchemaMode=None")
+    cli_store = cli / "obj/Release/net11.0/KordaOrm"
+    cli_manifest = evidence(cli_store)
+    cli_evidence, = cli_manifest["analyzedSchemas"]
+    assert cli_evidence["schemaId"] == "korda-schema-v1:Renamed.Physical" and cli_evidence["referenceHash"] == "source"
+    assert cli_evidence["additionalFileIdentity"] is None and all(f["kind"] != "Schema" for f in cli_manifest["generatedFiles"])
+    assert compiled(cli_manifest) == row_id
+    cli_custom, = (site for site in cli_manifest["sites"] if site["classification"] != "Compiled")
+    assert cli_custom["missReasons"] == ["ORMPC012"]
+    pointer = (cli_store / "current.json").read_bytes()
+    metadata, = (f for f in (cli / "Generated").glob("*.g.cs") if cli_evidence["canonicalHash"] in f.read_text())
+    original_metadata = metadata.read_bytes()
+    metadata.write_bytes(original_metadata.replace(cli_evidence["canonicalHash"].encode(), b"0" * 64))
+    runner(*build_cli, "-p:SchemaMode=None", env=env, failure="error ORMPC007")
+    assert (cli_store / "current.json").read_bytes() == pointer
+    metadata.write_bytes(original_metadata)
+    for policy in ("Auto", "Require"):
+        runner(*build_cli, "-p:SchemaMode=Generate", "-p:KordaOrmPrecompileMode=" + policy, env=env, failure="error ORMPC024")
+        assert (cli_store / "current.json").read_bytes() == pointer
+    runner(*build_cli, "-p:SchemaMode=Generate", "-p:KordaOrmPrecompileMode=Off", env=env, failure="error ORMGEN009")
+    run(*build_cli, "-p:SchemaMode=None")
+    assert (cli_store / "current.json").read_bytes() == pointer
+
     model_package, = feed.glob("*.nupkg")
     with ZipFile(model_package) as archive:
         ref = archive.read("ref/net11.0/Model.dll")
@@ -107,6 +147,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
 </PropertyGroup><ItemGroup>{dependency}</ItemGroup></Project>''')
         shutil.copyfile(here / "SchemaProjectionConsumer.cs.txt", app / "Program.cs")
         shutil.copyfile(here / "SchemaCommandConsumer.cs.txt", app / "Commands.cs")
+        shutil.copyfile(here / "CapturedReturningConsumer.cs.txt", app / "CapturedReturning.cs")
         shutil.copyfile(here / "SchemaGetterConsumer.cs.txt", app / "Getters.cs")
         shutil.copyfile(here / "NullableSchemaColumns.cs.txt", app / "NullableColumns.cs")
         run("dotnet", "build", project, "-c", "Release", "-m:1")
@@ -130,7 +171,11 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
             ["atom.a05.eq", "delete.target", "delete.where"], ["atom.a05.ge", "delete.target", "delete.where"],
             ["insert.defaults", "insert.target", "insert.target-columns"], ["insert.defaults", "insert.target", "insert.target-columns"],
             ["update.confirm-all-rows", "update.set", "update.target"]]
-        returning = [s for s in manifest["sites"] if s not in nullable_sites and any(key.startswith("returning.") for key in s["bindingIds"])]
+        captured = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CapturedReturning.cs"]
+        assert len(captured) == 4 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 and
+            {"returning.update.fields", "update.set", "execution.single"} <= set(s["bindingIds"]) and
+            "merge.returning" not in s["bindingIds"] for s in captured), captured
+        returning = [s for s in manifest["sites"] if s not in nullable_sites and s not in captured and any(key.startswith("returning.") for key in s["bindingIds"])]
         assert all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in returning)
         assert sorted(key for s in returning for key in s["bindingIds"] if key.startswith("returning.")) == [
             "returning.delete.fixed", "returning.insert.fixed", "returning.insert.fixed", "returning.update.fixed", "returning.update.fixed"]
@@ -174,3 +219,23 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
             release = barrier / "bin/Release/net11.0/linux-x64"
             run("dotnet", release / "Barrier.dll", "managed")
             run(release / "publish/Barrier", "native")
+
+    # The consuming C# and the referenced assembly identity are unchanged. Only its schema column moved.
+    consumer = folder / "project"
+    store = consumer / "obj/Release/net11.0/linux-x64/KordaOrm"
+    before = evidence(store)
+    prior, = before["analyzedSchemas"]
+    key = snapshot["relations"][0]["columns"][0]
+    key.update(name="StoredId", clrName="Id", id="column|21:table|-1:-1:7:Archive8:StoredId")
+    (model / "Archive.korda-schema.json").write_text(json.dumps(snapshot))
+    run("dotnet", "build", consumer / "Reader.csproj", "-c", "Release", "-m:1", "--no-restore")
+    after = evidence(store)
+    changed, = after["analyzedSchemas"]
+    assert changed["definingAssemblyIdentity"] == prior["definingAssemblyIdentity"] and changed["schemaId"] == prior["schemaId"]
+    assert changed["referenceHash"] != prior["referenceHash"] and changed["canonicalHash"] != prior["canonicalHash"]
+    template = compiled(after, include_pair=True)
+    assert before["inputHash"] != after["inputHash"] and template != row_id
+    read_site, = (s for s in after["sites"] if s["source"]["logicalPath"] == "Program.cs" and
+                  s["classification"] == "Compiled" and s["templates"][0]["templateId"] == template)
+    helper = store / "generations" / after["inputHash"] / ("Site_" + read_site["siteId"] + ".g.cs")
+    assert 'StoredId' in helper.read_text()

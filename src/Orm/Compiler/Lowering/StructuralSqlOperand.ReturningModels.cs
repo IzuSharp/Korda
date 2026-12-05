@@ -19,7 +19,7 @@ internal sealed partial class StructuralSqlOperand
         if (call.Instance is IInvocationOperation receiver && call.TargetMethod.ContainingType.Name is nameof(InsertConflictUpdate) or nameof(InsertSetRows))
         {
             var proof = NameInspectionLiteral.ReadClosedMutationCommand(receiver, matcher, out var diagnostic, completeInsertStage: true);
-            if (proof is not { Values: null, Mutation: InsertBuilder }) throw new Unproved(receiver, diagnostic, "The INSERT stage must have a closed declaration.");
+            if (proof is not { Values: null, AssignmentGroups.IsEmpty: true, Mutation: InsertBuilder }) throw new Unproved(receiver, diagnostic, "The INSERT stage must have a closed declaration.");
             recipes.AddRange(proof.Recipes);
             TableReads.AddRange(proof.Reads);
             staged = proof.Mutation;
@@ -54,7 +54,8 @@ internal sealed partial class StructuralSqlOperand
             var kind = node switch
             {
                 InsertNode or UpdateNode when store && binding.ReceiverOperations.Any(route => route.ReceiverKind == "store") => "store",
-                InsertNode => "insert", UpdateNode => "update", DeleteNode => "delete", _ => null
+                InsertNode => "insert", UpdateNode => "update", DeleteNode => "delete",
+                MergeNode when binding.ReceiverOperations.Any(route => route.ReceiverKind == "merge") => "merge", _ => null
             };
             if (kind is null) return false;
             RecordReceiverOperation(binding, call, kind);
@@ -62,7 +63,6 @@ internal sealed partial class StructuralSqlOperand
         value = (call.TargetMethod.Name, staged, args) switch
         {
             (nameof(DmlOperations.Returning), InsertBuilder insert, [Projection<object> p]) => insert.Returning(p),
-            (nameof(DmlOperations.Returning), null, [MergeBuilder merge, Projection<object> p]) => merge.Returning(p),
             (nameof(DmlOperations.Returning), null, [Mutation m, Projection<object> p]) => m.Returning(p),
             (nameof(DmlOperations.Returning), null, [Mutation m, ITableIdentity identity]) =>
                 StructuralFieldDispatch.Visit(identity.Field, new ReturningIdentity(m, identity), call),

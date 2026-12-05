@@ -63,6 +63,45 @@ internal static class SchemaCommands
         return (row.Value1, row.Value22);
     }
 
+    private static void VerifyCapturedReturning(SqliteConnection db, OrmSession session)
+    {
+        using var inspect = db.CreateCommand();
+        inspect.CommandText = "CREATE TEMP TABLE return_order(first INTEGER, second INTEGER); INSERT INTO return_order VALUES (0, 0)";
+        inspect.ExecuteNonQuery();
+        var events = new List<string>();
+        string? fail = null;
+        int Read(string name)
+        {
+            events.Add(name);
+            if (fail == name) throw new ArithmeticException(name);
+            return name switch { "first" => 17, "second" => 8, "returned" => 72, _ => throw new Exception(name) };
+        }
+        foreach ((bool reordered, Func<Func<string, int>, OrmSession, int> run) in
+            new (bool, Func<Func<string, int>, OrmSession, int>)[] { (false, CapturedReturning.Ordered),
+                (true, CapturedReturning.Reordered), (false, CapturedReturning.RawOrdered), (true, CapturedReturning.RawReordered) })
+        {
+            string[] order = reordered ? ["returned", "first", "second"] : ["first", "second", "returned"];
+            inspect.CommandText = "UPDATE return_order SET first = 0, second = 0";
+            inspect.ExecuteNonQuery();
+            inspect.CommandText = "SELECT first * 100 + second FROM return_order";
+            foreach (string getter in order)
+            {
+                events.Clear();
+                fail = getter;
+                try { _ = run(Read, session); throw new Exception("Expected the getter to throw."); }
+                catch (ArithmeticException expected) when (expected.Message == getter) { }
+                if (!events.SequenceEqual(order.Take(Array.IndexOf(order, getter) + 1)) || (long)inspect.ExecuteScalar()! != 0)
+                    throw new Exception("A failed getter changed the next evaluation or the stored row.");
+            }
+            fail = null;
+            events.Clear();
+            if (run(Read, session) != 72 || !events.SequenceEqual(order) || (long)inspect.ExecuteScalar()! != 1708)
+                throw new Exception("UPDATE RETURNING changed source evaluation, parameter order, or the returned value.");
+        }
+        inspect.CommandText = "DROP TABLE return_order";
+        inspect.ExecuteNonQuery();
+    }
+
     internal static void Verify(SqliteConnection db)
     {
         long Count(string predicate)
@@ -75,6 +114,7 @@ internal static class SchemaCommands
         {
             var profile = SqliteProfile.Create(limit);
             var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
+            VerifyCapturedReturning(db, OrmSession.Borrow(db, profile, services));
             using var seed = db.CreateCommand();
             seed.CommandText = "INSERT INTO Archive(Id) VALUES(7100000001),(7100000002),(7100000003)";
             seed.ExecuteNonQuery();

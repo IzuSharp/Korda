@@ -871,6 +871,7 @@ internal static class ScalarFunctionCases
                     if (actual.Sql != expected.Sql || actual.TemplateId != expected.Id || !actual.Result!.Columns.SequenceEqual(expected.Result.Columns) ||
                         !actual.AppliedRuleIds.SequenceEqual(expected.AppliedRuleIds) || !actualSources.SequenceEqual(expectedSources))
                         throw new Exception($"Scalar SQL, output type or parameter source changed for {call.Shape.Name}/{call.Mask} on {profile.Name}.");
+                    FamilyRenderParity.Check(plan, actual, expected.Id, expected.Sql, expected.Result, expected.Parameters, expected.ListParameters);
                 }
             }
             if (site.Plan is { } accepted)

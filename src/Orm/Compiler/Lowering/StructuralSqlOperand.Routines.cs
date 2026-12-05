@@ -7,12 +7,12 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
-    private Dictionary<TextSpan, (IInvocationOperation Call, IField Field, bool Comparison)>? routineValues;
+    private Dictionary<TextSpan, (IInvocationOperation Call, IField Field, bool Comparison, bool Assignment)>? routineValues;
     private HashSet<TextSpan>? readRoutineValues;
     internal RelationId.AllocationScope? RoutineRelationScope { get; init; }
     internal int RelationsBeforeRoutineValue { get; private set; }
-    internal void AddRoutineValue(IInvocationOperation value, IField field, bool comparison) =>
-        (routineValues ??= []).Add(value.Syntax.Span, (value, field, comparison));
+    internal void AddRoutineValue(IInvocationOperation value, IField field, bool comparison, bool assignment) =>
+        (routineValues ??= []).Add(value.Syntax.Span, (value, field, comparison, assignment));
     internal bool ReadAllRoutineValues => readRoutineValues?.Count == routineValues?.Count;
 
     private abstract class DeclaredRoutine

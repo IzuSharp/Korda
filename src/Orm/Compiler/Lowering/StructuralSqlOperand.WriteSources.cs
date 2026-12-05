@@ -10,14 +10,26 @@ internal sealed partial class StructuralSqlOperand
         call.DescendantsAndSelf().OfType<IInvocationOperation>().Any(part => matcher.Match(part.TargetMethod).Binding is
             { ResultRuleId: "mutation.closed-source" } or { OperationId: "merge.using-dual" });
 
+    private UpdateBuilder ReadCapturedAssignment(IInvocationOperation call, IField value)
+    {
+        var operands = new object?[2];
+        foreach (var argument in call.Arguments.Where(a => a.Parameter!.Ordinal < 2))
+            operands[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
+        if (operands is not [UpdateBuilder command, IField column]) throw UnprovedInput(call);
+        recipes.Add(matcher.Match(call.TargetMethod).Binding!.ReplayRecipeId!);
+        return command.Set(Sql.AssignField(column, value));
+    }
+
     private bool TryReadWriteSource(IInvocationOperation call, out object? result)
     {
         result = null;
         var binding = matcher.Match(call.TargetMethod).Binding;
         if (binding is null) return false;
-        if (binding.ResultRuleId != "mutation.closed-source" &&
+        bool capturedAssignment = routineValues is not null && binding.OperationId == "update.set" &&
+            binding.ResultRuleId == "mutation.guarded-write" && call.TargetMethod.Parameters is [_, _, { Type: INamedTypeSymbol { Name: nameof(Field<int>), Arity: 1 } }];
+        if (!capturedAssignment && binding.ResultRuleId != "mutation.closed-source" &&
             !(binding.OperationId is "delete.confirm-all-rows" or "update.confirm-all-rows" or "update.where" or "delete.where" &&
-              (call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation previous && ContainsWriteSource(previous, matcher) ||
+              (routineValues is not null || call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation previous && ContainsWriteSource(previous, matcher) ||
                call.Parent is IArgumentOperation { Parameter.Ordinal: 0, Parent: IInvocationOperation next } &&
                matcher.Match(next.TargetMethod).Binding?.ResultRuleId == "mutation.closed-source")))
             return false;
@@ -38,6 +50,7 @@ internal sealed partial class StructuralSqlOperand
                 delete.Using(profile, sql, alias, shape, parts),
             ("delete.source", [DeleteBuilder delete, SqlProfile profile, string sql, string alias, ResultShape shape, IField first, IField[] rest]) =>
                 delete.Using(profile, sql, alias, shape, first, rest),
+            ("update.set", [UpdateBuilder update, IField column, IField value]) => update.Set(Sql.AssignField(column, value)),
             ("update.set", [UpdateBuilder update, IField column, Query<object> { Projection.Fields: [var output] } query]) =>
                 update.Set(Sql.AssignField(column, ScalarField(query, output, call))),
             ("merge.with", [MergeBuilder merge, Cte[] definitions]) => merge.With(definitions),

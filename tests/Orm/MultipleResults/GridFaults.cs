@@ -10,12 +10,35 @@ internal static class GridFaults
 {
     internal static async Task Run()
     {
+        await RowlessStatuses();
         await ReaderCreationFailure();
         foreach (bool failDuringRead in new[] { false, true })
         {
             await ReaderFailure(failDuringRead, cancel: false);
             await ReaderFailure(failDuringRead, cancel: true);
         }
+    }
+
+    private static async Task RowlessStatuses()
+    {
+        using var status = new DataTable();
+        using var empty = new DataTable();
+        empty.Columns.Add("amount", typeof(long));
+        using var rows = empty.Clone();
+        rows.Rows.Add(19L);
+        using var connection = new RecordingBatchConnection { OpenReader = () => new DataTableReader([status, empty, status, rows, status]) };
+        var services = new ProtocolServices();
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        var command = new ExecutionCommand("select grid", services.Profile, CommandType.Text, new(),
+            new RuntimeExecutionArguments(new(new("rowless-status"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
+        await using var grid = await BatchPlan.Create(command).QueryMultipleAsync(session);
+        if (grid.ResultIndex != 0 || (await grid.ReadAsync<long>()).Count != 0 || services.Bindings != 0 || grid.ResultIndex != 1)
+            throw new InvalidDataException("A zero-column status or empty rowset consumed the wrong ordinal or bound a reader.");
+        if (grid.ReadSingle<long>() != 19 || grid.ResultIndex != 2)
+            throw new InvalidDataException("The final rowset or trailing zero-column status changed its ordinal.");
+        await grid.CompleteAsync();
+        if (!grid.IsCompleted || connection.Disposals != 1 || connection.State != ConnectionState.Closed)
+            throw new InvalidDataException("Trailing rowless status prevented normal completion.");
     }
 
     private static async Task ReaderFailure(bool failDuringRead, bool cancel)

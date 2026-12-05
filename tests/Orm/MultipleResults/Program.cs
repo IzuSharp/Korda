@@ -122,8 +122,18 @@ internal static class Program
             Require(grid.ReadFirst<long>() == 7);
             await grid.CompleteAsync();
         }
-        using (var grid = BatchPlan.Create().QueryMultiple(session))
+        var emptyPlan = BatchPlan.Create();
+        var preCancelled = new CancellationToken(true);
+        try { await emptyPlan.QueryMultipleAsync(session, cancellationToken: preCancelled); throw new InvalidDataException(); }
+        catch (OperationCanceledException error) when (error.CancellationToken == preCancelled) { }
+        using (var grid = emptyPlan.QueryMultiple(session))
             Require(grid.IsCompleted && grid.ResultIndex == 0 && db.State == ConnectionState.Closed);
+        Code("KORM-GRID-MISSING", () => BatchPlan.Create().QueryMultiple<long, long>(session));
+        var disposed = OrmSession.Borrow(db, services.Profile, services);
+        await disposed.DisposeAsync();
+        try { BatchPlan.Create().QueryMultiple(disposed); throw new InvalidDataException(); }
+        catch (ObjectDisposedException) { }
+
 
         db.Open();
         using var command = db.CreateCommand();
@@ -143,6 +153,14 @@ internal static class Program
             catch (SqliteException) { }
             Require(!late.IsCompleted);
         }
+        var laterWrite = SqlTemplates.DeclareMutation("insert into witness values(89)", services.Profile, [])
+            .Bind(ParameterValues.Empty).AsCommand();
+        using (var failed = BatchPlan.Create(Strict("select 9 as wrong_alias"), laterWrite).QueryMultiple(session))
+        {
+            Code("KORM-MAP-002", () => failed.Read<long>());
+            Require(!failed.IsCompleted);
+        }
+        Require((long)command.ExecuteScalar()! == 17);
         var transactional = BatchPlan.Create(Raw("insert into witness values(23); select 1; select 2"));
         await using (var incomplete = await transactional.QueryMultipleAsync(session, new(TransactionMode: BatchTransactionMode.Atomic)))
         {

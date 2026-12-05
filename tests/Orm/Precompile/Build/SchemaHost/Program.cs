@@ -46,7 +46,7 @@ if (!result.Diagnostics.IsEmpty || result.Sources.IsEmpty || errors.Length != 0)
 if (!result.Compilation.Assembly.GetAttributes().Any(a => a.AttributeClass?.Name == "CompiledSchemaAttribute"))
     throw new Exception("Physical declarations lack compiled schema metadata.");
 var duplicate = SchemaStage.Prepare(compilation, [input, input], default);
-if (duplicate.Diagnostics is not [{ Id: "ORMGEN009" }] || !duplicate.Sources.IsEmpty || duplicate.Compilation != compilation)
+if (duplicate.Diagnostics is not [{ Id: "ORMPC024" }] || !duplicate.Sources.IsEmpty || duplicate.Compilation != compilation)
     throw new Exception("A rejected ownership conflict must not expose partial physical declarations.");
 try
 {

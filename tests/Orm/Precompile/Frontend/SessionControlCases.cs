@@ -67,6 +67,7 @@ internal static class SessionControlCases
                     actual.SessionRequirement != ordinary.SessionRequirement || actual.RequiresZeroRowsets != ordinary.RequiresZeroRowsets ||
                     !actual.Parameters.SequenceEqual(ordinary.Parameters) || !actual.AppliedRuleIds.SequenceEqual(ordinary.AppliedRuleIds))
                     throw new Exception("The session control command, execution guard or parameter layout diverged on " + profile.Name);
+                FamilyRenderParity.Check(plan, actual, ordinary.Id, ordinary.Sql, null, ordinary.Parameters, ordinary.ListParameters);
             }
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var reason)) throw new Exception(reason);
             edits.Add(edit);
