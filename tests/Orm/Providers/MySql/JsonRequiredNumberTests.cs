@@ -5,6 +5,22 @@ internal static class JsonRequiredNumberTests
 {
     internal static async Task Run(OrmSession session)
     {
+        var path = Sql.Literal("$[0]");
+        foreach (decimal exact in new[] { decimal.MaxValue, decimal.MinValue, 0.0000000000000000000000000001m, -1.25m })
+        {
+            var document = Sql.JsonArray(Sql.Value(exact));
+            var query = Sql.JsonQuery(document, path).Returning(SqlTypes.Decimal);
+            var value = Sql.JsonValue(document, path).Returning(SqlTypes.NullableDecimal);
+            var wrapped = Sql.JsonQuery(document, path).WithUnconditionalWrapper().Returning(SqlTypes.Decimal)
+                .DefaultOnError(Sql.Value(-exact));
+            if (await Sql.Select(query).SingleAsync(session) != exact || await Sql.Select(value).SingleAsync(session) != exact ||
+                await Sql.Select(wrapped).SingleAsync(session) != -exact)
+                throw new Exception("An unconstrained decimal constructed from " + exact + " lost magnitude or scale.");
+        }
+        var unsignedDocument = Sql.JsonArray(Sql.Literal(ulong.MaxValue));
+        if (await Sql.Select(Sql.JsonValue(unsignedDocument, path).Returning(SqlTypes.Decimal)).SingleAsync(session) != ulong.MaxValue)
+            throw new Exception("A constructed unsigned JSON integer changed on conversion to decimal.");
+
         await Check(SqlTypes.Int8, "-128", sbyte.MinValue, "128", (sbyte)-7, (sbyte)9);
         await Check(SqlTypes.UInt8, "255", byte.MaxValue, "256", (byte)7, (byte)9);
         await Check(SqlTypes.Int16, "-32768", short.MinValue, "32768", (short)-7, (short)9);

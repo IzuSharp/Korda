@@ -83,6 +83,8 @@ internal static class MySqlResultConversions
             }
             switch (node)
             {
+                case JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Returning: { } instantType }
+                    when typeId == "timestamptz" && MySqlJsonConstructedResult.UtcPrecision(instantType).HasValue:
                 case FunctionNode { Function: FunctionId.Microsecond } when family == DatabaseFamily.MySql && typeId == "int32":
                 case JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonQuery, Returning: { } result }
                     when typeId == "uuid" && MySqlJsonUuid.Accepts(result):

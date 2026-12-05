@@ -7,30 +7,23 @@ internal static class MySqlJsonConstructedResult
         bool query = node.Operation == FunctionId.JsonQuery;
         if ((!query && node.Operation != FunctionId.JsonValue) || node.Returning is not { } target)
             return false;
-        var optional = MySqlJsonTemporal.Optional(target) ?? target;
-        bool integer = target == SqlTypes.DecimalInteger.Descriptor || target == SqlTypes.NullableDecimalInteger.Descriptor;
-        string? store = integer ? "DECIMAL(65,0)" : query ? MySqlJsonTemporal.Store(optional) : null;
-        if (store is null ||
-            node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
+        var profile = writer.Profile;
+        if (node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
             SqliteJsonFixedInput.Select(document, steps) is not { } item ||
             SqlSemanticBuilder.RelationalFieldType(item) is not { } source ||
-            !(integer ? ExactInteger(source) : ExactlyRepresentable(source, optional)))
+            Resolve(source, target, query, profile) is not { } result)
             return false;
         bool omitNull = document is { Operation: FunctionId.JsonArray, NullPolicy: DocumentNullPolicy.Absent,
             Arguments.Length: 1 } && steps.Count == 1;
         if (sqlPath.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             return false;
 
-        var profile = writer.Profile;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
-        string availability = integer ? "json-path.constructed-integer" : "json-query.constructed-temporal";
-        string lowering = integer ? "document.mysql-family.constructed-integer" : "document.mysql-family.constructed-temporal";
-        string codec = profile.Family == DatabaseFamily.MySql ? "mysql.decimal-integer.exact.v1" : "mariadb.decimal-integer.exact.v1";
-        if (!ExpansionLowering.Emulated(capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
-            integer && !capabilities.Require("document.returning", availability).RequiredCodecIds.Contains(codec))
+        if (!ExpansionLowering.Emulated(capabilities, "document.returning", result.Availability, result.Lowering, ExpansionPhase.Dialect) ||
+            result.Codec is { } codec && !capabilities.Require("document.returning", result.Availability).RequiredCodecIds.Contains(codec))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + "j";
@@ -40,16 +33,16 @@ internal static class MySqlJsonConstructedResult
         Outcome(node.OnEmpty);
         // PostgreSQL accepts a single wrapped ISO temporal. A wrapped number
         // cannot be read as NUMERIC, and a serialized JSON null selects ON ERROR.
-        writer.Write(integer && query && node.Wrapper == JsonWrapper.Unconditional ? " WHEN 1=1 THEN " : " WHEN " + value + " IS NULL THEN ");
+        writer.Write(result.Numeric && query && node.Wrapper == JsonWrapper.Unconditional ? " WHEN 1=1 THEN " : " WHEN " + value + " IS NULL THEN ");
         if (query) Outcome(node.OnError);
         else writer.Write("NULL");
-        writer.Write(" ELSE " + value + " END AS " + store + ") FROM JSON_TABLE(");
+        writer.Write(" ELSE " + value + " END AS " + result.Store + ") FROM JSON_TABLE(");
         writer.Visit(omitNull ? document with { NullPolicy = DocumentNullPolicy.Null } : document, 0);
         string literal = "'" + sqlPath.Replace("'", "''", StringComparison.Ordinal) + "'";
         // MySQL 8.4 JSON_TABLE converts a JSON unsigned integer through Int64
         // when the column is DECIMAL. Read the proven integral digits, including
         // the optional sign, before the outer exact DECIMAL(65,0) cast.
-        string itemStore = integer ? "VARCHAR(66)" : store;
+        string itemStore = result.Numeric ? "VARCHAR(66)" : result.Store;
         writer.Write(", '$' COLUMNS(present INT EXISTS PATH " + literal + ", item " + itemStore + " PATH " + literal +
             " NULL ON EMPTY NULL ON ERROR)) AS " + alias + ")");
         return true;
@@ -58,11 +51,48 @@ internal static class MySqlJsonConstructedResult
         {
             if (outcome.Policy is DocumentOnOutcome.Error or DocumentOnOutcome.EmptyObject or DocumentOnOutcome.EmptyArray)
                 writer.Write("(SELECT n FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + present + " IS NOT NULL)");
-            else if (integer && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.BigIntegerValue })
+            else if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.BigIntegerValue or TypedLiteral.InstantValue })
                 writer.Visit(outcome.DefaultValue, 0);
             else
-                MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);
+                MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, result.Store, Unsupported), outcome, result.Store);
         }
+    }
+
+    private sealed record Result(string Store, string Availability, string Lowering, string? Codec = null, bool Numeric = false);
+
+    private static Result? Resolve(SqlTypeDescriptor source, SqlTypeDescriptor target, bool query, SqlProfile profile)
+    {
+        if (target == SqlTypes.DecimalInteger.Descriptor || target == SqlTypes.NullableDecimalInteger.Descriptor)
+        {
+            if (!ExactInteger(source)) return null;
+            string codec = profile.Family == DatabaseFamily.MySql ? "mysql.decimal-integer.exact.v1" : "mariadb.decimal-integer.exact.v1";
+            return new("DECIMAL(65,0)", "json-path.constructed-integer", "document.mysql-family.constructed-integer", codec, true);
+        }
+        if (target == SqlTypes.Decimal.Descriptor || target == SqlTypes.NullableDecimal.Descriptor)
+        {
+            // DECIMAL(65,28) holds every System.Decimal and every fixed-width integer.
+            // A BigInteger source may have more integral digits than this wire allows.
+            bool knownDecimal = source == SqlTypes.Decimal.Descriptor || source == SqlTypes.NullableDecimal.Descriptor;
+            if (!knownDecimal && (source.Id.Value == "decimal-integer" || !ExactInteger(source))) return null;
+            return new("DECIMAL(65,28)", "json-path.constructed-decimal", "document.mysql-family.constructed-decimal", Numeric: true);
+        }
+        if (UtcPrecision(target) is int output)
+        {
+            if (UtcPrecision(source) is not int input || input > output || profile.Settings.GetValueOrDefault("time_zone") != "+00:00")
+                return null;
+            return new(FormattableString.Invariant($"DATETIME({output})"), "json-path.constructed-utc",
+                "document.mysql-family.constructed-utc", "clock.utc-datetime");
+        }
+        var optional = MySqlJsonTemporal.Optional(target) ?? target;
+        return query && MySqlJsonTemporal.Store(optional) is string store && ExactlyRepresentable(source, optional)
+            ? new(store, "json-query.constructed-temporal", "document.mysql-family.constructed-temporal") : null;
+    }
+
+    internal static int? UtcPrecision(SqlTypeDescriptor type)
+    {
+        if (type.Facets.Precision is not int precision || precision is < 0 or > 6) return null;
+        var full = type with { Facets = type.Facets with { Precision = 6 } };
+        return full == SqlTypes.TimestampTz.Descriptor || full == SqlTypes.NullableTimestampTz.Descriptor ? precision : null;
     }
 
     private static bool ExactInteger(SqlTypeDescriptor source) =>
