@@ -8,8 +8,6 @@ ERROR = "2008-02-03 04:05:06"
 OFFSET = "1999-12-31 18:15:00.123456"
 CASES = {
     "offset": ({"v": "2000-01-01T00:00:00.123456+05:45"}, 6, OFFSET),
-    "old-tie": ({"v": "1999-12-31T23:59:59.999500Z"}, 3, "1999-12-31 23:59:59.999"),
-    "new-tie": ({"v": "2000-01-01T00:00:00.000500Z"}, 3, "2000-01-01 00:00:00.001"),
     "array": ({"v": [["2000-01-01T00:00:00.123456+05:45"]]}, 6, OFFSET),
     "json-null": ({"v": None}, 6, ERROR),
     "missing": ({}, 6, EMPTY),
@@ -17,6 +15,12 @@ CASES = {
     "minimum": ({"v": "1970-01-01T05:45:01+05:45"}, 6, "1970-01-01 00:00:01"),
     "maximum": ({"v": "2038-01-18T22:14:07.499999-05"}, 6, "2038-01-19 03:14:07.499999"),
 }
+for precision in range(6):
+    half = "0" * precision + "5"
+    for label, day in (("old", "1999-01-01"), ("new", "2000-01-01")):
+        rounded = "00" if label == "old" else "01" if precision == 0 else "00." + "0" * (precision - 1) + "1"
+        CASES[f"{label}-tie-{precision}"] = ({"v": f"{day}T05:45:00.{half}+05:45"}, precision, day + " 00:00:" + rounded)
+
 WRAPPERS = {"value": "", "query": "", "conditional": "WITH CONDITIONAL WRAPPER", "array": "WITH UNCONDITIONAL WRAPPER"}
 
 
@@ -60,4 +64,4 @@ def verify(client, family, directory, env=None):
                             text=True, capture_output=True, env=env, check=True).stdout.splitlines()
     for (label, mode, digits, value), raw, column in zip(expected, output[::2], output[1::2], strict=True):
         actual = None if raw == "NULL" else datetime.fromisoformat(raw)
-        assert actual == value and column.split("\t")[1:3] == [f"datetime({digits})", "YES"], (family, label, mode, raw, column)
+        assert actual == value and column.split("\t")[1:3] == [f"datetime({digits})" if digits else "datetime", "YES"], (family, label, mode, raw, column)

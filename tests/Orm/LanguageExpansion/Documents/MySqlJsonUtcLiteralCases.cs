@@ -5,16 +5,24 @@ internal static class MySqlJsonUtcLiteralCases
     internal static void Run(string directory, DatabaseFamily family)
     {
         var profile = ExpansionFixtureProfiles.For(family);
-        string[] labels = ["offset", "old-tie", "new-tie", "array", "json-null", "missing", "strict", "minimum", "maximum"];
-        string[] inputs = ["""{"v":"2000-01-01T00:00:00.123456+05:45"}""",
-            """{"v":"1999-12-31T23:59:59.999500Z"}""", """{"v":"2000-01-01T00:00:00.000500Z"}""",
-            """{"v":[["2000-01-01T00:00:00.123456+05:45"]]}""", """{"v":null}""", "{}", "{}",
-            """{"v":"1970-01-01T05:45:01+05:45"}""", """{"v":"2038-01-18T22:14:07.499999-05"}"""];
-        for (int i = 0; i < labels.Length; i++)
+        List<(string Name, string Document, int Precision)> cases = [
+            ("offset", """{"v":"2000-01-01T00:00:00.123456+05:45"}""", 6),
+            ("array", """{"v":[["2000-01-01T00:00:00.123456+05:45"]]}""", 6),
+            ("json-null", """{"v":null}""", 6), ("missing", "{}", 6), ("strict", "{}", 6),
+            ("minimum", """{"v":"1970-01-01T05:45:01+05:45"}""", 6),
+            ("maximum", """{"v":"2038-01-18T22:14:07.499999-05"}""", 6)
+        ];
+        for (int precision = 0; precision < 6; precision++)
         {
-            var doc = Sql.Literal(Sql.Json(inputs[i]));
-            var path = Sql.Literal(labels[i] == "strict" ? "strict $.v" : "$.v");
-            var target = SqlTypes.NullableTimestampTz.Precision(labels[i] is "old-tie" or "new-tie" ? 3 : 6);
+            string half = new string('0', precision) + "5";
+            foreach (var (label, date) in new[] { ("old", "1999-01-01"), ("new", "2000-01-01") })
+                cases.Add(($"{label}-tie-{precision}", "{\"v\":\"" + date + "T05:45:00." + half + "+05:45\"}", precision));
+        }
+        foreach (var (name, input, precision) in cases)
+        {
+            var doc = Sql.Literal(Sql.Json(input));
+            var path = Sql.Literal(name == "strict" ? "strict $.v" : "$.v");
+            var target = SqlTypes.NullableTimestampTz.Precision(precision);
             var empty = Sql.Param("absent", target);
             var error = Sql.Param("invalid", target);
             foreach (var (label, field) in new[] { ("value", Sql.JsonValue(doc, path)), ("query", Sql.JsonQuery(doc, path)),
@@ -25,7 +33,7 @@ internal static class MySqlJsonUtcLiteralCases
                 var bindings = new List<SlotId>();
                 string sql = new TestWriter(profile, p => bindings.Add(p.Slot)).Render(result.Node);
                 if (!bindings.SequenceEqual([empty.Id, error.Id])) throw new InvalidOperationException("UTC fallback slots changed order.");
-                File.WriteAllText(Path.Combine(directory, $"{family}-utc-literal-{labels[i]}-{label}.sql"), "SELECT " + sql + " AS n");
+                File.WriteAllText(Path.Combine(directory, $"{family}-utc-literal-{name}-{label}.sql"), "SELECT " + sql + " AS n");
             }
         }
 
