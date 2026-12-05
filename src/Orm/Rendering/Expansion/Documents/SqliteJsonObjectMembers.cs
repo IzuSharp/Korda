@@ -35,20 +35,20 @@ internal static class SqliteJsonObjectMembers
     internal static string Lookup(string item, string key) =>
         "(" + ReadMembers(item) + " SELECT raw FROM member WHERE label = " + key + " COLLATE BINARY ORDER BY pos DESC LIMIT 1)";
 
-    internal static string Values(string item) => "(" + ReadMembers(item) + """
+    internal static string Values(string item, bool includeKeys = false) => "(" + ReadMembers(item) + $$"""
         , latest(label,raw,choice) AS (
           SELECT label,raw,row_number() OVER(PARTITION BY label ORDER BY pos DESC) FROM member
-        ), wide(raw,bytes,pos,cp,sort,width) AS (
-          SELECT raw,CAST(label AS BLOB),1,coalesce(unicode(label),0),'',0 FROM latest,object_input WHERE choice=1 AND unit=2
+        ), wide(label,raw,bytes,pos,cp,sort,width) AS (
+          SELECT label,raw,CAST(label AS BLOB),1,coalesce(unicode(label),0),'',0 FROM latest,object_input WHERE choice=1 AND unit=2
           UNION ALL
-          SELECT raw,bytes,pos+CASE WHEN cp<65536 THEN 2 ELSE 4 END,
+          SELECT label,raw,bytes,pos+CASE WHEN cp<65536 THEN 2 ELSE 4 END,
             coalesce(unicode(CAST(substr(bytes,pos+CASE WHEN cp<65536 THEN 2 ELSE 4 END) AS TEXT)),0),
             sort||printf('%06x',cp),width+CASE WHEN cp<128 THEN 1 WHEN cp<2048 THEN 2 WHEN cp<65536 THEN 3 ELSE 4 END
           FROM wide WHERE pos<=length(bytes)
-        ), ranked(raw,width,sort) AS (
-          SELECT raw,length(CAST(label AS BLOB)),hex(CAST(label AS BLOB)) FROM latest,object_input WHERE choice=1 AND unit=1
-          UNION ALL SELECT raw,width,sort FROM wide WHERE pos>length(bytes)
+        ), ranked(label,raw,width,sort) AS (
+          SELECT label,raw,length(CAST(label AS BLOB)),hex(CAST(label AS BLOB)) FROM latest,object_input WHERE choice=1 AND unit=1
+          UNION ALL SELECT label,raw,width,sort FROM wide WHERE pos>length(bytes)
         )
-        SELECT json_group_array(raw ORDER BY width,sort) FROM ranked)
+        SELECT json_group_array({{(includeKeys ? "json_array(label,raw)" : "raw")}} ORDER BY width,sort) FROM ranked)
         """;
 }

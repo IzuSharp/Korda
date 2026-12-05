@@ -68,10 +68,12 @@ internal static class KeyedMergeRenderer
                 assignments.Add(SqlSemanticBuilder.AssignColumn(column, fields[i], fields[i].Type));
         }
         SqlNode? on = null;
-        foreach (string key in keys)
+        for (var keyIndex = 0; keyIndex < keys.Length; keyIndex++)
         {
-            var i = positions[key];
-            var equal = SqlSemanticBuilder.Compare(ComparisonKind.Eq, command.Columns[i], fields[i]);
+            var key = keys[keyIndex];
+            var sourceIndex = command.Keys.IsEmpty ? keyIndex : positions[key];
+            var targetKey = command.Keys.IsEmpty ? KeyedMergeSemantics.ImplicitQueryKey(command, key) : command.Columns[sourceIndex];
+            var equal = SqlSemanticBuilder.Compare(ComparisonKind.Eq, targetKey, fields[sourceIndex]);
             on = on is null ? equal : SqlSemanticBuilder.Junction(BooleanKind.And, on, equal);
         }
         var insert = SqlSemanticBuilder.MergeInsertRow(command.Columns, fields.Cast<SqlNode>().ToImmutableArray(),

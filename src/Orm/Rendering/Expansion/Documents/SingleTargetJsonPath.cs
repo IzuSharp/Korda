@@ -49,6 +49,11 @@ internal static class SingleTargetJsonPath
                     }
                     continue;
                 }
+                if (sqlite)
+                {
+                    if (!SqliteMemberIndexPath.ReadName(path.AsSpan(), ref i)) return null;
+                    continue;
+                }
                 if (i == path.Length || !(char.IsAsciiLetter(path[i]) || path[i] == '_')) return null;
                 i++;
                 while (i < path.Length && (char.IsAsciiLetterOrDigit(path[i]) || path[i] == '_')) i++;

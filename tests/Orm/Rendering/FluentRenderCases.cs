@@ -42,17 +42,23 @@ internal static class FluentRenderCases
         var condition = Sql.Case(SqlTypes.NullableText)
             .When(parentId.Eq(Sql.One()), parentValue).Else(Sql.Literal("other", SqlTypes.NullableText));
         var documentType = Sql.GetDataType<JsonText?>();
-        var documentCondition = Sql.Case(documentType).When(parentId.Eq(Sql.One()), Sql.Value((JsonText?)JsonText.Parse("[1]")))
-            .Else(Sql.Value((JsonText?)JsonText.Parse("[2]")));
-        var wrapped = Sql.JsonQuery(Sql.Value((JsonText?)JsonText.Parse("{}")), Sql.Literal("$.items[*]"))
+        var first = Sql.Param("first", documentType);
+        var second = Sql.Param("second", documentType);
+        var input = Sql.Param("document", documentType);
+        var documentCondition = Sql.Case(documentType).When(parentId.Eq(Sql.One()), Sql.Value(first)).Else(Sql.Value(second));
+        var wrapped = Sql.JsonQuery(Sql.Value(input), Sql.Literal("$.items[*]"))
             .Returning(documentType).WithUnconditionalWrapper().DefaultOnEmpty(documentCondition);
         var subquery = Sql.Select(childValue).From(child).Where(childId.Eq(parentId));
         foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
             var profile = RenderProfiles.For(family);
             var document = SqlRenderer.Render(Sql.Select(wrapped).From(parent), profile);
-            Require(document.Sql.Contains("`j`.`id`") && document.Sql.Contains(" AS q0f") &&
-                document.Parameters.Length == 3, document.Sql);
+            Require(document.Parameters.Length == 3 &&
+                document.Parameters.Select(p => p.Slot).ToHashSet().SetEquals([first.Id, second.Id, input.Id]), document.Sql);
+            var firstName = document.Parameters.Single(p => p.Slot == first.Id).Name;
+            var secondName = document.Parameters.Single(p => p.Slot == second.Id).Name;
+            Require(document.Sql.Contains($"CASE WHEN `j`.`id` = 1 THEN @{firstName} ELSE @{secondName} END") &&
+                document.Sql.Contains("FROM `parent` AS `j`"), document.Sql);
             var chosen = SqlRenderer.Render(Sql.Select(scalar.DefaultOnEmpty(condition)).From(parent), profile).Sql;
             Require(chosen.Contains("`j`.`id`") && chosen.Contains("`j`.`v`") &&
                 chosen.Contains(" AS q0j"), chosen);

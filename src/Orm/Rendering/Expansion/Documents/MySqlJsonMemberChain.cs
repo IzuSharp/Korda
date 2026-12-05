@@ -3,18 +3,66 @@ using System.Text;
 
 namespace Korda.Orm;
 
-internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberWriter.Selection> Steps)
+internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberChain.Step> Steps) : MySqlJsonSelection
 {
-    internal static MySqlJsonMemberChain? SignedInput(SqlTypeDescriptor? type, SqlNode document, string path) =>
-        type?.Id.Value is "int16" or "int32" or "int64" ? ForInput(document, path) : null;
+    internal abstract record Step;
+    internal sealed record Filter(MySqlJsonFilter Predicate) : Step;
+    internal sealed record ArrayElements : Step;
+    internal sealed record ItemMethod(bool Size) : Step
+    {
+        internal string Result(string item)
+        {
+            string type = "COALESCE(JSON_TYPE(" + item + "),'NULL')";
+            if (Size) return "CASE WHEN " + type + "='ARRAY' THEN JSON_LENGTH(" + item + ") ELSE 1 END";
+            return TypeResult(item, false);
+        }
+
+        internal static string BoundResult(string item, string argument, string strict, bool encoded)
+        {
+            // PostgreSQL treats scalars as singleton arrays in lax mode. A strict
+            // size() error must survive the walk until the receiver applies ON ERROR.
+            string count = "CASE WHEN JSON_TYPE(" + item + ")='ARRAY' THEN JSON_LENGTH(" + item +
+                ") WHEN NOT " + strict + " THEN 1 END";
+            string number = encoded ? "JSON_QUOTE(CONCAT('~'," + count + "))" : count;
+            return "CASE WHEN LOCATE('size',LOWER(" + argument + "))>0 THEN " + number +
+                " ELSE " + TypeResult(item, encoded) + " END";
+        }
+
+        private static string TypeResult(string item, bool encoded)
+        {
+            // A captured MySQL document tags its numeric lexemes and strings before extraction.
+            // Return the method's text result using the same internal representation.
+            string scalar = encoded
+                ? "IF(LEFT(JSON_UNQUOTE(" + item + "),1)='~' AND RIGHT(JSON_UNQUOTE(" + item + "),1)<>'~','number','string')"
+                : "'string'";
+            string name = "CASE COALESCE(JSON_TYPE(" + item + "),'NULL') WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' " +
+                "WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN 'boolean' WHEN 'INTEGER' THEN 'number' " +
+                "WHEN 'UNSIGNED INTEGER' THEN 'number' WHEN 'DOUBLE' THEN 'number' WHEN 'DECIMAL' THEN 'number' ELSE " + scalar + " END";
+            return "JSON_QUOTE(" + (encoded ? "CONCAT(" + name + ",'~')" : name) + ")";
+        }
+    }
+
+    internal sealed record Member(MySqlJsonMemberWriter.Selection Selection) : Step;
+    internal sealed record Subscript(SqlJsonSubscripts.Bound Bound) : Step
+    {
+        internal string Position(string length) => Bound.FromLast
+            ? "(" + length + " - 1 + " + Bound.Offset.ToString(CultureInfo.InvariantCulture) + ")"
+            : Bound.Offset.ToString(CultureInfo.InvariantCulture);
+    }
+
+    internal bool HasEscapedMember => Steps.Any(step => step switch
+    {
+        Member member => member.Selection.PathToken.Contains('\\'),
+        Filter filter => filter.Predicate.Member?.PathToken.Contains('\\') is true,
+        _ => false
+    });
 
     internal static MySqlJsonMemberChain? ForInput(SqlNode document, string path)
     {
-        if (document is not (LiteralNode or ParameterNode or ColumnNode) || Parse(path) is not { } chain) return null;
-        return chain;
+        return document is LiteralNode or ParameterNode or ColumnNode ? Parse(path) : null;
     }
 
-    internal static MySqlJsonMemberChain? Parse(string input)
+    internal static MySqlJsonMemberChain? Parse(string input, bool includeSimplePaths = false)
     {
         var path = input.AsSpan().Trim(" \t\r\n".AsSpan());
         int split = path.IndexOfAny(" \t\r\n");
@@ -23,36 +71,94 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             path = SqlJsonSubscripts.TrimStart(path[split..]);
         if (path.IsEmpty || path[0] != '$') return null;
         path = path[1..];
-        List<MySqlJsonMemberWriter.Selection> steps = [];
-        while (MySqlJsonMemberWriter.TakeMember(ref path, strict, out var member)) steps.Add(member!);
-        return path.IsEmpty && steps.Count > 1 ? new(strict, steps) : null;
+        List<Step> steps = [];
+        while (!path.IsEmpty)
+        {
+            path = SqlJsonSubscripts.TrimStart(path);
+            if (path.IsEmpty) break;
+            if (path[0] == '?' && MySqlJsonFilter.Take(ref path, strict) is { } predicate)
+                steps.Add(new Filter(predicate));
+            else if (path.StartsWith(".type()", StringComparison.OrdinalIgnoreCase) || path.StartsWith(".size()", StringComparison.OrdinalIgnoreCase))
+            {
+                steps.Add(new ItemMethod(path[1] is 's' or 'S'));
+                path = path[7..];
+            }
+            else if (MySqlJsonMemberWriter.TakeMember(ref path, strict, out var member))
+                steps.Add(new Member(member!));
+            else if (path[0] == '[' && path.IndexOf(']') is > 1 and var close &&
+                path[1..close].Trim(" \t\r\n".AsSpan()).SequenceEqual("*"))
+            {
+                steps.Add(new ArrayElements());
+                path = path[(close + 1)..];
+            }
+            else if (path[0] == '[' && path.IndexOf(']') is > 1 and var end &&
+                SqlJsonSubscripts.Parse(path[1..end]) is [{ First: var first, Last: var last }] && first == last)
+            {
+                steps.Add(new Subscript(first));
+                path = path[(end + 1)..];
+            }
+            else return null;
+        }
+        // The existing direct member-array renderer preserves the native error
+        // for a second item under ERROR ON ERROR.
+        if (includeSimplePaths) return new(strict, steps);
+        if (steps is [Member, ArrayElements] && input.StartsWith('$')) return null;
+        return steps.Count > 1 || steps is [ItemMethod] or [Filter] ? new(strict, steps) : null;
     }
 
-    // A non-scalar JSON item enters the existing checked numeric conversion's ON ERROR
-    // arm. A missing item and a present JSON null keep their distinct presence flags.
-    internal void WriteScalarInput(SqlNode document, ISqlWriter writer)
+    internal override void WriteMariaScalarSources(SqlNode document, string prefix, string columns, ISqlWriter writer)
     {
-        writer.Write("(SELECT CASE WHEN matched.present=0 THEN 0 ELSE 1 END AS present, " +
-            "CASE WHEN matched.present IN (0,1) THEN matched.v ELSE JSON_ARRAY() END AS v FROM ");
-        Write(document, false, writer);
-        writer.Write(" AS matched)");
+        if (document is ColumnNode column)
+            MariaJsonColumnMembers.WriteSources(column, this, prefix, writer, columns);
+        else
+            base.WriteMariaScalarSources(document, prefix, columns, writer);
     }
 
-    internal void Write(SqlNode document, bool wrapped, ISqlWriter writer)
+    internal override void Write(SqlNode document, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
-        writer.Write("d AS (SELECT doc FROM JSON_TABLE(");
-        if (mysql) writer.Write("CAST(");
-        writer.Visit(document, 0);
-        if (mysql) writer.Write(" AS JSON)");
+        writer.Write("d AS (SELECT doc ");
+        string? firstMember = Steps.FirstOrDefault() is Member first ? MySqlJsonObjectInput.Name(first.Selection.Name) : null;
+        MySqlJsonScalarText.StartTable(document, writer, keepNumberText, firstMember);
         writer.Write(", '$' COLUMNS(doc JSON PATH '$')) AS source)," +
             "s0 AS (SELECT 1 AS pos,doc AS v,0 AS bad FROM d)");
         string previous = "s0";
         for (int index = 0; index < Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
-            var member = Steps[index];
+            if (Steps[index] is Filter filter)
+            {
+                filter.Predicate.Write(previous, i, Strict, mysql, writer);
+                previous = "s" + i;
+                continue;
+            }
+            if (Steps[index] is ArrayElements)
+            {
+                string expand = "s.bad=0 AND COALESCE(JSON_TYPE(s.v),'NULL')='ARRAY'";
+                writer.Write(", s" + i + " AS (SELECT ROW_NUMBER() OVER(ORDER BY s.pos,e.n) AS pos," +
+                    "CASE WHEN " + expand + " THEN e.v ELSE s.v END AS v," +
+                    (Strict ? "s.bad<>0 OR COALESCE(JSON_TYPE(s.v),'NULL')<>'ARRAY'" : "0") +
+                    " AS bad FROM " + previous + " AS s JOIN JSON_TABLE(CASE WHEN " + expand +
+                    " THEN s.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,v JSON PATH '$')) AS e)");
+                previous = "s" + i;
+                continue;
+            }
+            if (Steps[index] is ItemMethod method)
+            {
+                writer.Write(", s" + i + " AS (SELECT pos," + method.Result("v") + " AS v," +
+                    (Strict && method.Size ? "bad<>0 OR COALESCE(JSON_TYPE(v),'NULL')<>'ARRAY'" : "bad") +
+                    " AS bad FROM " + previous + ")");
+                previous = "s" + i;
+                continue;
+            }
+            if (Steps[index] is Subscript indexStep)
+            {
+                WriteIndex(previous, i, indexStep, writer);
+                previous = "s" + i;
+                continue;
+            }
+            var member = ((Member)Steps[index]).Selection;
             string path = "'$." + member.SqlToken + "'";
             if (!mysql)
             {
@@ -76,6 +182,12 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
                 (Strict ? ")" : " WHERE found=1)"));
         }
 
+        WriteResult(previous, wrapped, writer);
+    }
+
+    internal static void WriteResult(string previous, bool wrapped, ISqlWriter writer)
+    {
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(", hits AS (SELECT COUNT(*) AS n,COALESCE(MAX(bad),0) AS bad FROM " + previous + ")");
         if (wrapped && mysql)
             writer.Write(", packed AS (SELECT JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$')) OVER " +
@@ -112,6 +224,20 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         writer.Write(" END AS v FROM d CROSS JOIN hits");
         if (wrapped && !mysql) writer.Write(" CROSS JOIN sizes CROSS JOIN packed");
         writer.Write(")");
+    }
+
+    private void WriteIndex(string previous, string index, Subscript step, ISqlWriter writer)
+    {
+        const string array = "COALESCE(JSON_TYPE(v)='ARRAY',FALSE)";
+        string length = "CASE WHEN " + array + " THEN JSON_LENGTH(v) ELSE 1 END";
+        string valid = "atidx BETWEEN 0 AND size-1" + (Strict ? " AND isarr" : "");
+        writer.Write(", bounds" + index + " AS (SELECT pos,v,bad," + array + " AS isarr," +
+            length + " AS size FROM " + previous + "), indices" + index +
+            " AS (SELECT bounds" + index + ".*," + step.Position("size") + " AS atidx FROM bounds" + index +
+            "), s" + index + " AS (SELECT pos,CASE WHEN isarr AND atidx BETWEEN 0 AND size-1 THEN " +
+            "JSON_EXTRACT(v,CONCAT('$[',atidx,']')) ELSE v END AS v," +
+            (Strict ? "bad<>0 OR NOT (" + valid + ")" : "0") + " AS bad FROM indices" + index +
+            (Strict ? ")" : " WHERE " + valid + ")"));
     }
 
     private void WriteMariaStep(string previous, string i, MySqlJsonMemberWriter.Selection member, ISqlWriter writer)

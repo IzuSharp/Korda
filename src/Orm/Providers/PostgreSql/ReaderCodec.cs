@@ -135,6 +135,12 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         try { return ConvertValue(type, read is null ? reader.GetFieldValue<TStore>(i) : read(reader,i)); }
         catch (Exception error) when (error is InvalidCastException or OverflowException or FormatException)
         { throw Conversion(error); }
+        // Npgsql 11.0.0's NUMERIC reader throws IndexOutOfRangeException for
+        // ±Decimal.MaxValue with display scale 1. Its coefficient and scale
+        // do not fit together in a CLR decimal. CheckWire validated the ordinal.
+        catch (IndexOutOfRangeException error) when (id == "decimal" &&
+            ((NpgsqlDataReader)reader).GetPostgresType(i).InternalName == "numeric")
+        { throw Conversion(error); }
     };
     private T ConvertValue(SqlTypeDescriptor type, TStore value)
     {

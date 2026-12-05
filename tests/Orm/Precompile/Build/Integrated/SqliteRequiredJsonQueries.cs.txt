@@ -1,0 +1,122 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class SqliteRequiredJsonQueries
+{
+    internal static int Value(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int32)).Single(session);
+
+    internal static long Query(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int64)).Single(session);
+
+    internal static short Default(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int16)
+            .Default(Sql.Literal((short)13)).OnEmpty().Default(Sql.Literal((short)-7)).OnError()).Single(session);
+
+    internal static TimeOnly Time(OrmSession session, TimeOnly value) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(value, SqlTypes.Time)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.Time.Precision(3))).Single(session);
+
+    internal static DateTimeOffset UtcValue(OrmSession session, DateTimeOffset instant) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(instant, SqlTypes.TimestampTz)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.TimestampTz.Precision(3))).Single(session);
+
+    internal static DateTimeOffset? UtcQuery(OrmSession session, DateTimeOffset? instant) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(instant, SqlTypes.NullableTimestampTz)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableTimestampTz.Precision(3))).Single(session);
+
+    internal static sbyte SignedByte(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Int8)
+            .DefaultOnError(Sql.Literal((sbyte)-7))).Single(session);
+
+    internal static uint? UnsignedQuery(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableUInt32)
+            .DefaultOnError(Sql.Literal((uint?)17, SqlTypes.NullableUInt32))).Single(session);
+
+    internal static decimal Decimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.Decimal.Precision(28, 14))
+            .DefaultOnError(Sql.Literal(-7m, SqlTypes.Decimal.Precision(28, 14)))).Single(session);
+
+    internal static decimal? Fraction(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n"))
+            .Returning(SqlTypes.NullableDecimal.Precision(28, 28))).Single(session);
+
+    internal static decimal? AbsoluteDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n.abs()")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+            .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal.Precision(6, 2)))).Single(session);
+
+    internal static decimal IntegerDecimal(OrmSession session, long value) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(value, SqlTypes.Int64)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.Decimal.Precision(28, 0))).Single(session);
+
+    internal static System.Numerics.BigInteger? WideValue(OrmSession session, long? value) =>
+        Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableInt64)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
+
+    internal static System.Numerics.BigInteger? WideQuery(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n.bigint()"))
+            .Returning(SqlTypes.NullableDecimalInteger)).Single(session);
+
+    internal static string? SerializedText(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).WithConditionalWrapper()
+            .Returning(SqlTypes.NullableText.Length(7)).DefaultOnError(Sql.Literal("bad", SqlTypes.NullableText.Length(7)))).Single(session);
+
+    internal static byte[]? SerializedBytes(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).WithConditionalWrapper()
+            .Returning(SqlTypes.NullableBinary)).Single(session);
+
+    internal static decimal? UnboundedDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal))).Single(session);
+
+    internal static decimal? ScalarDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+            .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal.Precision(6, 2)))).Single(session);
+
+    internal static decimal? StoredDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal)
+            .DefaultOnEmpty(Sql.Literal((decimal?)3m, SqlTypes.NullableDecimal))
+            .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal))).Single(session);
+
+    internal static decimal? FilteredDecimal(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n ? (@.type() == \"number\") ? (exists (@))"))
+            .Returning(SqlTypes.NullableDecimal).DefaultOnEmpty(Sql.Literal((decimal?)3m, SqlTypes.NullableDecimal))
+            .DefaultOnError(Sql.Literal((decimal?)-7m, SqlTypes.NullableDecimal))).Single(session);
+
+    internal static float? StrictFilteredSingle(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("strict $.n ? (@.type() == \"number\")"))
+            .Returning(SqlTypes.NullableFloat32).DefaultOnEmpty(Sql.Literal((float?)3f, SqlTypes.NullableFloat32))
+            .DefaultOnError(Sql.Literal((float?)-7f, SqlTypes.NullableFloat32))).Single(session);
+
+    internal static decimal? DecimalValueDefault(OrmSession session, JsonText? document)
+    {
+        var values = Table.Define(Sql.Name("json_typed_defaults"));
+        var fallback = values.Column("v", SqlTypes.NullableDecimal.Precision(6, 2));
+        return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+            .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(values).Single(session);
+    }
+
+    internal static decimal? DecimalQueryDefault(OrmSession session, JsonText? document)
+    {
+        var values = Table.Define(Sql.Name("json_typed_defaults"));
+        var fallback = values.Column("v", SqlTypes.NullableDecimal.Precision(6, 2));
+        return Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableDecimal.Precision(6, 2))
+            .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(values).Single(session);
+    }
+
+    internal static string? BoundedTextDefault(OrmSession session, JsonText? document)
+    {
+        var values = Table.Define(Sql.Name("json_typed_defaults"));
+        var fallback = values.Column("v", SqlTypes.NullableText.Length(2));
+        return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableText.Length(2))
+            .DefaultOnEmpty(fallback).DefaultOnError(fallback)).From(values).Single(session);
+    }
+
+    internal static decimal? IntegralPrecision(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n.abs()"))
+            .Returning(SqlTypes.NullableDecimal.Precision(3))).Single(session);
+
+    internal static JsonText Token(OrmSession session, JsonText? document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n")).Returning(Sql.GetDataType<JsonText>())).Single(session);
+}

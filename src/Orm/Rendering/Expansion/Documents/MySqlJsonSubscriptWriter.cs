@@ -24,7 +24,7 @@ internal static class MySqlJsonSubscriptWriter
         return SqlJsonSubscripts.Parse(contents) is { } ranges ? new(strict, false, ranges) : null;
     }
 
-    internal static void Write(SqlNode document, Selection selection, bool wrapMultiple, ISqlWriter writer)
+    internal static void Write(SqlNode document, Selection selection, bool wrapMultiple, ISqlWriter writer, bool keepNumberText = false)
     {
         var ranges = selection.Ranges;
         // Scalar and JSON-null inputs become one-element sequences in lax mode. MySQL
@@ -69,12 +69,8 @@ internal static class MySqlJsonSubscriptWriter
         }
         if (selection.Strict) writer.Write(" END");
         writer.Write(" AS v FROM (SELECT seq.a, seq.is_array, CAST(JSON_LENGTH(seq.a) AS SIGNED) AS n FROM " +
-            "(SELECT CASE WHEN JSON_TYPE(j.v)='ARRAY' THEN 1 ELSE 0 END AS is_array, CASE WHEN JSON_TYPE(j.v)='ARRAY' THEN j.v ELSE JSON_ARRAY(JSON_EXTRACT(COALESCE(j.v,'null'),'$')) END AS a " +
-            "FROM JSON_TABLE(");
-        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        if (mysql) writer.Write("CAST(");
-        writer.Visit(document, 0);
-        if (mysql) writer.Write(" AS JSON)");
+            "(SELECT CASE WHEN JSON_TYPE(j.v)='ARRAY' THEN 1 ELSE 0 END AS is_array, CASE WHEN JSON_TYPE(j.v)='ARRAY' THEN j.v ELSE JSON_ARRAY(JSON_EXTRACT(COALESCE(j.v,'null'),'$')) END AS a ");
+        MySqlJsonScalarText.StartTable(document, writer, keepNumberText);
         writer.Write(", '$' COLUMNS(v JSON PATH '$')) AS j LIMIT 1) AS seq LIMIT 1) AS items LIMIT 1) AS parts)");
 
         static string Position(SqlJsonSubscripts.Bound bound)

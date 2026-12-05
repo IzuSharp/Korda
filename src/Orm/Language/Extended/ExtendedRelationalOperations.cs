@@ -14,12 +14,11 @@ public static partial class ExtendedRelationalOperations
         QueryOperations.WithLock(query, LockStrength.KeyShare, of);
 
     /// <summary>Sets a structural WAIT timeout in seconds on the query's current locking clause.</summary>
-    public static Query<T> WaitFor<T>(this Query<T> query, int seconds)
-    {
-        if (seconds < 0)
-            throw new KordaOrmException("KORM-QUERY-002", "WaitFor", "A lock timeout must be nonnegative.");
-        return QueryOperations.WithWait(query, LockWait.WaitFor, seconds);
-    }
+    public static Query<T> WaitFor<T>(this Query<T> query, int seconds) =>
+        QueryOperations.WithWait(query, LockWait.WaitFor, CheckedWaitSeconds(seconds));
+
+    private static int CheckedWaitSeconds(int seconds) => seconds >= 0 ? seconds :
+        throw new KordaOrmException("KORM-QUERY-002", "WaitFor", "A lock timeout must be nonnegative.");
 
     /// <summary>Locks rows for update in the local tables owning the specified columns.</summary>
     public static Query<T> ForUpdateOfFields<T>(this Query<T> query, params IField[] fields) =>

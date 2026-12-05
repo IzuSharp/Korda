@@ -16,6 +16,13 @@ internal static class MySqlDocumentPathCases
                 caps.Require("document.default-on-empty", "json-value.singular-path.bound-json-default").State != SqlCapabilityState.Emulated ||
                 caps.Require("document.json-value", "json-value.singular-path.correlated-default").ReasonId != "document.json-table-path.default-scope")
                 throw new Exception("Missing JSON path representation or effect-specific capability.");
+            MySqlOutcomeRuleCases.Run(profile);
+            JsonQueryNumberCases.Write(directory, profile);
+            MySqlConstructedWireCases.Write(directory, family, profile);
+            MySqlJsonCharacterCases.Write(directory, family, profile);
+            MySqlJsonQueryCharacterCases.Write(directory, family, profile);
+            MySqlJsonBinaryCases.Write(directory, profile with { Rules = new ColumnRules(), Placeholders = PlaceholderStyle.Named });
+            MySqlJsonUuidCases.Write(directory, family, profile with { Rules = new ColumnRules(), Placeholders = PlaceholderStyle.Named });
             var document = Sql.Param("payload", Sql.NullableJsonType);
             var input = Sql.Value(document);
             var path = Sql.Literal("$.n", SqlTypes.Text);
@@ -30,21 +37,155 @@ internal static class MySqlDocumentPathCases
             ColumnCase("signed", Sql.JsonValue(payload, nestedPath).Returning(SqlTypes.NullableInt32)
                 .DefaultOnEmpty(Sql.Literal((int?)-91)).DefaultOnError(Sql.Literal((int?)-97)));
 
-            void ColumnCase<T>(string label, Field<T> expression)
+            var storedPath = source.Column("selector", SqlTypes.Text);
+            ColumnCase("row-path-value", Sql.JsonValue(payload, storedPath).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+            ColumnCase("row-path-wrapped", Sql.JsonQuery(payload, storedPath).Returning(Sql.NullableJsonType)
+                .WithUnconditionalWrapper().NullOnEmpty().NullOnError());
+
+            var rowQueryText = Sql.JsonQuery(payload, storedPath).Returning(SqlTypes.NullableText);
+            ColumnCase("query-serialized", rowQueryText.WithoutWrapper()
+                .DefaultOnEmpty(source.Column("fallback", SqlTypes.NullableText)).NullOnError(), true);
+            ColumnCase("query-serialized-wrapped", rowQueryText.WithUnconditionalWrapper().NullOnEmpty().NullOnError(), true);
+            ColumnCase("query-serialized-fixed", Sql.JsonQuery(payload, Sql.Literal("$.s")).Returning(SqlTypes.NullableText)
+                .WithoutWrapper().DefaultOnEmpty(source.Column("fallback", SqlTypes.NullableText)).NullOnError(), true);
+            ColumnCase("query-serialized-invalid", rowQueryText.NullOnEmpty().NullOnError(), false);
+            ColumnCase("query-serialized-fixed-invalid", Sql.JsonQuery(payload, Sql.Literal("$.s")).Returning(SqlTypes.Text)
+                .WithoutWrapper().NullOnEmpty().NullOnError(), false);
+
+            var selectorParameter = Sql.Param("stored_selector", SqlTypes.Text);
+            foreach (bool capturePath in new[] { false, true })
             {
-                var selected = Sql.Select(expression).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
-                var render = profile with { Rules = new ColumnRules() };
-                if (family == DatabaseFamily.MariaDb && label == "wrapped")
+                var json = capturePath ? payload : input;
+                var selector = capturePath ? Sql.Value(selectorParameter) : storedPath;
+                var field = Sql.JsonValue(json, selector).Returning(SqlTypes.NullableText)
+                    .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText));
+                Write("-row-with-", field, false);
+                Write("-query-row-with-", Sql.JsonQuery(json, selector).Returning(SqlTypes.NullableText)
+                    .WithoutWrapper().DefaultOnEmpty(source.Column("fallback", SqlTypes.NullableText)).NullOnError(), true);
+
+                void Write(string suffix, Field<string?> expression, bool validOnly)
                 {
-                    try { SqlRenderer.Render(selected, render); }
-                    catch (KordaOrmException error) when (error is { Code: "KORM-DIALECT-001",
-                        Operation: "document.json-table-path.member-column-wrapper" }) { return; }
-                    throw new Exception("The MariaDB member-sequence CTE lost its outer document qualifier.");
+                    var id = source.Column("id", SqlTypes.Int32);
+                    var select = Sql.Select(expression).From(source);
+                    if (validOnly) select = select.Where(id.Lt(Sql.Literal(10)));
+                    select = select.OrderBy(id.Asc());
+                    var rendered = SqlRenderer.Render(select, profile with { Rules = new ColumnRules(), Placeholders = PlaceholderStyle.Named });
+                    var occurrences = rendered.Parameters;
+                    var expected = capturePath ? ParameterValueConstraint.MySqlJsonMemberIndexPath : ParameterValueConstraint.None;
+                    if (occurrences.IsEmpty || occurrences.Any(p => p.Slot != (capturePath ? selectorParameter.Id : document.Id) ||
+                        p.Constraint != expected || p.Type != (capturePath ? SqlTypes.Text.Descriptor : Sql.NullableJsonType.Descriptor)))
+                        throw new InvalidOperationException("The hybrid path changed the input handle, descriptor or constraint.");
+                    string sql = rendered.Sql;
+                    foreach (var occurrence in occurrences.Reverse())
+                        sql = sql.Replace("@" + occurrence.Name, "?", StringComparison.Ordinal);
+                    string name = Path.Combine(directory, family + suffix + (capturePath ? "path" : "document"));
+                    File.WriteAllText(name + ".sql", sql);
+                    File.WriteAllText(name + ".parameters", occurrences.Length.ToString(System.Globalization.CultureInfo.InvariantCulture));
                 }
+            }
+
+            var mixedColumnPath = Sql.Literal("$.items[0].v");
+            ColumnCase("indexed-text", Sql.JsonValue(payload, mixedColumnPath).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+            ColumnCase("indexed-query", Sql.JsonQuery(payload, mixedColumnPath).Returning(Sql.NullableJsonType).WithoutWrapper());
+
+            var wildcard = Sql.Literal("strict $.items[*].v");
+            ColumnCase("strict-wildcard", Sql.JsonValue(payload, wildcard).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+
+            foreach (var (label, selector) in new[] {
+                ("mixed-index", "$.items[0].v"), ("wildcard-member", "$.items[*].v"),
+                ("last-index", "$.items[*].v[0]"), ("last-type", "$.items[*].v.type()"),
+                ("last-size", "$.items[*].v.size()"), ("two-wildcards", "$.items[*][*].v"),
+                ("strict-member", "strict $.items[*].v") })
+                ColumnCase("wrapped-" + label, Sql.JsonQuery(payload, Sql.Literal(selector))
+                    .Returning(Sql.NullableJsonType).WithUnconditionalWrapper().NullOnError());
+
+            foreach (var (label, selector) in new[] {
+                ("lax", "$.items[*] ? (@.ok == true).v"),
+                ("strict", "strict $.items[*] ? (@.ok == true).v"),
+                ("negated", "$.items[*] ? (@.ok != true).v"),
+                ("null", "$.items[*] ? (@.ok == null).v") })
+            {
+                var filter = Sql.Literal(selector);
+                ColumnCase("filter-" + label, Sql.JsonQuery(payload, filter)
+                    .Returning(Sql.NullableJsonType).WithUnconditionalWrapper()
+                    .NullOnEmpty().NullOnError());
+            }
+
+            var storedSelect = Sql.Select(payload.As("payload"), storedPath.As("selector")).From(source).AsTable("info");
+            var storedRows = Sql.Unnest(SqlTypes.Text, "$.items[0]").As("info", "selector");
+            RejectStoredRelation(storedSelect, storedSelect.Column("payload", Sql.NullableJsonType), storedSelect.Column("selector", SqlTypes.Text));
+            RejectStoredRelation(storedRows, input, storedRows.Column("selector", SqlTypes.Text));
+
+            void RejectStoredRelation(TableLike relation, Field<JsonText?> columnDocument, Field<string> columnSelector)
+            {
+                try
+                {
+                    var q = Sql.Select(Sql.JsonValue(columnDocument, columnSelector).NullOnError()).From(relation);
+                    SqlRenderer.Render(q, profile with { Rules = new ColumnRules() });
+                    throw new InvalidDataException("A computed relation was mistaken for a named selector table.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter") { }
+            }
+
+            if (family == DatabaseFamily.MariaDb)
+            {
+                var derivedSource = Sql.Select(payload.As("payload")).From(source).AsTable("member_view");
+                CheckUnavailable(derivedSource, derivedSource.Column("payload", Sql.NullableJsonType));
+                var tableFunction = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject()), "$[*]")
+                    .As("member_function", Sql.DocumentColumn("payload", Sql.NullableJsonType).Path("$"));
+                CheckUnavailable(tableFunction, tableFunction.Column("payload", Sql.NullableJsonType));
+
+                void CheckUnavailable(TableLike relation, Field<JsonText?> field)
+                {
+                    var result = Sql.JsonQuery(field, nestedPath).Returning(Sql.NullableJsonType).WithConditionalWrapper();
+                    try
+                    {
+                        SqlRenderer.Render(Sql.Select(result).From(relation), profile with { Rules = new ColumnRules() });
+                        throw new Exception("The wrapped member sequence accepted an unproved relation.");
+                    }
+                    catch (KordaOrmException miss) when (miss is { Code: "KORM-DIALECT-001",
+                        Operation: "document.json-table-path.member-column-wrapper" }) { }
+                }
+            }
+
+            void ColumnCase<T>(string label, Field<T> expression, bool? validRows = null)
+            {
+                var id = source.Column("id", SqlTypes.Int32);
+                var selected = Sql.Select(expression).From(source);
+                if (validRows.HasValue) selected = selected.Where(validRows.Value ? id.Lt(Sql.Literal(10)) : id.Eq(Sql.Literal(10)));
+                selected = selected.OrderBy(id.Asc());
+                var render = profile with { Rules = new ColumnRules() };
                 var rendered = SqlRenderer.Render(selected, render);
                 if (!rendered.Parameters.IsEmpty || !rendered.Sql.Contains("`j`.`payload`"))
                     throw new Exception("A JSON column input was rebound or captured as an argument.");
                 File.WriteAllText(Path.Combine(directory, family + "-column-chain-" + label + ".sql"), rendered.Sql);
+            }
+
+            Targets("int8", SqlTypes.NullableInt8);
+            Targets("uint8", SqlTypes.NullableUInt8);
+            Targets("uint16", SqlTypes.NullableUInt16);
+            Targets("uint32", SqlTypes.NullableUInt32);
+            Targets("uint64", SqlTypes.NullableUInt64);
+            Targets("float32", SqlTypes.NullableFloat32);
+            Targets("float64", SqlTypes.NullableFloat64);
+            Targets("decimal", SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 9, Scale: 2) }));
+            Targets("date", SqlTypes.NullableDate);
+            for (int precision = 0; precision <= 6; precision++)
+            {
+                Targets("time-" + precision, SqlTypes.Define<TimeOnly?>(SqlTypes.NullableTime.Descriptor with { Facets = new(Precision: precision) }));
+                Targets("timestamp-" + precision, SqlTypes.Define<DateTime?>(SqlTypes.NullableTimestamp.Descriptor with { Facets = new(Precision: precision) }));
+            }
+            void Targets<T>(string name, SqlType<T?> target) where T : struct
+            {
+                foreach (string mode in new[] { "lax", "strict" })
+                {
+                    var value = Sql.JsonValue(input, Sql.Literal(mode + " $.n.k")).Returning(target);
+                    Emit("member-target-" + name + "-" + mode, value.NullOnEmpty().ErrorOnError());
+                }
             }
 
             foreach (var outside in new[] {
@@ -73,7 +214,7 @@ internal static class MySqlDocumentPathCases
             var boundEmpty = serialized.DefaultOnEmpty(Sql.Value(textEmpty)).ErrorOnError();
             var textSlots = new List<SlotId>();
             var textSql = new TestWriter(profile, parameter => textSlots.Add(parameter.Slot)).Render(boundEmpty.Node);
-            if (!textSlots.SequenceEqual(new[] { textEmpty.Id, document.Id }))
+            if (!textSlots.SequenceEqual(new[] { document.Id, textEmpty.Id }))
                 throw new Exception("The text fallback and document must have one ordered physical bind each.");
             File.WriteAllText(Path.Combine(directory, family + "-path-serialized-default.sql"), "SELECT " + textSql);
             foreach (string option in new[] { "json-query", "returning", "error-on-empty", "error-on-error", "null-on-empty", "null-on-error", "default-on-empty" })
@@ -103,7 +244,7 @@ internal static class MySqlDocumentPathCases
             Emit("large-index", Sql.JsonQuery(input, Sql.Literal("$.n[last-2147483647]", SqlTypes.Text)).NullOnEmpty());
             foreach (var invalidIndex in new[] { "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[0 to]", "$[#-1]", "$[-1]", "$[0,,1]", "$[0,1].a" })
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidIndex, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
-            foreach (var invalidPath in new[] { "$.\"bad\\q\"", "$.\"\\ud800\"", "$.\"a\\\"b\"[*].nested" })
+            foreach (var invalidPath in new[] { "$.\"bad\\q\"", "$.\"\\ud800\"", "$.\"a\\\"b\"[*].unexpected()" })
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidPath, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
             foreach (string route in new[] { "json-query.root-subscripts.bound-or-literal.nullable-text", "json-value.root-subscripts.bound-or-literal.nullable-text",
                 "json-path.root-subscripts.bound-or-literal.nullable-json" })
@@ -160,7 +301,17 @@ internal static class MySqlDocumentPathCases
                 Emit("member-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
             }
             foreach (var (name, pathText) in new[] { ("nested", "$.n.k"), ("strict", "strict $.n.k"),
-                ("three", "$.n.k.z"), ("quoted", "lax $.\"a.b\".\"é\"") })
+                ("three", "$.n.k.z"), ("subscript", "$.items[0].v"), ("strict-subscript", "strict $.items[0].v"),
+                ("last-member", "lax $.items[last - 1].v"), ("last-index", "strict $.items[last]"),
+                ("type", "$.type()"), ("upper-type", "$.TYPE()"), ("mixed-size-method", "$.SiZe()"), ("size", "$.size()"), ("size-strict", "strict $.size()"),
+                ("wildcard", "$.items[*].v"), ("wildcard-strict", "strict $.items[*].v"),
+                ("double-wildcard", "$[*][*]"), ("wildcard-type", "$.items[*].type()"),
+                ("member-filter", "$.items[*] ? (@.ok == true).v"),
+                ("member-filter-strict", "strict $.items[*] ? (@.ok == true).v"),
+                ("current-boolean", "$ ? (@ == true)"), ("current-not-boolean", "$ ? (@ != true)"),
+                ("strict-boolean", "strict $ ? (@ == true)"), ("not-null", "$ ? (@ != null)"),
+                ("null-member", "$ ? (@.n == null)"), ("different-member", "$ ? (@.n != false)"),
+                ("mixed-type", "$.items[0].v.type()"), ("mixed-size", "strict $.items[0].v.size()"), ("quoted", "lax $.\"a.b\".\"é\"") })
             {
                 var field = Sql.Literal(pathText);
                 var missing = Sql.Literal("missing", SqlTypes.NullableText);
@@ -244,7 +395,45 @@ internal static class MySqlDocumentPathCases
             Emit("conditional", query.WithConditionalWrapper().NullOnEmpty());
             Emit("wrapped", query.WithUnconditionalWrapper().WithJsonOnEmpty(JsonPathOutcome.EmptyObject));
             Emit("query-error", query.ErrorOnEmpty().NullOnError());
-            Reject(Sql.JsonQuery(input, Sql.Value("$.n", SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-parameter");
+            var pathParameter = Sql.Param("selector", SqlTypes.Text);
+            var dynamicPath = Sql.Value(pathParameter);
+            foreach (bool errorDefault in new[] { true, false })
+            {
+                var onMissing = Sql.Literal((bool?)!errorDefault);
+                var invalid = Sql.Literal((bool?)errorDefault);
+                var scalarBoolean = Sql.JsonValue(input, dynamicPath).Returning(SqlTypes.NullableBoolean);
+                var queryBoolean = Sql.JsonQuery(input, dynamicPath).Returning(SqlTypes.NullableBoolean);
+                foreach (var (shape, expression) in new[] { ("value", scalarBoolean), ("query", queryBoolean.WithoutWrapper()),
+                    ("conditional", queryBoolean.WithConditionalWrapper()), ("array", queryBoolean.WithUnconditionalWrapper()) })
+                    EmitBoundPath($"boolean-{shape}-{(errorDefault ? 1 : 0)}", expression.DefaultOnEmpty(onMissing).DefaultOnError(invalid));
+                ColumnCase($"row-boolean-value-{(errorDefault ? 1 : 0)}",
+                    Sql.JsonValue(payload, storedPath).Returning(SqlTypes.NullableBoolean).DefaultOnEmpty(onMissing).DefaultOnError(invalid));
+                ColumnCase($"row-boolean-query-{(errorDefault ? 1 : 0)}",
+                    Sql.JsonQuery(payload, storedPath).Returning(SqlTypes.NullableBoolean).DefaultOnEmpty(onMissing).DefaultOnError(invalid));
+                Emit($"boolean-literal-{(errorDefault ? 1 : 0)}", Sql.JsonValue(input, path).Returning(SqlTypes.NullableBoolean)
+                    .DefaultOnEmpty(onMissing).DefaultOnError(invalid));
+            }
+            foreach (var (name, option) in new[] { ("array", JsonPathOutcome.EmptyArray), ("object", JsonPathOutcome.EmptyObject) })
+            {
+                var returning = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableBoolean);
+                Emit("boolean-fallback-empty-" + name, returning.WithJsonOnEmpty(option).NullOnError());
+                Emit("boolean-fallback-error-" + name, returning.NullOnEmpty().WithJsonOnError(option));
+            }
+            EmitBoundPath("value", Sql.JsonValue(input, dynamicPath).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+            EmitBoundPath("wrapped", Sql.JsonQuery(input, dynamicPath).Returning(Sql.NullableJsonType)
+                .WithUnconditionalWrapper().NullOnEmpty().NullOnError());
+            Reject(Sql.JsonQuery(input, source.Column("selector", SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-parameter");
+            void EmitBoundPath<T>(string name, Field<T> field)
+            {
+                var slots = new List<ParameterNode>();
+                var writer = new TestWriter(profile, slots.Add);
+                string sql = writer.Render(field.Node);
+                if (!slots.SequenceEqual(new[] { new ParameterNode(document.Id, Sql.NullableJsonType.Descriptor),
+                    new ParameterNode(pathParameter.Id, SqlTypes.Text.Descriptor) { Constraint = ParameterValueConstraint.MySqlJsonMemberIndexPath } }))
+                    throw new InvalidOperationException("The document and constrained path must each occur once.");
+                File.WriteAllText(Path.Combine(directory, family + "-path-bound-" + name + ".sql"), "SELECT " + sql);
+            }
             foreach (string route in new[] { "json-path.terminal-array.nullable-json", "json-query.terminal-array.nullable-text", "json-value.terminal-array.nullable-text" })
             {
                 var supported = new List<string> { "returning", "default-on-empty", "default-on-error", "error-on-empty", "error-on-error", "null-on-empty", "null-on-error" };
@@ -283,8 +472,13 @@ internal static class MySqlDocumentPathCases
             var carried = Sql.JsonQuery(input, arrayPath).Returning(Sql.NullableJsonType).WithConditionalWrapper();
             Emit("sequence-nested", Sql.JsonArray(carried));
             Emit("sequence-error", arrayQuery.WithoutWrapper().ErrorOnError());
-            Reject(Sql.JsonQuery(input, Sql.Literal("$[*][*]", SqlTypes.Text)).WithConditionalWrapper(), "document.json-table-path.path-cardinality");
-            Reject(query.Returning(SqlTypes.NullableInt32), "document.json-table-path.returning");
+            Reject(Sql.JsonQuery(input, Sql.Literal("$[*].unknown()", SqlTypes.Text)).WithConditionalWrapper(), "document.json-table-path.path-cardinality");
+            Emit("numeric-query-int32", query.Returning(SqlTypes.NullableInt32));
+            Reject(Sql.JsonQuery(input, source.Column("unproved_selector", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+                "document.json-table-path.path-parameter");
+            Reject(Sql.JsonQuery(input, Sql.Literal("$.n.unknown()")).Returning(SqlTypes.NullableInt32),
+                "document.json-table-path.path-cardinality");
+            Reject(query.Returning(SqlTypes.NullableDecimal), "document.json-table-path.returning");
             var scalar = Sql.JsonValue(input, path);
             Emit("scalar", scalar.NullOnEmpty().NullOnError());
             Emit("scalar-error", scalar.ErrorOnError());
@@ -316,9 +510,13 @@ internal static class MySqlDocumentPathCases
                     throw new Exception("Nested member fallback must bind the fallback and document once in SQL order.");
                 File.WriteAllText(Path.Combine(directory, family + "-path-chain-captured-empty.sql"), "SELECT " + nestedDefault);
                 var indexed = Sql.JsonValue(input, Sql.Literal("$.nested[0].n")).Returning(SqlTypes.NullableText);
-                Reject(indexed.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
-                if (family == DatabaseFamily.MariaDb)
-                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float64), "document.maria.json-value.conversion-warning");
+                slots.Clear();
+                var indexedDefault = new TestWriter(profile, p => slots.Add(p.Slot)).Render(indexed.DefaultOnEmpty(Sql.Value(fallback)).Node);
+                if (!slots.SequenceEqual(new[] { fallback.Id, document.Id }))
+                    throw new Exception("Mixed member/index fallback must bind the fallback and document once in SQL order.");
+                File.WriteAllText(Path.Combine(directory, family + "-path-indexed-captured-empty.sql"), "SELECT " + indexedDefault);
+                var unproved = Sql.JsonValue(input, Sql.Literal("$.nested[*].unknown()")).Returning(SqlTypes.NullableText);
+                Reject(unproved.DefaultOnEmpty(Sql.Value(fallback)), "document.json-table-path.path-cardinality");
             }
             if (family == DatabaseFamily.MariaDb)
             {
@@ -334,7 +532,6 @@ internal static class MySqlDocumentPathCases
                     if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.SequenceEqual(["values.float32.exact"]))
                         throw new Exception("Missing checked MariaDB FLOAT result " + operation);
                 }
-                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float32), "document.maria.json-value.conversion-warning");
                 var wideFloat = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64);
                 Emit("double", wideFloat.DefaultOnEmpty(Sql.Literal((double?)-1.5, SqlTypes.NullableFloat64))
                     .DefaultOnError(Sql.Literal((double?)-7.25, SqlTypes.NullableFloat64)));
@@ -390,11 +587,13 @@ internal static class MySqlDocumentPathCases
                     "document.maria.json-value.integer-default");
                 Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(Sql.Coalesce(outsideColumn, outsideColumn)),
                     "document.maria.json-value.integer-default");
-                Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+                Reject(Sql.JsonValue(input, source.Column("unproved_selector", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                     "document.json-table-path.path-parameter");
                 Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                     "document.json-table-path.path-cardinality");
-                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.maria.json-value.conversion-warning");
+                var domain = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Facets = new(Domain: "rating") });
+                Reject(Sql.JsonValue(input, path).Returning(domain), "document.maria.json-value.conversion-warning");
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Decimal.Precision(29, 2)), "document.maria.json-value.decimal-facets");
 
                 void CheckedScalar<T>(SqlType<T?> type, T missing, T invalid, string group = "integer", string? label = null) where T : struct
                 {

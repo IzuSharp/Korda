@@ -14,6 +14,26 @@ internal sealed partial class StructuralSqlOperand
         string name = method.Name;
         var rule = binding.ResultRuleId;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != "Korda.Orm." + method.ContainingType.MetadataName + "." + name) return false;
+        if (binding.OperationId == "atom.a07.coalesce" && rule == "scalar.field-list" &&
+            DocumentScalar.Field(call.Type) is { } document)
+        {
+            var fields = new List<IField>();
+            foreach (var argument in call.Arguments.OrderBy(a => a.Parameter!.Ordinal))
+            {
+                var parameter = argument.Parameter!;
+                if (parameter.Type is IArrayTypeSymbol array)
+                {
+                    var rest = Elements(argument.Value) ?? throw StructuralCase.Unknown(argument.Value);
+                    foreach (var element in rest)
+                        fields.Add(Read(element, array.ElementType) as IField ?? throw StructuralCase.Unknown(element));
+                }
+                else fields.Add(Read(argument.Value, parameter.Type) as IField ?? throw StructuralCase.Unknown(argument.Value));
+            }
+            value = StructuralDocumentConstructor.WithType(document.Descriptor, new CoalescedDocument(fields, call), call);
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
         if (binding.OperationId == "atom.a07.iif" && call.Arguments.Length == 3 &&
             method.Parameters[1].Type.Name == nameof(Field<int>) && method.Parameters[2].Type.Name == nameof(Field<int>))
         {
@@ -55,8 +75,14 @@ internal sealed partial class StructuralSqlOperand
         else if (method.ContainingType.Name == "CaseValueStep" && receiver is IField operand && args is [StructuralCase.Pairs fields] &&
             name == nameof(CaseValueStep<int>.MapFields) && fields.Items.FirstOrDefault().Second is IField result)
             value = StructuralCase.FirstMap(operand, fields, result.TypeDescriptor, input);
+        else if (name == nameof(Case.When) && args is [var test, IField firstResult] &&
+            (method.ContainingType.Name == nameof(Case) && receiver is Case && test is Condition ||
+             method.ContainingType.Name == "CaseValueStep" && receiver is IField && test is IField))
+            value = ((StructuralCase.IStage)StructuralCase.Start(firstResult.TypeDescriptor, receiver as IField, input))
+                .Advance(name, [test, firstResult], input);
         else value = (method.ContainingType.Name, name, args) switch
         {
+            (nameof(Sql), nameof(Sql.Case), []) => Sql.Case(),
             (nameof(Sql), nameof(Sql.Case), [SqlTypeDescriptor type]) => StructuralCase.Start(type, null, input),
             (nameof(Sql), nameof(Sql.Case), [IField field, SqlTypeDescriptor type]) => StructuralCase.Start(type, field, input),
             (nameof(Sql), nameof(Sql.Case) or nameof(Sql.Choose), [IField field]) => field,
@@ -69,6 +95,11 @@ internal sealed partial class StructuralSqlOperand
         IncludesStructuralQuery |= rule != "case.staged";
         recipes.Add(binding.ReplayRecipeId);
         return true;
+    }
+
+    private sealed record CoalescedDocument(List<IField> Fields, IOperation At) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => Sql.Coalesce(Fields.Select(field => field as Field<T> ?? throw StructuralCase.Unknown(At)).ToArray());
     }
 
     private sealed record ConditionalFields(Condition Predicate, IField Alternative, IOperation At) : IStructuralFieldOperation

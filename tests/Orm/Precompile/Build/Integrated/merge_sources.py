@@ -31,6 +31,8 @@ def verify(root, config, project, env, run):
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Verify the ordinary keyed model validation.")]\n' + name))
     shutil.copyfile(corpus / "MergeKeyOnlyConsumer.cs.txt", app / "MergeKeyOnlyConsumer.cs")
     counts = {group: sum(row["group"] == group for row in rows) for group in groups}
+    shutil.copyfile(directory / "MergePositional.cs", app / "MergePositional.cs")
+    counts["MergePositional"] = 1
     counts["MergeModelScalar"] = sum(row["group"] == "MergeModelScalar" for row in models)
     invocations = []
     for family, consumer in (("predicates", "MergePredicate"), ("assignments", "MergeAssignment")):
@@ -63,6 +65,8 @@ void CheckModel(string id, string kind, string result, string refusal, Func<OrmS
 MergeModelScalarControls.Run(CheckModel);
 MergeKeyOnlyConsumer.Verify(connection, session, MergeKeyOnly.KeyedSelect);
 MergeKeyOnlyConsumer.Verify(connection, session, OrdinaryMergeKeyOnly.KeyedSelect);
+MergeKeyOnlyConsumer.VerifyPositional(connection, session, profile.Family, MergePositional.Apply);
+MergeKeyOnlyConsumer.VerifyPositional(connection, session, profile.Family, OrdinaryMergePositional.Apply);
 void CheckMergePredicate(string id, string stage, string result, string refusal, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary) =>
     MergePredicateConsumer.Verify(connection, session, profile.Family, id, stage, result, refusal, compiled, ordinary);
 void CheckMergeAssignment(string id, string stage, string result, string refusal, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary) =>

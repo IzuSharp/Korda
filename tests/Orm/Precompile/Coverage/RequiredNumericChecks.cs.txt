@@ -1,0 +1,176 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class RequiredChecks
+{
+    internal static void Run(OrmSession session, DatabaseFamily family)
+    {
+        // Numeric result cases
+        DecimalFacets(session, family, NumberQueries.Decimal);
+        DecimalFacets(session, family, NumberOff.Decimal);
+
+        void Check<T>(string name, bool query, string good, T expected, string overflow, T absent, T bad,
+            params Func<OrmSession, Func<JsonText?>, Func<T>, Func<T>, T>[] methods) where T : struct, IEquatable<T>
+        {
+            var samples = new List<(string Label, JsonText? Document, T? Value)>
+            {
+                ("value", Number(good), expected),
+                ("empty", JsonText.Parse("{}"), absent),
+                ("range-error", Number(overflow), bad),
+                ("non-number", Number("[]"), bad),
+                ("json-null", Number("null"), query ? bad : null),
+                ("sql-null", null, null)
+            };
+            if (query)
+            {
+                samples.Add(("quoted-integer", Number("\"7\""), bad));
+                samples.Add(("serialized-scale", Number(good + (good.Contains('.') ? "0" : ".0")),
+                    name is "QueryDecimal" or "QueryFloat32" or "QueryFloat64" ? expected : bad));
+            }
+            foreach (var method in methods)
+            {
+                foreach (var sample in samples)
+                {
+                    string effects = "";
+                    string observed;
+                    try
+                    {
+                        T result = method(session, () => Read("D", sample.Document), () => Read("E", absent), () => Read("R", bad));
+                        if (sample.Value is not { } value || !value.Equals(result))
+                            throw new InvalidDataException($"{name}/{sample.Label} returned {result}, expected {sample.Value}.");
+                        observed = "value";
+                    }
+                    catch (KordaOrmException error) when (sample.Value is null && error.Code == "KORM-MAP-003" && error.Operation == "Read")
+                    {
+                        observed = "KORM-MAP-003/Read";
+                    }
+                    if (effects != "DER") throw new InvalidDataException($"{name}/{sample.Label} evaluated {effects}.");
+                    Console.WriteLine($"checked-number\t{family}\t{name}\t{sample.Label}\t{observed}\t{effects}");
+
+                    TValue Read<TValue>(string marker, TValue value)
+                    {
+                        effects += marker;
+                        return value;
+                    }
+                }
+                foreach (var (throwing, expectedTrace) in new[] { ("D", "D"), ("E", "DE"), ("R", "DER") })
+                {
+                    string effects = "";
+                    try
+                    {
+                        _ = method(session, () => Read("D", (JsonText?)Number(good)), () => Read("E", absent), () => Read("R", bad));
+                    }
+                    catch (ApplicationException error) when (error.Message == throwing && effects == expectedTrace)
+                    {
+                        Console.WriteLine($"checked-number-throw\t{family}\t{name}\t{throwing}\t{effects}");
+                        continue;
+                    }
+                    throw new InvalidDataException($"{name} failed to preserve the {throwing} exception at {effects}.");
+
+                    TValue Read<TValue>(string marker, TValue value)
+                    {
+                        effects += marker;
+                        if (marker == throwing) throw new ApplicationException(marker);
+                        return value;
+                    }
+                }
+            }
+        }
+    }
+
+    private static void Changing<T>(OrmSession session, DatabaseFamily family, string name, bool query, string token,
+        T found, T one, T empty, T error,
+        params Func<OrmSession, Func<JsonText?>, Func<string>, Func<T>, Func<T>, T>[] methods)
+        where T : struct, IEquatable<T>
+    {
+        var document = JsonText.Parse("{\"n\":" + token + ",\"a.b\":[" + token + "],\"pair\":[1,2],\"quoted\":\"1\",\"nil\":null}");
+        foreach (var method in methods)
+        {
+            string selector = "", effects = "";
+            JsonText? current = document;
+            string? throwing = null;
+            Func<string> sameSelector = () => Capture("P", selector);
+            T Call() => method(session, () => Capture("D", current), sameSelector,
+                () => Capture("E", empty), () => Capture("R", error));
+
+            foreach (var (label, path, expected) in new (string, string, T?)[]
+            {
+                ("member", "$.n", found), ("quoted-index", "$.\"a.b\"[last]", found),
+                ("missing", "$.absent", empty), ("multiple", "$.pair[*]", error),
+                ("size", "$.n.size()", one), ("type", "$.n.type()", error),
+                ("quoted-one", "$.quoted", query ? error : one), ("json-null", "$.nil", query ? error : null),
+                ("sql-null", "$.n", null), ("invalid-path", "$.n.unknown()", null)
+            })
+            {
+                selector = path;
+                current = label is "sql-null" or "invalid-path" ? null : document;
+                effects = "";
+                try
+                {
+                    T result = Call();
+                    if (expected is not { } value || !result.Equals(value))
+                        throw new InvalidDataException($"{name}/{label} returned {result}.");
+                }
+                catch (KordaOrmException ex) when ((label == "sql-null" || label == "json-null" && !query) && ex.Code == "KORM-MAP-003" && ex.Operation == "Read") { }
+                catch (KordaOrmException ex) when (label == "invalid-path" && ex.Code == "KORM-DIALECT-001" &&
+                    ex.Operation == "document.json-table-path.path-parameter") { }
+                if (effects != "DPER") throw new InvalidDataException($"{name}/{label} evaluated {effects}.");
+                Console.WriteLine($"checked-changing-number\t{family}\t{name}\t{label}\t{effects}");
+            }
+            foreach (var (marker, trace) in new[] { ("D", "D"), ("P", "DP"), ("E", "DPE"), ("R", "DPER") })
+            {
+                selector = "$.n";
+                current = document;
+                effects = "";
+                throwing = marker;
+                try { _ = Call(); }
+                catch (ApplicationException ex) when (ex.Message == marker && effects == trace)
+                {
+                    Console.WriteLine($"checked-changing-throw\t{family}\t{name}\t{marker}\t{trace}");
+                    continue;
+                }
+                throw new InvalidDataException($"{name}/{marker} returned after {effects}.");
+            }
+
+            TValue Capture<TValue>(string marker, TValue value)
+            {
+                effects += marker;
+                if (throwing == marker) throw new ApplicationException(marker);
+                return value;
+            }
+        }
+    }
+
+    private static JsonText Number(string number) => JsonText.Parse("{\"n\":" + number + "}");
+
+    private static void DecimalFacets(OrmSession session, DatabaseFamily family,
+        Func<OrmSession, Func<JsonText?>, Func<decimal>, Func<decimal>, decimal> read)
+    {
+        foreach (var (label, document, empty, error, expectedTrace) in new[]
+        {
+            ("unused-empty-scale", Number("7"), 9.995m, 1m, "DE"),
+            ("unused-error-width", Number("7"), 1m, -100000m, "DER"),
+            ("selected-empty-width", JsonText.Parse("{}"), 99999.995m, 1m, "DE"),
+            ("selected-error-scale", Number("[]"), 1m, -9.995m, "DER")
+        })
+        {
+            string trace = "";
+            try
+            {
+                _ = read(session, () => Capture("D", document), () => Capture("E", empty), () => Capture("R", error));
+            }
+            catch (KordaOrmException ex) when (ex.Code == "KORM-BIND-005" && ex.Operation == "Capture" && trace == expectedTrace)
+            {
+                Console.WriteLine($"checked-decimal-facet\t{family}\t{label}\t{trace}");
+                continue;
+            }
+            throw new InvalidDataException($"{label} did not reject the captured decimal at {expectedTrace}.");
+
+            T Capture<T>(string marker, T value)
+            {
+                trace += marker;
+                return value;
+            }
+        }
+    }
+}

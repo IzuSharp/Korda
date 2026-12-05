@@ -131,6 +131,8 @@ internal static partial class NameInspectionLiteral
             descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64), conversion) :
             descriptor.ClrType == typeof(bool) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Boolean), conversion) :
             descriptor.ClrType == typeof(bool?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableBoolean), conversion) :
+            descriptor.ClrType == typeof(decimal) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Decimal), conversion) :
+            descriptor.ClrType == typeof(decimal?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableDecimal), conversion) :
             descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text), conversion) :
             descriptor.ClrType == typeof(byte[]) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Binary), conversion) : throw new UnprovenOperand();
     }

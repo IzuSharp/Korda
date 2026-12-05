@@ -90,7 +90,11 @@ JsonModelCases.Run(args[0], pg, sqlite);
 DocumentProfileCases.Run(args[0], pg);
 MySqlJsonValueCases.Run(args[0]);
 SqliteJsonPathCases.Run(args[0]);
+SqliteJsonDocumentChoiceCases.Run(args[0]);
+SqliteJsonDecimalCases.Run(args[0]);
 SqliteJsonRegexCases.Run(args[0]);
+SqliteJsonColumnPathCases.Run(args[0]);
+SqliteJsonScalarWireCases.Run(args[0]);
 PostgresJsonValueCases.Run(args[0]);
 MySqlDocumentPathCases.Run(args[0], DatabaseFamily.MySql, DatabaseFamily.MariaDb);
 MySqlTemporalPrecisionCases.Run(args[0], DatabaseFamily.MySql);
@@ -133,6 +137,8 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
         {
             case ParameterNode p when documentParameter is not null: documentParameter(p); Write("?"); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue number }: text.Append(number.Value); break;
+            case LiteralNode { Value: TypedLiteral.BooleanValue boolean }: Write(boolean.Value ? "TRUE" : "FALSE"); break;
+            case LiteralNode { Value: TypedLiteral.DoubleValue number }: text.Append(number.Value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); break;
             case LiteralNode { Value: TypedLiteral.TextValue str }: text.Append("'").Append(str.Value.Replace("'", "''")).Append("'"); break;
             case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
             case SelectNode select:
@@ -161,6 +167,7 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
                 Visit(comparison.Right, 0); Write(")"); break;
             case CaseNode choice:
                 Write("CASE");
+                if (choice.Operand is { } operand) { Write(" "); Visit(operand, 0); }
                 foreach (var branch in choice.Branches) { Write(" WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); }
                 if (choice.Else != null) { Write(" ELSE "); Visit(choice.Else, 0); }
                 Write(" END"); break;
