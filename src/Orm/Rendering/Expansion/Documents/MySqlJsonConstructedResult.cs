@@ -11,7 +11,7 @@ internal static class MySqlJsonConstructedResult
         if (node.Arguments is not [JsonConstructionNode document, LiteralNode { Value: TypedLiteral.TextValue path }] ||
             SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlPath ||
             SqliteJsonSequenceWriter.Parse(path.Value, out _) is not { } steps ||
-            SqliteJsonFixedInput.Select(document, steps) is not { } item ||
+            SqliteJsonFixedInput.Select(document, steps, allowRowColumns: true) is not { } item ||
             SqlSemanticBuilder.RelationalFieldType(item) is not { } source ||
             Resolve(source, target, query, profile) is not { } result)
             return false;
@@ -26,7 +26,7 @@ internal static class MySqlJsonConstructedResult
             result.Codec is { } codec && !capabilities.Require("document.returning", result.Availability).RequiredCodecIds.Contains(codec))
             throw ExpansionSelect.Unsupported(profile, "document.returning.unimplemented-or-invalid-rule");
         MySqlJsonOutcomePolicy.Validate(node, writer);
-        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + "j";
+        string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported, document) + "j";
         string present = alias + ".present";
         string value = alias + ".item";
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0" + (omitNull ? " OR " + value + " IS NULL" : "") + " THEN ");
