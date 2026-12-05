@@ -1,0 +1,17 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow] internal sealed record ScalarTotals([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<decimal?> Values);
+
+internal static class NestedGroupedConversion
+{
+    internal static ScalarTotals Read(OrmSession session)
+    {
+        var source = Table.Define(Sql.Name("nested_sum_inputs"));
+        var operand = source.Column("v", SqlTypes.Int32);
+        return Sql.Select(Sql.Project<ScalarTotals>(Nested.Collect(
+            Sql.Select(Sql.Sum(operand).As("Total")).From(source).GroupBy(operand)
+            .Having(Sql.Count().Gt(Sql.Literal(1L))).OrderBy(operand.Asc())).As("Values"))).Single(session);
+    }
+}

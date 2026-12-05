@@ -169,7 +169,7 @@ internal static class NestedRowFactoryWriter
                 {
                     Line("        var discriminator = state.Shape.Columns[start].Type with { Nullability = SqlNullability.NonNull };");
                     Line("        if (discriminator.Id.Value != \"int64\") throw ShapeError();");
-                    Line("        var present = Leaf<long>(state, start, discriminator, null, false, bind);");
+                    Line("        var present = Leaf<long>(state, start, discriminator, state.Shape.Columns[start].ConversionId, false, bind);");
                 }
                 if (rowReader != null)
                     Line($"        var child = {rowReader}(state, shape.RowMembers, start, bind, path);");
@@ -306,7 +306,7 @@ internal static class NestedRowFactoryWriter
                     {
                         if (!nullable) read += " ?? throw Payload(ctx)";
                     }
-                    else if (nullable) read = "r.TokenType == global::System.Text.Json.JsonTokenType.Null ? default : " + read;
+                    else if (nullable) read = "r.TokenType == global::System.Text.Json.JsonTokenType.Null ? default(" + type + ") : " + read;
                     Line($"                value{i} = {read};");
                 }
                 if (m != null) Line("                break;");

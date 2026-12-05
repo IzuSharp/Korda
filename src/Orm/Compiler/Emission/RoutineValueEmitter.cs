@@ -40,15 +40,15 @@ internal static class RoutineValueEmitter
             parameters.Add($"{Orm}CapturedParameter<{carrier}> {parameter}");
             assignments.Add($"{field} = {parameter};");
             var sourceArguments = operation.Arguments;
-            bool comparison = slot.TypeSource is StructuralInputType.RoutineComparison or StructuralInputType.RoutineColumnComparison;
-            string snapshot = comparison || sourceArguments.Length == 1
+            bool rawArgument = slot.TypeSource is StructuralInputType.RoutineComparison or StructuralInputType.RoutineColumnComparison or StructuralInputType.UpdateAssignment;
+            string snapshot = rawArgument || sourceArguments.Length == 1
                 ? $"{Orm}ParameterCapture.Capture({declaration}, {raw})"
                 : $"{Orm}ParameterCapture.Capture<{carrier}>({string.Join(", ", sourceArguments.Select(argument =>
                     (argument.Parameter!.Ordinal == capture.ParameterOrdinal ? "value: " : "type: ") +
                     RuntimeValuePlanner.SourceExpression(argument).ToString()))})";
-            arguments.Add((operation.Syntax.SpanStart, $"{parameter}: {snapshot}"));
+            var target = rawArgument ? RuntimeValuePlanner.SourceExpression(slot.Argument) : (ExpressionSyntax)operation.Syntax;
+            arguments.Add((target.SpanStart, $"{parameter}: {snapshot}"));
             var frozen = SyntaxFactory.ParseExpression($"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.{field})");
-            var target = comparison ? RuntimeValuePlanner.SourceExpression(slot.Argument) : (ExpressionSyntax)operation.Syntax;
             replacements.Add(target, frozen);
         }
         foreach (var group in input.SurroundingTables.GroupBy(read => read.Local, SymbolEqualityComparer.Default))
@@ -63,13 +63,14 @@ internal static class RoutineValueEmitter
             foreach (var read in group)
                 replacements.Add((ExpressionSyntax)read.Syntax, SyntaxFactory.ParseExpression($"{state}.{field}"));
         }
-        string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
+        string resultType = input.Query is ReturningMutation<object> ? $"{Orm}ReturningMutation<{row}>" : $"{Orm}Query<{row}>";
+        string callback = $"global::System.Func<Args, {resultType}>";
         var replay = query.ReplaceNodes(replacements.Keys, (original, _) => replacements[original]);
         parameters.Add(callback + " replay");
         arguments.Add((int.MaxValue, $"replay: static {state} => {replay}"));
         fields.Add($"private readonly {callback} replay;");
         if (input.RelationCount == 0)
-            fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
+            fields.Add($"internal {resultType} Replay() => replay(this);");
         else
         {
             const string captureType = Orm + "Execution.CompiledRelationCapture";
@@ -87,10 +88,10 @@ internal static class RoutineValueEmitter
             {
                 fields.Add($"private readonly {captureType} following;");
                 assignments.Add($"following = new({after});");
-                fields.Add($"internal {Orm}Query<{row}> Replay() => ids.ReplayWithFollowing(following, this, replay);");
+                fields.Add($"internal {resultType} Replay() => ids.ReplayWithFollowing(following, this, replay);");
             }
             else
-                fields.Add($"internal {Orm}Query<{row}> Replay() => ids.Replay(this, replay);");
+                fields.Add($"internal {resultType} Replay() => ids.Replay(this, replay);");
         }
         assignments.Add("this.replay = replay;");
         string helpers = "internal readonly struct Args {\n" + string.Join("\n", fields) + "\ninternal Args(" +

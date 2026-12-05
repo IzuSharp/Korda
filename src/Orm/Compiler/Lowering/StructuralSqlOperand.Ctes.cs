@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -5,9 +7,54 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
+    private Dictionary<ILocalSymbol, Cte<object>> RetainedDefinitions { get; init; } = new(SymbolEqualityComparer.Default);
+
+    private Cte<object> RetainedCte(ILocalReferenceOperation read)
+    {
+        if (RetainedDefinitions.TryGetValue(read.Local, out var definition)) return definition;
+        if (NameInspectionLiteral.UnchangedLocalInitializer(read) is not IInvocationOperation declaration ||
+            matcher.Match(declaration.TargetMethod).Binding is not { OperationId: "cte.as", ReplayRecipeId: "Korda.Orm.Sql.Cte" })
+            throw UnprovedCte(read);
+        // The definition has already run in the caller. Its local and each alias keep distinct identities in static SQL.
+        long start = -((1L + read.Local.DeclaringSyntaxReferences[0].Span.Start) << 32);
+        using var ids = new RelationId.AllocationScope(start);
+        var body = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>())
+            { ReadProjectedColumns = true, RetainedDefinitions = RetainedDefinitions };
+        if (body.Read(declaration, declaration.Type!) is not Cte<object> result || !ReferenceEquals(result.Captured, ParameterValues.Empty))
+            throw UnprovedCte(read);
+        RetainedDefinitions.Add(read.Local, result);
+        return result;
+    }
+
+    private static Unproved UnprovedCte(IOperation at) =>
+        new(at, "ORMPC004", "The CTE requires a closed definition and an unchanged reference.");
+
     private bool TryReadCteQuery(IOperation input, out object? value)
     {
         value = null;
+        if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Arity: 1 } localType } readLocal &&
+            localType.ContainingAssembly.Identity.GetDisplayName() == typeof(Cte<>).Assembly.FullName)
+        {
+            if (localType.Name == nameof(Cte<object>))
+                value = RetainedCte(readLocal);
+            else if (localType.Name == nameof(CteReference<object>))
+            {
+                if (NameInspectionLiteral.UnchangedLocalInitializer(readLocal) is not IInvocationOperation alias ||
+                    matcher.Match(alias.TargetMethod).Binding is not { OperationId: "cte.reference-alias", ReplayRecipeId: "Korda.Orm.RelationalOperations.As" } ||
+                    alias.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is not ILocalReferenceOperation definition ||
+                    alias.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string name })
+                    throw UnprovedCte(readLocal);
+                var cte = RetainedCte(definition);
+                var identity = new RelationId(-1L - readLocal.Local.DeclaringSyntaxReferences[0].Span.Start);
+                value = new CteReference<object>(new(cte.Node.Id, identity, SqlName.Segment(name)), cte.Projection.Shape, ParameterValues.Empty);
+            }
+            if (value is not null)
+            {
+                TableReads.Add(readLocal);
+                IncludesStructuralQuery = true;
+                return true;
+            }
+        }
         if (input is IPropertyReferenceOperation { Property.GetMethod: { } getter, Instance: { } owner } &&
             matcher.Match(getter).Binding is { ReplayRecipeId: { } read } property &&
             property.ResultRuleId is "cte.query-model" or "metadata.cte-definition")

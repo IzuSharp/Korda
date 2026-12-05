@@ -1,8 +1,10 @@
 """Reject mixed cohorts before applying replacements or changing a retained generation."""
 import hashlib
 import json
+from pathlib import Path
 import shutil
 import subprocess
+import wide_nested_projections
 
 
 def verify(root, env):
@@ -47,12 +49,20 @@ class Queries {
 using Korda.Orm.Execution;
 class BadGrammar { public int Run(OrmSession s) => Sql.Queries(Sql.Select(Sql.One())).Block().Execute(s); }
 """
+    invalid_order = Path(__file__).with_name("InvalidCollectionOrder.cs.txt").read_text()
+    invalid_cte = Path(__file__).with_name("InvalidNestedCteScope.cs.txt").read_text()
+    invalid_stability = Path(__file__).with_name("InvalidNestedVolatile.cs.txt").read_text()
+
     def checksum(digest):
         return f'#pragma checksum "./Queries.cs" "{{8829d00f-11b8-4213-878b-770e8597ac16}}" "{digest}"\n'
 
     for source, code, detail in [
         (collision, "ORMPC017", "CS0101"),
         (bad_grammar, "ORMPC008", "A block entry must be a nonreturning mutation, DDL or control statement."),
+        (invalid_order, "ORMPC008", "KORM-NESTED-004 (collection.order-not-projectable)"),
+        (invalid_stability, "ORMPC008", "KORM-NESTED-004 (collection.stability)"),
+        (invalid_cte, "ORMPC008", "The referenced CTE is outside its lexical scope."),
+        (wide_nested_projections.invalid_source(), "ORMPC014", "The DTO requires exact mapped field types and constant aliases."),
         (checksum("00" * 32), "ORMPC023", "Companion.cs(1,1"),
     ]:
         companion.write_text(source)

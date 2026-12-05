@@ -1,0 +1,15 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CapturedNestedCollection
+{
+    internal static CaptureRows Read(Func<int> outer, Func<int> threshold, Func<OrmSession> session)
+    {
+        var scores = Table.Define(Sql.Name("captured_nested_scores"));
+        var value = scores.Column("score", SqlTypes.Int32);
+        return Sql.Select(Sql.Project<CaptureRows>(
+            Nested.Row(Sql.Project<Row<int>>(Sql.Value(outer()))).As("Header"),
+            Nested.Collect(Sql.Select(value).From(scores).Where(value.Gt(Sql.Value(threshold())))
+                .OrderBy(value.Asc())).As("Values"))).Single(session());
+    }
+}

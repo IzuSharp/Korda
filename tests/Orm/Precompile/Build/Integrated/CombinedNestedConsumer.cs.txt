@@ -1,0 +1,68 @@
+using System.Collections.Immutable;
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[DbRow] internal sealed record CombinedNestedRow(int Marker, [property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Observe C# callback order across capture, bind and session dispatch.")]
+internal static class CombinedNestedConsumer
+{
+    internal static void Verify(OrmSession session, DbConnection connection, SqlProfile profile, int sqliteParameterLimit = 32766)
+    {
+        if (RuntimeCombinedShape.Check(20, profile) != RuntimeCombinedShape.Check(40, profile))
+            throw new InvalidDataException("Changing the nullable threshold changed the SQL or its shape fingerprint.");
+        using var command = connection.CreateCommand();
+        void Write(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        Write("CREATE TABLE combined_parents(id INTEGER NOT NULL)");
+        Write("CREATE TABLE combined_children(parent INTEGER NOT NULL, score INTEGER, seq INTEGER NOT NULL)");
+        Write("INSERT INTO combined_parents VALUES (2),(1)");
+        Write("INSERT INTO combined_children VALUES (1,30,3),(1,20,2),(1,NULL,1)");
+        foreach (bool ordinary in new[] { true, false })
+        {
+            List<string> trace = [];
+            Func<int, int, List<string>, Func<string, int, int>, Func<Param<int>, ParameterValues>, Func<OrmSession>, List<CombinedNestedRow>> read = profile.Family switch
+            {
+                DatabaseFamily.Sqlite => ordinary ? OrdinaryCombinedCaptures.Read : CombinedNestedCaptures.Read,
+#if !KORDA_ORM_SQLITE_FIXTURE
+                DatabaseFamily.PostgreSql => ordinary ? OrdinaryCombinedPostgres.Read : CombinedNestedPostgres.Read,
+                DatabaseFamily.MySql => ordinary ? OrdinaryCombinedMysql.Read : CombinedNestedMysql.Read,
+                DatabaseFamily.MariaDb => ordinary ? OrdinaryCombinedMaria.Read : CombinedNestedMaria.Read,
+#endif
+                _ => throw new InvalidDataException("Unknown test family.")
+            };
+            int Evaluate(string role, int value) { trace.Add(role); return value; }
+            ParameterValues Bind(Param<int> shared) { trace.Add("bind"); return ParameterValues.Empty.With(shared, 0); }
+            OrmSession Open() { trace.Add("open"); return session; }
+            foreach (int threshold in new[] { 20, 40 })
+            {
+                trace.Clear();
+                var rows = read(threshold, sqliteParameterLimit, trace, Evaluate, Bind, Open);
+                if (rows.Count != 2 || rows.Any(row => row.Marker != 71) || !rows[1].Items.IsEmpty ||
+                    !rows[0].Items.SequenceEqual(threshold == 20 ? new[] { 0 } : Array.Empty<int>()) ||
+                    !trace.SequenceEqual(["outer value", "outer snapshot", "nested value", "nested snapshot", "bind", "open"]))
+                    throw new InvalidDataException("The nullable score, repeated handle, snapshot or terminal ran at a different position.");
+            }
+            trace.Clear();
+            try
+            {
+                read(20, sqliteParameterLimit, trace, Evaluate, _ =>
+                {
+                    trace.Add("bind");
+                    return ParameterValues.Empty.With(Sql.Param("shared", SqlTypes.Int32), 0);
+                }, Open);
+                throw new InvalidDataException("A different parameter satisfied the correlated source.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
+            if (!trace.SequenceEqual(["outer value", "outer snapshot", "nested value", "nested snapshot", "bind"]))
+                throw new InvalidDataException("The invalid shared handle changed the capture or session order.");
+            trace.Clear();
+            try { read(-1, sqliteParameterLimit, trace, Evaluate, Bind, Open); throw new InvalidDataException("A failing snapshot reached the connection."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.InnerException is FormatException { Message: "snapshot" }) { }
+            if (!trace.SequenceEqual(["outer value", "outer snapshot", "nested value", "nested snapshot"]))
+                throw new InvalidDataException("A bind or session callback ran after the score snapshot failed.");
+        }
+        Write("DROP TABLE combined_children");
+        Write("DROP TABLE combined_parents");
+    }
+}

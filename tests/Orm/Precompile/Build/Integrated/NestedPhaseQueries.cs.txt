@@ -1,0 +1,59 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class NestedPhaseQueries
+{
+    internal static List<PhaseBag> ByCte(OrmSession session)
+    {
+        var parents = Table.Define(Sql.Name("phase_parent"));
+        var children = Table.Define(Sql.Name("phase_child"));
+        var parent = parents.Column("id", SqlTypes.Int32);
+        var owner = children.Column("parent", SqlTypes.Int32);
+        var value = children.Column("v", SqlTypes.Int32);
+        var all = Sql.Cte("all_children", Sql.Select(value.As("v"), owner.As("p")).From(children));
+        var input = all.As("input");
+        var cte = Sql.Cte("visible_children", Sql.Select(input.Column("v", SqlTypes.Int32).As("v"),
+            input.Column("p", SqlTypes.Int32).As("p")).From(input));
+        var visible = cte.As("visible");
+        return Sql.Select(Sql.Project<PhaseBag>(Nested.Collect(
+            Sql.Select(visible.Column("v", SqlTypes.Int32)).From(visible)
+                .Where(visible.Column("p", SqlTypes.Int32).Eq(parent)).OrderBy(visible.Column("v", SqlTypes.Int32).Asc())
+                .With(all, cte)).As("Values"))).From(parents).OrderBy(parent.Asc()).ToList(session);
+    }
+
+    internal static List<PhaseBag> ByPhase(OrmSession session)
+    {
+        var parents = Table.Define(Sql.Name("phase_parent"));
+        var children = Table.Define(Sql.Name("phase_child"));
+        var parent = parents.Column("id", SqlTypes.Int32);
+        var owner = children.Column("parent", SqlTypes.Int32);
+        var value = children.Column("v", SqlTypes.Int32);
+        var sequence = children.Column("seq", SqlTypes.Int32);
+        return Sql.Select(Sql.Project<PhaseBag>(Nested.Collect(
+            Sql.Select(value).From(children).Where(owner.Eq(parent))
+                .Qualify(Sql.RowNumber().Over(Sql.Window().OrderBy(sequence.Asc())).Le(Sql.Literal(2L)))
+                .DistinctOn(value).OrderBy(value.Asc())).As("Values"))).From(parents).OrderBy(parent.Asc()).ToList(session);
+    }
+
+    internal static PhaseBag UncorrelatedPhase(OrmSession session)
+    {
+        var children = Table.Define(Sql.Name("phase_child"));
+        var value = children.Column("v", SqlTypes.Int32);
+        var sequence = children.Column("seq", SqlTypes.Int32);
+        return Sql.Select(Sql.Project<PhaseBag>(Nested.Collect(
+            Sql.Select(value).From(children)
+                .Qualify(Sql.RowNumber().Over(Sql.Window().OrderBy(sequence.Asc())).Le(Sql.Literal(2L)))
+                .DistinctOn(value).OrderBy(value.Asc())).As("Values"))).Single(session);
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Auto)]
+    internal static PhaseBag InvalidWrite(OrmSession session)
+    {
+        var children = Table.Define(Sql.Name("phase_child"));
+        var value = children.Column("v", SqlTypes.Int32);
+        var changed = Sql.Cte("changed", Sql.DeleteFrom(children).AllRows().Returning(Sql.Project<int>(value.As("deleted"))));
+        var deleted = changed.As("d");
+        return Sql.Select(Sql.Project<PhaseBag>(Nested.Multiset(
+            Sql.Select(deleted.Column("deleted", SqlTypes.Int32)).From(deleted).With(changed)).As("Values"))).Single(session);
+    }
+}

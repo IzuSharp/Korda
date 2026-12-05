@@ -1,0 +1,26 @@
+using Korda.Orm;
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Inspect ordinary shared-slot occurrences and the full SQL and shape fingerprint.")]
+internal static class RuntimeCombinedShape
+{
+    internal static string Check(int threshold, SqlProfile profile)
+    {
+        var parents = Table.Define(Sql.Name("combined_parents"));
+        var children = Table.Define(Sql.Name("combined_children"));
+        var parent = parents.Column("id", SqlTypes.Int32);
+        var owner = children.Column("parent", SqlTypes.Int32);
+        var score = children.Column("score", SqlTypes.NullableInt32);
+        var seq = children.Column("seq", SqlTypes.Int32);
+        var shared = Sql.Param("shared", SqlTypes.Int32);
+        var query = Sql.Select(Sql.Project<CombinedNestedRow>(
+            Sql.Value(71, SqlTypes.Int32).As("Marker"),
+            Nested.Collect(Sql.Select(Sql.Value(shared)).From(children).Where(owner.Eq(parent)
+                .And(score.Gt(Sql.Value((int?)threshold, SqlTypes.NullableInt32)))).OrderBy(seq.Asc())).As("Items")))
+            .From(parents).Where(parent.Gt(shared)).OrderBy(parent.Asc());
+        var template = SqlRenderer.Render(query, profile);
+        int expected = profile.Family == DatabaseFamily.MariaDb ? 3 : 2;
+        if (template.Parameters.Count(p => p.Slot == shared.Id) != expected)
+            throw new InvalidDataException("An encoded cell, budget guard or outer predicate lost its shared handle.");
+        return template.Id.Value;
+    }
+}

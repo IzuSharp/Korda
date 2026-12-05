@@ -32,6 +32,9 @@ internal static partial class ExplicitScalarEmitter
             edits = edits.Append(new(new(span.Start - query.SpanStart, span.Length),
                 $"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({input}.Raw)"));
         }
+        edits = edits.Concat(window.ValueCalls.Select((value, i) => new TextChange(
+            new(value.Call.Syntax.SpanStart - query.SpanStart, value.Call.Syntax.Span.Length),
+            $"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({input}.V{i})")));
         return "static " + input + " => " + source.WithChanges(edits.OrderBy(edit => edit.Span.Start));
     }
 
@@ -40,7 +43,7 @@ internal static partial class ExplicitScalarEmitter
         var types = window.Parameters.Select(p => p.SourceType).ToArray();
         var raw = window.Raw;
         var rawKeyword = raw?.Carrier.SourceKeyword(raw.Argument.Parameter!.Type);
-        string[] tokens = raw is null ? types : [rawKeyword!, .. types];
+        string[] tokens = [.. window.Captures.Select(c => c.Carrier.SourceKeyword(c.Argument.Parameter!.Type)), .. types];
         var snapshots = new StringBuilder("internal readonly struct Args(");
         snapshots.AppendJoin(", ", tokens.Select((type, i) => $"{Orm}CapturedParameter<{type}> c{i}"));
         snapshots.AppendLine(") {");
@@ -65,6 +68,15 @@ internal static partial class ExplicitScalarEmitter
             string member = raw.Descriptor == SqlTypes.NullableText.Descriptor ? nameof(SqlTypes.NullableText) : raw.Carrier.Member;
             firstReads.Add($"{Orm}ParameterCapture.Capture({Orm}SqlTypes.{member}, raw)");
         }
+        foreach (var (value, i) in window.ValueCalls.Select((v, i) => (v, i)))
+        {
+            string keyword = value.Carrier.SourceKeyword(value.Argument.Parameter!.Type);
+            string tokenType = $"{Orm}CapturedParameter<{keyword}>";
+            handles.Add($"{tokenType} V{i}");
+            reads.Add((value.Call.Syntax.SpanStart, $"{tokenType} value{i}"));
+            firstReads.Add($"value{i}");
+            snapshots.AppendLine($"    internal static {tokenType} Capture{i}({keyword} value, {Orm}SqlType<{keyword}> type) => {Orm}ParameterCapture.Capture(type, value);");
+        }
         string inputFields = string.Join(", ", handles);
         string originalArguments = string.Join(", ", reads.OrderBy(read => read.Start).Select(read => read.Text));
         string retained = string.Join(", ", firstReads);
@@ -75,7 +87,7 @@ internal static partial class ExplicitScalarEmitter
             """);
     }
 
-    private static string BindWindow(int profile, RenderedPlan template, BoundaryLayout layout, int inputs)
+    private static string BindWindow(int profile, RenderedPlan template, BoundaryLayout layout, int inputs, bool usesValueCalls)
     {
         // The ordinary Bind reads each physical occurrence and applies its constraints
         // before advancing to the next. Preserve the first missing/invalid input.
@@ -86,7 +98,7 @@ internal static partial class ExplicitScalarEmitter
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
             int input = token.LogicalSlot;
             if (seen.Add(input)) source.AppendLine(token.SourceKind == TokenSourceKind.CaptureSlot
-                ? $"        var c{input} = source.Handles.Raw;"
+                ? $"        var c{input} = source.Handles.{(usesValueCalls ? "V" + token.SourceId : "Raw")};"
                 : $"        var c{input} = values.GetCaptured(source.Handles.H{token.SourceId});");
             source.AppendLine($"        {Orm}ParameterCapture.Validate(in c{input}, Template{profile}.Parameters[{occurrence.Ordinal}]);");
         }

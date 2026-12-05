@@ -17,8 +17,9 @@ internal static class ExplicitScalarCompiler
             return ExplicitListCompiler.Compile(model, site, terminal, source, membership, profiles, rejected, token);
         var row = source.IsCommand ? ((INamedTypeSymbol)source.Handles[0].Type!).TypeArguments.Single() : terminal.TargetMethod.TypeArguments.Single();
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
-        var runtimeType = source.Mutation?.Parameters[0].Descriptor ?? source.ValueType.Descriptor;
-        var descriptor = SqlTypeDescriptor.FromMetadata(runtimeType.Id, identity, runtimeType.Nullability, runtimeType.Facets);
+        var runtimeType = source.ParameterGroup?.Parameters[0].Descriptor ?? source.ValueType!.Descriptor;
+        var descriptor = source.ParameterGroup is not null ? runtimeType :
+            SqlTypeDescriptor.FromMetadata(runtimeType.Id, identity, runtimeType.Nullability, runtimeType.Facets);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
@@ -36,8 +37,8 @@ internal static class ExplicitScalarCompiler
         }
         else if (source.Window is { } window)
         {
-            shape = window.Body.Projection.Shape;
-            node = window.Body.Node;
+            shape = window.Body.DeclaredResult;
+            node = window.Body.StatementNode;
         }
         else
         {
@@ -56,8 +57,10 @@ internal static class ExplicitScalarCompiler
         string resultIdentity = shape is null ? "nonquery" : identity.CanonicalName;
         ImmutableArray<SqlTypeDescriptor> descriptors = source.ParameterGroup is { } declared ? [.. declared.Parameters.Select(p => p.Descriptor)] : [descriptor];
         var raw = source.Window?.Raw;
-        int capturesCount = raw is null ? 0 : 1;
-        if (raw is not null) descriptors = descriptors.Insert(0, raw.Descriptor);
+        var valueCalls = source.Window?.ValueCalls ?? [];
+        var captures = source.Window?.Captures ?? [];
+        int capturesCount = captures.Length;
+        descriptors = [.. captures.Select(c => c.Descriptor), .. descriptors];
         foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
             p =>
             {
@@ -74,7 +77,7 @@ internal static class ExplicitScalarCompiler
             layouts.Add(new(0, profile.Name), new(template.Id, [], [.. template.Parameters.Select(p =>
             {
                 int slot = (int)p.Slot.Value - 1;
-                return slot < capturesCount ? new OccurrenceTokenBinding(p.Ordinal, slot, -1, TokenSourceKind.CaptureSlot, slot, slot) :
+                return slot < capturesCount ? new OccurrenceTokenBinding(p.Ordinal, slot, -1, TokenSourceKind.CaptureSlot, slot, 0) :
                     new OccurrenceTokenBinding(p.Ordinal, slot, -1, TokenSourceKind.ExplicitParameterInput, slot - capturesCount, slot);
             })]));
         }
@@ -82,10 +85,33 @@ internal static class ExplicitScalarCompiler
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
         var frozen = ImmutableArray<CaptureSlot>.Empty;
         var groups = ImmutableArray<EvaluationGroup>.Empty;
-        if (raw is not null)
+        var reads = source.Handles.Concat(source.ParameterGroup?.Declarations ?? []).OrderBy(r => r.Syntax.SpanStart).ToArray();
+        var readSteps = new Dictionary<Microsoft.CodeAnalysis.Text.TextSpan, int>();
+        if (capturesCount > 0)
         {
             var planner = new ScalarExpressionPlanner(model, site, matcher, token);
-            planner.FreezeWindowArgument(raw);
+            if (raw is not null)
+            {
+                planner.FreezeWindowArgument(raw);
+                foreach (var read in reads)
+                    readSteps.Add(read.Syntax.Span, planner.Groups.Single().Inputs.Single(input =>
+                        input.SourceSpan.Contains(read.Syntax.Span)).EvaluationStepOrdinal);
+            }
+            else
+            {
+                // The original query interleaves handle/field reads and snapshot callbacks in C# source order.
+                var sourceOrder = valueCalls.Select(c => (IOperation)c.Call).Concat(reads).OrderBy(input => input.Syntax.SpanStart);
+                foreach (var input in sourceOrder)
+                {
+                    if (input is ILocalReferenceOperation)
+                    {
+                        int index = planner.Steps.Count;
+                        readSteps.Add(input.Syntax.Span, index);
+                        planner.Steps.Add(new(index, EvaluationStepKind.Value, input.Syntax.Span, [], input.Type));
+                    }
+                    else planner.FreezeWindowArgument(valueCalls.Single(c => ReferenceEquals(c.Call, input)));
+                }
+            }
             frozen = planner.Captures.ToImmutable();
             groups = planner.Groups;
             steps.AddRange(planner.Steps);
@@ -97,9 +123,8 @@ internal static class ExplicitScalarCompiler
             return index;
         }
         int[] receiverSteps = source.Receiver is { } receiver ? [Step(EvaluationStepKind.Value, receiver)] : [];
-        var reads = source.Handles.Concat(source.ParameterGroup?.Declarations ?? []).OrderBy(r => r.Syntax.SpanStart);
-        var readSteps = reads.ToDictionary(r => r.Syntax.Span, r => raw is null ? Step(EvaluationStepKind.Value, r, receiverSteps) :
-            groups.Single().Inputs.Single(input => input.SourceSpan.Contains(r.Syntax.Span)).EvaluationStepOrdinal);
+        if (capturesCount == 0)
+            foreach (var read in reads) readSteps.Add(read.Syntax.Span, Step(EvaluationStepKind.Value, read, receiverSteps));
         var handleSteps = source.Handles.Select(h => readSteps[h.Syntax.Span]).ToArray();
         // A later Bind reads the immutable template. Its factory and profile already ran
         // at the declaration, even if previous bindings failed or never ran.
