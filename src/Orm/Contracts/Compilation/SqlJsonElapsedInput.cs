@@ -58,6 +58,64 @@ internal static class SqlJsonElapsedInput
         }
         Int128 time = ((Int128)hours * 3600 + minutes * 60 + whole) * 1_000_000 + fraction;
         if (negative) time = -time;
+        return TryFinish(days, time, precision, requireInt64DayPart, out value);
+    }
+
+    // Only the scalar text reaches PostgreSQL's ISO interval parser. A serialized
+    // JSON string starts with a quote and follows the ordinary conversion-error path.
+    internal static bool TryIsoDuration(JsonElement item, int precision, out long? value)
+    {
+        value = null;
+        if (item.ValueKind != JsonValueKind.String) return false;
+        var text = item.GetString().AsSpan();
+        if (text.Length < 3 || text[0] != 'P') return false;
+        var fields = text[1..];
+        bool clock = false, explicitPlus = false;
+        int last = -1, days = 0;
+        Int128 micros = 0;
+        while (!fields.IsEmpty)
+        {
+            if (fields[0] == 'T')
+            {
+                if (clock || fields.Length == 1) return false;
+                fields = fields[1..];
+                clock = true;
+            }
+            int end = fields.IndexOfAny("WDHMS");
+            if (end <= 0) return false;
+            char unit = fields[end];
+            int order = "WDHMS".IndexOf(unit);
+            if (order <= last || clock != (order >= 2) || unit == 'W' && fields.Length != end + 1) return false;
+            last = order;
+            var number = fields[..end];
+            fields = fields[(end + 1)..];
+            bool negative = number.StartsWith("-");
+            // PostgreSQL's ISO field parser accepts a minus or unsigned digits.
+            bool positiveSign = number.StartsWith("+");
+            explicitPlus |= positiveSign;
+            if (negative || positiveSign) number = number[1..];
+            int point = number.IndexOf('.');
+            if (!Digits(point < 0 ? number : number[..point], clock ? 9 : 8, out long amount)) return false;
+            long fraction = 0;
+            if (point >= 0)
+            {
+                var decimals = number[(point + 1)..];
+                if (unit != 'S' || !Digits(decimals, 6, out fraction)) return false;
+                for (int i = decimals.Length; i < 6; i++) fraction *= 10;
+            }
+            if (negative) { amount = -amount; fraction = -fraction; }
+            if (unit is 'W' or 'D') days = (int)(unit == 'W' ? amount * 7 : amount);
+            else micros += (Int128)amount * (unit == 'H' ? 3_600 : unit == 'M' ? 60 : 1) * 1_000_000 + fraction;
+        }
+        if (explicitPlus) return true;
+        if (!TryFinish(days, micros, precision, requireInt64DayPart: true, out long elapsed)) return false;
+        value = elapsed;
+        return true;
+    }
+
+    private static bool TryFinish(int days, Int128 time, int precision, bool requireInt64DayPart, out long value)
+    {
+        value = 0;
         int scale = 1;
         for (int i = precision; i < 6; i++) scale *= 10;
         Int128 adjusted = time + (time < 0 ? -scale / 2 : scale / 2);

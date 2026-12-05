@@ -31,6 +31,8 @@ internal static class SqlJsonIntervalLiteral
         if (item.ValueKind is JsonValueKind.True or JsonValueKind.False ||
             !query && item.ValueKind is JsonValueKind.Array or JsonValueKind.Object)
             return (SqlJsonFixedMatch.Error, 0);
+        if (SqlJsonElapsedInput.TryIsoDuration(item, precision, out long? isoDuration))
+            return !query && isoDuration.HasValue ? (SqlJsonFixedMatch.Value, isoDuration.Value) : (SqlJsonFixedMatch.Error, 0);
         return SqlJsonElapsedInput.TryMicroseconds(item, precision, out long micros) ? (SqlJsonFixedMatch.Value, micros) : null;
     }
 }

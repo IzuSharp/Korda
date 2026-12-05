@@ -105,9 +105,14 @@ internal static partial class Program
             .DefaultOnError(Sql.Literal((TimeSpan?)TimeSpan.FromMinutes(2), type));
         var template = SqlRenderer.Render(Sql.Select(field), services.Profile);
         var input = ParameterValues.Empty.With(document, (JsonText?)Sql.Json(
-            """{"v":"-1 day +02:03:04.555555","a":[[12]],"unknown":"-1 day 02:03:04","n":null}"""));
+            """{"v":"-1 day +02:03:04.555555","a":[[12]],"iso":"P-1DT2H-3M-4.555555S","unknown":"-1 day 02:03:04","n":null}"""));
         Check(template.Bind(input.With(selector, "$.v")).Single(session) == TimeSpan.FromMilliseconds(-79_015_444));
         Check(template.Bind(input.With(selector, "$.a")).Single(session) == TimeSpan.FromSeconds(12));
+        // The ISO interval parser accepts scalar text; serialized JSON_QUERY keeps its quotes.
+        Check(template.Bind(input.With(selector, "$.iso")).Single(session) == TimeSpan.FromMinutes(2));
+        var value = Sql.JsonValue(doc, path).Returning(type).NullOnError();
+        Check(SqlRenderer.Render(Sql.Select(value), services.Profile).Bind(input.With(selector, "$.iso")).Single(session)
+            == TimeSpan.FromMilliseconds(-79_384_556));
         Check(template.Bind(input.With(selector, "$.missing")).Single(session) == TimeSpan.FromMinutes(1));
         Check(template.Bind(input.With(selector, "strict $.missing")).Single(session) == TimeSpan.FromMinutes(2));
         Check(template.Bind(input.With(selector, "$.n")).Single(session) == TimeSpan.FromMinutes(2));
