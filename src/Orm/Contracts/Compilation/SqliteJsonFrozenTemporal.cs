@@ -62,6 +62,11 @@ internal static class SqliteJsonFrozenTemporal
         {
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty(constraint.Name!, out item)) return;
         }
+        // PostgreSQL's date input ignores the punctuation of singleton arrays.
+        // VALUE still treats a selected container as a SQL/JSON conversion error.
+        if (!mysql && constraint.IsQuery && constraint.ResultType.Id.Value == "date")
+            while (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1)
+                item = item[0];
         if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False) return;
         if (!constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array) return;
         if (checkValueContext)

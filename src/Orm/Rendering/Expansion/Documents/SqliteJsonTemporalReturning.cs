@@ -64,7 +64,8 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
             (Kind == "date" ? "length(word)=10" : "length(word)>=19") +
                 " AND substr(word,5,1)='-' AND substr(word,8,1)='-' AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
 
-        string accepted = Kind == "date" ? "json_type(j) IN ('text','integer','real')" : "json_type(j)='text'";
+        string accepted = Kind == "date" ? query ? "json_type(j) IN ('text','integer','real','array')" :
+            "json_type(j) IN ('text','integer','real')" : "json_type(j)='text'";
         writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? "1" : "0")} " +
             $"WHEN {accepted} THEN (SELECT CASE WHEN {valid} THEN ");
         if (Kind == "timestamptz") WriteBoundInstant(writer);
@@ -81,18 +82,20 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         writer.Write(" ELSE 1 END FROM (SELECT word,CAST(substr(word,1,4) AS INTEGER) AS y," +
             "CAST(substr(word,6,2) AS INTEGER) AS m,CAST(substr(word,9,2) AS INTEGER) AS d " +
             "FROM (");
-        if (Kind == "date") WriteFrozenDateWord(writer);
+        if (Kind == "date") WriteFrozenDateWord(query, writer);
         else writer.Write("SELECT j ->> '$' AS word");
         writer.Write("))) ELSE 1 END");
     }
 
-    private static void WriteFrozenDateWord(ISqlWriter writer)
+    private static void WriteFrozenDateWord(bool query, ISqlWriter writer)
     {
         // Bind proves each selected item. ISO input keeps its original month/day
         // validation. An unscaled six-digit calendar follows PostgreSQL's 1970 pivot.
-        writer.Write("""
-            WITH date_word(w) AS (SELECT CASE json_type(j) WHEN 'text' THEN j ->> '$'
-              ELSE CAST(CAST(j ->> '$' AS INTEGER) AS TEXT) END),
+        string descend = query ? " UNION ALL SELECT v -> 0 FROM date_item WHERE json_type(v)='array' AND json_array_length(v)=1" : "";
+        writer.Write($$"""
+            WITH RECURSIVE date_item(v) AS (SELECT j{{descend}}),
+            date_word(w) AS (SELECT CASE json_type(v) WHEN 'text' THEN v ->> '$' WHEN 'integer' THEN CAST(v ->> '$' AS TEXT)
+              WHEN 'real' THEN CAST(CAST(v ->> '$' AS INTEGER) AS TEXT) END FROM date_item WHERE json_type(v)<>'array'),
             pieces(w,a,b,y) AS (SELECT w,substr(w,1,instr(w,' ')-1),
               substr(w,instr(w,' ')+1,length(w)-instr(w,' ')-5),substr(w,-4) FROM date_word),
             fields(w,y,mon,day) AS (SELECT w,y,
