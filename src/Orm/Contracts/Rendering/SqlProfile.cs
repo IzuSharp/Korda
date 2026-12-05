@@ -41,7 +41,13 @@ public sealed record SqlProfile(DatabaseFamily Family, Version MinimumVersion,
     internal const string SqliteMathFunctions = "sqlite.enable_math_functions";
 
     internal bool AcceptsAdditionalSetting(string key, string value) =>
-        Family == DatabaseFamily.PostgreSql && key == PostgreSqlTimeZone && value == "UTC" ||
+        Family == DatabaseFamily.PostgreSql && key switch
+        {
+            PostgreSqlTimeZone => value == "UTC",
+            PostgreSqlIdentifierSettings.Length => PostgreSqlIdentifierSettings.ValidLength(value),
+            PostgreSqlIdentifierSettings.Encoding => PostgreSqlIdentifierSettings.ValidEncoding(value),
+            _ => false
+        } ||
         Family == DatabaseFamily.Sqlite && key == SqliteMathFunctions && value is "0" or "1" ||
         (Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) && key switch
         {

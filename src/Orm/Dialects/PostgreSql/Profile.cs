@@ -34,6 +34,11 @@ internal sealed class PostgreSqlRules : IDialectRules
         foreach (var (key, value) in PostgreSqlProfile.RequiredSettings)
             if (profile.Settings.GetValueOrDefault(key) != value) throw Invalid(key, value);
 
+        if (!PostgreSqlIdentifierSettings.HasCompleteFacts(profile) || profile.Settings.Any(pair =>
+            pair.Key is PostgreSqlIdentifierSettings.Length or PostgreSqlIdentifierSettings.Encoding &&
+            !profile.AcceptsAdditionalSetting(pair.Key, pair.Value)))
+            throw Invalid(PostgreSqlIdentifierSettings.Length, "a positive byte limit paired with the database encoding");
+
         return ExpansionCatalog.Describe(profile);
 
         KordaOrmException Invalid(string setting, string required) => new("KORM-DIALECT-003", setting,
