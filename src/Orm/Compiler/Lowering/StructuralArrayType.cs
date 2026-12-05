@@ -15,6 +15,10 @@ internal abstract class StructuralArrayType
     internal abstract StructuralQuantifiedArray Quantify(IInvocationOperation call, object? input);
     internal abstract TableFunction Unnest(object? source, IOperation at);
     internal abstract object Apply(IInvocationOperation call, object?[] values);
+    internal abstract object DeclareLambda(string name, string variable, object?[] arguments, IOperation at);
+    internal abstract object ApplyLambda(string name, object? array, object?[] arguments, IOperation at);
+    internal abstract object MapFrom<TSource>(SqlArrayType<SqlArray<TSource>, TSource> source, Field<SqlArray<TSource>> array,
+        object? mapper, IOperation at);
 
     internal static StructuralArrayType Create(SqlTypeDescriptor type, IOperation at)
     {
@@ -51,6 +55,16 @@ internal abstract class StructuralArrayType
 
         internal override IField NamedParameter(SlotId id, string name) => new Field<SqlArray<T>>(type.Type,
             SqlSemanticBuilder.Parameter(id, Descriptor) with { DeclaredName = name }, ParameterValues.Empty);
+
+        internal override object DeclareLambda(string name, string variable, object?[] arguments, IOperation at) =>
+            StructuralArrayLambdas.Declare(name, variable, type.Element, arguments, at);
+
+        internal override object ApplyLambda(string name, object? array, object?[] arguments, IOperation at) =>
+            array is Field<SqlArray<T>> typed ? StructuralArrayLambdas.OnArray(name, type, typed, arguments, at) :
+                throw StructuralArrayLambdas.Unknown(at);
+
+        internal override object MapFrom<TSource>(SqlArrayType<SqlArray<TSource>, TSource> source, Field<SqlArray<TSource>> array,
+            object? mapper, IOperation at) => StructuralArrayLambdas.Map(source, array, type, mapper, at);
 
         internal override StructuralQuantifiedArray Quantify(IInvocationOperation call, object? input) =>
             StructuralQuantifiedArray.Create(call, type, input);

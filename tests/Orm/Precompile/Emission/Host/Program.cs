@@ -191,6 +191,13 @@ catch (Korda.Orm.Precompile.Protocol.ProtocolException error) when (error.Code =
 
 var first = replacements[0];
 Reject(() => RewriteVerifier.Apply(compilation, [first, first]));
+var second = replacements.First(other => other.Original != first.Original);
+try
+{
+    RewriteVerifier.Apply(compilation, [first, second with { GeneratedPath = first.GeneratedPath }]);
+    throw new InvalidOperationException("Two distinct sites were allowed to claim one generated document.");
+}
+catch (RebindException error) when (error.Code == "ORMPC023" && error.Diagnostic.Location.IsInSource) { }
 Reject(() => RewriteVerifier.Apply(compilation, [first with { GeneratedSource = first.GeneratedSource + "#error invalid" }]));
 CheckOverloadChange();
 ExplicitBindingCases.Verify(compilation, catalog);

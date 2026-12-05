@@ -110,6 +110,17 @@ internal static partial class NameInspectionLiteral
             bindings.Add(method);
             return Sql.Literal(number);
         }
+        if (method.ResultRuleId == "literal.descriptor" && call.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_Int32 }] &&
+            call.SemanticModel is { } model)
+        {
+            var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+            if (args is [var value, var type] && value.Value.ConstantValue is { HasValue: true, Value: int i } &&
+                ScalarExpressionPlanner.KnownDescriptor(model, type.Value, nameof(SqlTypes.Int32)))
+            {
+                bindings.Add(method);
+                return Sql.Literal(i, SqlTypes.Int32);
+            }
+        }
         if (allowAlias && method.ResultRuleId == "field.alias")
         {
             var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();

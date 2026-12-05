@@ -10,6 +10,7 @@ internal sealed class DdlScanner
     }
     private readonly Dictionary<string, List<Token>> columns = new(StringComparer.OrdinalIgnoreCase);
     private readonly string sql;
+    internal int ForeignKeyCount { get; }
 
     internal DdlScanner(string sql)
     {
@@ -37,6 +38,7 @@ internal sealed class DdlScanner
                 }
                 continue;
             }
+            if (depth == 1 && declaration.Count > 0 && t.Is("REFERENCES")) ForeignKeyCount++;
             if (t.Is("(")) depth++;
             declaration.Add(t);
         }

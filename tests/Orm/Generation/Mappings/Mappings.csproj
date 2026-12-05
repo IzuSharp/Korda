@@ -10,7 +10,11 @@
     <ProjectReference Include="../../../../src/Orm/Execution/Korda.Orm.Execution.csproj" />
     <ProjectReference Include="../../Rendering/Korda.Orm.Rendering.Tests.csproj" />
     <ProjectReference Include="../../../../src/Orm/Language/Korda.Orm.Language.csproj" />
-    <ProjectReference Include="../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" Condition="'$(MappingCase)' != 'NO_GENERATOR'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MappingCase)' == 'NO_GENERATOR'">
+    <Compile Remove="Program.cs;Rows.cs;SnapshotChecks.cs" />
+    <Compile Include="ManualConsumer.cs.txt" />
   </ItemGroup>
   <ItemGroup Condition="'$(FixtureSchema)' != ''">
     <AdditionalFiles Include="$(FixtureSchema)" />

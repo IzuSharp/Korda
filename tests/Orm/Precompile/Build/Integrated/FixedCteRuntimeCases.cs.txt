@@ -1,0 +1,23 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class FixedCteRuntimeCases
+{
+    internal static (long Marker, List<int> Values) Present(OrmSession session)
+    {
+        var declaration = Sql.Cte("items", Sql.Select(Sql.Literal(19, SqlTypes.Int32).As("entry")))
+            .Materialize(CteMaterialization.Materialized);
+        var row = declaration.As("r");
+        return (Table.Define(Sql.Name("marker")).Id.Value,
+            Sql.Select(row.Column("entry", SqlTypes.Int32)).From(row).With(declaration).ToList(session));
+    }
+
+    internal static (long Marker, List<int> Values) Empty(OrmSession session)
+    {
+        var declaration = Sql.Cte("items", Sql.Select(Sql.Literal(19).As("entry")).Where(Sql.False()))
+            .Materialize(CteMaterialization.NotMaterialized);
+        var row = declaration.As("r");
+        return (Table.Define(Sql.Name("marker")).Id.Value,
+            Sql.Select(row.Column("entry", SqlTypes.Int32)).From(row).With(declaration).ToList(session));
+    }
+}

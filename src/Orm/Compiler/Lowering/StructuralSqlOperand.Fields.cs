@@ -112,7 +112,8 @@ internal sealed partial class StructuralSqlOperand
             (bindingRow.ResultRuleId == "arithmetic.parameter" && (windowHandles is not null || readingFrozenValues) ||
              bindingRow.ResultRuleId?.StartsWith("arithmetic.promote.", StringComparison.Ordinal) == true &&
              method.Parameters is [{ Type.Name: nameof(Field<int>) }, { Type.Name: nameof(Field<int>) }] &&
-             (windowHandles is not null || readingFrozenValues || call.Arguments.Any(a => a.Value is IInvocationOperation window &&
+             (windowHandles is not null || readingFrozenValues || lambdaArguments.Count != 0 ||
+              call.Arguments.Any(a => a.Value is IInvocationOperation window &&
                  window.TargetMethod.Name == nameof(RelationalOperations.Over) &&
                  matcher.Match(window.TargetMethod).Binding?.ResultRuleId == "window.closed"))) &&
             recipe == bindingRow.SemanticRecipeId && recipe == $"Korda.Orm.NumericFields.{method.Name}" &&

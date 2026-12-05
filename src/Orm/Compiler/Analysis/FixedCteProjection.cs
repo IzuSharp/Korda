@@ -8,8 +8,8 @@ using Microsoft.CodeAnalysis.Text;
 namespace Korda.Orm.Compiler.Analysis;
 
 internal sealed record FixedCteProjection(IInvocationOperation With, LocalDeclarationStatementSyntax Definition,
-    LocalDeclarationStatementSyntax Reference, Cte<DynamicRecord> Cte, string Alias, string Column,
-    Query<int> Query, ImmutableArray<string> Recipes, TextSpan Region)
+    LocalDeclarationStatementSyntax Reference, Query<int> Query, int RelationCount,
+    ImmutableArray<string> Recipes, TextSpan Region)
 {
     internal static FixedCteProjection? Read(SemanticModel model, IInvocationOperation terminal, IInvocationOperation with, MethodBinding append,
         KnownMethodMatcher matcher, CancellationToken token, out string? diagnostic)
@@ -23,6 +23,7 @@ internal sealed record FixedCteProjection(IInvocationOperation With, LocalDeclar
             consume.ContainsDirectives || consume.DescendantNodes().Any(n => n is AnonymousFunctionExpressionSyntax) ||
             block.DescendantNodes().Any(n => n is GotoStatementSyntax or LabeledStatementSyntax))
             return null;
+        using var relations = new RelationId.AllocationScope();
         var records = ImmutableArray.CreateBuilder<string>();
         if (NameInspectionLiteral.FreezeCte(defCall, matcher, out var entries, out var invalid) is not { } cte)
         {
@@ -47,7 +48,7 @@ internal sealed record FixedCteProjection(IInvocationOperation With, LocalDeclar
             records.Add("Korda.Orm.CteReference.Column");
             records.Add(append.ReplayRecipeId!);
             diagnostic = null;
-            return new(with, definition, reference, cte, alias, name, query, records.ToImmutable(),
+            return new(with, definition, reference, query, relations.Used, records.ToImmutable(),
                 TextSpan.FromBounds(definition.SpanStart, terminal.Syntax.Span.End));
         }
         catch (Exception e) when (e is ArgumentException or KordaOrmException) { diagnostic = "ORMPC008"; return null; }

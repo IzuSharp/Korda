@@ -37,7 +37,6 @@ internal static class ScalarLiteralCases
         MutationModelSourceCases.Verify(basis, profiles);
         MergeModelCases.Verify(basis, profiles);
         ColumnDeclarationCases.Verify(basis, profiles);
-        FixedCteProjectionCases.Verify(basis, profiles);
         BooleanPredicateCases.Verify(basis, profiles);
         DeclaredPredicateCases.Verify(basis, profiles);
         const string source = """

@@ -34,16 +34,31 @@ public sealed class SqliteCatalogReader : ISchemaCatalogReader
     private static List<(string, long)> Versions(CatalogQueries q)
     {
         var aliases = q.Query("SELECT name FROM pragma_database_list ORDER BY seq", r => r.GetString(0));
-        return aliases.Select(a => (a, q.Query($"PRAGMA {CatalogQueries.Quote(a)}.schema_version", r => r.GetInt64(0)).Single())).ToList();
+        if (!aliases.Contains("main", StringComparer.Ordinal)) throw Changed();
+        var versions = new List<(string, long)>();
+        foreach (string alias in aliases)
+        {
+            var version = q.Query($"PRAGMA {CatalogQueries.Quote(alias)}.schema_version", r => r.GetInt64(0));
+            if (version.Count != 1) throw Changed();
+            versions.Add((alias, version[0]));
+        }
+        return versions;
     }
 
     private static SchemaSnapshot Collect(CatalogQueries q, SchemaReadOptions options, string version)
     {
         var types = new Dictionary<SchemaId,SchemaType>();
         var relations = new Dictionary<(string,string),SchemaRelation>();
-        foreach (var table in q.Query(CatalogQueries.Tables, r =>
-            (Schema:r.GetString(0), Name:r.GetString(1), Kind:r.GetString(2), Without:r.GetBoolean(3), Strict:r.GetBoolean(4))))
+        var foreignKeyCounts = new Dictionary<SchemaId, int>();
+        var tables = q.Query(CatalogQueries.Tables, r =>
+            (Schema:r.GetString(0), Name:r.GetString(1), Kind:r.GetString(2), Without:r.GetBoolean(3),
+                Strict:r.GetBoolean(4), ColumnCount:r.GetInt32(5)));
+        // Even an empty main database reports its sqlite_schema table. An authorizer
+        // can suppress this pragma without making SQLite return an error.
+        if (!tables.Any(t => t.Schema == "main" && t.Name == "sqlite_schema" && t.Kind == "table")) throw Changed();
+        foreach (var table in tables)
         {
+            if (table.Name.StartsWith("sqlite_", StringComparison.OrdinalIgnoreCase)) continue;
             var kind = table.Kind switch { "table" => SchemaRelationKind.Table, "view" => SchemaRelationKind.View, _ => throw DdlScanner.Unsupported() };
             var qualified = new SchemaQualifiedName(null, table.Schema, table.Name);
             var id = SchemaIdentity.Relation(kind, qualified);
@@ -51,8 +66,10 @@ public sealed class SqliteCatalogReader : ISchemaCatalogReader
                 r => r.GetString(0), name: table.Name);
             if (ddl.Count != 1) throw Changed();
             var scanner = kind == SchemaRelationKind.Table ? new DdlScanner(ddl[0]) : null;
+            foreignKeyCounts[id] = scanner?.ForeignKeyCount ?? 0;
             var fields = q.Query(CatalogQueries.Columns, r => (Ordinal:r.GetInt32(0), Name:r.GetString(1), Type:r.GetString(2),
                 Required:r.GetBoolean(3), Default:r.IsDBNull(4) ? null : r.GetString(4), Pk:r.GetInt32(5), Hidden:r.GetInt32(6)), table.Schema, table.Name);
+            if (fields.Count != table.ColumnCount) throw Changed();
             var primary = fields.Where(c => c.Pk > 0).OrderBy(c => c.Pk).Select(c => SchemaIdentity.Column(id,c.Name)).ToImmutableArray();
             var columns = ImmutableArray.CreateBuilder<SchemaColumn>();
             var keys = ImmutableArray.CreateBuilder<SchemaKey>();
@@ -76,17 +93,27 @@ public sealed class SqliteCatalogReader : ISchemaCatalogReader
                     !(field.Required || alias || field.Pk > 0 && (table.Strict || table.Without)), new(), [], generation,
                     false, new(alias, declaration.Auto)));
             }
-            foreach (var index in q.Query(CatalogQueries.Indexes, r => r.GetString(0),table.Schema,table.Name))
+            var indexes = q.Query(CatalogQueries.Indexes, r => (Name:r.GetString(0), Unique:r.GetBoolean(1),
+                Origin:r.GetString(2), Partial:r.GetBoolean(3)), table.Schema, table.Name);
+            var storedIndexes = q.Query($"SELECT name FROM {CatalogQueries.Quote(table.Schema)}.sqlite_schema WHERE type='index' AND tbl_name=@name",
+                r => r.GetString(0), name: table.Name);
+            if (storedIndexes.Except(indexes.Select(index => index.Name), StringComparer.Ordinal).Any()) throw Changed();
+            foreach (var index in indexes.Where(i => i.Unique && i.Origin != "pk" && !i.Partial))
             {
-                var parts = q.Query(CatalogQueries.IndexColumns, r => r.GetInt32(0) < 0 ? null : r.GetString(1), table.Schema,index);
-                if (parts.All(n => n != null)) keys.Add(Key(id,SchemaKeyKind.Unique,index,
+                var parts = q.Query(CatalogQueries.IndexColumns, r => r.GetInt32(0) < 0 ? null : r.GetString(1), table.Schema, index.Name);
+                if (parts.Count == 0) throw Changed();
+                if (parts.All(n => n != null)) keys.Add(Key(id, SchemaKeyKind.Unique, index.Name,
                     parts.Select(n => SchemaIdentity.Column(id,n!)).ToImmutableArray()));
             }
             relations.Add((table.Schema, table.Name), new(id, kind, qualified, columns.ToImmutable(),keys.ToImmutable(),[],
                 new(table.Without,table.Strict)));
         }
         foreach (var (name, relation) in relations.ToArray())
-            relations[name] = relation with { ForeignKeys = ForeignKeys(q, relation, relations.Values) };
+        {
+            var foreignKeys = ForeignKeys(q, relation, relations.Values);
+            if (foreignKeys.Length != foreignKeyCounts[relation.Id]) throw Changed();
+            relations[name] = relation with { ForeignKeys = foreignKeys };
+        }
         return new(1, new("sqlite-3.45","Sqlite",version,options.Profile.Settings.Select(s => new SchemaSetting(s.Key,s.Value)).ToImmutableArray()),
             options.Generation, [.. types.Values], [.. relations.Values], []);
     }

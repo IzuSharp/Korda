@@ -23,8 +23,8 @@ public sealed class PostgreSqlCatalogReader : ISchemaCatalogReader
     public async Task<SchemaSnapshot> ReadAsync(DbConnection connection, SchemaReadOptions options, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(options);
-        if (connection is not NpgsqlConnection { State: System.Data.ConnectionState.Open } pg) throw OrmSession.Incompatible();
-        var profile = await ServerProfile.ReadAsync(pg, null, cancellationToken).ConfigureAwait(false);
+        if (connection is not NpgsqlConnection { FullState: System.Data.ConnectionState.Open } pg) throw OrmSession.Incompatible();
+        var profile = await ServerProfile.ReadForCatalogAsync(pg, cancellationToken).ConfigureAwait(false);
         if (!profile.Equals(options.Profile)) throw OrmSession.Incompatible();
         await using var cmd = pg.CreateCommand();
         cmd.CommandText = Catalog;

@@ -20,14 +20,22 @@ def main():
         raise AssertionError("The host generator leaked into runtime dependencies.")
     for name, expected in [("BAD_OPEN", "ORMGEN001"), ("BAD_ALIAS", "ORMGEN003"), ("BAD_CTOR", "ORMGEN002"),
                            ("BAD_RUNTIME", "ORMGEN010"), ("BAD_ABSTRACT", "ORMGEN001"),
-                           ("BAD_PRIVATE", "ORMGEN001"), ("BAD_UNMAPPED", "ORMGEN006")]:
+                           ("BAD_PRIVATE", "ORMGEN001"), ("BAD_FILE_LOCAL", "ORMGEN001"), ("BAD_UNMAPPED", "ORMGEN006")]:
         result = subprocess.run([*build, "--no-restore", f"-p:MappingCase={name}"],
                                 text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if result.returncode == 0 or set(re.findall(r": error (\w+):", result.stdout)) != {expected}:
             raise AssertionError(f"{name} expected {expected}:\n{result.stdout}")
+        if name == "BAD_FILE_LOCAL":
+            locations = set(re.findall(r"Rows\.cs\((\d+,\d+)\): error ORMGEN001:", result.stdout))
+            if len(locations) != 3:
+                raise AssertionError(f"Expected file-local diagnostics for the nested, generic and Row types:\n{result.stdout}")
     with tempfile.TemporaryDirectory(prefix="orm-mappings-") as output:
         subprocess.run(["dotnet", "publish", str(project), "-c", "Release", "-r", "linux-x64",
                         "-p:PublishAot=true", "-o", output], check=True)
+        subprocess.run([Path(output) / "Mappings"], check=True)
+    with tempfile.TemporaryDirectory(prefix="orm-manual-mapping-") as output:
+        subprocess.run(["dotnet", "publish", str(project), "-c", "Release", "-r", "linux-x64",
+                        "-p:MappingCase=NO_GENERATOR", "-p:PublishAot=true", "-o", output], check=True)
         subprocess.run([Path(output) / "Mappings"], check=True)
     external = project.parent.parent / "External" / "Consumer" / "Consumer.csproj"
     invalid = subprocess.run(["dotnet", "build", str(external), "-c", "Release",

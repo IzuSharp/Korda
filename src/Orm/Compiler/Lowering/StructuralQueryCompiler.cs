@@ -97,14 +97,16 @@ internal static class StructuralQueryCompiler
                 !call.Arguments.Any(a => a.Parameter?.Ordinal == 0 && Unwrap(a.Value) is IInvocationOperation receiver &&
                     matcher.Match(receiver.TargetMethod).Binding is { ResultRuleId: "document.nullable-value",
                         ParameterRoles: [_, { Role: ArgumentRole.RuntimeValue }] }) ||
-                rule is "routine.closed" or "aggregate.filter" or "document.closed-constructor" or "document.closed-query" or "document.closed-access" or
+                rule is "routine.closed" or "array.closed-lambda" or "aggregate.filter" or "document.closed-constructor" or "document.closed-query" or "document.closed-access" or
                 "document.closed-change" or "document.closed-outcome" or "advanced.closed-json" or "advanced.array-membership" or "advanced.array-position" || nested?.OperationId == "query.qualify" ||
                 DocumentScalar.OptionalDefault(nested?.OperationId) && call.Arguments.Any(a =>
                     a.Parameter?.Ordinal == 1 && a.Value.ConstantValue is not { HasValue: true, Value: null }))
                 valueInputs = true;
             if (nested?.OperationId == "atom.a02.value" && (WithinJoinTemplate(call, matcher) || WithinFilterBindings(call, matcher)))
                 valueInputs = true;
-            if (nested?.OperationId == "atom.a05.in.fields") valueInputs = true;
+            if (nested?.OperationId == "atom.a05.in.fields" ||
+                nested is { OperationId: "array.construct", ParameterRoles: [_, { Role: ArgumentRole.SqlChildList }] })
+                valueInputs = true;
             if (binding.ResultRuleId == "cte.closed-select" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
                 valueInputs = true;
             if (rule == "window.closed" && nested?.ReplayRecipeId is "Korda.Orm.WindowBound.Preceding" or "Korda.Orm.WindowBound.Following" &&
