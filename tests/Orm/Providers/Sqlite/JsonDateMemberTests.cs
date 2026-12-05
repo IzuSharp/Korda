@@ -97,9 +97,13 @@ internal static partial class Program
         foreach (var (pathText, expected) in new (string, DateOnly?)[]
         {
             ("$.\"a.b\"[1].v", leap), ("$.\"a.b\"[0].v", new DateOnly(2031,1,2)),
-            ("$.\"a.b\".v", error), ("$.absent", empty), ("strict $.absent", error)
+            ("$.\"a.b\".v", error), ("$.\"a.b\"[ * ].v", error), ("$.absent", empty), ("strict $.absent", error)
         })
             Check(reusable.Bind(inputs.With(selector, pathText)).Single(session) == expected);
+        var wildcardDoc = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"v":[{},{"a":"2024-02-29"}]}"""));
+        Check(reusable.Bind(wildcardDoc.With(selector, "$.v[*].a")).Single(session) == leap);
+        var strictDoc = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"v":[{},{"a":"now"}]}"""));
+        Check(reusable.Bind(strictDoc.With(selector, "strict $.v[*].a")).Single(session) == error);
         try
         {
             reusable.Bind(inputs.With(selector, "$.x"));

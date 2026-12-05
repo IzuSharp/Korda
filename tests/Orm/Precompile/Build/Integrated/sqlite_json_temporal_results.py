@@ -104,6 +104,9 @@ foreach (int limit in new[] { 32766, 41 })
             trace.Clear();
             if (read(owner, Document, () => Path("$.dates.v")) != new DateOnly(1992,1,1) ||
                 !trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("Multi-item JSON_VALUE did not select ON ERROR.");
+            trace.Clear();
+            if (read(owner, Document, () => Path("$.dates[ * ].v")) != new DateOnly(1992,1,1) ||
+                !trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("The captured wildcard consumed an item before its path error.");
         }
         foreach (var read in new Func<OrmSession,Func<JsonText?>,Func<string>,DateTimeOffset?>[] {
             NestedTemporalQueries.FrozenBoundPathQuery, OriginalNestedTemporalQueries.FrozenBoundPathQuery })

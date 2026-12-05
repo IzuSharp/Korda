@@ -71,9 +71,9 @@ public static class ParameterCapture
         if (occurrence?.JsonTemporalMember is not { PathSlot: not null, Name: null } member ||
             path.Type.Descriptor.Id.Value != "text" || path.Type.Descriptor.Nullability != SqlNullability.NonNull)
             throw Diagnostics.Conflict();
-        if (!SqliteMemberIndexPath.Accepts(path.Value))
+        if (!SqliteMemberIndexPath.Accepts(path.Value, allowArrayWildcard: true))
             throw new KordaOrmException("KORM-DIALECT-001", "document.sqlite.json-path.path",
-                "The bound SQLite SQL/JSON path requires a root, named members and nonnegative array indices.");
+                "The bound SQLite temporal path requires members, nonnegative indices or array wildcards.");
         return occurrence with { JsonTemporalMember = member with { ResolvedPath = path.Value } };
     }
 

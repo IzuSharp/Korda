@@ -58,7 +58,8 @@ internal static class ParameterFactoryEmitter
             string sourceMember = Member(token);
             if (occurrence.JsonTemporalMember?.PathSlot is { } selector)
             {
-                var path = plan.Parameters.First(p => p.Slot == selector && p.Constraint == ParameterValueConstraint.SqliteJsonMemberIndexPath);
+                var path = plan.Parameters.First(p => p.Slot == selector && p.Constraint is
+                    ParameterValueConstraint.SqliteJsonMemberIndexPath or ParameterValueConstraint.SqliteJsonTemporalPath);
                 string pathMember = Member(layout.OccurrenceTokenMap[path.Ordinal]);
                 parameter = $"global::Korda.Orm.ParameterCapture.ResolveTemporalPath(in args.{pathMember}, {parameter})";
             }

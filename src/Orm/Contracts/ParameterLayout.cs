@@ -22,7 +22,9 @@ public enum ParameterValueConstraint
     /// <summary>A MySQL-family bound JSON path with ASCII members and nonnegative array indices.</summary>
     MySqlJsonMemberIndexPath = 5,
     /// <summary>A SQLite SQL/JSON temporal conversion selects an item from this frozen document.</summary>
-    SqliteJsonTemporalMember = 6
+    SqliteJsonTemporalMember = 6,
+    /// <summary>A member, index or array wildcard selector paired with a frozen SQLite JSON temporal operand.</summary>
+    SqliteJsonTemporalPath = 8
 }
 
 /// <summary>The selector, receiver and result descriptor for an item selected from a frozen JSON parameter.</summary>
@@ -217,6 +219,7 @@ internal sealed class TemplateLayout
 
         var scalarTypes = new Dictionary<SlotId, SqlTypeDescriptor>();
         HashSet<SlotId>? pathInputs = null;
+        HashSet<SlotId>? requiredTemporalPaths = null;
         for (int i = 0; i < Parameters.Length; i++)
         {
             var occurrence = Parameters[i];
@@ -225,8 +228,13 @@ internal sealed class TemplateLayout
             if (occurrence is null || occurrence.Type is null || occurrence.Ordinal != i || occurrence.Name != expectedName)
                 throw Diagnostics.Conflict();
             ParameterConstraintValidator.ValidateMetadata(occurrence);
-            if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonMemberIndexPath)
+            if (occurrence.Constraint is ParameterValueConstraint.SqliteJsonMemberIndexPath or ParameterValueConstraint.SqliteJsonTemporalPath)
                 (pathInputs ??= []).Add(occurrence.Slot);
+            if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalPath)
+            {
+                if (profile.Family != DatabaseFamily.Sqlite) throw Diagnostics.Conflict();
+                (requiredTemporalPaths ??= []).Add(occurrence.Slot);
+            }
             if (occurrence.JsonTemporalMember is not null && profile.Family != DatabaseFamily.Sqlite)
                 throw Diagnostics.Conflict();
             if (lists.TryGetValue(occurrence.Slot, out var list))
@@ -243,10 +251,11 @@ internal sealed class TemplateLayout
         }
         foreach (var occurrence in Parameters)
         {
-            if (occurrence.JsonTemporalMember?.PathSlot is { } path &&
-                pathInputs?.Contains(path) != true)
-                throw Diagnostics.Conflict();
+            if (occurrence.JsonTemporalMember?.PathSlot is not { } path) continue;
+            if (pathInputs?.Contains(path) != true) throw Diagnostics.Conflict();
+            requiredTemporalPaths?.Remove(path);
         }
+        if (requiredTemporalPaths is { Count: > 0 }) throw Diagnostics.Conflict();
     }
 }
 
