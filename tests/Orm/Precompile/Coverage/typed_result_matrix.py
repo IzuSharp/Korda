@@ -62,6 +62,17 @@ def postgres_wire_sites():
             path = 'Sql.Value(p, SqlTypes.Text)' if nullable else 'Sql.Literal("$.v")'
             expression = f"Sql.Json{receiver}(Sql.Value(d), {path}).Returning({target}).NullOnError()"
             yield method, "SqlXml?" if nullable else "SqlXml", expression, "<n/>", expected, nullable
+    for name, clr, sample, value in (
+            ("Inet", "SqlInet", "192.0.2.17/24", 'new SqlInet(System.Net.IPAddress.Parse("192.0.2.17"), 24)'),
+            ("Cidr", "System.Net.IPNetwork", "2001:db8::/64", 'System.Net.IPNetwork.Parse("2001:db8::/64")')):
+        for receiver in ("Value", "Query"):
+            for nullable in (False, True):
+                method = receiver + ("Optional" if nullable else "Required") + name
+                target = f"AdvancedTypeCatalog.{name}.Type" + (".AsNullable()" if nullable else "")
+                path = 'Sql.Value(p, SqlTypes.Text)' if nullable else 'Sql.Literal("$.v")'
+                expression = f"Sql.Json{receiver}(Sql.Value(d), {path}).Returning({target}).NullOnError()"
+                # QUERY preserves the quotes of a JSON string. The network input function rejects them.
+                yield method, clr + ("?" if nullable else ""), expression, sample, value if receiver == "Value" else "null", nullable
 
 
 def write_postgres_wire(directory):
@@ -81,12 +92,12 @@ def write_postgres_wire(directory):
 def write(directory):
     directory.mkdir(exist_ok=True, parents=True)
     program = (CORPUS / "DocumentPathPolicyProgram.cs.txt").read_text()
-    # The ordinary provider fixture registers these two closed Npgsql readers.
+    # The ordinary provider fixture registers these closed Npgsql readers.
     # Include their real wire results in the typed RETURNING comparison.
     builder = "new NpgsqlSlimDataSourceBuilder(dsn)"
     if program.count(builder) != 1:
         raise ValueError("Expected one PostgreSQL data source builder.")
-    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions()")
+    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions().EnableNetworkTypes()")
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
         raise ValueError("Expected one four-provider dispatch in the physical consumer.")

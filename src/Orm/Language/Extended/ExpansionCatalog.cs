@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "9aa3db13ade2c797d389c7a01cf8fce8ae509a6f7bb730f2081751110940fa59";
+    internal const string Hash = "af505545be8ba4e6c74098bfc5b9db6120802152b062b85d105bca52ab3fd605";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -1911,6 +1911,10 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.cidr", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.cidr.exact.v1"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.inet", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.inet.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.interval-day-second", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.interval-day-second.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.tid", SqlCapabilityState.Native,

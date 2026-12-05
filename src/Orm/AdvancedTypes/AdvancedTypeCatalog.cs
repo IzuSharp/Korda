@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using System.Net;
-using System.Net.Sockets;
 
 namespace Korda.Orm;
 
@@ -27,20 +26,10 @@ public static class AdvancedTypeCatalog
             "postgresql.public.hstore.v1", static entries => entries.WithComparers(StringComparer.Ordinal));
 
     /// <summary>The complete host address and prefix of a PostgreSQL pg_catalog.inet value.</summary>
-    public static PostgresTypeDeclaration<SqlInet> Inet { get; } = Sql.PostgresType<SqlInet>(
-        PostgresTypeFamily.Inet, Sql.Name("pg_catalog", "inet"), "postgresql.inet.exact.v1", static host => host);
+    public static PostgresTypeDeclaration<SqlInet> Inet { get; } = PostgresNetworkTypes.Inet;
 
     /// <summary>The canonical network and prefix of a PostgreSQL pg_catalog.cidr value.</summary>
-    public static PostgresTypeDeclaration<IPNetwork> Cidr { get; } = Sql.PostgresType<IPNetwork>(
-        PostgresTypeFamily.Cidr, Sql.Name("pg_catalog", "cidr"), "postgresql.cidr.exact.v1", CopyNetwork);
-
-    private static IPNetwork CopyNetwork(IPNetwork network)
-    {
-        var address = network.BaseAddress;
-        if (address.AddressFamily == AddressFamily.InterNetworkV6 && address.ScopeId != 0)
-            throw new ArgumentException("A PostgreSQL network cannot carry an IPv6 scope ID.", nameof(network));
-        return new IPNetwork(new IPAddress(address.GetAddressBytes()), network.PrefixLength);
-    }
+    public static PostgresTypeDeclaration<IPNetwork> Cidr { get; } = PostgresNetworkTypes.Cidr;
 
     /// <summary>The native PostgreSQL range over signed 32-bit integers.</summary>
     public static PostgresTypeDeclaration<SqlRange<int>> Int4Range { get; } = IntegerRange("int4range", SqlTypes.Int32);

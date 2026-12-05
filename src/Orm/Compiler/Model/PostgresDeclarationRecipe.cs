@@ -144,6 +144,10 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
     {
         var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");
         if (catalog?.ContainingAssembly.Name != "Korda.Orm.AdvancedTypes") return null;
+        if (row is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var inner] } &&
+            Result(inner, compilation) is { } required && required.Member is nameof(AdvancedTypeCatalog.Inet) or nameof(AdvancedTypeCatalog.Cidr))
+            return required with { Keyword = required.Keyword + "?", Descriptor = required.Member == nameof(AdvancedTypeCatalog.Inet) ?
+                PostgresNetworkTypes.NullableInet.Descriptor : PostgresNetworkTypes.NullableCidr.Descriptor };
         return Array.Find(Closed, recipe => catalog.GetMembers(recipe.Member) is [IPropertySymbol
             { Type: INamedTypeSymbol { TypeArguments: [var carrier] } }] && SymbolEqualityComparer.Default.Equals(carrier, row))?.ValueType;
     }
