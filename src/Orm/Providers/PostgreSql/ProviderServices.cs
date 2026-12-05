@@ -30,6 +30,7 @@ public sealed class PostgreSqlServices : ProviderServices
     public PostgreSqlServices(SqlProfile profile, ProviderCodecCatalog codecs)
     {
         Profile = RoutineProfileSettings.ForProvider(PostgreSqlProfile.Create(), profile) ?? throw OrmSession.Incompatible();
+        if (!PostgreSqlIdentifierSettings.HasCompleteFacts(Profile)) throw OrmSession.Incompatible();
         this.codecs = codecs ?? throw OrmSession.Incompatible();
         Parameters = new PostgreSqlParameterEncoder(codecs);
         Commands = new LayoutCommandFactory(Parameters, this);

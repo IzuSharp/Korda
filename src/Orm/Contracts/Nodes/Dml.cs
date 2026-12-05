@@ -21,7 +21,12 @@ public enum ConflictAction
     DoUpdate,
 }
 internal abstract record UpdateAssignment(SqlNode Value);
-internal sealed record AssignmentNode(ColumnNode Target, SqlNode Value) : UpdateAssignment(Value);
+internal sealed record AssignmentNode(ColumnNode Target, SqlNode Value) : UpdateAssignment(Value)
+{
+    // The physical name comparison is decided when a rendering profile is known.
+    internal ImmutableArray<string> OmittedKeys { get; init; } = [];
+    internal AssignmentNode? Previous { get; init; }
+}
 internal sealed record RowAssignmentNode(RowValueNode Target, SqlNode Value) : UpdateAssignment(Value);
 internal sealed record ConflictTargetNode(ConflictTargetKind Kind,
     ImmutableArray<ColumnNode> Columns, SqlName? Constraint, SqlNode? Predicate)
