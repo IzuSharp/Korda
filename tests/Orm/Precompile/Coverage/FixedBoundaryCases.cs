@@ -18,7 +18,9 @@ internal static class FixedBoundaryCases
         string path = Path.Combine(corpus, "LockMergeDocumentBoundary.cs.txt");
         var text = SourceText.From(File.ReadAllText(path), Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: path);
-        var compilation = basis.RemoveAllSyntaxTrees().AddSyntaxTrees(tree);
+        string settersPath = Path.Combine(corpus, "LockWaitSetters.cs.txt");
+        var setters = CSharpSyntaxTree.ParseText(SourceText.From(File.ReadAllText(settersPath), Encoding.UTF8, SourceHashAlgorithm.Sha256), path: settersPath);
+        var compilation = basis.RemoveAllSyntaxTrees().AddSyntaxTrees(tree, setters);
         var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
         if (errors.Length > 0) throw new InvalidDataException(string.Join("\n", errors.AsEnumerable()));
         foreach (var profile in new[] { PostgreSqlProfile.Create(), SqliteProfile.Create(), MySqlProfile.Create(0), MariaDbProfile.Create(0) })
@@ -28,8 +30,11 @@ internal static class FixedBoundaryCases
             var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [new("required", profile, "fixture")], catalog.Bindings, catalog.Matches, default);
             if (sites.Length != 7) throw new InvalidDataException("Lost a lock, MERGE or JSON_TABLE boundary.");
+            var setterSites = FluentFrontend.Analyze(compilation, setters, settersPath, Convert.ToHexStringLower(setters.GetText().GetChecksum().AsSpan()),
+                SqlPrecompilePolicy.Require, [new("required", profile, "fixture")], catalog.Bindings, catalog.Matches, default);
+            if (setterSites.Length != 6) throw new InvalidDataException("Lost an ordinary or model lock-wait control.");
             var replacements = new List<SiteReplacement>();
-            foreach (var site in sites)
+            foreach (var site in sites.Concat(setterSites))
             {
                 string name = site.Site.Root.Syntax.Ancestors().OfType<MethodDeclarationSyntax>().First().Identifier.ValueText;
                 string? rejection = name switch
@@ -37,8 +42,9 @@ internal static class FixedBoundaryCases
                     "Alias" when sqlite => "lock.sqlite",
                     "Alias" when maria => "lock.of",
                     "Upsert" or "DeleteBeforeUpdate" or "RemoveAsync" when !pg => "merge",
-                    "FixedWait" when sqlite => "lock.sqlite",
-                    "FixedWait" when !maria => "lock.wait.multiple-statements",
+                    "FixedWait" or "Explicit" or "Immediate" or "Replaced" or "Bounded" or "ReplacedBounded" or "NamedShare" when sqlite => "lock.sqlite",
+                    "FixedWait" or "Bounded" when !maria => "lock.wait.multiple-statements",
+                    "NamedShare" when maria => "lock.of",
                     "Json" when sqlite => "json-table.sqlite",
                     _ => null
                 };
@@ -59,6 +65,16 @@ internal static class FixedBoundaryCases
                 var template = plan.Variants.Single().Templates.Single().Value;
                 if (name == "Alias" && !template.Sql.EndsWith(pg ? "FOR UPDATE OF \"book_alias\" SKIP LOCKED" : "FOR UPDATE OF `book_alias` SKIP LOCKED", StringComparison.Ordinal))
                     throw new InvalidDataException("The OF target must name the local table alias: " + template.Sql);
+                string? lockSql = name switch
+                {
+                    "Explicit" or "Immediate" => "FOR UPDATE NOWAIT",
+                    "Replaced" or "ReplacedBounded" => "FOR UPDATE SKIP LOCKED",
+                    "Bounded" => "FOR UPDATE WAIT 1",
+                    "NamedShare" => pg ? "FOR SHARE OF \"local_rows\" NOWAIT" : "FOR SHARE OF `local_rows` NOWAIT",
+                    _ => null
+                };
+                if (lockSql is not null && !template.Sql.EndsWith(lockSql, StringComparison.Ordinal))
+                    throw new InvalidDataException($"{name} lost its final strength, target or wait policy: {template.Sql}");
                 if (name is "Upsert" or "DeleteBeforeUpdate" or "RemoveAsync" && template.Result?.Columns is not [{ Alias: "Value1" }, { Alias: "Value2" }])
                     throw new InvalidDataException("The MERGE result lost a positional output column.");
                 if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var failure)) throw new InvalidDataException(failure);

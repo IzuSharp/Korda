@@ -469,7 +469,9 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
         if row["ResultRuleId"] == "query.closed-lock":
             operation = row["OperationId"]
             lock_variants = {"ForKeyShare": "key-share", "ForNoKeyUpdate": "no-key-update", "ForUpdate": "update",
-                             "ForShare": "share", "NoWait": "wait.nowait", "SkipLocked": "wait.skip-locked", "WaitFor": "wait.seconds"}
+                             "ForShare": "share", "NoWait": "wait.nowait", "SkipLocked": "wait.skip-locked", "WaitFor": "wait.seconds",
+                             "SetForLockModeNoWait": "wait.nowait", "SetForLockModeSkipLocked": "wait.skip-locked",
+                             "SetForLockModeWait": "wait.seconds"}
             variant = lock_variants.get(row["MethodName"].removesuffix("OfFields")) if operation == "query.lock" else "default"
             if (operations.get(key) != {operation} or row["AvailabilityId"] != variant or
                     any((operation, variant) not in cells for cells in profile_cells.values())):

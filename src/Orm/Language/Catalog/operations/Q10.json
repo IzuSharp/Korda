@@ -168,6 +168,61 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeNoWait",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeSkipLocked",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeWait",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "seconds",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
           "MethodName": "WaitFor",
           "GenericArity": 1,
           "Parameters": [
@@ -994,8 +1049,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "NoWait",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeNoWait",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1119,8 +1174,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "SkipLocked",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeSkipLocked",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1146,7 +1201,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "WaitFor",
+          "MethodName": "SetForLockModeWait",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1277,8 +1332,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "NoWait",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeNoWait",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1405,8 +1460,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "SkipLocked",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "SetForLockModeSkipLocked",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -1432,7 +1487,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "WaitFor",
+          "MethodName": "SetForLockModeWait",
           "GenericArity": 1,
           "Parameters": [
             {
