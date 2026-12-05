@@ -7,13 +7,15 @@ internal static class ParameterConstraintValidator
 {
     internal static void ValidateMetadata(ParameterOccurrence occurrence)
     {
-        if (occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.MySqlJsonTemporalMember)
+        bool sqliteMember = occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember;
+        if (sqliteMember || occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember)
         {
             if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || !member.HasSingleSelector ||
                 member.UnwrappedQuery && !member.IsQuery ||
+                occurrence.Constraint == ParameterValueConstraint.SqliteJsonConditionalDateMember && (member.Name is null || result.Id.Value != "date") ||
                 member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath,
-                    allowNullCharacter: occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember,
-                    allowArrayWildcard: member.UnwrappedQuery || occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember ||
+                    allowNullCharacter: sqliteMember,
+                    allowArrayWildcard: member.UnwrappedQuery || sqliteMember ||
                         !member.IsQuery && result.Id.Value != "timestamptz") ||
                 !SqliteJsonFrozenTemporal.Supports(result) || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
                 occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
@@ -61,7 +63,8 @@ internal static class ParameterConstraintValidator
         {
             if (member.PathSlot.HasValue && member.ResolvedPath is null) throw Diagnostics.Conflict();
             if (value is JsonText json)
-                SqliteJsonFrozenTemporal.Validate(json, member, occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember);
+                SqliteJsonFrozenTemporal.Validate(json, member, occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember,
+                    occurrence.Constraint == ParameterValueConstraint.SqliteJsonConditionalDateMember);
             else if (value is not null) throw Diagnostics.Conflict();
             return;
         }

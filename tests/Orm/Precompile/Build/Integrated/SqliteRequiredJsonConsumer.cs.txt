@@ -16,6 +16,14 @@ internal static class SqliteRequiredJsonConsumer
                 """;
             command.ExecuteNonQuery();
         }
+        foreach (var read in new Func<OrmSession, JsonText?, IReadOnlyList<DateOnly?>>[] {
+            SqliteRequiredJsonQueries.FrozenTableValue, OrdinarySqliteRequiredJsonQueries.FrozenTableValue,
+            SqliteRequiredJsonQueries.FrozenTableQuery, OrdinarySqliteRequiredJsonQueries.FrozenTableQuery })
+        {
+            if (!read(session, Sql.Json("""{"v":"2024-02-29"}""")).SequenceEqual(Enumerable.Repeat<DateOnly?>(new DateOnly(2024, 2, 29), 3)) ||
+                !read(session, Sql.Json("""{"unselected":"now"}""")).SequenceEqual(Enumerable.Repeat<DateOnly?>(null, 3)))
+                throw new InvalidDataException("A frozen date lost its selected value or table cardinality.");
+        }
         foreach (var (read, nullItem) in new (Func<OrmSession, int, DateOnly?>, DateOnly?)[] {
             (SqliteRequiredJsonQueries.CalendarColumnValue, null), (OrdinarySqliteRequiredJsonQueries.CalendarColumnValue, null),
             (SqliteRequiredJsonQueries.CalendarColumnQuery, new DateOnly(2000, 2, 29)),

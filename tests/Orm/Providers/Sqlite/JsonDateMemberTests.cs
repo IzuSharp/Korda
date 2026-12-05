@@ -330,6 +330,31 @@ internal static partial class Program
             }
             catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start") { }
         }
+        SqlTemplates.DeclareMutation("CREATE TEMP TABLE frozen_dates(id INTEGER, fallback TEXT)", profile, [])
+            .Bind(ParameterValues.Empty).Execute(session);
+        var frozenRows = Table.Define(Sql.Name("frozen_dates"));
+        var fallback = frozenRows.Column("fallback", SqlTypes.NullableDate);
+        foreach (var receiver in new[] { Sql.JsonValue(document, path), Sql.JsonQuery(document, path) })
+        {
+            var result = receiver.Returning(SqlTypes.NullableDate).DefaultOnEmpty(fallback).NullOnError();
+            var tableTemplate = SqlRenderer.Render(Sql.Select(result).From(frozenRows), profile);
+            Check(tableTemplate.Parameters.Count(parameter => parameter.Slot == input.Id) == 1);
+            Check(tableTemplate.Bind(absolute).ToList(session).Count == 0);
+            SqlTemplates.DeclareMutation("INSERT INTO frozen_dates VALUES(1,'1998-01-02'),(2,'1999-04-05')", profile, [])
+                .Bind(ParameterValues.Empty).Execute(session);
+            Check(tableTemplate.Bind(absolute).ToList(session).SequenceEqual(new DateOnly?[] { leap, leap }));
+            var missingDay = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"unselected":"now"}"""));
+            Check(tableTemplate.Bind(missingDay).ToList(session).Order().SequenceEqual(
+                new DateOnly?[] { new DateOnly(1998, 1, 2), new DateOnly(1999, 4, 5) }));
+            try
+            {
+                tableTemplate.Bind(relative);
+                throw new InvalidOperationException("A conditionally evaluated relative date used an unverified conversion.");
+            }
+            catch (KordaOrmException e) when (e.Operation == "document.sqlite.json-path.temporal-domain") { }
+            SqlTemplates.DeclareMutation("DELETE FROM frozen_dates", profile, []).Bind(ParameterValues.Empty).Execute(session);
+            Check(SqlRenderer.Render(Sql.Select(result).From(frozenRows).Where(Sql.False()), profile).Bind(relative).ToList(session).Count == 0);
+        }
         var selected = Sql.Select(scalar);
         var catalog = selected.From(Table.Define(Sql.Name("sqlite_schema")));
         foreach (var skipped in new[] { selected.Where(Sql.False()), selected.LimitLiteral(0), catalog.Where(Sql.False()), catalog.LimitLiteral(0) })

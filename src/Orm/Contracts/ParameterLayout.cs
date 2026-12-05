@@ -26,7 +26,9 @@ public enum ParameterValueConstraint
     /// <summary>A MySQL-family SQL/JSON temporal conversion selects an item from a frozen document.</summary>
     MySqlJsonTemporalMember = 7,
     /// <summary>A member, index or array wildcard selector paired with a frozen SQLite JSON temporal operand.</summary>
-    SqliteJsonTemporalPath = 8
+    SqliteJsonTemporalPath = 8,
+    /// <summary>A frozen date member of a projection that may see no SQLite rows.</summary>
+    SqliteJsonConditionalDateMember = 9
 }
 
 /// <summary>The selector, receiver and result descriptor for an item selected from a frozen JSON parameter.</summary>
@@ -239,7 +241,7 @@ internal sealed class TemplateLayout
                 if (profile.Family != DatabaseFamily.Sqlite) throw Diagnostics.Conflict();
                 (requiredTemporalPaths ??= []).Add(occurrence.Slot);
             }
-            if (occurrence.JsonTemporalMember is not null && (occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember
+            if (occurrence.JsonTemporalMember is not null && (occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember
                 ? profile.Family != DatabaseFamily.Sqlite : profile.Family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)))
                 throw Diagnostics.Conflict();
             if (lists.TryGetValue(occurrence.Slot, out var list))
