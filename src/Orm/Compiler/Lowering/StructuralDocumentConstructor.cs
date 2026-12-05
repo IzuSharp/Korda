@@ -181,6 +181,17 @@ internal static partial class StructuralDocumentConstructor
     internal static object WithType(SqlTypeDescriptor descriptor, ITypeOperation operation, IOperation at)
     {
         object Apply<T>(SqlType<T> basis) => operation.Run(SqlTypes.Define(descriptor, basis));
+        if (descriptor.Id.Value == "array")
+        {
+            if (PostgresResultArrays.Int32.Matches(descriptor)) return Array(PostgresResultArrays.Int32);
+            if (PostgresResultArrays.NullableInt32.Matches(descriptor)) return Array(PostgresResultArrays.NullableInt32);
+            if (PostgresResultArrays.Int64.Matches(descriptor)) return Array(PostgresResultArrays.Int64);
+            if (PostgresResultArrays.NullableInt64.Matches(descriptor)) return Array(PostgresResultArrays.NullableInt64);
+            if (PostgresResultArrays.Text.Matches(descriptor)) return Array(PostgresResultArrays.Text);
+
+            object Array<T>(PostgresResultArrays.Shape<T> shape) => descriptor.Nullability == SqlNullability.Nullable
+                ? operation.Run(shape.Optional) : operation.Run(shape.Required);
+        }
         if (descriptor == AdvancedTypeCatalog.Int4Range.Type.Descriptor) return Apply(AdvancedTypeCatalog.Int4Range.Type);
         if (descriptor == PostgresDeclarationRecipe.NullableInt4Range.Descriptor) return Apply(PostgresDeclarationRecipe.NullableInt4Range);
         if (descriptor == AdvancedTypeCatalog.Int8Range.Type.Descriptor) return Apply(AdvancedTypeCatalog.Int8Range.Type);

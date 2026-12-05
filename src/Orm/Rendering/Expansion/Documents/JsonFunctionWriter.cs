@@ -34,7 +34,7 @@ internal static class JsonFunctionWriter
     internal static string PathReturningType(SqlTypeDescriptor type)
     {
         if (PathNumericType(type) is { } numeric) return numeric;
-        if ((PostgresNetworkTypes.Name(type) ?? PostgresIntegerRangeResult.Name(type)) is { } native) return "pg_catalog." + native;
+        if ((PostgresNetworkTypes.Name(type) ?? PostgresIntegerRangeResult.Name(type) ?? PostgresResultArrays.StoreName(type)) is { } native) return "pg_catalog." + native;
         if (type == SqlTypes.TupleId.Descriptor || type == SqlTypes.NullableTupleId.Descriptor) return "pg_catalog.tid";
         if (type == SqlXml.Type.Descriptor || type == SqlTypes.NullableReference(SqlXml.Type).Descriptor) return "xml";
         if (JsonConstructorResult.Binary(type)) return "bytea";
@@ -83,7 +83,7 @@ internal static class JsonFunctionWriter
             else if (!MySqlJsonPacket.TryWriteUnary(node,writer)) WriteConstructor();
             return;
         }
-        string? declared = pg && node.Returning is { } target ? PostgresNetworkTypes.Name(target) ?? PostgresIntegerRangeResult.Name(target) : null;
+        string? declared = pg && node.Returning is { } target ? PostgresNetworkTypes.Name(target) ?? PostgresIntegerRangeResult.Name(target) ?? PostgresResultArrays.StoreName(target) : null;
         if (op is FunctionId.JsonQuery or FunctionId.JsonValue or FunctionId.JsonbQuery or FunctionId.JsonbValue &&
             node.Returning is { } returning && (returning.Id.Value == "timetz" ||
                 pg && returning.Id.Value is "xml" or "interval-day-second" or "postgresql.tid" || declared is not null))
@@ -93,6 +93,9 @@ internal static class JsonFunctionWriter
                 profile.Rules?.DescribeCapabilities(profile) ?? ExpansionCatalog.Describe(profile);
             var (shape, codec) = (declared ?? returning.Id.Value) switch
             {
+                "int4[]" => ("array-int4", null),
+                "int8[]" => ("array-int8", null),
+                "text[]" => ("array-text", null),
                 "int4range" or "int8range" => (declared!, "pg." + declared),
                 "inet" => ("inet", PostgresNetworkTypes.Inet.CodecId),
                 "cidr" => ("cidr", PostgresNetworkTypes.Cidr.CodecId),
@@ -356,6 +359,8 @@ internal static class JsonFunctionWriter
                         _ when PathNumericType(pathResult) is not null => ("(+(", "))"),
                         "int16" or "int32" or "int64" or "float32" or "float64" => ("(+(", "))"),
                         "postgresql.tid" => ("pg_catalog.tidin(pg_catalog.tidout(", "))"),
+                        // A SQL NULL array on the right preserves dimensions, lower bounds and SQL NULL.
+                        _ when declared is "int4[]" or "int8[]" or "text[]" => ("pg_catalog.array_cat(", ",NULL::pg_catalog." + declared + ")"),
                         _ when declared is "int4range" or "int8range" => ("((", ") OPERATOR(pg_catalog.+) 'empty'::pg_catalog." + declared + ")"),
                         _ when declared == "inet" => ("pg_catalog.inet_in(pg_catalog.inet_out(", "))"),
                         _ when declared == "cidr" => ("pg_catalog.cidr_in(pg_catalog.cidr_out(", "))"),

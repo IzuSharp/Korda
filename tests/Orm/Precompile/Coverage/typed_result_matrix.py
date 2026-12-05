@@ -86,6 +86,23 @@ def postgres_wire_sites():
                             f"RangeBound<{clr}>.Finite({upper + 1}, false), System.Collections.Generic.Comparer<{clr}>.Default)")
                 yield method, f"SqlRange<{clr}>" + ("?" if nullable else ""), expression, sample, expected, nullable
 
+    for name, element, clr, values, pg_input, expected in (
+            ("Ints", "Int32", "int", [7, -9], "{7,-9}", "new int[] { 7, -9 }"),
+            ("NullableInts", "NullableInt32", "int?", [7, None, -9], "{7,NULL,-9}", "new int?[] { 7, null, -9 }"),
+            ("Longs", "Int64", "long", [9007199254740993, -9], "{9007199254740993,-9}", "new long[] { 9007199254740993L, -9 }"),
+            ("NullableLongs", "NullableInt64", "long?", [None, -9223372036854775808], "{NULL,-9223372036854775808}", "new long?[] { null, long.MinValue }"),
+            ("Text", "NullableText", "string?", ["comma,value", None, "NULL"], '{"comma,value",NULL,"NULL"}',
+             'new string?[] { "comma,value", null, "NULL" }')):
+        for receiver in ("Value", "Query"):
+            for nullable in (False, True):
+                method = receiver + ("Optional" if nullable else "Required") + name + "Array"
+                descriptor = f"Sql.ArrayType(SqlTypes.{element}).Type"
+                if nullable:
+                    descriptor = "SqlTypes.Nullable(" + descriptor + ")"
+                path = "Sql.Value(p, SqlTypes.Text)" if nullable else 'Sql.Literal("$.v")'
+                expression = f"Sql.Json{receiver}(Sql.Value(d), {path}).Returning({descriptor}).NullOnError()"
+                yield method, f"SqlArray<{clr}>" + ("?" if nullable else ""), expression, pg_input if receiver == "Value" else values, expected, nullable
+
 
 def write_postgres_wire(directory):
     methods = []
@@ -93,8 +110,14 @@ def write_postgres_wire(directory):
     for method, result, expression, sample, expected, nullable in postgres_wire_sites():
         methods.append(f"    internal static {result} {method}(OrmSession s, JsonText d, string p) => Sql.Select({expression}).Single(s);")
         document = json.dumps(json.dumps({"v": sample}, separators=(",", ":")))
+        original = f'OriginalWire.{method}(session, d, "$.v")'
+        compiled = f'CompiledWire.{method}(session, d, "$.v")'
+        if result.startswith("SqlArray<"):
+            original = f"ArrayEntries({original}, {expected})"
+            compiled = f"ArrayEntries({compiled}, {expected})"
+            expected = "true"
         checks.append(f'            Wire("{method}", JsonText.Parse({document}), {expected}, {str(nullable).lower()}, '
-                      f'd => OriginalWire.{method}(session, d, "$.v"), d => CompiledWire.{method}(session, d, "$.v"));')
+                      f'd => {original}, d => {compiled});')
     for cls in ("CompiledWire", "OriginalWire"):
         attribute = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare PostgreSQL wire types with their ordinary reader.")]' if cls == "OriginalWire" else ""
         (directory / (cls + ".cs")).write_text(HEADER + attribute + "\ninternal static class " + cls + "\n{\n" + "\n".join(methods) + "\n}\n")
@@ -109,7 +132,7 @@ def write(directory):
     builder = "new NpgsqlSlimDataSourceBuilder(dsn)"
     if program.count(builder) != 1:
         raise ValueError("Expected one PostgreSQL data source builder.")
-    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions().EnableNetworkTypes().EnableRanges()")
+    program = program.replace(builder, builder + ".EnableKordaOffsetTime().EnableExtraConversions().EnableNetworkTypes().EnableRanges().EnableArrays()")
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
         raise ValueError("Expected one four-provider dispatch in the physical consumer.")
