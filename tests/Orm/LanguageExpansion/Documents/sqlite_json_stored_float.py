@@ -4,6 +4,8 @@ import math
 import sqlite3
 import struct
 
+from sqlite_json_paths import bound_path_view
+
 
 def verify(directory, run):
     words = ["NaN", "-nan(payload)", "+NAN()", "nan(0x12)", "nan(a-b)", "snan", " Infinity ", "-INF",
@@ -31,7 +33,7 @@ def verify(directory, run):
                                           f"FROM (VALUES {values}) input(i,d,p)"))
                 sql = (directory / f"sqlite-stored-float-{kind}-{size}.sql").read_text()
                 db.execute("DROP VIEW IF EXISTS stored_result")
-                definition = sql.replace("?", "'$.n'") if kind == "bound" else sql
+                definition = bound_path_view(sql, "$.n") if kind == "bound" else sql
                 db.execute("CREATE TEMP VIEW stored_result AS " + definition)
                 db.execute("DELETE FROM stored_float")
                 db.execute("""INSERT INTO stored_float VALUES('{"n":"0x1.fp2"}','$.n',19,-17)""")
