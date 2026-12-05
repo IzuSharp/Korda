@@ -312,5 +312,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 89 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 178 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 89
+    assert len(primary) == 91 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 182 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 91
