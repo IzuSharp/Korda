@@ -126,6 +126,7 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
                 else Text(member.Name!);
                 Type(member.ResultType);
                 output.Write(member.IsQuery);
+                output.Write(member.UnwrappedQuery);
             }
         }
         output.Write(layout.ListParameters.Length);

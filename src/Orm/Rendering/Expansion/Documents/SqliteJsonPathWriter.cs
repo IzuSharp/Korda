@@ -58,10 +58,12 @@ internal static class SqliteJsonPathWriter
         {
             if (!dynamicPath && !strict && steps is [{ Kind: '.', Path: var memberPath }])
                 boundTemporalMember = new(SqliteJsonFixedInput.MemberName(memberPath), node.ResultType, query);
-            else if (pathNode?.Value is TypedLiteral.TextValue fixedPath && SqliteMemberIndexPath.Accepts(fixedPath.Value))
+            else if (pathNode?.Value is TypedLiteral.TextValue fixedPath && SqliteMemberIndexPath.Accepts(fixedPath.Value, allowArrayWildcard: true))
                 boundTemporalMember = new(null, node.ResultType, query) { LiteralPath = fixedPath.Value };
             else if (boundPath is { ConversionId: null, Constraint: ParameterValueConstraint.None })
                 boundTemporalMember = new(null, node.ResultType, query) { PathSlot = boundPath.Slot };
+            if (boundTemporalMember is not null && query && node.Wrapper is JsonWrapper.Default or JsonWrapper.Without)
+                boundTemporalMember = boundTemporalMember with { UnwrappedQuery = true };
         }
         bool literalTemporal = false;
         bool absoluteDate = false;

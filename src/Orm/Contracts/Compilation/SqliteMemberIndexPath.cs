@@ -90,21 +90,28 @@ internal static class SqliteMemberIndexPath
                 }
                 foreach (var item in items)
                 {
+                    if (strict && (item.ValueKind != JsonValueKind.Object || !item.TryGetProperty(member, out _)))
+                        return []; // A structural error takes the path policy even if another item matched.
                     AddMember(item, member, strict, next);
                 }
             }
             else
             {
                 int close = input[i..].IndexOf(']');
-                int index = int.Parse(input.Slice(i, close), CultureInfo.InvariantCulture);
+                var subscript = input.Slice(i, close).Trim(" \t\r\n");
+                bool wildcard = subscript.SequenceEqual("*");
+                int index = wildcard ? 0 : int.Parse(subscript, CultureInfo.InvariantCulture);
                 i += close + 1;
                 foreach (var item in items)
                 {
                     if (item.ValueKind == JsonValueKind.Array)
                     {
-                        if (index < item.GetArrayLength()) next.Add(item[index]);
+                        if (wildcard) next.AddRange(item.EnumerateArray());
+                        else if (index < item.GetArrayLength()) next.Add(item[index]);
+                        else if (strict) return [];
                     }
-                    else if (!strict && index == 0) next.Add(item);
+                    else if (strict) return [];
+                    else if (wildcard || index == 0) next.Add(item);
                 }
             }
             items = next;

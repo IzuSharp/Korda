@@ -39,7 +39,7 @@ internal static class SqliteJsonFrozenTemporal
         JsonElement item;
         var path = constraint.ResolvedPath ?? constraint.LiteralPath;
         bool checkValueContext = mysql && !constraint.IsQuery && constraint.ResultType.Id.Value != "timestamptz";
-        if (checkValueContext && path is not null && !SqliteMemberIndexPath.Accepts(path, allowNullCharacter: false))
+        if (checkValueContext && path is not null && !SqliteMemberIndexPath.Accepts(path, allowNullCharacter: false, allowArrayWildcard: true))
         {
             // Existing VALUE paths also support wildcards, methods and relative subscripts.
             // Retain their physical outcome when no string can depend on missing context.
@@ -53,7 +53,7 @@ internal static class SqliteJsonFrozenTemporal
             if (selected.Count == 0) return;
             if (selected.Count > 1)
             {
-                if (!constraint.IsQuery) return; // JSON_VALUE takes its multi-item error policy.
+                if (!constraint.IsQuery || constraint.UnwrappedQuery) return; // Cardinality precedes temporal conversion.
                 throw Unproven(mysql);
             }
             item = selected[0];

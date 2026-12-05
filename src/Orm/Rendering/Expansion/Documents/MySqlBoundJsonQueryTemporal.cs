@@ -12,7 +12,7 @@ internal static class MySqlBoundJsonQueryTemporal
         // original document, preserving the provider's existing VALUE conversion and parameter order.
         JsonTemporalMemberConstraint? member = path switch
         {
-            LiteralNode { Value: TypedLiteral.TextValue literal } when SqliteMemberIndexPath.Accepts(literal.Value, allowNullCharacter: false)
+            LiteralNode { Value: TypedLiteral.TextValue literal } when SqliteMemberIndexPath.Accepts(literal.Value, allowNullCharacter: false, allowArrayWildcard: true)
                 => new(null, target, false) { LiteralPath = literal.Value },
             ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } selector
                 => new(null, target, false) { PathSlot = selector.Slot },
