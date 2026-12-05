@@ -239,7 +239,8 @@ internal static class FluentFrontend
             if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The query with captured operands needs a proved scalar result.");
+            if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsArrayRow)
+                return Reject(site, select, "ORMPC012", "The query with captured operands needs a proved scalar or array result.");
             var inputs = capturedCalls.All(call => RoutineValueInputs.IsInput(call, matcher))
                 ? RoutineValueInputs.Prove(select, capturedCalls, matcher, model, site, token, out var problem)
                 : StructuralInputPlanner.Prove(select, capturedCalls, matcher, model, out problem);

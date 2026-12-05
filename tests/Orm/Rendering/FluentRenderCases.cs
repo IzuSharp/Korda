@@ -262,7 +262,12 @@ internal static class FluentRenderCases
                 StringComparison.Ordinal) && window.Sql.EndsWith("ORDER BY 1", StringComparison.Ordinal) &&
                 window.Parameters is [{ Ordinal: 0, Slot: var sorted }] && sorted == param.Id, window.Sql);
             var random = Sql.Rand().As("r");
-            Fails("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(random).OrderBy(random.Asc().NullsLast()), profile));
+            var randomOrder = SqlRenderer.Render(Sql.Select(random).OrderBy(random.Asc().NullsLast()), profile);
+            Require(randomOrder.Sql.EndsWith("ORDER BY 1 ASC", StringComparison.Ordinal) &&
+                randomOrder.Sql.Split("RAND()", StringSplitOptions.None).Length == 2, randomOrder.Sql);
+            var nullableRandom = Sql.Rand().NullIf(Sql.Literal(0.5d)).As("r");
+            Fails("KORM-DIALECT-006", () => SqlRenderer.Render(
+                Sql.Select(nullableRandom).OrderBy(nullableRandom.Asc().NullsLast()), profile));
         }
         var mysql = RenderProfiles.For(DatabaseFamily.MySql);
         var cast = SqlRenderer.Render(Sql.Select(Sql.Literal("42").Cast(SqlTypes.Text).As("s")), mysql);
