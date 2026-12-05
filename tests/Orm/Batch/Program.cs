@@ -140,6 +140,7 @@ internal static class Program
     {
         if (args.Contains("native")) Require(!RuntimeFeature.IsDynamicCodeSupported);
         var services = new ProtocolServices();
+        await BatchFailureCases.Run();
         await RepeatWithUnknownCount(services);
         SequentialFailure(services);
         await NativeBatch(services);
