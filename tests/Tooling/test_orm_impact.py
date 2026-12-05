@@ -652,8 +652,12 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Documents/MySqlDocumentPathCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlJsonQueryTemporalCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/MySqlJsonUtcLiteralCases.cs"], {"documents.mysql", "documents.mariadb"}),
+            ([user+"Documents/MySqlJsonIntervalCases.cs"], {"documents.mysql", "documents.mariadb"}),
             ([user+"Documents/mysql_json_query_temporals.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
             ([user+"Documents/mysql_json_utc_literals.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
+            ([user+"Documents/mysql_json_intervals.py"], {"documents.postgres", "documents.mysql", "documents.mariadb"}),
+            *[(["src/Orm/Rendering/Expansion/Documents/" + name], {"documents", "documents.mysql", "documents.mariadb"})
+              for name in ("MySqlJsonIntervalResult.cs", "SqlJsonIntervalLiteral.cs")],
             *[(["src/Orm/Rendering/Expansion/Documents/" + name],
                {"documents", "documents.postgres", "documents.mysql", "documents.mariadb"})
               for name in ("SqliteJsonLiteralInput.cs", "SqliteJsonFixedInput.cs")],

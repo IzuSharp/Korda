@@ -101,7 +101,7 @@ internal static class MySqlJsonQueryTemporalWriter
             else writer.Write("CAST(18446744073709551615 AS UNSIGNED)+IF(" + present + " IS NULL,0,1)");
             return;
         }
-        if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.InstantValue })
+        if (outcome.DefaultValue is LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.IntervalValue })
         {
             writer.Visit(outcome.DefaultValue, 0);
             return;
