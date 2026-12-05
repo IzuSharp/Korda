@@ -24,7 +24,8 @@ def verify(directory, pg=None):
             expr = f"JSON_QUERY(d,'{path}' RETURNING {sql_type} {wrappers[wrapper]} DEFAULT 'e' ON EMPTY DEFAULT 'r' ON ERROR)"
             if binary:
                 expr = f"encode({expr},'hex')"
-            oracles.append(f"SELECT json_agg({expr} ORDER BY i) FROM (VALUES {rows}) wire_inputs(i,d)")
+            # PostgreSQL 18.0 can carry the preceding ON ERROR result into a row with a SQL NULL document.
+            oracles.append(f"SELECT json_agg(CASE WHEN d IS NULL THEN NULL ELSE {expr} END ORDER BY i) FROM (VALUES {rows}) wire_inputs(i,d)")
         expected = [json.loads(line) for line in pg(";".join(oracles)).splitlines()]
         assert len(expected) == len(files)
     for encoding in ("UTF-8", "UTF-16le", "UTF-16be"):
