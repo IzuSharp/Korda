@@ -5,6 +5,7 @@ import sqlite3
 
 
 def verify(directory, run):
+    verify_document_conversion(directory, run)
     tokens = ["0", "1", "-1", "1.000", "-0.000", "1.23e4", "1.5", "-1.5",
               "9007199254740993", "9223372036854775807", "-9223372036854775808",
               "9223372036854775808", "-9223372036854775809", "-9223372036854775808.000",
@@ -71,3 +72,103 @@ def verify(directory, run):
                         else:
                             assert type(actual) is int and actual == number, (wire, actual)
                         assert calls == (["empty"] if wire == "31" else ["error"] if wire == "-17" else []), (label, doc, path, wire, calls)
+
+
+def verify_document_conversion(directory, run):
+    # Cast the complete JSON input through the real SQL/JSON operator, preserving
+    # SQLSTATE even when the selected item alone would be a valid numeric value.
+    inputs = [
+        ('{"n":7,"hidden":1e131072}', "22003"), ('{"n":7,"hidden":1e-16384}', "22003"),
+        ('{"n":7,"hidden":0e-16384}', "22003"), ('{"n":7,"hidden":0e1073741824}', "22003"),
+        ('{"n":7,"hidden":[{"v":1e131072}]}', "22003"), ('{"n":1e131072,"n":7}', "22003"),
+        (r'{"n":7,"hidden":"before\u0000after"}', "22P05"), (r'{"n":7,"k\u0000tail":1}', "22P05"),
+        (r'{"n":7,"hidden":"\\u0000"}', "7"), ('{"n":3,"n":7}', "7"),
+        ('{"n":7,"hidden":"1e131072"}', "7"), ('{"n":7,"hidden":1e131071}', "7"),
+        ('{"n":7,"hidden":1e-16383}', "7"), ('{"n":7,"hidden":0e1073741823}', "7"),
+    ]
+    for padding in (125, 126, 127, 128, 129):
+        # Put an escape, a quoted numeric-looking token and real input on both
+        # sides of the scanner's block boundary, including UTF-16 databases.
+        prefix = "ab\u2603" * padding + '\\"123e131072'
+        inputs.append((json.dumps({"n": 7, "x": prefix, "tail": "0e-16384"}, ensure_ascii=False), "7"))
+        inputs.append(('{"text":' + json.dumps(prefix, ensure_ascii=False) + ',"tail":1e131072,"n":7}', "22003"))
+    sql_inputs = ",".join(f"({i},'{doc}')" for i, (doc, _) in enumerate(inputs))
+    for receiver in ("value", "query"):
+        oracle = f"""
+        CREATE FUNCTION pg_temp.checked_input(d text) RETURNS text LANGUAGE plpgsql AS $$
+        BEGIN RETURN JSON_{receiver}(d::json,'$.n' RETURNING numeric DEFAULT 31 ON EMPTY DEFAULT -17 ON ERROR)::text;
+        EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$;
+        SELECT pg_temp.checked_input(d) FROM (VALUES {sql_inputs}) input(i,d) ORDER BY i;
+        """
+        expected = run(oracle).splitlines()
+        assert expected == [value for _, value in inputs], (receiver, expected)
+        for encoding in ("UTF-8", "UTF-16le", "UTF-16be"):
+            with sqlite3.connect(":memory:") as db:
+                db.execute(f"PRAGMA encoding='{encoding}'")
+                db.execute("CREATE TABLE stored_integer(d TEXT,p TEXT,e INTEGER,r INTEGER)")
+                calls = []
+                for role in ("empty", "error"):
+                    db.create_function("integer_" + role, 1, lambda v, role=role: calls.append(role) or v)
+                for kind in ("fixed", "bound", "row"):
+                    sql = (directory / f"sqlite-stored-integer-{kind}-{receiver}.sql").read_text()
+                    for (doc, _), outcome in zip(inputs, expected, strict=True):
+                        db.execute("DELETE FROM stored_integer")
+                        db.execute("INSERT INTO stored_integer VALUES(?,'$.n',31,-17)", (doc,))
+                        args = ("$.n",) if kind == "bound" else ()
+                        assert db.execute("SELECT n FROM (" + sql + ") WHERE 0", args).fetchall() == []
+                        assert db.execute("SELECT CASE WHEN 0 THEN n ELSE 19 END FROM (" + sql + ")", args).fetchone() == (19,)
+                        try:
+                            row = db.execute("SELECT n FROM (" + sql + ") WHERE n IS NOT NULL", args).fetchone()
+                        except sqlite3.OperationalError as error:
+                            assert str(error) == {"22003": "integer overflow", "22P05": "malformed JSON"}.get(outcome), (doc, error, outcome)
+                        else:
+                            assert outcome == "7" and row == (7,), (receiver, kind, doc, outcome, row)
+                        assert not calls, (receiver, kind, calls)
+        with sqlite3.connect(":memory:") as db:
+            db.execute("CREATE TABLE stored_float(d TEXT,p TEXT,e REAL,r REAL)")
+            db.execute("CREATE TABLE decimal_inputs(d TEXT,e TEXT,r TEXT)")
+            defaults = []
+            for role in ("empty", "error"):
+                db.create_function("decimal_" + role, 1, lambda v, role=role: defaults.append(role) or v)
+            scalar = "fixed" if receiver == "value" else "query"
+            queries = [(f"sqlite-stored-float-{scalar}-{size}.sql", "stored_float") for size in ("single", "double")]
+            queries.append((f"sqlite-json-decimal-default-{receiver}.sql", "decimal_inputs"))
+            for name, table in queries:
+                sql = (directory / name).read_text()
+                db.execute("DROP VIEW IF EXISTS result")
+                db.execute("CREATE TEMP VIEW result(v) AS " + sql)
+                for (doc, _), outcome in zip(inputs, expected, strict=True):
+                    db.execute("DELETE FROM " + table)
+                    db.execute("INSERT INTO " + table + "(d,e,r) VALUES(?,31,-17)", (doc,))
+                    try:
+                        value, = db.execute("SELECT v FROM result WHERE v IS NOT NULL").fetchone()
+                    except sqlite3.OperationalError as error:
+                        assert str(error) == {"22003": "integer overflow", "22P05": "malformed JSON"}.get(outcome), (name, doc, outcome, error)
+                    else:
+                        assert outcome == "7" and Decimal(str(value)) == 7, (name, doc, outcome, value)
+                    assert not defaults
+
+    # Long significands trigger the same rules without an exponent marker.
+    wide = run("""
+        CREATE FUNCTION pg_temp.input_code(d json) RETURNS text LANGUAGE plpgsql AS $$
+        BEGIN RETURN JSON_VALUE(d,'$.n' RETURNING numeric NULL ON ERROR)::text;
+        EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$;
+        SELECT pg_temp.input_code(('{"n":7,"x":'||token||'}')::json) FROM (VALUES
+            (1,repeat('1',131072)),(2,repeat('1',131073)),(3,'0.'||repeat('0',16383)),(4,'0.'||repeat('0',16384))
+        ) numbers(i,token) ORDER BY i;
+        """).splitlines()
+    assert wide == ["7", "22003", "7", "22003"]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE stored_integer(d TEXT,p TEXT,e INTEGER,r INTEGER)")
+        for role in ("empty", "error"):
+            db.create_function("integer_" + role, 1, lambda value: 99)
+        sql = (directory / "sqlite-stored-integer-fixed-value.sql").read_text()
+        for token, outcome in zip(("1" * 131072, "1" * 131073, "0." + "0" * 16383, "0." + "0" * 16384), wide, strict=True):
+            db.execute("DELETE FROM stored_integer")
+            db.execute("INSERT INTO stored_integer VALUES(?,'$.n',31,-17)", ('{"n":7,"x":' + token + '}',))
+            try:
+                row = db.execute(sql).fetchone()
+            except sqlite3.OperationalError as error:
+                assert outcome == "22003" and str(error) == "integer overflow", (len(token), outcome, error)
+            else:
+                assert outcome == "7" and row == (7,), (len(token), outcome, row)

@@ -21,6 +21,14 @@ internal static class SqliteJsonStoredFloatCases
                 var sql = new TestWriter(profile, slots.Add).Render(field.Node);
                 if (slots.Count != (kind == "bound" ? 1 : 0)) throw new InvalidOperationException("Wrong floating selector capture count.");
                 File.WriteAllText(Path.Combine(directory, $"sqlite-stored-float-{kind}-{size}.sql"), "SELECT " + sql + " AS n FROM stored_float");
+                if (kind == "fixed")
+                {
+                    var query = Sql.JsonQuery(document, path).Returning(type).DefaultOnEmpty(table.Column("e", type))
+                        .DefaultOnError(table.Column("r", type));
+                    string serialized = new TestWriter(profile).Render(query.Node);
+                    File.WriteAllText(Path.Combine(directory, $"sqlite-stored-float-query-{size}.sql"),
+                        "SELECT " + serialized + " AS n FROM stored_float");
+                }
             }
         }
     }

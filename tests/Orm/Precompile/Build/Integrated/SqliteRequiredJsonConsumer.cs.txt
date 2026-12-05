@@ -333,6 +333,18 @@ internal static class SqliteRequiredJsonConsumer
             {
                 ExpectIntegerOverflow(() => At(item));
             }
+            foreach (var invalid in new[] { """{"n":7,"hidden":1e131072}""", """{"n":7,"hidden":0e-16384}""" })
+                ExpectIntegerOverflow(() => read(session, Sql.Json(invalid), "$.n", 31, -17));
+            foreach (var invalid in new[] { """{"n":7,"hidden":"a\u0000b"}""", """{"n":7,"a\u0000b":1}""" })
+            {
+                try { read(session, Sql.Json(invalid), "$.n", 31, -17); }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1 &&
+                    error.Message.Contains("malformed JSON", StringComparison.Ordinal)) { continue; }
+                throw new InvalidDataException("An unselected nonrepresentable JSON string bypassed input conversion.");
+            }
+            foreach (var valid in new[] { """{"n":7,"hidden":"\\u0000"}""", """{"n":1,"n":7,"hidden":1e131071}""" })
+                if (read(session, Sql.Json(valid), "$.n", 31, -17) != 7)
+                    throw new InvalidDataException("A valid escape, duplicate or numeric boundary changed the selected item.");
             try { read(session, Sql.Json("[2,3]"), "$[last]", 31, -17); }
             catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path.path")
             { continue; }
