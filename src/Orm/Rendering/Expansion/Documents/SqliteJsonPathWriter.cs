@@ -54,6 +54,7 @@ internal static class SqliteJsonPathWriter
         bool temporalDocument = false;
         bool literalTemporal = false;
         bool absoluteDate = false;
+        bool serializedDateWhitespace = false;
         bool invalidTemporal = false;
         SqlNode? normalizedTemporal = null;
         bool nontemporalItem = temporal is not null && query && !dynamicPath && SqliteJsonTemporalReturning.RejectsSequenceItems(steps);
@@ -67,7 +68,7 @@ internal static class SqliteJsonPathWriter
                 literalTemporal = !temporalDocument && SqliteJsonLiteralInput.Proves(document, steps, dynamicPath,
                     item => SqliteJsonLiteralInput.Temporal(item, temporal.Kind), singletonArraysOnly: query);
                 absoluteDate = !temporalDocument && !literalTemporal && temporal.Kind == "date" &&
-                    SqliteJsonLiteralInput.Proves(document, steps, dynamicPath, SqliteJsonAbsoluteDate.Accepts, singletonArraysOnly: query);
+                    SqliteJsonAbsoluteDate.Proves(document, steps, dynamicPath, query, out serializedDateWhitespace);
                 if (!temporalDocument && !literalTemporal && !absoluteDate)
                     normalizedTemporal = SqliteJsonTemporalLiteral.Normalize(document, steps, dynamicPath, query, temporal);
             }
@@ -246,7 +247,7 @@ internal static class SqliteJsonPathWriter
             SqliteJsonScalarWire.Write(width, binary, writer);
             writer.Write(" END");
         }
-        else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, writer);
+        else if (absoluteDate) SqliteJsonAbsoluteDate.Write(query, serializedDateWhitespace, writer);
         else if (temporal is not null && !nontemporalItem && !invalidTemporal) temporal.WriteValue(query, temporalDocument || literalTemporal || normalizedTemporal is not null, normalizedTemporal is not null, writer);
         else if (nontemporalItem || invalidTemporal || query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");

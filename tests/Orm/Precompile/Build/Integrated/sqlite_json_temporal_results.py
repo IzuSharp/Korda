@@ -214,6 +214,8 @@ CONTEXT_CALLS
                 throw new InvalidDataException($"Static temporal document returned {value} with {calls} path captures.");
         }
     }
+    Static(NestedTemporalQueries.EscapedDateValue, OriginalNestedTemporalQueries.EscapedDateValue, "$[0]", new DateOnly(1970,1,1));
+    Static(NestedTemporalQueries.EscapedDateQuery, OriginalNestedTemporalQueries.EscapedDateQuery, "$[0]", new DateOnly(1992,1,1));
     Static(NestedTemporalQueries.ShortDateValue, OriginalNestedTemporalQueries.ShortDateValue, "$[0]", new DateOnly(2001,1,1));
     Static(NestedTemporalQueries.ShortDateValue, OriginalNestedTemporalQueries.ShortDateValue, "$[1]", new DateOnly(2012,12,12));
     Static(NestedTemporalQueries.ShortDateQuery, OriginalNestedTemporalQueries.ShortDateQuery, "$[0]", new DateTime(2012,12,12,4,5,6,124));
@@ -316,5 +318,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 91 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 182 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 91
+    assert len(primary) == 93 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 186 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 93

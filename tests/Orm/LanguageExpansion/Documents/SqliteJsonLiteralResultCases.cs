@@ -43,6 +43,16 @@ internal static class SqliteJsonLiteralResultCases
         }
         var emptyDate = Table.Define(Sql.Name("paths")).Column("empty_date", SqlTypes.NullableDate);
         var errorDate = Table.Define(Sql.Name("paths")).Column("error_date", SqlTypes.NullableDate);
+        var spaces = Sql.Literal(Sql.Json("""["\tepoch","epoch ","2024-02-29\u000b","2024-02-29\u000b\u000b","\u000b2024-02-29"," J2460370 \u000b ","epoch\u000b","2024/060\n","\r20240229","0004-02-29\f"," 2023.366 ",null]"""));
+        Save("date-whitespace-value", Sql.JsonValue(spaces, bound).Returning(SqlTypes.NullableDate)
+            .DefaultOnEmpty(emptyDate).DefaultOnError(errorDate), "bound");
+        for (int index = 0; index < 12; index++)
+        {
+            string ordinal = index.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var get = Sql.JsonQuery(spaces, Sql.Literal("$[" + ordinal + "]")).Returning(SqlTypes.NullableDate);
+            Save("date-whitespace-query-" + ordinal, get.DefaultOnError(errorDate), "fixed");
+            Save("date-whitespace-wrapped-" + ordinal, get.WithUnconditionalWrapper().DefaultOnError(errorDate), "fixed");
+        }
         var absoluteDates = Sql.Literal(Sql.Json("""["00010101",20240229,"2023.366","2024/060","j2460370","J5373484","epoch","2024/2/9","2024.2.29","0004-02-29","99991231",null]"""));
         var singleton = Sql.Literal(Sql.Json("""[["J2460370"]]"""));
         foreach (var (kind, path) in new[] { ("bound", bound), ("row", col) })

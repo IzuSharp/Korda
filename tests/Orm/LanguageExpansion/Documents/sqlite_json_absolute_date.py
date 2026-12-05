@@ -5,6 +5,7 @@ import sqlite3
 
 def verify(directory, run):
     verify_session_inputs(directory, run)
+    verify_serialized_whitespace(directory, run)
     values = ["00010101", 20240229, "2023.366", "2024/060", "j2460370", "J5373484", "epoch",
               "2024/2/9", "2024.2.29", "0004-02-29", "99991231", None]
     dates = json.dumps(values)
@@ -51,6 +52,28 @@ def verify(directory, run):
             db.execute("DROP VIEW IF EXISTS absolute_result")
             db.execute("CREATE TEMP VIEW absolute_result(v) AS " + (sql.replace("?", "'" + path + "'") if kind == "bound" else sql))
             assert db.execute("SELECT v FROM absolute_result WHERE v IS NOT NULL").fetchone() == (None if actual is None else (actual,))
+
+
+def verify_serialized_whitespace(directory, run):
+    values = ["\tepoch", "epoch ", "2024-02-29\v", "2024-02-29\v\v", "\v2024-02-29", " J2460370 \v ",
+              "epoch\v", "2024/060\n", "\r20240229", "0004-02-29\f", " 2023.366 ", None]
+    document = json.dumps(values)
+    with sqlite3.connect(":memory:") as db:
+        visits = []
+        db.create_function("seen", 2, lambda key, v: visits.append(key) or v)
+        db.execute("CREATE VIEW paths AS SELECT 1 id, seen('empty','1991-01-01') empty_date, seen('error','1992-01-01') error_date")
+        for offset in range(len(values)):
+            path = f"$[{offset}]"
+            for receiver, wrapper, name, parameters in (("VALUE", "", "date-whitespace-value", (path,)),
+                    ("QUERY", "", f"date-whitespace-query-{offset}", ()),
+                    ("QUERY", " WITH UNCONDITIONAL WRAPPER", f"date-whitespace-wrapped-{offset}", ())):
+                statement = (directory / f"sqlite-literal-{name}.sql").read_text()
+                reference = run(f"""SELECT coalesce(JSON_{receiver}('{document}'::json,'{path}' RETURNING date{wrapper}
+                    DEFAULT DATE '1991-01-01' ON EMPTY DEFAULT DATE '1992-01-01' ON ERROR)::text,'null')""").strip()
+                visits.clear()
+                value = db.execute("SELECT * FROM (" + statement + ")", parameters).fetchone()[0]
+                assert (value or "null") == reference and visits == (["error"] if reference == "1992-01-01" else []), (
+                    receiver, wrapper, values[offset], value, reference, visits)
 
 
 def verify_explicit_offsets(directory, run):
