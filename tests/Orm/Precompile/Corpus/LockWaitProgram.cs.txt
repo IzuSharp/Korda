@@ -48,15 +48,16 @@ void ExecuteOwner(string sql)
     cmd.CommandText = sql;
     cmd.ExecuteNonQuery();
 }
-void Check(string mode, string name, Func<OrmSession,List<int>> query, bool held)
+async Task Check(string mode, string name, Func<OrmSession,List<int>> query, bool held, bool shared = false)
 {
     using var transaction = observer.BeginTransaction();
-    using var session = OrmSession.Borrow(observer, profile, services, transaction);
+    await using var session = OrmSession.Borrow(observer, profile, services, transaction);
     string expected = (family, name, held) switch
     {
         (DatabaseFamily.Sqlite, _, _) => "lock.sqlite",
         (DatabaseFamily.PostgreSql or DatabaseFamily.MySql, "Bounded", _) => "lock.wait.multiple-statements",
         (DatabaseFamily.MariaDb, "NamedShare", _) => "lock.of",
+        (_, "NamedShare", true) when shared => "41",
         (_, _, false) => "41",
         (_, "Replaced" or "ReplacedBounded", true) => "empty",
         (DatabaseFamily.PostgreSql, _, true) => "55P03",
@@ -73,22 +74,23 @@ void Check(string mode, string name, Func<OrmSession,List<int>> query, bool held
     catch (PostgresException e) { observed = e.SqlState; }
     catch (MySqlException e) { observed = e.Number.ToString(System.Globalization.CultureInfo.InvariantCulture); }
     if (observed != expected) throw new InvalidDataException($"{family}/{mode}/{name}/held={held}: {observed} != {expected}");
-    Console.WriteLine($"lock-wait\t{mode}\t{name}\t{held}\t{observed}");
+    string state = shared ? "shared" : held ? "held" : "released";
+    Console.WriteLine($"lock-wait\t{mode}\t{name}\t{state}\t{observed}");
 }
-void Run(bool held)
+async Task Run(bool held)
 {
-    Check("ordinary", "Explicit", Ordinary.Explicit, held);
-    Check("auto", "Explicit", LockWaitSetters.Explicit, held);
-    Check("ordinary", "Immediate", Ordinary.Immediate, held);
-    Check("auto", "Immediate", LockWaitSetters.Immediate, held);
-    Check("ordinary", "Replaced", Ordinary.Replaced, held);
-    Check("auto", "Replaced", LockWaitSetters.Replaced, held);
-    Check("ordinary", "Bounded", Ordinary.Bounded, held);
-    Check("auto", "Bounded", LockWaitSetters.Bounded, held);
-    Check("ordinary", "ReplacedBounded", Ordinary.ReplacedBounded, held);
-    Check("auto", "ReplacedBounded", LockWaitSetters.ReplacedBounded, held);
-    Check("ordinary", "NamedShare", Ordinary.NamedShare, held);
-    Check("auto", "NamedShare", LockWaitSetters.NamedShare, held);
+    await Check("ordinary", "Explicit", Ordinary.Explicit, held);
+    await Check("auto", "Explicit", LockWaitSetters.Explicit, held);
+    await Check("ordinary", "Immediate", Ordinary.Immediate, held);
+    await Check("auto", "Immediate", LockWaitSetters.Immediate, held);
+    await Check("ordinary", "Replaced", Ordinary.Replaced, held);
+    await Check("auto", "Replaced", LockWaitSetters.Replaced, held);
+    await Check("ordinary", "Bounded", Ordinary.Bounded, held);
+    await Check("auto", "Bounded", LockWaitSetters.Bounded, held);
+    await Check("ordinary", "ReplacedBounded", Ordinary.ReplacedBounded, held);
+    await Check("auto", "ReplacedBounded", LockWaitSetters.ReplacedBounded, held);
+    await Check("ordinary", "NamedShare", Ordinary.NamedShare, held);
+    await Check("auto", "NamedShare", LockWaitSetters.NamedShare, held);
 }
 if (family != DatabaseFamily.Sqlite)
 {
@@ -99,8 +101,21 @@ if (family != DatabaseFamily.Sqlite)
     cmd.Transaction = holding;
     cmd.CommandText = "SELECT id FROM q10_locked FOR UPDATE";
     if (Convert.ToInt32(cmd.ExecuteScalar()) != 41) throw new InvalidDataException("Failed to acquire the control lock.");
-    Run(true);
+    await Run(true);
     holding.Rollback();
 }
-Run(false);
+if (family is DatabaseFamily.PostgreSql or DatabaseFamily.MySql)
+{
+    using var holding = owner.BeginTransaction();
+    using var cmd = owner.CreateCommand();
+    cmd.Transaction = holding;
+    cmd.CommandText = "SELECT id FROM q10_locked FOR SHARE";
+    if (Convert.ToInt32(cmd.ExecuteScalar()) != 41) throw new InvalidDataException("Failed to acquire the shared control lock.");
+    await Check("ordinary", "NamedShare", Ordinary.NamedShare, held: true, shared: true);
+    await Check("auto", "NamedShare", LockWaitSetters.NamedShare, held: true, shared: true);
+    await Check("ordinary", "Immediate", Ordinary.Immediate, held: true, shared: true);
+    await Check("auto", "Immediate", LockWaitSetters.Immediate, held: true, shared: true);
+    holding.Rollback();
+}
+await Run(false);
 Console.WriteLine($"{family} {owner.ServerVersion} dynamic={RuntimeFeature.IsDynamicCodeSupported} lock waits verified");

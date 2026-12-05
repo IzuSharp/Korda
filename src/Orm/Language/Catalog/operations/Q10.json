@@ -1064,7 +1064,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForLockModeOf.1b9f064f249487edf0f2d181",
@@ -1189,7 +1189,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForLockModeWait.0caa38f35cd54ca85260e884",
@@ -1222,7 +1222,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.setForNoKeyUpdate.0146524521b4dd425dfe15a7",
@@ -1347,7 +1347,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateNoWait delegates to org.jooq.SelectQuery.setForLockModeNoWait.bfee739c87a02e7e557cbc8e, preserving the same lock strength, ordered targets and replacement wait policy."
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdateOf.5a96290e69b41a727f973791",
@@ -1475,7 +1476,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateSkipLocked delegates to org.jooq.SelectQuery.setForLockModeSkipLocked.b7e8c0fba9afc2695360586a, preserving the same lock strength, ordered targets and replacement wait policy."
     },
     {
       "Id": "org.jooq.SelectQuery.setForUpdateWait.870ae1cf711b603be930d181",
@@ -1508,7 +1510,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectQueryImpl.setForUpdateWait delegates to org.jooq.SelectQuery.setForLockModeWait.0caa38f35cd54ca85260e884, preserving the same lock strength, ordered targets and replacement wait policy."
     }
   ],
   "SourceEntries": [
