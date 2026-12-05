@@ -89,19 +89,19 @@ internal static class MySqlJsonConstructedResult
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
         // For QUERY, serializing an entire object can make its key part of PostgreSQL date input.
-        // A singleton array and both VALUE constructors have no such dependency.
+        // Spaces and ASCII punctuation other than signs and decimal points add no date or time token.
         var column = document switch
         {
             { Operation: FunctionId.JsonArray, Arguments: [ColumnNode c] } => c,
             { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key }, Value: ColumnNode c }] }
-                when !query && !key.Value.Contains('\0') => c,
+                when !key.Value.Contains('\0') && (!query || key.Value.All(ch =>
+                    ch is >= ' ' and <= '~' and not ('+' or '-' or '.') && !char.IsAsciiLetterOrDigit(ch))) => c,
             _ => null
         };
         if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null) return false;
         string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(column.Type) ?? column.Type);
         if (sourceStore is null) return false;
         bool clock = MySqlJsonTemporal.IsTime(sourceStore);
-        if (store == "DATE" && clock || MySqlJsonTemporal.IsTime(store) && sourceStore == "DATE") return false;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-query.constructed-temporal",
@@ -136,8 +136,12 @@ internal static class MySqlJsonConstructedResult
             if (!query && !hasValue)
                 writer.Write(" WHEN " + present + "=1 AND (JSON_TYPE(" + value + ")='NULL' OR " + value + " IS NULL) THEN NULL");
             if (hasValue && converted is not null)
-                writer.Write(" WHEN " + present + "=1 AND JSON_TYPE(" + item + ")='STRING' AND LEFT(JSON_UNQUOTE(" +
-                    item + "),1) BETWEEN '0' AND '9' AND NOT (" + invalid + ") THEN " + converted);
+            {
+                string selected = "JSON_TYPE(" + item + ")='STRING' AND LEFT(JSON_UNQUOTE(" + item + "),1) BETWEEN '0' AND '9'";
+                if (query && document.Operation == FunctionId.JsonObject)
+                    selected += " OR JSON_TYPE(" + item + ")='OBJECT'";
+                writer.Write(" WHEN " + present + "=1 AND (" + selected + ") AND NOT (" + invalid + ") THEN " + converted);
+            }
             writer.Write(" ELSE ");
             MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, present, store, writer);
             writer.Write(" END AS " + store + ") FROM ");
@@ -167,6 +171,8 @@ internal static class MySqlJsonConstructedResult
     {
         if (store == "DATE")
         {
+            // The JSON representation of a time supplies no calendar day.
+            if (MySqlJsonTemporal.IsTime(sourceStore)) return (null, null);
             string day = sourceStore == "DATE" ? source : "DATE(" + source + ")";
             return (day, MySqlJsonTemporal.InvalidDate(day));
         }
