@@ -100,9 +100,9 @@ internal static class Program
         {
             // The Off binary executes the specific Fluent method removed by the linker.
         }
-        var session = OrmSession.Borrow(connection, SqliteProfile.Create(), probeServices);
-        CheckJsonMember(session);
-        CheckDeclared(connection, session, enabled);
+        var probeSession = OrmSession.Borrow(connection, SqliteProfile.Create(), probeServices);
+        CheckJsonMember(probeSession);
+        CheckDeclared(connection, probeSession, enabled);
         foreach (int limit in new[] { 32766, 41 })
         {
             var profile = SqliteProfile.Create(limit);
