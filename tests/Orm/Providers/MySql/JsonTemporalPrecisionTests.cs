@@ -10,7 +10,7 @@ internal static class JsonTemporalPrecisionTests
         var path = Sql.Literal("$.n", SqlTypes.Text);
         await CapturedSelector(session);
         await ConstructedDateWithCapturedSelector(session);
-        await StoredTimestampCalendar(session, connection);
+        await StoredTemporalColumns(session, connection);
         long quantum = TimeSpan.TicksPerSecond;
         for (int precision = 0; precision < 6; precision++, quantum /= 10)
         {
@@ -94,12 +94,12 @@ internal static class JsonTemporalPrecisionTests
         }
     }
 
-    private static async Task StoredTimestampCalendar(OrmSession session, MySqlConnection connection)
+    private static async Task StoredTemporalColumns(OrmSession session, MySqlConnection connection)
     {
         await using var command = connection.CreateCommand();
-        command.CommandText = "CREATE TEMPORARY TABLE json_calendar_times(id INT PRIMARY KEY, stamp DATETIME(6)); " +
-            "INSERT INTO json_calendar_times VALUES(1,'2024-02-29 23:59:59.999999')," +
-            "(2,'9999-12-31 23:59:59.999999'),(3,NULL)";
+        command.CommandText = "CREATE TEMPORARY TABLE json_calendar_times(id INT PRIMARY KEY, stamp DATETIME(6), clock TIME(6)); " +
+            "INSERT INTO json_calendar_times VALUES(1,'2024-02-29 23:59:59.999999','12:34:56.123500')," +
+            "(2,'9999-12-31 23:59:59.999999','23:59:59.999999'),(3,NULL,NULL)";
         await command.ExecuteNonQueryAsync();
         try
         {
@@ -117,6 +117,33 @@ internal static class JsonTemporalPrecisionTests
                 if (!rows.SequenceEqual(new DateOnly?[] { new(2024, 2, 29), new(9999, 12, 31), missing }))
                     throw new InvalidDataException("A constructed timestamp rounded across midnight or lost the empty outcome.");
             }
+            var clock = table.Column("clock", SqlTypes.NullableTime);
+            var milliseconds = SqlTypes.Define<TimeOnly?>(SqlTypes.NullableTime.Descriptor with { Facets = new(Precision: 3) });
+            TimeOnly? errorTime = new TimeOnly(2, 2, 2), emptyTime = new TimeOnly(1, 1, 1);
+            var rounded = new TimeOnly(12, 34, 56, 124);
+            var selector = Sql.Value("$[0]");
+            var order = table.Column("id", SqlTypes.Int32).Asc();
+            foreach (var (operation, expected) in new[]
+            {
+                (Sql.JsonQuery(Sql.JsonArray(clock).AbsentOnNull(), selector), new TimeOnly?[] { rounded, errorTime, emptyTime }),
+                (Sql.JsonValue(Sql.JsonArray(clock).NullOnNull(), selector), new TimeOnly?[] { rounded, errorTime, null }),
+                (Sql.JsonValue(Sql.JsonArray(stamp).AbsentOnNull(), selector), new[] { errorTime, errorTime, emptyTime }),
+                (Sql.JsonQuery(Sql.JsonArray(stamp).NullOnNull(), selector), new[] { errorTime, errorTime, errorTime })
+            })
+            {
+                var field = operation.Returning(milliseconds).DefaultOnEmpty(Sql.Literal(emptyTime, milliseconds))
+                    .DefaultOnError(Sql.Literal(errorTime, milliseconds));
+                var rows = await Sql.Select(field).From(table).OrderBy(order).ToListAsync(session);
+                if (!rows.SequenceEqual(expected))
+                    throw new InvalidDataException("The stored local clock changed rounding, timestamp syntax, or the selected fallback.");
+            }
+            command.CommandText = "UPDATE json_calendar_times SET clock=CASE id WHEN 1 THEN '-00:00:01' WHEN 2 THEN '25:00:00' END";
+            await command.ExecuteNonQueryAsync();
+            var bounded = Sql.JsonValue(Sql.JsonArray(clock).NullOnNull(), selector).Returning(SqlTypes.NullableTime)
+                .DefaultOnError(Sql.Literal(errorTime));
+            var boundedRows = await Sql.Select(bounded).From(table).OrderBy(order).ToListAsync(session);
+            if (!boundedRows.SequenceEqual(new[] { errorTime, errorTime, null }))
+                throw new InvalidDataException("A stored duration outside the clock domain reached the time reader.");
         }
         finally
         {
