@@ -128,6 +128,8 @@ internal static partial class Program
             if (family == DatabaseFamily.MySql) Fail("KORM-DIALECT-005", () => Render(changed.Node));
             else File.WriteAllText(Path.Combine(folder, "returning.sql"), Render(changed.Node).Text);
             Emit("defaults", Sql.InsertInto(Table.Define(new(["defaults_table"]))).DefaultValues());
+            if (family is DatabaseFamily.Sqlite or DatabaseFamily.PostgreSql)
+                ProtectedConflictKeys(family, folder);
 
             Leaf Emit(string label, Mutation command)
             {
@@ -142,6 +144,44 @@ internal static partial class Program
             }
         }
         Console.WriteLine("Typed INSERT 1–22/N rows, record freezing, upsert source profiles and ordered binding passed.");
+    }
+
+    private static void ProtectedConflictKeys(DatabaseFamily family, string folder)
+    {
+        var table = Table.Define(new(["scores"]), [new(["NAME"], true, true)]);
+        var name = table.Column("name", SqlTypes.Text);
+        var key = table.Column("NAME", SqlTypes.Text);
+        var score = table.Column("score", SqlTypes.Int64);
+        var input = Sql.InsertInto(table, name, score).Values(Sql.Value("ALICE", SqlTypes.Text), Lit(7));
+        var conflict = input.OnConflict(key).BeginUpdate();
+        var previous = Sql.Set(name, "Reserved");
+        foreach (var (label, update) in new[]
+        {
+            ("conflict-key", conflict.SetNonConflictingKeyToExcluded()),
+            ("unique-key", conflict.SetNonKeyToExcluded()),
+            ("primary-key", conflict.SetNonPrimaryKeyToExcluded()),
+            ("previous", conflict.Set(new InsertRecord(previous)).SetNonKeyToExcluded().SetNonConflictingKeyToExcluded())
+        })
+        {
+            var command = update.AsInsert();
+            var options = command.ConflictOptions();
+            command = options.WithUpdateSet(options.GetUpdateSet()).AsInsert();
+            var writer = new Leaf(family);
+            InsertStatementRenderer.Write((InsertNode)command.Node, writer);
+            bool writesName = writer.Text.Contains("DO UPDATE SET \"name\" =", StringComparison.Ordinal);
+            Check(writesName == (family == DatabaseFamily.PostgreSql || label == "previous"));
+            var bound = new RenderedMutationTemplate(new("conflict-keys"), writer.Text,
+                writer.Profile, [.. writer.Layout]).Bind(command.Captured);
+            Check(bound.Values.GetCaptured<string>(writer.Layout[0].Slot, SqlTypes.Text.Descriptor).Value == "ALICE");
+            bool fallback = label == "previous" && family == DatabaseFamily.Sqlite;
+            Check(writer.Layout.Count == (fallback ? 2 : 1));
+            if (fallback) Check(bound.Values.GetCaptured<string>(writer.Layout[1].Slot, SqlTypes.Text.Descriptor).Value == "Reserved");
+            File.WriteAllText(Path.Combine(folder, label + ".sql"), writer.Text);
+        }
+        var justKey = Sql.InsertInto(table, name).Values(Sql.Value("ALICE", SqlTypes.Text))
+            .OnConflict(key).BeginUpdate().SetNonConflictingKeyToExcluded().AsInsert();
+        if (family == DatabaseFamily.Sqlite)
+            Fail("KORM-QUERY-002", () => InsertStatementRenderer.Write((InsertNode)justKey.Node, new Leaf(family)));
     }
 
     private static Field<long> Lit(long v) => Sql.Literal(v, SqlTypes.Int64);

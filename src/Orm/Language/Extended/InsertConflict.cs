@@ -41,12 +41,13 @@ public sealed class InsertConflictUpdate
 
     private InsertConflictUpdate SetExcluded(IEnumerable<string> omitted)
     {
-        var skip = omitted.ToHashSet(StringComparer.Ordinal);
+        var skip = omitted.Distinct(StringComparer.Ordinal).ToImmutableArray();
         var result = cells;
         foreach (var c in conflict.Node.Columns)
-            if (!skip.Contains(c.Name.Segments[0]))
+            if (!skip.Contains(c.Name.Segments[0], StringComparer.Ordinal))
                 result = InsertAssignments.Put(conflict.Node.Target, result,
-                    new(new(c, new ExcludedNode(c.Relation, c.Name, c.Type) { ColumnConversionId = c.ConversionId }), ParameterValues.Empty));
+                    new(new(c, new ExcludedNode(c.Relation, c.Name, c.Type) { ColumnConversionId = c.ConversionId })
+                    { OmittedKeys = skip }, ParameterValues.Empty), preservePrevious: !skip.IsEmpty);
         return new(conflict, result);
     }
 

@@ -74,6 +74,18 @@ def run_servers(sql, args):
         db.execute(read("Sqlite","defaults"))
         assert db.execute("SELECT * FROM defaults_table").fetchall() == [(7,)]
         assert db.execute("SELECT id,price FROM books ORDER BY id").fetchall() == [(1,7),(2,200),(3,300),(9,900)]
+        db.executescript("""CREATE TABLE scores(name TEXT COLLATE NOCASE UNIQUE, score INTEGER);
+                            CREATE TABLE key_updates(name TEXT);
+                            CREATE TRIGGER wrote_key AFTER UPDATE OF name ON scores
+                            BEGIN INSERT INTO key_updates VALUES(new.name); END;""")
+        for label in ("conflict-key", "unique-key", "primary-key", "previous"):
+            db.execute("DELETE FROM scores")
+            db.execute("INSERT INTO scores VALUES('Alice',1)")
+            values = ("ALICE","Reserved") if label == "previous" else ("ALICE",)
+            db.execute(read("Sqlite",label), values)
+            expected = "Reserved" if label == "previous" else "Alice"
+            assert db.execute("SELECT name,score FROM scores").fetchone() == (expected,7),label
+            assert db.execute("SELECT name FROM key_updates").fetchall() == ([("Reserved",)] if label == "previous" else []),label
     print("SQLite verified physical insert, targeted upsert, SELECT ambiguity, RETURNING and defaults.")
 
     if args.psql:
@@ -92,6 +104,16 @@ def run_servers(sql, args):
         """
         rows = subprocess.check_output([*args.psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=script, text=True).splitlines()
         assert rows == ["1|-1", "2|5", "9", "7", "1|7", "2|200", "3|300", "9|900"], rows
+        for label in ("conflict-key", "unique-key", "primary-key", "previous"):
+            statement = read("PostgreSql", label)
+            script = f"""CREATE TEMP TABLE scores("NAME" text PRIMARY KEY DEFAULT 'seed',name text,score bigint);
+                         INSERT INTO scores VALUES('seed','Alice',1);
+                         PREPARE protected(text) AS {statement};
+                         EXECUTE protected('ALICE');
+                         SELECT "NAME",name,score FROM scores;"""
+            rows = subprocess.check_output([*args.psql, "-XqAt", "-v", "ON_ERROR_STOP=1"],
+                                           input=script, text=True).splitlines()
+            assert rows == ["seed|ALICE|7"], (label, rows)
         print("PostgreSQL verified captured rows, targeted upsert, SELECT, RETURNING and defaults.")
     for family, container, client in [("MySql", args.mysql_container, "mysql"), ("MariaDb", args.maria_container, "mariadb")]:
         if not container:

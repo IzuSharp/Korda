@@ -5,9 +5,11 @@ namespace Korda.Orm;
 internal static partial class DmlValidator
 {
     // Structural policy for the pinned single-target profiles. Dialect writers retain spelling and layout.
-    internal static void ValidateProfile(SqlNode statement, SqlProfile profile)
+    internal static SqlNode ValidateProfile(SqlNode statement, SqlProfile profile)
     {
+        Dictionary<SqlNode, SqlNode>? physical = null;
         Visit(statement, root: true, topLevelDefinition: false);
+        return physical is null ? statement : new ResolvedConflicts(physical).Visit(statement);
 
         void Visit(SqlNode node, bool root, bool topLevelDefinition)
         {
@@ -16,6 +18,13 @@ internal static partial class DmlValidator
                  definition.Materialization != CteMaterialization.Default))
                 throw Unsupported(profile, "KORM-DIALECT-001", "DmlCteTopLevel");
 
+            if (node is InsertNode { Conflict: { } conflict } insert && conflict.Assignments.Any(a => !a.OmittedKeys.IsEmpty))
+            {
+                var resolved = ResolveExcludedKeys(insert, conflict, profile);
+                physical ??= new(ReferenceEqualityComparer.Instance);
+                physical[insert] = resolved;
+                node = resolved;
+            }
             if (node is InsertNode or UpdateNode or DeleteNode)
                 CheckProfile((DmlNode)node, profile);
             foreach (var child in Children(node))

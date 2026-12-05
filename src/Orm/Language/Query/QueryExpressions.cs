@@ -7,8 +7,18 @@ internal static partial class QueryExpressions
     {
         if (node is ParameterNode parameter) yield return parameter.Slot;
         if (node is InNode list) yield return list.ListSlot;
+        if (node is InsertNode { Conflict: { } conflict })
+            foreach (var assignment in conflict.Assignments)
+                if (assignment.Previous is { } previous)
+                    foreach (var slot in AssignmentSlots(previous)) yield return slot;
         foreach (var child in Children(node))
             foreach (var slot in CapturedSlots(child)) yield return slot;
+    }
+
+    internal static IEnumerable<SlotId> AssignmentSlots(UpdateAssignment assignment)
+    {
+        for (UpdateAssignment? current = assignment; current is not null; current = (current as AssignmentNode)?.Previous)
+            foreach (var slot in CapturedSlots(current.Value)) yield return slot;
     }
 
     // Subqueries introduce new grouping contexts. An aggregate evaluated OVER a
