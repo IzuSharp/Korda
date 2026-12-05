@@ -109,7 +109,9 @@ internal static class StructuralQueryCompiler
                 valueInputs = true;
             if (nested?.OperationId == "atom.a02.value" && (WithinJoinTemplate(call, matcher) || WithinFilterBindings(call, matcher)))
                 valueInputs = true;
-            if (nested?.OperationId == "atom.a05.in.fields") valueInputs = true;
+            if (nested?.OperationId == "atom.a05.in.fields" ||
+                nested is { OperationId: "array.construct", ParameterRoles: [_, { Role: ArgumentRole.SqlChildList }] })
+                valueInputs = true;
             if (binding.ResultRuleId == "cte.closed-select" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
                 valueInputs = true;
             if (rule == "window.closed" && nested?.ReplayRecipeId is "Korda.Orm.WindowBound.Preceding" or "Korda.Orm.WindowBound.Following" &&
