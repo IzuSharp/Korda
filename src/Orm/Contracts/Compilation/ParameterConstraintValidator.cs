@@ -11,7 +11,7 @@ internal static class ParameterConstraintValidator
         {
             if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || (member.Name is null) != member.PathSlot.HasValue ||
                 !SqliteJsonFrozenTemporal.Supports(result) ||
-                occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember && (!member.IsQuery || result.Id.Value == "timestamptz") ||
+                occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember && !member.IsQuery && result.Id.Value != "timestamptz" ||
                 occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
                 occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
                 throw Diagnostics.Conflict();

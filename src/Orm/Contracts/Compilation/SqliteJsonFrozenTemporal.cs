@@ -60,7 +60,13 @@ internal static class SqliteJsonFrozenTemporal
         var selectedText = item.GetString()!;
         var text = selectedText.AsSpan();
         string kind = constraint.ResultType.Id.Value;
-        if (CanonicalShape(text, kind)) return;
+        if (mysql && kind == "timestamptz")
+        {
+            if (MySqlJsonBoundInstant.Supports(selectedText, constraint.ResultType.Facets.Precision!.Value)) return;
+            if (constraint.IsQuery && SqlJsonTemporalContext.Missing(selectedText, kind, true) is null &&
+                SqlJsonTemporalContext.Missing(selectedText, kind, false) == "temporal-transaction-start") return;
+        }
+        else if (CanonicalShape(text, kind)) return;
         if (mysql)
         {
             if (SqlJsonTemporalContext.Missing(selectedText, kind, constraint.IsQuery) is { } missing)

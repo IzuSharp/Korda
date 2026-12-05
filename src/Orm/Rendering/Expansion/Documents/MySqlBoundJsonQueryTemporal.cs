@@ -4,7 +4,12 @@ internal static class MySqlBoundJsonQueryTemporal
 {
     internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
     {
-        if (node.Returning is not { } type || MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(type) ?? type) is not { } store ||
+        if (node.Returning is not { } type) return false;
+        int? utc = MySqlJsonConstructedResult.UtcPrecision(type);
+        bool query = node.Operation == FunctionId.JsonQuery;
+        string? store = utc is { } precision ? FormattableString.Invariant($"DATETIME({precision})") :
+            MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(type) ?? type);
+        if (store is null || utc.HasValue && writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00" ||
             node.Arguments is not [ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } document, var path] ||
             writer is not RenderContext context || !context.IsSingleProjection(node) ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
@@ -15,13 +20,15 @@ internal static class MySqlBoundJsonQueryTemporal
         var pathParameter = path as ParameterNode;
         JsonTemporalMemberConstraint member;
         if (chain is { Steps: [MySqlJsonMemberChain.Member single] })
-            member = new(single.Selection.Name, type, true);
+            member = new(single.Selection.Name, type, query);
         else if (pathParameter is { ConversionId: null, Constraint: ParameterValueConstraint.None })
-            member = new(null, type, true) { PathSlot = pathParameter.Slot };
+            member = new(null, type, query) { PathSlot = pathParameter.Slot };
         else return false;
 
-        if (!ExpansionLowering.Emulated(context.Capabilities, "document.returning", "json-query.frozen-temporal",
-                "document.mysql-family.temporal-json-item", ExpansionPhase.Dialect))
+        string availability = utc.HasValue ? "json-path.frozen-utc" : "json-query.frozen-temporal";
+        string lowering = utc.HasValue ? "document.mysql-family.frozen-utc" : "document.mysql-family.temporal-json-item";
+        if (!ExpansionLowering.Emulated(context.Capabilities, "document.returning", availability, lowering, ExpansionPhase.Dialect) ||
+            utc.HasValue && !context.Capabilities.Require("document.returning", availability).RequiredCodecIds.Contains("clock.utc-datetime"))
             throw ExpansionSelect.Unsupported(writer.Profile, "document.returning.unimplemented-or-invalid-rule");
 
         // Retain the original document and validate all its JSONB tokens before selecting a member.
@@ -51,11 +58,14 @@ internal static class MySqlBoundJsonQueryTemporal
         writer.Write(" AS j LIMIT 1),frozen_item AS (SELECT present,kind,");
         // The lexical-preserving MySQL walk adds a terminal tilde to JSON strings containing escapes.
         writer.Write(mysql ? "IF(RIGHT(word,1)='~',LEFT(word,CHAR_LENGTH(word)-1),word)" : "word");
-        writer.Write(" AS item FROM frozen_words LIMIT 1) SELECT CAST(CASE WHEN ");
+        writer.Write(" AS item FROM frozen_words LIMIT 1)");
+        if (utc.HasValue) MySqlBoundJsonUtcWire.WriteSource(writer);
+        writer.Write(" SELECT CAST(CASE WHEN ");
         if (mysql) writer.Write("(SELECT raw_doc FROM frozen_source)");
         else writer.Write(context.CollectParameter(document.Slot, -1, document.Type, ParameterValueConstraint.None));
         writer.Write(" IS NULL THEN NULL WHEN present=0 THEN ");
         MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnEmpty, true, "frozen_item.present", store, writer);
+        if (utc.HasValue && !query) writer.Write(" WHEN present=1 AND (kind='NULL' OR kind IS NULL) THEN NULL");
         writer.Write(" WHEN present=1 AND kind='STRING' AND ");
         string valid = "TRUE";
         if (!MySqlJsonTemporal.IsTime(store))
@@ -68,9 +78,15 @@ internal static class MySqlBoundJsonQueryTemporal
                 "%400=0)) WHEN " + month + " IN (4,6,9,11) THEN 30 ELSE 31 END";
         }
         string value = "item";
-        if (type.Facets.Precision is < 6 and int precision)
+        if (utc is int output)
         {
-            var rounded = MySqlJsonTemporal.RoundConstructed("item", store, precision, utcInstant: false);
+            // The source CTE has already validated the calendar before forming this SQL instant.
+            value = output == 6 ? "utc_value" : MySqlJsonTemporal.RoundConstructed("utc_value", store, output, utcInstant: false).Value;
+            valid = "utc_value IS NOT NULL";
+        }
+        else if (type.Facets.Precision is < 6 and int digits)
+        {
+            var rounded = MySqlJsonTemporal.RoundConstructed("item", store, digits, utcInstant: false);
             value = rounded.Value;
             valid = "CASE WHEN " + valid + " THEN NOT (" + rounded.Invalid + ") ELSE FALSE END";
         }
@@ -78,7 +94,7 @@ internal static class MySqlBoundJsonQueryTemporal
             valid += " AND REPLACE(item,'T',' ')<='" + MySqlJsonTemporal.LastTimestampText + "'";
         writer.Write(valid + " THEN " + value + " ELSE ");
         MySqlJsonQueryTemporalWriter.WriteOutcome(node.OnError, false, "frozen_item.present", store, writer);
-        writer.Write(" END AS " + store + ") FROM frozen_item)");
+        writer.Write(" END AS " + store + ") FROM " + (utc.HasValue ? "utc_result AS frozen_item)" : "frozen_item)"));
         return true;
     }
 }

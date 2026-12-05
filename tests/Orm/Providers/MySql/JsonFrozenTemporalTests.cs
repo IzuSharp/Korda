@@ -6,6 +6,7 @@ internal static class JsonFrozenTemporalTests
 {
     internal static void Run(OrmSession session, SqlProfile profile)
     {
+        JsonFrozenUtcTests.Run(session, profile);
         var source = Sql.Param("document", Sql.GetDataType<JsonText?>());
         var selector = Sql.Param("selector", SqlTypes.Text);
         var document = Sql.Value(source);

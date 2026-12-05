@@ -18569,6 +18569,21 @@
     },
     {
       "OperationId": "document.json-query",
+      "AvailabilityId": "json-path.frozen-utc",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.frozen-utc",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
       "AvailabilityId": "json-path.root-ascii-member.bound-or-literal.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -18949,6 +18964,21 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "json-path.frozen-utc",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.frozen-utc",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
       "Transport": "Any"
     },
     {
@@ -21513,6 +21543,21 @@
         "document.json-options"
       ],
       "LoweringRuleId": "document.mysql-family.constructed-utc",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-path.frozen-utc",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.mysql-family.frozen-utc",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [
