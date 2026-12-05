@@ -131,7 +131,8 @@ def check(directory, profiles):
                     for spelling in ("Literal", "Captured"):
                         name = receiver + "OffsetTime" + nullable + spelling
                         candidates = [c for c in compiled[name]["candidates"] if c["provenance"] == digest]
-                        reason = "document.returning.timetz"
+                        # MariaDbRules rejects a timetz field before the SQL/JSON renderer.
+                        reason = "mariadb.type" if family == "MariaDb" else "document.returning.timetz"
                         if not candidates or any(c["rejectionReason"] != reason for c in candidates) or name in active:
                             raise ValueError(f"{family} {name} must reject an unavailable offset-time codec.")
                         if any(observations["native", name, case] != "KORM-DIALECT-001/" + reason

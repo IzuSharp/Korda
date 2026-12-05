@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "e70272314c6ce77242d8f92fbda141f9d5704e133dff80e7a3b4e76a9b2089a5";
+    internal const string Hash = "5f10742fbf324975735f3a58216aa8a9ff4d3810b6a12e7c29395b7b7cbc7efd";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -25144,7 +25144,7 @@ internal static class ExpansionCatalog
         new("document.returning", "json-path.terminal-array.nullable-json", SqlCapabilityState.Emulated,
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.terminal-array", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.timetz", SqlCapabilityState.Unsupported,
-            ["document.json-options"], null, ExpansionPhase.None, "document.returning.timetz", [], CommandTransportRequirement.Any),
+            ["document.json-options"], null, ExpansionPhase.None, "mariadb.type", [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.unproved-enclosing-width", SqlCapabilityState.Unsupported,
             ["document.json-options"], null, ExpansionPhase.None, "document.json-table-path.enclosing-packet", [], CommandTransportRequirement.Any),
         new("document.returning", "json-query.bound-or-literal.varchar", SqlCapabilityState.Emulated,
