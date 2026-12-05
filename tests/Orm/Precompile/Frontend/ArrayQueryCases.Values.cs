@@ -25,7 +25,10 @@ internal static partial class ArrayQueryCases
             [Case(() => Sql.Select(Arrays.Element(table.Column("v", Sql.ArrayType(SqlTypes.NullableInt32).Type), position)).From(table)),
              Case(() => Sql.Select(Arrays.Element(table.Column("v", Sql.ArrayType(SqlTypes.Int32).Type), position, SqlTypes.NullableInt32)).From(table)),
              Case(() => Sql.Select(Arrays.Element(table.Column("s", Sql.ArrayType(SqlTypes.Text).Type), position)).From(table)),
-             Case(() => Sql.Select(Arrays.Element<string>(table.Column("s", Sql.ArrayType(SqlTypes.Text).Type), position, SqlTypes.Text)).From(table))],
+             Case(() => Sql.Select(Arrays.Element<string>(table.Column("s", Sql.ArrayType(SqlTypes.Text).Type), position, SqlTypes.Text)).From(table)),
+             Case(() => Sql.Select(Arrays.Element(table.Column("v", SqlTypes.Nullable(Sql.ArrayType(SqlTypes.Int32).Type)), position)).From(table)),
+             Case(() => Sql.Select(Sql.Field(Arrays.Contains<int>(table.Column("v", SqlTypes.Nullable(Sql.ArrayType(SqlTypes.NullableInt32).Type)),
+                 Sql.Literal(3)))).From(table))],
             [], "OneBasedSequencePosition", ", int position", declarations: "var table = Table.Define(Sql.Name(\"adv_array\"));");
 
         var array = Sql.ArrayType(SqlTypes.Int32);

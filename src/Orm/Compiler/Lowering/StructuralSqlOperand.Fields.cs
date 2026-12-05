@@ -141,11 +141,8 @@ internal sealed partial class StructuralSqlOperand
                 TryReadCompositeColumnType(arguments[1].Value, out var composite))
                 return composite!.Column(table, memberName);
             if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string arrayName } &&
-                arguments[1].Value is IPropertyReferenceOperation { Property.Name: "Type", Instance: { Type: { } declarationType } declaration } member &&
-                member.Property.ContainingAssembly.Name == "Korda.Orm.Language" &&
-                member.Property.ContainingType.OriginalDefinition.ToDisplayString() == "Korda.Orm.SqlArrayType<TArray, T>" &&
-                Read(declaration, declarationType) is StructuralArrayType arrayType)
-                return arrayType.Column(table, arrayName);
+                ReadArrayColumn(table, arrayName, arguments[1].Value) is { } arrayColumn)
+                return arrayColumn;
             if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string oidName } && DeclaresPostgresOid(arguments[1].Value))
                 return table.Column(oidName, SqlTypes.Define<uint>(new(new("postgresql.oid"), typeof(uint), SqlNullability.NonNull, new())));
             if (arguments[0].Value.ConstantValue is not { HasValue: true, Value: string column } ||

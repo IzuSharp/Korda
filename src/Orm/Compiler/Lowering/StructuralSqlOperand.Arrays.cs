@@ -6,6 +6,24 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
+    private IField? ReadArrayColumn(Table table, string name, IOperation descriptor)
+    {
+        bool nullable = false;
+        if (descriptor is IInvocationOperation lift &&
+            lift.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
+                "M:Korda.Orm.SqlTypes.Nullable``1(Korda.Orm.SqlType{``0})" &&
+            lift.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlTypes).Assembly.FullName)
+        {
+            descriptor = lift.Arguments.Single().Value;
+            nullable = true;
+        }
+        if (descriptor is not IPropertyReferenceOperation { Instance: { Type: { } declarationType } declaration } member ||
+            member.Property.OriginalDefinition.GetDocumentationCommentId() != "P:Korda.Orm.SqlArrayType`2.Type" ||
+            member.Property.ContainingAssembly.Identity.GetDisplayName() != typeof(SqlArrayType<,>).Assembly.FullName)
+            return null;
+        return Read(declaration, declarationType) is StructuralArrayType type ? type.Column(table, name, nullable) : null;
+    }
+
     private sealed record SequencePosition(IField Array, Field<int> Index) : StructuralDocumentConstructor.ITypeOperation
     {
         public object Run<T>(SqlType<T> type) => SqlSemanticBuilder.SequenceElement(Array, Index, type);
