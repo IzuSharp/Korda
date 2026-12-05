@@ -75,14 +75,15 @@ internal static class JsonIntegerTests
         var absent = Sql.JsonArray(none).AbsentOnNull();
         var error = Sql.Literal((BigInteger?)limit);
         var empty = Sql.Value((BigInteger?)(-limit));
-        if (await Sql.Select(Sql.JsonQuery(jsonNull, path).Returning(SqlTypes.NullableDecimalInteger)
-                .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session) != limit ||
-            await Sql.Select(Sql.JsonValue(jsonNull, path).Returning(SqlTypes.NullableDecimalInteger)
-                .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session) is not null ||
-            await Sql.Select(Sql.JsonValue(absent, path).Returning(SqlTypes.NullableDecimalInteger)
-                .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session) != -limit ||
-            await Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Literal(ulong.MaxValue)), path)
-                .Returning(SqlTypes.DecimalInteger)).SingleAsync(session) != ulong.MaxValue)
-            throw new Exception("Constructed integer NULL, absence or unsigned input changed.");
+        var nullQuery = await Sql.Select(Sql.JsonQuery(jsonNull, path).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session);
+        var nullValue = await Sql.Select(Sql.JsonValue(jsonNull, path).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session);
+        var absentValue = await Sql.Select(Sql.JsonValue(absent, path).Returning(SqlTypes.NullableDecimalInteger)
+            .DefaultOnEmpty(empty).DefaultOnError(error)).SingleAsync(session);
+        var unsigned = await Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Literal(ulong.MaxValue)), path)
+            .Returning(SqlTypes.DecimalInteger)).SingleAsync(session);
+        if (nullQuery != limit || nullValue is not null || absentValue != -limit || unsigned != ulong.MaxValue)
+            throw new Exception($"Constructed integer QUERY null={nullQuery}, VALUE null={nullValue}, absent={absentValue}, UInt64={unsigned}.");
     }
 }

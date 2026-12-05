@@ -46,7 +46,11 @@ internal static class MySqlJsonConstructedResult
         writer.Write(" ELSE " + value + " END AS " + store + ") FROM JSON_TABLE(");
         writer.Visit(omitNull ? document with { NullPolicy = DocumentNullPolicy.Null } : document, 0);
         string literal = "'" + sqlPath.Replace("'", "''", StringComparison.Ordinal) + "'";
-        writer.Write(", '$' COLUMNS(present INT EXISTS PATH " + literal + ", item " + store + " PATH " + literal +
+        // MySQL 8.4 JSON_TABLE converts a JSON unsigned integer through Int64
+        // when the column is DECIMAL. Read the proven integral digits, including
+        // the optional sign, before the outer exact DECIMAL(65,0) cast.
+        string itemStore = integer ? "VARCHAR(66)" : store;
+        writer.Write(", '$' COLUMNS(present INT EXISTS PATH " + literal + ", item " + itemStore + " PATH " + literal +
             " NULL ON EMPTY NULL ON ERROR)) AS " + alias + ")");
         return true;
 
