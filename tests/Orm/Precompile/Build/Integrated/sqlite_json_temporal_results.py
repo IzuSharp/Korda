@@ -102,6 +102,10 @@ foreach (int limit in new[] { 32766, 41 })
         Frozen<TimeOnly>([NestedTemporalQueries.FrozenTimeValue, OriginalNestedTemporalQueries.FrozenTimeValue,
             NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery],
             """{"selected":"12:13:14.123500"}""", new TimeOnly(12,13,14,124));
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,TimeOnly?>[] { NestedTemporalQueries.FrozenTimeValue,
+            OriginalNestedTemporalQueries.FrozenTimeValue, NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery })
+            if (read(owner, () => Sql.Json("""{"selected":"    today      "}""")) is not null)
+                throw new InvalidDataException("TIME accepted a padded relative-day keyword.");
         Frozen<DateTime>([NestedTemporalQueries.FrozenStampValue, OriginalNestedTemporalQueries.FrozenStampValue,
             NestedTemporalQueries.FrozenStampQuery, OriginalNestedTemporalQueries.FrozenStampQuery],
             """{"selected":"0300-02-28 23:59:59.999501","unselected":"now"}""", new DateTime(300,3,1));

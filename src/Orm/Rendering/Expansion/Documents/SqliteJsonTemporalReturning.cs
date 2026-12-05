@@ -60,9 +60,9 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
     {
         // Bind checked the selected lexical form. SQL distinguishes an invalid
         // calendar day, an input error, a missing member and a JSON null.
-        string valid = Kind == "time" ? "length(word)=15" :
+        string valid = Kind == "time" ? "length(word)=15 AND substr(word,3,1)=':' AND substr(word,6,1)=':' AND substr(word,9,1)='.'" :
             (Kind == "date" ? "length(word)=10" : "length(word)>=26") +
-                " AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
+                " AND substr(word,5,1)='-' AND substr(word,8,1)='-' AND m BETWEEN 1 AND 12 AND d BETWEEN 1 AND " + DaysInMonth;
         string canonical = Kind switch
         {
             "date" or "time" => "word",
