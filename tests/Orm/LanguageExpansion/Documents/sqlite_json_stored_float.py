@@ -50,3 +50,26 @@ def verify(directory, run):
                     else:
                         got = None if actual is None else struct.pack(pack,actual).hex()
                         assert got == bits and (actual is None or type(actual) is float), (kind, size, d, path, bits, got)
+
+        wildcard_inputs = [(None, "$.n[*]"), ('{"n":[null]}', "$.n[*]"), ('{"n":[]}', "strict $.n[*]"),
+                           ('{"n":3.25}', "strict $.n[*]"), ('{"n":3.25}', "$.n[*]"),
+                           ('{"n":["0x1.2p4"]}', "$.n[*]"), ('{"n":[1.000000059604644775390626]}', "$.n[*]"),
+                           ('{"n":[[0.125]]}', "$.n[*][*]"), ('{"n":[1e100,0]}', "$.n[*]")]
+        values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ",'" + path + "')"
+                          for i, (d, path) in enumerate(wildcard_inputs))
+        for kind, receiver in [("row", "VALUE"), ("row-query", "QUERY")]:
+            for size, pg_type, wire, pack in [("single", "real", "float4send", ">f"),
+                                               ("double", "double precision", "float8send", ">d")]:
+                expression = f"JSON_{receiver}(d::json,p::jsonpath RETURNING {pg_type} DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)"
+                expected = json.loads(run(f"SELECT json_agg(encode({wire}({expression}),'hex') ORDER BY i) "
+                                          f"FROM (VALUES {values}) input(i,d,p)"))
+                sql = (directory / f"sqlite-stored-float-{kind}-{size}.sql").read_text()
+                db.execute("DROP VIEW IF EXISTS stored_result")
+                db.execute("CREATE TEMP VIEW stored_result AS " + sql)
+                for (document, path), bits in zip(wildcard_inputs, expected, strict=True):
+                    db.execute("DELETE FROM stored_float")
+                    db.execute("INSERT INTO stored_float VALUES(?,?,19,-17)", (document, path))
+                    value, = db.execute("SELECT n FROM stored_result").fetchone()
+                    assert value is None or type(value) is float, (receiver, size, path, value)
+                    actual = None if value is None else struct.pack(pack, value).hex()
+                    assert actual == bits, (receiver, size, document, path, bits, actual)
