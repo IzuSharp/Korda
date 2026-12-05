@@ -23,6 +23,7 @@ internal interface IFieldPayload
 {
     SqlNode Node { get; }
     ParameterValues Captured { get; }
+    SqlTypeDescriptor? ArrayBaseType { get; }
     SqlName? PhysicalColumnOwner { get; }
     SqlName? ColumnQualifier { get; }
     TableLike? ColumnSource { get; }
@@ -50,6 +51,7 @@ public sealed class Field<T> : IField, IFieldPayload, IOrderField<T>
     internal ParameterValues Captured { get; }
     SqlNode IFieldPayload.Node => Node;
     ParameterValues IFieldPayload.Captured => Captured;
+    SqlTypeDescriptor? IFieldPayload.ArrayBaseType => Type.ArrayBaseType;
     SqlName? IFieldPayload.PhysicalColumnOwner => PhysicalColumnOwner;
     private SqlName? PhysicalColumnOwner { get; }
     SqlName? IFieldPayload.ColumnQualifier => ColumnQualifier;

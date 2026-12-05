@@ -23,12 +23,8 @@ internal static class AdvancedSemanticRecipes
             position.TypeDescriptor, result.Descriptor), ParameterValues.MergeCaptured(array.Captured, position.Captured));
     }
 
-    internal static Condition Contains<TArray,T>(Field<TArray> array, Field<T> value)
-    {
-        RequireElement(array.Type, value.TypeDescriptor);
-        return new(SqlSemanticBuilder.ArrayContains(array.Node, array.TypeDescriptor, value.Node, value.TypeDescriptor),
-            ParameterValues.MergeCaptured(array.Captured, value.Captured));
-    }
+    internal static Condition Contains<TArray,T>(Field<TArray> array, Field<T> value) =>
+        SqlSemanticBuilder.ScalarArrayMembership(array, value);
 
     private static void RequireElement<TArray>(SqlType<TArray> array, SqlTypeDescriptor element)
     {

@@ -64,6 +64,17 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
+        if (binding?.ResultRuleId == "advanced.array-membership")
+        {
+            var operands = new IField[2];
+            foreach (var argument in call.Arguments)
+                operands[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type) as IField
+                    ?? throw UnprovedInput(argument);
+            result = SqlSemanticBuilder.ScalarArrayMembership(operands[0], operands[1]);
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId!);
+            return true;
+        }
         if (binding?.ResultRuleId != "array.closed" || binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{method.ContainingType.Name}.{method.Name}")
             return false;

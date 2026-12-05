@@ -61,6 +61,17 @@ internal static partial class SqlSemanticBuilder
         return new(array, index, resultType, conversionId);
     }
 
+    internal static Condition ScalarArrayMembership(IField array, IField value)
+    {
+        var source = QueryProjection.Payload(array);
+        var item = QueryProjection.Payload(value);
+        if (source.ArrayBaseType is not { } declared || declared.Id != value.TypeDescriptor.Id)
+            throw AdvancedSubset("Arrays.ElementType");
+        RequireMatch(declared, value.TypeDescriptor, "Arrays.ElementType", allowNullablePair: true);
+        return new(ArrayContains(source.Node, array.TypeDescriptor, item.Node, value.TypeDescriptor),
+            ParameterValues.MergeCaptured(source.Captured, item.Captured));
+    }
+
     internal static ArrayContainsNode ArrayContains(SqlNode array, SqlTypeDescriptor arrayType,
         SqlNode value, SqlTypeDescriptor valueType)
     {
