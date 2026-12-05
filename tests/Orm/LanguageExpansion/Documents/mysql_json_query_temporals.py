@@ -1,0 +1,88 @@
+"""Check temporal JSON_QUERY values and the provider's physical DATE/TIME/DATETIME columns."""
+from datetime import date, datetime, time
+import json
+import subprocess
+
+
+WRAPPERS = {"without": "WITHOUT ARRAY WRAPPER", "conditional": "WITH CONDITIONAL ARRAY WRAPPER",
+            "array": "WITH UNCONDITIONAL ARRAY WRAPPER"}
+LITERALS = {
+    "date0": ({"date": [["2024-02-29"]], "other": True}, "strict $.date", "date", "2024-02-29"),
+    "date1": ({"date": [["2020-034"]], "other": True}, "strict $.date", "date", "2020-02-03"),
+    "date2": ({"date": [["epoch"]], "other": True}, "strict $.date", "date", "1970-01-01"),
+    "date3": ({"date": [[20000203]], "other": True}, "strict $.date", "date", "2000-02-03"),
+    "clock": ({"v": "09:10:11.123500"}, "$.v", "time(3)", "09:10:11.124"),
+    "old": (["1999-12-31T23:59:59.999500"], "$[0]", "datetime(3)", "1999-12-31 23:59:59.999"),
+    "new": (["2000-01-01 23:59:59.999500"], "$[0]", "datetime(3)", "2000-01-02 00:00:00.000"),
+}
+TYPENAMES = {
+    "date-type": ("$.v.type()", "date", "2001-02-03", "2004-05-06"),
+    "strict-time-type": ("strict $.v.type()", "time(3)", "01:02:03.000", "04:05:06.000"),
+    "multiple-type": ("$.v[*].type()", "datetime(6)", "2001-02-03 01:02:03.000000", "2004-05-06 04:05:06.000000"),
+}
+DOCUMENTS = [None, {}, {"v": []}, {"v": None}, {"v": True}, {"v": [20241204, "now"]}]
+
+
+def typename_result(name, doc, empty, error):
+    if doc is None:
+        return None
+    if not doc:
+        return error if name == "strict-time-type" else empty
+    if doc["v"] == [] and name == "multiple-type":
+        return empty
+    return error
+
+
+def canonical(wire, value):
+    if value is None or value in ("NULL", ""):
+        return None
+    if wire == "date":
+        return date.fromisoformat(value)
+    if wire.startswith("time"):
+        return time.fromisoformat(value)
+    return datetime.fromisoformat(value)
+
+
+def verify_oracle(run):
+    expressions, expected = [], []
+    for wrapper in WRAPPERS.values():
+        for name, (document, path, wire, value) in LITERALS.items():
+            source = "'" + json.dumps(document) + "'::jsonb"
+            expressions.append(f"SELECT JSON_QUERY({source},'{path}' RETURNING {wire.replace('datetime','timestamp')} "
+                               f"{wrapper} ERROR ON ERROR)::text")
+            expected.append((name, wire, value))
+        for name, (path, wire, empty, error) in TYPENAMES.items():
+            for doc in DOCUMENTS:
+                source = "NULL::jsonb" if doc is None else "'" + json.dumps(doc) + "'::jsonb"
+                expressions.append(f"SELECT coalesce(JSON_QUERY({source},'{path}' RETURNING {wire.replace('datetime','timestamp')} "
+                                   f"{wrapper} DEFAULT '{empty}' ON EMPTY DEFAULT '{error}' ON ERROR)::text, 'NULL')")
+                expected.append((name, wire, typename_result(name, doc, empty, error)))
+    for (name, wire, wanted), value in zip(expected, run(";\n".join(expressions)).splitlines(), strict=True):
+        assert canonical(wire, value) == canonical(wire, wanted), (name, value, wanted)
+
+
+def verify(client, family, directory, env=None):
+    prefix = "MySql" if family == "mysql" else "MariaDb"
+    statements = ["SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'"]
+    expected = []
+    for wrapper in WRAPPERS:
+        for name, (_, _, wire, value) in LITERALS.items():
+            source = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
+            statements += ["CREATE TEMPORARY TABLE result AS " + source, "SELECT n FROM result",
+                           "SHOW COLUMNS FROM result", "DROP TEMPORARY TABLE result"]
+            expected += [("value", wire, value), ("column", wire, wire)]
+        for name, (_, wire, empty, error) in TYPENAMES.items():
+            query = (directory / f"{prefix}-query-temporal-{name}-{wrapper}.sql").read_text()
+            statements += ["SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4)", "PREPARE q FROM @q"]
+            for doc in DOCUMENTS:
+                source = "NULL" if doc is None else "CONVERT(0x" + json.dumps(doc).encode().hex() + " USING utf8mb4)"
+                statements += ["SET @d=" + source, "EXECUTE q USING @d"]
+                expected.append(("value", wire, typename_result(name, doc, empty, error)))
+            statements += ["DEALLOCATE PREPARE q"]
+    rows = subprocess.run([*client, "--batch", "--skip-column-names"], input=";\n".join(statements) + ";", capture_output=True,
+                          text=True, env=env, check=True).stdout.splitlines()
+    for (kind, wire, wanted), row in zip(expected, rows, strict=True):
+        if kind == "column":
+            assert row.split("\t")[1].lower() == wanted, (family, row, wanted)
+        else:
+            assert canonical(wire, row) == canonical(wire, wanted), (family, wire, row, wanted)

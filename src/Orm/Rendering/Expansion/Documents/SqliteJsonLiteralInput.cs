@@ -19,22 +19,29 @@ internal static class SqliteJsonLiteralInput
             using var document = JsonDocument.Parse(text);
             var root = document.RootElement;
             if (EveryItem(root, accept, singletonArraysOnly)) return true;
-            if (dynamicPath || steps.Count == 0 || !EveryItem(root, PortableScalar, false)) return false;
-            // An unselected scalar can have another domain. Keep ordinary SQL
-            // path evaluation for lax unwrapping, strict failures and defaults.
-            var selected = root;
-            foreach (var step in steps)
-            {
-                if (step.Kind == '.' && selected.ValueKind == JsonValueKind.Object &&
-                    selected.TryGetProperty(SqliteJsonFixedInput.MemberName(step.Path), out var member))
-                    selected = member;
-                else if (step.Kind == '[' && selected.ValueKind == JsonValueKind.Array &&
-                    SqliteJsonFixedInput.ElementIndex(selected.GetArrayLength(), step.Path) is { } index)
-                    selected = selected[index];
-                else return false;
-            }
-            return EveryItem(selected, accept, singletonArraysOnly);
+            return !dynamicPath && steps.Count != 0 && TrySelectPortable(root, steps, out var selected) &&
+                EveryItem(selected, accept, singletonArraysOnly);
         });
+    }
+
+    // Reject duplicate decoded keys, NUL and nonportable numeric siblings before
+    // using a literal member or array index as proof of the selected item's type.
+    internal static bool TrySelectPortable(JsonElement root, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps,
+        out JsonElement selected)
+    {
+        selected = root;
+        if (!EveryItem(root, PortableScalar, false)) return false;
+        foreach (var step in steps)
+        {
+            if (step.Kind == '.' && selected.ValueKind == JsonValueKind.Object &&
+                selected.TryGetProperty(SqliteJsonFixedInput.MemberName(step.Path), out var member))
+                selected = member;
+            else if (step.Kind == '[' && selected.ValueKind == JsonValueKind.Array &&
+                SqliteJsonFixedInput.ElementIndex(selected.GetArrayLength(), step.Path) is { } index)
+                selected = selected[index];
+            else return false;
+        }
+        return true;
     }
 
     private static bool EveryItem(JsonElement item, Func<JsonElement, bool> accept, bool singletonArraysOnly)

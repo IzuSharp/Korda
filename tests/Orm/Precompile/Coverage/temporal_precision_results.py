@@ -62,6 +62,25 @@ def write(directory):
                         required_null(mysql, name, json_null)
                     else:
                         compare(mysql, name, json_null, cast_null)
+    for name, literal, target, result, expected in (
+        ("OrdinalDate", '{"v":[["2020-034"]]}', "Date", "DateOnly", "new DateOnly(2020,2,3)"),
+        ("EpochDate", '{"v":"epoch"}', "Date", "DateOnly", "new DateOnly(1970,1,1)"),
+        ("CompactDate", '{"v":20000203}', "Date", "DateOnly", "new DateOnly(2000,2,3)"),
+        ("RoundedClock", '{"v":"09:10:11.123500"}', "Time.Precision(3)", "TimeOnly", "new TimeOnly(9,10,11,124)"),
+        ("RoundedStamp", '{"v":"1999-12-31T23:59:59.999500"}', "Timestamp.Precision(3)", "DateTime",
+         "new DateTime(1999,12,31,23,59,59,999)"),
+    ):
+        facet = "SqlTypes.Nullable" + target
+        methods.append(f'    internal static {result}? {name}(OrmSession s, {result}? fallback) => '
+                       f'Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""{literal}""")), Sql.Literal("$.v"))'
+                       f'.WithUnconditionalWrapper().Returning({facet}).DefaultOnError(Sql.Value(fallback, {facet}))).Single(s);')
+        compare(mysql, name, "null", expected)
+    methods.append('    internal static DateOnly? StringType(OrmSession s, JsonText? doc, DateOnly? empty, DateOnly? error) => '
+                   'Sql.Select(Sql.JsonQuery(Sql.Value(doc), Sql.Literal("$.v.type()")).WithConditionalWrapper()'
+                   '.Returning(SqlTypes.NullableDate).DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error))).Single(s);')
+    for document, expected in (("null", "(DateOnly?)null"), ('JsonText.Parse("{}")', "new DateOnly(2001,2,3)"),
+                               ('JsonText.Parse("""{"v":"now"}""")', "new DateOnly(2004,5,6)")):
+        compare(mysql, "StringType", document + ", new DateOnly(2001,2,3), new DateOnly(2004,5,6)", expected)
     for name in ("PrecisionAuto", "PrecisionOff"):
         attr = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Ordinary temporal result control.")]\n' if name == "PrecisionOff" else ""
         (directory / (name + ".cs")).write_text("using Korda.Orm; using Korda.Orm.Execution;\n" + attr +
