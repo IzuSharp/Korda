@@ -36,7 +36,7 @@ internal static class MySqlBoundJsonQueryTemporal
             writer.Write("frozen_source AS (SELECT ");
             Document();
             writer.Write(" AS raw_doc LIMIT 1),frozen_input AS (SELECT ");
-            MySqlJsonNumericDocument.Write(writer, () => writer.Write("frozen_source.raw_doc"), returnDocument: true);
+            MySqlJsonNumericDocument.Write(writer, () => writer.Write("frozen_source.raw_doc"), MySqlJsonNumericDocument.Result.Document);
             writer.Write(" AS doc FROM frozen_source LIMIT 1),");
         }
         writer.Write("frozen_words AS (SELECT j.present,JSON_TYPE(j.v) kind,JSON_UNQUOTE(j.v) word FROM ");
@@ -44,7 +44,7 @@ internal static class MySqlBoundJsonQueryTemporal
         {
             if (mysql) writer.Write("(SELECT doc FROM frozen_input)");
             // MariaDB resolves JSON_TABLE input CTEs inside its own query block.
-            else MySqlJsonNumericDocument.Write(writer, Document, returnDocument: true);
+            else MySqlJsonNumericDocument.Write(writer, Document, MySqlJsonNumericDocument.Result.Document);
         }
         if (pathParameter is not null) MySqlBoundJsonPath.Write(document, pathParameter, false, writer, mysql, Input);
         else chain!.Write(document, false, writer, mysql, Input);
