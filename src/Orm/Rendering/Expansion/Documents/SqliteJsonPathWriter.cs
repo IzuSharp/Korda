@@ -41,8 +41,10 @@ internal static class SqliteJsonPathWriter
                 throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
         else if (!dynamicPath)
             throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
+        // These selectors and filters keep the chosen stored JSON lexeme intact.
+        // A method that synthesizes a new item requires its own conversion rule.
         bool storedInteger = bigInteger && (document is LiteralNode or ColumnNode or ParameterNode { ConversionId: null }) &&
-            (dynamicPath || steps.All(step => step.Kind is '.' or '['));
+            (dynamicPath || steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r' || SqliteJsonFilter.IsFilter(step)));
         if (bigInteger && !storedInteger && !SqliteJsonIntegerWriter.FitsSqliteInteger(document, steps, dynamicPath))
             throw Reject("integer-domain", "The SQLite arbitrary integer codec requires an input proven to fit its signed 64-bit storage.");
         bool decimalStrings = decimalResult is not null && !query && (dynamicPath ||

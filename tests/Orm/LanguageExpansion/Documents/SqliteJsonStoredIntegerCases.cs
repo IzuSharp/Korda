@@ -10,7 +10,11 @@ internal static class SqliteJsonStoredIntegerCases
         var doc = table.Column("d", Sql.NullableJsonType);
         var parameter = Sql.Value(Sql.Param("path", SqlTypes.Text));
         var target = SqlTypes.NullableDecimalInteger;
-        foreach (var (kind, path) in new[] { ("fixed", Sql.Literal("$.n")), ("bound", parameter), ("row", table.Column("p", SqlTypes.Text)) })
+        foreach (var (kind, path) in new[] {
+            ("fixed", Sql.Literal("$.n")), ("bound", parameter), ("row", table.Column("p", SqlTypes.Text)),
+            ("items", Sql.Literal("strict $.n[*]")), ("members", Sql.Literal("strict $.n.*")),
+            ("range", Sql.Literal("$.n[0 to last]")), ("positive", Sql.Literal("$.n[*] ? (@ > 0)")),
+            ("numeric", Sql.Literal("""$.n[*] ? (@.type() == "number")""")) })
         {
             var value = Sql.JsonValue(doc, path).Returning(target);
             var query = Sql.JsonQuery(doc, path).Returning(target);
