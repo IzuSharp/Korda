@@ -54,6 +54,15 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text))
                 .Returning(AdvancedTypeCatalog.Int8Range.Type.AsNullable()).NullOnError()))
         ], [], "PostgresJsonIntegerRanges", ", JsonText? OptionalDocument, string RuntimePath");
+        VerifyCases(basis, profiles, [
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(Sql.ArrayType(SqlTypes.Int32).Type))),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Value(RuntimePath, SqlTypes.Text))
+                .Returning(SqlTypes.Nullable(Sql.ArrayType(SqlTypes.NullableInt32).Type)).NullOnError())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(Sql.ArrayType(SqlTypes.Int64).Type))),
+            Case(() => Sql.Select(Sql.JsonValue(Sql.Value(OptionalDocument), Sql.Literal("$.v"))
+                .Returning(SqlTypes.Nullable(Sql.ArrayType(SqlTypes.NullableInt64).Type)).NullOnEmpty())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.v")).Returning(Sql.ArrayType(SqlTypes.NullableText).Type)))
+        ], [], "PostgresJsonArrays", ", JsonText? OptionalDocument, string RuntimePath");
         const string methods = """
             #nullable enable
             using Korda.Orm; using Korda.Orm.Execution;

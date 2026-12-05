@@ -5,6 +5,7 @@ import json
 def verify(directory, run):
     verify_null_rows(directory, run)
     verify_integer_ranges(directory, run)
+    verify_arrays(directory, run)
     paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*",
              "$.n.date()", "$.n.datetime()", "$.n.double()", "$.n.string()", "$.n.boolean()", "$.n.integer()", "$.n.timestamp_tz()", "$.n.type()"]
     documents = [None, 'null', '{}', '{"n":null}', '{"n":"empty"}', '{"n":""}', '{"n":true}', '{"n":1.2300}',
@@ -187,3 +188,23 @@ def verify_integer_ranges(directory, run):
                 sql = (f"SELECT i FROM (VALUES {','.join(rows)}) input(i,d,e,r) "
                        f"WHERE ({rendered}) IS DISTINCT FROM ({native}) ORDER BY i")
                 assert run(sql) == "", (type_name, receiver, bounds)
+
+
+def verify_arrays(directory, run):
+    documents = [None, {}, {"n": None}, {"n": []}, {"n": [1, None, 2]}, {"n": "[0:1]={7,8}"},
+                 {"n": [[1, 2], [3, 4]]}, {"n": [[1], [2, 3]]}, {"n": [9007199254740993, -9]},
+                 {"n": ["", 'q,"', "NULL", None]}, {"n": "{NULL,9}"}, {"n": False}]
+    for name, element in (("int4", "int4"), ("optional-int4", "int4"), ("int8", "int8"),
+                          ("optional-int8", "int8"), ("text", "text")):
+        target = "pg_catalog." + element + "[]"
+        for receiver in ("value", "query"):
+            expression = (directory / f"postgres-array-{name}-{receiver}.sql").read_text()
+            for empty, error in (("'[0:1]={7,8}'", "'{{1,2},{3,4}}'"), ("NULL", "'{}'")):
+                ref = (f"JSON_{receiver}(d,'$.n' RETURNING {target} DEFAULT {empty}::{target} ON EMPTY "
+                       f"DEFAULT {error}::{target} ON ERROR)")
+                statements = []
+                for document in documents:
+                    literal = "NULL" if document is None else "'" + json.dumps(document) + "'"
+                    statements.append(f"SELECT ({expression}) IS NOT DISTINCT FROM ({ref}) FROM "
+                                      f"(VALUES ({literal}::json,{empty}::{target},{error}::{target})) input(d,e,r)")
+                assert run(";".join(statements)).splitlines() == ["t"] * len(documents), (name, receiver, empty, error)

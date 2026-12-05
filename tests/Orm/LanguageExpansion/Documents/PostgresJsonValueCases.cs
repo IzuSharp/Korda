@@ -9,17 +9,26 @@ internal static class PostgresJsonValueCases
         var empty = rows.Column("e", SqlTypes.NullableText);
         var error = rows.Column("r", SqlTypes.NullableText);
         var member = Sql.Literal("$.n");
-        WriteRange("int4range", AdvancedTypeCatalog.Int4Range.Type.AsNullable());
-        WriteRange("int8range", AdvancedTypeCatalog.Int8Range.Type.AsNullable());
+        WriteDefaults("integer-range-int4range", AdvancedTypeCatalog.Int4Range.Type.AsNullable());
+        WriteDefaults("integer-range-int8range", AdvancedTypeCatalog.Int8Range.Type.AsNullable());
 
-        void WriteRange<T>(string name, SqlType<T> type)
+        WriteArray("int4", SqlTypes.Int32);
+        WriteArray("optional-int4", SqlTypes.NullableInt32);
+        WriteArray("int8", SqlTypes.Int64);
+        WriteArray("optional-int8", SqlTypes.NullableInt64);
+        WriteArray("text", SqlTypes.NullableText);
+
+        void WriteArray<T>(string name, SqlType<T> element) =>
+            WriteDefaults("array-" + name, SqlTypes.Nullable(Sql.ArrayType(element).Type));
+
+        void WriteDefaults<T>(string name, SqlType<T> type)
         {
             var source = rows.Column("d", Sql.NullableJsonType);
             var onEmpty = rows.Column("e", type);
             var onError = rows.Column("r", type);
             foreach (var (receiver, field) in new[] { ("value", Sql.JsonValue(source, member).Returning(type)),
                 ("query", Sql.JsonQuery(source, member).Returning(type)) })
-                File.WriteAllText(Path.Combine(directory, $"postgres-integer-range-{name}-{receiver}.sql"),
+                File.WriteAllText(Path.Combine(directory, $"postgres-{name}-{receiver}.sql"),
                     writer.Render(field.DefaultOnEmpty(onEmpty).DefaultOnError(onError).Node));
         }
 

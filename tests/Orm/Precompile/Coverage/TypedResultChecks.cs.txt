@@ -6,6 +6,13 @@ using System.Text.Json;
 
 internal static class Checks
 {
+    private static bool? ArrayEntries<T>(SqlArray<T>? result, T[] expected)
+    {
+        if (result is not { } array) return null;
+        return array.Count == expected.Length &&
+            expected.Select((value, index) => EqualityComparer<T>.Default.Equals(value, array[index])).All(equal => equal);
+    }
+
     internal static void Run(OrmSession session, SqlProfile profile, string mode)
     {
         Console.WriteLine($"typed-profile\t{mode}\t{ProfileIdentity(profile)}");

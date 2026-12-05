@@ -124,6 +124,34 @@ internal static partial class Program
         Check(Sql.Select(Sql.JsonQuery(ranges, "$.wide").Returning(AdvancedTypeCatalog.Int8Range.Type.AsNullable()).NullOnError()).Single(session) is null);
         RequiredDefault(AdvancedTypeCatalog.Int4Range.Type, SqlRange<int>.Empty, intRange);
         RequiredDefault(AdvancedTypeCatalog.Int8Range.Type, longRange, SqlRange<long>.Empty);
+        var numbers = Sql.ArrayType(SqlTypes.NullableInt64).Type;
+        var arrays = Sql.Value(Sql.Json("""{"v":"[0:2]={9007199254740993,NULL,-9}","a":[9007199254740993,null,-9],"empty":[]}"""));
+        foreach (var selection in new[] { Sql.JsonValue(arrays, "$.v"), Sql.JsonQuery(arrays, "$.a") })
+        {
+            var sequence = Sql.Select(selection.Returning(numbers)).Single(session);
+            Check(sequence.Count == 3 && sequence[0] == 9_007_199_254_740_993L && sequence[1] is null && sequence[2] == -9L);
+        }
+        Check(Sql.Select(Sql.JsonQuery(arrays, "$.empty").Returning(numbers)).Single(session).Count == 0);
+        Check(Sql.Select(Sql.JsonQuery(arrays, "$.missing").Returning(SqlTypes.Nullable(numbers))).Single(session) is null);
+
+        var arrayFallback = Sql.Value(SqlArray<long?>.Create(SqlTypes.NullableInt64, [null, 42]), numbers);
+        var missingArray = Sql.Select(Sql.JsonValue(arrays, "$.missing").Returning(numbers).DefaultOnEmpty(arrayFallback)).Single(session);
+        Check(missingArray.Count == 2 && missingArray[0] is null && missingArray[1] == 42);
+        try
+        {
+            var matrix = Sql.Value(Sql.Json("""{"v":[[1,2],[3,4]]}"""));
+            Sql.Select(Sql.JsonQuery(matrix, "$.v").Returning(numbers).DefaultOnError(arrayFallback)).Single(session);
+            throw new InvalidOperationException("A two-dimensional SQL/JSON result was read as a one-dimensional sequence.");
+        }
+        catch (KordaOrmException ex) when (ex.Code == "KORM-TYPE-005" && ex.Operation == "Read") { }
+        try
+        {
+            var other = Sql.ArrayType(SqlTypes.Decimal).Type;
+            SqlRenderer.Render(Sql.Select(Sql.JsonQuery(arrays, "$.a").Returning(other)), PostgreSqlProfile.Create());
+            throw new InvalidOperationException("An unregistered array result element selected PostgreSQL conversion.");
+        }
+        catch (KordaOrmException ex) when (ex.Code == "KORM-DIALECT-001" && ex.Operation == "json.returning.type") { }
+
         var incorrectRanges = new[]
         {
             Sql.PostgresRange<SqlRange<long>, int>(Sql.Name("pg_catalog", "int4range"), SqlTypes.Int32, "pg.int4range", static v => v),

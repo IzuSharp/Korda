@@ -27,7 +27,10 @@ internal static class PostgresJsonPathDefaults
         string native = (query ? "JSON_QUERY" : "JSON_VALUE") + "(d,p RETURNING " + result + wrapper;
         // PostgreSQL json and xml have no equality operator. Their text representation preserves
         // the original serialization. Keep other values typed to preserve full precision.
-        string carrier = result is "json" or "jsonb" or "xml" ? "text" : result;
+        // Storing the array itself inside ARRAY[...] would change its rank, and
+        // PostgreSQL cannot aggregate a NULL array. Its native text I/O preserves
+        // all bounds, dimensions, quoting and SQL NULL elements across the marker.
+        string carrier = result is "json" or "jsonb" or "xml" || PostgresResultArrays.StoreName(node.ResultType) is not null ? "text" : result;
         string array = carrier + "[]";
         string onError = SelectedOutcome(node.OnError, false);
         string onEmpty = SelectedOutcome(node.OnEmpty, true);
@@ -103,6 +106,7 @@ internal static class PostgresJsonPathDefaults
             type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor ||
             type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
             type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor) return "0";
+        if (PostgresResultArrays.StoreName(type) is not null) return "'{}'";
         if (PostgresIntegerRangeResult.Name(type) is not null) return "'empty'";
         if (PostgresNetworkTypes.Name(type) is not null) return "'127.0.0.1/32'";
         if (type == SqlXml.Type.Descriptor || type == SqlTypes.NullableReference(SqlXml.Type).Descriptor) return "'<v/>'";
