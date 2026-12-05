@@ -4,6 +4,16 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static DateOnly? AbsoluteDateValue(OrmSession session, Func<string> path, DateOnly? empty, DateOnly? error) =>
+        Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""["00010101",20240229,"2023.366","2024/060","j2460370","J5373484","epoch","2024/2/9",null]""")),
+            Sql.Value(path(), SqlTypes.Text)).Returning(SqlTypes.NullableDate)
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableDate)).DefaultOnError(Sql.Value(error, SqlTypes.NullableDate))).Single(session);
+
+    internal static DateOnly? AbsoluteDateQuery(OrmSession session, Func<string> path, DateOnly? empty, DateOnly? error) =>
+        Sql.Select(Sql.JsonQuery(Sql.Literal(Sql.Json("""[["J2460370"]]""")), Sql.Value(path(), SqlTypes.Text))
+            .Returning(SqlTypes.NullableDate).WithUnconditionalWrapper()
+            .DefaultOnEmpty(Sql.Value(empty, SqlTypes.NullableDate)).DefaultOnError(Sql.Value(error, SqlTypes.NullableDate))).Single(session);
+
     internal static DateOnly? TypeDate(OrmSession session, JsonText? document, DateOnly? empty, DateOnly? error) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.v[*].type()?(@ == \"number\")"))
             .Returning(SqlTypes.NullableDate).WithUnconditionalWrapper()

@@ -41,6 +41,30 @@ internal static class SqliteJsonLiteralResultCases
             Save("numeric-strings-double-" + kind, value.Returning(SqlTypes.NullableFloat64)
                 .DefaultOnEmpty(Sql.Literal((double?)19)).DefaultOnError(Sql.Literal((double?)-17)), kind);
         }
+        var emptyDate = Table.Define(Sql.Name("paths")).Column("empty_date", SqlTypes.NullableDate);
+        var errorDate = Table.Define(Sql.Name("paths")).Column("error_date", SqlTypes.NullableDate);
+        var absoluteDates = Sql.Literal(Sql.Json("""["00010101",20240229,"2023.366","2024/060","j2460370","J5373484","epoch","2024/2/9","2024.2.29","0004-02-29","99991231",null]"""));
+        var singleton = Sql.Literal(Sql.Json("""[["J2460370"]]"""));
+        foreach (var (kind, path) in new[] { ("bound", bound), ("row", col) })
+        {
+            var read = Sql.JsonValue(absoluteDates, path).Returning(SqlTypes.NullableDate);
+            Save("absolute-list-value-" + kind, read.DefaultOnEmpty(emptyDate)
+                .DefaultOnError(errorDate), kind);
+            var query = Sql.JsonQuery(singleton, path).Returning(SqlTypes.NullableDate);
+            Save("absolute-singleton-query-" + kind, query.DefaultOnEmpty(emptyDate)
+                .DefaultOnError(errorDate), kind);
+        }
+        for (int i = 0; i < 12; i++)
+        {
+            var path = Sql.Literal("$[" + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + "]");
+            var query = Sql.JsonQuery(absoluteDates, path).Returning(SqlTypes.NullableDate);
+            foreach (var (policy, candidate) in new[] { ("omit", query), ("array", query.WithUnconditionalWrapper()) })
+                Save("absolute-fixed-" + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-" + policy,
+                    candidate.DefaultOnError(errorDate), "fixed");
+        }
+        foreach (var spelling in new[] { "now", "01/02/03", "J1721425", "J5373485", "2023-02-29", "2024-W09-4" })
+            Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("\"" + spelling + "\"")), bound)
+                .Returning(SqlTypes.NullableDate), "temporal-domain");
         Refuse(Sql.JsonValue(Sql.Literal(Sql.Json("""["nan(payload)","0xff"]""")), bound).Returning(SqlTypes.NullableFloat64), "floating-domain");
         var mixed = Sql.Literal(Sql.Json("""{"n":[1,1.0000000596046447753906250000000000001],"d.key":[["2024-02-29"]],"unrelated":"NaN","flag":true}"""));
         var last = Sql.JsonValue(mixed, Sql.Literal("strict $.n[last]"));
@@ -66,7 +90,9 @@ internal static class SqliteJsonLiteralResultCases
         void Save<T>(string name, Field<T> field, string kind)
         {
             var slots = new List<ParameterNode>();
-            var sql = new TestWriter(profile, slots.Add).Render(field.Node);
+            string sql;
+            try { sql = new TestWriter(profile, slots.Add).Render(field.Node); }
+            catch (InvalidOperationException error) { throw new InvalidOperationException("Cannot render " + name, error); }
             if (slots.Count != (kind == "bound" ? 1 : 0))
                 throw new InvalidOperationException("Unexpected static document parameter: " + name);
             File.WriteAllText(Path.Combine(directory, "sqlite-literal-" + name + ".sql"), "SELECT " + sql + " FROM paths ORDER BY id");
