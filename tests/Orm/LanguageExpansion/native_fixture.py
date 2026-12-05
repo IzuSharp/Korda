@@ -7,7 +7,7 @@ import tempfile
 
 
 @contextmanager
-def published(project, binary_name="Korda.Orm.LanguageExpansion.Tests"):
+def published(project, binary_name="Korda.Orm.LanguageExpansion.Tests", *, properties=()):
     project = Path(project).resolve()
     shared = os.environ.get("KORDA_ORM_TEST_RUN_DIRECTORY")
     with (nullcontext(shared) if shared else tempfile.TemporaryDirectory(prefix="orm-native-")) as root:
@@ -18,6 +18,6 @@ def published(project, binary_name="Korda.Orm.LanguageExpansion.Tests"):
         ready = work / "published"
         if not ready.exists():
             subprocess.run(["dotnet", "publish", project, "-c", "Release", "-r", "linux-x64",
-                            "-p:PublishAot=true", "-p:RestoreLockedMode=true", "--artifacts-path", work / "artifacts", "-o", out], check=True)
+                            "-p:PublishAot=true", "-p:RestoreLockedMode=true", *properties, "--artifacts-path", work / "artifacts", "-o", out], check=True)
             ready.touch()
         yield work, binary

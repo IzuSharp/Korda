@@ -10,12 +10,18 @@ project = here / "NativeConsumer.csproj"
 parser = argparse.ArgumentParser()
 parser.add_argument("--mode", choices=("managed", "native"), required=True)
 parser.add_argument("--connection-env", required=True)
-parser.add_argument("--extensions", action="store_true", help="Exercise contrib types in a new private database; requires CREATEDB.")
+extra = parser.add_mutually_exclusive_group()
+extra.add_argument("--extensions", action="store_true", help="Exercise contrib types in a new private database; requires CREATEDB.")
+extra.add_argument("--identifiers", action="store_true", help="Check identifier-profile admission on a private PostgreSQL build.")
 args = parser.parse_args()
 if not os.getenv(args.connection_env):
     parser.error("The requested PostgreSQL connection variable is missing.")
 mode = args.mode
-fixture = [mode, args.connection_env] + (["extensions"] if args.extensions else [])
+fixture = [mode, args.connection_env]
+if args.extensions:
+    fixture.append("extensions")
+if args.identifiers:
+    fixture.append("identifiers")
 if mode == "managed":
     subprocess.run(["dotnet", "run", "--project", project, "-c", "Release", "--", *fixture], check=True)
 else:

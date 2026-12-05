@@ -111,7 +111,8 @@ public sealed class InsertSetRows
 
 internal static class InsertAssignments
 {
-    internal static ImmutableArray<Assignment> Put(TableNode table, ImmutableArray<Assignment> cells, Assignment cell)
+    internal static ImmutableArray<Assignment> Put(TableNode table, ImmutableArray<Assignment> cells, Assignment cell,
+        bool preservePrevious = false)
     {
         ArgumentNullException.ThrowIfNull(cell);
         var target = cell.Node.Target;
@@ -121,6 +122,8 @@ internal static class InsertAssignments
         {
             if (cells[i].Node.Target.Name.Segments[0] != target.Name.Segments[0]) continue;
             RequireSameColumn(cells[i].Node.Target, target);
+            if (preservePrevious)
+                cell = new(cell.Node with { Previous = cells[i].Node }, ParameterValues.MergeCaptured(cells[i].Captured, cell.Captured));
             return cells.SetItem(i, cell);
         }
         return cells.Add(cell);

@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using Korda.Orm;
 
-internal static class Program
+internal static partial class Program
 {
     private static readonly Table Users = Table.Define(new(["users"]), [new(["id"], true, true)]);
     private static readonly Field<long> Id = Users.Column("id", SqlTypes.Int64);
@@ -16,6 +16,8 @@ internal static class Program
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Native AOT execution");
         InsertRows();
         OldRowAndFilters();
+        AssignmentNames();
+        PostgreSqlIdentifiers();
         Conflicts();
         ReturningAndCtes();
         Console.WriteLine("Typed DML, capture order, query scopes and profile validation passed.");
@@ -119,6 +121,19 @@ internal static class Program
             id == Users.Id, "excluded keeps target identity");
         Fails("KORM-QUERY-002", () => insert.OnConflict());
         Fails("KORM-QUERY-002", () => insert.OnConflict(Id, Id));
+        var upperId = Users.Column("ID", SqlTypes.Int64);
+        Profile(insert.OnConflict(upperId).DoNothing().Node, DatabaseFamily.Sqlite);
+        Fails("KORM-DIALECT-004", () => Profile(insert.OnConflict(upperId).DoNothing().Node, DatabaseFamily.PostgreSql));
+        Fails("KORM-QUERY-002", () => Profile(insert.OnConflict(Id, upperId).DoNothing().Node, DatabaseFamily.Sqlite));
+
+        var composite = Table.Define(new(["names"]), [new(["id", "é"], true, true)]);
+        var number = composite.Column("ID", SqlTypes.Int64);
+        var accented = composite.Column("é", SqlTypes.Int64);
+        var accentedUpper = composite.Column("É", SqlTypes.Int64);
+        var pair = Sql.InsertInto(composite, number, accented).Values(Sql.Value(1L, SqlTypes.Int64), Sql.Value(2L, SqlTypes.Int64));
+        Profile(pair.OnConflict(accented, number).DoNothing().Node, DatabaseFamily.Sqlite);
+        Fails("KORM-DIALECT-004", () => Profile(pair.OnConflict(accentedUpper, number).DoNothing().Node, DatabaseFamily.Sqlite));
+
         Fails("KORM-QUERY-002", () => insert.OnConflict(Id).DoUpdate());
         Fails("KORM-QUERY-002", () => insert.OnConflict(Id).DoUpdate(excluded, excluded));
         Fails("KORM-QUERY-002", () => update.OnAnyUniqueKey());

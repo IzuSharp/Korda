@@ -30,13 +30,13 @@ internal static partial class Program
         {
             await Execute(admin, $"DROP DATABASE {name}");
         }
+    }
 
-        static async Task Execute(NpgsqlConnection conn, string text)
-        {
-            await using var cmd = conn.CreateCommand();
-            cmd.CommandText = text;
-            await cmd.ExecuteNonQueryAsync();
-        }
+    private static async Task Execute(NpgsqlConnection conn, string text)
+    {
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = text;
+        await cmd.ExecuteNonQueryAsync();
     }
 
     private static async Task ExtensionCodecs(string settings)
