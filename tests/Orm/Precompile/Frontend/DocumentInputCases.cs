@@ -80,6 +80,13 @@ internal static partial class ArrayQueryCases
                     Sql.Select(Sql.JsonGetAttributeAsText(Sql.JsonGetElement(document, index), key)).First(s);
                 JsonText? UnknownDeclaration(OrmSession s, Func<SqlType<int>> read) =>
                     Sql.Select(Sql.JsonSet(Sql.JsonObject(Sql.Literal("k"), Sql.One()), "$.k", 4, read())).First(s);
+                DateOnly? ChangedPath(OrmSession s, JsonText? document, bool alternate)
+                {
+                    var table = Table.Define(Sql.Name("routes"));
+                    var selector = table.Column("p", SqlTypes.Text);
+                    if (alternate) selector = table.Column("q", SqlTypes.Text);
+                    return Sql.Select(Sql.JsonValue(Sql.Value(document), selector).Returning(SqlTypes.NullableDate)).From(table).First(s);
+                }
                 string? Opaque(OrmSession s, Field<JsonText> document, string key) =>
                     Sql.Select(Sql.JsonGetAttributeAsText(document, key)).First(s);
             }
@@ -92,7 +99,7 @@ internal static partial class ArrayQueryCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 3 || sites.Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC004"))
+            if (sites.Length != 4 || sites.Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC004"))
                 throw new InvalidDataException("Unexpected diagnostics for unproved JSON input ownership: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
         }
     }

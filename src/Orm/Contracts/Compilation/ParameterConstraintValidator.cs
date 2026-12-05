@@ -7,10 +7,12 @@ internal static class ParameterConstraintValidator
 {
     internal static void ValidateMetadata(ParameterOccurrence occurrence)
     {
-        bool sqliteMember = occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember;
+        bool rowSelector = occurrence.Constraint == ParameterValueConstraint.SqliteJsonRowPathDate;
+        bool sqliteMember = rowSelector || occurrence.Constraint is ParameterValueConstraint.SqliteJsonTemporalMember or ParameterValueConstraint.SqliteJsonConditionalDateMember;
         if (sqliteMember || occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember)
         {
-            if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || !member.HasSingleSelector ||
+            if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || member.FrozenSelectorCount != (rowSelector ? 0 : 1) ||
+                rowSelector && (result.Id.Value != "date" || member.IsQuery != member.UnwrappedQuery) ||
                 member.UnwrappedQuery && !member.IsQuery ||
                 occurrence.Constraint == ParameterValueConstraint.SqliteJsonConditionalDateMember && (member.Name is null || result.Id.Value != "date") ||
                 member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath,
@@ -63,8 +65,7 @@ internal static class ParameterConstraintValidator
         {
             if (member.PathSlot.HasValue && member.ResolvedPath is null) throw Diagnostics.Conflict();
             if (value is JsonText json)
-                SqliteJsonFrozenTemporal.Validate(json, member, occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember,
-                    occurrence.Constraint == ParameterValueConstraint.SqliteJsonConditionalDateMember);
+                SqliteJsonFrozenTemporal.Validate(json, member, occurrence.Constraint);
             else if (value is not null) throw Diagnostics.Conflict();
             return;
         }

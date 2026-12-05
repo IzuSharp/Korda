@@ -23,9 +23,11 @@ internal static class SqliteJsonFrozenTemporal
         _ => false
     };
 
-    internal static void Validate(JsonText value, JsonTemporalMemberConstraint constraint, bool mysql = false, bool conditionalDate = false)
+    internal static void Validate(JsonText value, JsonTemporalMemberConstraint constraint, ParameterValueConstraint use)
     {
-        KordaOrmException Missing(string reason) => conditionalDate ? Unproven(mysql) : MissingContext(mysql, reason);
+        bool mysql = use == ParameterValueConstraint.MySqlJsonTemporalMember;
+        KordaOrmException Missing(string reason) => use == ParameterValueConstraint.SqliteJsonConditionalDateMember
+            ? Unproven(mysql) : MissingContext(mysql, reason);
         ReadOnlyMemory<byte> bytes;
         try
         {
@@ -40,6 +42,13 @@ internal static class SqliteJsonFrozenTemporal
         }
         using var document = JsonDocument.Parse(bytes);
         var root = document.RootElement;
+        if (use == ParameterValueConstraint.SqliteJsonRowPathDate)
+        {
+            // The database selects the actual item on each row. No individual
+            // field needs to be present, but each possible result must be safe.
+            if (!ProvesRowDate(root, constraint.IsQuery)) throw Unproven(false);
+            return;
+        }
         JsonElement item;
         var path = constraint.ResolvedPath ?? constraint.LiteralPath;
         bool checkValueContext = mysql && !constraint.IsQuery && constraint.ResultType.Id.Value != "timestamptz";
@@ -152,6 +161,36 @@ internal static class SqliteJsonFrozenTemporal
         if (word.Length == 8 && ShortDates(word, out var mdy, out var dmy, out var ymd) &&
             (kind == "time" || mdy is null && dmy is null && ymd is null)) return;
         throw Unproven(mysql);
+    }
+
+    private static bool ProvesRowDate(JsonElement item, bool query)
+    {
+        switch (item.ValueKind)
+        {
+            case JsonValueKind.Null:
+            case JsonValueKind.True:
+            case JsonValueKind.False:
+                return true;
+            case JsonValueKind.String:
+                return CanonicalShape(item.GetString()!, "date");
+            case JsonValueKind.Number when !query:
+                return SqlJsonNumericDate.Classify(item.GetRawText()).Kind is
+                    SqlJsonNumericDateKind.CalendarDate or SqlJsonNumericDateKind.ConversionError;
+            case JsonValueKind.Object when !query:
+                // Only the last value of a duplicate key is visible to jsonb.
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var property in item.EnumerateObject().Reverse())
+                    if (seen.Add(property.Name) && !ProvesRowDate(property.Value, false)) return false;
+                return true;
+            case JsonValueKind.Array:
+                // QUERY converts the serialized item. A single short date inside
+                // nested singleton arrays keeps its calendar; several dates can
+                // instead make a different input to the PostgreSQL date parser.
+                return (!query || item.GetArrayLength() <= 1) &&
+                    item.EnumerateArray().All(element => ProvesRowDate(element, query));
+            default:
+                return false;
+        }
     }
 
     // PostgreSQL can read six digits followed by a three-digit ordinal day as a large year.

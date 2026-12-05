@@ -271,7 +271,7 @@
     },
     {
       "Path": "profiles/sqlite-3.45.json",
-      "Sha256": "153d2d424816de4e4417ab99ddde7cbc4c26c971b1226fc2a249949072b034dc"
+      "Sha256": "ca6c91ffbfb53a115c8953ac26fdcb7d49a014a157ca18d021b615d5cb05b107"
     }
   ]
 }
