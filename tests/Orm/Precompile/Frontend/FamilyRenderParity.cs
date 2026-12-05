@@ -51,8 +51,8 @@ internal static class FamilyRenderParity
         var compiledSlots = new Dictionary<SlotId, int>();
         var ordinarySlots = new Dictionary<SlotId, int>();
         if (actual.TemplateId != id || actual.Sql != sql ||
-            !actual.Parameters.Select(p => p with { Slot = Canonical(compiledSlots, p.Slot) })
-                .SequenceEqual(parameters.Select(p => p with { Slot = Canonical(ordinarySlots, p.Slot) })) ||
+            !actual.Parameters.Select(p => Canonical(compiledSlots, p))
+                .SequenceEqual(parameters.Select(p => Canonical(ordinarySlots, p))) ||
             !actual.ListParameters.Select(p => p with { Slot = Canonical(compiledSlots, p.Slot) })
                 .SequenceEqual(lists.Select(p => p with { Slot = Canonical(ordinarySlots, p.Slot) })) ||
             (actual.Result is null) != (result is null) || result is not null &&
@@ -97,6 +97,14 @@ internal static class FamilyRenderParity
     {
         if (!slots.TryGetValue(slot, out int ordinal)) slots.Add(slot, ordinal = slots.Count);
         return new SlotId(ordinal + 1);
+    }
+
+    private static ParameterOccurrence Canonical(Dictionary<SlotId, int> slots, ParameterOccurrence occurrence)
+    {
+        var slot = Canonical(slots, occurrence.Slot);
+        var member = occurrence.JsonTemporalMember;
+        if (member?.PathSlot is { } path) member = member with { PathSlot = Canonical(slots, path) };
+        return occurrence with { Slot = slot, JsonTemporalMember = member };
     }
 
     private static bool Members(ImmutableArray<ResultMember> compiled, ImmutableArray<ResultMember> ordinary) =>
