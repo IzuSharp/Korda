@@ -50,7 +50,7 @@ def prepare(app):
             "\ninternal static class " + name + "\n{\n" + "".join(methods) + "}\n")
 
 
-def check(manifest):
+def check(manifest, mariadb=False):
     for name, classification in (("ScopedCollections", "Compiled"), ("OrdinaryScopedCollections", "RuntimeExplicit")):
         entries = sorted((s for s in manifest["sites"] if s["source"]["logicalPath"] == name + ".cs"),
                          key=lambda s: s["source"]["startLine"])
@@ -63,4 +63,4 @@ def check(manifest):
             accepted = {p["profileIdentity"] for p in site["candidates"] if p["rejectionReason"] is None}
             rejected = {p["rejectionReason"] for p in site["candidates"] if p["rejectionReason"] is not None}
             assert templates == accepted and templates, site
-            assert rejected == (set() if method in {"Independent", "Scalar"} else {"collection.correlated-derived"}), site
+            assert rejected == ({"collection.correlated-derived"} if mariadb and method not in {"Independent", "Scalar"} else set()), site

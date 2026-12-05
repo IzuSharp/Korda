@@ -10,7 +10,7 @@ internal sealed record CaptureRows([property: DbNested(ResultMemberKind.Collecti
 [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Observe original callback order and the rows returned by the query.")]
 internal static class CapturedNestedConsumer
 {
-    internal static void Verify(OrmSession session, DbConnection connection, DatabaseFamily family)
+    internal static void Verify(OrmSession session, DbConnection connection, DatabaseFamily family, bool matchingProfile = true)
     {
         using var table = connection.CreateCommand();
         void Execute(string sql) { table.CommandText = sql; table.ExecuteNonQuery(); }
@@ -44,10 +44,19 @@ internal static class CapturedNestedConsumer
             foreach (int threshold in new[] { 1, 2 })
             {
                 events.Clear();
-                var row = shared(handle => { events.Add("bind"); return ParameterValues.Empty.With(handle, threshold); }, Session);
-                if (row.Header.Value1 != threshold || !row.Values.SequenceEqual(threshold == 1 ? new[] { 2, 3, 3 } : new[] { 3, 3 }) ||
-                    !events.SequenceEqual(["bind", "session"]))
-                    throw new InvalidDataException("The shared parameter changed identity or bind order.");
+                CaptureRows Run() => shared(handle => { events.Add("bind"); return ParameterValues.Empty.With(handle, threshold); }, Session);
+                if (matchingProfile)
+                {
+                    var row = Run();
+                    if (row.Header.Value1 != threshold || !row.Values.SequenceEqual(threshold == 1 ? new[] { 2, 3, 3 } : new[] { 3, 3 }))
+                        throw new InvalidDataException("The shared parameter changed identity.");
+                }
+                else
+                {
+                    try { Run(); throw new InvalidDataException("A bound query accepted a session with different settings."); }
+                    catch (KordaOrmException error) when (error.Code == "KORM-EXEC-001") { }
+                }
+                if (!events.SequenceEqual(["bind", "session"])) throw new InvalidDataException("Explicit bind and session evaluation changed order.");
             }
             events.Clear();
             try
