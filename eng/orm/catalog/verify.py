@@ -12,8 +12,9 @@ import tempfile
 
 REPOSITORY = Path(__file__).resolve().parents[3]
 LANGUAGE = REPOSITORY / "tests/Orm/LanguageExpansion"
+sys.path.insert(0, str(REPOSITORY))
 sys.path.insert(0, str(LANGUAGE))
-import advanced_json
+from eng.orm.catalog import advanced_json
 import source_catalog
 from upstream_audit import check as audit_upstream
 
