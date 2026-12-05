@@ -57,14 +57,15 @@ internal static class SqliteJsonPathWriter
         bool temporalDocument = false;
         JsonTemporalMemberConstraint? boundTemporalMember = null;
         bool fromTable = false;
+        bool storedDatePath = temporal?.Kind == "date" && path is ColumnNode { ConversionId: null } &&
+            (!query || node.Wrapper is JsonWrapper.Default or JsonWrapper.Without);
         bool? frozenProjection = (temporal is not null || interval) && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
-            writer is RenderContext ctx ? ctx.FrozenProjectionRuns(node, out fromTable) : null;
+            writer is RenderContext ctx ? ctx.FrozenProjectionRuns(node, out fromTable, allowStoredPathRows: storedDatePath) : null;
         // A database table can be empty. A frozen DATE with an absolute member
         // is safe in either case; a possible dependency on session context is not proof
         // that a row will evaluate the projection.
         bool conditionalDate = fromTable && temporal?.Kind == "date" && !dynamicPath && !strict && steps is [{ Kind: '.' }];
-        bool rowDate = (fromTable || frozenProjection == false) && temporal?.Kind == "date" && path is ColumnNode { ConversionId: null } &&
-            (!query || node.Wrapper is JsonWrapper.Default or JsonWrapper.Without);
+        bool rowDate = storedDatePath && (fromTable || frozenProjection == false);
         if (rowDate)
             boundTemporalMember = new(null, node.ResultType, query) { UnwrappedQuery = query };
         else if (frozenProjection.HasValue || conditionalDate)

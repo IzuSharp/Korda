@@ -470,6 +470,11 @@ internal static partial class Program
                 ? [null, leap, new DateOnly(1990, 1, 1), null, leap, leap]
                 : [leap, new DateOnly(1980, 1, 1), new DateOnly(1990, 1, 1), leap, new DateOnly(2001, 1, 1), new DateOnly(2002, 1, 1)];
             Check(actual.Order().SequenceEqual(expected.Order()));
+            var bySelector = selected.Where(selector.Eq(Sql.Literal("$[0]"))).OrderBy(fallback.Desc());
+            var frozen = ParameterValues.Empty.With(slot, (JsonText?)JsonText.Parse(source));
+            var selectedRow = SqlRenderer.RenderAndBind(bySelector.Limit(1), profile, frozen).ToList(session);
+            Check(selectedRow.SequenceEqual(new DateOnly?[] { query ? leap : new DateOnly(1980, 1, 1) }));
+            Check(SqlRenderer.RenderAndBind(bySelector.Offset(1), profile, frozen).ToList(session).Count == 0);
             if (!query)
             {
                 var many = ParameterValues.Empty.With(slot, (JsonText?)Sql.Json("""{"v":["2024-02-29","2024-03-01"]}"""));
@@ -495,6 +500,10 @@ internal static partial class Program
             }
             catch (KordaOrmException error) when (error.Operation == "document.sqlite.json-path.temporal-domain") { }
             Check(SqlRenderer.Render(selected.Where(Sql.False()), profile).Bind(uncertain).ToList(session).Count == 0);
+            Check(SqlRenderer.Render(bySelector.Limit(Sql.Literal(0)), profile).Bind(uncertain).ToList(session).Count == 0);
+            var skipped = selected.Where(selector.Eq(Sql.Literal("$.absent_from_table"))).OrderBy(fallback.Asc());
+            var damaged = ParameterValues.Empty.With(slot, (JsonText?)JsonText.Parse("""{"unselected":1e131072}"""));
+            Check(SqlRenderer.Render(skipped, profile).Bind(damaged).ToList(session).Count == 0);
         }
     }
 }
