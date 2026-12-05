@@ -139,9 +139,9 @@ def changing_list_cases():
     ]
 
 
-def verify_postgres(psql):
+def verify_postgres(psql, env=None):
     from mysql_document_paths import verify_boolean_postgres
-    verify_boolean_postgres(psql)
+    verify_boolean_postgres(psql, env)
     def text(value):
         if value is None:
             return "NULL"
@@ -154,7 +154,7 @@ def verify_postgres(psql):
              "JSON_QUERY(d,p WITH UNCONDITIONAL ARRAY WRAPPER NULL ON EMPTY NULL ON ERROR)) "
              "FROM (VALUES " + source + ") AS inputs(i,d,p) ORDER BY i")
     result = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=query + ";",
-                            text=True, capture_output=True, check=True)
+                            text=True, capture_output=True, check=True, env=env)
     assert [json.loads(row) for row in result.stdout.splitlines()] == [[scalar, wrapped] for _, _, scalar, wrapped in cases]
 
 
