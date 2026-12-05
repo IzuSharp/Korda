@@ -88,24 +88,17 @@ internal static partial class ArrayQueryCases
         VerifyMySqlJsonResult(basis, profiles, "JsonPathExactNumberTests.cs.txt", 16);
         foreach (var candidate in profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb))
         {
-            foreach (Action render in new Action[]
+            // Unselected JSONB-invalid data still prevents a literal from entering the
+            // checked exact-number path. The installed consumer exercises convertible
+            // mixed documents as well as NUMERIC values outside physical DECIMAL.
+            foreach (var raw in new[] { "[1,1e131072]", "[1,0e-16384]", """[1,"\u0000"]""", """{"n":1,"n":2}""" })
+            foreach (bool serialized in new[] { false, true })
             {
-                () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("1e65")), Sql.Literal("$"))
-                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile),
-                () => SqlRenderer.Render(Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("1.125")), Sql.Literal("$"))
-                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile),
-                () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("1e-29")), Sql.Literal("$"))
-                    .Returning(SqlTypes.NullableDecimal)), candidate.Profile),
-                () => SqlRenderer.Render(Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("\"0xff\"")), Sql.Literal("$"))
-                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile),
-                () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("[1,1e-29]")), Sql.Value("$[0]", SqlTypes.Text))
-                    .Returning(SqlTypes.NullableDecimal)), candidate.Profile),
-                () => SqlRenderer.Render(Sql.Select(Sql.JsonValue(Sql.Literal(JsonText.Parse("[1,1e65]")), Sql.Literal("$[last]"))
-                    .Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile),
-                () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(Sql.Literal(JsonText.Parse("[1,1e-29]")), Sql.Literal("$[*]"))
-                    .Returning(SqlTypes.NullableDecimal)), candidate.Profile)
-            })
-            {
+                var document = Sql.Literal(JsonText.Parse(raw));
+                var selector = Sql.Value("$[0]", SqlTypes.Text);
+                Action render = serialized
+                    ? () => SqlRenderer.Render(Sql.Select(Sql.JsonQuery(document, selector).Returning(SqlTypes.NullableDecimal)), candidate.Profile)
+                    : () => SqlRenderer.Render(Sql.Select(Sql.JsonValue(document, selector).Returning(SqlTypes.NullableDecimalInteger)), candidate.Profile);
                 try { render(); }
                 catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { continue; }
                 throw new InvalidDataException("An unproven JSON number reached an exact MySQL-family result.");

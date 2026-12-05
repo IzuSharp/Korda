@@ -114,13 +114,16 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             base.WriteMariaScalarSources(document, prefix, columns, writer);
     }
 
-    internal override void Write(SqlNode document, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
+    internal override void Write(SqlNode document, bool wrapped, ISqlWriter writer, bool keepNumberText = false) =>
+        Write(document, wrapped, writer, keepNumberText, writeInput: null);
+
+    internal void Write(SqlNode document, bool wrapped, ISqlWriter writer, bool keepNumberText, Action? writeInput)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
         writer.Write("d AS (SELECT doc ");
         string? firstMember = Steps.FirstOrDefault() is Member first ? MySqlJsonObjectInput.Name(first.Selection.Name) : null;
-        MySqlJsonScalarText.StartTable(document, writer, keepNumberText, firstMember);
+        MySqlJsonScalarText.StartTable(document, writer, keepNumberText, firstMember, writeInput);
         writer.Write(", '$' COLUMNS(doc JSON PATH '$')) AS source)," +
             "s0 AS (SELECT 1 AS pos,doc AS v,0 AS bad FROM d)");
         string previous = "s0";

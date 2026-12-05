@@ -30,11 +30,22 @@ internal static class MySqlJsonNumericValueInput
         const string invalidDigits = "CASE radix WHEN 2 THEN '[^01_]' WHEN 8 THEN '[^0-7_]' ELSE '[^0-9a-f_]' END";
         string validDigits = mysql ? "NOT REGEXP_LIKE(body," + invalidDigits + ",'c')" :
             "NOT (BINARY body REGEXP BINARY " + invalidDigits + ")";
-        writer.Write("(WITH RECURSIVE selected AS (SELECT f.*,");
+        Action? writeInput = null;
+        writer.Write("(WITH RECURSIVE ");
+        if (mysql && document is ParameterNode)
+        {
+            // MySQL can lose a prepared parameter when it clones a nested CTE
+            // used by both the radix and ordinary conversion branches.
+            writer.Write("numeric_input AS (SELECT CONVERT(");
+            MySqlJsonScalarText.WriteDocumentText(document, writer);
+            writer.Write(" USING utf8mb4) AS doc LIMIT 1),");
+            writeInput = () => writer.Write("(SELECT doc FROM numeric_input)");
+        }
+        writer.Write("selected AS (SELECT f.*,");
         string plain = mysql ? "IF(NOT f.number_item AND RIGHT(f.t,1)='~',LEFT(f.t,CHAR_LENGTH(f.t)-1),f.t)" : "f.t";
         // PostgreSQL's numeric scanner accepts only the six ASCII whitespace characters.
         writer.Write(plain + " AS scalar_text FROM ");
-        MySqlJsonQueryNumberWriter.WriteSelectedNumber(document, path, chain, writer);
+        MySqlJsonQueryNumberWriter.WriteSelectedNumber(document, path, chain, writer, writeInput);
         writer.Write(" AS f LIMIT 1),lexemes AS (SELECT selected.*,CASE WHEN OCTET_LENGTH(scalar_text)=CHAR_LENGTH(scalar_text) " +
             "THEN LOWER(REGEXP_REPLACE(scalar_text,CONVERT(CONCAT('^[',CHAR(9),'-',CHAR(13),' ]+|[',CHAR(9),'-',CHAR(13),' ]+$') USING utf8mb4),'')) END AS word FROM selected)," +
             "tokens AS (SELECT lexemes.*,TRIM(LEADING '+' FROM TRIM(LEADING '-' FROM word)) AS unsigned_word," +
