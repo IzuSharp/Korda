@@ -18899,6 +18899,25 @@
     },
     {
       "OperationId": "document.json-query",
+      "AvailabilityId": "sqlite.json-query.integer-interval-day-second",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-integer-interval",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "sqlite.interval-day-second.micros.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
       "AvailabilityId": "sqlite.json-query.integer-time",
       "State": "Emulated",
       "ValidatorIds": [
@@ -20447,6 +20466,25 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "sqlite.json-value.integer-interval-day-second",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-integer-interval",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "sqlite.interval-day-second.micros.v1"
+      ],
       "Transport": "Any"
     },
     {
@@ -25294,6 +25332,25 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.integer-interval-day-second",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-integer-interval",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "sqlite.interval-day-second.micros.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-query.integer-time",
       "State": "Emulated",
       "ValidatorIds": [
@@ -26795,6 +26852,25 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.integer-interval-day-second",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-integer-interval",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "sqlite.interval-day-second.micros.v1"
+      ],
       "Transport": "Any"
     },
     {

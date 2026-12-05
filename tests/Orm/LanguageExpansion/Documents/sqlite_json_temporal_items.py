@@ -80,6 +80,7 @@ def verify(directory, run=None):
     assert next(expected, None) is None
     verify_input_errors(directory, run)
     verify_integer_temporals(directory, run)
+    verify_integer_intervals(directory, run)
 
 
 def verify_input_errors(directory, run):
@@ -196,3 +197,45 @@ def verify_integer_temporals(directory, run):
                             assert (result or "null") == want, (label, kind, path, doc, result, want)
                             assert calls == ["doc"] + (["empty"] if want == empty else ["error"] if want == error else [])
                     db.execute("DROP VIEW selected")
+
+
+def verify_integer_intervals(directory, run):
+    paths = {"size": "$.size()", "integer": "$.v.integer()", "filtered": "$.v[*].integer()?(@ > 0)",
+             "strict": "strict $.v.integer()", "index": "strict $.v[0].integer()?(@ > 0)"}
+    wrappers = WRAPPERS | {"without": "WITHOUT ARRAY WRAPPER"}
+    # The default values have fractional seconds and cannot collide with integer input.
+    empty, error = 7_123_000, -11_321_000
+    inputs = [None, {}, {"v": None}, {"v": "bad"}, {"v": [2, 10]}, {"v": [-2]},
+              {"v": "12"}, {"v": 2.6}, {"v": -2147483648}, {"v": 2147483647},
+              {"v": 2147483648}, {"v": True}, {"v": 0}]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE temporal_items(d TEXT,e INTEGER,r INTEGER)")
+        calls = []
+        for name in ("doc", "empty", "error"):
+            db.create_function("temporal_" + name, 1, lambda value, n=name: calls.append(n) or value)
+        for name, path in paths.items():
+            for kind, wrapper in wrappers.items():
+                selected = inputs if run else [None, {"v": 4}]
+                if run:
+                    rows = ",".join(f"({index},'{json.dumps(doc)}'::jsonb)" if doc is not None else
+                                    f"({index},NULL::jsonb)" for index, doc in enumerate(selected))
+                    function = "JSON_VALUE" if kind == "value" else "JSON_QUERY"
+                    interval = (f"{function}(d,'{path}' RETURNING interval day to second(3) {wrapper or ''} "
+                                "DEFAULT INTERVAL '7.123 seconds' ON EMPTY DEFAULT INTERVAL '-11.321 seconds' ON ERROR)")
+                    expected = run(f"SELECT coalesce((extract(epoch FROM {interval})*1000000)::bigint::text,'null') "
+                                   f"FROM (VALUES {rows}) inputs(n,d) ORDER BY n").splitlines()
+                    expected = [None if value == "null" else int(value) for value in expected]
+                else:
+                    expected = [None, 1_000_000 if name == "size" else error if name == "index" else 4_000_000]
+                sql = (directory / f"sqlite-integer-interval-{name}-{kind}.sql").read_text()
+                db.execute("CREATE TEMP VIEW selected AS " + sql)
+                for doc, want in zip(selected, expected, strict=True):
+                    db.execute("DELETE FROM temporal_items")
+                    db.execute("INSERT INTO temporal_items VALUES (?,?,?)",
+                               (None if doc is None else json.dumps(doc), empty, error))
+                    calls.clear()
+                    assert db.execute("SELECT v FROM selected WHERE 0").fetchall() == [] and not calls
+                    result, = db.execute("SELECT v FROM selected").fetchone()
+                    assert result == want and type(result) is type(want), (name, kind, doc, result, want)
+                    assert calls == ["doc"] + (["empty"] if want == empty else ["error"] if want == error else [])
+                db.execute("DROP VIEW selected")

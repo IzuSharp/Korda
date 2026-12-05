@@ -27,6 +27,13 @@ internal static partial class Program
         var number = numbers.Column("doc", Sql.GetDataType<JsonText?>());
         var numberId = numbers.Column("id", SqlTypes.Int32);
         var integerPath = Sql.Literal("$.v.integer()");
+        foreach (var interval in new[] { Sql.JsonValue(number, integerPath).Returning(SqlTypes.NullableDayToSecond),
+            Sql.JsonQuery(number, integerPath).Returning(SqlTypes.NullableDayToSecond).WithoutWrapper() })
+        {
+            var durations = Sql.Select(interval.NullOnError()).From(numbers).OrderBy(numberId.Asc()).ToList(session);
+            Check(durations.SequenceEqual(new TimeSpan?[] { TimeSpan.FromSeconds(240229), TimeSpan.FromSeconds(691231),
+                TimeSpan.FromSeconds(100000101) }));
+        }
         foreach (var integerResult in new[] { Sql.JsonValue(number, integerPath).Returning(SqlTypes.NullableDate),
             Sql.JsonQuery(number, integerPath).Returning(SqlTypes.NullableDate).WithoutWrapper() })
         {
