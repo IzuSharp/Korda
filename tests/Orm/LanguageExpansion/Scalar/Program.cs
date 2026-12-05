@@ -35,7 +35,21 @@ internal static partial class Program
         Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Hour));
         Expect("KORM-QUERY-002", () => extractDate.Extract(SqlDatePart.Day, SqlTypes.Text));
         Expect("KORM-QUERY-002", () => Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Day, SqlTypes.Int32));
-        Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new TimeOnly(1, 0), SqlDatePart.Nanosecond), DatabaseFamily.Sqlite));
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+        {
+            var writer = new Writer(family);
+            var extract = Sql.ExtractLarge(new TimeOnly(1, 0), SqlDatePart.Nanosecond);
+            try { writer.Visit(extract.Node, 0); }
+            catch (KordaOrmException error)
+            {
+                Check(error.Code == "KORM-DIALECT-001" && error.Operation == "Extract" &&
+                    ReferenceEquals(error.Profile, writer.Profile) && error.ExpressionPath == "Extract.Unit" &&
+                    error.Message == $"Feature 'temporal.extractLarge' is not supported by profile '{family}'." &&
+                    writer.Sql.Length == 0 && writer.Parameters.Count == 0, "Unsupported extraction unit");
+                continue;
+            }
+            throw new InvalidOperationException($"Expected an unsupported extraction unit on {family}.");
+        }
         Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new DateOnly(2024, 1, 1), SqlDatePart.Year, SqlTypes.Decimal), DatabaseFamily.Sqlite));
         VerifyTextFactories();
         VerifyScalarModelEdges();

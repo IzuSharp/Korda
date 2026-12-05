@@ -18,13 +18,14 @@ internal static class TemporalExtractWriter
             if (!pg || writer.Profile.MinimumVersion.Major != 18 || input.Facets.Precision > 6 ||
                 writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(id, id + ".timetz") is not { } row ||
                 row.State is not (SqlCapabilityState.Native or SqlCapabilityState.Emulated) || !row.RequiredCodecIds.Contains("postgresql.timetz.exact.v1"))
-                throw Unsupported();
+                throw Unsupported("Extract.Operand");
         }
         if (input.Id.Value == "timestamptz" && (!pg || !writer.Profile.Settings.TryGetValue(SqlProfile.PostgreSqlTimeZone, out var zone) || zone != "UTC"))
-            throw Unsupported();
+            throw Unsupported("Extract.Operand");
         bool integer = node.ResultType.Id.Value is "int16" or "int32" or "int64" or "uint64";
-        string sqlType = SqlTypeSpellings.NumericCast(node.ResultType, family) ?? throw Unsupported();
-        string expression = pg ? PostgreSql(part) : sqlite ? Sqlite(part, input.Id.Value) : MySql(part, input.Id.Value);
+        string sqlType = SqlTypeSpellings.NumericCast(node.ResultType, family) ?? throw Unsupported("Extract.ResultType");
+        string expression = (pg ? PostgreSql(part) : sqlite ? Sqlite(part, input.Id.Value) : MySql(part, input.Id.Value))
+            ?? throw Unsupported("Extract.Unit");
         string rounded = integer ? pg ? $"TRUNC({expression})" : sqlite ? expression : $"TRUNCATE({expression}, 0)" : expression;
         string cast = $"CAST({rounded} AS {sqlType})";
         if (sqlite)
@@ -60,11 +61,15 @@ internal static class TemporalExtractWriter
             writer.Write("(SELECT " + cast + " FROM (SELECT "); writer.Visit(value, 0);
             writer.Write(" AS v) AS exv)");
         }
+
+        KordaOrmException Unsupported(string path) =>
+            new("KORM-DIALECT-001", "Extract", $"Feature '{id}' is not supported by profile '{family}'.")
+                { Profile = writer.Profile, ExpressionPath = path };
     }
 
-    private static string PostgreSql(SqlDatePart part)
+    private static string? PostgreSql(SqlDatePart part)
     {
-        string unit = part switch
+        string? unit = part switch
         {
             SqlDatePart.Year => "YEAR", SqlDatePart.Month => "MONTH", SqlDatePart.Day => "DAY", SqlDatePart.Hour => "HOUR",
             SqlDatePart.Minute => "MINUTE", SqlDatePart.Second => "SECOND", SqlDatePart.Millisecond => "MILLISECONDS",
@@ -72,13 +77,14 @@ internal static class TemporalExtractWriter
             SqlDatePart.Week => "WEEK", SqlDatePart.DayOfYear => "DOY", SqlDatePart.DayOfWeek => "DOW",
             SqlDatePart.IsoDayOfWeek => "ISODOW", SqlDatePart.Century => "CENTURY", SqlDatePart.Decade => "DECADE",
             SqlDatePart.Millennium => "MILLENNIUM", SqlDatePart.Timezone => "TIMEZONE", SqlDatePart.TimezoneHour => "TIMEZONE_HOUR",
-            SqlDatePart.TimezoneMinute => "TIMEZONE_MINUTE", _ => throw Unsupported()
+            SqlDatePart.TimezoneMinute => "TIMEZONE_MINUTE", _ => null
         };
+        if (unit is null) return null;
         string result = $"EXTRACT({unit} FROM v)";
         return part == SqlDatePart.DayOfWeek ? $"({result} + 1)" : result;
     }
 
-    private static string Sqlite(SqlDatePart part, string type)
+    private static string? Sqlite(SqlDatePart part, string type)
     {
         int start = type == "time" ? 1 : 12;
         return part switch
@@ -96,11 +102,11 @@ internal static class TemporalExtractWriter
             SqlDatePart.DayOfYear => "CAST(STRFTIME('%j', SUBSTR(v, 1, 10)) AS INTEGER)",
             SqlDatePart.DayOfWeek => "(CAST(STRFTIME('%w', SUBSTR(v, 1, 10)) AS INTEGER) + 1)",
             SqlDatePart.IsoDayOfWeek => "((CAST(STRFTIME('%w', SUBSTR(v, 1, 10)) AS INTEGER) + 6) % 7 + 1)",
-            SqlDatePart.Epoch => "UNIXEPOCH(v)", _ => throw Unsupported()
+            SqlDatePart.Epoch => "UNIXEPOCH(v)", _ => null
         };
     }
 
-    private static string MySql(SqlDatePart part, string type) => part switch
+    private static string? MySql(SqlDatePart part, string type) => part switch
     {
         SqlDatePart.Year => "YEAR(v)", SqlDatePart.Month => "MONTH(v)", SqlDatePart.Day => "DAY(v)",
         SqlDatePart.Hour => "HOUR(v)", SqlDatePart.Minute => "MINUTE(v)", SqlDatePart.Second => "SECOND(v)",
@@ -108,9 +114,6 @@ internal static class TemporalExtractWriter
         SqlDatePart.DayOfYear => "DAYOFYEAR(v)", SqlDatePart.DayOfWeek => "DAYOFWEEK(v)", SqlDatePart.IsoDayOfWeek => "(WEEKDAY(v) + 1)",
         SqlDatePart.Century => "((YEAR(v) + 99) DIV 100)", SqlDatePart.Millennium => "((YEAR(v) + 999) DIV 1000)",
         SqlDatePart.Decade => "(YEAR(v) DIV 10)", SqlDatePart.Epoch when type != "time" => "UNIX_TIMESTAMP(v)",
-        _ => throw Unsupported()
+        _ => null
     };
-
-    private static KordaOrmException Unsupported() =>
-        new("KORM-DIALECT-001", "Extract", "This date part, operand, numeric result or required codec is unavailable on the selected profile.");
 }

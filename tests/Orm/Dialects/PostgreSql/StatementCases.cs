@@ -13,6 +13,16 @@ internal static partial class Program
         var instant = Sql.Literal(new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero).AddTicks(10), SqlTypes.TimestampTz);
         var instantSql = SqlRenderer.Render(Sql.Select(instant.As("t")), Pg);
         Check(instantSql.Sql.Contains("CAST('2025-01-01 00:00:00.000001+00:00' AS timestamp(6) with time zone)"));
+        var unsignedYear = Sql.Extract(new DateOnly(2024, 2, 29), SqlDatePart.Year, SqlTypes.UInt64);
+        var unsupportedResult = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(unsignedYear), Pg));
+        Exact(unsupportedResult.Message, "Feature 'temporal.extract' is not supported by profile 'PostgreSql'.");
+        Check(unsupportedResult.Operation == "Extract" && unsupportedResult.ExpressionPath == "Extract.ResultType" &&
+            unsupportedResult.Profile == Pg);
+        var localYear = Sql.Extract(instant, SqlDatePart.Year);
+        var missingZone = Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(localYear), Pg));
+        Check(missingZone.ExpressionPath == "Extract.Operand" && missingZone.Profile == Pg);
+        var utc = Pg with { Settings = Pg.Settings.Add("TimeZone", "UTC") };
+        Check(SqlRenderer.Render(Sql.Select(localYear), utc).Sql.Contains("EXTRACT(YEAR FROM v)", StringComparison.Ordinal));
         var offset = Sql.Value(Sql.Param("clock", SqlTypes.OffsetTime));
         foreach (int precision in Enumerable.Range(0, 7))
         {
