@@ -88,22 +88,25 @@ internal static class PostgresJsonPathDefaults
 
     private static string? ProbeDefault(SqlTypeDescriptor type)
     {
-        if (type == Sql.NullableJsonType.Descriptor || type == Sql.NullableJsonbType.Descriptor) return "'{}'";
-        if (type == SqlTypes.NullableBinary.Descriptor || type == SqlTypes.NullableText.Descriptor ||
-            type.Nullability == SqlNullability.Nullable && JsonConstructorResult.CharacterLimit(type) is not null) return "''";
+        if (type == Sql.JsonType.Descriptor || type == Sql.NullableJsonType.Descriptor ||
+            type == Sql.JsonbType.Descriptor || type == Sql.NullableJsonbType.Descriptor) return "'{}'";
+        if (JsonConstructorResult.Binary(type) || type == SqlTypes.Text.Descriptor || type == SqlTypes.NullableText.Descriptor ||
+            JsonConstructorResult.CharacterLimit(type) is not null) return "''";
         if (JsonFunctionWriter.PathNumericType(type) is not null) return "0";
-        if (type == SqlTypes.NullableBoolean.Descriptor) return "false";
-        if (type == SqlTypes.NullableInt16.Descriptor || type == SqlTypes.NullableInt32.Descriptor ||
-            type == SqlTypes.NullableInt64.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
-            type == SqlTypes.NullableFloat64.Descriptor) return "0";
-        if (type == SqlTypes.NullableUuid.Descriptor) return "'00000000-0000-0000-0000-000000000000'";
-        if (type == SqlTypes.NullableDate.Descriptor) return "'2000-01-01'";
+        if (type == SqlTypes.Boolean.Descriptor || type == SqlTypes.NullableBoolean.Descriptor) return "false";
+        if (type == SqlTypes.Int16.Descriptor || type == SqlTypes.NullableInt16.Descriptor ||
+            type == SqlTypes.Int32.Descriptor || type == SqlTypes.NullableInt32.Descriptor ||
+            type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor ||
+            type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
+            type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor) return "0";
+        if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "'00000000-0000-0000-0000-000000000000'";
+        if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "'2000-01-01'";
         if (type.Facets.Precision is not (>= 0 and <= 6)) return null;
         var standard = type with { Facets = type.Facets with { Precision = 6 } };
-        if (standard == SqlTypes.NullableTime.Descriptor) return "'12:00:00'";
-        if (standard == SqlTypes.NullableOffsetTime.Descriptor) return "'12:00:00+00'";
-        if (standard == SqlTypes.NullableTimestamp.Descriptor) return "'2000-01-01 12:00:00'";
-        if (standard == SqlTypes.NullableTimestampTz.Descriptor) return "'2000-01-01 12:00:00+00'";
+        if (standard == SqlTypes.Time.Descriptor || standard == SqlTypes.NullableTime.Descriptor) return "'12:00:00'";
+        if (standard == SqlTypes.OffsetTime.Descriptor || standard == SqlTypes.NullableOffsetTime.Descriptor) return "'12:00:00+00'";
+        if (standard == SqlTypes.Timestamp.Descriptor || standard == SqlTypes.NullableTimestamp.Descriptor) return "'2000-01-01 12:00:00'";
+        if (standard == SqlTypes.TimestampTz.Descriptor || standard == SqlTypes.NullableTimestampTz.Descriptor) return "'2000-01-01 12:00:00+00'";
         return null;
     }
 

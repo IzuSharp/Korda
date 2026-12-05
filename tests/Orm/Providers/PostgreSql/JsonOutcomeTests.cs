@@ -45,6 +45,25 @@ internal static partial class Program
         Check(Sql.Select(QueryDate("$.bad").DefaultOnError(Sql.Value((DateOnly?)new DateOnly(2000, 1, 1))))
             .Single(session) == new DateOnly(2000, 1, 1));
         Check(Sql.Select(QueryDate("$.absent")).Single(session) is null);
+        RequiredDefault(SqlTypes.Boolean, true, false);
+        RequiredDefault(SqlTypes.Int32, int.MinValue, 0);
+        RequiredDefault(SqlTypes.Float32, -1.25f, 0f);
+        RequiredDefault(SqlTypes.Text.Length(3), "abc", "xy");
+        RequiredDefault(SqlTypes.Date, new DateOnly(2024, 2, 29), new DateOnly(2000, 1, 1));
+        RequiredDefault(SqlTypes.OffsetTime, new SqlOffsetTime(86_400_000_000_000L, 0), new SqlOffsetTime(0, -3723));
+
+        void RequiredDefault<T>(SqlType<T> type, T empty, T error)
+        {
+            var values = Sql.Cte("defaults", Sql.Select(Sql.Value(empty, type).As("e"), Sql.Value(error, type).As("r")));
+            var row = values.As("v");
+            var d = Sql.Value(Sql.Json("""{"bad":{"x":42}}"""));
+            Field<T> Value(string path) => Sql.JsonValue(d, path).Returning(type)
+                .DefaultOnEmpty(row.Column("e", type)).DefaultOnError(row.Column("r", type));
+            var emptyResult = Sql.Select(Value("$.absent")).From(row).With(values).Single(session);
+            var invalidResult = Sql.Select(Value("$.bad")).From(row).With(values).Single(session);
+            Check(EqualityComparer<T>.Default.Equals(emptyResult, empty) && EqualityComparer<T>.Default.Equals(invalidResult, error));
+        }
+
         var binary = Sql.JsonbValue(Sql.Value(Sql.Jsonb("{}")), "$.absent");
         Check(Sql.Select(binary.DefaultOnEmpty(Sql.Value((JsonbText?)Sql.Jsonb("[42]")))).Single(session)?.JsonData() == "[42]");
 
