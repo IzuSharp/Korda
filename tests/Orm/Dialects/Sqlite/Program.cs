@@ -3,6 +3,16 @@ using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
 var profile = SqliteProfile.Create();
+foreach (var minimum in new[] { new Version(3, 45, 3), new Version(3, 46), new Version(3, 53, 4) })
+{
+    var narrowed = profile with { MinimumVersion = minimum };
+    var elapsed = SqlRenderer.Render(Sql.Select(Sql.Literal(TimeSpan.FromTicks(-123450)).As("v")), narrowed);
+    var absent = SqlRenderer.Render(Sql.Select(Sql.Literal((TimeSpan?)null).As("v")), narrowed);
+    Check(elapsed.Sql == "SELECT -12345 AS \"v\"" &&
+        elapsed.Result.Columns is [{ Type.Id.Value: "interval-day-second" }] && elapsed.Parameters.IsEmpty, elapsed.Sql);
+    Check(absent.Sql == "SELECT CAST(NULL AS INTEGER) AS \"v\"" &&
+        absent.Result.Columns is [{ Type.Nullability: SqlNullability.Nullable }], absent.Sql);
+}
 var squareRoot = Sql.Select(Sql.Sqrt(Sql.Literal(9d)));
 var withMath = profile with { Settings = profile.Settings.SetItem("sqlite.enable_math_functions", "1") };
 var rootSql = SqlRenderer.Render(squareRoot, withMath).Sql;

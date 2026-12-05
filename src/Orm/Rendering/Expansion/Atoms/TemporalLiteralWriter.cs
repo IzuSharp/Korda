@@ -16,7 +16,7 @@ internal static class TemporalLiteralWriter
             ("interval-day-second", DatabaseFamily.PostgreSql, 18, _) => "postgresql.interval-day-second.exact.v1",
             ("interval-day-second", DatabaseFamily.MySql, 8, 4) => "mysql.interval-day-second.micros.v1",
             ("interval-day-second", DatabaseFamily.MariaDb, 11, 8) => "mariadb.interval-day-second.micros.v1",
-            ("interval-day-second", DatabaseFamily.Sqlite, 3, 45) => "sqlite.interval-day-second.micros.v1",
+            ("interval-day-second", DatabaseFamily.Sqlite, 3, >= 45) => "sqlite.interval-day-second.micros.v1",
             _ => null
         };
         var precision = literal.Type.Facets.Precision ?? 6;
