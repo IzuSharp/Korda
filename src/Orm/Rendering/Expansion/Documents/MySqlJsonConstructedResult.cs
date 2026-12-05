@@ -84,7 +84,7 @@ internal static class MySqlJsonConstructedResult
         ParameterNode selector, SqlTypeDescriptor target, bool query, ISqlWriter writer)
     {
         string? store = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(target) ?? target);
-        if (store is null || store != "DATE" && !MySqlJsonTemporal.IsTime(store) ||
+        if (store is null ||
             document.Returning is not null || node.Wrapper is not (JsonWrapper.Default or JsonWrapper.Without) ||
             node.OnEmpty.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject ||
             node.OnError.Policy is DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject) return false;
@@ -99,9 +99,9 @@ internal static class MySqlJsonConstructedResult
         };
         if (selector.Type != SqlTypes.Text.Descriptor || column is null || column.ConversionId is not null) return false;
         string? sourceStore = MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(column.Type) ?? column.Type);
-        bool timestamp = sourceStore?.StartsWith("DATETIME(", StringComparison.Ordinal) == true;
-        bool clock = sourceStore is not null && MySqlJsonTemporal.IsTime(sourceStore);
-        if (store == "DATE" ? !timestamp && sourceStore != "DATE" : !timestamp && !clock) return false;
+        if (sourceStore is null) return false;
+        bool clock = MySqlJsonTemporal.IsTime(sourceStore);
+        if (store == "DATE" && clock || MySqlJsonTemporal.IsTime(store) && sourceStore == "DATE") return false;
         var capabilities = writer is RenderContext context ? context.Capabilities :
             writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
         if (!ExpansionLowering.Emulated(capabilities, "document.returning", "json-query.constructed-temporal",
@@ -113,27 +113,8 @@ internal static class MySqlJsonConstructedResult
         string item = query ? "CASE WHEN JSON_TYPE(" + value + ")='ARRAY' AND JSON_LENGTH(" + value +
             ")=1 THEN JSON_EXTRACT(" + value + ",'$[0]') ELSE " + value + " END" : value;
         string source = MySqlStoredJsonPath.Column(column, writer);
-        string? converted;
-        string? invalid;
-        if (store == "DATE")
-        {
-            converted = timestamp ? "DATE(" + source + ")" : source;
-            invalid = MySqlJsonTemporal.InvalidDate(converted);
-        }
-        else if (clock && column.Type.Facets.Precision > target.Facets.Precision)
-            (converted, invalid) = MySqlJsonTemporal.RoundConstructed(source, store, target.Facets.Precision!.Value, false);
-        else if (clock)
-        {
-            converted = source;
-            invalid = MySqlJsonTemporal.InvalidResult(source, store);
-        }
-        else
-        {
-            // PostgreSQL JSON encodes a local timestamp with T. Its TIME input
-            // rejects that complete string for both SQL/JSON receivers.
-            converted = null;
-            invalid = null;
-        }
+        var (converted, invalid) = CapturedTemporalValue(source, sourceStore, store,
+            column.Type.Facets.Precision, target.Facets.Precision);
         // Preserve the server's serialized width for the declared precision.
         // Only a source scalar can yield a string beginning with a digit.
         string sample = clock ? "'12:34:56'" : "'2000-01-01 00:00:00'";
@@ -179,6 +160,22 @@ internal static class MySqlJsonConstructedResult
             });
             writer.Write(" AS " + alias + ")");
         }
+    }
+
+    private static (string? Value, string? Invalid) CapturedTemporalValue(string source, string sourceStore,
+        string store, int? sourcePrecision, int? resultPrecision)
+    {
+        if (store == "DATE")
+        {
+            string day = sourceStore == "DATE" ? source : "DATE(" + source + ")";
+            return (day, MySqlJsonTemporal.InvalidDate(day));
+        }
+        // PostgreSQL TIMESTAMP input needs a calendar day. Its TIME input
+        // rejects the full ISO date and T separator of a JSON local timestamp.
+        if (MySqlJsonTemporal.IsTime(sourceStore) != MySqlJsonTemporal.IsTime(store)) return (null, null);
+        if (resultPrecision is int precision && sourcePrecision > precision)
+            return MySqlJsonTemporal.RoundConstructed(source, store, precision, utcInstant: false);
+        return (source, MySqlJsonTemporal.InvalidResult(source, store));
     }
 
     private sealed record Result(string Store, string Availability, string Lowering, string? Codec = null,
