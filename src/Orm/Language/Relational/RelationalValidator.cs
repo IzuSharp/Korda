@@ -45,6 +45,14 @@ internal static partial class SqlSemanticBuilder
 
 internal static class RelationalValidator
 {
+    // A SQLite UNIQUE index can use a different collation from its column. Schema v1
+    // records only key column names. With TEXT values its equality can match multiple
+    // index keys, whereas SQLite compares INTEGER, REAL and BLOB without a collation.
+    internal static bool ProvesSqliteAtMostOne(QueryNode query) =>
+        ProvesAtMostOne(query, requireNonNullKeyValues: true, acceptsKeyColumn: column => column.Type.Id.Value is
+            "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64" or "decimal-integer" or
+            "float32" or "float64" or "boolean" or "interval-day-second" or "binary");
+
     // SQLite takes the first row of a scalar subquery. Admit it only when this
     // actual query has a structural bound independent of invocation values.
     internal static bool ProvesAtMostOne(QueryNode query, bool requireNonNullKeyValues = false,
@@ -102,9 +110,9 @@ internal static class RelationalValidator
     {
         switch (node)
         {
-            case SelectNullTestNode { Columns.Length: 1 } test when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(test.Query, requireNonNullKeyValues: true):
+            case SelectNullTestNode { Columns.Length: 1 } test when profile.Family == DatabaseFamily.Sqlite && !ProvesSqliteAtMostOne(test.Query):
                 throw new KordaOrmException("KORM-DIALECT-006", "Select.IsNull", "SQLite requires a scalar cardinality proof.") { Profile = profile };
-            case ScalarSubqueryNode scalar when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(scalar.Query, requireNonNullKeyValues: true):
+            case ScalarSubqueryNode scalar when profile.Family == DatabaseFamily.Sqlite && !ProvesSqliteAtMostOne(scalar.Query):
                 throw new KordaOrmException("KORM-DIALECT-006", "Scalar", "The SQLite ScalarCardinality rule requires an at-most-one-row proof.") { Profile = profile, ExpressionPath = "Scalar.Query" };
             case CteDefinitionNode { Materialization: not CteMaterialization.Default } cte
                 when cte.Body is DmlNode || profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb:

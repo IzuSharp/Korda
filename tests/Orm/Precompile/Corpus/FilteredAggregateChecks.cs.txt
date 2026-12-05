@@ -1,0 +1,59 @@
+using System.Data.Common;
+using System.Text.Json;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class FilteredAggregateChecks
+{
+    internal static void Prepare(DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        foreach (string sql in new[] {
+            "DROP TABLE IF EXISTS aggregate_filter_inputs",
+            "CREATE TABLE aggregate_filter_inputs (bucket INTEGER NOT NULL, included BOOLEAN NULL, v VARCHAR(20) NULL)",
+            "INSERT INTO aggregate_filter_inputs VALUES (1,TRUE,NULL),(1,TRUE,'kept'),(1,FALSE,'excluded'),(1,NULL,'unknown')"
+        })
+        {
+            command.CommandText = sql;
+            command.ExecuteNonQuery();
+        }
+    }
+
+    internal static void Verify(OrmSession session, DatabaseFamily family)
+    {
+        string? rejection = family switch
+        {
+            DatabaseFamily.MySql => "aggregate.filter.case",
+            DatabaseFamily.MariaDb => "document.aggregate.options",
+            _ => null
+        };
+        foreach (int bucket in new[] { 1, 2 })
+        {
+            long expectedCount = bucket == 1 ? 1 : 0;
+            if (FilteredAggregateQueries.Count(session, bucket) != expectedCount ||
+                OriginalFilteredAggregateQueries.Count(session, bucket) != expectedCount)
+                throw new InvalidDataException("Filtered COUNT included a SQL NULL or an excluded row.");
+            Check(FilteredAggregateQueries.Documents);
+            Check(OriginalFilteredAggregateQueries.Documents);
+
+            void Check(Func<OrmSession, int, JsonText?> read)
+            {
+                JsonText? value;
+                try { value = read(session, bucket); }
+                catch (KordaOrmException error) when (rejection is not null &&
+                    error.Code == "KORM-DIALECT-001" && error.Operation == rejection) { return; }
+                if (rejection is not null)
+                    throw new InvalidDataException($"Expected {family} to reject the NULL-retaining aggregate with {rejection}.");
+                if (bucket == 2)
+                {
+                    if (value is not null) throw new InvalidDataException("The empty filtered aggregate returned a document.");
+                    return;
+                }
+                using var json = JsonDocument.Parse(value?.JsonData() ?? throw new InvalidDataException("Missing aggregate result."));
+                var items = json.RootElement.EnumerateArray().Select(item => item.GetString()).ToArray();
+                if (items.Length != 2 || !items.Contains(null) || !items.Contains("kept"))
+                    throw new InvalidDataException("The aggregate lost the included SQL NULL or retained a false or unknown row.");
+            }
+        }
+    }
+}
