@@ -344,6 +344,20 @@ def write(directory):
     }}''')
         for row in (1, 2, 3):
             compare(mysql, method, f"{row}, {error}", error)
+    methods.append('''    internal static TimeSpan? IntervalArraySize(OrmSession s, int id)
+    {
+        var items = Table.Define(Sql.Name("utc_array_items")).As("t");
+        return Sql.Select(Sql.JsonQuery(Sql.JsonArray(items.Column("item", SqlTypes.NullableInt64)), Sql.Literal("$.size()"))
+            .WithUnconditionalWrapper().Returning(SqlTypes.NullableDayToSecond).ErrorOnEmpty().ErrorOnError())
+            .From(items).Where(items.Column("id", SqlTypes.Int32).Eq(Sql.Value(id))).Single(s);
+    }''')
+    for row in (1, 2, 3):
+        compare(mysql, "IntervalArraySize", str(row), "TimeSpan.FromSeconds(1)")
+    methods.append('''    internal static TimeSpan? IntervalTypeFallback(OrmSession s, JsonText? document, TimeSpan? bad) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.type()")).Returning(SqlTypes.NullableDayToSecond)
+            .ErrorOnEmpty().DefaultOnError(Sql.Value(bad, SqlTypes.NullableDayToSecond))).Single(s);''')
+    compare(mysql, "IntervalTypeFallback", 'JsonText.Parse("null"), TimeSpan.FromTicks(-10)', "TimeSpan.FromTicks(-10)")
+    compare(mysql, "IntervalTypeFallback", "null, TimeSpan.FromTicks(-10)", "(TimeSpan?)null")
     methods.append('    internal static DateTimeOffset UtcRequired(OrmSession s) => '
                    'Sql.Select(Sql.JsonValue(Sql.Literal(Sql.Json("""{"v":"2000-01-01T00:00:00.123456+05:45"}""")), Sql.Literal("$.v"))'
                    '.Returning(SqlTypes.TimestampTz.Precision(3)).ErrorOnEmpty().ErrorOnError()).Single(s);')
