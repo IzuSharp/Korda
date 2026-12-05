@@ -45,14 +45,24 @@ internal static class SqliteJsonPathWriter
             throw Reject("integer-domain", "The SQLite arbitrary integer codec requires an input proven to fit its signed 64-bit storage.");
         bool decimalStrings = decimalResult is not null && !query && (dynamicPath ||
             !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps));
-        if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
-            throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
+        bool temporalChoice = false;
+        bool temporalDocument = false;
+        if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice)))
+        {
+            // A literal root, container or missing member has the same outcome
+            // as the identical bound selector. Methods may change the item type.
+            temporalDocument = (dynamicPath || steps.All(step => step.Kind is '.' or '[')) &&
+                temporal.ProvesDocument(document, query);
+            if (!temporalDocument)
+                throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
+        }
         // JSON_QUERY converts the serialized item. A selected JSON string still
         // has its quotes, including "NaN". Only a JSON number reaches the binary converter.
-        bool chosenFloat = floating && query && SqliteJsonFloatingResult.StoredChoice(document);
-        bool storedFloat = chosenFloat || floating && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
-            && (query || SqliteJsonFloatingResult.EndsInNumber(steps));
-        bool filteredQueryFloat = storedFloat && query && !SqliteJsonFloatingResult.EndsInNumber(steps) &&
+        bool numericPath = floating && SqliteJsonFloatingResult.EndsInNumber(steps);
+        bool usesOriginalNumber = floating && (query || numericPath);
+        bool chosenFloat = usesOriginalNumber && SqliteJsonFloatingResult.StoredChoice(document);
+        bool storedFloat = chosenFloat || usesOriginalNumber && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode);
+        bool filteredQueryFloat = storedFloat && query && !numericPath &&
             steps.Any(step => step.Kind is not ('.' or '[' or '*' or 'o' or 'r'));
         if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
             throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
@@ -61,7 +71,7 @@ internal static class SqliteJsonPathWriter
             throw Reject("input", "The input requires the declared JSON text storage representation.");
         // A changing scalar requires a proven outer row. A fixed constructor
         // or repeatable scalar can be reused across rows without changing it.
-        if (temporal is null && (!floating || storedFloat) && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
+        if ((!floating || storedFloat) && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
@@ -73,15 +83,19 @@ internal static class SqliteJsonPathWriter
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
-        if (requiredResult || utcResult || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
+        if (requiredResult || utcResult || temporalDocument || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
             emptyRule is not null || errorRule is not null)
         {
             var capabilities = writer.Profile.Rules?.DescribeCapabilities(writer.Profile) ?? ExpansionCatalog.Describe(writer.Profile);
             if (requiredResult) RequireResult("required-result", "document.sqlite.json1-required-result");
             if (query && width.HasValue) RequireResult("serialized-bounded-text", "document.sqlite.json1-serialized-result");
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
-            if (chosenFloat) RequireResult(single ? "stored-choice.float32" : "stored-choice.float64",
-                single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
+            if (chosenFloat)
+            {
+                string shape = query ? "stored-choice" : "number-filtered-choice";
+                RequireResult(shape + (single ? ".float32" : ".float64"),
+                    single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
+            }
             if (filteredQueryFloat) RequireResult(single ? "stored-filter-or-method.float32" : "stored-filter-or-method.float64",
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
             if (decimalResult is not null)
@@ -92,6 +106,8 @@ internal static class SqliteJsonPathWriter
             }
             if (bigInteger) RequireResult("bounded-decimal-integer", "document.sqlite.json1-integer-carrier");
             if (narrowInteger) RequireResult("checked-" + node.ResultType.Id.Value, "document.sqlite.json1-checked-integer");
+            if (temporalDocument) RequireResult(query ? "singleton-temporal-path" : "homogeneous-temporal-path", "document.sqlite.json1-typed-temporal");
+            if (temporalChoice) RequireResult("typed-temporal-choice", "document.sqlite.json1-typed-temporal");
             if (utcResult) RequireResult("typed-utc-timestamp", "document.sqlite.json1-typed-temporal");
             void RequireResult(string shape, string rule)
             {
@@ -150,7 +166,7 @@ internal static class SqliteJsonPathWriter
             SqliteJsonScalarWire.Write(width, binary, writer);
             writer.Write(" END");
         }
-        else if (temporal is not null) temporal.WriteValue(query, writer);
+        else if (temporal is not null) temporal.WriteValue(query, temporalDocument, writer);
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (decimalResult is not null) decimalResult.Write(query, decimalStrings, writer);
@@ -312,9 +328,13 @@ internal static class SqliteJsonPathWriter
                     // SELECT intact, with its own aggregate, ordering and correlation.
                     correlated |= QuantifiedComparisons.OuterReferences(source).Count != 0;
                     return true;
+                case NullabilityNode { ConversionId: null }:
+                case CaseNode { ConversionId: null }:
+                case FunctionNode { Function: FunctionId.Coalesce, ConversionId: null, Distinct: false }:
                 case JsonConstructionNode:
-                    // Built-in scalar JSON expressions are deterministic in their children.
-                    // Inspect both outcome arms and every sibling for an outer reference.
+                    // These operations introduce no independent volatility. A fixed document
+                    // inside a conditional can be reused even without an outer row reference.
+                    // Inspect every operand, including conditions and unselected alternatives.
                     bool stableInputs = true;
                     foreach (var child in QueryExpressions.Children(operand)) stableInputs &= ScalarInput(child);
                     return stableInputs && Scalar(operand);

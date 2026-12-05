@@ -38,6 +38,77 @@ foreach (int limit in new[] { 32766, 41 })
     foreach (var read in new Func<OrmSession,TimeOnly?,TimeOnly?>[] { NestedTemporalQueries.FirstTime, OriginalNestedTemporalQueries.FirstTime })
         if (read(session, null) is not null || read(session, new TimeOnly(9,10,11,555,555)) != new TimeOnly(9,10,11,560))
             throw new InvalidDataException("Unexpected nested first time.");
+    void Captured<T>(Func<OrmSession,T?,string,T?> compiled, Func<OrmSession,T?,string,T?> original, T input, T expected, bool arrays = false) where T : struct
+    {
+        foreach (var read in new[] { compiled, original })
+        {
+            string leaf = arrays ? "$[0][0]" : "$.v[0]";
+            if (!Equals(read(session,input,leaf),expected) || read(session,null,leaf) is not null ||
+                read(session,input,"$.missing") is not null || !Equals(read(session,input,"$"),arrays ? (T?)expected : null) ||
+                arrays && !Equals(read(session,input,"$[0]"),expected))
+                throw new InvalidDataException("Unexpected temporal result for a captured SQLite path.");
+            try
+            {
+                read(session,input,"$[*]");
+                throw new InvalidDataException("SQLite accepted an unsupported captured temporal path.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "document.sqlite.json-path.path") { }
+        }
+    }
+    Captured<DateOnly>(NestedTemporalQueries.CapturedDate, OriginalNestedTemporalQueries.CapturedDate, new(2024,2,29), new(2024,2,29));
+    Captured<TimeOnly>(NestedTemporalQueries.CapturedTime, OriginalNestedTemporalQueries.CapturedTime, new(12,0,59,999,500), new(12,1,0));
+    Captured<DateTime>(NestedTemporalQueries.CapturedTimestamp, OriginalNestedTemporalQueries.CapturedTimestamp,
+        new(1999,12,31,23,59,59,999,500), new(1999,12,31,23,59,59,999));
+    Captured<DateTimeOffset>(NestedTemporalQueries.CapturedUtc, OriginalNestedTemporalQueries.CapturedUtc,
+        new DateTimeOffset(2024,2,29,23,59,59,999,TimeSpan.Zero).AddTicks(5000), new(2024,3,1,0,0,0,TimeSpan.Zero));
+    Captured<DateOnly>(NestedTemporalQueries.QueriedDate, OriginalNestedTemporalQueries.QueriedDate, new(2024,2,29), new(2024,2,29), true);
+    Captured<TimeOnly>(NestedTemporalQueries.QueriedTime, OriginalNestedTemporalQueries.QueriedTime, new(12,0,59,999,500), new(12,1,0), true);
+    Captured<DateTime>(NestedTemporalQueries.QueriedTimestamp, OriginalNestedTemporalQueries.QueriedTimestamp,
+        new(1999,12,31,23,59,59,999,500), new(1999,12,31,23,59,59,999), true);
+    Captured<DateTimeOffset>(NestedTemporalQueries.QueriedUtc, OriginalNestedTemporalQueries.QueriedUtc,
+        new DateTimeOffset(2024,2,29,23,59,59,999,TimeSpan.Zero).AddTicks(5000), new(2024,3,1,0,0,0,TimeSpan.Zero), true);
+    var beforeEpoch = new DateTime(1999,12,31,23,59,59,999,500);
+    var leapDay = new DateTime(2024,2,29,23,59,59,999,999);
+    foreach (var read in new Func<OrmSession,DateTime?,DateTime?>[] { NestedTemporalQueries.LiteralQueryRoot, OriginalNestedTemporalQueries.LiteralQueryRoot })
+        if (read(session, beforeEpoch) != new DateTime(1999,12,31,23,59,59,999) || read(session,null) is not null)
+            throw new InvalidDataException("Unexpected timestamp from a literal JSON_QUERY root.");
+    var sentinel = new DateTime(2018,4,1);
+    foreach (var read in new Func<OrmSession,DateTime?,DateTime?,DateTime?>[] {
+        NestedTemporalQueries.LiteralQueryMissing, OriginalNestedTemporalQueries.LiteralQueryMissing,
+        NestedTemporalQueries.LiteralValueRoot, OriginalNestedTemporalQueries.LiteralValueRoot,
+        NestedTemporalQueries.LiteralValueMissing, OriginalNestedTemporalQueries.LiteralValueMissing })
+        if (read(session,leapDay,sentinel) != sentinel || read(session,beforeEpoch,null) is not null)
+            throw new InvalidDataException("A literal temporal selector lost its appropriate outcome default.");
+    foreach (var (read, coalescesField) in new (Func<OrmSession,int,Func<DateTime?>,Func<DateTime?>,DateTime?>, bool)[] {
+        (NestedTemporalQueries.ChosenTimestamp,false), (OriginalNestedTemporalQueries.ChosenTimestamp,false),
+        (NestedTemporalQueries.CoalescedTimestamp,false), (OriginalNestedTemporalQueries.CoalescedTimestamp,false),
+        (NestedTemporalQueries.ChosenField,false), (OriginalNestedTemporalQueries.ChosenField,false),
+        (NestedTemporalQueries.CoalescedField,true), (OriginalNestedTemporalQueries.CoalescedField,true) })
+    {
+        var first = coalescesField ? new DateTime(1999,12,31,23,59,59,990) : beforeEpoch;
+        var second = coalescesField ? new DateTime(2024,2,29,23,59,59,980) : leapDay;
+        var expectedFirst = coalescesField ? first : new DateTime(1999,12,31,23,59,59,999);
+        var expectedSecond = coalescesField ? second : new DateTime(2024,3,1);
+        foreach (var (pick, left, right, expected) in new (int,DateTime?,DateTime?,DateTime?)[] {
+            (1, first, second, expectedFirst), (0, first, second, expectedSecond),
+            (1, null, second, coalescesField ? expectedSecond : null), (0, first, null, null) })
+        {
+            var order = new List<string>();
+            DateTime? Get(string role, DateTime? value) { order.Add(role); return value; }
+            var actual = read(session,pick,() => Get("left",left),() => Get("right",right));
+            if (actual != expected || !order.SequenceEqual(new[] { "left", "right" }))
+                throw new InvalidDataException($"Conditional timestamp {pick} returned {actual:O} with calls {string.Join(",",order)}.");
+        }
+        if (coalescesField)
+        {
+            try
+            {
+                read(session, 0, () => beforeEpoch, () => second);
+                throw new InvalidDataException("Accepted a timestamp exceeding the declared source precision.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-005") { }
+        }
+    }
 }
 ''')
     output = app / "publish"
@@ -47,5 +118,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 47 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 94 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 47
+    assert len(primary) == 63 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 126 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 63

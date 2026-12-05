@@ -16,10 +16,19 @@ internal static class SqliteJsonIntegerWriter
 
     internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
-        if (steps is [.., { Kind: 's' or 'i' or 'l' }]) return true;
-        var item = SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true);
-        return item is not null && SqlSemanticBuilder.RelationalFieldType(item)?.Id.Value is
-            "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64";
+        // Filters keep their input item intact, including a signed range established
+        // by size(), integer() or bigint(). A later transformation starts a new proof.
+        for (int index = steps.Count - 1; index >= 0; index--)
+        {
+            if (steps[index].Kind is 's' or 'i' or 'l') return true;
+            if (!SqliteJsonFilter.IsFilter(steps[index])) break;
+        }
+        return SqliteJsonFixedInput.EveryBranch(document, leaf =>
+        {
+            var item = SqliteJsonFixedInput.Select(leaf, steps, allowScalarFilters: true);
+            return item is not null && SqlSemanticBuilder.RelationalFieldType(item)?.Id.Value is
+                "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64";
+        });
     }
 
     internal static readonly string DecimalParts = DecimalInput(null);

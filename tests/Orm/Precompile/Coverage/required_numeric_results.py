@@ -19,8 +19,13 @@ CASES = (
     ("UInt64", "ulong", "18446744073709551615", "ulong.MaxValue", "18446744073709551616", "7uL", "9uL"),
     ("Float32", "float", "1.00000011920928955078125", "float.BitIncrement(1f)", "3.4028236e38", "-7.25f", "9.25f"),
     ("Float64", "double", "1.0000000000000002", "double.BitIncrement(1d)", "1e309", "-7.25", "9.25"),
+    ("Decimal3", "decimal", "-9.5", "-10m", "999.5", "-7m", "9m"),
     ("Decimal", "decimal", "9.995", "10.00m", "99999.995", "-7.25m", "9.25m"),
 )
+
+
+def target(name):
+    return {"Decimal": "SqlTypes.Decimal.Precision(7,2)", "Decimal3": "SqlTypes.Decimal.Precision(3)"}.get(name, "SqlTypes." + name)
 
 
 def calls():
@@ -33,7 +38,7 @@ def calls():
 def sources():
     methods, checks = [], []
     for receiver, name, method, clr, raw, expected, overflow, empty, error in calls():
-        descriptor = "SqlTypes." + name + (".Precision(7,2)" if name == "Decimal" else "")
+        descriptor = target(name)
         methods.append(f"    internal static {clr} {method}(OrmSession s, Func<JsonText?> doc, Func<{clr}> empty, Func<{clr}> error) => "
                        f'Sql.Select(Sql.Json{receiver}(Sql.Value(doc()),Sql.Literal("$.n")).Returning({descriptor})'
                        f".DefaultOnEmpty(Sql.Value(empty(),{descriptor})).DefaultOnError(Sql.Value(error(),{descriptor}))).Single(s);")
@@ -42,7 +47,7 @@ def sources():
                       f"NumberQueries.{method},NumberOff.{method});")
     for receiver in ("Value", "Query"):
         for name, clr, raw, expected, _, empty, error in CASES:
-            descriptor = "SqlTypes." + name + (".Precision(7,2)" if name == "Decimal" else "")
+            descriptor = target(name)
             method = "Changing" + receiver + name
             query = "true" if receiver == "Query" else "false"
             methods.append(f"    internal static {clr} {method}(OrmSession s, Func<JsonText?> doc, Func<string> selector, Func<{clr}> empty, Func<{clr}> error) => "

@@ -85,10 +85,10 @@ def verify_sqlite(directory):
     print(f"SQLite {sqlite3.sqlite_version} verified JSON null, missing and quoted keys, nesting, mutation and empty aggregates.")
 
 
-def verify_postgres(psql, directory):
+def verify_postgres(psql, directory, env=None):
     def run(sql):
         return subprocess.run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"], text=True, check=True,
-                              stdout=subprocess.PIPE, input=sql).stdout.strip()
+                              stdout=subprocess.PIPE, input=sql, env=env).stdout.strip()
 
     assert run((directory / "PostgreSql-inspection.sql").read_text()) == "17|23|<r/>|29"
     sqlite_json_scalar_wire.verify(directory, run)
@@ -101,7 +101,7 @@ def verify_postgres(psql, directory):
     assert int(run("SHOW server_version_num")) // 10000 == 18
     postgres_json_value_defaults.verify(directory, run)
     mysql_json_query_numbers.verify_postgres(run)
-    mysql_stored_paths.verify_postgres(psql)
+    mysql_stored_paths.verify_postgres(psql, env)
     sqlite_json_regex.verify_oracle(directory, run)
     sqlite_json_column_paths.verify_oracle(directory, run)
     row = json.loads(run((directory / "postgres.sql").read_text()))

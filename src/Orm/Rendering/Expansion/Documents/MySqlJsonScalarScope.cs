@@ -45,12 +45,13 @@ internal static class MySqlJsonScalarScope
         _ => false
     };
 
-    internal static string Prefix(JsonConstructionNode node, ISqlWriter writer, Func<KordaOrmException> unsupported)
+    internal static string Prefix(JsonConstructionNode node, ISqlWriter writer, Func<KordaOrmException> unsupported, JsonConstructionNode? constructed = null)
     {
         HashSet<string>? qualifiers = null;
         if (node.Arguments.Length != 0 && node.Arguments[0] is ColumnNode input && writer is RenderContext context &&
             context.Scope.UnqualifiedTarget != input.Relation)
             (qualifiers ??= new(StringComparer.OrdinalIgnoreCase)).Add(context.Scope.Relation(input.Relation).Segments[0]);
+        if (constructed is not null) Visit(constructed);
         if (node.Arguments.Length == 2 && node.Arguments[1] is ColumnNode path)
             Visit(path);
         if (IsColumnExpression(node.OnEmpty.DefaultValue)) Visit(node.OnEmpty.DefaultValue!);

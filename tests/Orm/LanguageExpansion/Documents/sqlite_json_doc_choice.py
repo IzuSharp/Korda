@@ -4,7 +4,107 @@ import sqlite3
 import struct
 
 
+def verify_temporal(directory, run):
+    inputs = [
+        ("2024-02-29T23:59:59.999999", "1999-12-31T23:59:59.999500"),
+        ("2000-01-01T00:00:00.000500", "2024-02-29T12:34:56.555555"),
+        (None, "2024-02-29T12:34:56.555555"),
+        ("2024-02-29T12:34:56.555555", None),
+    ]
+    rows = [1, 0, 1, -1, 0]
+    with sqlite3.connect(":memory:") as sqlite:
+        sqlite.execute("CREATE TABLE stamp_choices(i INTEGER, pick INTEGER)")
+        calls = []
+        sqlite.create_function("tick_pick", 1, lambda value: calls.append(value) or value)
+        for left, right in inputs:
+            def pg_value(value):
+                return "NULL::timestamp" if value is None else "'" + value + "'::timestamp"
+            for label in ("searched", "simple", "coalesced", "field-searched", "field-simple", "field-coalesced"):
+                form = label.removeprefix("field-")
+                choose = {
+                    "searched": "CASE WHEN pick=1 THEN a ELSE b END",
+                    "simple": "CASE pick WHEN 1 THEN a ELSE b END",
+                    "coalesced": "COALESCE(CASE WHEN pick=1 THEN a END,b)",
+                }[form]
+                if label.startswith("field-"):
+                    # A NULL scalar can take COALESCE's fallback; an array containing
+                    # JSON null remains a non-null document.
+                    input_columns = f"{pg_value(left)} a,{pg_value(right)} b"
+                    document = f"json_build_object('stamp',json_build_array({choose}))"
+                    path = "$.stamp[0]"
+                else:
+                    input_columns = f"json_build_array({pg_value(left)}) a,json_build_array({pg_value(right)}) b"
+                    document, path = choose, "$[0]"
+                for receiver in ("value", "query"):
+                    sql = (directory / f"sqlite-temporal-choice-{label}-{receiver}.sql").read_text()
+                    ref = (f"SELECT coalesce(to_char(JSON_{receiver.upper()}({document}, '{path}' "
+                           """RETURNING timestamp(3) NULL ON ERROR), 'YYYY-MM-DD"T"HH24:MI:SS.US'), 'null') """
+                           f"FROM (VALUES {','.join(f'({i},{p})' for i,p in enumerate(rows))}) r(i,pick), "
+                           f"(SELECT {input_columns}) docs ORDER BY i")
+                    sqlite.executemany("INSERT INTO stamp_choices VALUES (?,?)", enumerate(rows))
+                    calls.clear()
+                    actual = [row[0] or "null" for row in sqlite.execute(sql, (left, right))]
+                    assert actual == run(ref).splitlines() and calls == rows, (label, receiver, left, right, actual, calls)
+                    sqlite.execute("DELETE FROM stamp_choices")
+                    calls.clear()
+                    assert list(sqlite.execute(sql, (left, right))) == [] and not calls
+
+
+def verify_dynamic_temporal(directory, run):
+    types = {
+        "date": ("date", "date", "2024-02-29", "1999-12-31", "2001-01-01", "YYYY-MM-DD"),
+        "time": ("time", "time(3)", "12:00:59.999500", "01:00:00.000000", "22:00:00.000000", "HH24:MI:SS.US"),
+        "timestamp": ("timestamp", "timestamp(3)", "1999-12-31T23:59:59.999500",
+                      "1999-12-30T00:00:00.000000", "2024-03-01T00:00:00.000000", 'YYYY-MM-DD"T"HH24:MI:SS.US'),
+        "utc": ("timestamptz", "timestamp(3) with time zone", "2024-02-29T23:59:59.999500Z",
+                "1999-12-30T00:00:00.000000Z", "2024-03-02T00:00:00.000000Z", 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
+    }
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER, path TEXT)")
+        calls = []
+        db.create_function("observed_path", 1, lambda path: calls.append(path) or path)
+        for name, (carrier, target, source, empty, error, fmt) in types.items():
+            for form, wrapper in [("value", ""), ("query", ""), ("conditional", "WITH CONDITIONAL WRAPPER"),
+                                  ("unconditional", "WITH UNCONDITIONAL WRAPPER")]:
+                bound = (directory / f"sqlite-temporal-dynamic-{name}-bound-{form}.sql").read_text()
+                column = (directory / f"sqlite-temporal-dynamic-{name}-column-{form}.sql").read_text()
+                paths = (["$.v[0]", '$."v"[0]', "$.missing", "strict $.missing", "$.v", "$", "$.v[1]"] if form == "value" else
+                         ["$", "$[0]", "$[0][0]", "$[1]", "strict $[1]", "$.missing", "strict $.missing"])
+                for value in [source, None]:
+                    literal = "NULL" if value is None else f"'{value}'"
+                    array = f"json_build_array({literal}::{carrier})"
+                    document = f"json_build_object('v',{array})" if form == "value" else f"json_build_array({array})"
+                    receiver = "JSON_VALUE" if form == "value" else "JSON_QUERY"
+                    # Isolate each PostgreSQL 18.0 operation from the previous path's NULL flag.
+                    oracle = [f"""SELECT coalesce(to_char({receiver}({document},
+                        '{path}' RETURNING {target} {wrapper} DEFAULT '{empty}'::{target} ON EMPTY DEFAULT '{error}'::{target} ON ERROR),
+                        '{fmt}'), '<null>')""" for path in paths]
+                    expected = [None if item == '<null>' else item for item in run("SET TIME ZONE 'UTC'; " + ";".join(oracle)).splitlines()]
+                    actual = [db.execute(bound, (value, path, empty, error)).fetchone()[0] for path in paths]
+                    assert actual == expected, (name, form, value, expected, actual)
+                    literal_results = [db.execute((directory / f"sqlite-temporal-dynamic-{name}-literal-{i}-{form}.sql").read_text(),
+                                                  (value, empty, error)).fetchone()[0] for i in range(len(paths))]
+                    assert literal_results == expected, (name, form, value, expected, literal_results)
+                    db.executemany("INSERT INTO paths VALUES (?,?)", enumerate(paths))
+                    calls.clear()
+                    actual = [row[0] for row in db.execute(column, (value, empty, error))]
+                    assert actual == expected and calls == paths, (name, form, value, actual, calls)
+                    db.execute("DELETE FROM paths")
+                    calls.clear()
+                    assert list(db.execute(column, (value, empty, error))) == [] and not calls
+                db.execute("INSERT INTO paths VALUES (0,'$[*]')")
+                try:
+                    db.execute(column, (None, empty, error)).fetchall()
+                except sqlite3.OperationalError as fault:
+                    assert "KORDA-SQLITE-JSON-COLUMN-PATH" in str(fault), fault
+                else:
+                    raise AssertionError("An invalid row path bypassed the SQLite temporal evaluation.")
+                db.execute("DELETE FROM paths")
+
+
 def verify(directory, run):
+    verify_temporal(directory, run)
+    verify_dynamic_temporal(directory, run)
     cases = [
         (1, '{"n":9.75527957177886534878744040434e23}', '{"n":"NaN"}'),
         (0, '{"n":"NaN"}', '{"n":1.0000000596046447753906250000000000001}'),
@@ -39,24 +139,29 @@ def verify(directory, run):
         for label, form in forms.items():
             for width, target, sender, fmt in [("single", "real", "float4send", ">f"),
                                                ("double", "double precision", "float8send", ">d")]:
-                sql = (directory / f"sqlite-choice-{label}-{width}.sql").read_text()
-                commands = list(setup)
-                expression = form.replace("choice_", "pg_temp.choice_")
-                for pick, left, right in cases:
-                    commands.extend(["DELETE FROM choice_docs", "DELETE FROM calls",
-                        f"INSERT INTO choice_docs VALUES (1,{pick},{word(left)},{word(right)})",
-                        f"""SELECT coalesce(encode({sender}(JSON_QUERY({expression},'$.n' RETURNING {target} NULL ON ERROR)),'hex'),'null')
-                            FROM choice_docs""",
-                        "SELECT 'calls=' || coalesce(string_agg(role,'' ORDER BY i),'') FROM calls"])
-                observed = run(";\n".join(commands)).splitlines()
-                assert len(observed) == 2 * len(cases), observed
-                for i, (pick, left, right) in enumerate(cases):
+                for suffix, receiver, path, policies in [
+                    ("", "JSON_QUERY", "$.n", "NULL ON ERROR"),
+                    ("-filter", "JSON_VALUE", '$.n ? (@.type() == "number")', "DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR"),
+                    ("-absolute", "JSON_VALUE", "$.n.abs()", "DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR"),
+                ]:
+                    sql = (directory / f"sqlite-choice-{label}{suffix}-{width}.sql").read_text()
+                    commands = list(setup)
+                    expression = form.replace("choice_", "pg_temp.choice_")
+                    for pick, left, right in cases:
+                        commands.extend(["DELETE FROM choice_docs", "DELETE FROM calls",
+                            f"INSERT INTO choice_docs VALUES (1,{pick},{word(left)},{word(right)})",
+                            f"""SELECT coalesce(encode({sender}({receiver}({expression},'{path}' RETURNING {target} {policies})),'hex'),'null')
+                                FROM choice_docs""",
+                            "SELECT 'calls=' || coalesce(string_agg(role,'' ORDER BY i),'') FROM calls"])
+                    observed = run(";\n".join(commands)).splitlines()
+                    assert len(observed) == 2 * len(cases), observed
+                    for i, (pick, left, right) in enumerate(cases):
+                        db.execute("DELETE FROM choice_docs")
+                        db.execute("INSERT INTO choice_docs VALUES (1,?,?,?)", (pick, left, right))
+                        calls.clear()
+                        value = db.execute(sql).fetchone()[0]
+                        bits = "null" if value is None else struct.pack(fmt, value).hex()
+                        assert [bits, "calls=" + "".join(calls)] == observed[2*i:2*i+2], (label, width, i, value, calls, observed)
                     db.execute("DELETE FROM choice_docs")
-                    db.execute("INSERT INTO choice_docs VALUES (1,?,?,?)", (pick, left, right))
                     calls.clear()
-                    value = db.execute(sql).fetchone()[0]
-                    bits = "null" if value is None else struct.pack(fmt, value).hex()
-                    assert [bits, "calls=" + "".join(calls)] == observed[2*i:2*i+2], (label, width, i, value, calls, observed)
-                db.execute("DELETE FROM choice_docs")
-                calls.clear()
-                assert db.execute(sql).fetchall() == [] and not calls
+                    assert db.execute(sql).fetchall() == [] and not calls

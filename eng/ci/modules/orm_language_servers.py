@@ -15,6 +15,7 @@ SERVER_SUITES = {
     **{suite: suite.partition(".")[2] for suite in NESTED_SERVERS},
     "documents.mariadb": "mariadb",
     "documents.mysql": "mysql",
+    "documents.postgres": "postgres",
     "scalar.postgres": "postgres",
     "scalar.mysql": "mysql",
     "scalar.mariadb": "mariadb",
@@ -22,6 +23,7 @@ SERVER_SUITES = {
 
 _SCALAR = ("scalar.postgres", "scalar.mysql", "scalar.mariadb")
 _DOCUMENTS = ("documents.mysql", "documents.mariadb")
+_PG_DOC = "documents.postgres"
 
 _FIXTURES = {
     "Declared/DeclaredDdlCases.cs": DECLARED_SERVERS,
@@ -62,7 +64,18 @@ _FIXTURES = {
     "Documents/OrderedJsonArrayCases.cs": _DOCUMENTS,
     "Documents/ordered_json_arrays.py": _DOCUMENTS,
     "Documents/MySqlDocumentPathCases.cs": _DOCUMENTS,
-    "Documents/mysql_document_paths.py": _DOCUMENTS,
+    "Documents/mysql_document_paths.py": (*_DOCUMENTS, _PG_DOC),
+    "Documents/mysql_stored_paths.py": (*_DOCUMENTS, _PG_DOC),
+    "Documents/mysql_json_query_numbers.py": (*_DOCUMENTS, _PG_DOC),
+    "Documents/postgres_json_value_defaults.py": (_PG_DOC,),
+    **{"Documents/" + file: ("documents", _PG_DOC) for file in (
+        "verify.py", "PostgresJsonValueCases.cs", "DocumentCases.cs", "JsonModelCases.cs",
+        "XmlModelCases.cs", "ArrayModelCases.cs", "DocumentInspectionCases.cs", "DocumentProfileCases.cs",
+        "SqliteJsonPathCases.cs", "SqliteJsonDocumentChoiceCases.cs", "SqliteJsonDecimalCases.cs",
+        "SqliteJsonRegexCases.cs", "SqliteJsonColumnPathCases.cs", "SqliteJsonScalarWireCases.cs",
+        "sqlite_json_paths.py", "sqlite_json_doc_choice.py", "sqlite_json_decimal.py", "sqlite_json_regex.py",
+        "sqlite_json_column_paths.py", "sqlite_json_scalar_wire.py", "sqlite_json_query_wire.py",
+    )},
     "Documents/MySqlTemporalPrecisionCases.cs": _DOCUMENTS,
     "Documents/mysql_temporal_precision.py": _DOCUMENTS,
     "Documents/MySqlJsonValueCases.cs": ("documents.mysql",),
@@ -73,9 +86,9 @@ _FIXTURES = {
     "Scalar/Program.cs": ("scalar", *_SCALAR),
     "Scalar/Scalar.Tests.csproj": ("scalar", *_SCALAR),
     "Scalar/packages.linux-x64.aot.lock.json": ("scalar", *_SCALAR),
-    "Documents/Program.cs": ("documents", *_DOCUMENTS),
-    "Documents/Documents.csproj": ("documents", *_DOCUMENTS),
-    "Documents/packages.linux-x64.aot.lock.json": ("documents", *_DOCUMENTS),
+    "Documents/Program.cs": ("documents", *_DOCUMENTS, _PG_DOC),
+    "Documents/Documents.csproj": ("documents", *_DOCUMENTS, _PG_DOC),
+    "Documents/packages.linux-x64.aot.lock.json": ("documents", *_DOCUMENTS, _PG_DOC),
     "server_fixture.py": tuple(SERVER_SUITES),
 }
 
@@ -153,7 +166,7 @@ _SOURCES = {
     )},
     _RENDER + "Documents/MariaJsonAggregateWriter.cs": (*_DOCUMENTS, "aggregates.mariadb"),
     _RENDER + "Documents/JsonArrayQueryWriter.cs": ("documents.mariadb",),
-    _RENDER + "Documents/DocumentAggregateWriter.cs": _DOCUMENTS,
+    _RENDER + "Documents/DocumentAggregateWriter.cs": (*_DOCUMENTS, _PG_DOC),
     _RENDER + "Documents/MySqlJsonPacket.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlDocumentPathWriter.cs": _DOCUMENTS,
     **{_RENDER + "Documents/" + file: _DOCUMENTS for file in (
@@ -170,10 +183,11 @@ _SOURCES = {
     _RENDER + "Documents/MariaJsonNumberWriter.cs": ("documents.mariadb",),
     _RENDER + "Documents/JsonNumberTarget.cs": _DOCUMENTS,
     _RENDER + "Documents/JsonNumberDigits.cs": _DOCUMENTS,
-    _RENDER + "Documents/JsonFunctionWriter.cs": _DOCUMENTS,
-    _LANG + "Documents/DocumentFunctions.cs": _DOCUMENTS,
-    _LANG + "Documents/Sql.DocumentFunctions.cs": _DOCUMENTS,
-    _LANG + "Documents/Sql.JsonConstructors.cs": _DOCUMENTS,
+    _RENDER + "Documents/PostgresJsonPathDefaults.cs": (_PG_DOC,),
+    _RENDER + "Documents/JsonFunctionWriter.cs": (*_DOCUMENTS, _PG_DOC),
+    _LANG + "Documents/DocumentFunctions.cs": (*_DOCUMENTS, _PG_DOC),
+    _LANG + "Documents/Sql.DocumentFunctions.cs": (*_DOCUMENTS, _PG_DOC),
+    _LANG + "Documents/Sql.JsonConstructors.cs": (*_DOCUMENTS, _PG_DOC),
 }
 
 

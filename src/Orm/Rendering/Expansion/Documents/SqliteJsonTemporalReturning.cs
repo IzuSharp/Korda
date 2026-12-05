@@ -18,24 +18,54 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
         return null;
     }
 
-    internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, out bool usesChoice)
     {
-        if (SqliteJsonFixedInput.Select(document, steps, allowScalarFilters: true) is not { } value ||
-            SqlSemanticBuilder.RelationalFieldType(value) is not { } type) return false;
-        return Kind switch
+        bool conditional = SqliteJsonFixedInput.IsChoice(document);
+        bool proven = SqliteJsonFixedInput.EveryBranch(document, leaf =>
         {
-            "date" => type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor,
-            "time" => type == SqlTypes.Time.Descriptor || type == SqlTypes.NullableTime.Descriptor,
-            "timestamp" => type == SqlTypes.Timestamp.Descriptor || type == SqlTypes.NullableTimestamp.Descriptor,
-            "timestamptz" => type == SqlTypes.TimestampTz.Descriptor || type == SqlTypes.NullableTimestampTz.Descriptor,
+            var item = SqliteJsonFixedInput.Select(leaf, steps, allowScalarFilters: true, allowScalarChoices: true);
+            if (item is null) return false;
+            conditional |= SqliteJsonFixedInput.IsChoice(item);
+            // The codec stores six fractional digits at every declared source
+            // precision. Each possible document and selected scalar has the same temporal kind.
+            return SqlSemanticBuilder.RelationalFieldType(item) is { } type && Target(type)?.Kind == Kind;
+        });
+        usesChoice = proven && conditional;
+        return proven;
+    }
+
+    // A member/index path may select a container and invoke ON ERROR for JSON_VALUE.
+    // For JSON_QUERY, PostgreSQL's temporal input accepts the punctuation
+    // around a single scalar. Only a chain of singleton arrays proves that form.
+    internal bool ProvesDocument(SqlNode node, bool query)
+    {
+        return SqliteJsonFixedInput.EveryBranch(node, Accepts);
+
+        bool Accepts(SqlNode leaf) => leaf switch
+        {
+            JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
+                (!query || array.Arguments.Length <= 1) && array.Arguments.All(value => ProvesDocument(value, query)),
+            JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj when !query =>
+                obj.Members.All(member => member.Key is LiteralNode { Value: TypedLiteral.TextValue } &&
+                    ProvesDocument(member.Value, query)),
+            LiteralNode or ParameterNode => SqlSemanticBuilder.RelationalFieldType(leaf) is { } type && Target(type)?.Kind == Kind,
             _ => false
         };
     }
 
-    internal void WriteValue(bool query, ISqlWriter writer)
+    internal void WriteValue(bool query, bool maySelectArray, ISqlWriter writer)
     {
-        // PostgreSQL's temporal type input accepts a single quoted ISO item with or
-        // without the JSON_QUERY array wrapper. JSON null still goes to ON ERROR.
+        // A wrapper leaves a single ISO temporal input unchanged in PostgreSQL.
+        // Selected JSON null uses ON ERROR for QUERY, and returns SQL NULL for VALUE.
+        if (query && maySelectArray)
+        {
+            writer.Write("CASE WHEN j IS NULL THEN NULL ELSE (WITH RECURSIVE temporal_item(v) AS (" +
+                "SELECT j UNION ALL SELECT v -> 0 FROM temporal_item WHERE json_type(v)='array' AND json_array_length(v)=1) " +
+                "SELECT CASE WHEN json_type(v)='text' THEN ");
+            WriteRounded("(v ->> '$')", writer);
+            writer.Write(" ELSE 1 END FROM temporal_item WHERE json_type(v)<>'array' OR json_array_length(v)<>1) END");
+            return;
+        }
         writer.Write("CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN " + (query ? "1" : "0") +
             " WHEN json_type(j)='text' THEN ");
         WriteRounded("(j ->> '$')", writer);

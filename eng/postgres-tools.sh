@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 db_scope_pg_root="${NW_POSTGRES_TOOLS_ROOT:-$PWD/artifacts/postgres-tools}"
 db_cpp_product_root="$PWD"
 profile=${1:-full}
-case "$profile" in full|client) ;; *) exit 2 ;; esac
+case "$profile" in full|client|orm) ;; *) exit 2 ;; esac
 key=$(python3 eng/postgres-cache-key.py "$profile")
 mkdir -p "$db_scope_pg_root"
 exec 9>"$db_scope_pg_root/build.lock"
@@ -58,9 +58,11 @@ fi
 tar -xf "$db_scope_pg_root/postgresql-18.0.tar.bz2" -C "$source_dir"
 cd "$source_dir/postgresql-18.0"
 patch -p1 < "$db_cpp_product_root/native/cpp/patches/libpq-explicit-configuration.patch"
-./configure --prefix="$db_scope_pg_root/install" --without-icu --without-readline --with-ssl=openssl > "$db_scope_pg_root/configure.log"
+features=(--without-icu --without-readline --with-ssl=openssl)
+if [[ $profile == orm ]]; then features+=(--with-libxml); fi
+./configure --prefix="$db_scope_pg_root/install" "${features[@]}" > "$db_scope_pg_root/configure.log"
 jobs=${CMAKE_BUILD_PARALLEL_LEVEL:-4}
-if [ "$profile" = full ]; then
+if [ "$profile" != client ]; then
   make -j"$jobs" > "$db_scope_pg_root/build.log"
   make install > "$db_scope_pg_root/install.log"
 else

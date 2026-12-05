@@ -14,4 +14,74 @@ internal static class NestedTemporalQueries
         Sql.JsonQuery(Sql.JsonArray(Sql.JsonObject(Sql.Literal("t"), Sql.Value(value, SqlTypes.NullableTime)),
             Sql.Literal("other")), Sql.Literal("$[0].t"))
         .Returning(SqlTypes.NullableTime.Precision(2)).WithConditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? ChosenTimestamp(OrmSession session, int pick, Func<DateTime?> left, Func<DateTime?> right) => Sql.Select(
+        Sql.JsonValue(Sql.Case(Sql.Value(pick)).When(Sql.One(), Sql.JsonArray(Sql.Value(left(), SqlTypes.NullableTimestamp)).NullOnNull())
+            .Else(Sql.JsonArray(Sql.Value(right(), SqlTypes.NullableTimestamp)).NullOnNull()), Sql.Literal("$[0]"))
+        .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError()).Single(session);
+
+    internal static DateTime? CoalescedTimestamp(OrmSession session, int pick, Func<DateTime?> left, Func<DateTime?> right) => Sql.Select(
+        Sql.JsonQuery(Sql.Case().When(Sql.Value(pick).Eq(Sql.One()),
+            Sql.JsonArray(Sql.Value(left(), SqlTypes.NullableTimestamp)).NullOnNull()).End()
+            .Coalesce(Sql.JsonArray(Sql.Value(right(), SqlTypes.NullableTimestamp)).NullOnNull()), Sql.Literal("$[0]"))
+        .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError()).Single(session);
+
+    internal static DateTime? ChosenField(OrmSession session, int pick, Func<DateTime?> left, Func<DateTime?> right) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("stamp"), Sql.JsonArray(Sql.Case(Sql.Value(pick))
+            .When(Sql.One(), Sql.Value(left(), SqlTypes.NullableTimestamp)).Else(Sql.Value(right(), SqlTypes.NullableTimestamp))).NullOnNull())),
+            Sql.Literal("$.stamp[0]")).Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError()).Single(session);
+
+    internal static DateTime? CoalescedField(OrmSession session, int pick, Func<DateTime?> left, Func<DateTime?> right) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("stamp"), Sql.JsonArray(Sql.Coalesce(Sql.Case()
+            .When(Sql.Value(pick).Eq(Sql.One()), Sql.Value(left(), SqlTypes.NullableTimestamp.Precision(2))).End(),
+            Sql.Value(right(), SqlTypes.NullableTimestamp.Precision(2)))).NullOnNull())), Sql.Literal("$.stamp[0]"))
+        .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError()).Single(session);
+
+    internal static DateOnly? CapturedDate(OrmSession session, DateOnly? value, string path) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(Sql.Value(value, SqlTypes.NullableDate)).NullOnNull())),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static TimeOnly? CapturedTime(OrmSession session, TimeOnly? value, string path) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTime)).NullOnNull())),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTime.Precision(3)).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? CapturedTimestamp(OrmSession session, DateTime? value, string path) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestamp)).NullOnNull())),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTimeOffset? CapturedUtc(OrmSession session, DateTimeOffset? value, string path) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestampTz)).NullOnNull())),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateOnly? QueriedDate(OrmSession session, DateOnly? value, string path) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableDate)).NullOnNull()).NullOnNull(),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableDate).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static TimeOnly? QueriedTime(OrmSession session, TimeOnly? value, string path) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTime)).NullOnNull()).NullOnNull(),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTime.Precision(3)).WithConditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? QueriedTimestamp(OrmSession session, DateTime? value, string path) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestamp)).NullOnNull()).NullOnNull(),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTimestamp.Precision(3)).WithUnconditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTimeOffset? QueriedUtc(OrmSession session, DateTimeOffset? value, string path) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestampTz)).NullOnNull()).NullOnNull(),
+            Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.NullableTimestampTz.Precision(3)).NullOnEmpty().NullOnError()).Single(session);
+
+    internal static DateTime? LiteralQueryRoot(OrmSession session, DateTime? value) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestamp)).NullOnNull()).NullOnNull(), Sql.Literal("$"))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).WithUnconditionalWrapper().NullOnError()).Single(session);
+
+    internal static DateTime? LiteralQueryMissing(OrmSession session, DateTime? value, DateTime? fallback) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.Value(value, SqlTypes.NullableTimestamp)), Sql.Literal("$[1]"))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).DefaultOnEmpty(Sql.Value(fallback, SqlTypes.NullableTimestamp.Precision(3)))).Single(session);
+
+    internal static DateTime? LiteralValueRoot(OrmSession session, DateTime? value, DateTime? fallback) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.Literal("v"), Sql.Value(value, SqlTypes.NullableTimestamp)), Sql.Literal("$"))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).DefaultOnError(Sql.Value(fallback, SqlTypes.NullableTimestamp.Precision(3)))).Single(session);
+
+    internal static DateTime? LiteralValueMissing(OrmSession session, DateTime? value, DateTime? fallback) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.Literal("v"), Sql.Value(value, SqlTypes.NullableTimestamp)), Sql.Literal("$.missing"))
+            .Returning(SqlTypes.NullableTimestamp.Precision(3)).DefaultOnEmpty(Sql.Value(fallback, SqlTypes.NullableTimestamp.Precision(3)))).Single(session);
 }

@@ -5,6 +5,12 @@ import sqlite3
 import struct
 
 
+def reference_rows(run, rows, expression):
+    # PostgreSQL bug 19621 retained a previous row's outcome on NULL input before 18.7.
+    return json.loads(run(f"""SELECT json_agg(CASE WHEN d IS NULL THEN NULL ELSE {expression} END ORDER BY i)
+        FROM (VALUES {rows}) inputs(i,d)"""))
+
+
 def verify(directory, run):
     tokens = ["1", "-0", "0e200", "7.0", "0.0001", "0.00001", "-1e-28", "1.2500e-5",
               "1.249999999999999999999999999999", "-1.245", "1.245", "0.00499999999999",
@@ -26,7 +32,7 @@ def verify(directory, run):
                 ins = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(filtered_docs))
                 expression = f"JSON_VALUE(d::json,'{path}' RETURNING {pg_type} DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)"
                 output = f"({expression})::text" if target == "decimal" else f"encode(float{4 if target == 'float32' else 8}send({expression}),'hex')"
-                reference = json.loads(run(f"SELECT json_agg({output} ORDER BY i) FROM (VALUES {ins}) v(i,d)"))
+                reference = reference_rows(run, ins, output)
                 for doc, (value,), wanted in zip(filtered_docs, db.execute(sql + " ORDER BY rowid"), reference, strict=True):
                     if wanted is None:
                         assert value is None, (label, target, doc, value)
@@ -73,26 +79,14 @@ def verify(directory, run):
         inputs = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(docs))
         for sql, expression in [(unbounded, "JSON_QUERY(d::json,'$.n' RETURNING numeric DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)"),
                                 (integer_scale, "JSON_VALUE(d::json,'$.n.abs()' RETURNING numeric(3))")]:
-            reference = json.loads(run(f"SELECT json_agg(({expression})::text ORDER BY i) FROM (VALUES {inputs}) v(i,d)"))
+            reference = reference_rows(run, inputs, f"({expression})::text")
             result = db.execute(sql + " ORDER BY rowid").fetchall()
             for d, (item,), wanted in zip(docs, result, reference, strict=True):
                 if wanted is None:
                     assert item is None, (d, item)
                 else:
                     assert isinstance(item, str) and Decimal(item) == Decimal(wanted), (d, item, wanted)
-        db.execute("DELETE FROM decimal_inputs")
-        integer_sources = ['{"n":' + token + '}' for token in
-                           ["-9223372036854775808", "9223372036854775807", "-9223372036854775809",
-                            "9223372036854775808", '"-17"', '"NaN"', "null", "true", "[]", "{}"]] + ["{}", None]
-        db.executemany("INSERT INTO decimal_inputs(d) VALUES(?)", [(d,) for d in integer_sources])
-        values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(integer_sources))
-        for receiver in ("value", "query"):
-            sql = (directory / f"sqlite-json-bounded-bigint-{receiver}.sql").read_text()
-            expected = json.loads(run(f"""SELECT json_agg((JSON_{receiver}(d::json, '$.n.bigint()' RETURNING numeric))::text ORDER BY i)
-                FROM (VALUES {values}) input(i,d)"""))
-            actual = db.execute(sql + " ORDER BY rowid").fetchall()
-            for source, (value,), reference in zip(integer_sources, actual, expected, strict=True):
-                assert value == (int(reference) if reference is not None else None), (receiver, source, value, reference)
+        verify_bounded_integers(directory, run, db)
         for precision, scale in [(1, 0), (6, 2), (12, 6), (28, 14), (28, 28), (28, 0)]:
             high = "9" * (precision-scale) or "0"
             high += "." + "9" * scale if scale else "."
@@ -114,9 +108,8 @@ def verify(directory, run):
             db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, fallback, error) for doc in stored[len(inputs):]])
             raw = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(stored))
             sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-scalar.sql").read_text()
-            expected = json.loads(run(f"""SELECT json_agg((JSON_VALUE(d::json,'$.n' RETURNING numeric({precision},{scale})
-                DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text ORDER BY i)
-                FROM (VALUES {raw}) input(i,d)"""))
+            expected = reference_rows(run, raw, f"""(JSON_VALUE(d::json,'$.n' RETURNING numeric({precision},{scale})
+                DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text""")
             for doc, (value,), reference in zip(stored, db.execute(sql + " ORDER BY rowid"), expected, strict=True):
                 if reference in (None, "NaN"):
                     assert value == reference, (doc, value, reference)
@@ -125,9 +118,8 @@ def verify(directory, run):
             db.execute("DELETE FROM decimal_inputs WHERE rowid>?", (len(inputs),))
             for label, wrapper in (("value", ""), ("wrapped", "WITH UNCONDITIONAL WRAPPER")):
                 sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-{label}.sql").read_text()
-                expected = json.loads(run(f"""SELECT json_agg((JSON_QUERY(d::json, '$.n' RETURNING numeric({precision},{scale})
-                    {wrapper} DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text ORDER BY i)
-                    FROM (VALUES {values}) input(i,d)"""))
+                expected = reference_rows(run, values, f"""(JSON_QUERY(d::json, '$.n' RETURNING numeric({precision},{scale})
+                    {wrapper} DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text""")
                 for source, (actual,), reference in zip(inputs, db.execute(sql + " ORDER BY rowid"), expected, strict=True):
                     if reference is None:
                         assert actual is None, (source, actual, reference)
@@ -135,9 +127,8 @@ def verify(directory, run):
                         assert isinstance(actual, str) and Decimal(actual) == Decimal(reference), (precision, scale, label, source, actual, reference)
             for method in ("size", "abs", "floor", "ceiling", "integer", "bigint"):
                 sql = (directory / f"sqlite-json-decimal-{precision}-{scale}-{method}.sql").read_text()
-                expected = json.loads(run(f"""SELECT json_agg((JSON_VALUE(d::json, '$.n.{method}()' RETURNING numeric({precision},{scale})
-                    DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text ORDER BY i)
-                    FROM (VALUES {values}) input(i,d)"""))
+                expected = reference_rows(run, values, f"""(JSON_VALUE(d::json, '$.n.{method}()' RETURNING numeric({precision},{scale})
+                    DEFAULT '{fallback}'::numeric ON EMPTY DEFAULT '{error}'::numeric ON ERROR))::text""")
                 for source, (actual,), reference in zip(inputs, db.execute(sql + " ORDER BY rowid"), expected, strict=True):
                     if reference is None:
                         assert actual is None, (method, source, actual, reference)
@@ -152,6 +143,31 @@ def verify(directory, run):
                 assert "malformed JSON" in str(exc), exc
             else:
                 raise AssertionError(("missing overflow", precision, scale))
+
+def verify_bounded_integers(directory, run, db):
+    db.execute("DELETE FROM decimal_inputs")
+    integer_sources = ['{"n":' + token + '}' for token in
+                       ["-9223372036854775808", "9223372036854775807", "-9223372036854775809",
+                        "9223372036854775808", '"-17"', '"NaN"', "null", "true", "[]", "{}"]] + ["{}", None]
+    db.executemany("INSERT INTO decimal_inputs(d) VALUES(?)", [(d,) for d in integer_sources])
+    values = ",".join(f"({i}," + ("NULL" if d is None else "'" + d + "'") + ")" for i, d in enumerate(integer_sources))
+    for name, path in (("", "$.n.bigint()"), ("positive-", "$.n.bigint() ? (@ > 0)"),
+                       ("sized-", "$.n.size() ? (exists (@))"),
+                       ("nonnegative-", '$.n.integer() ? (@.type() == "number") ? (@ >= 0)')):
+        for receiver in ("value", "query"):
+            sql = (directory / f"sqlite-json-bounded-bigint-{name}{receiver}.sql").read_text()
+            expected = reference_rows(run, values, f"""(JSON_{receiver}(d::json, '{path}' RETURNING numeric))::text""")
+            actual = db.execute(sql + " ORDER BY rowid").fetchall()
+            for source, (value,), reference in zip(integer_sources, actual, expected, strict=True):
+                assert value == (int(reference) if reference is not None else None), (path, receiver, source, value, reference)
+    db.execute("DELETE FROM decimal_inputs")
+    db.executemany("INSERT INTO decimal_inputs(e) VALUES(?)", [(1,), (0,), (None,)])
+    for receiver in ("value", "query"):
+        sql = (directory / f"sqlite-json-bounded-bigint-choice-{receiver}.sql").read_text()
+        chosen = "coalesce(CASE WHEN e=1 THEN '[-9223372036854775808]'::jsonb ELSE '[9007199254740993]'::jsonb END,'[9007199254740993]'::jsonb)"
+        expected = json.loads(run(f"""SELECT json_agg((JSON_{receiver}({chosen}, '$[0]' RETURNING numeric))::text ORDER BY i)
+            FROM (VALUES (1,1),(2,0),(3,NULL)) input(i,e)"""))
+        assert [v for (v,) in db.execute(sql + " ORDER BY rowid")] == [int(v) for v in expected]
 
 def verify_local(directory):
     with sqlite3.connect(":memory:") as db:
@@ -179,10 +195,10 @@ def verify_unbounded_strings(directory, run, db):
     docs = [json.dumps({"n": word}, ensure_ascii=False) for word in words] + ["{}", '{"n":null}', '{"n":[1,2]}', None]
     expression = (directory / "sqlite-json-decimal-stored-string.sql").read_text()
     values = ",".join(f"({i}," + ("NULL" if doc is None else "'" + doc + "'") + ")" for i, doc in enumerate(docs))
-    oracle = run(f"""SELECT json_agg((JSON_VALUE(d::json,'$.n' RETURNING numeric DEFAULT 3 ON EMPTY
-        DEFAULT -7 ON ERROR))::text ORDER BY i) FROM (VALUES {values}) v(i,d)""")
+    oracle = reference_rows(run, values, """JSON_VALUE(d::json,'$.n' RETURNING numeric
+        DEFAULT 3 ON EMPTY DEFAULT -7 ON ERROR)::text""")
     db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [(doc, "3", "-7") for doc in docs])
-    for doc, (got,), expected in zip(docs, db.execute(expression + " ORDER BY rowid"), json.loads(oracle), strict=True):
+    for doc, (got,), expected in zip(docs, db.execute(expression + " ORDER BY rowid"), oracle, strict=True):
         if expected in (None, "NaN", "Infinity", "-Infinity"):
             assert got == expected, (doc, got, expected)
         else:

@@ -19,6 +19,13 @@ internal static class JsonTemporalPrecisionTests
             var missing = Sql.JsonValue(Sql.Value(JsonText.Parse("{}")), path).Returning(type);
             if (await Sql.Select(missing.DefaultOnEmpty(Sql.Value<TimeOnly?>(early, type))).SingleAsync(session) != early)
                 throw new Exception("An early-morning parameter was converted to midnight.");
+            var timeQuery = Sql.JsonQuery(Sql.JsonArray(Sql.Value<TimeOnly?>(truncated, type)), Sql.Literal("$[0]")).Returning(type);
+            var instant = new DateOnly(1999, 12, 31).ToDateTime(truncated);
+            var stampQuery = Sql.JsonQuery(Sql.JsonArray(Sql.Value<DateTime?>(instant, stamp)), Sql.Literal("$[0]"))
+                .WithConditionalWrapper().Returning(SqlTypes.Timestamp);
+            if (await Sql.Select(timeQuery).SingleAsync(session) != truncated ||
+                await Sql.Select(stampQuery).SingleAsync(session) != instant)
+                throw new Exception("A temporal JSON_QUERY changed an exactly representable fraction at precision " + precision);
             await Check(type, truncated, "12:34:56.123456", "-00:00:00.000001");
             await Check(stamp, new DateOnly(2024, 2, 29).ToDateTime(truncated), "2024-02-29 12:34:56.123456", "9999-12-31 23:59:59.500000");
         }

@@ -738,7 +738,7 @@ def boolean_expected(row, shape, invalid):
     return {"null": None, "empty": str(1-invalid), "error": str(invalid), "0": "0", "1": "1"}[role]
 
 
-def verify_boolean_postgres(psql):
+def verify_boolean_postgres(psql, env=None):
     cases = boolean_cases()
     def literal(text):
         return "NULL" if text is None else "convert_from(decode('" + text.encode().hex() + "','hex'),'UTF8')"
@@ -751,7 +751,7 @@ def verify_boolean_postgres(psql):
             calls.append(f"{op}(d,p RETURNING boolean {wrap} DEFAULT {not invalid} ON EMPTY DEFAULT {bool(invalid)} ON ERROR)")
             expected.append([boolean_expected(row, shape, invalid) for row in cases])
     statement = "SELECT json_build_array(" + ",".join(calls) + ") FROM (VALUES " + data + ") v(i,d,p) ORDER BY i"
-    output = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=statement, text=True, capture_output=True, check=True)
+    output = subprocess.run([*psql, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=statement, text=True, capture_output=True, check=True, env=env)
     for i,row in enumerate(output.stdout.splitlines()):
         observed = [None if value is None else str(int(value)) for value in json.loads(row)]
         assert observed == [column[i] for column in expected], (cases[i], observed, [column[i] for column in expected])

@@ -55,6 +55,28 @@ internal static class SqliteRequiredJsonConsumer
             if (read(session, Sql.Json("""{"n":9223372036854775807}""")) != long.MaxValue ||
                 read(session, Sql.Json("""{"n":9223372036854775808}""")) is not null || read(session, null) is not null)
                 throw new InvalidDataException("A bounded bigint path lost its value or overflow outcome.");
+        foreach (var read in new Func<OrmSession, JsonText?, System.Numerics.BigInteger?>[] {
+            SqliteRequiredJsonQueries.FilteredInteger, OrdinarySqliteRequiredJsonQueries.FilteredInteger })
+        {
+            if (read(session, Sql.Json("""{"n":9223372036854775807}""")) != long.MaxValue ||
+                read(session, Sql.Json("""{"n":-1}""")) is not null ||
+                read(session, Sql.Json("""{"n":9223372036854775808}""")) is not null)
+                throw new InvalidDataException("An integer filter changed its retained value, empty result or overflow.");
+        }
+        foreach (var read in new Func<OrmSession, int, Func<long?>, Func<long?>, System.Numerics.BigInteger?>[] {
+            SqliteRequiredJsonQueries.IntegerChoice, OrdinarySqliteRequiredJsonQueries.IntegerChoice })
+        {
+            foreach (int pick in new[] { 0, 1 })
+            {
+                var calls = new List<string>();
+                long? Input(string name, long value) { calls.Add(name); return value; }
+                var selected = read(session, pick, () => Input("left", long.MinValue), () => Input("right", 9007199254740993L));
+                if (selected != (pick == 1 ? long.MinValue : 9007199254740993L) || !calls.SequenceEqual(["left", "right"]))
+                    throw new InvalidDataException("A conditional integer document lost its exact digits or capture order.");
+            }
+            if (read(session, 1, () => null, () => 7) is not null)
+                throw new InvalidDataException("A selected JSON null became an integer.");
+        }
         foreach (var read in new Func<OrmSession, JsonText?, string?>[] { SqliteRequiredJsonQueries.SerializedText, OrdinarySqliteRequiredJsonQueries.SerializedText })
             if (read(session, Sql.Json("""{"n":["🚀"]}""")) != "\"🚀\"" || read(session, Sql.Json("""{"n":[1,2]}""")) != "[1, 2]" ||
                 read(session, Sql.Json("""{"n":[1,2,3]}""")) != "bad" || read(session, Sql.Json("{}")) is not null)

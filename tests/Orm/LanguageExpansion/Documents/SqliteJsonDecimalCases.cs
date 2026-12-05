@@ -55,6 +55,33 @@ internal static class SqliteJsonDecimalCases
             "SELECT " + writer.Render(wideValue.Node) + " FROM decimal_inputs");
         File.WriteAllText(Path.Combine(directory, "sqlite-json-bounded-bigint-query.sql"),
             "SELECT " + writer.Render(wideQuery.Node) + " FROM decimal_inputs");
+        foreach (var (kind, selected) in new[] {
+            ("positive", "$.n.bigint() ? (@ > 0)"), ("sized", "$.n.size() ? (exists (@))"),
+            ("nonnegative", "$.n.integer() ? (@.type() == \"number\") ? (@ >= 0)") })
+        {
+            var selectedPath = Sql.Literal(selected);
+            foreach (var (receiver, field) in new[] { ("value", Sql.JsonValue(document, selectedPath)), ("query", Sql.JsonQuery(document, selectedPath)) })
+            {
+                var result = field.Returning(SqlTypes.NullableDecimalInteger);
+                File.WriteAllText(Path.Combine(directory, $"sqlite-json-bounded-bigint-{kind}-{receiver}.sql"),
+                    "SELECT " + writer.Render(result.Node) + " FROM decimal_inputs");
+            }
+        }
+        var boundary = Sql.JsonArray(Sql.Literal(long.MinValue));
+        var inside = Sql.JsonArray(Sql.Literal(9007199254740993L));
+        var pick = rows.Column("e", SqlTypes.Int32).Eq(Sql.Literal(1));
+        var chosen = Sql.Case().When(pick, boundary).Else(inside);
+        var nested = Sql.Coalesce(chosen, inside);
+        var element = Sql.Literal("$[0]");
+        foreach (var (kind, field) in new[] { ("value", Sql.JsonValue(nested, element)), ("query", Sql.JsonQuery(nested, element)) })
+        {
+            var result = field.Returning(SqlTypes.NullableDecimalInteger);
+            File.WriteAllText(Path.Combine(directory, $"sqlite-json-bounded-bigint-choice-{kind}.sql"),
+                "SELECT " + writer.Render(result.Node) + " FROM decimal_inputs");
+        }
+        var unsafeChoice = Sql.Case().When(pick, boundary).Else(Sql.JsonArray(Sql.Literal("9223372036854775808")));
+        Reject(Sql.JsonValue(unsafeChoice, element).Returning(SqlTypes.DecimalInteger), "integer-domain");
+        Reject(Sql.JsonQuery(document, Sql.Literal("$.n.bigint() ? (exists (@)).abs()")).Returning(SqlTypes.DecimalInteger), "integer-domain");
         var unbounded = query.Returning(SqlTypes.NullableDecimal);
         File.WriteAllText(Path.Combine(directory, "sqlite-json-decimal-unbounded.sql"),
             "SELECT " + writer.Render(unbounded.DefaultOnEmpty(rows.Column("e", SqlTypes.NullableDecimal))

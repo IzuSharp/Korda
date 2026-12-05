@@ -25,7 +25,7 @@ internal static class RequiredChecks
             {
                 samples.Add(("quoted-integer", Number("\"7\""), bad));
                 samples.Add(("serialized-scale", Number(good + (good.Contains('.') ? "0" : ".0")),
-                    name is "QueryDecimal" or "QueryFloat32" or "QueryFloat64" ? expected : bad));
+                    typeof(T) == typeof(decimal) || typeof(T) == typeof(float) || typeof(T) == typeof(double) ? expected : bad));
             }
             foreach (var method in methods)
             {

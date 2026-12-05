@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
@@ -6,6 +7,15 @@ namespace Korda.Orm.Compiler.Lowering;
 // and explicit Bind to see the same CASE branches and parameter occurrences as C#.
 internal static class StructuralCase
 {
+    internal static ScalarValueType? ConditionalCarrier(ITypeSymbol? type)
+    {
+        if (DocumentScalar.Field(type) is { } document) return document;
+        if (type is not INamedTypeSymbol { Name: "Field", Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts",
+                TypeArguments: [var carrier] }) return null;
+        var scalar = ScalarValueType.Find(carrier);
+        return scalar?.Descriptor.Id.Value is "date" or "time" or "timestamp" or "timestamptz" ? scalar : null;
+    }
+
     internal sealed record Pairs((object? First, object? Second)[] Items);
     internal interface IStage
     {
@@ -22,6 +32,9 @@ internal static class StructuralCase
         {
             (nameof(CaseOperations.When), [Condition predicate, Field<T> field]) => new Searched<T>(Builder.When(predicate, field)),
             (nameof(CaseOperations.Else), [Field<T> field]) => Builder.Else(field),
+            (nameof(CaseOperations.End), []) when ConditionalCarrier(at.Type) is { } carrier =>
+                StructuralDocumentConstructor.WithType(carrier.Descriptor with { Facets = ResultType.Facets },
+                    new CloseCase(Builder.Node, Builder.Captured), at),
             _ => throw Unknown(at)
         };
     }
@@ -34,9 +47,17 @@ internal static class StructuralCase
         {
             (nameof(CaseOperations.When), [Field<TValue> search, Field<T> result]) => new Simple<TValue,T>(Builder.When(search, result)),
             (nameof(CaseOperations.Else), [Field<T> result]) => Builder.Else(result),
+            (nameof(CaseOperations.End), []) when ConditionalCarrier(at.Type) is { } carrier =>
+                StructuralDocumentConstructor.WithType(carrier.Descriptor with { Facets = ResultType.Facets },
+                    new CloseCase(Builder.Node, Builder.Captured), at),
             (nameof(CaseOperations.MapFields), [Pairs fields]) => new Simple<TValue,T>(Builder.MapFields(FieldMap<TValue,T>(fields, at))),
             _ => throw Unknown(at)
         };
+    }
+
+    private sealed record CloseCase(CaseNode Node, ParameterValues Captured) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => CaseOperations.Close(Node, Captured, type);
     }
 
     internal static object Start(SqlTypeDescriptor result, IField? operand, IOperation at) =>
@@ -146,6 +167,8 @@ internal static class StructuralCase
             Field<double> => Apply<double>(), Field<double?> => Apply<double>(),
             Field<decimal> => Apply<decimal>(), Field<decimal?> => Apply<decimal>(),
             Field<bool> => Apply<bool>(), Field<bool?> => Apply<bool>(),
+            Field<JsonText> or Field<JsonText?> => Apply<JsonText>(),
+            Field<JsonbText> or Field<JsonbText?> => Apply<JsonbText>(),
             _ => throw Unknown(at)
         };
 

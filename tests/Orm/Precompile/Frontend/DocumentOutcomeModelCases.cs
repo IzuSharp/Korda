@@ -109,6 +109,50 @@ internal static partial class ArrayQueryCases
             !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(integerCompilation, plan, out _, out _)))
             throw new InvalidDataException("Unsigned and Int8 JSON results must retain their typed field through the outcome chain.");
 
+        var constructors = from target in new[] { ("Decimal", "decimal"), ("DecimalInteger", "System.Numerics.BigInteger"), ("TimestampTz", "System.DateTimeOffset") }
+                           from receiver in new[] { "Value", "Query" }
+                           from nullable in new[] { "", "Nullable" }
+                           from operand in new[] { (Suffix: "", Prefix: ""), (Suffix: "?", Prefix: "Nullable") }
+                           select $"object? {receiver}{nullable}{target.Item1}From{operand.Prefix}Value(OrmSession s, {target.Item2}{operand.Suffix} v) => " +
+                               $"Sql.Select(Sql.Json{receiver}(Sql.JsonArray(Sql.Value(v, SqlTypes.{operand.Prefix}{target.Item1})), Sql.Literal(\"$[0]\")).Returning(SqlTypes.{nullable}{target.Item1})).Single(s);";
+        var columnsInJson = from target in new[] { "Decimal", "DecimalInteger", "TimestampTz" }
+                            from receiver in new[] { "Value", "Query" }
+                            select $"object {receiver}{target}FromColumn(OrmSession s) {{ " +
+                                "var row = Table.Define(Sql.Name(\"members\")).As(\"j\"); " +
+                                $"return Sql.Select(Sql.Json{receiver}(Sql.JsonArray(row.Column(\"n\", SqlTypes.Nullable{target})), " +
+                                $"Sql.Literal(\"$[0]\")).Returning(SqlTypes.Nullable{target})).From(row).ToList(s); }}";
+        var constructedSource = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class ConstructorResults {" +
+            string.Join("\n", constructors.Concat(columnsInJson)) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var constructedTree = CSharpSyntaxTree.ParseText(constructedSource, path: Path.GetFullPath("ConstructorResults.cs"));
+        var constructedCompilation = basis.AddSyntaxTrees(constructedTree);
+        var constructedSites = FluentFrontend.Analyze(constructedCompilation, constructedTree, constructedTree.FilePath,
+            Convert.ToHexStringLower(constructedSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, mysqlProfiles,
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
+        if (mysqlProfiles.IsEmpty || constructedSites.Length != 30 || constructedSites.Any(site => site.Plan is not { } plan ||
+            plan.Variants.Single().Templates.Count != mysqlProfiles.Length ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(constructedCompilation, plan, out _, out _)))
+            throw new InvalidDataException("Missing typed constructor result plan: " + string.Join(", ", constructedSites.Select(x => x.Diagnostic)));
+
+        var postgres = profiles.Where(p => p.Profile.Family == DatabaseFamily.PostgreSql).ToImmutableArray();
+        string[] resultTypes = ["DecimalInteger", "OffsetTime", "TimestampTz"];
+        var carrierMethods = from target in resultTypes
+                             from nullable in new[] { "", "Nullable" }
+                             from receiver in new[] { "Value", "Query" }
+                             select $"object? {receiver}{nullable}{target}(OrmSession s, JsonText? d, string path) => " +
+                                 $"Sql.Select(Sql.Json{receiver}(Sql.Value(d), Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.{nullable}{target})" +
+                                 ".NullOnEmpty().NullOnError()).Single(s);";
+        var carrierSource = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class TypedResults {" +
+            string.Join("\n", carrierMethods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var carrierTree = CSharpSyntaxTree.ParseText(carrierSource, path: Path.GetFullPath("TypedResults.cs"));
+        var carrierCompilation = basis.AddSyntaxTrees(carrierTree);
+        var carrierSites = FluentFrontend.Analyze(carrierCompilation, carrierTree, carrierTree.FilePath,
+            Convert.ToHexStringLower(carrierSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, postgres,
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
+        if (postgres.IsEmpty || carrierSites.Length != 12 || carrierSites.Any(site => site.Plan is not { } plan ||
+            plan.Variants.Single().Templates.Count != postgres.Length ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(carrierCompilation, plan, out _, out _)))
+            throw new InvalidDataException("Missing PostgreSQL SQL/JSON result carrier: " + string.Join(", ", carrierSites.Select(s => s.Diagnostic)));
+
         var temporalSource = SourceText.From("""
             using System; using Korda.Orm; using Korda.Orm.Execution;
             class TemporalDefaults {
@@ -124,6 +168,12 @@ internal static partial class ArrayQueryCases
                 DateOnly Query(OrmSession s, DateOnly? input, DateOnly fallback) =>
                     Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(input)), Sql.Literal("$[0]"))
                         .Returning(SqlTypes.Date).DefaultOnError(Sql.Value(fallback))).Single(s);
+                decimal FixedNumeric(OrmSession s, JsonText? doc, string path, decimal fallback) =>
+                    Sql.Select(Sql.JsonQuery(Sql.Value(doc), Sql.Value(path, SqlTypes.Text)).Returning(SqlTypes.Decimal.Precision(3))
+                        .DefaultOnError(Sql.Value(fallback, SqlTypes.Decimal.Precision(3)))).Single(s);
+                decimal ChangingNumeric(OrmSession s, JsonText? doc, decimal fallback, int digits) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v")).Returning(SqlTypes.Decimal.Precision(3))
+                        .DefaultOnEmpty(Sql.Value(fallback, SqlTypes.Decimal.Precision(digits)))).Single(s);
                 TimeOnly Changing(OrmSession s, JsonText? doc, TimeOnly fallback, int digits) =>
                     Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v")).Returning(SqlTypes.Time.Precision(3))
                         .DefaultOnError(Sql.Value(fallback, SqlTypes.Time.Precision(digits)))).Single(s);
@@ -134,9 +184,9 @@ internal static partial class ArrayQueryCases
         var temporalSites = FluentFrontend.Analyze(temporalCompilation, temporalTree, temporalTree.FilePath,
             Convert.ToHexStringLower(temporalSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, mysqlProfiles,
             MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).ToArray();
-        if (temporalSites.Length != 5 || temporalSites[4].Plan is not null || temporalSites[4].Diagnostic?.Code != "ORMPC012")
+        if (temporalSites.Length != 7 || temporalSites.Skip(5).Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC012"))
             throw new InvalidDataException("Unexpected temporal capture classification: " + string.Join(", ", temporalSites.Select(s => s.Diagnostic)));
-        foreach (var site in temporalSites.Take(4))
+        foreach (var site in temporalSites.Take(5))
         {
             if (site.Plan is not { } plan || plan.Variants.Single().Templates.Count != mysqlProfiles.Length ||
                 !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(temporalCompilation, plan, out var edit, out _))
