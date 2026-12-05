@@ -32,6 +32,24 @@ foreach (int limit in new[] { 32766, 41 })
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     TemporalCarrierChecks.Run(session, DatabaseFamily.Sqlite);
+    void Static<T>(Func<OrmSession,Func<string>,T?> compiled,Func<OrmSession,Func<string>,T?> original,string path,T expected) where T : struct
+    {
+        foreach (var read in new[] { compiled, original })
+        {
+            int calls = 0;
+            var value = read(session,() => { calls++; return path; });
+            if (!EqualityComparer<T?>.Default.Equals(value,expected) || read(session,() => { calls++; return "$.absent"; }) is not null || calls != 2)
+                throw new InvalidDataException($"Static temporal document returned {value} with {calls} path captures.");
+        }
+    }
+    Static(NestedTemporalQueries.StaticDateValue, OriginalNestedTemporalQueries.StaticDateValue, "$.v[0]", new DateOnly(2024,2,29));
+    Static(NestedTemporalQueries.StaticDateQuery, OriginalNestedTemporalQueries.StaticDateQuery, "$[0]", new DateOnly(2024,2,29));
+    Static(NestedTemporalQueries.StaticTimeValue, OriginalNestedTemporalQueries.StaticTimeValue, "$.v[0]", new TimeOnly(12,13,14,124));
+    Static(NestedTemporalQueries.StaticTimeQuery, OriginalNestedTemporalQueries.StaticTimeQuery, "$[0]", new TimeOnly(12,13,14,124));
+    Static(NestedTemporalQueries.StaticTimestampValue, OriginalNestedTemporalQueries.StaticTimestampValue, "$.v[0]", new DateTime(1999,12,31,23,59,59,999));
+    Static(NestedTemporalQueries.StaticTimestampQuery, OriginalNestedTemporalQueries.StaticTimestampQuery, "$[0]", new DateTime(1999,12,31,23,59,59,999));
+    Static(NestedTemporalQueries.StaticTimestampTzValue, OriginalNestedTemporalQueries.StaticTimestampTzValue, "$.v[0]", new DateTimeOffset(2024,3,1,0,0,0,TimeSpan.Zero));
+    Static(NestedTemporalQueries.StaticTimestampTzQuery, OriginalNestedTemporalQueries.StaticTimestampTzQuery, "$[0]", new DateTimeOffset(2024,3,1,0,0,0,TimeSpan.Zero));
     foreach (var read in new Func<OrmSession,DateTime?,DateTime?>[] { NestedTemporalQueries.LastTimestamp, OriginalNestedTemporalQueries.LastTimestamp })
         if (read(session, null) is not null || read(session, new DateTime(2024,2,29,23,59,59,999,999)) != new DateTime(2024,3,1))
             throw new InvalidDataException("Unexpected nested last timestamp.");
@@ -118,5 +136,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 63 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 126 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 63
+    assert len(primary) == 71 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 142 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 71

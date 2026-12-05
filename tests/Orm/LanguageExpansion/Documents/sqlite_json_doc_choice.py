@@ -186,7 +186,47 @@ def verify_float_sequences(directory, run):
 
 
 
+def verify_literal_domains(directory, run):
+    import json
+    numbers = r'{"\u006e":[1.0000000596046447753906250000000000001,9.75527957177886534878744040434e23,1e309,-0.0,null],"v.dot":[3.25]}'
+    numeric_paths = ["$.n[0]", "$.n[1]", "$.n[2]", "$.n[3]", "$.n[4]", '$."v.dot"[0]', "$.absent", "strict $.absent", "$"]
+    temporals = [
+        ("date", "2024-02-29", "date", "YYYY-MM-DD"),
+        ("time", "23:59:59.999500", "time(3)", "HH24:MI:SS.US"),
+        ("timestamp", "1999-12-31T23:59:59.999500", "timestamp(3)", 'YYYY-MM-DD"T"HH24:MI:SS.US'),
+        ("utc", "2024-02-29T23:59:59.999500Z", "timestamptz(3)", 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
+    ]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE paths(id INTEGER PRIMARY KEY, p TEXT)")
+        def compare(name, source, paths, fixed, expression, encode):
+            db.execute("DELETE FROM paths")
+            db.executemany("INSERT INTO paths VALUES (?,?)", enumerate(paths))
+            for mode in ("bound", "row", "fixed"):
+                sql = (directory / ("sqlite-literal-" + name + "-" + mode + ".sql")).read_text()
+                for parameter in paths if mode == "bound" else (None,):
+                    chosen = [parameter or (fixed if mode == "fixed" else path) for path in paths]
+                    statements = ["SELECT coalesce(" + expression.format(doc="'" + source + "'::jsonb", path="'" + path + "'") +
+                                  ",'null')" for path in dict.fromkeys(chosen)]
+                    cells = dict(zip(dict.fromkeys(chosen), run("SET TIME ZONE 'UTC';" + ";".join(statements)).splitlines(), strict=True))
+                    expected = [cells[path] for path in chosen]
+                    actual = ["null" if value is None else encode(value) for value, in db.execute(sql, (parameter,) if mode == "bound" else ())]
+                    assert expected == actual, (name, mode, parameter, expected, actual)
+        for width, target, send, fmt in (("single", "real", "float4send", ">f"), ("double", "double precision", "float8send", ">d")):
+            compare("number-" + width, numbers, numeric_paths, "$.n[1]",
+                    f"encode({send}(JSON_VALUE({{doc}},{{path}} RETURNING {target} DEFAULT 19 ON EMPTY DEFAULT -17 ON ERROR)),'hex')",
+                    lambda value: struct.pack(fmt, value).hex())
+        for name, value, target, pattern in temporals:
+            for receiver in ("value", "query"):
+                doc = json.dumps({"v":[value, None]} if receiver == "value" else [[value]], separators=(",", ":"))
+                paths = (["$.v[0]", "$.v[1]", "$.v", "$.absent", "strict $.absent", "$"] if receiver == "value" else
+                         ["$[0]", "$[0][0]", "$", "$[1]", "strict $.absent", "$.absent"])
+                compare(name + "-" + receiver, doc, paths, paths[0],
+                        f"to_char(JSON_{receiver.upper()}({{doc}},{{path}} RETURNING {target} NULL ON EMPTY NULL ON ERROR),'{pattern}')",
+                        str)
+
+
 def verify(directory, run):
+    verify_literal_domains(directory, run)
     verify_float_sequences(directory, run)
     verify_integral_floats(directory, run)
     verify_temporal(directory, run)
