@@ -106,9 +106,12 @@ internal static class MySqlJsonExactNumberResult
             writer.Write(")");
             if (outerValidation)
             {
-                writer.Write(" END FROM (SELECT CONVERT(");
+                // MySQL materializes an untyped prepared text parameter as at most
+                // 65,535 bytes. The empty long-text suffix preserves the full
+                // document and SQL NULL without binding the parameter twice.
+                writer.Write(" END FROM (SELECT CONCAT(CONVERT(");
                 MySqlJsonScalarText.WriteDocumentText(node.Arguments[0], writer);
-                writer.Write(" USING utf8mb4) AS doc LIMIT 1) AS " + inputAlias + ")");
+                writer.Write(" USING utf8mb4),REPEAT('',@@max_allowed_packet)) AS doc LIMIT 1) AS " + inputAlias + ")");
             }
             return true;
         }

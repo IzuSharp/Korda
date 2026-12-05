@@ -51,12 +51,14 @@ internal static class MySqlJsonNumericValueInput
             "LEFT(word,2) NOT IN ('-+','+-','++','--') AND body<>'' AND RIGHT(body,1)<>'_' AND LOCATE('__',body)=0 AND " +
             validDigits + ")," +
             "limits AS (SELECT radices.*,435411 DIV bits+1 AS width,60 DIV bits AS stride,48 DIV bits w,131072 DIV bits z," +
-            "CAST(raw_digits AS BINARY) AS digit_bytes," + StorageBounds + " AS storage_limit FROM radices),");
+            // Keep the normalized input in one row. Without materialization the
+            // optimizer replays string normalization for every 48-bit group.
+            "CAST(raw_digits AS BINARY) AS digit_bytes," + StorageBounds + " AS storage_limit FROM radices LIMIT 1),");
         writer.Write("magnitudes AS (SELECT limits.*,CASE WHEN CHAR_LENGTH(raw_digits)=width THEN " +
             "CASE STRCMP(LEFT(digit_bytes,8),CASE radix WHEN 2 THEN '11011000' WHEN 8 THEN '15424745' ELSE 'd8a7940b' END) " +
             "WHEN -1 THEN 1 WHEN 1 THEN 0 ELSE " + MySqlJsonNumericRadixLimit.BelowLimit +
             " END ELSE CHAR_LENGTH(raw_digits)<width END AS in_numeric FROM limits)," +
-            "small AS (SELECT raw_digits,radix,stride FROM magnitudes WHERE CHAR_LENGTH(raw_digits)<CHAR_LENGTH(storage_limit) OR " +
+            "small AS (SELECT raw_digits,radix,stride FROM limits WHERE CHAR_LENGTH(raw_digits)<CHAR_LENGTH(storage_limit) OR " +
             "CHAR_LENGTH(raw_digits)=CHAR_LENGTH(storage_limit) AND BINARY raw_digits<BINARY storage_limit)," +
             "limbs(rest,radix,stride,n) AS (SELECT raw_digits,radix,stride,CAST(0 AS DECIMAL(65,0)) FROM small " +
             "UNION ALL SELECT SUBSTR(rest,stride+1),radix,stride,n*CAST((1 << (LEAST(stride,CHAR_LENGTH(rest))*CASE radix WHEN 2 THEN 1 WHEN 8 THEN 3 ELSE 4 END)) AS DECIMAL(20,0))+" +

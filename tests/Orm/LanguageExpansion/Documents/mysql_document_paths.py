@@ -222,12 +222,29 @@ def verify(client, family, directory, env=None):
         value = result.stdout.strip()
         assert (None if value == "NULL" else Decimal(value)) == expected, (kind, text, value)
     for kind in ("value", "query"):
+        if mysql:
+            # A materialized parameter used to lose the selected member after
+            # byte 65,535. Both receivers must read the complete bound document.
+            result = execute("checked-decimal-" + kind, {"padding": "x" * 65536, "n": 7})
+            assert result.returncode == 0 and Decimal(result.stdout.strip()) == 7, (kind, result.stderr)
         for context in ("case", "no-rows"):
             result = execute("checked-decimal-" + kind, '{"n":7,"unused":1e131072}', raw=True, unused=context)
             assert result.returncode == 0, (kind, context, result.stderr)
             value = result.stdout.strip()
             expected = Decimal(7) if context == "case" else None
             assert (Decimal(value) if value else None) == expected, (kind, context, value)
+    # The narrow-packet fixture cannot transmit the complete numeric input.
+    # The ordinary server exercises the bound in every supported input radix.
+    if int(limit.stdout.strip()) >= 1024 * 1024:
+        first_unrepresentable = 10 ** 131072
+        for delta, radix in ((-1, "x"), (0, "o"), (1, "b")):
+            value = "0" + radix + format(first_unrepresentable + delta, radix)
+            result = execute("checked-decimal-value", {"n": value})
+            if delta < 0:
+                # PostgreSQL NUMERIC accepts this value. The target DECIMAL cannot store it.
+                assert result.returncode and "(22003)" in result.stderr, (family, radix, result.stderr)
+            else:
+                assert result.returncode == 0 and result.stdout.strip() == "NULL", (family, radix, result.stderr)
     verify_root_subscripts(execute)
     verify_object_members(execute, client, family, env)
 
