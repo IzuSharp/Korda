@@ -54,7 +54,7 @@ def write(directory):
     call = 'PathPolicyChecks.Run(connection, session, selected.Family, selected == profile ? "policy" : "replay");'
     if program.count(call) != 1:
         raise ValueError("Expected one four-provider dispatch in the physical consumer.")
-    (directory / "Program.cs").write_text(program.replace(call, 'Checks.Run(session, selected == profile ? "native" : "replay");'))
+    (directory / "Program.cs").write_text(program.replace(call, 'Checks.Run(session, selected, selected == profile ? "native" : "replay");'))
     methods, cases = [], []
     for method, result, expression, value in sites():
         methods.append(f"    internal static {result} {method}(OrmSession s,JsonText? d,string p) => Sql.Select({expression}).Single(s);")
@@ -144,15 +144,44 @@ def check(directory, profiles):
             raise ValueError(f"{name} is missing compiler candidate evidence.")
     result = {}
     for family, digest in digests.items():
-        active = []
-        for name, site in compiled.items():
-            candidates = {c["profileIdentity"] for c in site["candidates"] if c["provenance"] == digest and c["rejectionReason"] is None}
-            templates = {t["profileIdentity"] for t in site["templates"]}
-            if not candidates <= templates:
-                raise ValueError(f"{name} has an admitted {family} profile without its template.")
-            if candidates:
-                active.append(name)
         lines = (directory / (family + ".log")).read_text().splitlines()
+        modes = ("native", "replay") if family == "Sqlite" else ("native",)
+        physical = {}
+        dispatches = {}
+        for line in lines:
+            if line.startswith("typed-profile\t"):
+                _, mode, identity = line.split("\t")
+                if mode in physical:
+                    raise ValueError(f"{family} has duplicate profile evidence for {mode}.")
+                physical[mode] = identity
+            elif line.startswith("typed-dispatch\t"):
+                _, mode, name, case, hits, misses = line.split("\t")
+                key = mode, name, case
+                if key in dispatches:
+                    raise ValueError(f"{family} {key} has duplicate dispatch evidence.")
+                dispatches[key] = int(hits), int(misses)
+        if physical.keys() != set(modes) or len(set(physical.values())) != len(modes):
+            raise ValueError(f"{family} is missing distinct physical session profiles.")
+        active = set()
+        refusals = {}
+        for name, site in compiled.items():
+            candidates = {c["profileIdentity"]: c["rejectionReason"] for c in site["candidates"] if c["provenance"] == digest}
+            templates = {t["profileIdentity"] for t in site["templates"]}
+            if not {identity for identity, reason in candidates.items() if reason is None} <= templates:
+                raise ValueError(f"{name} has an admitted {family} profile without its template.")
+            if physical["native"] not in candidates:
+                raise ValueError(f"{family} {name} was not analyzed for the physical native profile.")
+            if reason := candidates[physical["native"]]:
+                refusals[name] = reason
+            else:
+                active.add(name)
+            for mode, identity in physical.items():
+                if mode == "replay" and identity in candidates:
+                    raise ValueError(f"{family} {name} replay unexpectedly matches a compiled profile.")
+                wanted = (1, 0) if identity in templates else (0, 1)
+                for case in ("typed", "empty", "json-null"):
+                    if dispatches.get((mode, name, case)) != wanted:
+                        raise ValueError(f"{family} {mode} {name}/{case} expected physical dispatch {wanted}.")
         observations = {}
         for line in lines:
             if line.startswith("typed-result\t"):
@@ -163,14 +192,17 @@ def check(directory, profiles):
                 if auto != ordinary:
                     raise ValueError(f"{family} {key} ordinary and compiled outcomes differ.")
                 observations[key] = ordinary
-        modes = ("native", "replay") if family == "Sqlite" else ("native",)
         keys = {(mode, name, case) for mode in modes for name in expected for case in ("typed", "empty", "json-null")}
-        if (observations.keys() != keys or not any(line.startswith(family + " ") and
+        if (observations.keys() != keys or dispatches.keys() != keys or not any(line.startswith(family + " ") and
                 line.endswith(" dynamic=False JSON path policies verified") for line in lines)):
             raise ValueError(f"Incomplete {family} Native AOT consumer.")
         if family == "Sqlite" and any(observations["replay", name, case] != observations["native", name, case]
                                     for _, name, case in keys):
             raise ValueError("Changing the SQLite profile changed a typed result.")
+        for name, reason in refusals.items():
+            for case in ("typed", "empty", "json-null"):
+                if observations["native", name, case] != "KORM-DIALECT-001/" + reason:
+                    raise ValueError(f"{family} {name}/{case} expected its declared refusal {reason}.")
         verify_admitted_results(family, set(active), observations, modes)
         if family != "PostgreSql":
             for receiver in ("Value", "Query"):
