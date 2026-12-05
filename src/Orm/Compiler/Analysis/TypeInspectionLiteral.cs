@@ -103,8 +103,9 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
             composite.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlComposite<>).Assembly.FullName)
             return NameInspectionLiteral.DerivedDescriptor(input, matcher, bindings, out diagnostic);
         var lift = input as IInvocationOperation;
-        bool nullableDeclaration = lift?.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
-                "M:Korda.Orm.LogicalDataTypes.AsNullable``1(Korda.Orm.SqlType{``0})" &&
+        bool nullableDeclaration = lift?.TargetMethod.OriginalDefinition.GetDocumentationCommentId() is
+                "M:Korda.Orm.LogicalDataTypes.AsNullable``1(Korda.Orm.SqlType{``0})" or
+                "M:Korda.Orm.LogicalDataTypes.AsNullableReference``1(Korda.Orm.SqlType{``0})" &&
             lift.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(LogicalDataTypes).Assembly.FullName &&
             lift.Arguments.Length == 1;
         var declarationType = nullableDeclaration ? lift!.Arguments[0].Value : input;

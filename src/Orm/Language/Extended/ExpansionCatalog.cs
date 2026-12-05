@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "f52ff5b3612969c28853c061032c1418eb3acc38d3e9e9ad995fd21c35929fdc";
+    internal const string Hash = "aae08c6cba297efacf3fda45f72a71eb503ebd0ebf85ced5c83e12419a2fbf13";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -1919,6 +1919,10 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.cidr", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.cidr.exact.v1"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.citext", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.public.citext.v1"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.hstore", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.public.hstore.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.inet", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.inet.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.int4range", SqlCapabilityState.Native,
@@ -1927,6 +1931,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, ["pg.int8range"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.interval-day-second", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.interval-day-second.exact.v1"], CommandTransportRequirement.Any),
+        new("document.returning", "json-path.ltree", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.public.ltree.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.tid", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, ["postgresql.tid.exact.v1"], CommandTransportRequirement.Any),
         new("document.returning", "json-path.timetz", SqlCapabilityState.Native,

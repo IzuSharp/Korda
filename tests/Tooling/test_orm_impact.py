@@ -709,13 +709,14 @@ class OrmImpactTests(unittest.TestCase):
                     self.assertEqual(sorted(plan["language_action_reasons"][key]), sorted(paths))
                 self.no_legacy(plan)
 
-    def test_registered_postgres_result_array_carriers(self):
-        path = "src/Orm/Language/Extended/Documents/PostgresResultArrays.cs"
-        plan = self.plan(path)
-        language = {key: set(plan["resources"][key]) for key in actions(plan) if key.startswith("orm.language.")}
-        self.assertEqual(language, {"orm.language.api": {"dotnet"}, "orm.language.documents": set(NATIVE),
-                                    "orm.language.documents.postgres": set(FAMILIES["postgres"][2])})
-        self.no_legacy(plan)
+    def test_registered_postgres_document_result_carriers(self):
+        for name in ("PostgresResultArrays", "PostgresExtensionTypes"):
+            with self.subTest(source=name):
+                plan = self.plan("src/Orm/Language/Extended/Documents/" + name + ".cs")
+                language = {key: set(plan["resources"][key]) for key in actions(plan) if key.startswith("orm.language.")}
+                self.assertEqual(language, {"orm.language.api": {"dotnet"}, "orm.language.documents": set(NATIVE),
+                                            "orm.language.documents.postgres": set(FAMILIES["postgres"][2])})
+                self.no_legacy(plan)
 
     def test_expansion_shared_verifier_runs_every_registered_suite(self):
         plan = self.plan("tests/Orm/LanguageExpansion/verify.py")

@@ -213,6 +213,7 @@ _SOURCES = {
     _RENDER + "Documents/PostgresJsonPathDefaults.cs": (_PG_DOC,),
     _RENDER + "Documents/PostgresIntegerRangeResult.cs": (_PG_DOC,),
     _RENDER + "Documents/JsonFunctionWriter.cs": (*_DOCUMENTS, _PG_DOC),
+    _LANG + "Documents/PostgresExtensionTypes.cs": (_PG_DOC,),
     _LANG + "Documents/PostgresResultArrays.cs": (_PG_DOC,),
     _LANG + "Documents/DocumentFunctions.cs": (*_DOCUMENTS, _PG_DOC),
     _LANG + "Documents/Sql.DocumentFunctions.cs": (*_DOCUMENTS, _PG_DOC),

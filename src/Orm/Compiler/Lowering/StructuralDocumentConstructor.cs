@@ -192,6 +192,15 @@ internal static partial class StructuralDocumentConstructor
             object Array<T>(PostgresResultArrays.Shape<T> shape) => descriptor.Nullability == SqlNullability.Nullable
                 ? operation.Run(shape.Optional) : operation.Run(shape.Required);
         }
+        if (PostgresExtensionTypes.Name(descriptor) is { } extension)
+            return extension switch
+            {
+                "citext" => Reference(PostgresExtensionTypes.Citext.Type),
+                "ltree" => Reference(PostgresExtensionTypes.Ltree.Type),
+                _ => Reference(PostgresExtensionTypes.Hstore.Type)
+            };
+        object Reference<T>(SqlType<T> type) where T : class => descriptor.Nullability == SqlNullability.Nullable
+            ? Apply(SqlTypes.NullableReference(type)) : Apply(type);
         if (descriptor == AdvancedTypeCatalog.Int4Range.Type.Descriptor) return Apply(AdvancedTypeCatalog.Int4Range.Type);
         if (descriptor == PostgresDeclarationRecipe.NullableInt4Range.Descriptor) return Apply(PostgresDeclarationRecipe.NullableInt4Range);
         if (descriptor == AdvancedTypeCatalog.Int8Range.Type.Descriptor) return Apply(AdvancedTypeCatalog.Int8Range.Type);
