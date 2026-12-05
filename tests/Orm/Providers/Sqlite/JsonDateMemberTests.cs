@@ -18,7 +18,7 @@ internal static partial class Program
             (5,'{"v":["now"]}'), (6,'{"v":[null,null]}')
             """, profile, []).Bind(ParameterValues.Empty).Execute(session);
         var items = Table.Define(Sql.Name("temporal_value_items"));
-        var stored = items.Column("doc", Sql.NullableJsonType);
+        var stored = items.Column("doc", Sql.GetDataType<JsonText?>());
         foreach (var (selectorText, expected) in new (string, DateOnly?[])[]
         {
             ("$.v[*].type()", [null, empty, error, error, error, error]),
