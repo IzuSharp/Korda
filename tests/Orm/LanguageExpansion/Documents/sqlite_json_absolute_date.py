@@ -59,13 +59,15 @@ def verify_explicit_offsets(directory, run):
               "2024-02-28T23:30:45.123-02:15", "2024-02-29T12:34:56Z", None,
               "2024-02-29T040506.123+05:45", "2024-02-29 040506.123+05:45", "2024-02-29T12:34+05:45",
               "2024-02-29 23:30:45-08:00", "2000-01-01 005959.999500+01:00"]
+    values.extend("2000-01-01 00:00:00" + offset for offset in
+                  ("+01", "+530", "-0230", "+8:59:59", "-00:00:45", "+15:59:59", "-15:59", "z"))
     empty = "1991-01-01T00:00:00.000000Z"
     error = "1992-01-01T00:00:00.000000Z"
     cases = []
     for precision in (0, 3, 6):
         for receiver, document, paths in [
             ("value", values, [f"$[{i}]" for i in range(len(values))] + ["$.missing", "strict $.missing", "$"]),
-            ("query", [[values[0]]], ["$", "$[0]", "$[0][0]", "$.missing", "strict $.missing"])]:
+            ("query", [["2000-01-01T00:59:59.999500+1"]], ["$", "$[0]", "$[0][0]", "$.missing", "strict $.missing"])]:
             for kind in ("row", "bound", "fixed"):
                 for path in (["$[0]"] if kind == "fixed" else paths):
                     name = f"offset-{precision}-{receiver}-{kind}"

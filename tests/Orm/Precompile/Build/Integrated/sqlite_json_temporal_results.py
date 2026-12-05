@@ -145,7 +145,8 @@ CONTEXT_CALLS
     {
         foreach (var (path, expected) in new (string, DateTimeOffset?)[] {
             ("$[0]", new(1999,12,31,23,59,59,999,TimeSpan.Zero)), ("$[1]", new(2024,2,29,1,45,45,123,TimeSpan.Zero)),
-            ("$[2]", null), ("$.missing", null) })
+            ("$[2]", null), ("$[3]", new(1999,12,31,8,0,1,TimeSpan.Zero)),
+            ("$[4]", new(2000,1,1,2,30,0,TimeSpan.Zero)), ("$.missing", null) })
         {
             int calls = 0;
             if (read(session,() => { calls++; return path; }) != expected || calls != 1)

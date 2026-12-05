@@ -65,6 +65,7 @@ internal static class SqliteJsonTemporalLiteral
             return kind switch { "date" => "1970-01-01", "timestamp" => "1970-01-01T00:00:00.000000",
                 "timestamptz" => "1970-01-01T00:00:00.000000Z", _ => null };
         if (!StripOffset(ref input, out TimeSpan? offset)) return null;
+        bool negativeOffset = offset.HasValue && text[input.Length] == '-';
 
         bool hasDate = input.Length >= 10 && input[4] == '-' && input[7] == '-';
         DateOnly date = default;
@@ -86,7 +87,7 @@ internal static class SqliteJsonTemporalLiteral
 
         // PostgreSQL tokenizes compact HHMM followed by a minus sign as a date field.
         // Even -00:00 follows that lexical rule, despite being arithmetically zero.
-        if (offset.HasValue && input.Length == 4 && text.Length >= 6 && text[^6] == '-' &&
+        if (negativeOffset && input.Length == 4 &&
             !input.Contains(':')) return null;
         if (LocalClock(input, offset.HasValue) is not { } clock) return null;
         var culture = CultureInfo.InvariantCulture;
@@ -103,18 +104,32 @@ internal static class SqliteJsonTemporalLiteral
     private static bool StripOffset(ref ReadOnlySpan<char> input, out TimeSpan? offset)
     {
         offset = null;
-        if (input.EndsWith("Z", StringComparison.Ordinal))
+        if (input.EndsWith("Z", StringComparison.OrdinalIgnoreCase))
         {
             input = input[..^1];
             offset = TimeSpan.Zero;
+            return true;
         }
-        else if (input.Length >= 6 && input[^3] == ':' && input[^6] is '+' or '-')
+        int sign = input.LastIndexOfAny('+', '-');
+        // The hyphens in an ISO calendar date are not zone delimiters.
+        if (sign < 0 || sign <= 7 && input.Length >= 10 && input[4] == '-' && input[7] == '-') return true;
+        var zone = input[(sign + 1)..];
+        int colon = zone.IndexOf(':');
+        int hourLength = colon >= 0 ? colon : zone.Length;
+        if (colon < 0 && hourLength > 2) hourLength -= 2;
+        if (hourLength is not (1 or 2) || !Digits(zone[..hourLength], out int hours) || hours > 15) return false;
+        int minutes = 0, seconds = 0;
+        if (colon >= 0)
         {
-            if (!Digits(input.Slice(input.Length - 5, 2), out int hours) || !Digits(input[^2..], out int minutes) ||
-                minutes > 59 || hours > 14 || hours == 14 && minutes != 0) return false;
-            offset = TimeSpan.FromMinutes((hours * 60 + minutes) * (input[^6] == '+' ? 1 : -1));
-            input = input[..^6];
+            var rest = zone[(colon + 1)..];
+            if (rest.Length is not (2 or 5) || !Digits(rest[..2], out minutes) ||
+                rest.Length == 5 && (rest[2] != ':' || !Digits(rest[3..], out seconds))) return false;
         }
+        else if (zone.Length > 2 && !Digits(zone[hourLength..], out minutes)) return false;
+        if (minutes > 59 || seconds > 59) return false;
+        var value = new TimeSpan(hours, minutes, seconds);
+        offset = input[sign] == '-' ? -value : value;
+        input = input[..sign];
         return true;
     }
 
