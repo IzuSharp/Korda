@@ -9,13 +9,15 @@ internal sealed class MariaDbLowering(SqlProfile profile) : SqlTreeRewriter
         return Children(node);
     }
 
-    internal static bool SupportsInterval(SqlProfile profile)
+    internal static string? InvalidIntervalPath(SqlProfile profile)
     {
-        if (profile.MinimumVersion is not { } start || profile.MaximumExclusive is not { } end) return false;
+        if (profile.MinimumVersion is not { } start) return "Profile.MinimumVersion";
+        if (profile.MaximumExclusive is not { } end) return "Profile.MaximumExclusive";
         // Version omits Build or Revision as -1. Database versions treat an omitted component as zero.
         var minimum = Normalize(start);
         var maximum = Normalize(end);
-        return minimum >= new Version(11, 8, 0, 0) && minimum < maximum && maximum <= new Version(11, 9, 0, 0);
+        if (minimum.Major != 11 || minimum.Minor != 8) return "Profile.MinimumVersion";
+        return minimum >= maximum || maximum > new Version(11, 9, 0, 0) ? "Profile.MaximumExclusive" : null;
     }
 
     private static Version Normalize(Version version) =>

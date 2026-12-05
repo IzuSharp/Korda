@@ -23,17 +23,17 @@ Check(offset.Sql.EndsWith("LIMIT -1 OFFSET @p0", StringComparison.Ordinal) &&
 Check(profile.MinimumVersion == new Version(3,45) && profile.MaximumExclusive == new Version(4,0) &&
     profile.Settings["max_parameters"] == "32766" && SqliteProfile.Create(50000) == profile &&
     profile.Placeholders == PlaceholderStyle.Named, "profile interval and maximum");
-void RejectSetting(SqlProfile invalid, string name, string required)
+void RejectSetting(SqlProfile invalid, string name, string required, string? path = null)
 {
     var error = Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, invalid));
-    Check(error.Profile == invalid && error.Operation == name &&
+    Check(error.Profile == invalid && error.Operation == name && error.ExpressionPath == (path ?? "Profile.Settings." + name) &&
         error.Message == $"Profile setting '{name}' must be '{required}'.", error.Message);
 }
-RejectSetting(profile with { MinimumVersion = new(3,44,9) }, "version", "[3.45,4.0)");
-RejectSetting(profile with { MaximumExclusive = new(4,0,1) }, "version", "[3.45,4.0)");
-RejectSetting(profile with { MinimumVersion = new(3,45,0), MaximumExclusive = new(3,45) }, "version", "[3.45,4.0)");
-RejectSetting(profile with { Placeholders = PlaceholderStyle.Numbered }, "placeholders", "Named");
-RejectSetting(profile with { Family = DatabaseFamily.MySql }, "family", "Sqlite");
+RejectSetting(profile with { MinimumVersion = new(3,44,9) }, "version", "[3.45,4.0)", "Profile.MinimumVersion");
+RejectSetting(profile with { MaximumExclusive = new(4,0,1) }, "version", "[3.45,4.0)", "Profile.MaximumExclusive");
+RejectSetting(profile with { MinimumVersion = new(3,45,0), MaximumExclusive = new(3,45) }, "version", "[3.45,4.0)", "Profile.MaximumExclusive");
+RejectSetting(profile with { Placeholders = PlaceholderStyle.Numbered }, "placeholders", "Named", "Profile.Placeholders");
+RejectSetting(profile with { Family = DatabaseFamily.MySql }, "family", "Sqlite", "Profile.Family");
 foreach (var key in new[] { "double_quoted_string_literals", "json", "returning", "rules_version" })
     RejectSetting(profile with { Settings = profile.Settings.Remove(key) }, key, profile.Settings[key]);
 RejectSetting(profile with { Settings = profile.Settings.SetItem("max_parameters", "32767") }, "max_parameters", "1..32766");

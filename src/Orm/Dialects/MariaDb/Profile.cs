@@ -34,9 +34,9 @@ public static class MariaDbProfile
 
     internal static void ValidateSettings(SqlProfile profile)
     {
-        if (profile.Family != DatabaseFamily.MariaDb) throw Invalid("family", "MariaDb", profile);
-        if (profile.Placeholders != PlaceholderStyle.Named) throw Invalid("placeholders", "Named", profile);
-        if (!MariaDbLowering.SupportsInterval(profile)) throw Invalid("version", "[11.8.0,11.9.0)", profile);
+        if (profile.Family != DatabaseFamily.MariaDb) throw Invalid("family", "MariaDb", profile, "Profile.Family");
+        if (profile.Placeholders != PlaceholderStyle.Named) throw Invalid("placeholders", "Named", profile, "Profile.Placeholders");
+        if (MariaDbLowering.InvalidIntervalPath(profile) is { } path) throw Invalid("version", "[11.8.0,11.9.0)", profile, path);
         // Transport mismatches are an unsupported command contract (ORM-C07).
         if (profile.Settings.GetValueOrDefault("command_transport") != "mysqlconnector.text")
             throw MariaDbLowering.Unsupported(profile, "command_transport", "mysqlconnector.text", "Profile.Settings.command_transport");
@@ -46,6 +46,6 @@ public static class MariaDbProfile
             throw Invalid("lower_case_table_names", "0, 1 or 2", profile);
     }
 
-    private static KordaOrmException Invalid(string name, string required, SqlProfile? profile = null) =>
-        new("KORM-DIALECT-003", "profile." + name, $"Profile setting '{name}' must be '{required}'.") { Profile = profile };
+    private static KordaOrmException Invalid(string name, string required, SqlProfile? profile = null, string? path = null) =>
+        new("KORM-DIALECT-003", "profile." + name, $"Profile setting '{name}' must be '{required}'.") { Profile = profile, ExpressionPath = path ?? "Profile.Settings." + name };
 }
