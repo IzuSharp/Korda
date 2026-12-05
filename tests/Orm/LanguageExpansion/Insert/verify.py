@@ -1,5 +1,6 @@
 """Verify typed INSERT construction and emitted commands on the selected database fixtures."""
 import argparse
+from contextlib import contextmanager
 from pathlib import Path
 import platform
 import sqlite3
@@ -11,6 +12,8 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 PROJECT = HERE / "Insert.csproj"
+sys.path.insert(0, str(HERE.parent))
+from native_fixture import published
 SCHEMA = """
 CREATE TEMPORARY TABLE books(id bigint primary key, sku bigint unique, price bigint);
 CREATE TEMPORARY TABLE sparse_table(id bigint primary key, optional_value bigint default 42);
@@ -80,7 +83,6 @@ def database_clients(args):
         if container:
             clients[family] = (["docker", "exec", "-i", container, client, "-uroot", "--database=mysql"], None)
     if args.server:
-        sys.path.insert(0, str(HERE.parent))
         from server_fixture import connection
         for family in args.server:
             if family in clients:
@@ -94,10 +96,7 @@ def result_rows(endpoint, options, statement):
     return subprocess.check_output([*client, *options], env=env, input=statement, text=True).splitlines()
 
 
-def run_servers(sql, clients):
-    def read(family, name):
-        return (sql / family / (name + ".sql")).read_text()
-    values = [1, 10, 100, 2, 20, 200]
+def verify_sqlite(read, values):
     with sqlite3.connect(":memory:") as db:
         db.executescript(SCHEMA)
         db.execute(read("Sqlite","multi"), {f"p{i}": n for i,n in enumerate(values)})
@@ -126,6 +125,13 @@ def run_servers(sql, clients):
             assert db.execute("SELECT name FROM key_updates").fetchall() == ([("Reserved",)] if label == "previous" else []),label
     print("SQLite verified physical insert, targeted upsert, SELECT ambiguity, RETURNING and defaults.")
 
+
+def run_servers(sql, clients, *, include_sqlite=True):
+    def read(family, name):
+        return (sql / family / (name + ".sql")).read_text()
+    values = [1, 10, 100, 2, 20, 200]
+    if include_sqlite:
+        verify_sqlite(read, values)
     if "postgres" in clients:
         pg = clients["postgres"]
         options = ["-XqAt", "-v", "ON_ERROR_STOP=1"]
@@ -182,6 +188,20 @@ def run_servers(sql, clients):
         print(f"{family} verified VALUES, its native incoming-row reference, defaults and returning policy.")
 
 
+@contextmanager
+def emitted():
+    with tempfile.TemporaryDirectory(prefix="korda-insert-degree-") as generated:
+        cases = Path(generated) / "degrees.cs"
+        degrees(cases)
+        with published(PROJECT, properties=[f"-p:InsertDegreeCases={cases}"]) as (work, binary):
+            sql = work / "sql"
+            ready = work / "emitted"
+            if not ready.exists():
+                subprocess.run([binary, sql], cwd=ROOT, check=True)
+                ready.touch()
+            yield sql
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--server", choices=("postgres", "mysql", "mariadb"), action="append",
@@ -193,13 +213,7 @@ def run():
     clients = database_clients(args)
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         raise SystemExit("INSERT requires a Linux x64 Native AOT consumer.")
-    with tempfile.TemporaryDirectory(prefix="korda-insert-") as temp:
-        work = Path(temp)
-        cases, sql, out = work / "degrees.cs", work / "sql", work / "publish"
-        degrees(cases)
-        subprocess.run(["dotnet","publish",PROJECT,"-c","Release","-r","linux-x64","-p:PublishAot=true",
-                        "-p:InsertDegreeCases="+str(cases),"-o",out], cwd=ROOT, check=True)
-        subprocess.run([out/"Korda.Orm.LanguageExpansion.Tests",sql], cwd=ROOT, check=True)
+    with emitted() as sql:
         run_servers(sql, clients)
     bad = subprocess.run(["dotnet","build",PROJECT,"-c","Release","-p:CheckRejectedInsert=true"],
                          cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
