@@ -7,6 +7,23 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
+    private bool TryReadClosedFieldAlias(ILocalReferenceOperation read, out IField? field)
+    {
+        field = null;
+        if (read.Type is not INamedTypeSymbol { Name: "Field", ContainingAssembly.Name: "Korda.Orm.Contracts" }) return false;
+        if (retainedScalarAliases?.TryGetValue(read.Local, out field) == true) return true;
+        if (NameInspectionLiteral.UnchangedLocalInitializer(read) is not IInvocationOperation alias ||
+            matcher.Match(alias.TargetMethod).Binding?.ResultRuleId != "field.alias" ||
+            alias.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is not IInvocationOperation scalar ||
+            matcher.Match(scalar.TargetMethod).Binding is not { ReplayRecipeId: { } recipe } factory ||
+            recipe != "Korda.Orm.Sql." + scalar.TargetMethod.Name ||
+            !(scalar.Arguments.IsEmpty || factory.OperationId == "atom.a02.literal" && scalar.Arguments.All(a => a.Value.ConstantValue.HasValue)) ||
+            Read(alias, read.Type) is not IField result) return false;
+        // Both projection and filter refer to this one original field, including its SQL volatility.
+        (retainedScalarAliases ??= new(SymbolEqualityComparer.Default)).Add(read.Local, field = result);
+        return true;
+    }
+
     // View and table bodies retain the original projection fields, result shape and captures.
     internal static Query<object> PreserveShape<T>(Query<T> source) =>
         new(source.Projection.WithCarrier<object>(), source.Node, source.Captured);
