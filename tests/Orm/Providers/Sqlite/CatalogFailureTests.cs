@@ -24,6 +24,27 @@ internal static partial class Program
         await reader.ReadAsync(connection, options);
         Check(Equals(before, version.ExecuteScalar()));
 
+        foreach (string pragma in new[] { "database_list", "schema_version", "table_list", "table_xinfo", "index_list", "index_xinfo", "foreign_key_list" })
+        {
+            int ignored = 0;
+            delegate_authorizer restriction = (_, action, name, _, _, _) =>
+            {
+                if (action != raw.SQLITE_PRAGMA || name.utf8_to_string() != pragma) return raw.SQLITE_OK;
+                ignored++;
+                return raw.SQLITE_IGNORE;
+            };
+            Check(raw.sqlite3_set_authorizer(connection.Handle!, restriction, null) == raw.SQLITE_OK);
+            try
+            {
+                await reader.ReadAsync(connection, options);
+                throw new InvalidOperationException($"The catalog accepted missing {pragma} information.");
+            }
+            catch (SchemaValidationException error) when (error.Diagnostics.Any(d => d.Code == "ORMSCHEMA008")) { }
+            finally { Check(raw.sqlite3_set_authorizer(connection.Handle!, (delegate_authorizer)null!, null) == raw.SQLITE_OK); }
+            Check(ignored > 0);
+        }
+        Check((await reader.ReadAsync(connection, options)).Relations.Any(r => r.Name.Name == "row_alias"));
+
         int sweeps = 0;
         connection.BeforeRead = sql =>
         {
