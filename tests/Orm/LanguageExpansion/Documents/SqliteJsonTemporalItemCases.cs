@@ -42,6 +42,7 @@ internal static class SqliteJsonTemporalItemCases
         WriteIntegers("date", SqlTypes.NullableDate);
         WriteIntegers("time", SqlTypes.NullableTime.Precision(3));
         WriteIntegers("stamp", SqlTypes.NullableTimestamp.Precision(3));
+        WriteIntegers("interval", SqlTypes.Define(SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 3) }, SqlTypes.NullableDayToSecond));
 
         void WriteIntegers<T>(string label, SqlType<T> target)
         {
@@ -59,7 +60,7 @@ internal static class SqliteJsonTemporalItemCases
                 {
                     var writer = new TestWriter(profile, _ => throw new InvalidOperationException("Unexpected integer temporal capture."));
                     var result = projection.DefaultOnEmpty(empty).DefaultOnError(error);
-                    if (name is ("integer" or "filtered") && kind is ("conditional" or "array"))
+                    if (label != "interval" && name is ("integer" or "filtered") && kind is ("conditional" or "array"))
                     {
                         try { writer.Render(result.Node); }
                         catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.temporal-domain") { continue; }
@@ -69,6 +70,15 @@ internal static class SqliteJsonTemporalItemCases
                         "SELECT " + writer.Render(result.Node) + " AS v FROM temporal_items");
                 }
             }
+        }
+
+        foreach (var raw in new[] { Sql.JsonValue(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableDayToSecond),
+            Sql.JsonQuery(document, Sql.Literal("$.v")).Returning(SqlTypes.NullableDayToSecond) })
+        {
+            var writer = new TestWriter(profile, _ => throw new InvalidOperationException("Visited an unproved interval input."));
+            try { writer.Render(raw.Node); }
+            catch (KordaOrmException ex) when (ex.Operation == "document.sqlite.json-path.returning") { continue; }
+            throw new InvalidOperationException("An untyped stored item does not prove its interval input grammar.");
         }
 
         // A numeric item can be a compact date. An object selected by type
