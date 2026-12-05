@@ -984,11 +984,19 @@ def verify_packet(client, family, directory, env=None):
     """Replay the prepared source at the actual 4096-byte server limit."""
     prefix = "MySql" if family == "mysql" else "MariaDb"
 
+    def quoted(statement):
+        # NO_BACKSLASH_ESCAPES is part of this profile. Sending SQL as a hex
+        # literal would double the fixture's PREPARE command on the wire.
+        return "'" + statement.replace("'", "''") + "'"
+
     def run(sql):
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                               input=sql, text=True, capture_output=True, env=env)
 
     assert run("SELECT @@max_allowed_packet").stdout.strip() == "4096"
+    oversized = run("SELECT OCTET_LENGTH('" + "x" * 65536 + "')")
+    packet_errors = ("ERROR 1153 ", "ERROR 2006 ") if family == "mariadb" else ("ERROR 1153 ",)
+    assert oversized.returncode and any(line.startswith(packet_errors) for line in oversized.stderr.splitlines()), family
     forms = ["direct", "derived", "ctas"]
     checked = 0
     if family == "mysql":
@@ -996,7 +1004,7 @@ def verify_packet(client, family, directory, env=None):
         # buffer on a connection that accepts a full 4 KiB document.
         # Also serialize a large selected subtree containing marked strings.
         query = (directory / "MySql-path-query.sql").read_text()
-        statement = "SET @q=CONVERT(0x" + query.encode().hex() + " USING utf8mb4); PREPARE q FROM @q; "
+        statement = "SET @q=" + quoted(query) + "; PREPARE q FROM @q; "
         for padding in (16, 2050, 3000):
             for lexeme in ("12345678901234567890123", "1.2300", '"~12"'):
                 document = ("""CONCAT('{"skip":"',REPEAT('x',""" + str(padding) +
@@ -1050,7 +1058,7 @@ def verify_packet(client, family, directory, env=None):
                             if form == "derived" else "CREATE TEMPORARY TABLE path_check AS " + original)
                 script = ("SET NAMES utf8mb4; SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
                           "SET @p=CONCAT('{\"n\":[', REPEAT('1000,'," + str(n-1) + "),'1000]}'); "
-                          "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); PREPARE p FROM @s; EXECUTE p USING @p;")
+                          "SET @s=" + quoted(selected) + "; PREPARE p FROM @s; EXECUTE p USING @p;")
                 if form == "ctas":
                     script += " SELECT result FROM path_check;"
                 actual = run(script)
@@ -1069,22 +1077,25 @@ def verify_packet(client, family, directory, env=None):
         for name, depth in (("sequence-conditional", 0), ("sequence-nested", 1)):
             selected = (directory / (prefix + "-path-" + name + ".sql")).read_text()
             script = ("SET @doc=CONCAT('{\"items\":[',REPEAT('1000,'," + str(n - 1) + "),'1000]}'); "
-                      "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); "
+                      "SET @s=" + quoted(selected) + "; "
                       "PREPARE p FROM @s; EXECUTE p USING @doc;")
             actual = run(script)
             checked += 1
-            if n == 683 and (family == "mysql" or depth):
+            # Both engines serialize RETURNING text with a comma and space.
+            if len(json.dumps([1000] * n)) + 2 * depth > 4096:
                 assert actual.returncode and ("1242" in actual.stderr or "1301" in actual.stderr), (family, name, n, actual)
             else:
                 assert actual.returncode == 0, (family, name, n, actual.stderr)
                 value = json.loads(actual.stdout)
                 assert value == ([[1000] * n] if depth else [1000] * n), (family, name, n)
+                if depth == 0:
+                    assert actual.stdout.rstrip("\n") == json.dumps(value), (family, name, n)
     fallback = (directory / (prefix + "-path-scalar-default.sql")).read_text()
     for n in (681, 683):
         for document in ({"n": 12}, {}, {"n": []}):
             script = ("SET @fallback=CONCAT('[',REPEAT('1000,'," + str(n-1) + "),'1000]'); "
                       "SET @doc=CONVERT(0x" + json.dumps(document).encode().hex() + " USING utf8mb4), "
-                      "@s=CONVERT(0x" + fallback.encode().hex() + " USING utf8mb4); "
+                      "@s=" + quoted(fallback) + "; "
                       "PREPARE p FROM @s; EXECUTE p USING @fallback,@fallback,@doc;")
             actual = run(script)
             checked += 1
@@ -1118,10 +1129,10 @@ def verify_packet(client, family, directory, env=None):
                 script += " SELECT result FROM chain_packet;"
             result = run(script)
             checked += 1
-            if family == "mysql" and n == 683:
+            if len(json.dumps([1000] * n)) > 4096:
                 assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (family, n, form, result)
             else:
-                assert result.returncode == 0 and json.loads(result.stdout) == [1000] * n, (family, n, form, result)
+                assert result.returncode == 0 and result.stdout.rstrip("\n") == json.dumps([1000] * n), (family, n, form, result)
     selected = (directory / (prefix + "-path-object-members-lax.sql")).read_text()
     for doc, expected in (
         ("JSON_OBJECT('zz',REPEAT('x',80),'a',REPEAT('y',80))", ["y" * 80, "x" * 80]),
@@ -1129,8 +1140,6 @@ def verify_packet(client, family, directory, env=None):
         ("""CONCAT('{"n":[',REPEAT('1000,',681),'1000]}')""", [1000] * 682),
         ("""CONCAT('{"n":[',REPEAT('1000,',682),'1000]}')""", [1000] * 683),
     ):
-        # MariaDB can return a JSON array larger than the session's aggregate limit.
-        # MySQL's spaced form for the final input exceeds the packet by two bytes.
         original = selected + " AS result"
         for form in forms:
             statement = (original if form == "direct" else "SELECT result FROM (" + original + ") AS d"
@@ -1142,16 +1151,16 @@ def verify_packet(client, family, directory, env=None):
                 script += " SELECT result FROM path_check;"
             result = run(script)
             checked += 1
-            if family == "mysql" and len(expected) == 683:
+            if len(json.dumps(expected).encode()) > 4096:
                 assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (form, result)
             else:
-                assert result.returncode == 0 and json.loads(result.stdout) == expected, (family, form, result)
+                assert result.returncode == 0 and result.stdout.rstrip("\n") == json.dumps(expected), (family, form, result)
     if family == "mariadb":
         # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
         for case in ("integer-default-int64", "single", "double"):
             selected = (directory / ("MariaDb-path-" + case + ".sql")).read_text()
             script = ("SET @d=CONCAT('{\"n\":\"7',REPEAT('0',3000),'e-3000\"}'); "
-                      "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); "
+                      "SET @s=" + quoted(selected) + "; "
                       "PREPARE p FROM @s; EXECUTE p USING @d;")
             actual = run(script)
             checked += 1
