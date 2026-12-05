@@ -64,6 +64,19 @@ public static class ParameterCapture
         return Capture(type, value);
     }
 
+    /// <summary>Resolves a temporal JSON selector using its already frozen text capture.</summary>
+    public static ParameterOccurrence ResolveTemporalPath(in CapturedParameter<string> path, ParameterOccurrence occurrence)
+    {
+        if (!path.IsInitialized) throw Diagnostics.Missing();
+        if (occurrence?.JsonTemporalMember is not { PathSlot: not null, Name: null } member ||
+            path.Type.Descriptor.Id.Value != "text" || path.Type.Descriptor.Nullability != SqlNullability.NonNull)
+            throw Diagnostics.Conflict();
+        if (!SqliteMemberIndexPath.Accepts(path.Value))
+            throw new KordaOrmException("KORM-DIALECT-001", "document.sqlite.json-path.path",
+                "The bound SQLite SQL/JSON path requires a root, named members and nonnegative array indices.");
+        return occurrence with { JsonTemporalMember = member with { ResolvedPath = path.Value } };
+    }
+
     /// <summary>Checks an already frozen value against one occurrence without invoking its copy policy.</summary>
     public static void Validate<T>(in CapturedParameter<T> value, ParameterOccurrence occurrence)
     {

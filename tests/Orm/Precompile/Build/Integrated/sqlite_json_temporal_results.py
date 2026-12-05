@@ -90,6 +90,30 @@ foreach (int limit in new[] { 32766, 41 })
             throw new InvalidDataException("The SQL/JSON operation must preserve " + reason);
         }
         // Inspect both published call paths in the same pre-existing transaction.
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,Func<string>,DateOnly?>[] {
+            NestedTemporalQueries.FrozenBoundPathValue, OriginalNestedTemporalQueries.FrozenBoundPathValue })
+        {
+            var trace = new List<string>();
+            JsonText? Document() { trace.Add("doc"); return Sql.Json("""{"dates":[{"v":"2024-02-29"},{"v":"now"}]}"""); }
+            string Path(string path) { trace.Add("path"); return path; }
+            if (read(owner, Document, () => Path("$.dates[0].v")) != new DateOnly(2024,2,29) ||
+                !trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("Frozen document/path capture changed.");
+            trace.Clear();
+            Check(s => _ = read(s, Document, () => Path("$.dates[1].v")), "document.sqlite.json-path.temporal-transaction-start");
+            if (!trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("A rejected pair repeated its capture.");
+            trace.Clear();
+            if (read(owner, Document, () => Path("$.dates.v")) != new DateOnly(1992,1,1) ||
+                !trace.SequenceEqual(["doc","path"])) throw new InvalidDataException("Multi-item JSON_VALUE did not select ON ERROR.");
+        }
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,Func<string>,DateTimeOffset?>[] {
+            NestedTemporalQueries.FrozenBoundPathQuery, OriginalNestedTemporalQueries.FrozenBoundPathQuery })
+        {
+            var dates = Sql.Json("""{"a":"2020-02-03 12:13:14.123456+00","b":"2020-02-03 12:13:14.123456"}""");
+            if (read(owner, () => dates, () => "$.a") != new DateTimeOffset(2020,2,3,12,13,14,TimeSpan.Zero).AddTicks(1234560))
+                throw new InvalidDataException("The selected UTC member changed.");
+            Check(s => _ = read(s, () => dates, () => "$.b"), "document.sqlite.json-path.temporal-session-zone");
+            Check(s => _ = read(s, () => null, () => "$[01]"), "document.sqlite.json-path.path");
+        }
         void Frozen<T>(Func<OrmSession,Func<JsonText?>,T?>[] calls, string text, T expected) where T : struct
         {
             foreach (var read in calls)
@@ -102,6 +126,10 @@ foreach (int limit in new[] { 32766, 41 })
         Frozen<TimeOnly>([NestedTemporalQueries.FrozenTimeValue, OriginalNestedTemporalQueries.FrozenTimeValue,
             NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery],
             """{"selected":"12:13:14.123500"}""", new TimeOnly(12,13,14,124));
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,TimeOnly?>[] { NestedTemporalQueries.FrozenTimeValue,
+            OriginalNestedTemporalQueries.FrozenTimeValue, NestedTemporalQueries.FrozenTimeQuery, OriginalNestedTemporalQueries.FrozenTimeQuery })
+            if (read(owner, () => Sql.Json("""{"selected":"    today      "}""")) is not null)
+                throw new InvalidDataException("TIME accepted a padded relative-day keyword.");
         Frozen<DateTime>([NestedTemporalQueries.FrozenStampValue, OriginalNestedTemporalQueries.FrozenStampValue,
             NestedTemporalQueries.FrozenStampQuery, OriginalNestedTemporalQueries.FrozenStampQuery],
             """{"selected":"0300-02-28 23:59:59.999501","unselected":"now"}""", new DateTime(300,3,1));
@@ -367,5 +395,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 102 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 204 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 102
+    assert len(primary) == 104 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 208 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 104

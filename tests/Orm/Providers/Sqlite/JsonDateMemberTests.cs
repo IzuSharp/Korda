@@ -52,6 +52,28 @@ internal static partial class Program
                 throw new InvalidOperationException("Expected SQLite temporal admission at Bind: " + reason);
             }
         }
+        var selector = Sql.Param("path", SqlTypes.Text);
+        var selectedDate = Sql.JsonValue(document, Sql.Value(selector)).Returning(SqlTypes.NullableDate)
+            .DefaultOnEmpty(Sql.Literal(empty)).DefaultOnError(Sql.Literal(error));
+        var reusable = SqlRenderer.Render(Sql.Select(selectedDate), profile);
+        var dates = Sql.Json("""{"x":"now","a.b":[{"v":"2031-01-02"},{"v":"2024-02-29"}]}""");
+        var inputs = ParameterValues.Empty.With(input, (JsonText?)dates);
+        foreach (var (pathText, expected) in new (string, DateOnly?)[]
+        {
+            ("$.\"a.b\"[1].v", leap), ("$.\"a.b\"[0].v", new DateOnly(2031,1,2)),
+            ("$.\"a.b\".v", error), ("$.absent", empty), ("strict $.absent", error)
+        })
+            Check(reusable.Bind(inputs.With(selector, pathText)).Single(session) == expected);
+        try
+        {
+            reusable.Bind(inputs.With(selector, "$.x"));
+            throw new InvalidOperationException("Expected the transaction-start check for the newly selected path.");
+        }
+        catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-transaction-start")
+        {
+            // A subsequent bind must resolve the fresh path against the same original document.
+            Check(reusable.Bind(inputs.With(selector, "$.\"a.b\"[1].v")).Single(session) == leap);
+        }
         var local = Sql.JsonQuery(document, path).Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError();
         var localTemplate = SqlRenderer.Render(Sql.Select(local), profile);
         foreach (var (word, day) in new[] { ("0300-02-28 23:59:59.999501", new DateTime(300, 3, 1)),

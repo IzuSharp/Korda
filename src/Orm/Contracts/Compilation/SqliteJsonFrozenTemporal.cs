@@ -36,10 +36,23 @@ internal static class SqliteJsonFrozenTemporal
         }
         using var document = JsonDocument.Parse(bytes);
         var root = document.RootElement;
-        // A lax member may select several elements of an array. Its order and
-        // wrapper conversion still require an independent lowering.
-        if (root.ValueKind == JsonValueKind.Array) throw Unproven();
-        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty(constraint.Name, out var item)) return;
+        JsonElement item;
+        if (constraint.ResolvedPath is { } path)
+        {
+            var selected = SqliteMemberIndexPath.Select(path, root);
+            if (selected.Count == 0) return;
+            if (selected.Count > 1)
+            {
+                if (!constraint.IsQuery) return; // JSON_VALUE takes its multi-item error policy.
+                throw Unproven();
+            }
+            item = selected[0];
+        }
+        else
+        {
+            if (root.ValueKind == JsonValueKind.Array) throw Unproven();
+            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty(constraint.Name!, out item)) return;
+        }
         if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False) return;
         if (!constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array) return;
         if (item.ValueKind != JsonValueKind.String) throw Unproven();
