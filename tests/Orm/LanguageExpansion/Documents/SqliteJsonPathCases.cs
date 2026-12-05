@@ -304,8 +304,16 @@ internal static class SqliteJsonPathCases
         var searched = Sql.Case().When(choose.Eq(Sql.One()), left).Else(right);
         var simple = Sql.Case(choose).When(Sql.One(), left).Else(right);
         var firstStamp = Sql.Case().When(choose.Eq(Sql.One()), left).End().Coalesce(right);
-        foreach (var (label, selectedStamp) in new[] { ("searched", searched), ("simple", simple), ("coalesced", firstStamp) })
-        foreach (var (receiver, projection) in new[] { ("value", Sql.JsonValue(selectedStamp, stampPath)), ("query", Sql.JsonQuery(selectedStamp, stampPath)) })
+        Field<JsonText> TimestampDocument(Field<DateTime?> field) =>
+            Sql.JsonObject(Sql.JsonEntry(Sql.Literal("stamp"), Sql.JsonArray(field).NullOnNull()));
+        var fieldPath = Sql.Literal("$.stamp[0]");
+        var fieldSearched = TimestampDocument(Sql.Case().When(choose.Eq(Sql.One()), stamp).Else(secondStamp));
+        var fieldSimple = TimestampDocument(Sql.Case(choose).When(Sql.One(), stamp).Else(secondStamp));
+        var fieldCoalesced = TimestampDocument(Sql.Coalesce(Sql.Case().When(choose.Eq(Sql.One()), stamp).End(), secondStamp));
+        foreach (var (label, selectedStamp, temporalPath) in new[] {
+            ("searched", searched, stampPath), ("simple", simple, stampPath), ("coalesced", firstStamp, stampPath),
+            ("field-searched", fieldSearched, fieldPath), ("field-simple", fieldSimple, fieldPath), ("field-coalesced", fieldCoalesced, fieldPath) })
+        foreach (var (receiver, projection) in new[] { ("value", Sql.JsonValue(selectedStamp, temporalPath)), ("query", Sql.JsonQuery(selectedStamp, temporalPath)) })
         {
             var slots = new List<ParameterNode>();
             var sql = new TestWriter(profile, slots.Add).Render(projection.Returning(timestamp).NullOnError().Node);
@@ -318,6 +326,9 @@ internal static class SqliteJsonPathCases
         Reject(Sql.JsonValue(unknown, stampPath).Returning(timestamp), "temporal-domain");
         var uncorrelated = Sql.Case().When(Tick("tick_pick", Sql.One()).Eq(Sql.One()), left).Else(right);
         Reject(Sql.JsonQuery(uncorrelated, stampPath).Returning(timestamp), "evaluation");
+        var unprovedField = TimestampDocument(Sql.Case().When(stampPick.Eq(Sql.One()), stamp)
+            .Else(Table.Define(Sql.Name("stamp_choices")).Column("unverified", SqlTypes.NullableTimestamp)));
+        Reject(Sql.JsonValue(unprovedField, fieldPath).Returning(timestamp), "temporal-domain");
         var utc = Sql.Value(Sql.Param("utc", SqlTypes.NullableTimestampTz));
         var utcPath = Sql.Literal("$[0]");
         var utcArray = Sql.JsonArray(utc);

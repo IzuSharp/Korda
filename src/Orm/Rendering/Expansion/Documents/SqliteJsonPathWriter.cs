@@ -45,7 +45,8 @@ internal static class SqliteJsonPathWriter
             throw Reject("integer-domain", "The SQLite arbitrary integer codec requires an input proven to fit its signed 64-bit storage.");
         bool decimalStrings = decimalResult is not null && !query && (dynamicPath ||
             !SqliteJsonFloatingResult.EndsInNumber(steps) && !SqliteJsonFloatingResult.Proves(document, steps));
-        if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
+        bool temporalChoice = false;
+        if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time, local timestamp or UTC timestamp.");
         // JSON_QUERY converts the serialized item. A selected JSON string still
         // has its quotes, including "NaN". Only a JSON number reaches the binary converter.
@@ -73,7 +74,6 @@ internal static class SqliteJsonPathWriter
         var errorRule = PolicyRule(node.OnError.Policy, "error");
         bool requiredResult = node.Returning?.Nullability == SqlNullability.NonNull;
         bool utcResult = temporal?.Kind == "timestamptz";
-        bool temporalChoice = temporal is not null && SqliteJsonFixedInput.IsChoice(document);
         bool narrowInteger = bounds.HasValue && node.ResultType.Id.Value is "int8" or "uint8" or "uint16" or "uint32";
         if (requiredResult || utcResult || temporalChoice || narrowInteger || bigInteger || decimalResult is not null || filteredQueryFloat || chosenFloat || query && scalarWire ||
             emptyRule is not null || errorRule is not null)

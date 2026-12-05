@@ -19,18 +19,28 @@ def verify_temporal(directory, run):
         for left, right in inputs:
             def pg_value(value):
                 return "NULL::timestamp" if value is None else "'" + value + "'::timestamp"
-            for label in ("searched", "simple", "coalesced"):
+            for label in ("searched", "simple", "coalesced", "field-searched", "field-simple", "field-coalesced"):
+                form = label.removeprefix("field-")
                 choose = {
                     "searched": "CASE WHEN pick=1 THEN a ELSE b END",
                     "simple": "CASE pick WHEN 1 THEN a ELSE b END",
                     "coalesced": "COALESCE(CASE WHEN pick=1 THEN a END,b)",
-                }[label]
+                }[form]
+                if label.startswith("field-"):
+                    # A NULL scalar can take COALESCE's fallback; an array containing
+                    # JSON null remains a non-null document.
+                    input_columns = f"{pg_value(left)} a,{pg_value(right)} b"
+                    document = f"json_build_object('stamp',json_build_array({choose}))"
+                    path = "$.stamp[0]"
+                else:
+                    input_columns = f"json_build_array({pg_value(left)}) a,json_build_array({pg_value(right)}) b"
+                    document, path = choose, "$[0]"
                 for receiver in ("value", "query"):
                     sql = (directory / f"sqlite-temporal-choice-{label}-{receiver}.sql").read_text()
-                    ref = (f"SELECT coalesce(to_char(JSON_{receiver.upper()}({choose}, '$[0]' "
+                    ref = (f"SELECT coalesce(to_char(JSON_{receiver.upper()}({document}, '{path}' "
                            """RETURNING timestamp(3) NULL ON ERROR), 'YYYY-MM-DD"T"HH24:MI:SS.US'), 'null') """
                            f"FROM (VALUES {','.join(f'({i},{p})' for i,p in enumerate(rows))}) r(i,pick), "
-                           f"(SELECT json_build_array({pg_value(left)}) a,json_build_array({pg_value(right)}) b) docs ORDER BY i")
+                           f"(SELECT {input_columns}) docs ORDER BY i")
                     sqlite.executemany("INSERT INTO stamp_choices VALUES (?,?)", enumerate(rows))
                     calls.clear()
                     actual = [row[0] or "null" for row in sqlite.execute(sql, (left, right))]

@@ -25,4 +25,15 @@ internal static class NestedTemporalQueries
             Sql.JsonArray(Sql.Value(left(), SqlTypes.NullableTimestamp)).NullOnNull()).End()
             .Coalesce(Sql.JsonArray(Sql.Value(right(), SqlTypes.NullableTimestamp)).NullOnNull()), Sql.Literal("$[0]"))
         .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError()).Single(session);
+
+    internal static DateTime? ChosenField(OrmSession session, int pick, Func<DateTime?> left, Func<DateTime?> right) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("stamp"), Sql.JsonArray(Sql.Case(Sql.Value(pick))
+            .When(Sql.One(), Sql.Value(left(), SqlTypes.NullableTimestamp)).Else(Sql.Value(right(), SqlTypes.NullableTimestamp))).NullOnNull())),
+            Sql.Literal("$.stamp[0]")).Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError()).Single(session);
+
+    internal static DateTime? CoalescedField(OrmSession session, int pick, Func<DateTime?> left, Func<DateTime?> right) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("stamp"), Sql.JsonArray(Sql.Coalesce(Sql.Case()
+            .When(Sql.Value(pick).Eq(Sql.One()), Sql.Value(left(), SqlTypes.NullableTimestamp.Precision(2))).End(),
+            Sql.Value(right(), SqlTypes.NullableTimestamp.Precision(2)))).NullOnNull())), Sql.Literal("$.stamp[0]"))
+        .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnError()).Single(session);
 }

@@ -40,12 +40,14 @@ foreach (int limit in new[] { 32766, 41 })
             throw new InvalidDataException("Unexpected nested first time.");
     var beforeEpoch = new DateTime(1999,12,31,23,59,59,999,500);
     var leapDay = new DateTime(2024,2,29,23,59,59,999,999);
-    foreach (var read in new Func<OrmSession,int,Func<DateTime?>,Func<DateTime?>,DateTime?>[] {
-        NestedTemporalQueries.ChosenTimestamp, OriginalNestedTemporalQueries.ChosenTimestamp,
-        NestedTemporalQueries.CoalescedTimestamp, OriginalNestedTemporalQueries.CoalescedTimestamp })
+    foreach (var (read, coalescesField) in new (Func<OrmSession,int,Func<DateTime?>,Func<DateTime?>,DateTime?>, bool)[] {
+        (NestedTemporalQueries.ChosenTimestamp,false), (OriginalNestedTemporalQueries.ChosenTimestamp,false),
+        (NestedTemporalQueries.CoalescedTimestamp,false), (OriginalNestedTemporalQueries.CoalescedTimestamp,false),
+        (NestedTemporalQueries.ChosenField,false), (OriginalNestedTemporalQueries.ChosenField,false),
+        (NestedTemporalQueries.CoalescedField,true), (OriginalNestedTemporalQueries.CoalescedField,true) })
     foreach (var (pick, left, right, expected) in new (int,DateTime?,DateTime?,DateTime?)[] {
         (1, beforeEpoch, leapDay, new DateTime(1999,12,31,23,59,59,999)),
-        (0, beforeEpoch, leapDay, new DateTime(2024,3,1)), (1, null, leapDay, null), (0, beforeEpoch, null, null) })
+        (0, beforeEpoch, leapDay, new DateTime(2024,3,1)), (1, null, leapDay, coalescesField ? new DateTime(2024,3,1) : null), (0, beforeEpoch, null, null) })
     {
         var order = new List<string>();
         DateTime? Get(string role, DateTime? value) { order.Add(role); return value; }
@@ -62,5 +64,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 49 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 98 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 49
+    assert len(primary) == 51 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 102 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 51

@@ -15,7 +15,7 @@ internal sealed partial class StructuralSqlOperand
         var rule = binding.ResultRuleId;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != "Korda.Orm." + method.ContainingType.MetadataName + "." + name) return false;
         if (binding.OperationId == "atom.a07.coalesce" && rule == "scalar.field-list" &&
-            DocumentScalar.Field(call.Type) is { } document)
+            StructuralCase.ConditionalCarrier(call.Type) is { } carrier)
         {
             var fields = new List<IField>();
             foreach (var argument in call.Arguments.OrderBy(a => a.Parameter!.Ordinal))
@@ -29,7 +29,7 @@ internal sealed partial class StructuralSqlOperand
                 }
                 else fields.Add(Read(argument.Value, parameter.Type) as IField ?? throw StructuralCase.Unknown(argument.Value));
             }
-            value = StructuralDocumentConstructor.WithType(document.Descriptor, new CoalescedDocument(fields, call), call);
+            value = StructuralDocumentConstructor.WithType(carrier.Descriptor, new CoalescedFields(fields, call), call);
             IncludesStructuralQuery = true;
             recipes.Add(binding.ReplayRecipeId);
             return true;
@@ -99,7 +99,7 @@ internal sealed partial class StructuralSqlOperand
         return true;
     }
 
-    private sealed record CoalescedDocument(List<IField> Fields, IOperation At) : StructuralDocumentConstructor.ITypeOperation
+    private sealed record CoalescedFields(List<IField> Fields, IOperation At) : StructuralDocumentConstructor.ITypeOperation
     {
         public object Run<T>(SqlType<T> type) => Sql.Coalesce(Fields.Select(field => field as Field<T> ?? throw StructuralCase.Unknown(At)).ToArray());
     }
