@@ -656,7 +656,7 @@ class OrmImpactTests(unittest.TestCase):
             (["src/Orm/Rendering/Expansion/Documents/MariaJsonNumberWriter.cs"], {"documents", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/JsonNumberTarget.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/JsonNumberDigits.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
-            (["src/Orm/Rendering/Expansion/Documents/JsonFunctionWriter.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/JsonFunctionWriter.cs"], {"documents", "documents.mysql", "documents.mariadb", "documents.postgres"}),
             (["src/Orm/Rendering/Expansion/Documents/JsonArrayQueryWriter.cs"], {"documents", "documents.mariadb"}),
         ]:
             with self.subTest(paths=paths):
