@@ -71,7 +71,11 @@ public static class ParameterCapture
         if (occurrence?.JsonTemporalMember is not { PathSlot: not null, Name: null } member ||
             path.Type.Descriptor.Id.Value != "text" || path.Type.Descriptor.Nullability != SqlNullability.NonNull)
             throw Diagnostics.Conflict();
-        if (!SqliteMemberIndexPath.Accepts(path.Value))
+        bool mysql = occurrence.Constraint == ParameterValueConstraint.MySqlJsonTemporalMember;
+        if (mysql && !SqliteMemberIndexPath.Accepts(path.Value, allowNullCharacter: false))
+            throw new KordaOrmException("KORM-DIALECT-001", "document.mysql-family.json-path.temporal-path",
+                "This MySQL-family temporal conversion requires named members and nonnegative array indices.");
+        if (!mysql && !SqliteMemberIndexPath.Accepts(path.Value))
             throw new KordaOrmException("KORM-DIALECT-001", "document.sqlite.json-path.path",
                 "The bound SQLite SQL/JSON path requires a root, named members and nonnegative array indices.");
         return occurrence with { JsonTemporalMember = member with { ResolvedPath = path.Value } };

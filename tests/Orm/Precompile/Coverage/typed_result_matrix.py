@@ -90,8 +90,6 @@ def verify_admitted_results(family, active, observations, modes):
             restricted = time_types | {"UInt64", "OffsetTime", "TimestampTz"}
         else:
             restricted = {"OffsetTime", "TimestampTz"}
-            if receiver == "Query":
-                restricted |= time_types
         for target, value in values.items():
             for nullable in ("Optional", "Required"):
                 sql_null = "null" if nullable == "Optional" else "KORM-MAP-003/Read"

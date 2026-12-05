@@ -7,6 +7,7 @@ internal static class MySqlJsonQueryTemporalWriter
 {
     internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
     {
+        if (MySqlBoundJsonQueryTemporal.TryWrite(node, writer)) return true;
         if (node.Returning is not { } target ||
             MySqlJsonTemporal.Store(MySqlJsonTemporal.Optional(target) ?? target) is not { } store ||
             node.Arguments is not [LiteralNode or ParameterNode or ColumnNode, LiteralNode { Value: TypedLiteral.TextValue path }] ||
@@ -41,11 +42,11 @@ internal static class MySqlJsonQueryTemporalWriter
         string alias = MySqlJsonScalarScope.Prefix(node, writer, Unsupported) + (mariaColumn is null ? "j" : "status");
         string present = alias + ".present";
         writer.Write("(SELECT CAST(CASE WHEN " + present + "=0 THEN ");
-        Outcome(node.OnEmpty, empty: true);
+        WriteOutcome(node.OnEmpty, true, present, store, writer);
         if (wire is not null)
             writer.Write(" WHEN " + present + "=1 THEN '" + wire + "'");
         writer.Write(" ELSE ");
-        Outcome(node.OnError, empty: false);
+        WriteOutcome(node.OnError, false, present, store, writer);
         writer.Write(" END AS " + store + ") FROM ");
         // A fixed literal and a fixed selector proved a single result. Keep both
         // SQL defaults in their original lazy branches without sending a possibly
@@ -55,20 +56,20 @@ internal static class MySqlJsonQueryTemporalWriter
         else chain.Write(document, false, writer, keepNumberText: profile.Family == DatabaseFamily.MySql);
         writer.Write(" AS " + alias + ")");
         return true;
+    }
 
-        void Outcome(DocumentOutcome outcome, bool empty)
+    internal static void WriteOutcome(DocumentOutcome outcome, bool empty, string present, string store, ISqlWriter writer)
+    {
+        if (outcome.Policy == DocumentOnOutcome.Error)
         {
-            if (outcome.Policy == DocumentOnOutcome.Error)
-            {
-                if (profile.Family == DatabaseFamily.MariaDb)
-                    writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + present + " IS NOT NULL)");
-                else if (empty)
-                    writer.Write("JSON_VALUE(JSON_OBJECT('present'," + present + "), '$.missing' RETURNING DATE ERROR ON EMPTY)");
-                else writer.Write("CAST(18446744073709551615 AS UNSIGNED)+IF(" + present + " IS NULL,0,1)");
-                return;
-            }
-            MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);
+            if (writer.Profile.Family == DatabaseFamily.MariaDb)
+                writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + present + " IS NOT NULL)");
+            else if (empty)
+                writer.Write("JSON_VALUE(JSON_OBJECT('present'," + present + "), '$.missing' RETURNING DATE ERROR ON EMPTY)");
+            else writer.Write("CAST(18446744073709551615 AS UNSIGNED)+IF(" + present + " IS NULL,0,1)");
+            return;
         }
+        MySqlJsonOutcome.WriteOutcome(writer, MySqlJsonOutcome.Fallback(outcome, store, Unsupported), outcome, store);
     }
 
     // PostgreSQL's temporal input ignores punctuation around a singleton value.

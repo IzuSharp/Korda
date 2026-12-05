@@ -20,7 +20,7 @@ internal static class SqliteJsonFrozenTemporal
         _ => false
     };
 
-    internal static void Validate(JsonText value, JsonTemporalMemberConstraint constraint)
+    internal static void Validate(JsonText value, JsonTemporalMemberConstraint constraint, bool mysql = false)
     {
         ReadOnlyMemory<byte> bytes;
         try
@@ -32,7 +32,7 @@ internal static class SqliteJsonFrozenTemporal
         }
         catch (KordaOrmException error)
         {
-            throw new KordaOrmException("KORM-BIND-005", "Bind", "An initialized SQLite JSON value is required.", error);
+            throw new KordaOrmException("KORM-BIND-005", "Bind", "An initialized JSON value is required.", error);
         }
         using var document = JsonDocument.Parse(bytes);
         var root = document.RootElement;
@@ -44,22 +44,30 @@ internal static class SqliteJsonFrozenTemporal
             if (selected.Count > 1)
             {
                 if (!constraint.IsQuery) return; // JSON_VALUE takes its multi-item error policy.
-                throw Unproven();
+                throw Unproven(mysql);
             }
             item = selected[0];
         }
         else
         {
-            if (root.ValueKind == JsonValueKind.Array) throw Unproven();
+            if (root.ValueKind == JsonValueKind.Array) throw Unproven(mysql);
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty(constraint.Name!, out item)) return;
         }
         if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False) return;
         if (!constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array) return;
-        if (item.ValueKind != JsonValueKind.String) throw Unproven();
+        if (item.ValueKind != JsonValueKind.String) throw Unproven(mysql);
 
-        var text = item.GetString().AsSpan();
+        var selectedText = item.GetString()!;
+        var text = selectedText.AsSpan();
         string kind = constraint.ResultType.Id.Value;
         if (CanonicalShape(text, kind)) return;
+        if (mysql)
+        {
+            if (SqlJsonTemporalContext.Missing(selectedText, kind, constraint.IsQuery) is { } missing)
+                throw new KordaOrmException("KORM-DIALECT-001", "document.mysql-family.json-path." + missing,
+                    "The selected temporal value requires PostgreSQL context unavailable on this connection.");
+            throw Unproven(mysql);
+        }
         var word = text.Trim(' ');
         bool relativeDay = word.Equals("today", StringComparison.OrdinalIgnoreCase) ||
             word.Equals("yesterday", StringComparison.OrdinalIgnoreCase) || word.Equals("tomorrow", StringComparison.OrdinalIgnoreCase);
@@ -76,7 +84,7 @@ internal static class SqliteJsonFrozenTemporal
             DateTime.TryParseExact(word, ["yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd'T'HH:mm:ss.ffffff", "yyyy-MM-dd HH:mm:ss.ffffff"],
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
             throw Context("temporal-session-zone", "An unzoned local calendar requires the session time zone.");
-        throw Unproven();
+        throw Unproven(mysql);
     }
 
     private static bool CanonicalShape(ReadOnlySpan<char> text, string kind)
@@ -107,7 +115,9 @@ internal static class SqliteJsonFrozenTemporal
 
     private static bool DigitsOnly(ReadOnlySpan<char> text) => !text.ContainsAnyExceptInRange('0', '9');
     private static KordaOrmException Context(string kind, string message) => new("KORM-DIALECT-001", "document.sqlite.json-path." + kind, message);
-    private static KordaOrmException Unproven() => Context("temporal-domain", "The selected input does not have a verified SQLite temporal conversion.");
+    private static KordaOrmException Unproven(bool mysql) => new("KORM-DIALECT-001",
+        (mysql ? "document.mysql-family.json-path." : "document.sqlite.json-path.") + "temporal-domain",
+        "The selected input does not have a verified temporal conversion.");
 
     internal static bool ShortDates(ReadOnlySpan<char> input, out DateOnly? mdy, out DateOnly? dmy, out DateOnly? ymd)
     {
