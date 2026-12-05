@@ -50,6 +50,14 @@ internal static class MySqlOutcomeRuleCases
                 throw new Exception("Invalid numeric query rule produced SQL.");
             }
         }
+        var valueRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.checked-path.number");
+        var invalidValueRule = profile with { Rules = new WrongRule(valueRule with { Phase = ExpansionPhase.AfterDialect }) };
+        var dynamicValue = Sql.JsonValue(document, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32);
+        bool refused = false;
+        try { _ = new TestWriter(invalidValueRule, _ => throw new Exception("Rejected numeric selector read an operand.")).Render(dynamicValue.Node); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule")
+        { refused = true; }
+        if (!refused) throw new Exception("A numeric JSON_VALUE accepted a changed selection rule.");
         var numberRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.required-number");
         CheckRequiredValue(numberRule, SqlTypes.Int8, SqlTypes.NullableInt8, (sbyte)-1);
         CheckRequiredValue(numberRule, SqlTypes.UInt8, SqlTypes.NullableUInt8, (byte)1);

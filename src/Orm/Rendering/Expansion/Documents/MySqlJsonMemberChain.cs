@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Korda.Orm;
 
-internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberChain.Step> Steps)
+internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberChain.Step> Steps) : MySqlJsonSelection
 {
     internal abstract record Step;
     internal sealed record Filter(MySqlJsonFilter Predicate) : Step;
@@ -106,30 +106,15 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         return steps.Count > 1 || steps is [ItemMethod] or [Filter] ? new(strict, steps) : null;
     }
 
-    // A non-scalar JSON item enters the existing checked numeric conversion's ON ERROR
-    // arm. A missing item and a present JSON null keep their distinct presence flags.
-    internal void WriteScalarInput(SqlNode document, ISqlWriter writer, bool keepNumberText = false)
-    {
-        writer.Write("(SELECT CASE WHEN matched.present=0 THEN 0 ELSE 1 END AS present, " +
-            "CASE WHEN matched.present IN (0,1) THEN matched.v ELSE JSON_ARRAY() END AS v FROM ");
-        Write(document, false, writer, keepNumberText);
-        writer.Write(" AS matched)");
-    }
-
-    internal void WriteMariaScalarSources(SqlNode document, string prefix, string columns, ISqlWriter writer)
+    internal override void WriteMariaScalarSources(SqlNode document, string prefix, string columns, ISqlWriter writer)
     {
         if (document is ColumnNode column)
-        {
             MariaJsonColumnMembers.WriteSources(column, this, prefix, writer, columns);
-            return;
-        }
-        writer.Write("(SELECT picked.present,decoded.* FROM ");
-        WriteScalarInput(document, writer);
-        writer.Write(" AS picked CROSS JOIN JSON_TABLE(COALESCE(picked.v,'null'),'$' COLUMNS(v JSON PATH '$'" +
-            columns + ")) AS decoded) AS " + prefix + "j");
+        else
+            base.WriteMariaScalarSources(document, prefix, columns, writer);
     }
 
-    internal void Write(SqlNode document, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
+    internal override void Write(SqlNode document, bool wrapped, ISqlWriter writer, bool keepNumberText = false)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
