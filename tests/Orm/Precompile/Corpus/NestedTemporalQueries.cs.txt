@@ -4,6 +4,11 @@ using Korda.Orm.Execution;
 
 internal static class NestedTemporalQueries
 {
+    internal static DateOnly? FrozenUnwrappedWildcard(OrmSession session, Func<JsonText?> document) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document()), Sql.Literal("$.v[*].a")).Returning(SqlTypes.NullableDate)
+            .WithoutWrapper().DefaultOnEmpty(Sql.Literal((DateOnly?)new DateOnly(1991,1,1), SqlTypes.NullableDate))
+            .DefaultOnError(Sql.Literal((DateOnly?)new DateOnly(1992,1,1), SqlTypes.NullableDate))).Where(Sql.True()).Single(session);
+
     internal static DateOnly? FrozenStrictIndex(OrmSession session, Func<JsonText?> document) =>
         Sql.Select(Sql.JsonQuery(Sql.Value(document()), Sql.Literal("strict $.dates[1].v")).Returning(SqlTypes.NullableDate)
             .DefaultOnEmpty(Sql.Literal((DateOnly?)new DateOnly(1991,1,1), SqlTypes.NullableDate))

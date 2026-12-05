@@ -32,6 +32,8 @@ public sealed record JsonTemporalMemberConstraint(string? Name, SqlTypeDescripto
     public SlotId? PathSlot { get; init; }
     /// <summary>A fixed root, member or index path when no single lax member name identifies the selector.</summary>
     public string? LiteralPath { get; init; }
+    /// <summary>Multiple items take this unwrapped JSON_QUERY's path error before its result conversion.</summary>
+    public bool UnwrappedQuery { get; init; }
     internal string? ResolvedPath { get; init; }
 
     internal bool HasSingleSelector => (Name is null ? 0 : 1) + (PathSlot.HasValue ? 1 : 0) + (LiteralPath is null ? 0 : 1) == 1;

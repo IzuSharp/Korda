@@ -94,15 +94,17 @@ internal static partial class StaticTemplateEmitter
     private static string Parameters(RenderedPlan template, PostgresDeclarationRecipe? portable = null) =>
         string.Join(", ", template.Parameters.Select(p =>
         {
-            string path = p.JsonTemporalMember switch
+            string member = string.Empty;
+            if (p.JsonTemporalMember is { } selected)
             {
-                { PathSlot: { } selector } => FormattableString.Invariant($" {{ PathSlot = new {Orm}SlotId({selector.Value}L) }}"),
-                { LiteralPath: { } selector } => $" {{ LiteralPath = {Literal(selector)} }}",
-                _ => ""
-            };
-            string member = p.JsonTemporalMember is { } selected
-                ? $", JsonTemporalMember = new {Orm}JsonTemporalMemberConstraint({Literal(selected.Name)}, {Descriptor(selected.ResultType, null, portable)}, {(selected.IsQuery ? "true" : "false")}){path}"
-                : string.Empty;
+                List<string> options = [];
+                if (selected.PathSlot is { } pathSlot)
+                    options.Add(FormattableString.Invariant($"PathSlot = new {Orm}SlotId({pathSlot.Value}L)"));
+                if (selected.LiteralPath is { } literalPath) options.Add($"LiteralPath = {Literal(literalPath)}");
+                if (selected.UnwrappedQuery) options.Add("UnwrappedQuery = true");
+                string initializer = options.Count == 0 ? "" : " { " + string.Join(", ", options) + " }";
+                member = $", JsonTemporalMember = new {Orm}JsonTemporalMemberConstraint({Literal(selected.Name)}, {Descriptor(selected.ResultType, null, portable)}, {(selected.IsQuery ? "true" : "false")}){initializer}";
+            }
             return FormattableString.Invariant(
                 $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, null, portable)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint}{member} }}");
         }));

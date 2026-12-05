@@ -69,6 +69,12 @@ internal static partial class Program
             ("$.\"a.b\"", """[{},{"a.b":"2024-02-29"}]""", leap),
             ("strict $.\"a.b\"", """[{"a.b":"now"}]""", error),
             ("$.\"a.b\"[1].v", """{"a.b":[{"v":"now"},{"v":"2024-02-29"}]}""", leap),
+            ("$.v[*]", """{"v":["2024-02-29"]}""", leap),
+            ("$.v[*]", """{"v":"2024-02-29"}""", leap),
+            ("$.v[*]", """{"v":["now","2024-02-29"]}""", error),
+            ("$.v[*]", """{"v":[]}""", empty),
+            ("$.v[*].a", """{"v":[{},{"a":"2024-02-29"}]}""", leap),
+            ("strict $.v[*].a", """{"v":[{},{"a":"now"}]}""", error),
             ("strict $.absent", """{"x":"now"}""", error),
             ("$", "\"2024-02-29\"", leap)
         })
@@ -139,6 +145,18 @@ internal static partial class Program
                 throw new InvalidOperationException("The UTC carrier accepted an instant outside years 1 through 9999.");
             }
         }
+
+        var always = SqlRenderer.Render(Sql.Select(scalar).Where(Sql.True()), profile);
+        Check(always.Bind(ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"calendar.day":"2024-02-29"}"""))).Single(session) == leap);
+        var wrapped = Sql.JsonQuery(document, Sql.Literal("$.v[*]")).Returning(SqlTypes.NullableDate)
+            .WithConditionalWrapper().NullOnError();
+        var multiple = ParameterValues.Empty.With(input, (JsonText?)Sql.Json("""{"v":["now","2024-02-29"]}"""));
+        try
+        {
+            SqlRenderer.Render(Sql.Select(wrapped), profile).Bind(multiple);
+            throw new InvalidOperationException("A wrapped multi-item conversion used the unwrapped cardinality rule.");
+        }
+        catch (KordaOrmException exception) when (exception.Operation == "document.sqlite.json-path.temporal-domain") { }
 
         // The engine can skip a filtered projection entirely. Its temporal
         // operator cannot use the eager document constraint.

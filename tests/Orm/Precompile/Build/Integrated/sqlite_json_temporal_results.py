@@ -123,6 +123,16 @@ foreach (int limit in new[] { 32766, 41 })
                 read(owner, () => Document("""[{"dates":[{"v":"now"},{"v":"now"}]}]""")) != new DateOnly(1992,1,1) ||
                 visits != 2) throw new InvalidDataException("Strict JSON selection inspected a skipped member or repeated a capture.");
         }
+        foreach (var read in new Func<OrmSession,Func<JsonText?>,DateOnly?>[] {
+            NestedTemporalQueries.FrozenUnwrappedWildcard, OriginalNestedTemporalQueries.FrozenUnwrappedWildcard })
+        {
+            int visits = 0;
+            JsonText? Document(string text) { visits++; return Sql.Json(text); }
+            if (read(owner, () => Document("""{"v":[{},{"a":"2024-02-29"}]}""")) != new DateOnly(2024,2,29) ||
+                read(owner, () => Document("""{"v":[{"a":"now"},{"a":"2024-02-29"}]}""")) != new DateOnly(1992,1,1) ||
+                read(owner, () => Document("""{"v":[]}""")) != new DateOnly(1991,1,1) || visits != 3)
+                throw new InvalidDataException("The unwrapped wildcard inspected a discarded match or took the wrong path outcome.");
+        }
         void Frozen<T>(Func<OrmSession,Func<JsonText?>,T?>[] calls, string text, T expected) where T : struct
         {
             foreach (var read in calls)
@@ -417,5 +427,5 @@ CONTEXT_CALLS
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     sites = check_context_manifest(sites)
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 105 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 210 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 105
+    assert len(primary) == 106 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 212 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 106

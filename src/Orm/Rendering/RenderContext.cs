@@ -58,7 +58,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     // Checking a document before opening the command requires an expression
     // that executes even on otherwise empty inputs. A bare scalar SELECT has one row.
     internal bool IsSingleProjection(SqlNode expression) => root is SelectNode
-        { Projection: [var projection], From: null or NoTableNode, Where: null, Having: null, Qualify: null,
+        { Projection: [var projection], From: null or NoTableNode, Where: null or TruthNode { Value: true }, Having: null, Qualify: null,
           Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true, OrderBy.IsEmpty: true, Ctes.IsEmpty: true,
           Distinct.Kind: SelectDistinctKind.All, Hint: null, LockClause: null, Limit: null, Offset: null, Seek: null } &&
         ReferenceEquals(projection.Expression is AliasNode alias ? alias.Expression : projection.Expression, expression);

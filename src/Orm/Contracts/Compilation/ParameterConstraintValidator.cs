@@ -10,7 +10,8 @@ internal static class ParameterConstraintValidator
         if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonTemporalMember)
         {
             if (occurrence.JsonTemporalMember is not { ResultType: { } result } member || !member.HasSingleSelector ||
-                member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath) ||
+                member.UnwrappedQuery && !member.IsQuery ||
+                member.LiteralPath is { } fixedPath && !SqliteMemberIndexPath.Accepts(fixedPath, allowArrayWildcard: true) ||
                 !SqliteJsonFrozenTemporal.Supports(result) || occurrence.ElementIndex != -1 || occurrence.Type.Id.Value != "json" ||
                 occurrence.Type.ClrIdentity != (occurrence.Type.Nullability == SqlNullability.Nullable ? NullableJsonIdentity : JsonIdentity))
                 throw Diagnostics.Conflict();

@@ -45,7 +45,7 @@ internal static class SqliteJsonFrozenTemporal
             if (selected.Count == 0) return;
             if (selected.Count > 1)
             {
-                if (!constraint.IsQuery) return; // JSON_VALUE takes its multi-item error policy.
+                if (!constraint.IsQuery || constraint.UnwrappedQuery) return; // Cardinality takes the path error before conversion.
                 throw Unproven();
             }
             item = selected[0];
