@@ -121,6 +121,9 @@ internal static partial class ArrayQueryCases
                 DateOnly? Captured(OrmSession s, JsonText? doc, string selector, DateOnly? fallback) =>
                     Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Value(selector, SqlTypes.Text))
                         .Returning(SqlTypes.NullableDate).DefaultOnError(Sql.Value(fallback))).Single(s);
+                DateOnly Query(OrmSession s, DateOnly? input, DateOnly fallback) =>
+                    Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.Value(input)), Sql.Literal("$[0]"))
+                        .Returning(SqlTypes.Date).DefaultOnError(Sql.Value(fallback))).Single(s);
                 TimeOnly Changing(OrmSession s, JsonText? doc, TimeOnly fallback, int digits) =>
                     Sql.Select(Sql.JsonValue(Sql.Value(doc), Sql.Literal("$.v")).Returning(SqlTypes.Time.Precision(3))
                         .DefaultOnError(Sql.Value(fallback, SqlTypes.Time.Precision(digits)))).Single(s);
@@ -131,9 +134,9 @@ internal static partial class ArrayQueryCases
         var temporalSites = FluentFrontend.Analyze(temporalCompilation, temporalTree, temporalTree.FilePath,
             Convert.ToHexStringLower(temporalSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, mysqlProfiles,
             MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).ToArray();
-        if (temporalSites.Length != 4 || temporalSites[3].Plan is not null || temporalSites[3].Diagnostic?.Code != "ORMPC012")
+        if (temporalSites.Length != 5 || temporalSites[4].Plan is not null || temporalSites[4].Diagnostic?.Code != "ORMPC012")
             throw new InvalidDataException("Unexpected temporal capture classification: " + string.Join(", ", temporalSites.Select(s => s.Diagnostic)));
-        foreach (var site in temporalSites.Take(3))
+        foreach (var site in temporalSites.Take(4))
         {
             if (site.Plan is not { } plan || plan.Variants.Single().Templates.Count != mysqlProfiles.Length ||
                 !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(temporalCompilation, plan, out var edit, out _))

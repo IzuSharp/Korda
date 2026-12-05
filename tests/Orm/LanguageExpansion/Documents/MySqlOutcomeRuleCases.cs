@@ -63,6 +63,18 @@ internal static class MySqlOutcomeRuleCases
         try { _ = new TestWriter(temporalSelection, _ => throw new Exception("Rejected temporal selector read an operand.")).Render(dynamicDate.Node);
             throw new Exception("A numeric selection rule authorized a temporal JSON_VALUE."); }
         catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.returning.unimplemented-or-invalid-rule") { }
+        var dates = Sql.JsonArray(Sql.Value(new DateOnly(2024, 2, 29)));
+        var dateQuery = Sql.JsonQuery(dates, Sql.Literal("$[0]")).Returning(SqlTypes.Date);
+        var dateRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-query.constructed-temporal");
+        foreach (var invalid in new[] { dateRule with { Phase = ExpansionPhase.AfterDialect },
+            dateRule with { LoweringRuleId = "document.mysql-family.required-temporal" } })
+        {
+            var changed = profile with { Rules = new WrongRule(invalid) };
+            try { _ = new TestWriter(changed, _ => throw new Exception("Rejected temporal rule visited an operand.")).Render(dateQuery.Node); }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.returning.unimplemented-or-invalid-rule") { continue; }
+            throw new Exception("An invalid temporal JSON_QUERY rule produced SQL.");
+        }
         var numberRule = ExpansionCatalog.Describe(profile).Require("document.returning", "json-value.required-number");
         CheckRequiredValue(numberRule, SqlTypes.Int8, SqlTypes.NullableInt8, (sbyte)-1);
         CheckRequiredValue(numberRule, SqlTypes.UInt8, SqlTypes.NullableUInt8, (byte)1);
