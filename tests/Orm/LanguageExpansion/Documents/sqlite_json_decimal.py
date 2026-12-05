@@ -221,6 +221,10 @@ def verify_integer_sequences(directory, run=None):
                 sql = (directory / f"sqlite-json-integer-sequence-{name}-{mode}.sql").read_text()
                 actual = db.execute("SELECT n, typeof(n) FROM (" + sql + ")").fetchone()
                 assert actual == (expected, "integer" if expected is not None else "null"), (mode, path, actual)
+                db.execute("CREATE TEMP VIEW observed AS " + sql)
+                viewed = db.execute("SELECT n, typeof(n) FROM observed WHERE n IS ?", (expected,)).fetchone()
+                db.execute("DROP VIEW observed")
+                assert viewed == actual, (mode, path, viewed)
         if run:
             doc = """'{"ids":[-9223372036854775808,9007199254740993,9007199254740992,null],"bag":{"a":7,"b":9}}'::jsonb"""
             rows = ",".join(f"({i},'{path}')" for i, (_, path, _) in enumerate(vectors))
