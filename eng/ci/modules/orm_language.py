@@ -168,6 +168,8 @@ def select(paths, entries, old_entries):
             suites = set(fixtures)
         elif path == "eng/ci/modules/orm_language_servers.py":
             suites = set(SERVER_SUITES)
+        elif path == "src/Orm/Contracts/Compilation/SqlJsonElapsedInput.cs":
+            suites = {"documents", "documents.postgres", "documents.mysql", "documents.mariadb"}
         elif path.startswith(TESTS):
             relative = path[len(TESTS):]
             named = TEST_DIRS.get(relative.split("/")[0].lower()) or TEST_FILES.get(relative)

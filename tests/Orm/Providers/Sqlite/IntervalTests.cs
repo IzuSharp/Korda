@@ -63,6 +63,8 @@ internal static partial class Program
             }
         }
 
+        VerifyFrozenElapsed(session, services);
+
         var duration = TimeSpan.FromTicks(-12_340);
         using var command = connection.CreateCommand();
         ParameterOccurrence occurrence = new(default, -1, 0, "duration", SqlTypes.DayToSecond.Descriptor);
@@ -88,5 +90,52 @@ internal static partial class Program
         var ticks = SqlTypes.Define<TimeSpan>(milliseconds with { Facets = new(Precision: 7) }, static value => value);
         Throws("KORM-DIALECT-001", () => services.BindReader<TimeSpan>(ticks.Descriptor, conversion));
         Throws("KORM-DIALECT-001", () => services.ValidateParameter(ticks.Descriptor));
+    }
+
+    private static void VerifyFrozenElapsed(OrmSession session, SqliteServices services)
+    {
+        var document = Sql.Param("source", SqlTypes.Nullable(AdvancedTypeCatalog.Json));
+        var selector = Sql.Param("selector", SqlTypes.Text);
+        var type = SqlTypes.Define(SqlTypes.NullableDayToSecond.Descriptor with { Facets = new(Precision: 3) },
+            SqlTypes.NullableDayToSecond);
+        var doc = Sql.Value(document);
+        var path = Sql.Value(selector);
+        var wrapped = Sql.JsonQuery(doc, path).WithUnconditionalWrapper().Returning(type);
+        var field = wrapped.DefaultOnEmpty(Sql.Literal((TimeSpan?)TimeSpan.FromMinutes(1), type))
+            .DefaultOnError(Sql.Literal((TimeSpan?)TimeSpan.FromMinutes(2), type));
+        var template = SqlRenderer.Render(Sql.Select(field), services.Profile);
+        var input = ParameterValues.Empty.With(document, (JsonText?)Sql.Json(
+            """{"v":"-1 day +02:03:04.555555","a":[[12]],"unknown":"-1 day 02:03:04","n":null}"""));
+        Check(template.Bind(input.With(selector, "$.v")).Single(session) == TimeSpan.FromMilliseconds(-79_015_444));
+        Check(template.Bind(input.With(selector, "$.a")).Single(session) == TimeSpan.FromSeconds(12));
+        Check(template.Bind(input.With(selector, "$.missing")).Single(session) == TimeSpan.FromMinutes(1));
+        Check(template.Bind(input.With(selector, "strict $.missing")).Single(session) == TimeSpan.FromMinutes(2));
+        Check(template.Bind(input.With(selector, "$.n")).Single(session) == TimeSpan.FromMinutes(2));
+        try
+        {
+            template.Bind(input.With(selector, "$.unknown"));
+            throw new InvalidOperationException("A selected interval with an unproven interpretation was accepted.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "document.sqlite.json-path.returning") { }
+
+        var scalar = Sql.JsonValue(doc, Sql.Literal("$.v")).Returning(SqlTypes.NullableDayToSecond).NullOnError();
+        var checkedRead = SqlRenderer.Render(Sql.Select(scalar), services.Profile);
+        foreach (string lexeme in new[] { "922337203685.477580", "922337203685.477581" })
+        {
+            var values = ParameterValues.Empty.With(document, (JsonText?)Sql.Json("{\"v\":" + lexeme + "}"));
+            if (lexeme.EndsWith("580", StringComparison.Ordinal))
+                Check(checkedRead.Bind(values).Single(session) == TimeSpan.FromTicks(9_223_372_036_854_775_800));
+            else
+            {
+                try
+                {
+                    _ = checkedRead.Bind(values).Single(session);
+                    throw new InvalidOperationException("The frozen interval escaped the checked TimeSpan reader.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-MAP-002" && error.ColumnOrdinal == 0) { }
+            }
+        }
+        var page = Sql.Select(field).LimitLiteral(0);
+        Check(SqlRenderer.Render(page, services.Profile).Bind(input.With(selector, "$.unknown")).ToList(session).Count == 0);
     }
 }

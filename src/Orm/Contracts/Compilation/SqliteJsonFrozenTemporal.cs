@@ -5,10 +5,13 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonFrozenTemporal
 {
-    internal static bool Supports(SqlTypeDescriptor result) => result.Id.Value switch
+    internal static bool Supports(SqlTypeDescriptor result, bool sqlite = false) => result.Id.Value switch
     {
         "date" => result.Facets is { Length: null, Precision: null, Scale: null, ElementType: null, Domain: null } &&
             result.ClrIdentity == ClrTypeIdentity.FromRuntime(result.Nullability == SqlNullability.Nullable ? typeof(DateOnly?) : typeof(DateOnly)),
+        "interval-day-second" when sqlite => result.Facets is
+            { Length: null, Precision: null or (>= 0 and <= 6), Scale: null, ElementType: null, Domain: null } &&
+            result.ClrIdentity == ClrTypeIdentity.FromRuntime(result.Nullability == SqlNullability.Nullable ? typeof(TimeSpan?) : typeof(TimeSpan)),
         "time" or "timestamp" or "timestamptz" => result.Facets is
             { Length: null, Precision: >= 0 and <= 6, Scale: null, ElementType: null, Domain: null } && result.ClrIdentity ==
             ClrTypeIdentity.FromRuntime((result.Id.Value, result.Nullability) switch
@@ -55,6 +58,7 @@ internal static class SqliteJsonFrozenTemporal
             if (selected.Count > 1)
             {
                 if (!constraint.IsQuery || constraint.UnwrappedQuery) return; // Cardinality precedes temporal conversion.
+                if (constraint.ResultType.Id.Value == "interval-day-second") throw UnprovenElapsed();
                 throw Unproven(mysql);
             }
             item = selected[0];
@@ -62,6 +66,16 @@ internal static class SqliteJsonFrozenTemporal
         else
         {
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty(constraint.Name!, out item)) return;
+        }
+        if (constraint.ResultType.Id.Value == "interval-day-second")
+        {
+            if (constraint.IsQuery)
+                while (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() == 1) item = item[0];
+            if (item.ValueKind is JsonValueKind.Null or JsonValueKind.True or JsonValueKind.False ||
+                !constraint.IsQuery && item.ValueKind is JsonValueKind.Object or JsonValueKind.Array ||
+                SqlJsonElapsedInput.TryMicroseconds(item, constraint.ResultType.Facets.Precision ?? 6, out _, requireInt64DayPart: true))
+                return;
+            throw UnprovenElapsed();
         }
         // PostgreSQL's date input ignores the punctuation of singleton arrays.
         // VALUE still treats a selected container as a SQL/JSON conversion error.
@@ -195,6 +209,9 @@ internal static class SqliteJsonFrozenTemporal
         JsonValueKind.Array => item.EnumerateArray().Any(child => ContainsContextDependentString(child, kind)),
         _ => false
     };
+
+    private static KordaOrmException UnprovenElapsed() => new("KORM-DIALECT-001", "document.sqlite.json-path.returning",
+        "The selected item does not establish an elapsed-time result.");
 
     private static KordaOrmException MissingContext(bool mysql, string reason) => new("KORM-DIALECT-001",
         ProviderPrefix(mysql) + reason, "The selected temporal value requires PostgreSQL context unavailable on this connection.");

@@ -208,7 +208,7 @@ _SOURCES = {
         "SqliteJsonInputDomain.cs", "SqliteJsonStoredFloat.cs", "SqliteJsonStoredInteger.cs", "SqliteJsonFloatingNumber.cs", "SqliteJsonFloatingResult.cs",
         "SqliteJsonIntegerWriter.cs", "SqliteJsonTemporalReturning.cs", "SqliteJsonNumericStep.cs", "SqliteJsonFilter.cs",
         "SqliteJsonAbsoluteDate.cs", "SqliteJsonObjectMembers.cs", "SqliteJsonOrderedComparison.cs",
-        "SqliteJsonPathWriter.cs",
+        "SqliteJsonPathWriter.cs", "SqliteJsonBoundInterval.cs",
     )},
     _RENDER + "Documents/PostgresJsonPathDefaults.cs": (_PG_DOC,),
     _RENDER + "Documents/PostgresIntegerRangeResult.cs": (_PG_DOC,),

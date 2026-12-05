@@ -58,7 +58,7 @@ internal static class SqliteJsonPathWriter
         bool temporalDocument = false;
         JsonTemporalMemberConstraint? boundTemporalMember = null;
         bool fromTable = false;
-        bool? frozenProjection = temporal is not null && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
+        bool? frozenProjection = (temporal is not null || interval) && document is ParameterNode { ConversionId: null, Constraint: ParameterValueConstraint.None } &&
             writer is RenderContext ctx ? ctx.FrozenProjectionRuns(node, out fromTable) : null;
         // A database table can be empty. A frozen DATE with an absolute member
         // is safe in either case; a possible dependency on session context is not proof
@@ -97,7 +97,7 @@ internal static class SqliteJsonPathWriter
             ? !dynamicPath && SqliteJsonIntegerWriter.SelectsIntegralScalar(document, steps)
             : SqliteJsonIntegerWriter.IntegralConstructor(document, steps, dynamicPath));
         bool intervalArrays = query && interval && !constructedInterval && SqliteJsonIntegerWriter.IntegerArraySequence(document, steps, dynamicPath);
-        if (interval && !boundedIntegerItem && !wideInterval && !nontemporalItem && fixedInterval is null && !constructedInterval && !intervalArrays)
+        if (interval && boundTemporalMember is null && !boundedIntegerItem && !wideInterval && !nontemporalItem && fixedInterval is null && !constructedInterval && !intervalArrays)
             throw Reject("returning", "The selected item does not establish an elapsed-time result.");
         if (temporal is not null && boundTemporalMember is null && !integerTemporal && !storedDate && !nontemporalItem && (dynamicPath || !temporal.Proves(document, steps, out temporalChoice, out convertsCalendar)))
         {
@@ -185,8 +185,10 @@ internal static class SqliteJsonPathWriter
             if (query && binary) RequireResult("serialized-binary", "document.sqlite.json1-serialized-result");
             if (literalFloat) RequireResult((literalNumberText ? "literal-scalar-number." : "literal-number.") + (single ? "float32" : "float64"),
                 single ? "document.sqlite.json1-serialized-number-to-binary32" : "document.sqlite.json1-serialized-number-to-binary64");
-            if (boundTemporalMember is not null) RequireResult((boundTemporalMember.Name is null ? "bound-path-" : "bound-member-") + temporal!.Kind, "document.sqlite.json1-typed-temporal");
+            if (boundTemporalMember is not null && temporal is not null)
+                RequireResult((boundTemporalMember.Name is null ? "bound-path-" : "bound-member-") + temporal.Kind, "document.sqlite.json1-typed-temporal");
             if (fixedInterval.HasValue) RequireResult("literal-interval-day-second", "document.sqlite.json1-literal-interval");
+            else if (interval && boundTemporalMember is not null) RequireResult("bound-interval-day-second", "document.sqlite.json1-bound-interval");
             else if (intervalArrays) RequireResult("constructed-array-interval", "document.sqlite.json1-array-interval");
             else if (constructedInterval) RequireResult("constructed-integer-interval", "document.sqlite.json1-integer-interval");
             else if (interval) RequireResult(nontemporalItem ? "noninterval-items" : wideInterval ? "bigint-interval-day-second" : "integer-interval-day-second",
@@ -311,6 +313,8 @@ internal static class SqliteJsonPathWriter
                 SqlJsonFixedMatch.Error => failure,
                 _ => "'" + selected.Microseconds.ToString(System.Globalization.CultureInfo.InvariantCulture) + "'"
             });
+        else if (interval && boundTemporalMember is not null)
+            SqliteJsonBoundInterval.Write(query, node.ResultType.Facets.Precision ?? 6, writer);
         else if (intervalArrays) SqliteJsonIntegerWriter.WriteIntervalArray("j", writer);
         else if (wideInterval || constructedInterval)
             SqliteJsonIntegerWriter.WriteInterval(query, constructedInterval, writer);
