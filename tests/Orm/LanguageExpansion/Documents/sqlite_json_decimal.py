@@ -12,6 +12,7 @@ def reference_rows(run, rows, expression):
 
 
 def verify(directory, run):
+    verify_integer_selection(directory, run)
     tokens = ["1", "-0", "0e200", "7.0", "0.0001", "0.00001", "-1e-28", "1.2500e-5",
               "1.249999999999999999999999999999", "-1.245", "1.245", "0.00499999999999",
               "0.0050000000000000000000000001", "1.234567890123456789012345678",
@@ -169,7 +170,39 @@ def verify_bounded_integers(directory, run, db):
             FROM (VALUES (1,1),(2,0),(3,NULL)) input(i,e)"""))
         assert [v for (v,) in db.execute(sql + " ORDER BY rowid")] == [int(v) for v in expected]
 
+def verify_integer_selection(directory, run=None):
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE decimal_inputs(d TEXT, e INTEGER)")
+        for receiver in ("value", "query"):
+            vectors = []
+            for pick in (0, 1):
+                selected = -9223372036854775808 if pick else 9007199254740993
+                for path, expected in (("$.ids[0]", selected), ("$.ids[1]", 9223372036854775807),
+                                       ("$.ids[2]", None if receiver == "value" else -73), ("$.ids[3]", 71),
+                                       ("$.missing", 71), ("strict $.missing", -73), ("$", -73), ("$.ids", -73)):
+                    vectors.append((pick, path, expected))
+            for source in ("fixed", "row", "bound"):
+                sql = (directory / f"sqlite-json-integer-selection-{source}-{receiver}.sql").read_text()
+                for pick, path, expected in vectors:
+                    if source == "fixed" and path != "$.ids[0]":
+                        continue
+                    db.execute("DELETE FROM decimal_inputs")
+                    db.execute("INSERT INTO decimal_inputs VALUES(?,?)", (path, pick))
+                    actual = db.execute("SELECT n, typeof(n) FROM (" + sql + ")",
+                                        (path,) if source == "bound" else ()).fetchone()
+                    assert actual == (expected, "integer" if expected is not None else "null"), (source, receiver, path, actual)
+            if run:
+                values = ",".join(f"({i},{pick},'{path}')" for i, (pick, path, _) in enumerate(vectors))
+                doc = """jsonb_build_object('ids', jsonb_build_array(
+                    coalesce(NULL::bigint, CASE WHEN pick=1 THEN '-9223372036854775808'::bigint ELSE 9007199254740993 END),
+                    9223372036854775807, NULL))"""
+                physical = json.loads(run(f"""SELECT json_agg(JSON_{receiver}({doc}, p::jsonpath RETURNING numeric
+                    DEFAULT 71 ON EMPTY DEFAULT -73 ON ERROR) ORDER BY n) FROM (VALUES {values}) input(n,pick,p)"""))
+                assert physical == [expected for _, _, expected in vectors], (receiver, physical)
+
+
 def verify_local(directory):
+    verify_integer_selection(directory)
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE decimal_inputs(d TEXT,e,r)")
         db.executemany("INSERT INTO decimal_inputs VALUES(?,?,?)", [

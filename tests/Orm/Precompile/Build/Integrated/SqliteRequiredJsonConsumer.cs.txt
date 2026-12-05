@@ -77,6 +77,41 @@ internal static class SqliteRequiredJsonConsumer
             if (read(session, 1, () => null, () => 7) is not null)
                 throw new InvalidDataException("A selected JSON null became an integer.");
         }
+        foreach (var read in new Func<OrmSession, int, Func<long?>, Func<long?>, System.Numerics.BigInteger?>[] {
+            SqliteRequiredJsonQueries.IntegerScalarChoice, OrdinarySqliteRequiredJsonQueries.IntegerScalarChoice })
+        {
+            var order = new List<string>();
+            long? Capture(string name, long? value) { order.Add(name); return value; }
+            if (read(session, 1, () => Capture("min", long.MinValue), () => Capture("odd", 9007199254740993L)) != long.MinValue ||
+                !order.SequenceEqual(["min", "odd"]) || read(session, 0, () => null, () => 9007199254740993L) != 9007199254740993L ||
+                read(session, 1, () => null, () => 17) != 19)
+                throw new InvalidDataException("Integer scalar selection changed capture order, COALESCE, or exact digits.");
+        }
+        foreach (var read in new Func<OrmSession, string, long?, long?, System.Numerics.BigInteger?>[] {
+            SqliteRequiredJsonQueries.IntegerBoundValue, OrdinarySqliteRequiredJsonQueries.IntegerBoundValue })
+        {
+            if (read(session, "$[0]", long.MinValue, null) != long.MinValue ||
+                read(session, "$[1]", null, long.MaxValue) != long.MaxValue ||
+                read(session, "$[0]", null, 19) is not null || read(session, "$[2]", 1, 2) is not null)
+                throw new InvalidDataException("The bound integer selector lost its value or NULL outcome.");
+            try { read(session, "$", 1, 2); throw new InvalidDataException("The container was read as an integer."); }
+            catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1) { }
+        }
+        using (var route = connection.CreateCommand())
+        {
+            route.CommandText = "CREATE TEMP TABLE integer_routes(p TEXT); INSERT INTO integer_routes VALUES('$[1]')";
+            route.ExecuteNonQuery();
+            foreach (var read in new Func<OrmSession, long?, long?, System.Numerics.BigInteger?>[] {
+                SqliteRequiredJsonQueries.IntegerRowQuery, OrdinarySqliteRequiredJsonQueries.IntegerRowQuery })
+            {
+                if (read(session, long.MinValue, 9007199254740993L) != 9007199254740993L)
+                    throw new InvalidDataException("The row-selected JSON_QUERY integer lost precision.");
+                try { read(session, long.MinValue, null); throw new InvalidDataException("A serialized JSON null was read as an integer."); }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1) { }
+            }
+            route.CommandText = "DROP TABLE integer_routes";
+            route.ExecuteNonQuery();
+        }
         foreach (var read in new Func<OrmSession, JsonText?, string?>[] { SqliteRequiredJsonQueries.SerializedText, OrdinarySqliteRequiredJsonQueries.SerializedText })
             if (read(session, Sql.Json("""{"n":["🚀"]}""")) != "\"🚀\"" || read(session, Sql.Json("""{"n":[1,2]}""")) != "[1, 2]" ||
                 read(session, Sql.Json("""{"n":[1,2,3]}""")) != "bad" || read(session, Sql.Json("{}")) is not null)

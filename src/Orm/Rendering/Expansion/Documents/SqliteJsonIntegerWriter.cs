@@ -14,8 +14,17 @@ internal static class SqliteJsonIntegerWriter
         return null;
     }
 
-    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
+    internal static bool FitsSqliteInteger(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool dynamicPath)
     {
+        static bool Bounded(SqlNode item) => item is not ParameterNode { ConversionId: not null } &&
+            SqlSemanticBuilder.RelationalFieldType(item) is { } type && Bounds(type).HasValue;
+        // A bound or row member/index path may reach any leaf or a container.
+        // The numeric conversion sends containers to ON ERROR on both receivers.
+        if (dynamicPath || steps.All(step => step.Kind is '.' or '['))
+        {
+            if (SqliteJsonFixedInput.EveryScalarLeaf(document, Bounded)) return true;
+            if (dynamicPath) return false;
+        }
         // Filters keep their input item intact, including a signed range established
         // by size(), integer() or bigint(). A later transformation starts a new proof.
         for (int index = steps.Count - 1; index >= 0; index--)
@@ -25,9 +34,8 @@ internal static class SqliteJsonIntegerWriter
         }
         return SqliteJsonFixedInput.EveryBranch(document, leaf =>
         {
-            var item = SqliteJsonFixedInput.Select(leaf, steps, allowScalarFilters: true);
-            return item is not null && SqlSemanticBuilder.RelationalFieldType(item)?.Id.Value is
-                "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64";
+            var item = SqliteJsonFixedInput.Select(leaf, steps, allowScalarFilters: true, allowScalarChoices: true);
+            return item is not null && SqliteJsonFixedInput.EveryBranch(item, Bounded);
         });
     }
 
