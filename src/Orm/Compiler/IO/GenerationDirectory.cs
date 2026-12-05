@@ -72,8 +72,9 @@ internal static class GenerationDirectory
             {
                 token.ThrowIfCancellationRequested();
                 if (!doc.Name.EndsWith(".cs", StringComparison.Ordinal) || doc.Name.Contains('\\') ||
-                    Path.GetFileName(doc.Name) != doc.Name || !names.Add(doc.Name) ||
-                    inputs.Contains(Path.Combine(final, doc.Name))) throw Invalid();
+                    Path.GetFileName(doc.Name) != doc.Name || inputs.Contains(Path.Combine(final, doc.Name))) throw Invalid();
+                if (!names.Add(doc.Name))
+                    throw new ProtocolException("ORMPC023", "Two generated sources claim the same document identity.");
                 string output = relative + doc.Name;
                 File.WriteAllBytes(Path.Combine(temp, doc.Name), doc.Bytes);
                 files.Add(new(output, doc.Kind, doc.Original?.File.LogicalPath, Digest(doc.Bytes)));

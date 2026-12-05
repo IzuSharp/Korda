@@ -203,9 +203,13 @@ internal static class CompilerHost
         {
             var issue = e.Diagnostic;
             var location = issue.Location.GetMappedLineSpan();
+            string message = issue.Id == e.Code ? issue.GetMessage() : issue.Id + ": " + issue.GetMessage();
+            var path = location.Path;
+            if (e.Code == "ORMPC023" && !location.HasMappedPath && issue.Location.SourceTree is { } tree)
+                path = request.Sources.FirstOrDefault(source => source.File.FullPath == tree.FilePath)?.File.LogicalPath ?? path;
             return Empty(request, CompilerOutcome.Rejected, diagnostics:
-                [new("ORMPC017", ProtocolSeverity.Error, issue.Id + ": " + issue.GetMessage(),
-                    Range(issue.Location.SourceSpan, location.Span, location.Path), null, null)]);
+                [new(e.Code, ProtocolSeverity.Error, message,
+                    Range(issue.Location.SourceSpan, location.Span, path), null, null)]);
         }
         if (request.Project.DesignTimeBuild) return result;
         var outputs = schema.Sources.Select(s => new DocumentOutput(s.HintName, "Schema", null, GeneratedSourceBytes(s.Text))).ToList();

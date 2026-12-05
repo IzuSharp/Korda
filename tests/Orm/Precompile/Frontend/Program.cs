@@ -205,7 +205,11 @@ if (suite is "all" or "semantics" or "subqueries")
 if (suite is "all" or "semantics" or "delta-images")
     DeltaImageCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "cte-queries")
-    StructuralJoinCases.VerifyCteQueries(compilation.RemoveAllSyntaxTrees(), profiles);
+{
+    var basis = compilation.RemoveAllSyntaxTrees();
+    StructuralJoinCases.VerifyCteQueries(basis, profiles);
+    FixedCteProjectionCases.Verify(basis, profiles);
+}
 if (suite is "all" or "semantics" or "write-sources")
     WriteSourceCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "returning-models")

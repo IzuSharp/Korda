@@ -60,6 +60,7 @@ await UuidValuesTests.Run(session, db, services);
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
+await CompiledWriterCases.Run(db, services);
 await ScalarTests.SignedIntegerLiterals(session, profile);
 await ScalarTests.NullParameterResults(session, db, services);
 await ScalarTests.FloatingFunctions(session);

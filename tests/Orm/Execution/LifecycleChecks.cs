@@ -1,4 +1,5 @@
 using System.Data;
+using System.Runtime.CompilerServices;
 using Dapper;
 using Korda.Orm;
 using Korda.Orm.Execution;
@@ -15,6 +16,24 @@ internal static partial class Program
         public override void Validate(in Args args) => writer.Validate(args.Count, occurrence);
         protected override void Add(in ParameterTarget target, in Args args)
             => writer.Add(target, args.Count, occurrence);
+    }
+
+    private sealed class TextFactory(ProviderServices services, ParameterOccurrence occurrence)
+        : CompiledArgumentFactory<CapturedParameter<string>>(services)
+    {
+        private readonly PreparedParameterWriter<string> writer = services.PrepareWriter(SqlTypes.Text);
+        public override void Validate(in CapturedParameter<string> value) => writer.Validate(value, occurrence);
+        protected override void Add(in ParameterTarget target, in CapturedParameter<string> value) =>
+            writer.Add(target, value, occurrence);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static WeakReference<string> RunTextCapture(OrmSession session, CompiledQuery<CapturedParameter<string>, long> query)
+    {
+        string value = new('x', 4096);
+        var captured = ParameterCapture.Capture(SqlTypes.Text, value);
+        Require(query.Single(session, captured) == value.Length, "The query did not bind its captured text.");
+        return new(value);
     }
 
     private sealed class NoArgsFactory(ProviderServices services) : CompiledArgumentFactory<Args>(services)
@@ -187,6 +206,16 @@ internal static partial class Program
         Require(compiled.Single(session, Capture(12L)) == 12 && await compiled.SingleAsync(session, Capture(27L)) == 27,
             "Compiled execution retained a previous argument.");
         Require(preparations == 1, "The session prepared one immutable plan more than once.");
+        var textParameter = new ParameterOccurrence(textSlot.Id, -1, 0, "p0", SqlTypes.Text.Descriptor);
+        var length = SqlTemplates.Declare<long>("select length(@p0) as value", services.Profile, [textParameter], shape);
+        var textQuery = new CompiledQuery<CapturedParameter<string>, long>(length,
+            (in CapturedParameter<string> value) => ParameterCapture.Validate(value, textParameter),
+            provider => new TextFactory(provider, textParameter));
+        var observed = RunTextCapture(session, textQuery);
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: true);
+        Require(!observed.TryGetTarget(out _), "The live prepared plan retained text from a completed invocation.");
+        GC.KeepAlive(textQuery);
+
         int renderedBeforeCompiled = services.Lowerings;
         var iterator = compiled.StreamAsync(session, Capture(54L)).GetAsyncEnumerator();
         using var reading = new ManualResetEventSlim();

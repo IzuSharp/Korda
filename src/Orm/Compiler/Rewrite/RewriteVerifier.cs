@@ -10,8 +10,8 @@ internal sealed record SiteReplacement(InvocationExpressionSyntax Original, Invo
     string GeneratedPath, string GeneratedSource)
 {
     internal LocalQueryReplacement? Local { get; init; }
-    internal ImmutableArray<LocalDeclarationStatementSyntax> PureDeclarations { get; init; } = [];
-    internal TextSpan Region => !PureDeclarations.IsEmpty ? TextSpan.FromBounds(PureDeclarations[0].SpanStart,Original.Span.End) : Local?.Region ?? Original.Span;
+    internal ImmutableArray<(LocalDeclarationStatementSyntax Original, StatementSyntax Replacement)> Declarations { get; init; } = [];
+    internal TextSpan Region => !Declarations.IsEmpty ? TextSpan.FromBounds(Declarations[0].Original.SpanStart, Original.Span.End) : Local?.Region ?? Original.Span;
 }
 
 internal sealed record LocalQueryReplacement(InvocationExpressionSyntax OriginalInitializer, ExpressionSyntax Initializer,
@@ -20,8 +20,9 @@ internal sealed record LocalQueryReplacement(InvocationExpressionSyntax Original
     internal ImmutableArray<(InvocationExpressionSyntax Original, ExpressionSyntax Replacement)> OtherDefinitions { get; init; } = [];
 }
 
-internal sealed class RebindException(Diagnostic diagnostic) : InvalidOperationException("ORMPC017: " + diagnostic.Id)
+internal sealed class RebindException(Diagnostic diagnostic, string code = "ORMPC017") : InvalidOperationException(code + ": " + diagnostic.Id)
 {
+    internal string Code { get; } = code;
     internal Diagnostic Diagnostic { get; } = diagnostic;
 }
 
@@ -33,6 +34,9 @@ internal static class RewriteVerifier
         IEnumerable<Diagnostic>? deferredInputs = null, Func<SyntaxTree, SourceText>? originalDebugText = null)
     {
         var rewritten = original;
+        var debugSources = sites.Select(s => s.Original.SyntaxTree).Distinct()
+            .ToDictionary(tree => tree, tree => originalDebugText?.Invoke(tree) ?? tree.GetText());
+        SourceMapWriter.VerifyChecksums(original, debugSources);
         var deferred = (deferredInputs ?? []).ToLookup(d => d.Location.SourceTree!);
         var allowed = new HashSet<(SyntaxTree Tree, TextSpan Span, string Id, string Message)>();
         foreach (var d in deferred.SelectMany(group => group))
@@ -50,8 +54,10 @@ internal static class RewriteVerifier
             int previousEnd = 0;
             foreach (var site in group.OrderBy(s => s.Region.Start))
             {
-                if (!names.Add(site.GeneratedPath) || !replacements.TryAdd(site.Original, site.Replacement))
-                    throw Invalid("Duplicate generated document or source replacement.");
+                if (!replacements.TryAdd(site.Original, site.Replacement))
+                    throw Invalid("Duplicate source replacement.");
+                if (!names.Add(site.GeneratedPath))
+                    throw SourceMapWriter.Conflict(site.Original.GetLocation(), site.GeneratedPath);
                 if (site.Original.ContainsDirectives || site.Region.Start < previousEnd)
                     throw Invalid("A source region overlaps another owner or contains an active directive.");
                 previousEnd = site.Region.End;
@@ -66,14 +72,14 @@ internal static class RewriteVerifier
                         if (originalDefinition.SyntaxTree != tree || !site.Region.Contains(originalDefinition.Span) ||
                             !replacements.TryAdd(originalDefinition, discarded))
                             throw Invalid("Duplicate or stale query definition.");
-                foreach (var statement in site.PureDeclarations)
+                foreach (var (statement, replacement) in site.Declarations)
                 {
                     if (statement.SyntaxTree != tree || !site.Region.Contains(statement.Span) || statement.ContainsDirectives)
                         throw Invalid("Stale CTE declaration.");
-                    string breaks = new(statement.ToString().Where(c => c is '\r' or '\n').ToArray());
-                    var empty = SyntaxFactory.EmptyStatement().WithLeadingTrivia(statement.GetLeadingTrivia())
-                        .WithTrailingTrivia(SyntaxFactory.ParseTrailingTrivia(breaks).AddRange(statement.GetTrailingTrivia()));
-                    if (!replacements.TryAdd(statement,empty)) throw Invalid("Overlapping CTE declaration.");
+                    string breaks = new(statement.ToString().Where(SyntaxFacts.IsNewLine).ToArray());
+                    var updated = replacement.WithLeadingTrivia(statement.GetLeadingTrivia())
+                        .WithTrailingTrivia(SyntaxFactory.ParseLeadingTrivia(breaks).AddRange(statement.GetTrailingTrivia()));
+                    if (!replacements.TryAdd(statement, updated)) throw Invalid("Overlapping CTE declaration.");
                 }
                 foreach (var ancestor in site.Original.AncestorsAndSelf().OfType<ExpressionSyntax>())
                 {
@@ -96,7 +102,7 @@ internal static class RewriteVerifier
                         : CallerInfoPreserver.Preserve(model, expression, (ExpressionSyntax)withChildren)).WithAdditionalAnnotations(marker);
                 return pending.TryGetValue(node, out var input) ? result.WithAdditionalAnnotations(input) : result;
             });
-            var changed = tree.WithRootAndOptions(SourceMapWriter.MapDocument(output, tree, originalDebugText?.Invoke(tree) ?? tree.GetText()), tree.Options);
+            var changed = tree.WithRootAndOptions(SourceMapWriter.MapDocument(output, tree, debugSources[tree]), tree.Options);
             rewritten = rewritten.ReplaceSyntaxTree(tree, changed);
             foreach (var (node, marker) in pending)
             {

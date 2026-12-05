@@ -39,6 +39,15 @@ internal static class PortableTypeIdentity
         _ => false
     };
 
+    internal static bool ContainsFileLocalType(ITypeSymbol type) => type switch
+    {
+        IArrayTypeSymbol array => ContainsFileLocalType(array.ElementType),
+        INamedTypeSymbol named => named.IsFileLocal ||
+            named.ContainingType is { } outer && ContainsFileLocalType(outer) ||
+            named.TypeArguments.Any(ContainsFileLocalType),
+        _ => false
+    };
+
     private static void AppendType(StringBuilder result, ITypeSymbol type)
     {
         if (type is IArrayTypeSymbol array)
