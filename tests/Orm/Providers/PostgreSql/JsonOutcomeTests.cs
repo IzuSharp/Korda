@@ -13,7 +13,7 @@ internal static partial class Program
             """;
         setup.ExecuteNonQuery();
         var rows = Table.Define(Sql.Name("kordajson_rows"));
-        var document = rows.Column("d", Sql.NullableJsonType);
+        var document = rows.Column("d", Sql.GetDataType<JsonText?>());
         var member = Sql.Literal("$.n");
         int?[] expected = [-7, null, null, 9, 3, null];
         foreach (var receiver in new[] { Sql.JsonValue(document, member), Sql.JsonQuery(document, member) })
