@@ -12,7 +12,9 @@ import tempfile
 
 REPOSITORY = Path(__file__).resolve().parents[3]
 LANGUAGE = REPOSITORY / "tests/Orm/LanguageExpansion"
+sys.path.insert(0, str(REPOSITORY))
 sys.path.insert(0, str(LANGUAGE))
+from eng.orm.catalog import advanced_json
 import source_catalog
 from upstream_audit import check as audit_upstream
 
@@ -358,7 +360,12 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
             ("model.operator-converse", "condition.three-valued",
              ["model.a05.extendedrowoperations.converse", *[f"model.n01.row{op}.read-converse" for op in ("ge", "gt", "le", "lt")]]),
     }
+    convenience = {row["DocumentationId"]: row for row in advanced_json.bindings()}
     for key, row in registered.items():
+        if row["Assembly"].startswith("Korda.Orm.AdvancedTypes,"):
+            if row != convenience.pop(row["DocumentationId"], None):
+                raise ValueError(f"ORMPC026 invalid advanced JSON binding {row['DocumentationId']}")
+            continue
         if row["DocumentationId"] == "M:Korda.Orm.MutationModel.GetWith(Korda.Orm.Mutation)":
             kinds = ("delete", "insert", "merge", "update")
             routes = [{"ReceiverKind": kind, "OperationId": f"{kind}.model-{kind}-get-with", "AvailabilityId": f"{kind}.model-{kind}-get-with"} for kind in kinds]
@@ -715,6 +722,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
             continue
         if row["OperationId"] not in operations.get(key, ()):
             raise ValueError(f"ORMPC026 wrong method or operation {row['DocumentationId']}")
+    if convenience:
+        raise ValueError(f"ORMPC026 missing advanced JSON bindings: {sorted(convenience)}")
     verify_admitted_signatures(admitted, registered, profile_states)
     missing = (operations.keys() - registered.keys()) | partial.keys()
     if missing_report is not None:

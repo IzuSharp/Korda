@@ -359,6 +359,11 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         }
         if (binding.ResultRuleId == "parameter.named-capture" && ScalarValueType.Find(carrier) is { } named)
             return NamedParameter(call, binding, parentGroup, named);
+        if (RetainsCaptureTypeAtSource && id == "atom.a02.value" && DocumentScalar.Find(carrier) is { } document &&
+            call.Arguments.Length == 2 && call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value is IInvocationOperation witness &&
+            witness.TargetMethod.TypeArguments is [var actual] && DocumentScalar.Find(actual) == document &&
+            matcher.Match(witness.TargetMethod).Binding is { OperationId: "metadata.a01.type.closed", ReplayRecipeId: "Korda.Orm.Sql.GetDataType" })
+            return ScalarLeaf(call, binding, parentGroup, document, document.Descriptor);
         if (id is "atom.a02.value" or "atom.a02.literal" && (call.TargetMethod.Parameters.Length == 1 || binding.ResultRuleId == "atom.field-witness") && ScalarValueType.DocumentAtom(carrier) is { } documentType)
             return Leaf(call, binding, parentGroup, documentType);
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
